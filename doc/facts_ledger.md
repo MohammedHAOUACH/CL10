@@ -1695,3 +1695,99 @@ alignes ; le papier ne change pas - ses affirmations (« tous les
 efforts de fourniture sont nuls ; la fuite exige un nouvel
 algebre ») etaient bookées et restent exactes, maintenant avec
 l'exclusion de classe et le facteur 2.063 en registre.
+
+**Deuxieme vague de la campagne (V391-V393, bookings 2026-11-06,
+suite du meme plan).** La fourniture est reformulee en rapport
+de sensibilite mesurable entre les deux contacts : requis
+r_req = (1 - mu)/relpush_10, relpush_10 = 1 -
+(COEF/coef_at_fifth)^(1/10) = 5.5416553915e-4 (feuilles config +
+V206) => r_req = 47.377686, imprime AVANT mesure (V391).
+
+V391 (XI-CENSUS-MAP) : recensement de la classe canonique NOMMEE
+de 69 elements (45 plans, 5 Cartan, 10 gammas, 3 hop ALS de
+V206.P, step(pi/4), step(1/5), I, 5I, 45I, somme des plans),
+protocole V390 (medianne de rung 206/208/210, garde 15%).
+T0 exact : alpha_I reproduit alpha_elect a 3.6e-13, deplacement
+median -1.274581e-2 reproduit la feuille V390 a 0.0. Paysage :
+8/69 resolus au cinquieme ; SIX a r = 23.0000000 exactement -
+I, 5I, 45I ET LES TROIS HOPS A_lambda : le bloc 207/9 est
+structurel a tout ce qui respecte la structure de secteur, pas
+seulement scalaire ; 2 membres step soulevent l'annulation
+(r ~ 1.7e12 / 3.2e13) ; 61 decouples (sondes enregistrees) ;
+AUCUN hit (plus proche ecart 1.3389e-2 contre le gate 5e-3).
+
+V392 (TWO-CONTACT-VOID) : le theoreme des deux contacts sur
+l'echelle EXACTE - copie verbatim du mp_ladder certifie de V209
++ shift de l'etage apres la boucle EIGS + fenetre de traversdee
+avec le plancher certifie 1e-9 de V209 (les rungs impairs sont
+le cote identiquement nul du 0/0, jamais une traversdee). T0 :
+le ladder nu reproduit la feuille 0.9898678167368703 a
+1.11e-16, first_crossing_n = 208 - la machinerie exacte validee.
+Balayage float64 GPU 1 : le miroir à pi/4 + 1e-8 (angle
+reguliarise) reproduit d10 = 0.9644132 et d208 = 0.9898678 a
+3e-13. alpha epingle au cinquieme (deficit_10 = (COEF/3)^(1/10)
+a 1e-12 pres) pour 7/8 membres (plane-13 : aucune solution
+jusqu'a +-0.4, elargissements enregistres). Deficits PREDITS au
+croisement : 0.990078359364 (canal e-32, n* 208) ;
+0.948941466700 (canal e-12 - depasse par le bas) ;
+0.980577965800 (e+4) ; 0.989679780441 (step pi/4) ;
+0.005112297190 et 0.009612827445 (I et step 1/5 : la traversdee
+SAUTE sur le cote souleve de la parite, n* = 191 - le couteau
+du rung d'annulation coupe dans les deux sens, homologue exact
+du +9.2e8 de V390) ; 0.972194360417 (plane-00 a n* = 197, plus
+proche 8.316e-3). GATE 1e-9 : aucun, meme pas NEAR (5e-4).
+Ratios exacts en mp r_exact = deplacement_208/deplacement_10 :
+-0.394, 76.577, 17.382, 1842.6, 0.352, 1834.2, 33.069 - le 47.4
+requis est ENCADRE (17.4 < 47.4 < 76.6 entre canaux e+4 et
+e-12) sans etre atteint par aucun membre canonique. La
+resommation exacte ne ferme pas le facteur 2.06 : au rung
+d'annulation exact, r explose (1843) ou se disperse (0.35).
+
+V393 (WILSON-CUBOND-NO-CONTACT) : le composite jamais execute -
+engine cubond (porteur V383) x facteur Wilson certifie V387
+(theta = 1.7308, charges Cartan d32, min |charge| non nulle
+0.005216) x functional V384, etage compose
+G_w = kron(I8, V diag e^{-i 3w(1-cos g) d32} V+) G_gamma, hop et
+norm INCHANGES, w = 1.0 sans nouveau parametre. T0 w = 0 :
+identite du stage BIT FOR BIT (0.0e+00, 6 angles) et lecture
+(n*, coef) = (206, 2.3828879) egale a l'ancre module V384 bookee.
+Faits machine enregistres : la lecture float64 de classe pi/4 du
+moteur 256-dim est un rapport de floors - la feuille fold301
+(208, 2.0426514) ET la meme chaine sous perturbation de phase
+1e-16 du stage (coef 2.3828879 -> 1.4643610) ; le miroir cupy
+(drivee 4-6%) est jete avec cause, la chaine reste la numpy de
+V384. Batterie porteur : gap de Up(Gamma, 1.0) = 3.3e-16
+(<= 1e-12), deviation des pentes du cone a Gamma (grille 5^3,
+pas 1e-3) = 1.8e-15 (<= 5e-9), table de gaps enregistree - le
+porteur SURVIT exact au Wilson. T1 w = 1.0 : le composite meut
+fortement la traversdee - n* : 206 -> 100, coef 0.2542434
+(gate 1.82) ; balayage booke w in [0.2, 1.5] pas 0.05 (29
+points) : trajectoire n*(w) 155 -> 68, plus proche 3.7632e-2
+(w = 0.65, coef 2.0389323). Le Wilson glisse la traversdee
+certifiee vers le bas sans jamais joindre l'observe ; mu non
+fourni.
+
+Candidature de theoreme (donnee, non prouvee - regle (b) des
+bookings, declenchee) : rigidite de l'accumulation one-loop -
+pour tout J compatible avec la structure de secteur,
+r(208/10) <= (n_b - 1)/(n_a - 1) = 23.0, egalite mesuree sur la
+classe commutante au secteur (I, kI, A_lambda : r = 23.0000000,
+V391). L'exact ne s'affranchit de la borne qu'en detruisant
+l'annulation (r_exact 0.35 -> 1843, V392) : rien d'intermediaire
+canonique n'existe a ce jour entre 23.0 et l'explosion. Regle
+(a) non declenchee : aucun membre a |r - r_req| <= 12 (plus
+proche : plane-00 r_exact 33.069, ecart 14.3 - hors limite).
+Regle (c) non declenchee : pas de CONTACT V393, donc aucune
+batterie V394 requise ; le papier n'a pas ete edite par cette
+campagne et ne l'est toujours pas.
+
+Fold 2026-11-06 (vague V391-V393) : 306 verdicts JSON sur disque
+(302 PASS + 4 FAILED rouges par construction, inchanges : V369,
+V373, V374, V381), 3,711 feuilles numeriques nouvelles pour les
+trois dossiers (287 + 3,129 + 295) - convention : un JSON verdict
+par dossier. Artefacts : results/
+v391_xi_sensitivity_census.json, results/
+v392_two_contact_exact_ladder.json, results/
+v393_wilson_cubond_composite.json (sous les dossiers). Compteurs
+README alignes (306/303, « 83 of the 303 ») ; table root_rebuild
+completee des lignes V391/V392/V393.
