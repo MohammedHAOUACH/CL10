@@ -3984,3 +3984,111 @@ passe T2 et tient T3 - mu fourni par contrainte, resultat
 majeur); CLASS-BROKEN (T0 echoue - derive de machinerie, void
 honnete).
 Contingence: numpy host; 8 elements, chaines n <= 208; minutes.
+
+## V391_xi_sensitivity_census - BOOKING (2026-11-06, run
+following; tier 2; category root_rebuild; suite 301).
+Property: quel operateur CANONIQUE de l'algebre certifiee a le
+rapport de sensibilite rung208/rung10 requis? V390 a certifie:
+famille scalaire r = 23.0 = 207/9 exactement (48.6% du requis),
+membres non-scalaires soulevent l'annulation du rung pair (r
+explose). Le requis est r_req = (1 - mu)/relpush_10 avec
+relpush_10 = 1 - (COEF/coef_at_fifth)^(1/10) (COEF = cle config
+hierarchy_coefficient_observed; coef_at_fifth = feuille V206),
+soit ~47.3-47.5 calcule par le script AVANT les mesures.
+Machine: classe canonique NOMMEE de 69 elements (45 PLANES,
+5 CARTAN, 10 gammas H, 3 hop ALS (einsum de V206.P comme V384),
+step(pi/4), step(1/5), I, 5I, 45I, somme des 45 plans); lecture
+au cinquieme resolue par membre (arbre [-0.5,0.5], expansions
+x2 enregistrees jusqu'a 64 comme V390); deplacement relatif au
+pi/4 a n = 206/208/210 (medianne de rung, garde de coherence
+15%, protocole V390); r(J) = medianne_208/relpush_10 mesure.
+Garde machine T0: J1 = I doit reproduire la feuille V355
+alpha_elect a 1e-12 ET le deplacement -1.2600e-2 (V390, relpush
+medianne -1.2746e-2 a 2e-3 relatif).
+GATE: |shift(J) - requis_abs| <= 5e-3 (plancher float64 du proxy
+du rung d'annulation; requis_abs = (mu-1) x feuille V209).
+Decision: XI-CENSUS-HIT (au moins un membre passe le gate - le
+nommer, alimenter V392) / XI-CENSUS-MAP (aucun: enregistrer le
+paysage complet r(J) trié, etats attendus: bloc scalaire ~23.0,
+souleves >>1) / XI-CENSUS-BROKEN (T0).
+Contingence: hote numpy (contractions exactes, pas de GPU);
+minutes; les membres sans solution au cinquieme sont enregistres
+(decouplage) et hors gates.
+
+## V392_two_contact_exact_ladder - BOOKING (2026-11-06, run
+following; tier 1; category root_rebuild; suite 301).
+Property: le THEOREME des deux contacts sur l'echelle EXACTE:
+pour un habillage de l'etage M' = M + alpha J (pas la somme
+one-loop - le ladder complet habille), la condition de lecture
+exacte au cinquieme au rung 10 epingle alpha; la predicition
+ALORS sans ajustement du deficit au croisement certifie est-
+elle exactement 0.9638787569864106? V390 (one-loop) donnait
+48.6%; la question est si la structure exacte (resommation +
+couteau du rung d'annulation) ferme le facteur 2.06.
+Machine: ladder exact de V209 (import du module; mp_ladder
+copie-etendue mp_ladder_shift: apres la boucle Mx,
+Mx += scale x matrice_shift en paires mpf; angle de certification
+"mp.pi/4 + mp.mpf('1e-8')"; dps = 50; nmax = 208; dens = 1 pour
+rho = I/D_L). Classe canonique de 8 membres: I; J_Ae = acc_e·G·inv
+par eigenspace EIGS (termes de Mx deja construits); step(pi/4);
+step(1/5); PLANES[0]; PLANES[13] (le plan qui PRESERVE la parite
+en probe V390: +4.8e-5). Pour chaque membre: alpha resolu en mp
+par bissection (30 it, arbre [-0.05,0.05]) sur F~_10(1/5)·16pi =
+16pi·(COEF/3)^(1/10) (bien conditionne, rung 10); puis croisement
+au pi/4: premier n* dans [190,215] avec |F~_n*/LOOP| <= 1;
+deficit := |F~_n*|/LOOP.
+T0 (garde machine): nud (shift 0) reproduit la feuille V209
+deficit 0.9898678167368703 a 1e-9 et first_crossing_n = 208.
+Balayage float64 preliminaire (GPU 1, cupy, chaines batchees
+(64,32,32) par membre sur alpha in [-0.05,0.05] pas 1e-3) pour
+cartographier deficit(alpha) et verifier que le mp n'élargit
+pas l'arbre: si aucun croisement dans l'arbre float64, elargir
+x2 jusqu'a [-0.4,0.4] et ENREGISTRER.
+GATE (apres T0): pour le membre et l'alpha de sa PROPRE lecture
+au cinquieme: |deficit - 0.9638787569864106| <= 1e-9.
+Decision: TWO-CONTACT-SUPPLIES-MU (un membre passe - FOURNITURE
+par contrainte, resultat majeur: ne PAS revendiquer sans la
+batterie V394 bookée dans les notes de commit) / TWO-CONTACT-
+NEAR (<= 5e-4: enregistrer, suite bookée) / TWO-CONTACT-VOID
+(enregistrer plus proche et r_exact = deplacement_208/
+deplacement_10 par membre, en mp) / LADDER-BROKEN (T0).
+Contingence: GPU 1 pour le balayage (CUDA_VISIBLE_DEVICES=1),
+CPU pour mp; si le calibrage (10 cmm mp dps50) depasse 30 s,
+dps=40 et n'evaluer en mp que les 3 membres les plus proches du
+balayage float64 - la porte reste 1e-9.
+
+## V393_wilson_cubond_composite - BOOKING (2026-11-06, run
+following; tier 1; category root_rebuild; suite 301).
+Property: le composite jamais execute: l'engine cubond de V383
+(porteur: cone exact, vitesse 1) x le facteur Wilson certifie de
+V387 (theta = 1.7308, charges Cartan 32) x le functional d'echelle
+exact de V384 (lift block-wise, ancre 2.8e-13). V384 nu lisait
+2.3828879 a n* = 206 (plus grand mouvement certifie); V387 avait
+gappé les parasites sans jamais lire l'echelle. L'etage compose
+G_w(g) = kron(I8, Wl(g)) @ G_gamma(g) avec Wl(g) = V diag
+exp(-i·3w(1-cos g)·d32) V^dagger (forme uniforme de Wq de V387:
+q = (g,g,g)), hop L_of(g) et norm_x INCHANGES, fournit-il la
+lecture observee sans nouveau parametre (w = 1.0, theta = 1.7308
+tous deux certifies)?
+Machine: imports S2.spin_triple, clifford; poids weights32/lam16
+LUS de l'artefact V385; identify_XY rejoue via import V65
+(pattern V387 l. 59-66); Fn_gamma(g, G=G_w) de V384 (import du
+module V384), NMAX = 600; lecture par reading(). GPU 1 (cupy,
+chaines 256).
+T0: w = 0: G_w = G_gamma bit for bit (<= 1e-14 sur 6 angles) ET
+lecture (n*, coef) = (206, 2.3828879) a 1e-4 pres (feuille V384).
+T1: a theta = 1.7308, w = 1.0: lecture du composite - GATE:
+|coef - COEF| <= 1e-3 (COEF = cle config). Si echec: balayage
+w in [0.2, 1.5] pas 0.05 ENREGISTRE (trajectoire (n*, deficit,
+coef) par w) - un contact a w != 1 n'est PAS une fourniture.
+T2 (batterie porteur): Up(q,1.0) de V387 rejoue: gap au point
+Gamma <= 1e-12, pentes du cone <= 5e-9 sur la grille hote (5^3
+autour de Gamma, pas 1e-3).
+T3 (batterie contenu): multiset w32_here == weights32 de
+l'artefact V385 a 1e-9; d32_min_abs_nonzero == 0.005216 a 1e-5.
+Decision: WILSON-CUBOND-CONTACT (T1 a w=1) / WILSON-CUBOND-
+CANDIDATE-W (contact uniquement a w != 1: cadran, enregistre) /
+WILSON-CUBOND-NO-CONTACT / WILSON-BREAKS-CONE (T2: la batterie
+porteur casse - le composite n'existe pas comme porteur).
+Contingence: GPU 1; chaines 256x256 n<=600: minutes; aucun
+re-run des anciens dossiers - uniquement lecture d'artefacts.
