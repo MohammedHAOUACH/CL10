@@ -4246,3 +4246,50 @@ PRESENTATION-BROKEN (T0 ou gardes du squelette).
 Contingence: mp dps 50 CPU (chaines n <= 400: ~10-12 min par
 angle; total ~45-60 min); hote numpy pour les etapes 1-3 et 5;
 aucun re-run des dossiers passes; papier inchange.
+
+## V397_real_world_contact_sheet - BOOKING (2026-11-07, run
+following; tier 2; category root_rebuild; suite 301).
+Property: la confrontation machine de la theorie et du monde
+reel, rafraichie a la date du run. Pour chaque grandeur mesuree
+que la theorie touche (Table 5 du papier + ancres quantifiees des
+falsifiers F1-F10 + cles observees de la config), juger
+CONTACT / MANQUE / OUVERT / PREDICTION-NON-MESUREE contre la
+valeur mondiale ACTUELLE (PDG, CODATA, limites experimentales -
+recoltees en session, EPINGLEES datees et sourcées dans
+l'artefact), la valeur theorique etant LUE des artefacts du depot
+(jamais recopiee dans le script). Le dossier n'ajuste RIEN: il
+rend machine-decidable la question « la theorie reproduit-elle
+les valeurs mesurees du monde reel » et enregistre tout FLIP de
+statut depuis la Table 5 (une mesure du monde qui bouge peut
+fermer ou ouvrir un contact; un flip ne change pas le papier, il
+est enregistre ici).
+Table bookee (ligne: grandeur | artefact theorique | source
+mondiale): v/M_P coef 2.710 et 2.0881 (V209/V205 + config);
+coef observe 2.0766 (config); Omega_DM h^2 0.120 (V122/V124
+family); m_nu ladder 0.146 et 1/3-candidat 0.0487 (V204/V213
+family) vs somme et m_beta mondiaux; tau_p 2.77e39 et 1.8e36
+(V106 family) vs bornes SK; c_gw/c 1.5708 (V158/V163 family) vs
+borne GW; anisotropie 0.292 (V235) vs plafond SME (bounds de la
+release); sin^2 theta12 1/3 (V112 family), theta23, theta13,
+lambda_CKM 0.225, alpha_i(M_Z) (V121 family); g1^2/g'^2 5/3;
+front speed 1 (theoreme); mu/m_e 206.7682830 (config mu_req
+family); Sigma m_nu; bornes F10 (leptoquark/doublet).
+T0: chaque valeur theorique lue reproduit son artefact (la Table
+5 a son arrondi publie) - garde derive d'artefacts, <= 1e-6
+relatif.
+T1: chaque valeur mondiale epinglee reproduit la valeur que le
+papier a utilisee (retrieval 2026-10-23, refs [15][16][17][51]
+[60][61][68][69]) a sa tolerance - sinon FLIP potentiel, juge a
+la tolerance bookee par ligne.
+Gates par ligne (bookes): contact = theorie dans la tolerance
+mondiale (relative 1e-2 sauf: c_gw 1e-3, SME 1e-15 absolu,
+tau_p/Sigma m_nu = inegalites); manque = hors tolerance; ouvert
+= la theorie ne fixe pas la valeur (rows nommes OUVERTS par le
+papier).
+Decision: CONTACT-SHEET-SET (score enregistre: contacts/manques/
+ouverts/predictions, flips nommes avec delta de mesure) /
+CONTACT-SHEET-BROKEN (T0 echoue - artefacts derives).
+Contingence: recolte web en session AVANT run (valeurs epinglees
+avec date+URL dans l'artefat; le script rejuge OFFLINE contre
+l'epingle, reproductible hors reseau); papier inchange; aucun
+cadran - le dossier juge, n'ajuste pas; hote pur, secondes.
