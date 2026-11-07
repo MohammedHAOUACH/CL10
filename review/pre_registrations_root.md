@@ -4630,3 +4630,17 @@ D = somme / 55 - MEME objet mathematique que booke, machinerie
 remplacee avant run, portes inchangees (1e-9 / NEAR 5e-4).
 Garde de coherence supplementaire enregistree: action de D sur
 des vecteurs random via Krylov direct vs matrice extraite <= 1e-10.
+
+SECOND AVENANT V404 (2026-11-07, consomme AVANT run): contingence
+de cout en chaines mp exactes sur 160 (160^3 par multiplication,
+dps50): le balayage float64 n <= 600 est l'ARTIFICE D'EXTENSION -
+si un croisement float existe a n*, la chaine mp va a
+min(400, max(120, n*+40)); si le balayage float ne trouve aucun
+|F| <= LOOP dans [2,400], la chaine mp s'arrete a 120 et le MAP
+sans croisement est enregistre AVEC le paysage float complet en
+data (bruit float 1e-10 << fenetre de gate 1e-9 - le paysage est
+explicite, pas cache). Le deuxieme horizon d'horloge (0.2) est lu
+au rung 12 au plus. Porte inchangee: 1e-9; NEAR 5e-4. Garde de
+validation Krylov ajoutee: l'habillage du CONTROLE (45 plans)
+par Krylov parallele == habillage certifie V209 a 1e-10 (ancre
+sur le certifie, pas sur moi-meme).
