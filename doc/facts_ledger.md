@@ -1871,3 +1871,45 @@ Fold 2026-11-07 (V396) : 309 verdicts JSON sur disque (305 PASS +
 4 FAILED rouges inchanges) ; compteurs README alignes (309/306) ;
 table root_rebuild completee de la ligne V396 ; papier inchange ;
 aucune batterie declenchee (aucun CONTACT).
+
+**Cinquieme vague (V397, booking 2026-11-07) - la confrontation
+monde reel.** V397 CONTACT-SHEET-SET : la question « la theorie
+reproduit-elle les valeurs mesurees du monde reel » devient
+machine-decidable et rafraichie au run. 19 lignes bookees (Table
+5 + ancres quantifiees F1-F10 + cles observees config) ; valeurs
+mondiales recoltees en session et EPINGLEES datees+sourcees dans
+l'artefat (world_pins_2026_11_07.json : PDG-2026 mixing Table
+14.7 sin2theta12 0.307 / sin2theta13 0.02195 / sin2theta23
+0.435-0.585, PDG-2026 neutrinos-in-cosmology Sigma m_nu < 0.077
+eV 95% DESI-DR2+Pl18+ACT (l'ancien 0.0642 etait une combinaison
+plus serree), KATRIN m_beta < 0.45 eV, SK p->e+pi0 > 2.4e34 yr
+(toujours la borne la plus forte sur cette voie en 2026-11),
+c_gw [-3e-15, +7e-16] (aucune borne independante de modele plus
+forte), SME D6 8e-15, CODATA mu 206.7682830, Planck Omega_c h2
+0.1200+-0.0012 avec pin de tension ACT-DR6 0.1217+-0.0007) ;
+valeurs theoriques LUES des artefacts (T0 : 19/19 ancres
+localisees a leur arrondi publie, 316 JSON scannes). Score juge
+aux tolerances bookees : CONTACT 3 (coef branche elue 2.0881 vs
+2.0765 a 0.56% - conditionnel a l'horloge 1/5 nommee ; Omega
+0.120 reproduit par le porteur cellulaire ; m_nu candidat 1/3
+dans la fenetre), SURVIT 2 (tau_p 2.8e39 >> 2.4e34 ; seuil
+leptoquark 7.05e4 GeV > portee LHC - F10 reste OUVERT), MANQUE
+nommes 8 (coef branche fermee +30.5%, F8 1.5708, F9 0.292 contre
+8e-15, sin2theta12 +8.6%, CKM 0 contre 0.225 (theoreme du
+commutant), DeltaB, m_nu ladder 0.146 contre 0.077, alpha_racine
+1.226x au-dessus de la rencontre), OUVERT 2 (theta23, theta13
+non fixes), PREDICTION 1 (m_DM 118.57 GeV non mesure),
+ALGEBRIQUE 2 (5/3, vitesse de front 1), INPUT 1 (mu CODATA).
+T1 : AUCUN FLIP depuis l'arache papier 2026-10-23 - le monde
+n'a pas bouge en defaveur ; seule derive >5% : le plafond
+Sigma m_nu 0.0642 -> 0.077 (DESI-DR2), jugee sans changement de
+statut. La carte des conflits restants est donc une CARTE DE
+THEOREMES (V394/V396 pour le coefficient, V208/V285/V313 pour la
+selection du cone F8, V386/V388 pour le contenu du porteur F9,
+theoreme du commutant pour CKM), pas un deficit d'effort : «
+reproduire » exige desormais soit une nouvelle algebre portant
+e^{i/5} dans ses constantes (non enumerable, test machine existant),
+soit de nouveaux ingredients au-dela de la couche certifiee.
+Fold 2026-11-07 (V397) : 310 verdicts JSON sur disque (306 PASS +
+4 FAILED rouges inchanges) ; compteurs README alignes (310/307) ;
+table root_rebuild completee de la ligne V397 ; papier inchange.
