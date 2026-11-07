@@ -4510,3 +4510,89 @@ comparaison Z7 vs V401 devient DATA G-ERRATUM (non gatee); (iv) le
 dechet sum-z du TL tordu est enregistre. Les mesures des 5
 degeneres du premier run etaient propres et seront reproduites
 deterministement.
+
+## V403_fifth_division_scaffold - BOOKING (2026-11-07, run
+following; tier 1; category root_rebuild; suite 301).
+Property: l'input manque de V394, CONSTRUIT et NOMME. Cible
+(a) de V394 (TARGET-SPEC-SET, relu en session): presentation
+NOMMEE dont les constantes structurelles portent e^{i pi/5}
+d'elles-memes. Theoreme de minimalite consigne (re-verifie par
+machine): le module certifie 32 = 2^5 ne peut porter AUCUNE
+paire de Weyl zeta5 - les plans de Cartan certifies C_k ont le
+spectre {+-1}, stable par conjugaison, donc aucune Omega avec
+Omega C Omega^(-1) = zeta5 C n'existe (le spectre devrait etre
+stabilise par multiplication par zeta5, impossible); aucun
+module de taille une puissance de 2 ne le peut. Le levee
+canonique MINIMALE: module 160 = 32 (x) 5, generateurs NOMMES:
+les 45 plans T_A (x) I5 (sous-algebre certifiee), Z_k = C_k (x) Z
+horloge sur les 5 Cartan certifies (CART de la squelette V209,
+paires exactes), X_k = I32 (x) S systeme de Weyl canonique de
+dimension 5 (Z = decalage cyclique, S = diag(zeta5^m),
+zeta5 = e^{2 i pi/5}) - 55 generateurs, AUCUN cadran. Les
+constant portent zeta5: X_k Z_k = zeta5 Z_k X_k.
+Machine: T0 controle certifie: l'etage des 45 plans (x) I5 sur
+160, habillage 45-tranches (machinerie expm V402) reproduit la
+feuille V209 a 1e-11 (le certifie survit dans le nouveau module).
+G1 table d'adjonction complete 55x55 lue en Z[zeta5]: defaut
+d'antisymetrie <= 1e-12; defaut de cloture (produits hors du
+span des 55) ENREGISTRE (convention V399), pas cache.
+G2 commutateurs de Weyl exacts: ratio X_k Z_k X_k^(-1) Z_k^(-1)
+= zeta5 I consigne pour les 5, 1-zeta5 != 0.
+G3 irreductibilite du systeme de Weyl sur 5: rang de Burnside 25.
+G4 temoin de non-existence sur 32: spectres des 5 C_k certifies
+= {+-1} (machine), et stabilite spectrale par conjugaison - le
+levage 5 est FORCED, pas un choix.
+G5 census de contenu: spectres de Cartan du module 160 = poids
+certifies 32 avec multiplicite 5 (multiset des distincts ==
+certifie, lu des artefacts); multiplicite CONSIGNEE en data,
+pas maquillee - le contenu distinct est inchange.
+Decisions: FIFTH-SCAFFOLD-LIVE (T0+G1..G5: le missing input de
+V394 existe comme presentation nommee minimale - V404 ouvert) /
+SCAFFOLD-BROKEN (T0, G2 ou G3).
+Contingence: numpy host; 160^3 trivial; minutes.
+
+## V404_fifth_division_ladder - BOOKING (2026-11-07, run
+following; tier 1; category root_rebuild; suite 301;
+CONDITION: ouvre seulement si V403 = FIFTH-SCAFFOLD-LIVE).
+Property: cible (b) de V394: le protocole d'echelle certifie sur
+la presentation A(5) - la combinatoire de mots au rung 10 et le
+premier croisement a l'horloge reglee internes, sans cadran
+(constantes: 45 certifies + Cartan + Weyl canonique zeta5;
+horloges: pi/4+1e-8 et 0.2, bookees; cible jamais dans une
+construction) - le deficit au premier croisement vaut-il
+0.9638787569864106 a 1e-9?
+Machine: TL = somme_A T_A (x) L_A sur 160 (x) 55, L = adjoint
+projecte sur le span des 55 (defaut consigne). Habillage =
+identite V402 generalisee: slice(exp(i g TL))/55. EXPLOITATION
+DE LA GRADATION Z5: chaque generateur est homogene (degre 0, +1
+ou -1 dans Z5; les 45 plans et les C_k: degre 0 sur le module,
+les Z_k: +1, les X_k: -1 via la paire), donc la quantite
+z - a (indice du module Z5 moins indice de l'adjoint) est
+CONSERVEE par TL: TL est bloc-diagonale sur d = z-a dans Z5,
+5 blocs de 160x160 (indice (z,m) avec a = z-d) - l'exponentielle
+est 5 expm de 160x160, et la tranche (a = b) ne vit que dans le
+bloc d=0: habillage = somme_z E^(0)[z,z] / 55. Garde:
+reconstruction par FFT de blocs circculants vs bloc-diagonale
+<= 1e-12.
+Chaines mp exactes sur 160 (dps50, 2 horloges bookees, nmax 400,
+cache sha256 pattern V402): G = produit des 55 facteurs
+(cos I - i sin zeta5^{kk} T) en paires exactes (entiers et
+entiers de Z[zeta5], zeta5 = mp.e^{2 i pi/5} comme V401);
+X = D (x) G; observable certifiee cM = somme sur les 5 Cartan
+embarquees (x) I5 de |tr_160(M C)|; F_n = cX/cG; premier
+croisement [2,400]; deficit; GATE |deficit -
+0.9638787569864106| <= 1e-9; NEAR 5e-4.
+T0-C1: controle certifie (45 plans sur 160, DL=45): feuille V209
+a 1e-9, crossing 208. T0-C2: identite d'habillage slice vs
+bloc-diagonale sur la famille 55 <= 1e-12. T0-C3: le rung-10 de
+l'horloge 0.2 est enregistre (combinatoire des mots au cinquieme,
+cible (b) dans ses deux lectures).
+Decisions: FIFTH-LADDER-SUPPLIES-MU (gate 1e-9: batterie de
+confirmation V405 AVANT toute revendication; la clause (c) de
+V394 - porteur G3/G4 au propre horloge - RESTE OUVERTE et sera
+dite comme telle) / FIFTH-LADDER-NEAR / FIFTH-LADDER-MAP (le
+paysage des 5 blocs consigne; la fenetre 5-division fermee en
+premier croisement) / LADDER-BROKEN (T0).
+Contingence: CPU mp; chaines 400 rungs sur 160^3 par multiplication
+~ dizaines de min par chaine, 2 horloges; GPU non requis;
+aucun re-run des dossiers passes.
