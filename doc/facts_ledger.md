@@ -2025,7 +2025,8 @@ Z3 (45 tortures zeta libres, decomposition propre a 8.9e-16) :
 AUCUN croisement dans la fenetre - le zeta libre detruit le
 reseau de mots comme V396-G1 ; Z7 (lien tordu zeta.TL, etage nu,
 propre a 4.4e-16) : croisement au rung 3, deficit 3.7e-4, gate
-9.6e-1 ; Z1/Z2/Z6/Z4/Z5 : les decompositions biorthogonales des
+9.6e-1 - G-ERRATUM (V402) : lecture fantome d'un habillage
+spectral indefini sur le TL tordu, voir entree V402 ; Z1/Z2/Z6/Z4/Z5 : les decompositions biorthogonales des
 tordus degeneres ECHOUENT (gardes 8.5e-1..1.2e13) - lectures
 enregistrees XX, declarees non mesurables par la machinerie du
 jour, sans maquillage. La meilleure gate du reste est celle de
