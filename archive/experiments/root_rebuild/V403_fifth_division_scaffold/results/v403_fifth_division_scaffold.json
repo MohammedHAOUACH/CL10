@@ -1,0 +1,90 @@
+{
+ "id": "V403_fifth_division_scaffold",
+ "tier": 1,
+ "property": "V394's missing input constructed and named: the fifth-division presentation A(5) on module 160 = 5 x 32, 55 named generators, structure constants carrying zeta5 = e^{2 i pi/5} of themselves; minimality witnessed (module 32 = 2^5 cannot carry it)",
+ "status": "SCAFFOLD-BROKEN",
+ "pass": false,
+ "data": {
+  "presentation": {
+   "module": "160 = 5 x 32 (Weyl factor first)",
+   "generators": "45 planes (x) I5; Z_k = Z (x) C_k (k=0..4, certified Cartan); X_k = S (x) C_k; zeta5 = e^{2 i pi/5}",
+   "dials": "none - every object is certified data or the canonical irreducible 5-dim Weyl system (unique up to equivalence)"
+  },
+  "leaf_reference_Z8_deficit": 0.9898678167367347,
+  "adjoint_table": {
+   "closure_defect_max": 1.0000000000000007,
+   "antisym_defect_max": 3.861916815434377e-16,
+   "basis_rank": 55,
+   "note": "the span of the 55 named generators is not closed under products (products C_kC_l (x) ZS leave it) - defect RECORDED per V399 convention; the ladder protocol uses the projected adjoint action"
+  },
+  "weyl_commutators": [
+   [
+    0,
+    "zeta5^1*+1"
+   ],
+   [
+    1,
+    "zeta5^1*+1"
+   ],
+   [
+    2,
+    "zeta5^1*+1"
+   ],
+   [
+    3,
+    "zeta5^1*+1"
+   ],
+   [
+    4,
+    "zeta5^1*+1"
+   ]
+  ],
+  "cartan_spectra_32": [
+   "C_0: |eig| = 1.0000, types pm1",
+   "C_1: |eig| = 1.0000, types pm1",
+   "C_2: |eig| = 1.0000, types pm1",
+   "C_3: |eig| = 1.0000, types pm1",
+   "C_4: |eig| = 1.0000, types pm1",
+   "conjugation-invariant spectra, disjoint from their zeta5-multiples: no Omega with Omega C Omega^-1 = zeta5 C exists on module 32 = 2^5 - the lift to a module with a 5-factor is FORCED"
+  ],
+  "content_note": "weights on 160 = the certified 32 weights, each with multiplicity 5: the distinct content (16+16 pattern of the certified cell) is unchanged - the price of the fifth factor is multiplicity, flagged openly for V405 content audits"
+ },
+ "checks": [
+  {
+   "name": "T0a: certified control on 160 - dressing == certified V209 dressing to 7.8e-01 (<=1e-10); off-block 0.0e+00",
+   "pass": false
+  },
+  {
+   "name": "T0b: control blocks are the certified TL (ident copies) to 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "T0c: the certified leaf deficit is referenced from the V402 artifact (cross 208, deficit 0.9898678167367347)",
+   "pass": true
+  },
+  {
+   "name": "G1a: basis rank 55 (independent named generators)",
+   "pass": true
+  },
+  {
+   "name": "G1b: antisymmetry of the projected table <= 1e-12 (3.9e-16)",
+   "pass": true
+  },
+  {
+   "name": "G2: all five Weyl commutators X_k Z_k X_k^-1 Z_k^-1 = +-zeta5^{q_k} I exactly (worst dev 1.2e-16; ratios [1])",
+   "pass": true
+  },
+  {
+   "name": "G3: Burnside rank of the Weyl system = 25 (got 25)",
+   "pass": true
+  },
+  {
+   "name": "G4: for all five certified C_k, spectrum(C_k) \u2229 zeta5\u00b7spectrum(C_k) = empty (witness of non-existence on 32: violations [0, 0, 0, 0, 0])",
+   "pass": true
+  },
+  {
+   "name": "G5: Cartan spectra on 160 = certified spectra x5 (distinct multisets UNCHANGED; multiplicity recorded as data, not hidden)",
+   "pass": true
+  }
+ ]
+}

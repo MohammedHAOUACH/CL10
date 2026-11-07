@@ -4611,3 +4611,22 @@ spectre(C_k) = vide - verifie par machine a 1e-9 pour les cinq
 (les deux formes {+-1} et {+-i} satisfont ce temoin). Aucune
 gate n'est relachee; le defaut de cloture G1c (=1.000) etait
 enregistre, pas cacha.
+
+AVENANT V404 (2026-11-07, consomme AVANT run): la tricherie de
+gradation annoncee au booking (quantite conservee z - deg(a),
+5 blocs de 1760) est FAUSSE pour la famille complete: le sift
+X_k (degne -1) ne decale pas l'indice z (S est diagonale) - la
+quantite n'est conservee que pour la famille des 45 plans
+(le controle), et c'est exactement l'irreductibilite du systeme
+de Weyl qui parle: le cinquieme ne se laisse pas block-diagonaliser.
+Conserve et garde: le blocage reste VALIDE pour le controle certifie
+(T0-C1a, cinq expm de 1440). Pour la mesure A(5): l'habillage
+exact slice(exp(i g TL55))/55 est obtenu par KRYLOV PARALLELE:
+les 8800 colonnes de l'exponentielle reparties par indice
+adjoint sur 12 coeurs (expm_multiply sans matrice dense - la RAM
+libre de l'hote ne permettrait pas un expm dense de 8800, consigne
+en note machine), extraction des blocs diagonaux adjoints,
+D = somme / 55 - MEME objet mathematique que booke, machinerie
+remplacee avant run, portes inchangees (1e-9 / NEAR 5e-4).
+Garde de coherence supplementaire enregistree: action de D sur
+des vecteurs random via Krylov direct vs matrice extraite <= 1e-10.
