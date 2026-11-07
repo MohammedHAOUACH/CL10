@@ -1913,3 +1913,58 @@ soit de nouveaux ingredients au-dela de la couche certifiee.
 Fold 2026-11-07 (V397) : 310 verdicts JSON sur disque (306 PASS +
 4 FAILED rouges inchanges) ; compteurs README alignes (310/307) ;
 table root_rebuild completee de la ligne V397 ; papier inchange.
+
+**Sixieme vague (V398, booking 2026-11-07) - la PORTE 1 menée à
+son terme : recensement des presentations au cinquieme mot.**
+V398 WORD-CLASS-MAP : la totalite des presentations nommables ce
+jour sur le module 32 certifie a ete CONSTRUITE et JUGEE en un
+run, candidats figes AVANT mesure, la cible (COEF/deficit)
+jamais dans une construction - seulement dans le jugement. 13
+candidates : les 8 squelettes nommes (S45 des 45 plans certifies,
+S55 extensions mixtes completes, S_mix10/4/6 sous-jeux nommes,
+S_Cl6/Cl4/sous-algebres de Clifford nommees, S_cart pur Cartan) +
+5 mots d'etage canoniques (W1 reverse, W2 parite-paires, W3 double
+etage, W4 55-reverse, W5 ordre-Cartan). Machinerie : squelette
+exact reconstruit par candidat (constantes de structure V79,
+spectal demi-entier derive, blocs de Lagrange entiers + identite
+exacte en Fractions : 0/1024 mauvais partout), ladder mp dps50
+aux deux horloges (pi/4@1e-8 et 1/5), n <= 400, proxy float64
+re-echelle (ancre S45 a 3.2e-13 ; casse sur S55 - garde XX
+enregistree, la gate est mp). T0 : S45 reproduit la feuille V209
+a 1.1e-16.
+ERRATUM CERTIFIE (G-ERRATUM, ecart 0.0e+00) :
+V79.adjoint_link_operators est code range(45) ; le zip(T55, L45)
+de V396 tronquait silencieusement la somme de liens adjoints aux
+45 plans certifies. La lecture publiee V396 (52 /
+0.9745220822851567) est la valeur EXACTE de cet operateur nomme
+« 45-liens tronques dans l'adjoint de 55 », reproduite mot pour
+mot par le squelette S55cl de V398 ; la lecture Cl11 a 55 liens
+COMPLETS est 56 / 0.9098738297317309 (gate 5.40e-2). Le verdict
+CL11-NO-CONTACT survit aux deux lectures (loin de 1e-9) ;
+l'artefact V396 reste tel quel, l'erratum est porte ici et au
+tableau.
+PAYSAGE (deficit au premier croisement pi/4, gate vs
+0.9638787569864106) : W3 0.989867814@208 (2.599e-2), W1
+0.989867816@208, S45 0.989867817@208, S55/W5 0.909873830@56, W4
+0.909873830@56, S_Cl6 0.5739@4, S_Cl4 0.5201@7, W2 1.10e-5@7 ;
+S_mix10/4/6 et S_cart : AUCUN croisement (f projetes nuls,
+defaut de cloture de Lie 2.0 enregistres pour les mixes - algebres
+de mots a lien projete, l'echelle est triviale). La meilleure
+gate du recensement entier est 2.599e-2 = l'ecart certifie
+lui-meme : aucune presentation nommable aujourd'hui ne fournit
+mu - jugement complet, pas un null de plus.
+DONNEE STRUCTURELLE NEUVE (carte, pas revendication) : l'axe des
+extensions mixtes à liens complets ENCADRE la cible - deficit
+0.9898678 avec 0 plan mixte, 0.9098738 avec 10, pente
+-8.0e-3/plan mixte, interpolation ~3.25 plans mixtes. Autrement
+dit la fenetre de fourniture n'exige PAS plus de 10 plans mixtes
+: elle est hors de portee des seuls mixes (echelle triviale) mais
+ENCADREE par 45+10 liens complets ; les extensions nommees
+intermediaires 45+m (m = 1..9, liens complets, non testees par
+V398 dont la liste bookee ne contenait que 0 et 10) sont la suite
+logique bookee - si une candidate y passe la gate 1e-9, batterie
+V399 de confirmation AVANT toute revendication, papier inchange.
+Fold 2026-11-07 (V398) : 311 verdicts JSON sur disque (307 PASS +
+4 FAILED rouges inchanges) ; compteurs README alignes (311/308) ;
+table root_rebuild completee (ligne V398 + erratum porte sur la
+ligne V396) ; papier inchange ; aucun re-run des dossiers passes.
