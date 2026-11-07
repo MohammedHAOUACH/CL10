@@ -4293,3 +4293,62 @@ Contingence: recolte web en session AVANT run (valeurs epinglees
 avec date+URL dans l'artefat; le script rejuge OFFLINE contre
 l'epingle, reproductible hors reseau); papier inchange; aucun
 cadran - le dossier juge, n'ajuste pas; hote pur, secondes.
+
+## V398_fifth_word_presentation_census - BOOKING (2026-11-07, run
+following; tier 1; category root_rebuild; suite 301).
+Property: mener la PORTE 1 a son terme. V397 a nomme la seule
+voie ouverte pour le coefficient hierarchique: une PRESENTATION
+(generateurs + relations) d'algebre de mots PORTANT e^{i/5} dans
+ses constantes - non enumerable par nature, mais jugeable en un
+run (theoreme V394). Ce dossier construit et juge la TOTALITE des
+presentations nommables ce jour sur le module 32 certifie: chaque
+jeu de plans canonique (sous-algebres de Clifford, extensions
+mixtes Cl11 par sous-jeux nommes, orientation, mots d'etage
+canoniques) est une candidate de fourniture: son ladder EXACT
+(protocole V209/V392/V396 verbatim; squelette RECONSTRUIT par
+jeu: constantes de structure projetees (protocole V79), TL,
+spectre DERIVE, blocs de Lagrange entiers + identite exacte en
+Fractions) doit lire le deficit 0.9638787569864106 a 1e-9 au
+premier croisement. DISCIPLINE: candidats et listes figes AVANT
+toute mesure; AUCUNE occurrence de COEF, du deficit-cible ou
+d'une fonction de la cible dans la construction des candidats
+(inventaire des intrants enregistre: gammas certifies, W,
+h_11 = iW, horloges publiques pi/4 et 1/5 uniquement); la cible
+n'intervient que dans le JUGEMENT.
+Liste bookee (13 candidates): S45 = 45 plans certifies (T0:
+feuille V209, croisement 208, deficit a 1e-9); S55 = Cl11 complet
+(T0b: feuille V396, 52/0.9745220822851567 a 1e-9); S_mix10 =
+mixtes T_a11 seuls (jeu non ferme: defaut de cloture de Lie
+ENREGISTRE - algebre de MOTS, lien projete); S_mix4 = mixtes
+j in {6,7,8,9}; S_mix6 = mixtes j in {0..5}; S_Cl6 = 15 plans de
+Cl(6,0) {h0..h5}; S_Cl4 = 6 plans de Cl(4,0) {h0..h3}; S_cart =
+5 plans de Cartan; W1 = mot 45 inverse; W2 = plans pairs puis
+impairs; W3 = etage double (les 45 deux fois); W4 = mot 55
+inverse; W5 = mot 55 par lignes de Cartan. W1-W5 heritent du
+squelette (S45 ou S55) - seul le mot d'etage change.
+Machine, deux etapes: (1) hote (secondes): par squelette, gardes
+antisymetrie <= 1e-9, TL hermitien, spectre demi-entier <= 1e-6,
+identite de Lagrange EXACTE 0/1024 en Fractions; proxy float64
+des chaines (angles float "pi/4+1e-8" et 0.2, n <= 400, fenetre
+[2,400]) pour classer et enregistrer; (2) mp dps 50: les 13
+candidates, aux DEUX horloges bookees ("mp.pi/4 + mp.mpf('1e-8')"
+puis "0.2"), nmax 400: premier croisement, deficit, lecture 3
+d^10, rung-10. G1 enregistre par candidate (fermeture du pas sur
+reseau pi*p/q, q <= 24, k <= 64 + distance au cinquieme; la
+NON-fermeture au cinquieme est le datum attendu, pas un defaut).
+GATE: |deficit(S) - 0.9638787569864106| <= 1e-9 au premier
+croisement de l'horloge pi/4; NEAR <= 5e-4.
+Decisions: WORD-CLASS-SUPPLIES-MU (une candidate passe: batterie
+V399-CONFIRMATION obligatoires AVANT toute revendication - dps 60,
+re-lecture au cinquieme, regles de parite, census contenu du
+squelette, cone du porteur; papier inchange) / WORD-CLASS-NEAR
+(candidate <= 5e-4 nommee + batterie bookee) / WORD-CLASS-MAP
+(aucune: paysage complet enregistre - deficit par candidate,
+pente de l'axe mixte avec extrapolation de la cible, defauts de
+cloture, fermetures - le theoreme de structure candidat:
+l'axe mixte borne a 10 plans sature avant la cible) /
+PRESENTATION-GUARD-FAIL (T0/T0b echouent - derive de machinerie,
+void honnete).
+Contingence: mp dps50 CPU ~1-2 h (13 candidates x 2 horloges,
+n <= 400); 32-dim, GPU non requis; aucun re-run des dossiers
+passe; papier inchange.
