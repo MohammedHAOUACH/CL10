@@ -4352,3 +4352,69 @@ void honnete).
 Contingence: mp dps50 CPU ~1-2 h (13 candidates x 2 horloges,
 n <= 400); 32-dim, GPU non requis; aucun re-run des dossiers
 passe; papier inchange.
+
+## V399_mixed_extension_window - BOOKING (2026-11-07, run
+following; tier 1; category root_rebuild; suite 301).
+Property: V398 a enregistre la donnee structurelle: a liens
+complets le deficit glisse de 0.9898678 (0 plan mixte, S45) a
+0.909873830 (10 mixtes, S55) - la cible 0.9638787569864106 est
+ENCADREE, interpolation ~3,25 plans mixtes. Question: les
+extensions nommees intermediaires 45+m (m = 1..9, prefixe MIX
+canonique, liens complets) passent-elles la gate de fourniture
+1e-9? Machine: machinerie V398 recopiee (squelette parametre
+generique: constantes de structure V79 exactes, liens adjoints
+range(n), spectre demi-entier derive, identite de Lagrange exacte
+en Fractions 0/1024, ladder mp dps50 aux deux horloges, fenetre
+de croisement [2,400], proxy float64 re-echelle pour le paysage).
+10 candidates figees MAINTENANT: C45m1..C45m9 (etage T45 puis
+MIX[0:m], liens COMPLETS sur les 45+m plans) + C21 temoin ferme
+(15 plans Cl6 + MIX[0:6] - la seule sous-extension nommee fermee,
+defaut attendu 0). Defaut de cloture de Lie enregistre par
+candidate: pour m < 10 les extensions 45+prefixe ne sont PAS
+fermees ([T_ab, h_c W] sort du prefixe) - algebres de mots a
+lien projete (protocole V398 assume, defaut consigne, pas masque).
+T0: S45 reproduit la feuille V209 a 1e-9 ET S55 reproduit la
+feuille liens-complets publiee par V398 (56 / 0.9098738297317309,
+LUE de l'artefact) a 1e-9.
+GATE par candidate: |deficit - 0.9638787569864106| <= 1e-9 au
+premier croisement pi/4 (NEAR <= 5e-4).
+Decisions: MIXED-WINDOW-HIT (au moins une candidate passe - alors
+batterie V400 OBLIGATOIRE avant toute revendication, papier
+inchange) / MIXED-WINDOW-NEAR (<= 5e-4: nommee, enregistree) /
+MIXED-WINDOW-MAP (paysage deficit vs m enregistre avec pente et
+interpolation mesurees; encadrement confirme mais aucun passage)
+/ PRESENTATION-GUARD-FAIL (T0).
+Contingence: CPU mp (GPU non requis: 32-dim arithmetique
+arbitraire, le GPU n'apporte rien - mesure V398); ~10 candidates
+x 2 horloges x ~300 s ~ 1 h 30; zero re-run des dossiers passes.
+
+## V400_confirmation_battery - BOOKING (2026-11-07, run
+CONDITIONNEL: execute seulement si V399 emet MIXED-WINDOW-HIT;
+tier 1; category root_rebuild; suite 301).
+Property: batterie complete sur toute candidate V399 passee la
+gate 1e-9, avant la moindre revendication. Sept items, aucun
+reglage:
+B1 precision: re-run de la chaine dpi 30, 50, 80 - deficit
+identique a 1e-12 (l'arithmetique exacte doit rendre 0 d'ecart).
+B2 regularization: g = pi/4 + {1e-6,1e-7,1e-8,1e-9,1e-10} (5
+valeurs): deficit stable a 1e-9 pres (protocole V209).
+B3 arithmetique des barreaux: lectures ladder aux rung 3 et 17
+enregistrees; regle de parite des rungs (projection de Cartan
+nulle, V209) reproduite sur le squelette de la candidate aux
+rungs 6, 10, 14 en arithmetique exacte.
+B4 contenu: multiset des 32 poids sous les liens de Cartan de la
+candidate = poids certifies + miroir (critere V385, egalite de
+multisets a 1e-9).
+B5 gardes exactes rejouees: involutions T^2 = +I (0.0),
+unitarite (<= 1e-12), antisymetrie 0.0, Lagrange exact 0/1024,
+defaut de cloture enregistre.
+B6 voie indépendante: proxy float64 re-echelle (V398) d'accord a
+1e-3 quand il est valide (cas unitaire), sinon dps 80 comme
+arbitre.
+B7 audit sans-COEF: scan textuel de la section de construction
+(tokens COEF / 0.9638 / 2.0765 / DEF interdit hors jugement).
+Decisions: SUPPLIER-CANDIDATE-CONFIRMEE (tout passe - le papier
+ne bouge que sur decision separee de l'utilisateur, consigne
+explicite ici) / BATTERY-BREAK:<item> (garde echouee: candidate
+degradee, aucune revendication possible).
+Contingence: seulement sur HIT; ~10-15 min par candidate; CPU.
