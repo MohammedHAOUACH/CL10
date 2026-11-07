@@ -2008,3 +2008,47 @@ Fold 2026-11-07 (V399) : 312 verdicts JSON sur disque (308 PASS
 (312/309) ; table root_rebuild completee de la ligne V399 ;
 papier inchange ; V400 reste bookee-sans-run (aucun dossier
 ajoute pour elle).
+
+**Huitieme vague (V401, booking 2026-11-07) - la PORTE 3 tentee
+en construction : porter e^{i/5} DANS les constantes.**
+V401 CYCLO-MAP : le theoreme V394 pris au mot - presentations
+obtenues des generateurs certifies par TORTURE canonique zeta5
+(exposants entiers lus des donnees certifiees Cartan/indices,
+jamais de phase libre, jamais la cible). Machinerie nouvelle
+VALIDEE avant jugement : le form projecteur-premier (projecteurs
+spectraux construits sur l'espace entier puis tranchees /DL)
+reproduit l'habillage EXACT certifie de V209 a 4.7e-16 - la voie
+expm directe etait un piege (tranches x produits ne commutent
+pas), consigne ; T0 (Z8 = zeta^0) feuille V209 a 1.1e-11 ;
+replay dps-80 a 1e-12. RESULTAT : aucune tortue ne fournit.
+Z3 (45 tortures zeta libres, decomposition propre a 8.9e-16) :
+AUCUN croisement dans la fenetre - le zeta libre detruit le
+reseau de mots comme V396-G1 ; Z7 (lien tordu zeta.TL, etage nu,
+propre a 4.4e-16) : croisement au rung 3, deficit 3.7e-4, gate
+9.6e-1 ; Z1/Z2/Z6/Z4/Z5 : les decompositions biorthogonales des
+tordus degeneres ECHOUENT (gardes 8.5e-1..1.2e13) - lectures
+enregistrees XX, declarees non mesurables par la machinerie du
+jour, sans maquillage. La meilleure gate du reste est celle de
+l'ancre elle-meme (2.599e-2). Porte 3 fermee sur les tortures
+nommables du module 32.
+VERIFICATION INTERNET DE LA CIBLE (2026-11-07, demande explicite
+de l'utilisateur ; tolerance admise : imperfection float64/dps
+<1e-12 negligeable vs la gate 1e-9) : COEF n'est pas un input
+independant - c'est (v/M_Pl)/(1/16pi)^10 (config/derive). Sources
+primaires CODATA-2022 (NIST) : G_F = 1.1663787(6)e-5 GeV^-2 ->
+v = 246.21965 GeV ; M_Pl c^2 = 1.220890(14)e19 GeV ; COEF Monde =
+2.07656117 vs epingle 2.07656411 : derive 1.4e-6 = exactement
+l'arrondi 5 chiffres de v = 246.22 dans le config ; incertitude
+MONDIALE de la cible = 1.1e-5 (dominee par la mesure de G, donc
+par M_Pl) - trois ordres au-dessus de la derive, dix au-dessus
+de l'arithmetique. La cible ne bouge pas au niveau ou l'on juge
+(1e-9) ; aucune mise a jour des valeurs epinglees n'est
+justifiee, consignation seule.
+Fold 2026-11-07 (V401) : 313 verdicts JSON sur disque (309 PASS
++ 4 FAILED rouges inchanges) ; compteurs README alignes
+(313/310) ; table root_rebuild completee de la ligne V401 ;
+papier inchange. Bilan de la chasse a mu (V390..V401) : une
+fourniture a 1e-9 exigerait une algebre dont les constantes
+portent e^{i/5} SANS etre une torture nommable du module 32 -
+le missing input de V394 reste non realise, et chaque porte
+nommable fermee est desormais une borne, pas un null de plus.
