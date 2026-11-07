@@ -1,0 +1,393 @@
+{
+ "id": "V399_mixed_extension_window",
+ "tier": 1,
+ "property": "the bracket recorded by V398 tested by MEASUREMENT: named 45+m mixed extensions (full links, m=1..9) + the closed C21 control, exact two-clock ladders, the 1e-9 supply gate; the target never enters a construction",
+ "status": "MIXED-WINDOW-MAP (best S45 gate 2.599e-02)",
+ "pass": true,
+ "data": {
+  "construction_inputs": [
+   "the 10 certified gammas, W, h_11 = i W, the public clocks; the target COEF/deficit appears ONLY in the judgment (gate)"
+  ],
+  "proxy": {
+   "S45": {
+    "cross_pi4": 208,
+    "deficit_pi4": 0.9898678167365459,
+    "gate": 0.025989059750135324
+   },
+   "S55": {
+    "cross_pi4": 1,
+    "deficit_pi4": 8.525490511908749e-08,
+    "gate": 0.9638786717315054
+   },
+   "C45m1": {
+    "cross_pi4": 108,
+    "deficit_pi4": 0.9241602135988246,
+    "gate": 0.03971854338758596
+   },
+   "C45m2": {
+    "cross_pi4": 64,
+    "deficit_pi4": 0.6272434574282864,
+    "gate": 0.3366352995581242
+   },
+   "C45m3": {
+    "cross_pi4": 52,
+    "deficit_pi4": 0.792154420441077,
+    "gate": 0.1717243365453336
+   },
+   "C45m4": {
+    "cross_pi4": 6,
+    "deficit_pi4": 0.0001153024390016149,
+    "gate": 0.963763454547409
+   },
+   "C45m5": {
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null
+   },
+   "C45m6": {
+    "cross_pi4": 1,
+    "deficit_pi4": 1.354087033779881e-06,
+    "gate": 0.9638774028993767
+   },
+   "C45m7": {
+    "cross_pi4": 16,
+    "deficit_pi4": 0.21697653169529624,
+    "gate": 0.7469022252911144
+   },
+   "C45m8": {
+    "cross_pi4": 40,
+    "deficit_pi4": 0.7780446547036765,
+    "gate": 0.18583410228273411
+   },
+   "C45m9": {
+    "cross_pi4": 1,
+    "deficit_pi4": 5.989462698674377e-08,
+    "gate": 0.9638786970917835
+   },
+   "C21": {
+    "cross_pi4": 8,
+    "deficit_pi4": 0.21369123144437357,
+    "gate": 0.7501875255420369
+   }
+  },
+  "results": {
+   "S45": {
+    "exact_pair_dev": 0.0,
+    "defect": 0.0,
+    "cross_pi4": 208,
+    "deficit_pi4": 0.9898678167368704,
+    "gate": 0.025989059750459842,
+    "cross_fifth": 10,
+    "deficit_rung10": 0.9644132015482024
+   },
+   "S55": {
+    "exact_pair_dev": 0.0,
+    "defect": 0.0,
+    "cross_pi4": 56,
+    "deficit_pi4": 0.9098738297317309,
+    "gate": 0.05400492725467965,
+    "cross_fifth": 10,
+    "deficit_rung10": 0.6348593846128362
+   },
+   "C45m1": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": 108,
+    "deficit_pi4": 0.9241602136025426,
+    "gate": 0.03971854338386793,
+    "cross_fifth": 12,
+    "deficit_rung10": 2.716412017147459
+   },
+   "C45m2": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": 64,
+    "deficit_pi4": 0.6272434574283443,
+    "gate": 0.33663529955806626,
+    "cross_fifth": 14,
+    "deficit_rung10": 10.985190948279925
+   },
+   "C45m3": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": 52,
+    "deficit_pi4": 0.7921544204411394,
+    "gate": 0.1717243365452712,
+    "cross_fifth": 13,
+    "deficit_rung10": 39.953018598896264
+   },
+   "C45m4": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": 6,
+    "deficit_pi4": 0.00011530243852133154,
+    "gate": 0.9637634545478893,
+    "cross_fifth": 3,
+    "deficit_rung10": 304.16525172476497
+   },
+   "C45m5": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null,
+    "cross_fifth": 5,
+    "deficit_rung10": 251.71521047428863
+   },
+   "C45m6": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": 3,
+    "deficit_pi4": 6.496872518173786e-07,
+    "gate": 0.9638781072991588,
+    "cross_fifth": 5,
+    "deficit_rung10": 74.6717836535119
+   },
+   "C45m7": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": 16,
+    "deficit_pi4": 0.2169765317039745,
+    "gate": 0.7469022252824361,
+    "cross_fifth": 5,
+    "deficit_rung10": 16.42802496329262
+   },
+   "C45m8": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": 40,
+    "deficit_pi4": 0.7780446547037378,
+    "gate": 0.18583410228267272,
+    "cross_fifth": 5,
+    "deficit_rung10": 36.871347428164405
+   },
+   "C45m9": {
+    "exact_pair_dev": 0.0,
+    "defect": 2.0,
+    "cross_pi4": 24,
+    "deficit_pi4": 0.5758896032991868,
+    "gate": 0.38798915368722375,
+    "cross_fifth": 13,
+    "deficit_rung10": 2.4602774899608
+   },
+   "C21": {
+    "exact_pair_dev": 0.0,
+    "defect": 0.0,
+    "cross_pi4": 8,
+    "deficit_pi4": 0.21369123143800808,
+    "gate": 0.7501875255484025,
+    "cross_fifth": 9,
+    "deficit_rung10": 1.554882249136296
+   }
+  },
+  "window": {
+   "endpoints": [
+    [
+     0,
+     0.9898678167368704
+    ],
+    [
+     10,
+     0.9098738297317309
+    ]
+   ],
+   "intermediate": [
+    [
+     1,
+     0.9241602136025426
+    ],
+    [
+     2,
+     0.6272434574283443
+    ],
+    [
+     3,
+     0.7921544204411394
+    ],
+    [
+     4,
+     0.00011530243852133154
+    ],
+    [
+     5,
+     null
+    ],
+    [
+     6,
+     6.496872518173786e-07
+    ],
+    [
+     7,
+     0.2169765317039745
+    ],
+    [
+     8,
+     0.7780446547037378
+    ],
+    [
+     9,
+     0.5758896032991868
+    ]
+   ],
+   "c21": {
+    "deficit": 0.21369123143800808,
+    "cross": 8,
+    "gate": 0.7501875255484025
+   },
+   "slope_per_mixed_plane_measured": -0.007999398700513949,
+   "interpolated_m_for_target": 3.2488766622908902
+  },
+  "best": {
+   "tag": "S45",
+   "gate": 0.025989059750459842
+  },
+  "landscape_sorted": [
+   {
+    "tag": "S45",
+    "deficit": 0.9898678167368704,
+    "gate": 0.025989059750459842,
+    "cross": 208,
+    "rung10": 0.9644132015482024,
+    "defect": 0.0
+   },
+   {
+    "tag": "C45m1",
+    "deficit": 0.9241602136025426,
+    "gate": 0.03971854338386793,
+    "cross": 108,
+    "rung10": 2.716412017147459,
+    "defect": 2.0
+   },
+   {
+    "tag": "S55",
+    "deficit": 0.9098738297317309,
+    "gate": 0.05400492725467965,
+    "cross": 56,
+    "rung10": 0.6348593846128362,
+    "defect": 0.0
+   },
+   {
+    "tag": "C45m3",
+    "deficit": 0.7921544204411394,
+    "gate": 0.1717243365452712,
+    "cross": 52,
+    "rung10": 39.953018598896264,
+    "defect": 2.0
+   },
+   {
+    "tag": "C45m8",
+    "deficit": 0.7780446547037378,
+    "gate": 0.18583410228267272,
+    "cross": 40,
+    "rung10": 36.871347428164405,
+    "defect": 2.0
+   },
+   {
+    "tag": "C45m2",
+    "deficit": 0.6272434574283443,
+    "gate": 0.33663529955806626,
+    "cross": 64,
+    "rung10": 10.985190948279925,
+    "defect": 2.0
+   },
+   {
+    "tag": "C45m9",
+    "deficit": 0.5758896032991868,
+    "gate": 0.38798915368722375,
+    "cross": 24,
+    "rung10": 2.4602774899608,
+    "defect": 2.0
+   },
+   {
+    "tag": "C45m7",
+    "deficit": 0.2169765317039745,
+    "gate": 0.7469022252824361,
+    "cross": 16,
+    "rung10": 16.42802496329262,
+    "defect": 2.0
+   },
+   {
+    "tag": "C21",
+    "deficit": 0.21369123143800808,
+    "gate": 0.7501875255484025,
+    "cross": 8,
+    "rung10": 1.554882249136296,
+    "defect": 0.0
+   },
+   {
+    "tag": "C45m4",
+    "deficit": 0.00011530243852133154,
+    "gate": 0.9637634545478893,
+    "cross": 6,
+    "rung10": 304.16525172476497,
+    "defect": 2.0
+   },
+   {
+    "tag": "C45m6",
+    "deficit": 6.496872518173786e-07,
+    "gate": 0.9638781072991588,
+    "cross": 3,
+    "rung10": 74.6717836535119,
+    "defect": 2.0
+   }
+  ]
+ },
+ "checks": [
+  {
+   "name": "skeleton S45: antisym 0.0e+00, Lie-defect 0.0e+00, TL herm 0.0e+00, half-int 1.1e-13 (eigs [-64, -24, 8]), EXACT Lagrange 0/1024 bad",
+   "pass": true
+  },
+  {
+   "name": "skeleton S55: antisym 0.0e+00, Lie-defect 0.0e+00, TL herm 0.0e+00, half-int 1.6e-13 (eigs [-72, -28, 8]), EXACT Lagrange 0/1024 bad",
+   "pass": true
+  },
+  {
+   "name": "skeleton C45m1: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 8.5e-14 (eigs [-64, -24, 0, 8]), EXACT Lagrange 0/1024 bad",
+   "pass": true
+  },
+  {
+   "name": "skeleton C45m2: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 2.4e-01 (eigs [-64, -24, -5, 4, 8, 10]), EXACT Lagrange 0/1024 bad",
+   "pass": false
+  },
+  {
+   "name": "skeleton C45m3: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 1.8e-01 (eigs [-64, -25, -24, -9, 2, 8, 10]), EXACT Lagrange 0/1024 bad",
+   "pass": false
+  },
+  {
+   "name": "skeleton C45m4: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 1.8e-01 (eigs [-64, -27, -24, -11, 1, 8, 10, 11]), EXACT Lagrange 0/1024 bad",
+   "pass": false
+  },
+  {
+   "name": "skeleton C45m5: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 2.3e-01 (eigs [-65, -29, -25, -24, -12, 1, 8, 10, 12]), EXACT Lagrange 0/1024 bad",
+   "pass": false
+  },
+  {
+   "name": "skeleton C45m6: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 1.5e-01 (eigs [-65, -31, -25, -24, -13, 1, 8, 9, 12]), EXACT Lagrange 0/1024 bad",
+   "pass": false
+  },
+  {
+   "name": "skeleton C45m7: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 2.2e-01 (eigs [-66, -32, -26, -24, -14, 1, 8, 9, 12]), EXACT Lagrange 0/1024 bad",
+   "pass": false
+  },
+  {
+   "name": "skeleton C45m8: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 2.1e-01 (eigs [-68, -33, -26, -24, -16, 2, 8, 12]), EXACT Lagrange 0/1024 bad",
+   "pass": false
+  },
+  {
+   "name": "skeleton C45m9: antisym 0.0e+00, Lie-defect 2.0e+00, TL herm 0.0e+00, half-int 1.9e-01 (eigs [-70, -32, -27, -18, 4, 8, 11]), EXACT Lagrange 0/1024 bad",
+   "pass": false
+  },
+  {
+   "name": "skeleton C21: antisym 0.0e+00, Lie-defect 0.0e+00, TL herm 0.0e+00, half-int 6.4e-14 (eigs [-40, -12, 8]), EXACT Lagrange 0/1024 bad",
+   "pass": true
+  },
+  {
+   "name": "T0a: S45 reproduces the V209 leaf (cross 208, |d| 1.1e-16 <= 1e-9)",
+   "pass": true
+  },
+  {
+   "name": "T0b: S55 reproduces the V398 full-links leaf (cross 56, |d| 0.0e+00 <= 1e-9)",
+   "pass": true
+  }
+ ]
+}
