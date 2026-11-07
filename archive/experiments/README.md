@@ -1,15 +1,15 @@
 # The verification program
 
-313 experiments (the 310 of the publication line-up — the founding suites,
+314 experiments (the 311 of the publication line-up - the founding suites,
 the root-rebuild and elected-theory arc, the tribunal and carrier arcs, the
-cubond arc (V383–V388: exact Clifford bond engine, certified ladder
+cubond arc (V383-V388: exact Clifford bond engine, certified ladder
 functional, content census, chiral ledger, doubler masses, Standard-Model
-pattern test), the mu-supply programme (V389–V401: quasicrystal-module
+pattern test), the mu-supply programme (V389-V402: quasicrystal-module
 census, dressed-class rigidity, sensitivity census, exact two-contact
 theorem, Wilson-cubond composite, new-algebra target tribunal, two-channel
 exact combinations, Cl(11,0) presentation tribunal, real-world contact
 sheet, fifth-word presentation census, mixed-extension window, cyclotomic
-presentation workshop), the four
+presentation workshop, degenerate-twist remeasurement), the four
 `beyond_step` lattice-sum
 measurements — plus the
 3 exploration experiments of `alt_step`: V191, V192, V201; retired
@@ -20,7 +20,7 @@ every input it uses, and writes a JSON verdict to `<experiment>/results/`:
 `pass`, `status`, and the tier of the claim it tests - `0` the root, `1` the
 object and its kinematics, `2` the dynamics, `3` the anomaly-free matter and
 the couplings, `4` exploration, `5` the falsifiers, `6` the provenance and
-**83 of the 310 publication experiments still write the older
+**83 of the 311 publication experiments still write the older
 verdict (`pass`, `status`, `data`) with no `tier`, `property` or `wall_time`.**
 They count in PASS/FAILED but sit outside the tier accounting, and the runner
 prints that denominator on the hard-tier line instead of hiding it.  `python3
@@ -497,6 +497,7 @@ the claim asserts, not when a script merely mentions the word.
 | `V398_fifth_word_presentation_census` | **WORD-CLASS-MAP** (tier 1, la PORTE 1 de V397 menée à son terme : TOUTES les présentations nommables ce jour sur le module 32, construites et jugées, candidats figés AVANT mesure, la cible jamais dans une construction) : 13 candidates (S45 T0 à $1.1\times10^{-16}$, S55 liens complets, S_mix10/4/6 (défaut de clôture de Lie $2.0$, $f$ projeté nul → sans croisement), S_Cl6 $0.574@4$, S_Cl4 $0.520@7$, S_cart trivial, mots d'étage W1–W5), squelettes exacts reconstruits (Lagrange exact $0/1024$ partout), ladder mp dps50 deux horloges $n\le400$. G-ERRATUM à $0.0$e+00 : la feuille V396 reproduite par l'opérateur tronqué nommé (cf. ligne V396). Meilleure gate $2.599\times10^{-2}$ = l'écart certifié lui-même. **L'AXE MIXTE encadre la cible** : déficit $0.9898678$ à 0 plan mixte, $0.9098738$ à 10 (liens complets), pente $-8.0\times10^{-3}$/mixte → interpolation $\sim 3.25$ plans mixtes : la fenêtre de fourniture est ATTEIGNABLE dans les extensions nommées 45+$m$, $m\le10$ — carte enregistrée, aucune revendication ; la suite logique est une batterie d'extensions mixtes intermédiaires nommées |
 | `V399_mixed_extension_window` | **MIXED-WINDOW-MAP** (tier 1, l'encadrement de V398 teste en MESURE) : extensions nommées 45+$m$ (préfixe MIX canonique, liens complets, $m=1..9$) + témoin FERMÉ C21 (15 Cl6 + MIX$[0{:}6]$, défaut 0) ; T0 double : feuille V209 à $1.1\times10^{-16}$, feuille liens-complets V398 à $0.0$. Le glissement $0.98987 \to 0.90987$ **n'est pas un chemin** : au premier croisement, C45m1 $0.924@108$ (gate $3.97\times10^{-2}$, pire que S45), C45m2 $0.627@64$, C45m3 $0.792@52$, C45m4 $1.15\times10^{-4}@6$, C45m5 sans croisement, C45m6 $6.5\times10^{-7}@3$, C45m7 $0.217@16$, C45m8 $0.778@40$, C45m9 $0.576@24$, C21 $0.214@8$. Les intermédiaires sont des algèbres de mots NON fermées (défaut 2.0 consigné) dont la combinatoire s'effondre dès $m=4$ — la corde entre endpoints n'existe pas comme chemin de premier croisement. Aucune candidate $\le 5\times10^{-4}$ ; batterie V400 bookée, non déclenchée (condition HIT non remplie). L'axe mixte est fermé en premier croisement sur le module 32 ; la porte restante est celle de V394 : une présentation portant $e^{i/5}$ dans ses constantes |
 | `V401_cyclotomic_presentation_workshop` | **CYCLO-MAP** (tier 1, PORTE 3 tentée en CONSTRUCTION : porter $e^{i/5}$ *dans* les constantes, pas à côté) : tortures canoniques $\zeta_5$ à exposants entiers des générateurs certifiés — Z1/Z2/Z6 ($\zeta,\zeta^{-1},\zeta^2$ sur les 5 plans de Cartan), Z3 ($\zeta^{(a+b)\bmod 5}$ sur les 45), Z4/Z5 ($\zeta^{a\bmod 5}$ sur les 10 mixtes), Z7 (lien $TL\to\zeta\,TL$, étage nu), Z8 ancre. Machinerie projecteur-premier **validée** : habillage Z8 vs habillage exact certifié V209 à $4.7\times10^{-16}$, $\Sigma$ tranches = I à $4.4\times10^{-16}$, T0 feuille V209 à $1.1\times10^{-11}$, replay dps-80 à $10^{-12}$. Résultat : Z3 (décomposition propre, garde $8.9\times10^{-16}$) **aucun croisement** — le ζ libre détruit la fenêtre comme V396-G1 ; Z7 (propre) croisement 3 / $3.7\times10^{-4}$, gate $9.6\times10^{-1}$ — **G-ERRATUM (V402) : non reproductible par la voie exponentielle, lecture fantôme d'un habillage spectral indéfini sur le TL tordu ($\Sigma z\ne I$ à $2.5\times10^{-1}$ mesuré) ; conclusion inchangée, la voie propre donne gate $3.2\times10^{-1}$** ; Z1/Z2/Z6/Z4/Z5 : gardes de décomposition biorthogonale **en échec** ($10^{-4}$–$10^{13}$), lectures consignées XX non mesurables ce jour, sans maquillage (mesurées proprement par V402 : crossings 3–21, déficits $10^{-7}$–$2\times10^{-2}$, gates $\ge 9.4\times10^{-1}$). Aucune tortue ne fournit ; meilleure gate = l'ancre elle-même ($2.599\times10^{-2}$). Cible **vérifiée sur internet** ce jour (CODATA-2022/NIST) : dérive $1.4\times10^{-6}$ vs épinglé (arrondi 5 chiffres de $v$), incertitude mondiale $1.1\times10^{-5}$ — la cible ne bouge pas au niveau $10^{-9}$ |
+| `V402_degenerate_twists_expmmachinery` | **DEG-TWISTS-MAP** (tier 1, relance de la famille V401 entière par machinerie exponentielle — la voie qui rend les cinq tordus dégénérés mesurables) : identité structurelle consommée avant run, re-gardée : habillage certifié $\equiv$ slice$(\exp(i g\,TL/2))/\mathrm{DL}$ — sur le TL certifié $\Sigma z = I$ à $4.4\times10^{-16}$ et projecteur $=$ expm à $1.0\times10^{-15}$ ; T0 feuille V401/V209 à $1.4\times10^{-13}$. Les cinq dégénérés mesurés proprement : Z1 $4.29\times10^{-7}@5$, Z2 $5.71\times10^{-7}@5$, Z6 $8.84\times10^{-8}@21$, Z4 $2.35\times10^{-2}@8$, Z5 $1.30\times10^{-7}@3$ — crossings tôt, déficits minimaux ($|F|\to0$), gates $\ge 9.4\times10^{-1}$, loin de la porte ; Z7 (lien) $0.649@7$ ; Z3 re-confirme le no-crossing V401. **G-ERRATUM Z7** : la garde bookee (reproduire V401 à $10^{-9}$) a échoué au premier run — statut MACHINERY-BROKEN conservé en JSON — parce que V401 elle-même mesurait un fantôme : sur le TL tordu la décomposition spectrale est indéfinie ($\Sigma z\ne I$, désaccord inter-routes), seule la voie expm est définie ; avenant de garde consigné avant relance, déchet enregistré en data. Aucune fourniture, aucun near (meilleure gate hors ancre $3.2\times10^{-1}$) ; meilleure gate = l'ancre $2.599\times10^{-2}$. La famille cyclotomique est close en premier croisement sur le module 32, désormais sans zone d'ombre |
 
 ### `alt_step` (exploration programme)
 | id | verdict |

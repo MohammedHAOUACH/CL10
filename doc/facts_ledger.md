@@ -2047,9 +2047,44 @@ de l'arithmetique. La cible ne bouge pas au niveau ou l'on juge
 justifiee, consignation seule.
 Fold 2026-11-07 (V401) : 313 verdicts JSON sur disque (309 PASS
 + 4 FAILED rouges inchanges) ; compteurs README alignes
-(313/310) ; table root_rebuild completee de la ligne V401 ;
+(313/310) ; tableau root_rebuild completee de la ligne V401 ;
 papier inchange. Bilan de la chasse a mu (V390..V401) : une
 fourniture a 1e-9 exigerait une algebre dont les constantes
 portent e^{i/5} SANS etre une torture nommable du module 32 -
 le missing input de V394 reste non realise, et chaque porte
 nommable fermee est desormais une borne, pas un null de plus.
+
+**Neuveme vague (V402, booking 2026-11-07) - les cinq tordus
+"non mesurables" de V401 mesurés PROPREMENT, et V401 corrigee.**
+Le fix etait consomme AVANT run : l'habillage certifie de V209
+est exactement slice(exp(i g TL/2))/DL - identite verifiee
+d'avance (7.4e-16 vs habillage exact) et re-gardee dans V402
+(sum z = I a 4.4e-16, projecteur == expm a 1.0e-15 sur le TL
+CERTIFIE) ; la voie exponentielle ne requiert AUCUNE
+decomposition, donc aucune degenerescence ne lui resiste.
+Premier run : la garde bookee (Z7 doit reproduire V401 a 1e-9)
+ECHOUAIT - MACHINERY-BROKEN, JSON conserve. La cause n'etait pas
+la machinerie V402 mais la lecture V401 elle-meme : sonde trois
+voies, puis mesure V402 - sur le TL tordu Z7, la decomposition
+spectrale est INDEFINIE (somme des tranches != I a 0.246, les
+deux routes spectrales divergent a 0.055 ; dechet invariant, pas
+un arrondi) - la lecture V401 Z7 (3.742368e-4@3) etait un
+GHOST. Avenant de garde consigne avant relance (identite
+projecteur==expm sur le certifie en garde ; Z7 vs V401 en DATA
+G-ERRATUM ; dechet enregistre). Re-run complet : DEG-TWISTS-MAP.
+Les cinq degneres enfin lus : Z1 4.29e-7@5, Z2 5.71e-7@5,
+Z6 8.84e-8@21, Z4 2.35e-2@8, Z5 1.30e-7@3 - crossings tôt, |F|
+s'annulant, gates >= 9.4e-1, aucun proche de la porte ;
+Z7 (seule voie definie) 0.649@7 gate 3.2e-1 ; Z3 re-confirme le
+no-crossing ; ancre Z8 feuille V209 a 1.4e-13, replay dps80 delta
+0.0. La famille cyclotomique est close en premier croisement sur
+le module 32, desormais SANS zone d'ombre. G-ERRATUM consignee
+sur la ligne V401 du tableau et a la huitieme vague.
+Fold 2026-11-07 (V402) : 314 verdicts JSON (310 PASS + 4 rouges
+inchanges) ; compteurs 314/311 alignes ; tableau complete ;
+papier inchange. Chasse a mu V390..V402 : toutes les portes
+nommables FERMEEES et mesurees - la zone non-mesurable est vide ;
+la seule porte ouverte reste l'hypothese de travail V394 (algebre
+dont les constantes portent e^{i/5} sans etre une torture du
+module 32), qui n'est pas une experience mais un programme de
+construction.
