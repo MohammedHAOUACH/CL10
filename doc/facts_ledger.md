@@ -1968,3 +1968,43 @@ Fold 2026-11-07 (V398) : 311 verdicts JSON sur disque (307 PASS +
 4 FAILED rouges inchanges) ; compteurs README alignes (311/308) ;
 table root_rebuild completee (ligne V398 + erratum porte sur la
 ligne V396) ; papier inchange ; aucun re-run des dossiers passes.
+
+**Septieme vague (V399, booking 2026-11-07) - la fenetre des
+extensions mixtes, teste en mesure.** V399 MIXED-WINDOW-MAP :
+l'encadrement enregistre par V398 (0.9898678 a 0 plan mixte,
+0.9098738 a 10, interpolation ~3,25) est teste en MESURE : les
+extensions nommees 45+m (prefixe MIX canonique, liens COMPLETS,
+m = 1..9) + temoin ferme C21 (15 Cl6 + MIX[0:6], defaut 0
+attendu et obtenu). T0 double : feuille V209 reproduite a
+1.1e-16 ; feuille liens-complets V398 (56/0.9098738297317309,
+lue de l'artefact) reproduite a 0.0. RESULTAT STRUCTUREL : le
+glissement des endpoints N'EST PAS UN CHEMIN. Au premier
+croisement : C45m1 0.92416@108 (gate 3.97e-2, PIRE que S45),
+C45m2 0.627@64, C45m3 0.792@52, C45m4 1.15e-4@6, C45m5 AUCUN
+croisement, C45m6 6.5e-7@3, C45m7 0.217@16, C45m8 0.778@40,
+C45m9 0.576@24, C21 0.214@8. Les intermediaires (defaut de
+cloture 2.0 consigne : pour m<10, [T_ab, h_c W] sort du
+prefixe) sont des algebres de mots dont la combinatoire des
+mots s'effondre des m=4 - le croisement tombe aux rungs 3-6 et
+le deficit fond vers 0 ou remonte en dispersif. La corde entre
+les endpoints n'existe pas comme chemin de premier croisement :
+l'axe mixte est FERME en premier croisement sur le module 32.
+Aucune candidate <= 5e-4 ; la batterie V400 (bookee le meme
+jour, 7 items : dps 30/50/80 a 1e-12, regularisation 1e-6..1e-10
+a 1e-9, lectures rung 3/17 + regle de parite exacte aux rungs
+6/10/14, contenu 32 poids = certifies+miroir, gardes exactes
+rejouees, voie independante, audit sans-COEF) reste bookee et
+NON declenchee - condition HIT non remplie, executee : NON.
+Bilan de la chasse a mu sur les ingredients certifies (V390
+one-loop 48.6%, V392 deux contacts 8.3e-3 meilleur, V395
+combinaisons 1.2e-2, V396/V398 presentations 2.6e-2 meilleure,
+V399 axe mixte 4.0e-2) : toutes les familles NOMMEES et
+JUGEABLES du module 32 sont tombees loin de 1e-9 ; la porte
+ouverte est celle que V394 a nommee - une presentation portant
+e^{i/5} dans ses constantes, hors des ingredients certifies
+d'aujourd'hui.
+Fold 2026-11-07 (V399) : 312 verdicts JSON sur disque (308 PASS
++ 4 FAILED rouges inchanges) ; compteurs README alignes
+(312/309) ; table root_rebuild completee de la ligne V399 ;
+papier inchange ; V400 reste bookee-sans-run (aucun dossier
+ajoute pour elle).
