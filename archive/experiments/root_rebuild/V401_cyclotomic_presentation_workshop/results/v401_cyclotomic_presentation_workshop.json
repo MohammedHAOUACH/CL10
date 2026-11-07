@@ -1,0 +1,151 @@
+{
+ "id": "V401_cyclotomic_presentation_workshop",
+ "tier": 1,
+ "property": "PORTE 3: presentations carrying e^{i/5} INSIDE their constants by canonical torsion (8 named zeta5 twists of the certified generators/links); V209 ladder in projector-first form (validated on the zeta^0 anchor against the certified exact dressing and leaf); the target never enters a construction",
+ "status": "CYCLO-MAP (best Z8 gate 2.599e-02)",
+ "pass": true,
+ "data": {
+  "arith_note": "projectors built on the full space then sliced and divided by DL (V209 convention); hermitian eigh exact for Z8/Z7, biorthogonal per-cluster solve for the twists; guards: Z8 dressing vs the certified exact dressing to 1e-10, sum slice/ DL = I to 1e-8 per candidate, Z8 chain = V209 leaf to 1e-9, dps80 replay of the best to 1e-12; user-approved: <1e-12 negligible vs the 1e-9 gate",
+  "construction_inputs": [
+   "the 10 certified gammas, W, h_11 = i W; zeta = e^{2 i pi/5} with INTEGER exponents read from certified Cartan/index data; the two public clocks; the target appears ONLY in the judgment gate. Target re-verified 2026-11-07 against CODATA-2022 (NIST): drift 1.4e-6 vs pinned (5-digit v), world uncertainty 1.1e-5"
+  ],
+  "dps80_replay": {
+   "tag": "Z8",
+   "cross": 208,
+   "deficit": 0.9898678167474254,
+   "delta": 0.0
+  },
+  "results": {
+   "Z8": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 208,
+    "deficit_pi4": 0.9898678167474254,
+    "gate": 0.025989059761014843,
+    "cross_fifth": 10,
+    "deficit_rung10": 0.9644132015482069
+   },
+   "Z1": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null,
+    "cross_fifth": null,
+    "deficit_rung10": 198.30542853639008
+   },
+   "Z2": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null,
+    "cross_fifth": null,
+    "deficit_rung10": 477.478989145565
+   },
+   "Z6": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null,
+    "cross_fifth": null,
+    "deficit_rung10": 587.2122000295341
+   },
+   "Z3": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null,
+    "cross_fifth": 11,
+    "deficit_rung10": 2.2823168626640826
+   },
+   "Z4": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null,
+    "cross_fifth": null,
+    "deficit_rung10": 3.337099928099345e+136
+   },
+   "Z5": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null,
+    "cross_fifth": null,
+    "deficit_rung10": 5.361258117737415e+106
+   },
+   "Z7": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 3,
+    "deficit_pi4": 0.00037423681162618446,
+    "gate": 0.9635045201747844,
+    "cross_fifth": null,
+    "deficit_rung10": 592.9057762836808
+   }
+  },
+  "landscape_sorted": [
+   {
+    "tag": "Z8",
+    "deficit": 0.9898678167474254,
+    "gate": 0.025989059761014843,
+    "cross": 208,
+    "rung10": 0.9644132015482069
+   },
+   {
+    "tag": "Z7",
+    "deficit": 0.00037423681162618446,
+    "gate": 0.9635045201747844,
+    "cross": 3,
+    "rung10": 592.9057762836808
+   }
+  ],
+  "best": {
+   "tag": "Z8",
+   "gate": 0.025989059761014843
+  }
+ },
+ "checks": [
+  {
+   "name": "skeleton Z8: antisym 0.0e+00, sum slice(P)/DL - I 4.4e-16 <= 1e-8",
+   "pass": true
+  },
+  {
+   "name": "skeleton Z1: antisym 0.0e+00, sum slice(P)/DL - I 3.0e-04 <= 1e-8",
+   "pass": false
+  },
+  {
+   "name": "skeleton Z2: antisym 0.0e+00, sum slice(P)/DL - I 8.2e-05 <= 1e-8",
+   "pass": false
+  },
+  {
+   "name": "skeleton Z6: antisym 0.0e+00, sum slice(P)/DL - I 8.5e-01 <= 1e-8",
+   "pass": false
+  },
+  {
+   "name": "skeleton Z3: antisym 0.0e+00, sum slice(P)/DL - I 8.9e-16 <= 1e-8",
+   "pass": true
+  },
+  {
+   "name": "skeleton Z4: antisym 0.0e+00, sum slice(P)/DL - I 1.2e+13 <= 1e-8",
+   "pass": false
+  },
+  {
+   "name": "skeleton Z5: antisym 0.0e+00, sum slice(P)/DL - I 1.2e+10 <= 1e-8",
+   "pass": false
+  },
+  {
+   "name": "skeleton Z7: antisym 0.0e+00, sum slice(P)/DL - I 4.4e-16 <= 1e-8",
+   "pass": true
+  },
+  {
+   "name": "MACHINERY: Z8 dressing matches the certified exact dressing to 4.7e-16 <= 1e-10",
+   "pass": true
+  },
+  {
+   "name": "T0: Z8 (zeta^0) reproduces the V209 leaf (cross 208, |d| 1.1e-11 <= 1e-9)",
+   "pass": true
+  },
+  {
+   "name": "double-precision guard: dps80 replay of Z8 agrees to <= 1e-12",
+   "pass": true
+  }
+ ]
+}
