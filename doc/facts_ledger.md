@@ -1791,3 +1791,44 @@ v392_two_contact_exact_ladder.json, results/
 v393_wilson_cubond_composite.json (sous les dossiers). Compteurs
 README alignes (306/303, « 83 of the 303 ») ; table root_rebuild
 completee des lignes V391/V392/V393.
+
+**Troisieme vague de la campagne (V394-V395, bookings 2026-11-07).**
+V394 TARGET-SPEC-SET : la these « la fuite exige une nouvelle algebre »
+rendue MACHINE-DECIDABLE. (i) L'etape interne Cl(10,0) est 2^-45 x
+Z[i]-Laurent en e^{ig}, degre <= 45, CONFIRMEE EXACTEMENT (DFT sur 2^45
+c : err 0.0093 << 0.5 ; produit exact mod p1*p2 = 7.2e16 > borne de
+valeur 7.1e12 : 0/91 degrees en desaccord - egalite, pas tolerance).
+Le reseau de fermeture du pas six-etages est mesure : les 1171 horloges
+pi*p/q (q <= 60) ferment TOUTES (ordres <= 64, devs ~1e-14) et le reseau
+rationnel p/q (q <= 12) ne ferme JAMAIS ; les dix meilleurs approchants
+pi-rationnels du cinquieme (jusqu'a 1.70e-8) restent a 0.057-0.067 de la
+fermeture - la valeur exacte du cinquieme nu. Corollaire machine (Lindemann-
+Weierstrass) : toute algebre fermant au cinquieme porte e^{i/5} DANS ses
+constantes - la donnee est dans la presentation. (ii) Construction jouet :
+l'algebre engendree par M' = M(0.2)C avec M'^4 = I a 1.7e-14 existe
+gratuitement et ne fournit RIEN (pas d'algebre de mots, lecture heritee
+5.56e-3 hors bande) : le coefficient est une propriete de la combinatoire
+des mots, pas de la fermeture. (iii) Suite d'acceptation G0-G4 evaluee
+contre tout candidat certifie lu de son artefact : AUCUN ne passe les
+cinq gates ; seul le porteur cubond passe G4 ; G3 n'a aucune instance
+rencontree (F8 reste tire). Missing input NOMME : une presentation
+(generateurs+relations) d'une algebre de mots sur Qbar(e^{i/5}) portant le
+contenu interne - non enumerable ; le test machine existe desormais.
+V395 TWO-CHANNEL-VOID : la piste du bracket (r_req 47.3777 encadre par
+17.382 canal e+4 et 76.577 canal e-12) est FERMEE PAR MESURE - les 22
+combinaisons canoniques a poids nommes sur le ladder exact (alpha epingle
+au cinquieme a 1e-12 partout) n'interpolent jamais : r_exact sature cote
+e+4 (17.4-26.2), le bracket n'est pas connexe par chemin ; meilleure
+porte 1.199e-2, PIRE que le record monocanal 8.316e-3 ; paires avec e-32
+detachent le deficit sous la cible (0.913-0.941) ou sautent la parite.
+Regles d'iteration : (a) non declenchee (aucune piste nommee restante),
+(c) toujours absente (aucun CONTACT). mu reste non fourni - et V394 a
+maintenant un THEOREME de forme : tout fournisseur doit forcer le
+cinquieme dans ses constantes ET changer la combinatoire des mots.
+Fold 2026-11-07 (vague V394-V395) : 308 verdicts JSON sur disque
+(304 PASS + 4 FAILED rouges inchanges), 2 765 feuilles numeriques
+nouvelles (2 404 + 361), un JSON par dossier. Artefacts : results/
+v394_new_algebra_target.json, results/v395_two_channel_exact_combinations.json
+(sous les dossiers). Compteurs README alignes (308/305, « 83 of the
+305 ») ; table root_rebuild completee des lignes V394/V395 ; le papier
+n'est pas edite et aucune batterie de confirmation n'a ete declenchee.
