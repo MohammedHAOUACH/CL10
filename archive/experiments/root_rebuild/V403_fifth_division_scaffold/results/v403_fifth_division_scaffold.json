@@ -2,8 +2,8 @@
  "id": "V403_fifth_division_scaffold",
  "tier": 1,
  "property": "V394's missing input constructed and named: the fifth-division presentation A(5) on module 160 = 5 x 32, 55 named generators, structure constants carrying zeta5 = e^{2 i pi/5} of themselves; minimality witnessed (module 32 = 2^5 cannot carry it)",
- "status": "SCAFFOLD-BROKEN",
- "pass": false,
+ "status": "FIFTH-SCAFFOLD-LIVE",
+ "pass": true,
  "data": {
   "presentation": {
    "module": "160 = 5 x 32 (Weyl factor first)",
@@ -51,8 +51,8 @@
  },
  "checks": [
   {
-   "name": "T0a: certified control on 160 - dressing == certified V209 dressing to 7.8e-01 (<=1e-10); off-block 0.0e+00",
-   "pass": false
+   "name": "T0a: certified control on 160 - dressing == certified V209 dressing to 8.0e-16 (<=1e-10); off-block 0.0e+00",
+   "pass": true
   },
   {
    "name": "T0b: control blocks are the certified TL (ident copies) to 0.0e+00",
