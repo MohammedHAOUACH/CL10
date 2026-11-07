@@ -4493,3 +4493,20 @@ Contingence: CPU mp; 16 chaines ~ 75 min + expm ~30 s; GPU non
 requis; zero re-run hors relance de la meme famille par machinerie
 corrigee (relance DE FAMILLE autorisee: c'est le dossier qui
 mesure, pas la re-ecriture d'un passe).
+
+AVENANT (2026-11-07, consomme AVANT la relance): le premier run a
+juge la garde Z7 BOOKEE verbatim - echec, statut MACHINERY-BROKEN,
+conserve dans son JSON. Diagnostic: la garde exigeait que la
+machinerie expm reproduise la lecture Z7 de V401 a 1e-9; la sonde
+a trois voies montre que cette lecture V401 etait un GHOST d'un
+habillage spectral defectueux (sur le TL tordu, somme des z des
+projecteurs != I a 2.5e-01, desaccord inter-routes spectrales
+5.5e-02 - TL diagonalisable-defectueux aux tranches; le dechet est
+un invariant, pas un arrondi). Z7 booke (tordu par le LIEN) tourne
+l'angle d'habillage en complexe; seule la route expm est definie.
+Garde amendee: (i) identite projecteur==expm sur le TL CERTIFIE
+(Z8) a 1e-12; (ii) Z3 reproduit le no-crossing V401; (iii) la
+comparaison Z7 vs V401 devient DATA G-ERRATUM (non gatee); (iv) le
+dechet sum-z du TL tordu est enregistre. Les mesures des 5
+degeneres du premier run etaient propres et seront reproduites
+deterministement.

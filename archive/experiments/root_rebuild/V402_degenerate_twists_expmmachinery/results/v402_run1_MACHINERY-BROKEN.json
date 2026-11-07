@@ -1,0 +1,244 @@
+{
+ "id": "V402_degenerate_twists_expmmachinery",
+ "tier": 1,
+ "property": "the full booked cyclotomic family (8 zeta5 twists) re-judged by exponential machinery - dressing = slice(exp(i g TL/2))/DL, exactly equal to V209's certified form (guards on Z8 and on the V401 clean readings); the five degenerate twists become measurable",
+ "status": "MACHINERY-BROKEN",
+ "pass": false,
+ "data": {
+  "machinery_note": "dressing = slice(exp(i g TL/2))/45 (V209 convention); equivalence with the certified exact dressing verified pre-run (7.4e-16) and re-guarded here on Z8; no eigendecomposition anywhere, so the degenerate twists measure cleanly",
+  "construction_inputs": [
+   "the 10 certified gammas, W, h_11 = i W; zeta with INTEGER canonical exponents; the two public clocks; target only in the judgment (gate). Target re-verified 2026-11-07 vs CODATA-2022 (drift 1.4e-6, world uncertainty 1.1e-5)."
+  ],
+  "dps80_replay": {
+   "tag": "Z8",
+   "cross": 208,
+   "deficit": 0.9898678167367347,
+   "delta": 0.0
+  },
+  "results": {
+   "Z8": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 208,
+    "deficit_pi4": 0.9898678167367347,
+    "gate": 0.025989059750324173,
+    "cross_fifth": 10,
+    "deficit_rung10": 0.9644132015482041
+   },
+   "Z1": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 5,
+    "deficit_pi4": 4.2936897791509335e-07,
+    "gate": 0.9638783276174326,
+    "cross_fifth": null,
+    "deficit_rung10": 198.55700808723495
+   },
+   "Z2": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 5,
+    "deficit_pi4": 5.705841667189697e-07,
+    "gate": 0.9638781864022439,
+    "cross_fifth": null,
+    "deficit_rung10": 477.28898599984024
+   },
+   "Z6": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 21,
+    "deficit_pi4": 8.842022414154364e-08,
+    "gate": 0.9638786685661864,
+    "cross_fifth": null,
+    "deficit_rung10": 52.32465143686819
+   },
+   "Z3": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": null,
+    "deficit_pi4": null,
+    "gate": null,
+    "cross_fifth": 11,
+    "deficit_rung10": 2.282316862664081
+   },
+   "Z4": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 8,
+    "deficit_pi4": 0.023514359179448406,
+    "gate": 0.9403643978069621,
+    "cross_fifth": 22,
+    "deficit_rung10": 9.246516071713716
+   },
+   "Z5": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 3,
+    "deficit_pi4": 1.2950555285973374e-07,
+    "gate": 0.9638786274808577,
+    "cross_fifth": 43,
+    "deficit_rung10": 32.20243821376938
+   },
+   "Z7": {
+    "exact_pair_dev": 0.0,
+    "cross_pi4": 7,
+    "deficit_pi4": 0.648673083854542,
+    "gate": 0.31520567313186854,
+    "cross_fifth": null,
+    "deficit_rung10": 592.9057762836803
+   }
+  },
+  "landscape_sorted": [
+   {
+    "tag": "Z8",
+    "deficit": 0.9898678167367347,
+    "gate": 0.025989059750324173,
+    "cross": 208,
+    "rung10": 0.9644132015482041
+   },
+   {
+    "tag": "Z7",
+    "deficit": 0.648673083854542,
+    "gate": 0.31520567313186854,
+    "cross": 7,
+    "rung10": 592.9057762836803
+   },
+   {
+    "tag": "Z4",
+    "deficit": 0.023514359179448406,
+    "gate": 0.9403643978069621,
+    "cross": 8,
+    "rung10": 9.246516071713716
+   },
+   {
+    "tag": "Z2",
+    "deficit": 5.705841667189697e-07,
+    "gate": 0.9638781864022439,
+    "cross": 5,
+    "rung10": 477.28898599984024
+   },
+   {
+    "tag": "Z1",
+    "deficit": 4.2936897791509335e-07,
+    "gate": 0.9638783276174326,
+    "cross": 5,
+    "rung10": 198.55700808723495
+   },
+   {
+    "tag": "Z5",
+    "deficit": 1.2950555285973374e-07,
+    "gate": 0.9638786274808577,
+    "cross": 3,
+    "rung10": 32.20243821376938
+   },
+   {
+    "tag": "Z6",
+    "deficit": 8.842022414154364e-08,
+    "gate": 0.9638786685661864,
+    "cross": 21,
+    "rung10": 52.32465143686819
+   }
+  ],
+  "best": {
+   "tag": "Z8",
+   "gate": 0.025989059750324173
+  },
+  "v401_comparison": {
+   "Z8": {
+    "v401_cross": 208,
+    "v401_deficit": 0.9898678167474254,
+    "v402_cross": 208,
+    "v402_deficit": 0.9898678167367347
+   },
+   "Z1": {
+    "v401_cross": null,
+    "v401_deficit": null,
+    "v402_cross": 5,
+    "v402_deficit": 4.2936897791509335e-07
+   },
+   "Z2": {
+    "v401_cross": null,
+    "v401_deficit": null,
+    "v402_cross": 5,
+    "v402_deficit": 5.705841667189697e-07
+   },
+   "Z6": {
+    "v401_cross": null,
+    "v401_deficit": null,
+    "v402_cross": 21,
+    "v402_deficit": 8.842022414154364e-08
+   },
+   "Z3": {
+    "v401_cross": null,
+    "v401_deficit": null,
+    "v402_cross": null,
+    "v402_deficit": null
+   },
+   "Z4": {
+    "v401_cross": null,
+    "v401_deficit": null,
+    "v402_cross": 8,
+    "v402_deficit": 0.023514359179448406
+   },
+   "Z5": {
+    "v401_cross": null,
+    "v401_deficit": null,
+    "v402_cross": 3,
+    "v402_deficit": 1.2950555285973374e-07
+   },
+   "Z7": {
+    "v401_cross": 3,
+    "v401_deficit": 0.00037423681162618446,
+    "v402_cross": 7,
+    "v402_deficit": 0.648673083854542
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "TL Z8 antisym 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "TL Z1 antisym 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "TL Z2 antisym 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "TL Z6 antisym 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "TL Z3 antisym 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "TL Z4 antisym 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "TL Z5 antisym 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "TL Z7 antisym 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "MACHINERY: Z8 expm-dressing matches the certified exact dressing to 7.4e-16 <= 1e-10",
+   "pass": true
+  },
+  {
+   "name": "T0: Z8 reproduces the V209 leaf (cross 208, |d| 1.4e-13 <= 1e-9)",
+   "pass": true
+  },
+  {
+   "name": "GUARD Z7: expm machinery reproduces the V401 clean reading (cross 7 vs 3, |d| 6.5e-01 <= 1e-9)",
+   "pass": false
+  },
+  {
+   "name": "GUARD Z3: expm machinery reproduces the V401 clean no-crossing (cross None vs None)",
+   "pass": true
+  },
+  {
+   "name": "double-precision guard: dps80 replay of Z8 agrees to <= 1e-12",
+   "pass": true
+  }
+ ]
+}
