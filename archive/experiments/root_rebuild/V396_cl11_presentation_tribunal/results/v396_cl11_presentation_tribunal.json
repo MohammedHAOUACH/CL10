@@ -1,0 +1,150 @@
+{
+ "id": "V396_cl11_presentation_tribunal",
+ "tier": 1,
+ "property": "the named candidate presentation Cl(11,0) = Cl(10,0) + h_11 = iW on the certified 32-module: 55 Spin(11) bivector planes, rebuilt exact skeleton at 55 (derived EIGS11, exact Lagrange identity), judged on G0/G1/G2 of the V394 acceptance suite; higher-form families killed on the machine",
+ "status": "CL11-NO-CONTACT (gate 1.064e-02)",
+ "pass": true,
+ "data": {
+  "g1": {
+   "n_scanned": 2203,
+   "n_closed55": 7,
+   "closed55": {
+    "pi*1/1": {
+     "k": 2,
+     "dev": 2.021286199229721e-15
+    },
+    "pi*1/2": {
+     "k": 1,
+     "dev": 6.38378239159465e-16
+    },
+    "pi*3/2": {
+     "k": 2,
+     "dev": 3.797643038629971e-15
+    },
+    "pi*1/4": {
+     "k": 8,
+     "dev": 1.8498356473490916e-14
+    },
+    "pi*3/4": {
+     "k": 4,
+     "dev": 1.2189568515972283e-14
+    },
+    "pi*5/4": {
+     "k": 8,
+     "dev": 4.061127794637629e-14
+    },
+    "pi*7/4": {
+     "k": 4,
+     "dev": 3.4883887728134354e-14
+    }
+   },
+   "fifth55": {
+    "closed": false,
+    "k": 1,
+    "min_dev": 1.5695196284676804
+   },
+   "pi4_45plane_reference_dev": 1.4455784075031474e-14
+  },
+  "higher_form_kill": [
+   {
+    "representative": "rank8 dual h2..h9",
+    "R^2 dev from +I(-I for W)": 0.0,
+    "expm_vs_cossin_dev_at_g0.3": 0.0900020250032545,
+    "expm_vs_cossin_dev_at_g0.9": 0.8114764171781104
+   },
+   {
+    "representative": "rank10 volume W",
+    "R^2 dev from +I(-I for W)": 0.0,
+    "expm_vs_cossin_dev_at_g0.3": 1.1102230246251565e-16,
+    "expm_vs_cossin_dev_at_g0.9": 1.1102230246251565e-16
+   }
+  ],
+  "higher_form_note": "the kill is the R^2 = +I family (rank-8/9 Hodge duals): the booked cos/sin factor is the hyperbolic mismatch (dev 0.090 at the booked g = 0.3, 0.811 at 0.9). The rank-10 volume W has W^2 = -I, so its factor IS the exponential (dev 1e-16) - but it is a CENTRAL scalar phase: it cancels identically in the content ratio F = cX/cG and adds no word combinatorics. Either way the higher-form family supplies no admissible circuit planes beyond Spin(11).",
+  "eigs11_half": [
+   -32.0,
+   -18.0,
+   -12.0,
+   2.0,
+   4.0
+  ],
+  "eigs11_scaled": [
+   -64,
+   -36,
+   -24,
+   4,
+   8
+  ],
+  "dens11": {
+   "-64": 5483520,
+   "-36": -591360,
+   "-24": 430080,
+   "4": -304640,
+   "8": 405504
+  },
+  "planes55_exact_dev": 0.0,
+  "ladder_cl11": {
+   "pi4@1e-8": {
+    "first_crossing": 52,
+    "deficit": 0.9745220822851567,
+    "gate_abs": 0.01064332529874612,
+    "read_3d10": 2.317597959271186,
+    "deficit_rung10": 3.754244484248599e+52,
+    "coef_at_rung10": null
+   },
+   "fifth": {
+    "first_crossing": 10,
+    "deficit": 0.8972925846732529,
+    "gate_abs": 0.06658617231315767,
+    "read_3d10": 1.014990650483125,
+    "deficit_rung10": 0.8972925846732529,
+    "coef_at_rung10": 1.014990650483125
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "volume element W of Cl(10,0): W^2 = -I (dev 0.0e+00, published fact re-checked)",
+   "pass": true
+  },
+  {
+   "name": "G0a: all 55 spin(11) planes are involutions T^2 = +I (max dev 0.0e+00 <= 1e-12)",
+   "pass": true
+  },
+  {
+   "name": "h_11 = i W anticommutes with all ten h_a (max dev 0.0e+00 <= 1e-12)",
+   "pass": true
+  },
+  {
+   "name": "G0b: the 55-factor product is unitary to 5.8e-15 (<= 1e-12) at 6 angles",
+   "pass": true
+  },
+  {
+   "name": "G1: pi/4 closes the CERTIFIED 45-plane step (dev 1.4e-14 <= 1e-12) - reference anchor; closure set of the 55-plane step recorded (7/2203 grid clocks close)",
+   "pass": true
+  },
+  {
+   "name": "higher-form family KILLED as booked at g = 0.3: the cos/sin factor of iR is NOT the exponential for R^2 = +I (rank-8 dual dev 0.0900 = O(1e-1)) - Lie inadmissibility",
+   "pass": true
+  },
+  {
+   "name": "structure constants antisymmetry guard 0.0e+00 <= 1e-9 (n = 55, k = 32.0)",
+   "pass": true
+  },
+  {
+   "name": "TL(55) Hermitian 0.0e+00; spectrum half-integer (max dev 1.1e-13 <= 1e-6); EIGS11 = [-32.0, -18.0, -12.0, 2.0, 4.0]",
+   "pass": true
+  },
+  {
+   "name": "EXACT Lagrange identity on the 32-module (sum B_e/den_e = 55*I_32 in Fractions): 0/1024 entries disagree",
+   "pass": true
+  },
+  {
+   "name": "T0: nude certified ladder reproduces the V209 leaf (crossing 208, deficit 0.9898678167368704, |d| 1.1e-16 <= 1e-9)",
+   "pass": true
+  },
+  {
+   "name": "G2: Cl11 first crossing at pi/4: n* = 52, deficit 0.9745220822851567, gate 1.064e-02 (supply gate 1e-9; NEAR 5e-4)",
+   "pass": true
+  }
+ ]
+}
