@@ -4596,3 +4596,18 @@ premier croisement) / LADDER-BROKEN (T0).
 Contingence: CPU mp; chaines 400 rungs sur 160^3 par multiplication
 ~ dizaines de min par chaine, 2 horloges; GPU non requis;
 aucun re-run des dossiers passes.
+
+AVENANT V403 (2026-11-07, consomme AVANT relance; le run 1 est
+conserve en JSON): deux defects d'IMPLEMENTATION, pas de la
+presentation. (i) G3: le rang de Burnside du systeme de Weyl doit
+etre pris sur les 25 matrices 5x5 Z^p S^q (j'avais construis des
+kron 25x25 - rang 10 sans sens); la propriete bookee (rang 25)
+est inchangee. (ii) G4: la phrase bookee "spectre {+-1}" est une
+sur-affirmation sur la forme du spectre des plans certifies (selon
+la signature, C_k = i h_a h_{a+1} a le spectre {+-1} OU {+-i});
+le temoin NON-EXISTENTIEL correct, algorithme invariant, est:
+pour chaque C_k certifie, spectre(C_k) INTERSECTE zeta5 x
+spectre(C_k) = vide - verifie par machine a 1e-9 pour les cinq
+(les deux formes {+-1} et {+-i} satisfont ce temoin). Aucune
+gate n'est relachee; le defaut de cloture G1c (=1.000) etait
+enregistre, pas cacha.
