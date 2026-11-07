@@ -1832,3 +1832,42 @@ v394_new_algebra_target.json, results/v395_two_channel_exact_combinations.json
 (sous les dossiers). Compteurs README alignes (308/305, « 83 of the
 305 ») ; table root_rebuild completee des lignes V394/V395 ; le papier
 n'est pas edite et aucune batterie de confirmation n'a ete declenchee.
+
+**Quatrieme vague (V396, booking 2026-11-07).** V396 CL11-NO-CONTACT :
+la presentation candidate NOMMEE que V394 exigeait est CONSTRUITE et
+JUGEE, sans ajustement apres coup : Cl(11,0) sur le module 32 certifie
+avec h_11 = i W (W = volume Cl(10,0), W^2 = -I revifie a 0.0 pres) ;
+les 55 plans bivecteurs de Spin(11) (45 certifies + 10 mixtes
+T_a11 = -H_a W) sont admissibles au sens de Lie : involutions
+T^2 = +I a 0.0 pres, h_11 anticommute aux dix h_a a 0.0, unitarite du
+produit 55-facteurs a 5.8e-15. Squelette EXACT reconstruit a 55 :
+constantes de structure antisymetriques a 0.0 (k = 32), TL 32x55
+hermitien a 0.0, spectre demi-entier a 1.1e-13 (EIGS11 =
+[-32,-18,-12,2,4]), identite de Lagrange EXACTE sur le module
+(sum B_e/den_e = 55 I_32 en Fractions : 0/1024 desaccords). Couche
+interne inchangee (memes Cartan, memes 16 poids). T0 : le ladder nu
+45-plans reproduit la feuille V209 (croisement 208, deficit a
+1.1e-16). Verdict G2 : la combinatoire des mots CHANGE bel et bien
+(premier croisement a pi/4@1e-8 : 208 -> 52) mais le deficit
+0.9745220822851567 manque la porte de fourniture (1.064e-2 contre
+1e-9 requis, seuil NEAR 5e-4) ; au cinquieme le croisement tombe au
+rung 10 lui-meme (0.89729, porte 6.66e-2, lecture 1.015 contre
+2.067) ; le rung 10 a pi/4 est une resonance 3.75e52. G1 : le pas
+55-plans ne ferme qu'aux horloges d'ordre 4 (7/2203 du reseau
+pi-rationnel) - le reseau de fermeture riche du pas 45-plans est
+DETRUIT par les plans mixtes ; le cinquieme reste a 1.57 de la
+fermeture. KILL de la famille higher-form (livre, horloge bookee
+g = 0.3) : les duaux rank-8 (R^2 = +I) ont facteur cos/sin different
+de l'exponentielle (dev 0.090 a 0.3, 0.811 a 0.9) ; W (rank-10) passe
+le test (W^2 = -I, dev 1.1e-16) mais est une phase CENTRALE qui
+s'annule identiquement dans le ratio de contenu F - aucune famille
+higher-form ne fournit de plans de circuit admissibles au-dela de
+Spin(11). mu reste non fourni ; le THEOREME de V394 tient et se
+renforce : tout candidat canonique enumere (module quasicristallin
+V389, classes habillees V390, bi-canal V395, presentation Cl11 V396)
+est desormais juge et tombe ; le missing input non enumerable reste
+introuvable et le test machine existe (un run juge tout candidat).
+Fold 2026-11-07 (V396) : 309 verdicts JSON sur disque (305 PASS +
+4 FAILED rouges inchanges) ; compteurs README alignes (309/306) ;
+table root_rebuild completee de la ligne V396 ; papier inchange ;
+aucune batterie declenchee (aucun CONTACT).
