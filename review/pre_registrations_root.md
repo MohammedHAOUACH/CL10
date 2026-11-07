@@ -4152,3 +4152,48 @@ Contingence: hote numpy (un produit de 45 facteurs 32x32 par
 horloge; 60 horloges: secondes); AUCUN re-run des experiences
 passee - lecture de leurs JSON uniquement; le papier n'est pas
 touche.
+
+## V395_two_channel_exact_combinations - BOOKING (2026-11-07,
+run following; tier 1; category root_rebuild; suite 301).
+Property: V392 a certifie que le ratio requis r_req =
+47.37768624778425 (V391) est ENCADRE par les ratios exacts
+des canaux habilles simples sur le ladder exact: r_exact =
+-0.3939 (eigenspace e-32), 76.577 (eigenspace e-12), 17.382
+(eigenspace e+4), 33.069 (plane-00) - le 47.4 requis est
+ENTRE eigenspaces sans etre atteint par un canal seul. La
+question: est-il ATTEINT par une combinaison CANONIQUE de
+deux canaux certifies, J = a J_Ae(e_a) + b J_Ae(e_b), sur le
+ladder exact? Poids NOMMES seulement (aucun cadran): paires
+(e-32,e-12), (e-32,e+4), (e-12,e+4) x poids (1,1),(1,2),
+(2,1),(1,3),(3,1),(2,3),(3,2), plus le triple (1,1,1).
+Protocole V392 par membre: alpha resolu en mp par bissection
+(30 it, arbre [-0.05,0.05]) sur 16 pi F_10(1/5) =
+16 pi (COEF/3)^(1/10); puis ladder exact complet a
+l'angle "mp.pi/4 + mp.mpf('1e-8')", dps 50, nmax 208:
+premier croisement n* dans [190,215] (|F~/LOOP| <= 1) et
+deficit := |F~_{n*}|/LOOP. GATE: |deficit -
+0.9638787569864106| <= 1e-9 pour une combinaison NOMMEE.
+T0 (gardes machine, avant tout membre): (a) shift vide: la
+machinerie importe le mp_ladder_shift de V392 (module, main
+jamais executee) et reproduit la feuille V209 0.9898678167368703
+a 1e-9 et first_crossing_n = 208; (b) le membre simple
+J_Ae-e+4 reproduit la feuille V392 0.980577965800 (deficit) a
+1e-12 - la machinerie de combinaison est ancoree sur le
+certifie. Les 8 feuilles simples V392 sont LUES de son JSON
+(pas re-run), enregistrees comme reference.
+Balayage float64 preliminaire (copie float64 de la meme
+machinerie, chaine complete n <= 215) pour les 22
+combinaisons: bracket de deficit(alpha) et n* enregistres;
+l'arbre mp ne peut pas elargir au-dela de [-0.05,0.05] sans
+le dire (expansions x2 enregistrees).
+Decision: TWO-CHANNEL-SUPPLIES-MU (une combinaison nommee
+passe le gate 1e-9 - FOURNITURE par contrainte, resultat
+majeur: batterie V396 bookee dans le message de commit AVANT
+toute revendication, papier inchange) / TWO-CHANNEL-NEAR
+(plus proche <= 5e-4: enregistre, suite bookee) /
+TWO-CHANNEL-VOID (paysage complet des 22 deficits + r_exact
+tries par |deficit - cible|) / LADDER-BROKEN (T0).
+Contingence: mp dps 50 CPU (chaine n = 208: ~1 min/membre;
+22 membres + 2 gardes: ~30 min); float64: secondes; GPU non
+requis; aucun re-run des dossiers passes - lecture de leurs
+JSON; papier inchange dans ce dossier.
