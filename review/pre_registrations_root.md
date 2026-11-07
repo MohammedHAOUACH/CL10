@@ -4461,3 +4461,35 @@ Decisions: CYCLO-SUPPLIES-MU (batterie d'abord, papier inchange)
 CYCLO-BROKEN (T0).
 Contingence: CPU mp ~8 candidates x 2 horloges x ~300 s ~
 1 h 30; GPU non requis; zero re-run des dossiers passes.
+
+## V402_degenerate_twists_expmmachinery - BOOKING (2026-11-07,
+run following; tier 1; category root_rebuild; suite 301).
+Property: mesurer ce que V401 n'a pas pu mesurer. Les 5 tortures
+degenerées (Z1 zeta-Cartan, Z2 zeta^-1, Z6 zeta^2, Z4/Z5 mixes a
+mod 5) avaient leurs gardes de decomposition biorthogonale en
+echec (1e-4..1e13) - lectures declarees non mesurables. Fixe
+consomme AVANT run: le form projecteur-premier est exactement
+egal a slice(exp(i g TL/2))/DL (lineicite; verifie a l'instant
+sur Z8: expm vs certifie 7.4e-16, expm vs projecteur 1.0e-15) -
+la machinerie generale est donc l'exponentielle de matrice,
+sans decomposition ni appariement de vecteurs propres, validee
+quelle que soit la degenerescence. Meme famille, memes candidates
+que V401 (liste identique, Z8 = 8e candidate), jugement
+identique (fenetre [2,400], gate 1e-9, NEAR 5e-4, deux horloges,
+nmax 400, dps50 + dps80 replay du meilleur).
+Gardes: Z8 doit reproduire la feuille V209 a 1e-9 (l'attendu
+V401: 1.1e-11); Z3/Z7 (propres dans V401) doivent retrouver
+leurs lectures V401 a 1e-9 (croisement 3 / deficit 3.742368...e-4
+pour Z7, lisez de l'artefact V401 - pas recopiees); gardes
+d'adequation croisee expm vs projecteur-premier enregistrees pour
+Z7 ET Z8. Si une candidate degeneree passe la gate: protocole
+V400 rejoue + audit Z[zeta5] avant toute revendication.
+Decisions: DEG-TWISTS-SUPPLIES-MU (batterie d'abord) /
+DEG-TWISTS-NEAR / DEG-TWISTS-MAP (les 5 mesurees propresment;
+si elles ne croisent pas comme pour Z3: la famille cyclotomique
+entiere est close en premier croisement) / MACHINERY-BROKEN (T0
+ou gardes croisees Z7/Z8).
+Contingence: CPU mp; 16 chaines ~ 75 min + expm ~30 s; GPU non
+requis; zero re-run hors relance de la meme famille par machinerie
+corrigee (relance DE FAMILLE autorisee: c'est le dossier qui
+mesure, pas la re-ecriture d'un passe).
