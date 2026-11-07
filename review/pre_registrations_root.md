@@ -4092,3 +4092,63 @@ WILSON-CUBOND-NO-CONTACT / WILSON-BREAKS-CONE (T2: la batterie
 porteur casse - le composite n'existe pas comme porteur).
 Contingence: GPU 1; chaines 256x256 n<=600: minutes; aucun
 re-run des anciens dossiers - uniquement lecture d'artefacts.
+
+## V394_new_algebra_target - BOOKING (2026-11-07, run
+following; tier 1; category root_rebuild; suite 301).
+Property: V389-V393 ont ferme toutes les routes de fourniture
+DANS la classe et ses composites certifies ; la these du papier
+et la candidature de theoreme du ledger disent que la fuite
+exige une nouvelle algebre. Ce dossier rend la CIBLE machine-
+decidable et tente la seule construction directe disponible.
+(i) FORME DE LA FERMETURE: pour l'etape implementee (45 facteurs
+exp(-i g T_ab), T_ab = i H_a H_b), verifier en machine que ses
+entrees sont des polynomes de Laurent en e^{ig} a coefficients
+dans Z[i] (DFT sur 128 echantillons, exactitude <= 1e-9) - la
+constance exacte renforce le theoreme 5.3 (coefficients alge-
+briques); balayer la fermeture de toute horloge pi*p/q (q <= 60,
+puissances k <= 2000, fractions continues sur les phases propres,
+tolerance 1e-9): l'ensemble clos certifie {pi/2, pi/4} (theoreme 6)
+doit ressurgir avec les ordres 4 et 8; la distance de fermeture
+du cinquieme 0.2 doit reproduire la feuille publiee ~0.058 ("the
+implemented step sits 0.058 from any closure at the fifth", O8);
+consequence (Lindemann-Weierstrass): fermer a une horloge alge-
+brique non nulle avec constantes dans Qbar impose e^{ig} alge-
+brique - impossible a 1/5; TOUTE nouvelle algebre fermant au
+cinquieme porte donc le cinquieme DANS ses constantes: la donnee
+est dans la presentation, pas dans le choix.
+(ii) CONSTRUCTION JOUET de (i): algebre engendree par
+M' = M(1/5) C avec C = P diag(mu_j/lambda_j) P^{-1}, mu_j la
+racine quatrieme la plus proche de chaque phase propre: M'^4 = I
+par construction (garde machine 1e-10). Test G2: cette algebre
+n'a pas de generateurs H_a/plans, donc pas d'algebre de mots,
+donc pas de fonctionnel d'echelle; la seule lecture heritee est
+la feuille du cinquieme 2.08810686590646 - echec contre COEF a
+5.546e-3 relatif. La fermeture n'est pas le coefficient: le
+coefficient est une propriete de la combinatoire des mots.
+(iii) SUITE D'ACCEPTATION: les cinq gates de toute "solution
+complete" - G0 unitarite exacte (U^dag U = I, det = 1),
+G1 fermeture a sa PROPRE horloge (garde 1e-10, aucune regula-
+risation), G2 contact du coefficient: deficit au premier croise-
+ment = 0.9638787569864106 a 1e-9 OU lecture = COEF a 1e-4
+relatif, G3 vitesse du canal spin-2 = 1 +/- 5e-4, G4 cone:
+gap < 1e-8 ET comm_ratio > 0.5 ET anisotropie < 0.1 - evaluees
+contre chaque candidat CERTIFIE. Table construite UNIQUEMENT en
+lisant les artefacts existants (aucun re-run d'aucune experience
+passee): implemente au pi/4@1e-8 (V209 deficit 0.9898678167368703),
+cinquieme (V206 coef_at_fifth), zero-fitted V318 (closest_row
+coef 2.0764436, normalized 1.2051), composite V393 (coef w=1
+0.2542434, plus proche du scan 3.7632e-2, porteur intact),
+ladder exact V392 (deficits 0.9489-0.9901, plus proche 8.316e-3),
+classe habillee V390/V391 (r = 23.0 rigide), jouet (ii).
+T0: {pi/4, pi/2} clos aux ordres 8 et 4 dans le balayage, 0.2
+NON clos avec distance dans [0.05, 0.07], Laurent Z[i] <= 1e-9.
+Decision: TARGET-SPEC-SET (T0 passe, jouet echoue G2 comme
+prevu, aucun candidat de la table ne passe G0-G4 simultane-
+ment - la cible est nommee, le test machine existe) /
+HIT-NEW-ALGEBRA (un candidat passe les cinq gates: batterie de
+confirmation AVANT toute revendication, pas de modification du
+papier) / TARGET-SPEC-BROKEN (T0 echoue).
+Contingence: hote numpy (un produit de 45 facteurs 32x32 par
+horloge; 60 horloges: secondes); AUCUN re-run des experiences
+passee - lecture de leurs JSON uniquement; le papier n'est pas
+touche.
