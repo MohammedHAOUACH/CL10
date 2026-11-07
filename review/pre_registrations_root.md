@@ -4197,3 +4197,52 @@ Contingence: mp dps 50 CPU (chaine n = 208: ~1 min/membre;
 22 membres + 2 gardes: ~30 min); float64: secondes; GPU non
 requis; aucun re-run des dossiers passes - lecture de leurs
 JSON; papier inchange dans ce dossier.
+
+## V396_cl11_presentation_tribunal - BOOKING (2026-11-07, run
+following; tier 1; category root_rebuild; suite 301).
+Property: V394 a nomme le missing input de tout fournisseur de
+mu: une PRESENTATION nommee d'algebre de mots, fermeuse a son
+propre clock, changeant la combinatoire des mots. Ce dossier
+CONSTRUIT et JUGe la seule presentation candidate non encore
+jugee, canonique et admissible au sens de Lie: Cl(11,0) sur le
+module 32 certifie avec h_11 = i W (W = volume de Cl(10,0),
+W^2 = -I, fait publie). Les 55 plans spin(11): T_ab = i h_a h_b
+(45 certifies) et T_a,11 = i h_a h_11 = -H_a W (10 mixtes),
+forment la totalite des bivecteurs de Spin(11) sur le meme
+module. Couche interne inchangee (meme module 32, memes 5
+generateurs de Cartan, memes 16 poids certifies).
+Machine: (1) squelette EXACT reconstruit a 55: Ts = 55 plans;
+constantes de structure (protocole V79, garde antisymetrie);
+liens adjoints; TL = sum T (x) L sur 32x55; spectre de TL:
+EIGS11 DERIVE et enregistre (garde: reels, entiers a 1e-9 pres;
+identite de Lagrange sum P_e = I et P_e P_e' = 0 <= 1e-9);
+blocs de Lagrange exacts 32x32 (rationnels entiers, D_L = 55)
+et dens; memes lignes de Cartan (le fonctionnel de contenu ne
+bouge pas). (2) G0: T^2 = +I pour les 55 plans (<= 1e-12) et
+unitarite du produit 55-facteurs <= 1e-12 a 6 angles.
+(3) G1: fermeture du produit 55-plans sur le reseau pi*p/q
+(q <= 60) et a 0.2 (phases rationnelles, k <= 64, dev <= 1e-12);
+la cloture du pas 45-plans au pi/4 enregistree comme ref.
+(4) G2: ladder EXACT (chaine V392 verbatim, format paires) avec
+G a 55 plans et blocs/dens/EIGS11: angle "mp.pi/4 + mp.mpf('1e-8')"
+puis "0.2", nmax = 400: premier croisement dans [2,400] (plancher
+1e-9, |F| <= LOOP), deficit, lecture 3 d^10, deficit au rung 10.
+GATE de fourniture: |deficit - 0.9638787569864106| <= 1e-9 au
+cl11 (deficit au premier croisement de la chaine cl11 complete).
+(5) KILL enregistre des familles higher-form: les "plans" de rang
+8/9/10 (duaux de Hodge des plans/generateurs) ne sont PAS des
+elements de groupe: R^2 = +I rend le facteur cos - i sin(iR)
+inegal a l'exponentielle (hyperbolique) - machine:
+||expm(-i g (iR)) - (cos I - i sin (iR))|| a g = 0.3, attendu
+O(1); famille exclue par admissibilite de Lie.
+T0 (machine): le ladder nu des 45 plans certifies reproduit la
+feuille V209 (deficit 0.9898678167368703 a 1e-9, croisement 208)
+via la chaine de V392 importee (main jamais execute).
+Decisions: CL11-SUPPLIES-MU (gate 1e-9 passe: batterie V397
+AVANT toute revendication, papier inchange) / CL11-NEAR
+(plus proche <= 5e-4: enregistre) / CL11-NO-CONTACT (paysage:
+croisements, deficits, fermetures, EIGS11, r-type enregistre) /
+PRESENTATION-BROKEN (T0 ou gardes du squelette).
+Contingence: mp dps 50 CPU (chaines n <= 400: ~10-12 min par
+angle; total ~45-60 min); hote numpy pour les etapes 1-3 et 5;
+aucun re-run des dossiers passes; papier inchange.
