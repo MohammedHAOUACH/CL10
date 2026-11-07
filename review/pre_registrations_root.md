@@ -4418,3 +4418,46 @@ ne bouge que sur decision separee de l'utilisateur, consigne
 explicite ici) / BATTERY-BREAK:<item> (garde echouee: candidate
 degradee, aucune revendication possible).
 Contingence: seulement sur HIT; ~10-15 min par candidate; CPU.
+
+## V401_cyclotomic_presentation_workshop - BOOKING (2026-11-07,
+run following; tier 1; category root_rebuild; suite 301).
+Property: PORTE 3 - construire la presentation que V394 a nommee
+comme missing input: un jeu de generateurs + relations portant
+e^{i/5} DANS ses constantes (theoreme V394: toute algebre fermee
+au cinquieme porte la racine dans ses constantes - ici la racine
+est mise DEDANS par construction canonique, pas par cadran).
+Famille Nommee figee MAINTENANT, regles de torsion canoniques
+(exposants 5-iemes lus de donnees certifiees, jamais de phase
+libre): Z1 tordre les 5 plans de CARTAN par zeta=e^{2i pi/5};
+Z2 zeta^-1 sur les memes; Z3 zeta^(a+b mod 5) sur les 45 plans
+(dualite des indices certifies); Z4 zeta^(a mod 5) sur les 10
+mixtes h_a W; Z5 = Z1+Z4; Z6 zeta^2 sur les 5 de Cartan (milieu
+du cinquieme); Z7 tordre le HOP certifie (ALS) par zeta, etage
+45 nu; Z8 = zeta^0 = S45 (ANCRE T0). Le functional ladder est le
+protocole V209 verbatim (etage produit sur les generateurs
+tordus, Mx = somme P_e phase(e) via projecteurs spectraux,
+X = Mx G, F_n = c(X^n)/c(G^n), fenetre [2,400]) - les constantes
+de la presentation (zeta) vivent dans les generateurs, la cible
+ne juge pas construire.
+Machinerie: chaine mp dps50 avec entrees mpf (zeta calcule a
+dps+6, generateurs certifies en entiers exacts x phase);
+projecteurs P_e par formule polynomiale sur le spectre NUMERIQUE
+de TL (les generateurs tordus ne sont plus des involutions:
+TL non hermitienne, spectre complexe possible - enregistre, pas
+casse); garde de resolution somme P_e = I a 1e-10 enregistree;
+exactite Lagrange remplacee par accord double precision (dps 50
+vs 80 a 1e-12) - tolérance arithmetique CONSIGNEE: le
+utilisateur a explicitement admis l'imperfection float64/dps
+(ecart < 1e-12 negligeable vs gate 1e-9); verification internet
+de la cible faite ce jour (CODATA-2022: derive 1.4e-6 vs epingle,
+incertitude mondiale 1.1e-5 - see ledger).
+T0: Z8 (zeta^0) reproduit la feuille V209 a 1e-9.
+GATE: |deficit - 0.9638787569864106| <= 1e-9 au premier
+croisement pi/4 (NEAR <= 5e-4). Sur HIT: batterie protocole V400
+rejouee + audit Z[zeta5] (les constantes de la candidate sont
+bien dans Z[e^{2i pi/5}] - aucun nombre decimal libre).
+Decisions: CYCLO-SUPPLIES-MU (batterie d'abord, papier inchange)
+/ CYCLO-NEAR / CYCLO-MAP (paysage des 8 tordus enregistre) /
+CYCLO-BROKEN (T0).
+Contingence: CPU mp ~8 candidates x 2 horloges x ~300 s ~
+1 h 30; GPU non requis; zero re-run des dossiers passes.
