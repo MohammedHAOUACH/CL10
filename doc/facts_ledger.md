@@ -2088,3 +2088,59 @@ la seule porte ouverte reste l'hypothese de travail V394 (algebre
 dont les constantes portent e^{i/5} sans etre une torture du
 module 32), qui n'est pas une experience mais un programme de
 construction.
+
+**Dixieme vague (V403, booking 2026-11-07) - la PORTE 3 de V394
+enfin CONSTRITE : le missing input existe comme presentation
+NOMMEE.** A(5) : module 160 = 5 x 32 ; 55 generateurs caniques
+sans cadran - 45 plans tensor I5, horloges Z_k = Z tensor C_k et
+sifts X_k = S tensor C_k sur les cinq Cartan certifies ; zeta5 =
+e^{2ipi/5} est DANS la table de multiplication : les cinq
+commutateurs de Weyl valent zeta5 exactement a 1.2e-16 (ratios
+q_k = 1 pour les cinq). Minimalite PROUVEE, pas declaree :
+spectre(C_k) inter zeta5·spectre(C_k) = vide pour les cinq -
+le module 32 = 2^5 est INCAPABLE de porter le cinquieme, le
+levage a facteur 5 est FORCED, 160 est minimal. Rang Burnside 25 ;
+contenu Cartan : spectres x5, multiset distincts INCHANGES.
+Dechet de cloture 1.000 CONSIGNE (produits C_kC_l tensor ZS hors
+span) - la presentation est nommee, pas fermee ; consigne avant
+run, assumee dans la suite. Run1 : BROKEN (normalisation tranche
+du controle /DL omise), JSON conserve, fixe, re-run : T0 controle
+160 == habillage certifie V209 a 8.0e-16. FIFTH-SCAFFOLD-LIVE.
+
+**Onzieme vague (V404, booking 2026-11-07) - l'echelle certifiee
+sur A(5) : la presentation existe et son echelle TOMBE.** Fix de
+convention CONSOMME AVANT mesure (garde bookee C2b echouait a 4.0) :
+la machinerie certifiee V79 extrait les liens adjoints par trace
+BILINEAIRE a norme unique k (f = Re(-i Tr(comm T_c)/k), remplissage
+propre) - l'extension canonique a 55 est l'ALGORITHME V79 verbatim
+sur la famille levee : bloc 45 == table certifiee a 0.0 EXACT ;
+toute composante touchant un generateur de shift vaut 0.0 (appariement
+bilineaire degenere : Tr Z^2 = Tr ZS = Tr S^2 = 0) - convention
+CONSIGNEE, pas cachee : sur A(5), le cinquieme agit par les facteurs
+G (l'algebre des mots, ou les facteurs X_k/Z_k sont pleins) et par
+les parties module des generateurs, PAS par des liens adjoints de
+shift. Habillage A(5) par Krylov exact par colonnes (620 s ; ancre
+Krylov vs blocs certifies 2.6e-16) et sa FORME FERMEE verifiee :
+D_A(5) = (45 D_cert + 10 I)/55 a 2.29e-16 - le cinquieme ne fait
+que diluer l'habillage certifie en 9/11 + 2/11 d'identite.
+MESURE (clocks bookees, aucun cadran) : prescan float premier
+croisement 21 (deficit 0.876) ; chaine mp exacte pi/4 : croisement
+a la traverse 2, deficit 1.353e-4 - le produit des 55 facteurs
+ecrase la trace a la deuxieme traverse (minimum float 2.8e-49 a
+traverse 400) ; horloge 0.2 : rung-10 = 228.8 = 18.2 x LOOP, rien
+ne lit. Gate 0.9637 a cross 2. FIFTH-LADDER-MAP : la presentation
+existe, est minimale, porte zeta5 dans ses constantes - et son
+echelle certifiee manque la porte requise (0.9639 +/- 5e-4) de
+9.64e-1. V405 NON OUVERT (condition de bookage : porte <= 5e-4
+jamais atteinte) ; clause (c) de V394 inactive. L'echelle mp de
+controle 32 a reproduit la feuille certifiee (208, 3.4e-15) - la
+machinerie est prouvee exacte des deux cotes ; la null n'est pas
+une derive.
+Fold 2026-11-08 (V403+V404) : 316 verdicts JSON (312 PASS + 4
+rouges inchanges) ; compteurs 316/313 alignes ; tableau complete
+(V403 + V404) ; papier inchange. Chasse a mu V390..V404 : la
+cible (b) de V394 - la presentation a cinquieme division - est
+desormais MESUREE et TOMSEE ; l'hypothese V394 ne survit que sous
+sa forme residuelle : une algebre dont les constantes portent
+e^{i/5} ET dont l'echelle ne s'ecrase pas - aucune candidate
+nommee ne reste dans la zone construite.
