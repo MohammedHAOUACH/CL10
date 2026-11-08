@@ -2144,3 +2144,77 @@ desormais MESUREE et TOMSEE ; l'hypothese V394 ne survit que sous
 sa forme residuelle : une algebre dont les constantes portent
 e^{i/5} ET dont l'echelle ne s'ecrase pas - aucune candidate
 nommee ne reste dans la zone construite.
+
+**Douzieme vague (V405, booking 2026-11-08) - le recensement des
+candidates non ecrasees : la candidate non diluee existe et s'ecrase neanmoins.** Inversion du mecanisme de V404 :
+les liens adjoints ne sont plus l'extraction V79 (qui annulait les
+composantes de shift) mais la projection Gram hermitienne des
+commutateurs sur la famille 55. Gardes T0 : feuilles V209/V404 LUES a
+0.0 ecart ; orthogonalite Gram 3.3e-16 (n2 = 160 partout) ; residu
+des 990 crochets [plan,plan] sur le span 55 : 3.2e-17 (so(10) close)
+; ecart liens-crochet vs liens-V79 sur le bloc 45 : 4.0 (la
+divergence de session ressaisit, garde bookee >= 1.0). Habillage
+Krylov (632 s, 12 workers fork) : nu = 1.600 - la candidate n'est PAS
+la dilution (45 Dcert + 10 I)/55. La SUPPOSITION du bookage est
+refutee par la mesure : les colonnes de liens des shifts sont encore
+nulles (max 9.0e-17) sous la convention Gram - non plus par
+appariement degere V79 mais par DUALITE DE CARTAN ([X, H] n'a aucune
+composante de Cartan) ; les crochets mixtes tombent EN TOTALITE hors
+du span 55 (residus 1.0 consignes). La divergence crochet/convention
+vit dans l'action adjointe des colonnes de plans (ecart 4.0). Pre-scan float64 n <= 600 : premier croisement
+21 (artefact float - F_21 mp exact = 1.1e7) (extension : nmax mp = 120 puis extension 400 (croisement mp 2 != float 21, regle V404)). Chaine mp dps50 exacte :
+croisement 2, deficit 1.353430672121474e-4 ; porte |deficit -
+0.9638787569864106| = 0.9637. Tour de cloture CONSIGNE : dim par
+niveaux [[0,55],[1,660],[2,3334],[3,6000]], plafond 6000 atteint - la closure force la classe
+M_5 tensor Cl0 : verifiee separablement (mots Z,S sur 5 : 25 ;
+algebre des 45 plans sur 32 : 512 exact, algorithme de rang re-
+corrige en session apres l'artefact 1069 > dim M_32 - QR without
+pivoting misread on wide blocks, corrige par QR a pivotement +
+point fixe). NO-CRUSH-CANDIDATE : la candidate structurelle nommee K1 (liens du vrai crochet) existe, est reellement non diluee, et son echelle s'ecrase neanmoins a la traverse 2 avec le MEME deficit 1.353430672121474e-4 qu'en convention certifiee (V404) - la vanille des liens de shift n'etait PAS la cause de l'ecrasement : le produit G des 55 facteurs de A(5) ecrase la trace de Cartan a la traverse 2 sous les DEUX conventions de liens. Carte complete enregistree (float 600 rungs, mp 400). Le span 55 n'est pas une sous-algebre de Lie (residus mixtes consignes) - la cloture attendue est la classe M_5 tensor Cl0 de dim 12800, dont le produit ordonne canonique n'existe pas : cadran, consigne non couru.
+
+**Treizieme vague (V406, booking 2026-11-08) - le tribunal des
+conventions declarees : la porte n'est PAS une variante de
+convention.** T0 re-ancres AVANT toute variante : identite de V402
+re-gardee (tranche d'habillage des blocks 1440 == habillage certifie
+V209 a 8.03e-16, off-blocs 0.0), feuille mp32 reproduite (croisement
+208, a 3.4e-15 de 0.9898678167368703), relation publiee
+COEF/coef_at_fifth -> relpush_10 = 5.5416553915e-4 a 0.0e+00 de
+l'ancre artefact V391 (le litteral booke 5.53e-4 est un arrondi de la
+valeur publiee - consigne dans data), ancre publication rung-10 a
+l'horloge 1/5 reproduit coef_at_fifth de V206 a 7.5e-14 - aucune
+derive de protocole. A regularisation de l'horloge : pi/4 EXACT
+croisement 208, deficit 0.9898685829 (deplacement de feuille 7.7e-7) ;
++1e-6 : 208, 0.9897840234 (8.4e-5) ; +1e-4 : croisement DEPLACE a
+204, 0.9916831292 (1.8e-3) - continuite VERIFIEE, pas supposee ;
+gates 0.0259-0.0278, loin de la porte 5e-4. B bandes declarees
+1/(16 pi), 1/(8 pi), 1/(32 pi), 1/(4 ln 45) : les quatre croisent au
+rung 3, deficits ~1e-54 - la bande n'est pas le levier. C rung et
+multiplicite de lecture : table n 208..214 x {2,3,4} ; ecart le plus
+proche de COEF 0.270 (n=208 x2 = 1.8064 ; x3 = 2.7095 = le +30.48%
+publie, enregistre) ; rungs > 209 consignes (zeros, overflow).
+D convention adjointe : liens du VRAI CROCHET sur les 45 plans
+(Gram n2 = 32 exacts, off-diagonaux 0.0 ; l'ecart de convention 4.0
+ressurgit) et la feuille certifiee est REPRODUITE a 1.52e-13
+(croisement 208) - le protocole d'echelle ne depend pas de l'axe de
+convention adjointe ; PAS de G-ERRATUM, replay dps80 non declenche
+(porte 1e-9 non atteinte). CONVENTION-TRIBUNAL-MAP : table complete
+enregistree, variante la plus proche A:pi4_p1em6 a porte 2.59e-2,
+papier inchange. L'ecart -2.60e-2 n'est PAS une variante de
+convention : la structure manquante est ailleurs.
+Fold 2026-11-08 (V405+V406) : 318 verdicts JSON (314 PASS + 4
+rouges inchanges) ; compteurs 318/315 alignes ; tableau complete
+(V405 + V406) ; papier inchange. V406 a ferme l'hypothese
+« l'ecart vient d'une convention » : regularisation, bande, rung/
+multiplicite de lecture, convention adjointe - toutes variantes
+canoniques MESUREES sur l'echelle exacte, aucune ne glisse vers
+0.9639 (plus proche 2.59e-2) ; la feuille certifiee est invariante
+a 1.52e-13 sous l'axe adjoint. V405 a MONTRE que l'inversion du mecanisme adjoint ne suffit pas : la candidate K1 a un habillage reellement non dilue (nu = 1.600) et son echelle s'ecrase neanmoins au croisement 2 avec le MEME deficit 1.353e-4 qu'en convention certifiee - la cause de l'ecrasement est dans le produit G des 55 facteurs, pas dans les liens.
+Chasse a mu V390..V406 : reste la forme residuelle de V394 avec
+CONTRAINTE SUPPLEMENTAIRE mesuree - une algebre dont les constantes
+portent e^{i/5}, dont l'echelle ne s'ecrase pas (V405 : l'echelle ne s'ecrase pas - or le produit G de la presentation A(5) ecrase a la traverse 2 sous les DEUX conventions de liens adjoints),
+et dont la lecture n'est pas deplacee par ses conventions (V406).
+Mesure V405 pour la suite : sur A(5), les liens de shift s'annulent
+sous les DEUX conventions (V79 par appariement degere, Gram par
+dualite de Cartan) - la « non-vanille des liens » n'est pas
+rattrapable sur cette presentation ; c'est le produit des facteurs
+qui porte l'ecrasement.
