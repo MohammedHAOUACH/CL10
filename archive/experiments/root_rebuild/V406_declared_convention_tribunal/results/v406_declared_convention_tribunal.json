@@ -1,0 +1,306 @@
+{
+ "id": "V406_declared_convention_tribunal",
+ "tier": 1,
+ "property": "assumed review of the declared conventions of the reading protocol (regularisation, band, reading rung/multiplicity, adjoint convention): gap from convention variant or from missing structure",
+ "status": "CONVENTION-TRIBUNAL-MAP",
+ "pass": true,
+ "data": {
+  "machine_note": "host numpy + mp; mp32 chains n<=400 x 4 angles + 1 fifth-clock chain + 1 bracket-variant D chain (+ dps80 replay D); blocks 1440^3 twice",
+  "relpush": {
+   "measured": 0.0005541655391498868,
+   "COEF_runtime": 2.076564111173832,
+   "coef_at_fifth_artifact": 2.088106865906787,
+   "published_ref_V391_artifact": 0.0005541655391498868,
+   "booked_literal": 0.000553,
+   "dev_vs_published_ref": 0.0,
+   "dev_vs_booked_literal": 0.0021076657321641434,
+   "note": "the booked literal 5.53e-4 rounds the published value printed by V391 (0.0005541655391498868); the 2e-3 gate is applied to the artifact-pinned published relation, the literal deviation is consigned"
+  },
+  "A_angles": {
+   "note": "deficit = |out[cr]|/LOOP at the first crossing (rung n, 1e-9 < |F_n| <= LOOP); None out-rungs (cG = 0) are skipped as in the certified protocol; the paper predicts continuity of the leaf under the regularisation variant - leaf_dev_vs_certified measures it",
+   "variants": {
+    "pi4_exact": {
+     "angle": "mp.pi/4",
+     "cross": 208,
+     "deficit": 0.9898685828608816,
+     "gate": 0.025989825874471073,
+     "leaf_dev_vs_certified": 7.661240113421286e-07,
+     "null_rungs": 0,
+     "F2": 68.43847015093465
+    },
+    "pi4_p1em6": {
+     "angle": "mp.pi/4 + mp.mpf('1e-6')",
+     "cross": 208,
+     "deficit": 0.9897840234231127,
+     "gate": 0.0259052664367021,
+     "leaf_dev_vs_certified": 8.379331375762966e-05,
+     "null_rungs": 0,
+     "F2": 4.869370635684865e+52
+    },
+    "pi4_p1em4": {
+     "angle": "mp.pi/4 + mp.mpf('1e-4')",
+     "cross": 204,
+     "deficit": 0.9916831292347296,
+     "gate": 0.027804372248318998,
+     "leaf_dev_vs_certified": 0.0018153124978592672,
+     "null_rungs": 0,
+     "F2": 1.1477560554544871e+41
+    },
+    "pi4_p1em8": {
+     "angle": "mp.pi/4 + mp.mpf('1e-8')",
+     "cross": 208,
+     "deficit": 0.9898678167368737,
+     "gate": 0.025989059750463173,
+     "leaf_dev_vs_certified": 3.4416913763379853e-15,
+     "null_rungs": 0
+    }
+   }
+  },
+  "B_bands": [
+   {
+    "band": "1/(16 pi) [certified = LOOP]",
+    "band_value": 0.019894367886486918,
+    "band_over_LOOP": 1.0,
+    "first_rung": 3,
+    "deficit_at_rung": 1.1606958054597394e-54,
+    "gate": 0.9638787569864106
+   },
+   {
+    "band": "1/(8 pi)",
+    "band_value": 0.039788735772973836,
+    "band_over_LOOP": 2.0,
+    "first_rung": 3,
+    "deficit_at_rung": 5.803479027298697e-55,
+    "gate": 0.9638787569864106
+   },
+   {
+    "band": "1/(32 pi)",
+    "band_value": 0.009947183943243459,
+    "band_over_LOOP": 0.5,
+    "first_rung": 3,
+    "deficit_at_rung": 2.3213916109194787e-54,
+    "gate": 0.9638787569864106
+   },
+   {
+    "band": "1/(4 ln 45) [gravitational Newton, paper l.822]",
+    "band_value": 0.06567432775346577,
+    "band_over_LOOP": 3.301151769595781,
+    "first_rung": 3,
+    "deficit_at_rung": 3.516032846929253e-55,
+    "gate": 0.9638787569864106
+   }
+  ],
+  "C_reading": {
+   "table_closed_branch_208_214": [
+    {
+     "n": 208,
+     "mult": 2,
+     "coef_read": 1.8063505667192465,
+     "overflow": false,
+     "dev_vs_COEF": 0.2702135444545857,
+     "gate": false
+    },
+    {
+     "n": 208,
+     "mult": 3,
+     "coef_read": 2.7095258500788697,
+     "overflow": false,
+     "dev_vs_COEF": 0.6329617389050375,
+     "gate": false
+    },
+    {
+     "n": 208,
+     "mult": 4,
+     "coef_read": 3.612701133438493,
+     "overflow": false,
+     "dev_vs_COEF": 1.5361370222646609,
+     "gate": false
+    },
+    {
+     "n": 209,
+     "mult": 2,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 209,
+     "mult": 3,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 209,
+     "mult": 4,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 210,
+     "mult": 2,
+     "coef_read": null,
+     "overflow": true,
+     "dev_vs_COEF": null,
+     "gate": false
+    },
+    {
+     "n": 210,
+     "mult": 3,
+     "coef_read": null,
+     "overflow": true,
+     "dev_vs_COEF": null,
+     "gate": false
+    },
+    {
+     "n": 210,
+     "mult": 4,
+     "coef_read": null,
+     "overflow": true,
+     "dev_vs_COEF": null,
+     "gate": false
+    },
+    {
+     "n": 211,
+     "mult": 2,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 211,
+     "mult": 3,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 211,
+     "mult": 4,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 212,
+     "mult": 2,
+     "coef_read": 0.7428375318371956,
+     "overflow": false,
+     "dev_vs_COEF": 1.3337265793366366,
+     "gate": false
+    },
+    {
+     "n": 212,
+     "mult": 3,
+     "coef_read": 1.1142562977557935,
+     "overflow": false,
+     "dev_vs_COEF": 0.9623078134180387,
+     "gate": false
+    },
+    {
+     "n": 212,
+     "mult": 4,
+     "coef_read": 1.4856750636743912,
+     "overflow": false,
+     "dev_vs_COEF": 0.590889047499441,
+     "gate": false
+    },
+    {
+     "n": 213,
+     "mult": 2,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 213,
+     "mult": 3,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 213,
+     "mult": 4,
+     "coef_read": 0.0,
+     "overflow": false,
+     "dev_vs_COEF": 2.076564111173832,
+     "gate": false
+    },
+    {
+     "n": 214,
+     "mult": 2,
+     "coef_read": null,
+     "overflow": true,
+     "dev_vs_COEF": null,
+     "gate": false
+    },
+    {
+     "n": 214,
+     "mult": 3,
+     "coef_read": null,
+     "overflow": true,
+     "dev_vs_COEF": null,
+     "gate": false
+    },
+    {
+     "n": 214,
+     "mult": 4,
+     "coef_read": null,
+     "overflow": true,
+     "dev_vs_COEF": null,
+     "gate": false
+    }
+   ],
+   "closest_to_COEF": 0.2702135444545857,
+   "published_branch_n10_clock_02_coef": "2.08810686590663",
+   "published_branch_anchor_dev_vs_V206": "7.48290318597356e-14",
+   "drift_note": null,
+   "closed_branch_coef_at_208_x3": 2.7095258500788697,
+   "published_gap_vs_COEF": 0.3048120380676065,
+   "note": "the closed branch reads coef = 3*(deficit)^10 = 2.7095 at rung 208 (+30%% over the runtime COEF - the named residue of the publication); rungs and multiplicities are named conventions, never fitted; F_n past 209 explodes (overflow rungs recorded as such) - the table records, no dial"
+  },
+  "D_bracket_dressing": {
+   "gram_n2_min": 32.0,
+   "gram_n2_max": 32.0,
+   "gram_offdiag_rel": 0.0,
+   "convention_dev_vs_V79_45": 4.0,
+   "cross": 208,
+   "deficit": 0.9898678167367186,
+   "displacement_vs_certified_leaf": 1.5165646516379638e-13,
+   "gate": 0.025989059750308074
+  },
+  "nearest_variant": [
+   "A:pi4_p1em6",
+   0.0259052664367021
+  ],
+  "paper_unchanged": true
+ },
+ "checks": [
+  {
+   "name": "T0-iii: V402 identity re-anchored - blocks dressing of the V79 links == certified V209 dressing (8.03e-16 <= 1e-10; off-block 0.00e+00 <= 1e-12) [46s]",
+   "pass": true
+  },
+  {
+   "name": "T0-i: mp32 leaf at pi/4+1e-8: cross 208, |deficit - 0.9898678167368703| = 3.4e-15 <= 1e-9 [284s]",
+   "pass": true
+  },
+  {
+   "name": "T0-ii: relpush_10 = 1-(COEF/coef_at_fifth)^0.1 = 5.5416553915e-04 in [4e-4,7e-4] and 0.00e+00 (<=2e-3) relative to the published relation",
+   "pass": true
+  },
+  {
+   "name": "T0-C-anchor: rung-10 at clock 1/5 reproduces coef_at_fifth of the V206 artifact (2.0881068659 vs 2.0881068659, rel 7.5e-14; BROKEN only > 1e-3)",
+   "pass": true
+  }
+ ]
+}
