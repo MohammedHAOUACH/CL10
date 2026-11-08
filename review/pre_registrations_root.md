@@ -4644,3 +4644,102 @@ au rung 12 au plus. Porte inchangee: 1e-9; NEAR 5e-4. Garde de
 validation Krylov ajoutee: l'habillage du CONTROLE (45 plans)
 par Krylov parallele == habillage certifie V209 a 1e-10 (ancre
 sur le certifie, pas sur moi-meme).
+
+## V405_noncrushing_candidate_census - BOOKING (2026-11-08, run
+following; tier 1; category root_rebuild; suite 301).
+Property: le mecanisme d'ecrasement etabli par V404 (la vanille des
+liens adjoints de shift dilue l'habillage en identite -
+D_A(5) = (45 D_cert + 10 I)/55 a 2.29e-16 - et l'echelle s'ecrase
+a la traverse 2) est-il inversable : existe-t-il une candidate
+structurelle, close pour le crochet, dont l'echelle certifiee NE
+S'ECRASE PAS (deficit >= 0.5 au premier croisement), et parmi elles
+une qui passe la porte ?
+Machine: la famille A(5) de V403 (55 generateurs sur 160, produits
+G ordonnes comme V404) equipee des liens adjoints du VRAI CROCHET -
+projection Gram hermitienne des commutateurs sur la famille (la
+famille est orthogonale au Gram hermitien, garde) et NON de
+l'extraction V79 (qui annule les composantes de shift - convention
+consignee V404). Les shifts portent donc une action adjointe
+non nulle ([plan, Z (x) C_k] = Z (x) [plan, C_k] dans le span des
+Z (x) plans), pas de dilution d'identite. Habillage par Krylov
+exact par colonnes (machinerie V404 copyee, fork explicite),
+chaine mp exacte dps50 sur 160 (chain_mp V404 copyee).
+T0 ancres: (i) deficit certifie LU de l'artefact V209
+(0.9898678167368703 @ 208) ; (ii) ecrasement A(5) LU de l'artefact
+V404 (1.353430672121474e-4 @ 2) - les deux references sont LUES,
+pas recalculees ; (iii) garde de machinerie: orthogonalite de la
+famille 55 au Gram hermitien (off-diagonaux <= 1e-9 x diagonaux) ET
+residu de projection des 990 crochets [plan,plan] sur le span 55
+<= 1e-12 (so(10) close) ; (iv) garde de convention MESUREE: ecart
+max liens-crochet vs liens-V79 sur le bloc 45 >= 1.0 (la divergence
+mesuree en session doit ressurgir - si l'ecart etait ~0 la
+machinerie est suspecte, pas la physique).
+Tour de cloture (consignation, sans gate): dimension de l'algebre
+associative engendree par les 55 (produits iteres, Gram-Schmidt
+incremental, tol 1e-9), niveau par niveau, plafond dim 6000 puis
+arret CONSIGNE ; attendu: la cloture force la classe M_5 (x) Cl0
+(dim 25 x 512 = 12800 verifiee separablement: mots de Z5,S5 sur 5
+-> 25; produits des 45 plans sur 32 -> 512) - la famille fermee
+complete n'a aucun produit ordonne canonique (le produit G de
+12800 facteurs est un cadran): CONSIGNE, non couru.
+Extension: pre-scan float64 n <= 600 (artifice d'extension de
+V404, 1 s) ; chaine mp nmax = min(400, max(120, n*+40)) ; si le
+croisement mp differe du float, extension a 400 comme V404.
+GATE (apres T0): |deficit_mp - (COEF/3)^(1/10)| <= 5e-4.
+Decision: NONCRUSH-SUPPLIES-MU (candidate passe le gate - batterie
+de confirmation AVANT toute revendication, ligne data["next"] comme
+V404) / NONCRUSH-CANDIDATE-FOUND (deficit >= 0.5 mais hors gate:
+nommee, consigne) / NO-CRUSH-CANDIDATE (tout candidat ecrase ou
+sans croisement <= 400 - carte complete enregistree) /
+CENSUS-BROKEN (T0).
+Contingence: hote numpy + mp, 12 workers fork ; cout borne par
+l'artifice d'extension (<= 6 h) ; aucun re-run des anciens
+dossiers - lecture d'artefacts.
+
+## V406_declared_convention_tribunal - BOOKING (2026-11-08, run
+following; tier 1; category root_rebuild; suite 301).
+Property: revue ASSUMEE des conventions declarées - pour chaque
+convention du protocole de lecture (papier Sections 10.1/13 et
+consignations V389-V404), la variante canonique que la convention
+elle-meme admet est MESUREE sur l'echelle exacte. Question:
+l'ecart -2.60e-2 vient-il d'une variante de convention plutot que
+d'une structure manquante ? Aucun nouveau parametre, aucun cadran:
+seules les variantes nommees ci-dessous.
+Variantes mesurees:
+A. regularisation de l'horloge: echelle exacte V209 (module 32, 45
+plans, chaine mp dps50 n<=400) aux angles pi/4 EXACT,
+pi/4+1e-6, pi/4+1e-4, pi/4+1e-8 (courante). Existence du
+croisement, rung, deficit. La prediction du papier est la
+continuite (208, 0.98987) - VERIFIEE, pas supposee.
+B. bande de croisement: paysage complet F_n (n <= 400) recompte une
+fois en mp (angle courant) ; puis pour chaque bande DECLAREE:
+1/(16 pi), 1/(8 pi), 1/(32 pi), 1/(4 ln 45) (les deux premieres et
+la derniere sont dans le papier): premier rung avec F_n <= bande,
+deficit F_n/bande en ce rung.
+C. convention de lecture: COEF_read(n) = 3 x (F_n/LOOP)^10 pour
+n in {208..214} (branche fermee - le rung de lecture est une
+convention) et n = 10 a l'horloge 1/5 (branche publiee, ancre) ;
+variantes de multiplicite 2 et 4 a n = 208 (multiplicites nommees,
+jamais ajustees). Table contre COEF (config, runtime) ; ecart au
++30% publie enregistre.
+D. convention adjointe: l'echelle a pi/4+1e-8 sur les 45 plans avec
+l'habillage du VRAI CROCHET (blocks expm, machinerie V404 copyee,
+liens = coefficients de projection des crochets sur la base 45):
+la feuille certifiee (208, 0.9898678167368703) est-elle reproduite
+ou DEPLACEE ? Si deplacee: CONVENTION-SENSITIVE, deplacement
+mesure enregistre, drapeau G-ERRATUM-CANDIDATE - protocole
+d'errata consigne, NON execute.
+T0 ancres: (i) feuille mp32 a pi/4+1e-8: deficit a 1e-9 et
+croisement 208 ; (ii) relation publiee COEF/coef_at_fifth (artefact
+V206) -> relpush_10 a 2e-3 relatif de 5.53e-4 ; (iii) identite de
+V402 ancoree AVANT usage de la machinerie blocks: slice(exp(i g
+TL_V79))/45 == habillage exact V209 (blocks45 de V209.skeleton) a
+1e-10.
+Decision: CONVENTION-REVISION-FOUND (une variante atteint
+|deficit - (COEF/3)^(1/10)| <= 5e-4 - nommer la variante, table
+consignee, drapeau PAPIER-A-REVISER, protocole d'errata AVANT
+tout changement, aucun changement de papier dans cette
+experience) / CONVENTION-TRIBUNAL-MAP (table complete, variante
+la plus proche enregistree, papier inchange) / TRIBUNAL-BROKEN (T0).
+Contingence: mp dps50, chaines n <= 400 x 4 angles + 1 variante D
+(blocks 1440^3 une fois) ; <= 1 h30 ; hote numpy.
