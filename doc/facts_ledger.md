@@ -2491,3 +2491,59 @@ plafond PDG-2026 cite dans le papier (0.12 eV) reste TROIS fois plus
 lache que le pin serre - le papier n'est pas falsifie par les chiffres
 2026. Le corpus est a 325 experiences (322 de publication), 321 PASS +
 4 rouges (la ligne de rouge attendue).
+
+**Vingtieme vague (V414, booking 2026-11-10 + avenant d'ancre consomme
+avant re-run) - LE TRIBUNAL DE L'HORLOGE CINQUIEME ET LA DEFINITION DU
+MECANISME MANQUANT.** Le mecanisme cherche par tout le programme mu
+(V389-V411, V404-V411) a desormais une ADRESSE MESUREE et une
+DEFINITION complete. L'adresse (papier l.877, O8) : la porte est
+l'amplitude d'insertion 0.9638787569864106 = (COEF/3)^(1/10) a
+l'ecran rung-10 ; la feuille certifiee 0.9898678167368703 a la
+traverse 208 est un autre angle (l'horloge fermee). V414 juge la
+derniere variable qui n'avait jamais ete jugee comme variable :
+L'HORLOGE ELLE-MEME. Moteur V410 verbatim, seul changement la paire
+{pi/4, pi/4+1e-8} -> {1/5 exact, 1/5+1e-8} ; l'ancre d'ancienne
+horloge est re-jougee sur les bits de dressing CACHES de V410
+(l'appareil retrouve l'ecrasement avant de juger - 11 ancres T0
+vertes dont la feuille V209 a 3,4e-15 et l'ancre def10 de V411 a
+5e-11 apres l'avenant : l'ancre V411 vit au cinquieme EXACT, le
+jumeau +1e-8 lit 2,76e-6 plus loin - sensibilite de la porte au
+cadran d'horloge, consignee). Verdict FIFTH-CLOCK-VOID : les cinq
+sifts certifies k=1..5 aux deux horloges du cinquieme annulent le
+contenu de Cartan a TOUT rung defini (60 crans VANISHING chacun -
+nullite mod-5, pas meme de traverse a lire) ; le controle k=0
+s'ecrase au rung 56 (2,339e-4) - l'ecrasement A(5) est INDEPENDANT
+de l'horloge ; la chaine mp32 nue au cinquieme exact traverse PILE
+au rung 10 (la coincidence du papier) avec def10 =
+0.9644132015482025 et manque la porte de 5.3444e-04 - le residu O8
+en chiffres mp. LA DEFINITION (consignee par la carte complete des
+habitats) : le mecanisme manquant est la structure qui doit (i)
+porter le defaut d'echelle a exactement 0.9638787569864106 a
+l'ecran rung-10 sous une horlogue RATIONNELLE tout en laissant la
+feuille certifiee 0.9898678167368703 a la traverse 208 sous
+l'horloge fermee intacte (continuite gardee), (ii) respecter la
+regle de selection exacte des boucles impaires et la factorisation
+des jambes, (iii) REALISER le facteur de somme 2.31 qu'aucun
+ensemble de noeuds ne realise (papier l.877), (iv) fermer
+algebriquement l'horloge 1/5 - ce que la classe de fermeture
+{pi/2, pi/4} du module ne fait pas (papier s.5.2, recensement
+18604 cellules / 4 fermetures, plus proche 0.585). Et il ne peut
+PLUS etre : un habillage (carte V389-V411 COMPLETE, plafond
+d'impossibilite certifie 2.047-2.114 des deux cotes), le cinquieme
+x geometrie vivante x horloge luee (V410 + V414), un canal ou une
+insertion dynamique (V325/V395, papier l.877 : 600 valeurs, sol de
+3,6e2, bimodalite {0.90, 0.99} sans le 0.964 requis), une variante
+de convention (V406 MAP), les constantes d'observation (papier
+l.877 : ne bougent aucun verdict), ni le facteur module (BORNE,
+papier s.5.6 - ce que le module bouge est le facteur combinatoire
+3 vs 6). Le mecanisme est donc UN OBJECTIF ALGEBRIQUE EXPLICITE :
+un element de la classe des fermetures de pas algebrique hors de la
+classe de symetrisation du module cubique actuel - c'est-a-dire une
+EXTENSION du module (le theoreme G4 de V403 force le levage 5 par
+stabilite spectrale ; V404/V410 montrent que l'extension A(5) telle
+quelle s'ecrase) dont l'operateur de cran porte a la fois le
+cinquieme ET une composante hors-Cartan non annulante. Le corpus
+(enregistre F2 comme decision : deficit certifie 0.98987 contre
+0.96388 requis) est a 326 experiences (323 publication), 322 PASS +
+4 rouges ; papier inchange - O8/F2 restent publies tels quels,
+dorenavant avec la definition et l'habitat ferme.
