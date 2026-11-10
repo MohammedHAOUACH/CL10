@@ -4941,3 +4941,24 @@ polishes, seuils de garde : split de cluster <= 1e-10, min|S_k| >=
 1e-6, anisotropie conique <= 1e-9 (215 directions), rho_comm > 1e-3,
 invariance du cluster <= 1e-12, caractere == A1g(+)T1u exactement,
 covariance Gamma de U(0) <= 1e-12, fermeture <= 24. GPU 1 epingle.
+
+## SECOND AVENANT V408 (2026-11-10, consomme AVANT re-run) :
+l'appareil doit mesurer l'obstruction LA OU ELLE SE TROUVE. Premier
+run (booké, consigné integralement) : grille 9^6 -> plateau
+d'objectif 0.1 apres polish; le niveau 1 contient des points a split
+de cluster EXACTEMENT nul (statistique {+i x4, -i x4}, fermeture
+d'ordre 4 a pi/4 - la degenerescence ET la fermeture existent donc
+sur l'espace booké) mais le polish s'en ecarte et les gardes ne sont
+evalues qu'apres polish. Avenant : les gardes de donnee sont
+evaluees aussi (i) sur les 40 meilleurs points BRUTS de la grille
+(split proxy minimal), et (ii) par 20 polishes de jitter (sigma
+2e-3, RNG a graine fixee 20261110) autour des 20 meilleurs points
+bruts, d'OBJECTIF DE LINEARITE -min|S_k| avec penalinite split >
+1e-10 (x1e4) et caracteres - c'est-a-dire la recherche la plus
+directe autorisee d'une tangente non nulle sur la variete
+degeneree. Seuils de garde INCHANGES. Consignation attendue et
+statuée par la decision OBSTRUCTED : max min|S_k| enregistre sur la
+variete degeneree mesuree ; si 0 a 1e-15, l'enonce devient :
+l'espace booké porte la degenerescence A1g(+)T1u et sa fermeture,
+MAIS la variete est plate partout - la piece ouverte de V191 (5)
+n'est pas une question de parametres.
