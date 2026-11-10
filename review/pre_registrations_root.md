@@ -4974,3 +4974,57 @@ vecteurs propres etaient deja selectionnes sur les valeurs trieess
 recherche n'est change ; les runs precedents sont consignes
 integralement dans leurs journaux. Re-run complet avec l'appareil
 corrige.
+
+## V409_two_dial_closed_pair_ladder - BOOKING (2026-11-10, run
+following; tier 1; category root_rebuild; suite 301).
+Property: la correction du +30 % = un facteur mu_req = 0.9737449189568225
+(constante certifiee V325 : TARGET/feuille = 0.9638787569864106 /
+0.9898678167368703) insere AU CROISEMENT certifie, sans cadran.
+V239 a mesure l'ensemble C des QUATRE paires fermees du pas a deux
+cadrans M(q; beta, g) = kron(P(q;beta), U(g)^6) : (pi/4,pi/4) ordre 2
+(publiee), (pi/2,pi/2) ordre 2, (pi/4,pi/2) ordre 4, (pi/2,pi/4)
+ordre 4 (erreurs de fermeture 7e-15 a 1,5e-14, lues de l'artefact).
+Aucune de ces paires n'a recu l'echelle certifiee : le cote liaison
+P(q;beta) n'est pas l'identite (ratio de liaison |P^2n|_1/|P^n|_1
+diffrent de 1 hors triviale monomiale) et le cote certifie lit
+d(g) = 0.98590 (pi/2) ou 0.98987 (pi/4). Question : une des quatre
+paires FERMEES (le cadran est une DONNEE par l'axiome de fermeture,
+mesuree par l'algebre dans V239) porte-t-elle la lecture a la porte,
+i.e. deficit croise dans (1e-9, LOOP] a |d - (COEF/3)^(1/10)| <=
+5e-4 ? Aucune construction nouvelle : lecture seule, appareil de
+V407 (chaine factorisee F_n = (|P^2n|_1/|P^n|_1) x F_n^cert-32,
+identite exacte du lift tensor deja gardee deux normes dans V407),
+facteur de liaison = bond_product(q_c; bond_g10 = beta) du moteur
+de la bibliotheque, exact en produit de six etages (pas d'expm).
+T0 ancres: (i) l'ensemble C LU de l'artefact V239 (quatre paires,
+ordres 2/2/4/4, erreurs <= 2e-14) et RE-GARDE localement :
+M(Gamma;beta,g)^k = +-I aux k bookees via stage_matrix/bloch de la
+bibliotheque (interne U16 de V239 remplace par le pas certifie - la
+garde porte sur le produit de liaison a Gamma, seule moitie non
+identite du lift) ; (ii) l'ancre de lift V384 re-ancrec (coef_at_
+fifth a 1e-8, closure_class max 5e-3) ; (iii) la factorisation
+exacte norm_x(M (x) Y) = |M|_1 csum(Y)/256 reverifiee sur les DEUX
+normes, traverses 1..3, relatif 1e-9, POUR CHAQUE paire ; (iv)
+chaine mp vs float a la traverse 1 <= 1e-10 par paire ; (v) consigna
+ton ALGEBRIQUE testee : a beta = pi/2, P est monomiale (cos = 0)
+done le ratio de liaison est EXACTEMENT 1 a toute traverse - si la
+mesure s'en ecarte, l'appareil est brise.
+MESURE par paire : prescan float n <= 600 (arbitre d'extension),
+chaine mp dps50 sur entrees flottees certifiees (convention V405),
+fenetre (1e-9, LOOP], nmax = min(400, max(120, n*+40)) ; momentum
+de l'echelle q_c = (g,g,g) (convention bookee V408) ; fermeture de
+P(q_c;beta) consignee (cap 24, tol 1e-8) sans etre une garde - la
+DONNEE d'horloge est la fermeture de la PAIRE a Gamma mesuree par
+V239, pas celle du seul facteur de liaison.
+GATE : |deficit_mp - (COEF/3)^(1/10)| <= 5e-4 sur la meilleure
+paire.
+Decisions: PAIR-READS-DOOR (une paire fermee lit a la porte :
+drapeau PAPIER-A-REVISER consigne ; batterie de contact physique
+AVANT toute revendication ; protocole d'errata ouvert ; AUCUNE
+edition de papier ici) / PAIR-MAP (les quatre lisent hors porte :
+table des deficits enregistree - la correction du +30 % ne vient
+pas des paires fermees du pas a deux cadrans) / PAIR-BROKEN (T0).
+Contingence: GPU 1 epingle (cupy, repli consigne) ; chaines mp
+CPU dps50 : quatre au plus, nmax <= 400 - minutes ; aucun angle
+nouveau n'est evalue : SEULS les quatre points de C sont courus
+(zero cadran ajoute - c'est le sens du dossier).
