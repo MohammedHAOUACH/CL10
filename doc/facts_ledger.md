@@ -2383,3 +2383,49 @@ conclusions de V404/V405 survivent, reformulees SANS chiffre de
 loterie ; annotations [CORRECTION] inserees dans leurs entrees du
 present registre. Pli : registre 322 (318 PASS + 4 rouges inchanges),
 compteurs README 322/319, papier inchange.
+
+**Dix-huitieme vague (V411, booking 2026-11-10) - les QUARANTE-CINQ
+plans certifies au tribunal exact des deux contacts, jugement COMPLET :
+PLANES-VOID.** V392 n'avait juge que deux plans (plane-00 : distance
+8.316e-3, r_exact 33.069 ; plane-13 : sans racine) - cette fois la
+classe entiere, les 45 canaux de V350.PLANES (feuille V404/V405,
+sans re-etiquetage), protocole V392 copie verbatim (deux additions
+marquees (a)/(b) : elargissements d'arbre enregistres, prediction
+libre n* dans [190,215]) : epingle le cinquieme (1/5, arbre
++-0.05..0.4, bissection dps 50) puis predit pi/4 sans cadran.
+T0 : feuille nue V209 rejouee a 1e-16 ; plane-00 rejoue la feuille
+V392 a difference 0.0 (machinerie ancre avant jugement).
+MESURE : 23 resolus / 22 sans racine au cinquieme (enregistre) /
+0 soulevement de parite. RECORD du cinquieme : plane-44 (paire (8,9))
+deficit 0.969678287, croisement n* = 203, r_exact = 37.777, distance
+5.800e-3 - devant plane-00 (8.316e-3, rejouee a 1e-12). Podium :
+plane-44 (37.78), plane-39 (35.55), plane-00 (33.07). Plus grand
+r_exact en fenetre = 37.78 < requis ; d'autres plans donnent
+r ~ 0.04 (colles a la feuille) ou explosent (1852) sans jamais
+traverser la porte. AUCUN canal de plan certifie n'atteint le
+deplacement requis au croisement.
+CERTIFICAT BIDIRECTIONNEL (lemme sur constantes reservees, dps 40,
+arithmetique des feuilles certifiees) : deplacement requis au
+croisement r_gate = (0.9898678167368703 - 0.9638787569864106) /
+(0.9644132015 - 0.9638787569864106) = 48.6282 (convention absolue ;
+la convention relative de V391 encadre a 47.3777, meme verdict) ;
+or tout habillage INSERE et compose multiplicativement par cran
+(ressort unique, amplitude par cran) est plafonne au cran epingle :
+lineaire = bloc structurel 207/9 = 23.000 exact (constante V391),
+geometrique exact = 23.7515 au maximum - facteur de manque certifie
+2.047 a 2.114, coherent avec le 1/2.0626 mesure de V390. Les plans
+juges sortent de ce plafond (mesures jusqu'a 37.78) sans jamais
+atteindre 48.628 - leur deplacement au 208 reste borne par la
+feuille. La CARTE DES CLASSES NOMMEES V389-V411 est desormais
+COMPLETE : escaliers (V389/V390), canaux propres et paires (V392/
+V395), presentations changees (V396/V398), axe mixte (V399),
+ratios de liaison des paires fermees (V407-V409), cinquieme habille
+(V410), plans complets (V411). Le residu O8 n'est plus une recherche
+de fournisseur : c'est une MARGE CERTIFIEE (fourniture requise
+48.63 hors de portee de toute dressing composable par cran <= 23.75
+et de tout canal nomme juge <= 37.78 en fenetre) et un probleme
+ouvert publie. Decision : PLANES-VOID (3/3 T0). Pli : registre 323
+(319 PASS + 4 rouges inchanges V369/V373/V374/V381), compteurs
+README 323/320, papier inchange - ses affirmations etaient bookees
+et restent exactes ; la chasse a mu s'arrete sur jugement complet,
+pas sur essoufflement.
