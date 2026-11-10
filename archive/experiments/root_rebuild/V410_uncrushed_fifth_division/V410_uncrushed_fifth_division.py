@@ -416,6 +416,92 @@ def cmp_expm(Mp, scale_bits):
     return E
 
 
+def cmp_ctrace_kron(Sn, Bn32):
+    tr5 = sum(Sn[i][i] for i in range(5))
+    tot = mp.mpf(0)
+    for k in range(5):
+        Ck = CART32[k]
+        acc = mp.mpc(0)
+        for a in range(DS):
+            for b in range(DS):
+                c = Ck[a, b]
+                if c != 0:
+                    acc += mp.mpc(complex(c)) * Bn32[b][a]
+        tot += abs(tr5 * acc)
+    return tot
+
+
+def _iid(n):
+    return [[(mp.mpc(1) if i == j else mp.mpc(0))
+            for j in range(n)] for i in range(n)]
+
+
+_CH = {}
+
+
+def _chain_worker(i):
+    """one mp chain (variant, clock) in a fork-inherited worker - the
+    dressings/operators are read from _CH (no pickling of 160x160
+    complex blocks), the worker returns plain floats + log lines."""
+    spec = _CH["specs"][i]
+    kk, ctag, gv, NM = spec["kk"], spec["ctag"], spec["gv"], spec["NM"]
+    tag = "k%d" % kk
+    mp.mp.dps = 56
+    D = _CH["Dmeas_by"][ctag]
+    if kk == 0:
+        U = np.kron(I5, np.asarray(V206.step(gv), dtype=np.complex128))
+    else:
+        U = np.kron(S5, CART32[kk - 1])
+    N = D @ U @ U
+    Np = topairs(N, 56)
+    Sp5 = topairs(I5 if kk == 0 else S5, 56)
+    Bp32 = topairs(np.asarray(V206.step(gv), dtype=np.complex128)
+                   if kk == 0 else CART32[kk - 1], 56)
+    Aqm = V407m.Aq(np.array([gv, gv, gv]))
+    maxabs = float(np.abs(gv * Aqm).max())
+    s_bits = max(6, int(math.ceil(math.log2(maxabs + 1.0))))
+    Bp = cmp_expm([[(-1j * gv) * complex(Aqm[a][b])
+                    for b in range(NS)] for a in range(NS)], s_bits)
+    Xp2, Bn, B2n = _iid(M160), _iid(NS), _iid(NS)
+    Sn, Bn32 = _iid(5), _iid(32)
+    B2 = cmm(Bp, Bp)
+    t0w = time.time()
+    minval, minrung, crushed_at = None, None, None
+    land, brat = {}, {}
+    logs = []
+    for n in range(1, NM + 1):
+        Xp2 = cmm(Xp2, Np)
+        Sn = cmm(Sn, Sp5)
+        Bn32 = cmm(Bn32, Bp32)
+        Bn = cmm(Bn, Bp)
+        B2n = cmm(B2n, B2)
+        den = cnorm1(Bn) * cmp_ctrace_kron(Sn, Bn32)
+        if den == 0:
+            continue
+        brat[n] = float(cnorm1(B2n) / cnorm1(Bn))
+        num = cnorm1(B2n) * cmp_ctrace160(Xp2)
+        F = num / den
+        d = abs(F) / LOOP
+        land[n] = float(d)
+        if 1e-9 < abs(F) <= LOOP:
+            if minval is None or d < minval:
+                minval, minrung = float(d), n
+            if d <= 1e-3:
+                crushed_at = n
+                logs.append("  mp %s/%s: CRUSH established at rung %d "
+                            "(%.3e), chain stops (nmax_eff %d)"
+                            % (tag, ctag, n, d, n))
+                break
+        if n % 40 == 0:
+            logs.append("  mp %s/%s rung %d F/LOOP=%.6e (%.0fs)"
+                        % (tag, ctag, n, d, time.time() - t0w))
+    return {"i": i, "minval": minval, "minrung": minrung,
+            "crushed_at": crushed_at, "nmax_eff": max(land) if land else 0,
+            "landscape": land, "bond_at_min": (brat.get(minrung)
+                                               if minrung else None),
+            "logs": logs}
+
+
 def main():
     t0 = time.time()
     log("V410: fifth division x certified sifts X_k x V191 bond; backend %s"
@@ -745,10 +831,16 @@ def main():
     # ------------------------------------------------------------------
     PMAX = 30 if SMOKE else 600
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
-    variants = {}
+    # Phase A: float prescan (GPU 1 pinned) for all twelve variant x
+    # clock cells + nmax per the booked rule (float crossing =
+    # extension arbiter). Phase B: the twelve mp chains run
+    # CONCURRENTLY on six fork workers - mpmath is CPU-only (no GPU
+    # path exists for the exact arithmetic; GPU 1 already carries the
+    # float grid; the V404 host RAM note bounds workers at 6).
+    rows = {}
+    specs = []
     for kk in range(6):
         tag = "k%d" % kk
-        vdata = {}
         for ctag, gv in [("pi4", G0), ("pi4_p1em8", G0 + 1e-8)]:
             D = Dmeas_by[ctag]
             if kk == 0:
@@ -759,7 +851,6 @@ def main():
             N = D @ U @ U
             Bqmv = V407m.Bq(np.array([gv, gv, gv]), gv)
             row = {}
-            # float prescan
             if _cp is not None:
                 Cst = _cp.array(np.stack(CART32))
                 Xf, Gf2 = _cp.array(N), _cp.array(U)
@@ -802,19 +893,14 @@ def main():
                    "min_in_window_float": (minin / LOOP if minin else None),
                    "landscape_float": {str(n): abs(pf[n]) / LOOP
                                        for n in pf if pf[n] is not None}}
-            log("variant %s clock %s: float cross %s def %s min-in-window "
-                "%s" % (tag, ctag, cr,
-                        "%.3e" % row["deficit_float"]
-                        if row["deficit_float"] is not None else "None",
-                        "%.3e" % row["min_in_window_float"]
-                        if row["min_in_window_float"] is not None
-                        else "None"))
-            # AVENANT BIS COUT: all twelve mp chains run (the float64
-            # content collapses under the crush - no float crush
-            # detection possible). nmax per the booked extension rule
-            # (float crossing = arbiter); early stop at the first
-            # LIVING crossing (deficit > 1e-3), crushed variants run
-            # the full nmax (that is the FIFTH-STILL-CRUSHED proof).
+            log("variant %s clock %s: float cross %s def %s "
+                "min-in-window %s" % (tag, ctag, cr,
+                                      "%.3e" % row["deficit_float"]
+                                      if row["deficit_float"] is not None
+                                      else "None",
+                                      "%.3e" % row["min_in_window_float"]
+                                      if row["min_in_window_float"]
+                                      is not None else "None"))
             crf = next((n for n in range(2, PMAX + 1)
                         if pf[n] is not None and abs(pf[n]) <= LOOP),
                        None)
@@ -823,97 +909,51 @@ def main():
             row["cross_float_rule"] = crf
             row["nmax_mp"] = NM
             row["mp_run"] = True
-            mp.mp.dps = 56
-            Np = topairs(N, 56)
-            # exact kron form of the denominator (identity guarded by
-            # T0-iii): X_k^n = S5^n (x) B32^n, content factorizes
-            Sp5 = topairs(I5 if kk == 0 else S5, 56)
-            Bp32 = topairs(np.asarray(V206.step(gv), dtype=np.complex128)
-                           if kk == 0 else CART32[kk - 1], 56)
-
-            def cmp_ctrace_kron(Sn, Bn32):
-                tr5 = sum(Sn[i][i] for i in range(5))
-                tot = mp.mpf(0)
-                for k in range(5):
-                    Ck = CART32[k]
-                    acc = mp.mpc(0)
-                    for a in range(DS):
-                        for b in range(DS):
-                            c = Ck[a, b]
-                            if c != 0:
-                                acc += mp.mpc(complex(c)) * Bn32[b][a]
-                    tot += abs(tr5 * acc)
-                return tot
-
-            Aqm = V407m.Aq(np.array([gv, gv, gv]))
-            maxabs = float(np.abs(gv * Aqm).max())
-            s_bits = max(6, int(math.ceil(math.log2(maxabs + 1.0))))
-            Bp = cmp_expm([[(-1j * gv) * complex(Aqm[a][b])
-                            for b in range(NS)] for a in range(NS)],
-                          s_bits)
-
-            def Iid(n):
-                return [[(mp.mpc(1) if i == j else mp.mpc(0))
-                        for j in range(n)] for i in range(n)]
-
-            Xp2, Bn, B2n = Iid(M160), Iid(NS), Iid(NS)
-            Sn, Bn32 = Iid(5), Iid(32)
-            B2 = cmm(Bp, Bp)
-            out, bratio = {}, {}
-            minval, minrung, crushed_at = None, None, None
-            for n in range(1, NM + 1):
-                Xp2 = cmm(Xp2, Np)
-                Sn = cmm(Sn, Sp5)
-                Bn32 = cmm(Bn32, Bp32)
-                Bn = cmm(Bn, Bp)
-                B2n = cmm(B2n, B2)
-                bratio[n] = cnorm1(B2n) / cnorm1(Bn)
-                den = cnorm1(Bn) * cmp_ctrace_kron(Sn, Bn32)
-                # honest structure: the sifted step's Cartan content
-                # vanishes unless 5 | n (Tr5(S5^n) = 0 mod 5) - F is
-                # undefined there, not a crossing
-                if den == 0:
-                    out[n] = None
-                    continue
-                num = cnorm1(B2n) * cmp_ctrace160(Xp2)
-                out[n] = complex(num / den)
-                d = abs(out[n]) / LOOP
-                if 1e-9 < abs(out[n]) <= LOOP:
-                    # AVENANT TROIS: crushed := minimum deficit over
-                    # ALL window crossings; a crossing at or under
-                    # 1e-3 establishes the crush and ends the chain
-                    if minval is None or d < minval:
-                        minval, minrung = d, n
-                    if d <= 1e-3:
-                        crushed_at = n
-                        break
-                if n % 20 == 0:
-                    log("  mp %s/%s rung %d F/LOOP=%s (%.0fs)"
-                        % (tag, ctag, n,
-                           "%.6e" % d if out[n] is not None
-                           else "undef(5n)", time.time() - t0))
-            row["nmax_effective"] = len(out)
-            row["crushed_rung"] = crushed_at
-            row["cross_mp"] = minrung
-            row["deficit_mp"] = minval
-            row["landscape_mp"] = {str(n): abs(out[n]) / LOOP
-                                   for n in out if out[n] is not None}
-            if minrung is not None:
-                row["bond_ratio_at_cross_mp"] = float(bratio[minrung])
-                row["gap_to_target"] = abs(minval - TARGET_DEF)
-            log("  mp %s/%s: min-crossing %s def %s crushed_at %s "
-                "nmax_eff %d (%.0fs)"
-                % (tag, ctag, minrung,
-                   "%.8f" % minval if minval is not None else "None",
-                   crushed_at, len(out), time.time() - t0))
+            rows[(kk, ctag)] = row
+            specs.append({"kk": kk, "ctag": ctag, "gv": gv, "NM": NM})
+    _CH["specs"] = specs
+    _CH["Dmeas_by"] = Dmeas_by
+    log("launching the twelve mp chains on six fork workers (%.0fs)"
+        % (time.time() - t0))
+    import multiprocessing
+    ctxm = multiprocessing.get_context("fork")
+    results = {}
+    with ctxm.Pool(6) as poolm:
+        for res in poolm.imap_unordered(_chain_worker, range(len(specs))):
+            for line in res["logs"]:
+                log(line)
+            sp = specs[res["i"]]
+            results[(sp["kk"], sp["ctag"])] = res
+            log("chain k%d/%s done: min-crossing %s def %s crushed_at "
+                "%s nmax_eff %s (pool %.0fs)"
+                % (sp["kk"], sp["ctag"], res["minrung"],
+                   "%.8f" % res["minval"] if res["minval"] is not None
+                   else "None", res["crushed_at"], res["nmax_eff"],
+                   time.time() - t0))
+            with open(os.path.join(HERE, "results",
+                                   "v410_partial.json"), "w") as fh:
+                json.dump({"chains_done": sorted(
+                    "k%d|%s" % k for k in results),
+                    "t_elapsed_s": time.time() - t0}, fh, indent=1,
+                    default=str)
+    variants = {}
+    for kk in range(6):
+        tag = "k%d" % kk
+        vdata = {}
+        for ctag in ("pi4", "pi4_p1em8"):
+            row = rows[(kk, ctag)]
+            res = results[(kk, ctag)]
+            row["nmax_effective"] = res["nmax_eff"]
+            row["crushed_rung"] = res["crushed_at"]
+            row["cross_mp"] = res["minrung"]
+            row["deficit_mp"] = res["minval"]
+            row["landscape_mp"] = {str(n): v for n, v in
+                                   sorted(res["landscape"].items())}
+            if res["minrung"] is not None:
+                row["bond_ratio_at_cross_mp"] = res["bond_at_min"]
+                row["gap_to_target"] = abs(res["minval"] - TARGET_DEF)
             vdata[ctag] = row
         variants[tag] = vdata
-        data["variants"] = variants
-        with open(os.path.join(HERE, "results",
-                               "v410_partial.json"), "w") as fh:
-            json.dump({"variants_done": sorted(variants),
-                       "variants": variants, "t_elapsed_s":
-                       time.time() - t0}, fh, indent=1, default=str)
     data["variants"] = variants
 
     # GATE: a non-crushed variant (deficit > 1e-3) reading at 5e-4.
