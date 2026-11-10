@@ -5274,3 +5274,56 @@ l'echelle certifiee sur A(5) n'a AUCUNE lecture stable dans la fenetre -
 les rungs stables sont hors fenetre (>= 44), les rungs de la serie 4m+2
 ne parlent que par bruit de bits ; la decision d'ecrasement de V404 est
 independante de tout chiffre de loterie.
+
+## V411_planes_full_two_contact_tribunal - BOOKING (2026-11-08, run
+following; tier 1; category root_rebuild; suite 322).
+Property: JUGER ENFIN la classe complete des canaux de plans certifies
+sur le ladder exact. V392 n'avait appele que PLANES[0] (r_exact =
+33.069, deficit 0.972194360417 a n* = 197 - le RECORD hors classes
+tuees) et PLANES[13] (aucune racine jusqu'a +-0.4, elargissements
+enregistres). V395 a ferme les paires de canaux de valeurs propres (le
+bracket n'est pas connexe par chemin). Le requis r_req = 47.37768624778425
+(V391, imprime AVANT mesure, jamais dans une construction) vit ENTRE
+33.069 (plane-00) et 76.577 (canal e-12, depasse par le bas). Les 45
+plans certifies sont la derniere classe NOMMEE complete jamais jugee
+au tribunal des deux contacts exacts. Question : un plan certifie
+J = PLANES[k], k = 0..44, epingle au cinquieme, lit-il le crossing
+certifie exactement ?
+Candidats figes MAINTENANT (45 membres, liste = la famille des 45 plans
+certifies de V209.skeleton(), jamais reordonnee ; AUCUNE occurrence de
+COEF, OBS_DEF ou r_req dans la construction - seulement dans le
+jugement) : pour chaque k, protocole V392 VERBATIM : alpha resolu en mp
+par bissection (30 it, arbre [-0.05,0.05], elargissements x2 enregistres
+jusqu'a [-0.4,0.4]) sur deficit_10 := 16 pi |F~_10(1/5)| = OBS_DEF =
+0.9638787569864106 a 1e-12 ; puis ladder EXACT complet a l'angle
+"mp.pi/4 + mp.mpf('1e-8')", dps 50, nmax 208 : premier croisement n*
+dans [190,215] (plancher 1e-9, |F~|/LOOP <= 1), deficit := |F~_{n*}|/LOOP.
+Garde structurelle par membre : parite du plan (le deplaceur du couteau
+d'annulation - les membres qui soulevent la traversee (n* hors
+[190,215] ou cote souleve de la parite, homologue des +9.2e8 de V390)
+sont ENREGISTES comme soulevements, pas comme defauts).
+T0 (machine, avant tout membre) : (a) le ladder nu reproduit la feuille
+V209 0.9898678167368703 a 1e-9 et first_crossing_n = 208 (V392 verbatim)
+; (b) PLANES[0] rejoue la feuille V392 0.972194360417 (n* = 197) a 1e-12
+- la machinerie de canal plan est ancoree sur le certifie ; (c) les 8
+feuilles simples V392 sont LUES de son JSON (pas re-run), enregistrees.
+Balayage float64 preliminaire (copie float64 de la machinerie V392,
+chaine complete n <= 215, par membre) pour bracket de deficit(alpha),
+n*, et presence de racine dans l'arbre - l'arbre mp ne peut pas elargir
+sans le dire.
+GATE : |deficit - 0.9638787569864106| <= 1e-9 pour un canal NOMME ;
+NEAR <= 5e-4. r_exact := deplacement_208/deplacement_10 enregistre par
+membre (paysage complet des 45 r tries par |deficit - cible| - DONEE
+structurelle, pas cadran).
+Decisions: PLANES-SUPPLIES-MU (un canal passe le gate 1e-9 : FOURNITURE
+par contrainte, batterie V396-CONFIRMATION bookee par V392 OBLIGATOIRE
+AVANT toute revendication, papier inchange dans ce dossier) /
+PLANES-NEAR (canal <= 5e-4 nomme + batterie) / PLANES-VOID (paysage
+complet enregistre ; la classe des plans certifies est alors JUGEE
+COMME les canaux de valeurs propres par V395 : jugement complet, pas un
+null de plus) / LADDER-BROKEN (T0 echoue).
+Contingence: mp dps 50 CPU (pin = chaine n = 10 seulement : ~3 s x 30 it
+; puis 1 chaine complete n = 208 par membre resolu : ~1-2 min ; total
+45 membres ~ 2-3 h ; float64: minutes); GPU non requis (arithmetique
+32-dim arbitraire, mesure V398); aucun re-run des dossiers passes -
+lecture de leurs JSON; papier inchange dans ce dossier.
