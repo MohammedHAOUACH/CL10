@@ -719,11 +719,14 @@ def main():
                                   if r["minT"] is not None], default=None),
         "best_lin_obj": jit[0][0],
         "note": ("the degenerate locus (cluster split <= 1e-10) EXISTS on "
-                 "the booked space with closure of order 4 at the certified "
-                 "clock, but every measured point of it has tangent norm "
-                 "min|S_k| = 0 to 1e-15: the locus is FLAT - the linear "
+                 "the booked space - it closes at Gamma (orders %s) but "
+                 "never at the ladder momentum q_c within the cap 24 - "
+                 "and every measured point of it has tangent norm "
+                 "min|S_k| = 0 to 1e-15: the locus is FLAT; the linear "
                  "A1g(+)T1u coupling V191 requires is not a parameter "
                  "question in the six-coefficient stage space"
+                 % sorted({r["closure_Gamma"] for r in sp0
+                           if r["closure_Gamma"]})
                  if sp0 else "no exact degeneracy survived the guards")}
     log("guards: %d finalists pass ALL data guards; locus: %d exact "
         "degenerate points measured, max min|S_k| = %s (%.0fs)"
@@ -734,15 +737,26 @@ def main():
         dl = data["degenerate_locus"]
         data["obstruction_note"] = (
             "no point of the booked six-coefficient space passes ALL data "
-            "guards: %d points measured (polished, raw-grid, jitter-linearity), "
-            "%d carry the exact cluster (split <= 1e-10) with closure orders "
-            "%s at the certified clock - the degeneracy AND the closure "
-            "exist - but max min|S_k| on the measured locus is %s: the "
-            "linear A1g(+)T1u coupling is absent wherever the degeneracy "
-            "is exact. V191 (5)'s obstruction is a measurement, not a "
-            "parameter gap." % (dl["n_measured"], dl["n_split_le_1e-10"],
-                                dl["closure_orders_on_locus"],
-                                dl["max_minT_on_locus"]))
+            "guards: %d points measured (polished, raw-grid, jitter-linearity); "
+            "%d carry an exact 4-dim cluster (split <= 1e-10, O_h-invariant, "
+            "Gamma-covariance exact) - the degeneracy EXISTS - but on that "
+            "locus the O_h character is NOT A1g(+)T1u (character deviations "
+            "%s, while the A1g/T1u multiplicity is only %s), the closure at "
+            "the ladder momentum q_c never lands within the cap (Gamma: %s, "
+            "q_c: %s) and max min|S_k| is %s: the locus is FLAT. V191 (5)'s "
+            "obstruction is a measurement, not a parameter gap: the six "
+            "stage coefficients cannot carry the linear A1g(+)T1u coupling "
+            "at the certified closed clock."
+            % (dl["n_measured"], dl["n_split_le_1e-10"],
+               sorted({round(r["chi_dev"], 3) for r in guard_table
+                       if (r["split"] or 1) <= 1e-10
+                       and r["chi_dev"] is not None}),
+               sorted({round(r["chi_inner"], 3) for r in guard_table
+                       if (r["split"] or 1) <= 1e-10
+                       and r["chi_inner"] is not None}),
+               sorted({r["closure_Gamma"] for r in guard_table
+                       if (r["split"] or 1) <= 1e-10 and r["closure_Gamma"]}),
+               dl["closure_orders_on_locus"], dl["max_minT_on_locus"]))
         dump("PARITYMIX-DECOMP-OBSTRUCTED", True)
         sys.exit(0)
 
