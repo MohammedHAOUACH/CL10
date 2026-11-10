@@ -5240,7 +5240,7 @@ a 1,3e-15 et 2,3e-16 de la forme fermee), rung 1 = 44,4057395 vs
 44,4057326 (rel 1,5e-7), rung 3 = 0,88108759 vs 0,88108788 (rel 3,2e-7)
 - facteur d'amplification mesure ~1e8 par 1e-15 de drift d'entree, y
 compris sur les rungs stables. Le seuil 1e-10 booke par l'avenant TROIS
-est DONC TENU : seuil remplace par 1e-6 (au-dessus de l'amplification
+est DONC DEPASSE : seuil remplace par 1e-6 (au-dessus de l'amplification
 consignee, en dessous de toute divergence de machinerie - une
 machinerie fausse divergerait a l'echelle 1e-1..1e2, pas 1e-7). Les
 deux chiffres complet, leur ecart enregistre, et la note d'amplification
