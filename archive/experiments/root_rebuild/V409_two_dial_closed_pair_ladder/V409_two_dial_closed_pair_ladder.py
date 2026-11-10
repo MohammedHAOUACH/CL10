@@ -315,7 +315,7 @@ def main():
         "Gamma re-closes locally (orders %s)" % loc,
         okC and all(k is not None for k in loc))
     v325 = json.load(open(os.path.join(
-        ROOT, "archive", "experiments", "scales_loopfactor",
+        ROOT, "archive", "experiments", "theory_hunt",
         "V325_channel_triple_f208", "results",
         "v325_channel_triple_f208.json")))
     mu_req = float(v325["data"]["certified"]["mu_req"])
