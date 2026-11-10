@@ -2164,13 +2164,13 @@ du span 55 (residus 1.0 consignes). La divergence crochet/convention
 vit dans l'action adjointe des colonnes de plans (ecart 4.0). Pre-scan float64 n <= 600 : premier croisement
 21 (artefact float - F_21 mp exact = 1.1e7) (extension : nmax mp = 120 puis extension 400 (croisement mp 2 != float 21, regle V404)). Chaine mp dps50 exacte :
 croisement 2, deficit 1.353430672121474e-4 ; porte |deficit -
-0.9638787569864106| = 0.9637. Tour de cloture CONSIGNE : dim par
+0.9638787569864106| = 0.9637. [CORRECTION (pli V410, 2026-11-08) : le chiffre du rung 2 = bruit de bits float64 de l'habillage Krylov de V404 amplifie par l'annulation du contenu - le rung-2 du operateur certifie est nul sous l'echelle d'amplification ULP (5,05e-18 sur les bits de V410) ; deficits des rungs STABLES (1,3,4,5) = 2232,0/44,29/53,12/160,84, hors fenetre ; la fenetre ne se lit que par chiffres de loterie de bits (rung 6 : 0,200 vs 3,83e-5 ; rung 10 : 0,0786 vs 2,31e-6). Le verdict d'ecrasement est invariant et desormais independant de tout chiffre de loterie - SECOND RECTIFICAT au pre-registre.] Tour de cloture CONSIGNE : dim par
 niveaux [[0,55],[1,660],[2,3334],[3,6000]], plafond 6000 atteint - la closure force la classe
 M_5 tensor Cl0 : verifiee separablement (mots Z,S sur 5 : 25 ;
 algebre des 45 plans sur 32 : 512 exact, algorithme de rang re-
 corrige en session apres l'artefact 1069 > dim M_32 - QR without
 pivoting misread on wide blocks, corrige par QR a pivotement +
-point fixe). NO-CRUSH-CANDIDATE : la candidate structurelle nommee K1 (liens du vrai crochet) existe, est reellement non diluee, et son echelle s'ecrase neanmoins a la traverse 2 avec le MEME deficit 1.353430672121474e-4 qu'en convention certifiee (V404) - la vanille des liens de shift n'etait PAS la cause de l'ecrasement : le produit G des 55 facteurs de A(5) ecrase la trace de Cartan a la traverse 2 sous les DEUX conventions de liens. Carte complete enregistree (float 600 rungs, mp 400). Le span 55 n'est pas une sous-algebre de Lie (residus mixtes consignes) - la cloture attendue est la classe M_5 tensor Cl0 de dim 12800, dont le produit ordonne canonique n'existe pas : cadran, consigne non couru.
+point fixe). NO-CRUSH-CANDIDATE : la candidate structurelle nommee K1 (liens du vrai crochet) existe, est reellement non diluee, et son echelle s'ecrase neanmoins a la traverse 2 avec le MEME deficit 1.353430672121474e-4 qu'en convention certifiee (V404) [CORRECTION (pli V410) : cette identite de CHIFFRE entre V404 et V405 est la loterie de bits float64 a l'annulation du rung 2 (5,05e-18 sur les bits de V410), pas une identite certifiee ; la conclusion survit - la non-dilution de K1 n'empeche pas l'ecrasement ; voir SECOND RECTIFICAT au pre-registre] - la vanille des liens de shift n'etait PAS la cause de l'ecrasement : le produit G des 55 facteurs de A(5) ecrase la trace de Cartan a la traverse 2 sous les DEUX conventions de liens. Carte complete enregistree (float 600 rungs, mp 400). Le span 55 n'est pas une sous-algebre de Lie (residus mixtes consignes) - la cloture attendue est la classe M_5 tensor Cl0 de dim 12800, dont le produit ordonne canonique n'existe pas : cadran, consigne non couru.
 
 **Treizieme vague (V406, booking 2026-11-08) - le tribunal des
 conventions declarees : la porte n'est PAS une variante de
@@ -2339,3 +2339,47 @@ non-patche, historique garde. Decision : PAIR-MAP - la correction
 du +30 % ne vient pas des paires fermees du pas a deux cadrans.
 Pli : registre 321 (317 PASS + 4 rouges inchanges), compteurs
 README 321/318, papier inchange.
+
+**Dix-septieme vague (V410, booking 2026-11-08, couru 2026-11-08) - le
+cinquieme habille par les sifts certifies, chaine au facteur non ecrase
+de V191 : FIFTH-STILL-CRUSHED.** La tensorisation que le programme
+n'avait JAMAIS courue : brique 1 = presentation certifiee A(5) de
+V403/V404 (zeta5 dans la table, module 160 = 5 x 32) dont le cote
+certifie s'ecrase ; brique 2 = la liaison parity-mixing de V191, seule
+geometrie mesuree NON ecrasee (V407 : defaut 0,9957 au niveau 43).
+Chaine factorisee F_n = |B^2n|/|B^n| x ctrace160((D X_k^2)^n) /
+ctrace160(X_k^n), denominateur en forme kron EXACTE (X_k^n = S5^n (x)
+C_k^n) - l'identite de la factorisation est gardee sur le tensor
+8 x 160 a 0,0 ; q_c = (g,g,g) (le produit des trois facteurs de V191
+est exactement le L5 de la chaine certifiee, consigne V407). Six
+variantes FIXEES par le module, zero reglage : k=0 controle (I5 +
+clock certifie au cran), k=1..5 les cinq clocks certifies X_k = S (x)
+C_k - le cinquieme DANS l'operateur de cran lui-meme, ce que
+l'habillage certifie ne faisait pas (45 plans (x) I5 seulement).
+Horloges {pi/4, pi/4+1e-8}. Structure relevee sur la machine :
+N_k = D X_k^2 est BLOC-DIAGONAL feuilles (S5^2 diagonal - le sift
+n'entre aux crans que par sa partie diagonale) ; chaines 5x moins
+chères, 2 min pour les douze au lieu d'heures. MESURE : le contenu de
+Cartan du NUMERATEUR est EGALEMENT NUL a tout rung defini (60/60
+evanis, F identiquement 0 sous le plancher 1e-9) - le produit
+habillage x clock au cran ne laisse AUCUNE composante de Cartan, la
+chaine n'a meme pas de traverse a lire ; le controle k=0 s'ecrase au
+rung 60 (deficit mp 7,866e-4, arret sur preuve, ratio de liaison
+0,828). Decision : FIFTH-STILL-CRUSHED (9/9 T0 : C1a/C1c Krylov
+1e-15, C2b exact, C2c 1,44e-15/2,29e-16 avec empreintes sha256 des
+bits consignees, Weyl zeta5 rejoue sur les cinq C_k a 1,6e-16,
+spectres {+-1} consignes, ancre V191 lue exacte, factorisation deux
+normes exacte) - le cinquieme ne peut pas porter une echelle vivante
+dans la classe A(5) x sifts certifies x parity-mixing ; la chasse a mu
+passe la main au cone de contact (V398) et aux problemes ouverts.
+ANCRE DE ROBUSTESSE DE BITS (avenants TROIS/QUATRE/CINQ + deux
+RECTIFICATS consignes AVANT run et au pli) : le chiffre de la feuille
+ecrasee de V404 (1,353430672121474e-4) est le plancher de bruit
+float64 des bits Krylov de V404, amplifie d'environ 1e10 par
+l'annulation du contenu au rung 2 (5,05e-18 sur les bits V410) ; les
+rungs STABLES (1,3,4,5) donnent 2232,0/44,29/53,12/160,84 - hors
+fenetre ; la serie 4m+2 ne parle que par loterie de bits. Les
+conclusions de V404/V405 survivent, reformulees SANS chiffre de
+loterie ; annotations [CORRECTION] inserees dans leurs entrees du
+present registre. Pli : registre 322 (318 PASS + 4 rouges inchanges),
+compteurs README 322/319, papier inchange.
