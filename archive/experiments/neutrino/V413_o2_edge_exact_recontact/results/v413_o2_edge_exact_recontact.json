@@ -1,0 +1,87 @@
+{
+ "id": "V413_o2_edge_exact_recontact",
+ "tier": 2,
+ "property": "the O2 falsifiable contacts recomputed in mpmath dps 30 and re-scored at dated PDG-2026 pins against BOTH cosmological ceilings - drift recorded, zero dials",
+ "status": "O2-CONTACTS-CERTIFIED",
+ "pass": true,
+ "data": {
+  "ladder": {
+   "S17_eV": 0.14624768344284222,
+   "S17_exact_16pi_eV": 0.1462476834428421,
+   "rel_floatpin_vs_exact16pi": 8.791996861943078e-16
+  },
+  "reproduction": {
+   "r_atm_config": 1.9191154379808828,
+   "edge_sum_eV": 0.05734922781428074,
+   "atm_point_sum_eV": 0.0587,
+   "margin_vs_tight_ceiling": 0.10670984712958344,
+   "rel_vs_v305_artifact": [
+    2.968177574265238e-16,
+    0.0,
+    1.440488291779775e-16
+   ]
+  },
+  "recontact_2026": {
+   "dm2_3l_identity_eV2": 0.0025339,
+   "m_sol_26_eV": 0.008654478609367522,
+   "m_3l_26_eV": 0.050337858516230106,
+   "r_atm_2026": 1.9053219138372472,
+   "r_atm_config": 1.9191154379808828,
+   "atmospheric_residual_at_edge_config": -0.02696152067303906,
+   "atmospheric_residual_at_edge_2026": -0.03155936205425094,
+   "edge_sum_2026_eV": 0.05740370642364827,
+   "margin_tight_0p0642": 0.10586127065968434,
+   "margin_conservative_0p077": 0.25449731917339913,
+   "F3_bare_excluded_tight": true,
+   "F3_bare_excluded_conservative": true
+  },
+  "lab": {
+   "measured_m_beta_eV": 0.008640223922394935,
+   "measured_m_bbeta_interval_eV": [
+    0.0015285598802713526,
+    0.0036686509813182774
+   ],
+   "O2_envelope_eV": [
+    0.0028848262031225076,
+    0.03346109394389466
+   ],
+   "sin2_13_O2_range_booked": [
+    0.0,
+    0.6666666666666666
+   ],
+   "m_beta_max_O2_eV": 0.03990798204053901,
+   "envelope_hi_vs_KLZ_mass_band_edge_0p036": "UNDER by 0.0025 eV",
+   "m_beta_max_vs_KATRIN_0p45_margin": 0.410092017959461
+  },
+  "window": {
+   "r_min_tight": 1.278001299732745,
+   "r_min_conservative": 0.8993205641927562,
+   "r_atm_in_window_config": true,
+   "r_atm_in_window_2026": true,
+   "edge_r2_in_window": true,
+   "paper_width_claim_1p72_endpoint": 2.9980012997327448
+  }
+ },
+ "checks": [
+  {
+   "name": "T0-ladder S17 = M_P x loop^17 in mp = 0.14624768344284222 eV (the committed V305 leaf 0.14624768344284225); the exact (16 pi)^-17 variant differs by 8.8e-16 relative (the pinned float loop constant, recorded, never used as a dial)",
+   "pass": true
+  },
+  {
+   "name": "T0 V305 reproduced in mp: r_atm(config) = 1.91912, edge sum = 0.0573492 eV, margin vs the 0.0642 ceiling = 10.67% (the printed 10.7%), atmospheric-point sum 0.0587000 eV - all match the committed artifact to 3.0e-16 relative",
+   "pass": true
+  },
+  {
+   "name": "T1 re-contact (PDG-2026 pins, NO, Ref.[193] w/o SK-ATM & IC24): dm2_3l = dm2_32 + dm2_21 = 2.53390e-03 eV2 (identity), m_3l = 0.0503379 eV, m_sol = 0.0086545 eV; the selected point MOVES r = 1.91912 -> 1.90532 and the atmospheric residual at the edge MOVES -2.70% -> -3.16% (drift recorded, no dial); the edge sum = 0.0574037 eV survives BOTH ceilings by 10.59% (0.0642) and 25.45% (0.077); F3 excludes the bare ladder (0.14625 eV) at both ceilings",
+   "pass": true
+  },
+  {
+   "name": "T2 laboratory (mp, 2026 mixings): m_beta = 0.00864 eV, m_bbeta interval [0.00153, 0.00367] eV under measured mixing; the model O(2) envelope is EXACT [0.00288, 0.03346] eV (bb linear in the booked s13 range [0.0, 0.6666666666666666] - the 201-point grid of V305 is replaced by its exact endpoints); the envelope edge sits UNDER the KamLAND-Zen mass-band edge 0.036 eV (NME-dependent, band recorded); m_beta max 0.03991 eV clears KATRIN 0.45 eV",
+   "pass": true
+  },
+  {
+   "name": "T3 window (exact): r_min = S17/ceiling - 1 = 1.2780 (0.0642, the printed 1.278) and 0.8993 (0.077); r_atm (config 1.9191 AND 2026 1.9053) and the onset edge r* = 2 all sit INSIDE at both ceilings; the paper's booked width 1.72 ends the window at 2.998",
+   "pass": true
+  }
+ ]
+}

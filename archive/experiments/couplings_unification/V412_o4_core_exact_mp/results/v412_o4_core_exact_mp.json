@@ -1,0 +1,129 @@
+{
+ "id": "V412_o4_core_exact_mp",
+ "tier": 2,
+ "property": "the O4 arithmetic core - down-run, desert meeting, root-coupling e-folds, tau_p, F10 margins, clock identity - recomputed in mpmath dps 30 from pinned constants only, zero new dials",
+ "status": "O4-CORE-CERTIFIED",
+ "pass": true,
+ "data": {
+  "downrun_mp": {
+   "alpha1_MZ": 0.019710944565147045,
+   "ratio1_vs_measured": 1.1663280807779317,
+   "alpha2_MZ": 0.19513198320941536,
+   "ratio2_vs_measured": 5.773135597911697,
+   "alpha3_MZ_inverse": -18.934792962284227,
+   "su3_pole_GeV": 2193467237.372066
+  },
+  "downrun_artifact_reproduce": {
+   "artifact_pole": 2193467237.372068,
+   "rel": 8.681925170613175e-16
+  },
+  "meeting_mp": {
+   "M_X_GeV": 1.7764703075458306e+16,
+   "M_10_GeV": 12415509.556185706,
+   "M_(1,2)_GeV": 1009083003045.5869
+  },
+  "meeting_artifact_ref": {
+   "key": "selected",
+   "artifact": {
+    "content": "3x10+10bar + 1x(1,2)",
+    "delta_b": [
+     4.0,
+     6.667,
+     6.0
+    ],
+    "cl10_realizable": true,
+    "M_X_GeV": 1.77647030754584e+16,
+    "M_A_GeV": 12415509.556185646,
+    "M_B_GeV": 1009083003045.6135,
+    "alpha_X": 0.04,
+    "tau_p_yr": 1.7853757889443527e+36,
+    "su3_down_pole_GeV": 1.0733472819679104e-52,
+    "tau_p_in_HK_20yr_reach": false,
+    "tau_p_refutable_by_HK": true
+   },
+   "rel_vs_mp": [
+    5.23543604849736e-15,
+    4.798815784479264e-15,
+    2.6326195898853e-14
+   ]
+  },
+  "meeting_identity": {
+   "inv_alpha_i_at_MX": [
+    25.0,
+    25.0,
+    25.0
+   ],
+   "spread": 6.310887241768095e-30,
+   "alpha_X_exact_25": true
+  },
+  "pi64_mp": {
+   "M_X_GeV": 1.2345240460178835e+17,
+   "M_10_GeV": 70597.11391958068,
+   "M_(1,2)_GeV": 4.8644382506055616e+17,
+   "zA_solved_GeV": 70524.58450042448,
+   "zB_solved_GeV": 4.877111362966437e+17,
+   "dz10_efolds": -5.136700563421241,
+   "dz12_efolds": 13.097478575754943,
+   "spacing12": 11.72399643505017,
+   "spacing10": 23.054600343226443,
+   "residual": 0.005781931811238559,
+   "shift_over_spacing_12": 1.1171513611688415,
+   "rel_vs_artifact": [
+    5.265116212942565e-15,
+    1.1257831228799485e-15,
+    3.7154638576957596e-14
+   ]
+  },
+  "tau_mp": {
+   "tau_desert_yr": 1.785375788944315e+36,
+   "tau_root_pi64_yr": 2.7648796282114365e+39,
+   "ceiling_superk_yr": 2.4e+34,
+   "root_margin": 115203.31784214318
+  },
+  "f10": {
+   "m_coloured_direct_GeV": 5000.0,
+   "m_doublet_ew_GeV": 1000.0,
+   "root_M10_over_reach": 14.119422783916136,
+   "root_M12_over_ew_ceiling": 486443825060556.2,
+   "preferred_M10_over_reach": 2400.0,
+   "artifact_margins_reproduced": "ratios>1 in every row of the V238 table: True"
+  },
+  "clock_identity": {
+   "alpha_X_meeting_pin": 0.04005,
+   "pi64_over_meeting": 1.2256525646027596,
+   "g_obs": "0.1999980",
+   "rel_g_vs_fifth": 1e-05,
+   "rel_alpha_vs_25th": 1.99999e-05
+  }
+ },
+ "checks": [
+  {
+   "name": "T0a down-run from 1/25, no content: alpha1 = 0.0197 (measured ratio 1.166), alpha2 = 0.195 (ratio 5.8x), SU(3) pole at 2.1935e+09 GeV - all reproduce the printed 0.0197 / 1.17x / 0.195 / 5.8x / 2.193e9 within print precision (mp dps 30)",
+   "pass": true
+  },
+  {
+   "name": "T0b desert meeting (3 x 10+10bar + 1 x (1,2), alpha_X = 1/25 FIXED) in mp Cramer: M_X = 1.7765e+16, M_10 = 1.2416e+07, M_(1,2) = 1.0091e+12 GeV - reproduces the committed V64 artifact (selected) to 2.6e-14 relative",
+   "pass": true
+  },
+  {
+   "name": "T1 identity at the meeting: the three 1/alpha_i(M_X) = ['25.000000000000', '25.000000000000', '25.000000000000'] agree to spread 6.3e-30; each equals 1/alpha_X = 25 (1/25 EXACT, pinned angle) to 0.0e+00",
+   "pass": true
+  },
+  {
+   "name": "T2 root-coupling non-realizability in mp: required (1,2) shift +13.097 e-folds against its own spacing to M_X 11.724 - ratio 1.1172 (the booked 12% overshoot: 0.12x its entire spacing), third-equation residual 5.78e-03, M_(1,2) = 4.864e+17 > M_X = 1.235e+17 (ordering destroyed), M_10 = 7.060e+04 below the 1e6 desert floor; reproduces the V237 artifact to 3.7e-14",
+   "pass": true
+  },
+  {
+   "name": "T3 tau_p (mp): desert solution 1.785e+36 yr (the printed 1.8e36, F5), root solution 2.765e+39 yr (the printed 2.77e39 - reproduces the V133 artifact to 1e-9); the root value clears the pinned Super-K ceiling 2.4e34 yr by x115203 - the EXCLUSION channel for the root solution is open (F10 side)",
+   "pass": true
+  },
+  {
+   "name": "T4 F10 margins in mp at the pinned bounds (LQ reach 5 TeV, EW doublet ceiling 1 TeV): root M_10 = 7.060e+04 GeV clears reach x14.1 (the printed 14x), M_(1,2) = 4.864e+17 clears x5e+14, preferred 1.2e7 clears x2400; every row of the V238 table stays > 1 - F10 remains OPEN",
+   "pass": true
+  },
+  {
+   "name": "T5 one clock, two readings (mp): (pi/64)/meeting-pin(0.04005) = 1.2257 (the printed 1.226x), and the clock itself: g_obs = 0.1999980 sits 1.0e-05 off the fifth (g), its square 2.0e-05 off 1/25 (alpha) - O4 and O8 ARE one tension, now certified in exact arithmetic",
+   "pass": true
+  }
+ ]
+}
