@@ -4837,3 +4837,16 @@ l'impulsion ; la grille balaye donc 96 horloges x (q_c + 2
 directions x 40 kappas) avec une seule chaine cert par horloge.
 Garde mp ajoutee (T0-iii-b) : la chaine mp exacte (expm taylor +
 carre, dps50) == la chaine float64 a la traverse 1 a 1e-10.
+
+TROISIEME AVENANT V407 (2026-11-10, consomme AVANT run) : deux
+precision de garde. (a) L'ancre T0-ii porte sur le moteur PUBLIE
+leve (G = I_8 (x) step) : dans la forme factorisee le ratio de
+liaison vaut 1 - l'ancre est la chaine cert-32 seule ; l'implementation
+appliquait par erreur le B(q_c,g) de la presentation parity-mixing a
+l'ancre - corrige, la definition bookee etait bonne. (b) La garde
+T0-iii de factorisation est mesuree en RELATIF (<= 1e-9) : la chaine
+du pas parity-mixing a l'horloge bookee a une plage dynamique
+interne jusqu'a 1e10 (consignee), la derive float64 y est du bruit
+machinifique - meme convention que la derive de ladder 5e-3 des
+ancres V384. L'identite algebrique elle-meme est exacte (verifiee a
+1e-23 relatif sur les traverses petits).

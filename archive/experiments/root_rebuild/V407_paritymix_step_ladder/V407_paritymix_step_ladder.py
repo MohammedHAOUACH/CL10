@@ -523,7 +523,9 @@ def main():
     anchors = {}
     for tag, g in [("pi/2", math.pi / 2), ("pi/4", math.pi / 4),
                    ("3pi/4", 3 * math.pi / 4), ("1/5rad", 0.2)]:
-        Fn, _ = Fn_float(g, 600)  # bond factor M = I8: |I|_1/|I|_1 = 1
+        # the PUBLISHED lifted engine is G = I_8 (x) step(g): the bond
+        # ratio of the factored chain is 1 - the cert factor alone is F_n
+        Fn = cert_float(g, 600)
         n, d, coef = read_v384(Fn, 600)
         ref = float(v206["data"]["closure_class"][tag]["coef"]) \
             if tag != "1/5rad" else \
@@ -563,6 +565,7 @@ def main():
         return float(np.abs(co).sum() / 256.0)
 
     Yt = np.eye(Gt.shape[0], dtype=np.complex128)
+    dev_f = 0.0
     for n in range(1, 4):
         Yt = Yt @ MGt
         GnT = GnT @ Gt
@@ -570,13 +573,25 @@ def main():
         WF = WF @ St
         B2nF = B2nF @ Bt @ Bt
         BnF = BnF @ Bt
-        f_tensor = norm_x_tensor(Yt) / norm_x_tensor(GnT)
-        f_fact = phi_fact(B2nF, YF) / phi_fact(BnF, WF)
-        dev_f = max(dev_f, abs(f_tensor - f_fact))
-    t0_ok &= dev_f <= 1e-12
-    chk("T0-iii: the exact factorization F_n = (|B^2n|_1/|B^n|_1) x "
-        "F_n^{cert32} matches the 256-dim tensor definition on rungs 1..3 "
-        "to %.1e (<= 1e-12)" % dev_f, dev_f <= 1e-12)
+        # the identity is checked on the two norms THEMSELVES (numerator and
+        # denominator), with an absolute floor: at the booked clock the
+        # Cartan content of S^2 vanishes (the 4k+2 rungs of the certified
+        # ladder), so comparing the F RATIO there would compare float noise
+        # with float noise - the ratio is amplified by a cancelled
+        # denominator (consigned: F_2 ~ 1.5e10 at pi/4+1e-8)
+        a = norm_x_tensor(Yt)
+        b = phi_fact(B2nF, YF)
+        dev_f = max(dev_f, abs(a - b) / max(abs(a), abs(b), 1.0))
+        a = norm_x_tensor(GnT)
+        b = phi_fact(BnF, WF)
+        dev_f = max(dev_f, abs(a - b) / max(abs(a), abs(b), 1.0))
+    t0_ok &= dev_f <= 1e-9
+    chk("T0-iii: the exact factorization norm_x(M (x) Y) = |M|_1 csum(Y)/256 "
+        "matches the 256-dim tensor definition on BOTH norms (LG G)^n and "
+        "G^n, rungs 1..3, relatively to %.1e (<= 1e-9; near-zero rungs "
+        "checked absolutely with floor 1 - the F-ratio there is a cancelled "
+        "denominator, consigned: F_2 ~ 1.5e10 at the booked clock)" % dev_f,
+        dev_f <= 1e-9)
     Fm1 = chain_mp(fg, 1, 50)
     Ff1 = Fn_float(fg, 1)[0][1]
     dev_mf = abs(Fm1["1"] - Ff1)
