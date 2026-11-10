@@ -2429,3 +2429,23 @@ ouvert publie. Decision : PLANES-VOID (3/3 T0). Pli : registre 323
 README 323/320, papier inchange - ses affirmations etaient bookees
 et restent exactes ; la chasse a mu s'arrete sur jugement complet,
 pas sur essoufflement.
+
+**Sonde d'exploration consignee (apres V411, sans bookage - jugement
+par arithmetique d'exploration, pas de dossier).** La derniere
+combinee nommable SANS REGAGE de la famille des plans a ete sondee
+AVANT tout bookage : la somme democratique J_all = somme des 45
+generateurs V350.PLANES dans la base certifiee (seul vecteur de poids
+ajoutant zero parametre ; et la racine elle-meme couple les 45
+generateurs de liaison democratiquement, pi/64 partout). Harnais
+float64 de V411 verbatim (ancre def10_bare 0.9644132015, feuille
+V392) : AUCUNE racine d'epingle au cinquieme nulle part dans l'arbre
+elargi a +-1.6 (32x, elargissements enregistres par la sonde), et
+AUCUNE lecture near-band (|def_208 - OBS_DEF| <= 1e-3) nulle part sur
+la grille complete (pas 5e-4, six niveaux +-0.05 a +-1.6). ||J_all||_F
+37.9 (vs 5.66 par plan) - la somme n'epingle pas, loin s'en faut. La
+classe democratique est fermee par exploration, zero cadran cherche
+ou trouve. Les poids partiels par facteur h_k ne sont pas nommes
+(symmetricite brisee : les r_exact des plans ne sont pas conjugues
+deux a deux - podium 37.78/35.55/33.07 contre 0.04 pour la masse) -
+aucune sous-combinee supplementaire n'est defensable comme nommee.
+La carte des classes V389-V411 reste COMPLETE.
