@@ -5327,3 +5327,91 @@ Contingence: mp dps 50 CPU (pin = chaine n = 10 seulement : ~3 s x 30 it
 45 membres ~ 2-3 h ; float64: minutes); GPU non requis (arithmetique
 32-dim arbitraire, mesure V398); aucun re-run des dossiers passes -
 lecture de leurs JSON; papier inchange dans ce dossier.
+
+## V414_fifth_clock_tribunal - BOOKING (2026-11-10, run following;
+tier 1; category root_rebuild; suite 301).
+Property: LE MECANISME MANquant a une adresse mesuree (papier l.877,
+O8) : la porte est l'amplitude d'insertion 0.9638787569864106 =
+(COEF/3)^(1/10) a lecran 10 ; la feuille certifiee 0.9898678167368703
+a la traverse 208 est un AUTRE angle. Les censibus ont epuise les
+HABILLAGES (plans V411 VOID, A(5) V405/V410 ecrases, sifts V410,
+parity-mix seule geometrie vivante V407, canaux V325/V395, conventions
+V406 MAP). Ce qui n'a JAMAIS ete juge : l'HORLOGE ELLE-MEME comme
+variable du tribunal. L'horloge lue par la nature est RATIONNELLE :
+g_obs = 0.199998 (papier l.879, 1e-5 de 1/5) ; le census de fermeture
+(module, papier s.5.2) n'epuise que les horloges PERIODIQUES
+{pi/2, pi/4} ; l'horloge 1/5 est DONNEE du pas algebrique (g10 = 1/5
+est une donnee lue de l'algebre, V209/V411) mais n'a jamais ete
+l'horloge SOUS LAQUELLE la chaine factorisee non ecrasee (V410,
+seule geometrie vivante) est jugee a sa propre traverse. Question :
+sur les six variantes certifiees k = 0..5 (I5 + les cinq sifts X_k =
+S (x) C_k, fixes par le module, aucun reglage), a l'horloge
+g = 1/5 EXACTE (et sa soeur 1/5 + 1e-8, profil des horloges bookees
+V404), la chaine factorisee de V410 (rapport de liaison |B^2n|_1 /
+|B^n|_1 x cote A(5), B = exp(-i g A(q_c)), q_c = (g,g,g)) a-t-elle
+une traverse NON ecrasee (deficit > 1e-3) dont le deficit lit la
+porte 5e-4 autour de (COEF/3)^(1/10) ? Et la leg de fermeture : la
+traversee est-elle dans la classe des crans multiples de 5 (signature
+du cinquieme, CONSIGNEE en data - le cinquieme porte zeta5 dans la
+table de multiplication, V403 G2 rejouee) ?
+Machinerie : copie VERBATIM du moteur V410 (constructeurs A(5) de
+V404, blocks_of/dressing_from_blocks, Krylov exact de l'habillage
+avec cache _chaincache partage convention de noms + sha256 des
+dressing, topairs/cmm/cnorm1/cmp_ctrace160/cmp_expm/cmp_ctrace_kron,
+bondrat_float, chaine mp dps50 fork, prescan float n <= 600 comme
+arbitre d'extension, nmax = min(400, max(120, n*+40)), arret anticipe
+a la premiere traverse vivante, profil AVENANT BIS V410 - le float
+ne detecte pas l'ecrasement, les chaines mp sont COURUES) ; SEUL
+CHANGEMENT : la paire d'horloges {pi/4, pi/4+1e-8} -> {1/5,
+1/5+1e-8}. Plus la chaine mp32 nue V209 a l'horloge 1/5 EXACTE
+(machinerie mp_ladder32 de V412 avec cache c32_, dps 50, nmax 400)
+: sa traverse, son deficit, et le def_10 en mp (l'ancre float
+0.9644132015 doit ressurgir a 1e-9 relatif - la feuille nue est
+lue, pas recalculee en float).
+T0 ancres (machine, avant tout membre) : (i) la garde C1a de V404
+re-courue : habillage du CONTROLE (45 plans, k=0) par Krylov ==
+l'habillage certifie V209 a 1e-10 ; (ii) la feuille ecrasee de V404
+re-produite SUR CE MOTEUR : k=0, B = identite, a l'horloge
+pi/4+1e-8, croisement 2, deficit 1.353430672121474e-4 a 1e-9 relatif
+(l'appareil doit retrouver l'ecrasement a l'ancienne horloge avant
+de pretendre juger la nouvelle) ; (iii) la feuille V410 lue : k=0,
+horloge pi/4, defaut... consigne : traverses/deficits float de la
+variante k=0 enregistres pour memoire (0.9826679768042319 a 24) -
+LUS de l'artefact, pas re-run ; (iv) commutateurs de Weyl exacts
+re-gardes : X_k Z_k X_k^-1 Z_k^-1 = zeta5 I pour les 5,
+1 - zeta5 != 0 ; (v) chaine mp32 nue a pi/4+1e-8 reproduit la
+feuille V209 0.9898678167368703 a 1e-9 et n* = 208 ; (vi) la chaine
+mp32 a 1/5+1e-8 rejoue l'ancre float def10_bare = 0.9644132015 de
+V411 a 1e-9 relatif.
+MESURE : douze chaines mp dps50 (six variantes x deux horloges
+nouvelles) + deux chaines mp32 (1/5, 1/5+1e-8). Deficits, traverses,
+classes de traverslee mod 5, ratios de liaison au croisement. Le
+paysage float complet de chaque variante est enregistre en data
+(profil V404 second avenant - explicite, pas cache).
+GATE ( cible = 0.9638787569864106, lue de COEF runtime ; JAMAIS
+dans une construction) : |deficit_mp - cible| <= 5e-4 pour au moins
+une variante k != 0 NON ecrasee (deficit > 1e-3) a l'une des deux
+horloges nouvelles ; NEAR <= 2e-3 ; la leg de fermeture (traversee
+multiple de 5) est CONSIGNEE sans etre une garde. La feuille nue
+mp32 a 1/5 est enregistree AVEC son ecart a la porte (le near-miss
+5,34e-4 est attendu - il est la signature consinee du residu O8 ;
+s'il etait DEPLACE en mp, consignation + drapeau).
+Decisions: FIFTH-CLOCK-DOOR (une variante non ecrasee lit a la
+porte : drapeau PAPIER-A-REVISER consigne, batterie de contact
+physique AVANT toute revendication, aucune edition de papier dans
+ce dossier) / FIFTH-CLOCK-NEAR (variante dans [5e-4, 2e-3] : nommee,
+consignee, batterie non declenchee) / FIFTH-CLOCK-VOID (table
+complete des douze chaines + deux mp32 enregistree : l'horloge
+rationnelle ne ferme la porte dans aucune classe jugee - le mecanisme
+n'est PAS dans (geometrie vivante x cinquieme x horloge luee) ;
+carte complete, papier inchange) / CLOCK-BROKEN (T0 echoue).
+Contingence: GPU 1 epingle (cupy) pour le prescan float ; Krylov
+12 coeurs CPU ~4 min (cache partage possible avec _chaincache V410
+a la MEME horloge - ici horloges nouvelles, donc recalcule) ;
+chaines mp CPU dps50 : profil AVENANT BIS V410, douze chaines
+4-5 h au pire, arret anticipe a la premiere traverse vivante,
+contingence bookee identique a V410 ; aucun re-run des dossiers
+passes - lecture de leurs JSON ; aucun angle nouveau : 1/5 est la
+valeur luee bookee de V404 ("clocks booked (pi/4 + 1e-8 and 0.2)"),
+1/5+1e-8 son profil de regularisation ; papier inchange dans ce
+dossier.
