@@ -4825,3 +4825,15 @@ consigne dans data) ; mp CPU mpmath dps50 ; cout borne par
 l'artifice d'extension (chaines 32 et 8 : profil mp32 de
 V405/V406, minutes a quelques heures) ; aucun re-run des anciens
 dossiers - lecture d'artefacts.
+
+SECOND AVENANT V407 (2026-11-10, consomme AVANT run): la regle de
+divergence float/mp qui declenche l'extension a 400 est PRECISEE -
+divergence si le rung de croisement differe (y compris None vs un
+rung), OU si les deficits different au-dela du bruit de ladder
+float64 (1e-7) au croisement. Le prescan float de la grille utilise
+le fait demontre par la garde T0-iii : le facteur cert-32 est
+independant de q - seul le ratio de liaison 8x8 bouge avec
+l'impulsion ; la grille balaye donc 96 horloges x (q_c + 2
+directions x 40 kappas) avec une seule chaine cert par horloge.
+Garde mp ajoutee (T0-iii-b) : la chaine mp exacte (expm taylor +
+carre, dps50) == la chaine float64 a la traverse 1 a 1e-10.
