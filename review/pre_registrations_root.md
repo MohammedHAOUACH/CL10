@@ -5257,3 +5257,20 @@ plafond de la fenetre, donc SANS traverse) ; la serie 4m+2 (rungs 2, 6,
 n'existe dans la fenetre pour l'echelle certifiee sur A(5) - le contenu
 est soit au-dessus du plafond soit identiquement nul ; la decision
 d'ecrasement de V404 ne depend donc d'AUCUN chiffre de loterie.
+
+## SECOND RECTIFICAT (pli V410, 2026-11-08, consomme au pli) : le
+RECTIFICAT precedent date mal (2026-11-10 -> 2026-11-07/08) et melange
+bruts et deficits aux rungs 4/5. Chiffres EXACTS (recalcules des caches
+des deux bits) : deficits F/LOOP des rungs STABLES (accord relatif
+<= 1e-7 entre bits V404 et V410) : rung 1 = 2232,0 ; rung 3 = 44,29 ;
+rung 4 = 53,12 ; rung 5 = 160,84 - tous AU-DESSUS du plafond de la
+fenetre (1) : aucune traverse aux rungs stables. La serie 4m+2 ne donne
+des lectures de fenetre QUE par chiffres dependants des bits : rung 2 =
+1,3534e-4 (bits V404) vs 5,05e-18 (bits V410) ; rung 6 = 0,20015 vs
+3,83e-5 ; rung 10 = 0,078627 vs 2,31e-6. Aucune de ces lectures n'est
+stable sous changement de bits et aucune n'atteint la porte (toutes a
+distance >= 0,78 de 0,9638 meme avant annulation). Enonce final exact :
+l'echelle certifiee sur A(5) n'a AUCUNE lecture stable dans la fenetre -
+les rungs stables sont hors fenetre (>= 44), les rungs de la serie 4m+2
+ne parlent que par bruit de bits ; la decision d'ecrasement de V404 est
+independante de tout chiffre de loterie.
