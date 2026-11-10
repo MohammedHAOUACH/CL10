@@ -5433,3 +5433,73 @@ DONNEE du tribunal, pas un gate. La feuille certifiee T0-v (208,
 regularisation bookee - la difference de traitement est que V209
 exige le +1e-8 (continuite) alors que V411 lit le cinquieme nu.
 Gates, variantes, decisions, horloges de MESURE : inchanges.
+
+## V415_fifth_clock_rung_operator - BOOKING (2026-11-10, run
+following; tier 1; category root_rebuild; suite 301).
+Property: la DEFINITION consinee par la vingt-cinquieme... (vingtieme
+vague, ledger) du mecanisme manquant impose la condition (iv) :
+fermeture algebrique de l'horloge 1/5 dans la structure. V414 a juge
+les sifts certifies X_k = S5 (x) C_k comme operateurs de cran et le
+contenu de Cartan s'ANNULE a tout rung defini (nullite mod-5 -
+mechanisme : S5 diagonal, S5^n diagonal, aucune composante de
+Cartan ne survit au produit habillage x cran). L'autre famille
+certifiee du module - les CINQ CLOCKS Z_k = Z5 (x) C_k, Z5 le
+deplacement cyclique des feuilles (SPECTRE {zeta5^j}, Z5^5 = I,
+commutateurs de Weyl X_k Z_k X_k^-1 Z_k^-1 = zeta5 I certifies V403
+G2) - n'a JAMAIS ete jugee comme operateur de cran. Z_k melange les
+feuilles (NON diagonal - la nullite de V414 ne s'applique pas) et
+porte la fermeture du cinquieme DANS le cran : Z5^5 = I est
+exactement la condition (iv) realisee algebriquement. Question : la
+chaine factorisee de V410/V414 (facteur de liaison parity-mixing x
+cote A(5)) avec U = Z_k (k = 1..5, fixees par le module, zero
+reglage), aux horloges {1/5 exact, 1/5+1e-8}, a-t-elle une traverse
+NON ecrasee (deficit > 1e-3) lisant la porte 5e-4 autour de
+(COEF/3)^(1/10) = 0.9638787569864106 ? La leg de fermeture est ici
+VIVANTE : la traverssee attendue dans la classe des crans multiples
+de 5 (periodicite Z5, signature CONSIGNEE en data). Le controle
+k = 0 (I5 x clock certifiee) est re-couru pour memoire d'appareil
+(ecrase au rung 56 selon V414, ancre de reproduction).
+Machinerie : copie VERBATIM du moteur V414 (donc de V410) : dressings
+Krylov des deux horloges RECHARGES depuis le CACHE DE V414 (bits
+identiques, sha256 consignees - aucun re-calcul), blocks_of/
+dressing_from_blocks, Krylov inutilise ici (cache), topairs/cmm/
+cnorm1/cmp_ctrace160/cmp_expm/cmp_ctrace_kron, bondrat_float, chaines
+mp dps56 fork (6 workers), prescan float n <= 600 (GPU 1 epingle)
+comme arbitre d'extension, nmax = min(400, max(120, n*+40)), arret
+anticipe a la premiere traverse vivante, fenetre (1e-9, LOOP],
+q_c = (g,g,g). SEUL CHANGEMENT vs V414 : U = np.kron(Z5, CART32[k-1])
+pour k = 1..5 (au lieu de np.kron(S5, CART32[k-1])).
+T0 ancres (machine, avant tout membre) : identiques a V414 et a ses
+avenants - (i) C1a controle == habillage certifie V209 a 1e-10 ;
+(ii) ancre d'ecrasement ancienne horloge sur les bits CACHES de V410
+(rungs 1 et 3 vs la carte V404 a 1e-6) ; (iii) ancre V191 lue +
+factorisation deux normes sur le tensor 8 x 160 aux crans 1..3 a
+1e-9 SOUS LES HORLOGES DU CINQUIEME ; (iv) commutateurs de Weyl
+zeta5 re-gardes sur les cinq C_k (garde G2 - c'est l'objet de ce
+dossier) ; (v) chaine mp32 nue a pi/4+1e-8 : feuille 0.9898678167368703
+a 1e-9, n* = 208 ; (vi) chaine mp32 au cinquieme EXACT : def10 =
+0.9644132015 de V411 a 1e-9 relatif (avenant ancre V414).
+MESURE : douze chaines mp dps50... dps56 (cinq Z-variantes x deux
+horloges + controle k=0 x deux horloges) + paysages float complets
+en data. Deficits, traverses, CLASSE MOD-5 de la traverssee (leg de
+fermeture - attendue != None ici), ratios de liaison au croisement.
+GATE (cible = 0.9638787569864106, luee de COEF runtime, JAMAIS dans
+une construction) : |deficit_mp - cible| <= 5e-4 pour au moins une
+Z-variante NON ecrasee (deficit > 1e-3) a l'une des deux horloges ;
+NEAR <= 2e-3. La leg mod-5 est CONSIGNEE sans etre une garde. La
+feuille nue mp32 (luee de V414, pas re-courue) reste l'ancre de
+l'ecran.
+Decisions: ZRUNG-DOOR (une Z-variante non ecrasee lit a la porte :
+drapeau PAPIER-A-REVISER consigne, batterie de contact physique
+AVANT toute revendication, aucune edition de papier dans ce
+dossier) / ZRUNG-NEAR (gap dans (5e-4, 2e-3] : nommee, consignee) /
+ZRUNG-VOID (table complete des douze chaines : la fermeture du
+cinquieme dans le cran ne lit pas la porte - l'habitat restant de
+la definition se reduit aux extensions HORS presentations certifiees
+existantes ; papier inchange) / ZRUNG-BROKEN (T0 echoue).
+Contingence : dressings en cache (0 s) ; prescan GPU minutes ;
+chaines mp dps56 sur paires 160 : profil V414 (douze chaines,
+arret sur preuve de vie ou d'ecrasement, ~1 h au pire) ; GPU 1
+epingle pour le float ; aucun angle nouveau : memes horloges bookees
+V414 ; lecture des artefacts V414 (bits de dressing, ancre mp32),
+aucun re-run des dossiers passes hors les chaines de ce dossier.
