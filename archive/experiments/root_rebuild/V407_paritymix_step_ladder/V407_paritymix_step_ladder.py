@@ -670,9 +670,8 @@ def main():
             for n in range(2, PMAX + 1):
                 Bn = Bn @ Bs
                 B2n = B2n @ B2s
-                Fv = np.asarray((XP.abs(B2n).sum(axis=(1, 2))
-                                 / XP.abs(Bn).sum(axis=(1, 2)))
-                                * cert[n])
+                r2 = XP.abs(B2n).sum(axis=(1, 2)) / XP.abs(Bn).sum(axis=(1, 2))
+                Fv = (r2.get() if XP is cp else r2) * cert[n]
                 inw = (~done) & (np.abs(Fv) > 1e-9) & (np.abs(Fv) <= LOOP)
                 for qi in np.nonzero(inw)[0]:
                     done[qi] = True
