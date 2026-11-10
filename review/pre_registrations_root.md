@@ -5415,3 +5415,21 @@ passes - lecture de leurs JSON ; aucun angle nouveau : 1/5 est la
 valeur luee bookee de V404 ("clocks booked (pi/4 + 1e-8 and 0.2)"),
 1/5+1e-8 son profil de regularisation ; papier inchange dans ce
 dossier.
+
+## AVENANT ANCRE V414 (2026-11-10, consomme AVANT re-run) : l'ancre
+(vi) bookee « la chaine mp32 a 1/5+1e-8 rejoue l'ancre def10_bare =
+0.9644132015 de V411 a 1e-9 relatif » est deplacee a la chaine 1/5
+EXACTE. Motif consigne par le premier run complet (CLOCK-BROKEN a
+T0-vi, 480 s, appareil intact) : l'ancre V411 a ete MESUREE au
+cinquieme EXACT (V411 « epingle au cinquieme », chaine pincee n = 10
+a g = 1/5) ; la chaine mp32 a 1/5 EXACTE reproduit def10 =
+0.9644132015 (ancre retrouvee aux 10 chiffres console, ecart < 5e-11
+absolu) pendant que la chaine soeur 1/5+1e-8 lit 0.9644158585. Le
+decalage entre les deux (2,66e-6 relatif pour 1e-8 de cadran
+d'horloge, d(def)/dg ~ 0,27 par radian) est CONSIGNE en data comme
+leg de sensibilite de la porte a la regularisation - c'est une
+DONNEE du tribunal, pas un gate. La feuille certifiee T0-v (208,
+0.9898678167368703 a pi/4+1e-8, reproduite a 3,4e-15) reste a sa
+regularisation bookee - la difference de traitement est que V209
+exige le +1e-8 (continuite) alors que V411 lit le cinquieme nu.
+Gates, variantes, decisions, horloges de MESURE : inchanges.
