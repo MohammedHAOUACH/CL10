@@ -5245,3 +5245,15 @@ consignee, en dessous de toute divergence de machinerie - une
 machinerie fausse divergerait a l'echelle 1e-1..1e2, pas 1e-7). Les
 deux chiffres complet, leur ecart enregistre, et la note d'amplification
 sont en data. Le reste inchange.
+
+## RECTIFICAT (pli V410, 2026-11-10) : l'enonce de l'avenant TROIS
+« lecture robuste la plus basse au-dessus du plancher = 0,044 au rung 3 »
+est FAUX - chiffres corrects consignes par le run : deficits (F/LOOP)
+des rungs STABLES du protocole certifie sur A(5) : rung 1 = 2232,1 ;
+rung 3 = 44,29 ; rung 4 = 1060,4 ; rung 5 = 3212,9 (tous au-dessus du
+plafond de la fenetre, donc SANS traverse) ; la serie 4m+2 (rungs 2, 6,
+10) est EVANOUIE sous le plancher 1e-9 (loterie de bits : 2,69e-6 vs
+5,05e-18 au rung 2). L'enonce exact survit plus fort : AUCUNE lecture
+n'existe dans la fenetre pour l'echelle certifiee sur A(5) - le contenu
+est soit au-dessus du plafond soit identiquement nul ; la decision
+d'ecrasement de V404 ne depend donc d'AUCUN chiffre de loterie.
