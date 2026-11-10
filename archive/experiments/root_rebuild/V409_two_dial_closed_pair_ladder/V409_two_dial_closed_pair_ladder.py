@@ -426,8 +426,8 @@ def main():
                "closure_bond_qc": kqc,
                "cross_float": cr, "deficit_float": dfr, "nmax_mp": NM,
                "cross_mp": crm,
-               "deficit_mp": (res[crm] / LOOP if crm is not None else None),
-               "gap_to_target": (abs(res[crm] / LOOP - TARGET_DEF)
+               "deficit_mp": (abs(res[crm]) / LOOP if crm is not None else None),
+               "gap_to_target": (abs(abs(res[crm]) / LOOP - TARGET_DEF)
                                  if crm is not None else None),
                "bondratio_at_cross": (rat600[crm] if crm is not None
                                       else None),
