@@ -295,7 +295,7 @@ def main():
     # locally on the bond factor at Gamma (the non-identity half of the
     # lift) and cross-checked against the booked orders.
     v239 = json.load(open(os.path.join(
-        ROOT, "archive", "experiments", "root_rebuild",
+        ROOT, "archive", "experiments", "dynamics_spectrum",
         "V239_two_dial_step_family", "results",
         "v239_two_dial_step_family.json")))
     C = v239["data"]["closure"]["closure_set"]
