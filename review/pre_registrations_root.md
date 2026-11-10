@@ -4921,3 +4921,23 @@ la grille 6-dim est BORNEE par bookage (9^6 + 200 polishes x 2
 niveaux ; < 2 h GPU) ; la fermeture a pi/4 est une GARDE de
 donnee, jamais un ajustement : si un finaliste ne ferme pas, il
 est exclu de l'echelle et consigne comme cadran.
+
+## AVENANT V408 (2026-11-10, consomme AVANT run) : conventions de
+mesure. Momentum de l'echelle q_c = (g, g, g) (convention V384/V407).
+Fermeture : ordre de U(q_c) a pi/4 par relances successives contre
++-I, cap 24, tol 1e-8 (le closure_k certifie de V384, re-utilise tel
+quel) ; la fermeture est une GARDE de finaliste, jamais un terme de
+l'objectif. Fenetre de lecture (1e-9, LOOP], nmax = min(400,
+max(120, n*+40)) avec arbitre float n <= 600 (regle du second avenant
+V404). Chaine mp dps50 SUR ENTRIES FLOTTEES CERTIFIEES du facteur de
+liaison (convention V405) ; le cote 32 certifie est identique a la
+chaine V407 (cmm/mp exact). Appareil de recherche (jamais une donnee
+physique) : grille GPU par lots avec transformee de Cayley par lots
+(H = i(I-U)(I+U)^-1 hermitienne, valeurs propres tan(phi/2) - phases
+EXACTES par lot, singularite seule a phi = pi) ; les finalistes sont
+revifies EXACTEMENT (eigenvecteurs, caracteres O_h, tangentes par
+differences finies eps = 1e-5). Finalistes gardes : les 40 meilleurs
+polishes, seuils de garde : split de cluster <= 1e-10, min|S_k| >=
+1e-6, anisotropie conique <= 1e-9 (215 directions), rho_comm > 1e-3,
+invariance du cluster <= 1e-12, caractere == A1g(+)T1u exactement,
+covariance Gamma de U(0) <= 1e-12, fermeture <= 24. GPU 1 epingle.
