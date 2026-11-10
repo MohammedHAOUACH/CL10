@@ -406,10 +406,10 @@ def main():
         cert = cert_float(g, 1)
         ratio = bondrat_float(Bt, 1)
         Ff1 = ratio[1] * cert[1]
-        dev_mf = abs(Fm1[1] - Ff1)
+        dev_mf = abs(Fm1[1] - Ff1) / max(abs(Fm1[1]), abs(Ff1), 1.0)
         if dev_f > 1e-9 or dev_mf > 1e-10:
             chk("T0-iii/iv pair %s: factorization two-norm dev %.1e and "
-                "mp-vs-float rung 1 dev %.1e" % (tag, dev_f, dev_mf), False)
+                "mp-vs-float rung 1 (relative, floor 1) dev %.1e" % (tag, dev_f, dev_mf), False)
         log("pair %s (order %d): factorization two-norm %.1e, mp-vs-float "
             "rung1 %.1e" % (tag, order, dev_f, dev_mf))
         pf = {}

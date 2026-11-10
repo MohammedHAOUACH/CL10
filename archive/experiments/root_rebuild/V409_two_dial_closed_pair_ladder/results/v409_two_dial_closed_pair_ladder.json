@@ -1,0 +1,104 @@
+{
+ "id": "V409_two_dial_closed_pair_ladder",
+ "tier": 1,
+ "property": "the certified ladder on the four closed pairs of the two-dial step (V239's set C): does a closed pair supply the mu factor at the crossing - the +30% correction without a dial",
+ "status": "PAIR-BROKEN",
+ "pass": false,
+ "data": {
+  "conventions": "q_c = (g,g,g) (V384/V408 convention); window (1e-9, LOOP]; mp dps50 on certified float64 bond entries (V405); prescan n <= 600 arbiter, nmax = min(400, max(120, n*+40)); closure cap 24 tol 1e-8 CONSIGNEE at q_c (the clock datum is the pair closure at Gamma measured by V239); gate 5e-4 against (COEF/3)^(1/10) read at runtime",
+  "target_deficit": 0.9638787569864106,
+  "coef_runtime": 2.076564111173832,
+  "loop": 0.019894367886486918,
+  "zero_dials": "only the four booked points of V239's set C are run",
+  "backend": "cupy (CUDA_VISIBLE_DEVICES=1)",
+  "gpu": "b'NVIDIA GeForce RTX 3090'",
+  "t0": "2026-11-10 10:48",
+  "C_read": [
+   {
+    "beta": 0.7853981633974483,
+    "g": 0.7853981633974483,
+    "order": 2,
+    "closure_err": 7.391586503204494e-15
+   },
+   {
+    "beta": 1.5707963267948966,
+    "g": 1.5707963267948966,
+    "order": 2,
+    "closure_err": 8.02730632557773e-15
+   },
+   {
+    "beta": 0.7853981633974483,
+    "g": 1.5707963267948966,
+    "order": 4,
+    "closure_err": 1.5170380868518282e-14
+   },
+   {
+    "beta": 1.5707963267948966,
+    "g": 0.7853981633974483,
+    "order": 4,
+    "closure_err": 1.5212890144382526e-14
+   }
+  ],
+  "bond_closure_at_Gamma_local": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "mu_req_read": 0.9737449189568225,
+  "t0_lift_anchors": {
+   "pi/2": {
+    "coef": 2.2995015370138363,
+    "v206": 2.2994437592056225,
+    "detune": 5.777780821381029e-05,
+    "n_star": 102
+   },
+   "pi/4": {
+    "coef": 2.7018024115886123,
+    "v206": 2.7002077805447326,
+    "detune": 0.0015946310438796907,
+    "n_star": 208
+   },
+   "3pi/4": {
+    "coef": 2.704843995596866,
+    "v206": 2.7084027105235036,
+    "detune": 0.0035587149266373963,
+    "n_star": 208
+   },
+   "1/5rad": {
+    "coef": 2.088106865906477,
+    "v206": 2.088106865906787,
+    "detune": 3.099742684753437e-13,
+    "n_star": 10
+   }
+  },
+  "monomiality_dev": 0.0
+ },
+ "checks": [
+  {
+   "name": "T0-i: V239's closed set C is read from the artifact (four pairs, orders 2/2/4/4, closure errors <= 2e-14) and the bond factor at Gamma re-closes locally (orders [2, 1, 2, 1])",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-i-b: the V325 certified mu_req = 0.9737449189568225 is read from its artifact and equals TARGET/folia of the certified data",
+   "pass": true,
+   "detail": "mu_req 0.9737449189568225"
+  },
+  {
+   "name": "T0-ii: the V384 lift anchors re-anchored on the published engine - coef_at_fifth to 3.1e-13 (<1e-8), closure_class max 3.6e-03 (<5e-3)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-v: at beta = pi/2 the bond factor is monomial and its L1 bond ratio is 1 to 0.0e+00 over rungs 1..40 (apparatus check)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii/iv pair b1.5708_g1.5708: factorization two-norm dev 2.0e-31 and mp-vs-float rung 1 dev 3.0e+33",
+   "pass": false,
+   "detail": ""
+  }
+ ]
+}
