@@ -5137,3 +5137,24 @@ certifiee en float64, l'ancre bookee (ii) est d'ailleurs float). La
 regle d'extension nmax = min(400, max(120, n*+40)) reste inchangee pour
 les chaines mp lancees. Gate, seuils, decisions, variantes, horloges :
 inchanges.
+
+## AVENANT BIS COUT V410 (2026-11-10, consomme AVANT run ; retire et
+remplace l'avenant cout precedent) : la regle « chaines mp seulement si
+le float ne ecrase pas » est INVALIDEE par la mesure avant run : sur le
+cote A(5), le contenu float64 s'EFFONDRE sous l'ecrasement (feuille
+float mesuree 0,68 vs 2,69e-6 brut certifie - amplification d'annulation
+~1e7), et V404 avait deja consigne le meme profil (croisement float 21,
+croisement mp 2). Le float ne peut donc pas detecter l'ecrasement.
+Regle remplacee : les douze chaines mp dps50 (six variantes x deux
+horloges) sont COURUES, nmax = min(400, max(120, n*+40)) avec n* =
+croisement float (arbitre d'extension, profil V404 second avenant ;
+aucun |F| <= float dans [2,600] -> nmax = 120) ; arret anticipe
+autorise a la PREMIERE TRAVERSE VIVANTE (deficit > 1e-3) - la candidate
+est etablie, nmax effectif consigne ; les variantes dont toutes les
+traverses sont ecrasees vont au bout de nmax (c'est la preuve de la
+decision FIFTH-STILL-CRUSHED). Le cote denominateur est evalue en forme
+kron exacte (X_k^n = S5^n (x) C_k^n, contenu == Tr5(S5^n) x contenu
+Cartan 32 - identite gardee par T0-iii sur le meme moteur), le numerateur
+requiert les paires 160 (le sift melange les feuilles). Gards, seuils,
+variantes, horloges, decisions inchangees. Coup de temps consigne : ~11 s
+par produit 160^3 dps56, ~4-5 h de chaines au total, contingence bookee.
