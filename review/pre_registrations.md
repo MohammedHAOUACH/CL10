@@ -5720,3 +5720,87 @@ label exists in the paper), fig18 (v/M_P, n = 10 nearest, 1.8 decades), fig22
 4.06e-14, 6.5e-71 far below reach, the F7 dilemma line), fig25 (six panels,
 caption numbers exact). PDFs rebuilt: 74 pp consolidated, 61 pp journal, page
 counts unchanged. number_audit untouched (no paper-text change).
+
+## V412_o4_core_exact_mp - BOOKING (2026-11-10, run following; tier 2;
+category couplings_unification; suite 324).
+Property: le noyau arithmetique de O4 n'a JAMAIS ete vu en exact. V237 a
+verifie les vecteurs Delta b et B_SM en fractions exactes, mais la
+descente, la rencontre resolue, les e-folds de V237 et les marges F10
+sont des solutions float64 (solveurs numpy). Le theoreme de tension
+d'horloge (« O4 et O8 are one clock tension ») repose sur ces float.
+Reprendre CHAQUE etape en mpmath dps 30, constantes toutes epinglees
+(config cl10, artefacts V64/V133/V237/V238, feuilles V397 lues), zero
+cadran nouveau :
+T0a descente publiee sans contenu : de alpha_10 = 1/25 a M_P, predire
+alpha_1(M_Z) = 0.0197 (rapport 1.17x consigne), alpha_2 = 0.195
+(5.8x), pole Landau SU(3) a 2.193e9 GeV - reproduit vs module float a
+1e-9 relatif.
+T0b solution desert V64 en mp (Cramer exact sur les trois equations
+lineaires, contenu 3 x (10+10bar) + 1 x (1,2), alpha_X = 1/25 FIXE) :
+reproduit l'artefact V64/V133 a 1e-12 relatif ; quadruple publiee
+(1.8e16, 1/25, 1.2e7, 1.0e12) = arrondi de la solution exacte -
+ecarts enregistres.
+T1 identite de rencontre : aux seuils exacts, les trois 1/alpha_i(M_X)
+coincident a 1e-25 (residus consignes).
+T2 formule T3 de V237 en mp : deplacement requis de la paire (1,2)
+en e-folds vs l'espacement log propre, ratio 1.12 (depassement de
+12 %), ordre detruit (M_(1,2) > M_X), residu de la troisieme equation -
+reproduit l'artefact V237 a 1e-9.
+T3 tau_p en mp : 1.8e36 yr (solution desert) et 1.1e31 yr (rencontre
+forcee du mecanisme, F5) ; marge vs plafond epingle V397
+(tau_p_epi0 = 2.4e34, 90%) exacte.
+T4 marges F10 re-evaluees aux epingles V397 (leptoquark_reach 5 TeV vs
+M_10 de la solution racine 7.06e4 GeV ; reproduit l'arithmetique V238
+a 1e-9) : F10 reste OUVERT ou se ferme - consigne.
+T5 identite d'horloge quantifiee : (pi/64)/alpha_X_meeting_epingle
+(0.04005) = 1.2260 ; g_obs = 0.1999980 (feuille parameter_audit) vs
+0.2 : 1.0e-5 relatif sur g, 2.0e-5 sur alpha - mp exact ; le lien
+O4<->O8 est le MEME ecart, chiffre aux deux conventions.
+Decisions: O4-CORE-CERTIFIED (tout vert, marges confirmees - le noyau
+O4 rejoint le tier dur) / O4-DRIFT (mp vs float divergent > 1e-9 :
+artefacts a annoter) / CORE-BROKEN (T0 echoue).
+Contingence: mpmath pur, secondes ; aucune GPU ; papier inchange par ce
+dossier - ses chiffres bookees restent exacts, le dossier les durcit.
+
+## V413_o2_edge_exact_recontact - BOOKING (2026-11-10, run following;
+tier 2; category neutrino; suite 325).
+Property: le contact falsifiable de O2 avec le monde (somme au bord
+0.0573 eV a 10.7 % sous le plafond, fenetre r > 1.278, selection
+atmospherique r = 1.92, residu atmospherique -2.7 %, enveloppe m_bbeta)
+n'a JAMAIS ete calcule en exact (V305 : float64, enveloppe par grille
+201 points) ni re-score aux valeurs PDG-2026. Epingles MONDE datees au
+run (fichier de pins consigne, URLs notees) : PDG-2026 Table 14.7,
+colonne Ref.[193] w/o SK-ATM & IC24, NO (MEME colonne que V397) :
+dm2_21 = 7.49e-5 eV2 (+0.19/-0.20), dm2_32 = 2.459e-3 eV2
+(+0.025/-0.023) ; convention config m_atm = sqrt(|dm2_3l|) avec
+dm2_3l = dm2_32 + dm2_21 (identite NO, somme exacte 2.5339e-3) ;
+KamLAND-Zen T1/2 > 3.8e26 yr 90% (bande noyau 36-156 meV, consigne) ;
+ceilings sum_mnu : 0.0642 (config, DESI DR2 combo serree) et 0.077
+(epingle V397, combinaison publiee conservatrice) - les DEUX scores.
+mpmath dps 30 :
+T0 reproduction V305 aux epingles config a 1e-12 : S17 = 0.14624768344284225
+(ladder mp M_P x (16 pi)^-17), r_atm = 1.91912, somme au bord =
+m_sol + S17/3 = 0.057349, marge 10.66 % vs 0.0642, enveloppe : la
+fonction bb(s13) est LINEAIRE en s13 sur le range O(2) booke (V45, lu)
+- les bornes exactes aux extremités vs la grille V305 a 1e-12.
+T1 re-contact aux epingles PDG-2026 : m_sol = sqrt(7.49e-5),
+m_3l = sqrt(2.5339e-3) = 0.0503381 ; r_atm_26 = S17/m_3l - 1 = 1.9054 ;
+residu atmospherique au bord (m_3(2)/m_3l - 1) = -3.15 % (etait -2.7 %)
+- derive consignee, PAS un cadran ; somme au bord = 0.0574037, marges
+10.59 % (0.0642) et 25.45 % (0.077) ; F3 : bare 0.14625 exclu aux DEUX
+ceilings - exact.
+T2 laboratoire exact : m_beta(s12=mesure, s13=mesure PDG-2026 0.02195)
+et intervalle m_bbeta = |a -/+ b| aux epingles ; enveloppe O(2) exacte
+(bornes analytiques) vs plafond KLZ 0.036 eV : dessus/dessous consigne
+avec marge ; m_beta_max vs KATRIN 0.45 : marge.
+T3 fenetre exacte aux deux ceilings : r_min = S17/ceiling - 1 =
+1.2781 / 0.8993 ; r_atm (config ET 2026) dans la fenetre ; bord r* = 2
+dans la fenetre - exact.
+Decisions: O2-CONTACTS-CERTIFIED (dérive enregistree : residu -2.7 % ->
+-3.15 %, selection 1.92 -> 1.905 ; contacts tenus aux deux ceilings) /
+EDGE-EXCLUDED-BY-CEILING (si somme au bord > ceiling epingle : le
+contact du papier TOMBE, papier a corriger - F3 branche) /
+CONTACTS-BROKEN (T0 echoue).
+Contingence: mpmath pur, secondes ; fichier de pins consigne AVANT le
+run (retrieval 2026-11-10, URLs dans le JSON) ; papier inchange SAUF si
+EDGE-EXCLUDED.
