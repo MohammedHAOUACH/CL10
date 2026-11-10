@@ -5123,3 +5123,17 @@ CPU dps50 sur paires 160 (profil estime : heures au pire si
 nmax 400 x 6 variantes - regle d'extension bookee, consignation du
 paysage float complet en data) ; aucun angle ajoute : k est lu du
 module, B est lu de V191.
+
+## AVENANT COUT V410 (2026-11-10, consomme AVANT run) : la contingence
+bookee avertissait « heures au pire si nmax 400 x 6 variantes -
+consignation du paysage float complet en data ». Regle d'economie
+consignee ici AVANT la mesure : la chaine mp dps50 sur paires 160 est
+lancee seulement pour les variantes dont le prescan float garde un
+minimum dans la fenetre > 1e-3 (candidates NON ecrasees) ; une variante
+deja ecrasee par le float (min <= 1e-3) est enregistree AVEC son
+paysage float complet en data (le paysage est explicite, pas cache -
+profil V404 second avenant ; la valeur d'ecrasement 1,35343e-4 est
+certifiee en float64, l'ancre bookee (ii) est d'ailleurs float). La
+regle d'extension nmax = min(400, max(120, n*+40)) reste inchangee pour
+les chaines mp lancees. Gate, seuils, decisions, variantes, horloges :
+inchanges.
