@@ -2305,3 +2305,37 @@ et les trois conditions simultanees (constantes e^{i/5}, porte,
 horloge fermee) restent a reunir ailleurs. Pli : registre 320
 (316 PASS + 4 rouges inchanges V369/V373/V374/V381), compteurs
 README 320/317, papier inchange.
+
+**Seizieme vague (V409, booking 2026-11-10) - l'echelle sur les
+QUATRE paires fermees du pas a deux cadrans : PAIR-MAP.** La
+correction du +30 % est exactement un facteur mu_req =
+0.9737449189568225 (V325, lu et recroise a TARGET/feuille a 1e-12)
+insere AU croisement, sans cadran. Les seules horloges alternatives
+qui sont des DONNEES (axiome de fermeture) : l'ensemble complet C de
+V239 - quatre paires (pi/4,pi/4) ordre 2, (pi/2,pi/2) ordre 2,
+(pi/4,pi/2) ordre 4, (pi/2,pi/4) ordre 4, erreurs 7e-15 a 1,5e-14,
+1680 points NON fermés autour - zero cadran ajoute : seuls ces
+quatre points sont courus. Appareil : chaine factorisee V407
+(F_n = |P^2n|_1/|P^n|_1 x F_n^cert-32) avec P = bond_product
+(q_c; beta) en produit exact de six etages (pas d'expm) ;
+factorisation re-gardee DEUX normes par paire (<= 2e-31) ; ancre
+mp-vs-float deplacee au crans conditionne (avenants bis - le rung 1
+est un denominateur annule aux horloges pi/2, regle 4k+2) a 1e-17 ;
+garde algebrique : a beta = pi/2 la liaison est MONOMIALE (cos = 0)
+donc ratio de liaison EXACTEMENT 1 (mesure 0.0 sur 40 traverses).
+MESURE : deficits mp 0.88690277 (pi/4,pi/4, croisement 204 - le
+facteur de liaison du moteur PUBLIE sous lift tensor, ratio 0.820),
+0.97375846 (pi/2,pi/2, croisement 102, ratio exactement 1),
+0.97375846 (pi/4,pi/2), 0.98958529 (pi/2,pi/4, croisement 208).
+Meilleure porte 9.9e-3 : dix fois mieux que la branche publiee
+lue (2.6e-2) mais hors du gate 5e-4. Consignations : la lecture
+pi/2 tombe a 1.35e-5 de mu_req - COINCIDENCE mesuree, pas structure
+(la porte est 0.9638788) ; la famille fermee {pi/4, pi/2} ne peut
+pas interpoler (ratios {0.820, 1.000}, rien entre) ; et la
+cinematique pi/2 est translation pure sans cone chiral c = 1
+(V131/V239/V240) - il faut la porte ET le cone. Un commit
+intermediaire (51a52a97) consignait l'etat BROKEN de l'appareil
+non-patche, historique garde. Decision : PAIR-MAP - la correction
+du +30 % ne vient pas des paires fermees du pas a deux cadrans.
+Pli : registre 321 (317 PASS + 4 rouges inchanges), compteurs
+README 321/318, papier inchange.
