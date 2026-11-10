@@ -12,7 +12,7 @@
   "zero_dials": "only the four booked points of V239's set C are run",
   "backend": "cupy (CUDA_VISIBLE_DEVICES=1)",
   "gpu": "b'NVIDIA GeForce RTX 3090'",
-  "t0": "2026-11-10 10:49",
+  "t0": "2026-11-10 10:50",
   "C_read": [
    {
     "beta": 0.7853981633974483,

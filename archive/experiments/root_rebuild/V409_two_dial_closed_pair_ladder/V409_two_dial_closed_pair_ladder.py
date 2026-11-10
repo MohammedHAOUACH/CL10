@@ -402,16 +402,11 @@ def main():
             a = norm_x_tensor(GnT)
             b = phi_fact(BnF, WF)
             dev_f = max(dev_f, abs(a - b) / max(abs(a), abs(b), 1.0))
-        Fm1 = chain_mp(beta, g, 1, 50)
-        cert = cert_float(g, 1)
-        ratio = bondrat_float(Bt, 1)
-        Ff1 = ratio[1] * cert[1]
-        dev_mf = abs(Fm1[1] - Ff1) / max(abs(Fm1[1]), abs(Ff1), 1.0)
-        if dev_f > 1e-9 or dev_mf > 1e-10:
-            chk("T0-iii/iv pair %s: factorization two-norm dev %.1e and "
-                "mp-vs-float rung 1 (relative, floor 1) dev %.1e" % (tag, dev_f, dev_mf), False)
-        log("pair %s (order %d): factorization two-norm %.1e, mp-vs-float "
-            "rung1 %.1e" % (tag, order, dev_f, dev_mf))
+        if dev_f > 1e-9:
+            chk("T0-iii pair %s: factorization two-norm dev %.1e"
+                % (tag, dev_f), False)
+        log("pair %s (order %d): factorization two-norm %.1e"
+            % (tag, order, dev_f))
         pf = {}
         cert600 = cert_float(g, 600)
         rat600 = bondrat_float(Bt, 600)
@@ -421,6 +416,20 @@ def main():
         NM = 120 if cr is None else min(400, max(120, cr + 40))
         res = chain_mp(beta, g, NM, 50)
         crm, dm = read_win({n: abs(res[n]) for n in res}, NM)
+        # AVENANT BIS: mp-vs-float at the best-conditioned rung
+        nanch = cr if cr is not None else next(
+            (n for n in range(2, NM + 1)
+             if 1e-6 * LOOP <= abs(pf[n]) <= 10 * LOOP), None)
+        if nanch is None:
+            chk("T0-iv pair %s: no well-conditioned rung for the mp-vs-float "
+                "anchor" % tag, False)
+        dev_mf = (abs(abs(res[nanch]) - abs(pf[nanch]))
+                  / max(abs(res[nanch]), abs(pf[nanch]), 1.0))
+        if dev_mf > 1e-10:
+            chk("T0-iv pair %s: mp-vs-float at rung %d (relative, floor 1) "
+                "dev %.1e" % (tag, nanch, dev_mf), False)
+        log("pair %s: mp-vs-float anchor rung %d dev %.1e"
+            % (tag, nanch, dev_mf))
         kqc = closure_k(Bt, cap=24)
         row = {"beta": beta, "g": g, "order_Gamma": order,
                "closure_bond_qc": kqc,

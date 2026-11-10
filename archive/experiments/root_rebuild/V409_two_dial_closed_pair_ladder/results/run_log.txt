@@ -1,8 +1,8 @@
-[10:49:37] V409: the certified ladder on V239's four CLOSED pairs; backend cupy (CUDA_VISIBLE_DEVICES=1); zero dials added
-[10:49:37] OK  T0-i: V239's closed set C is read from the artifact (four pairs, orders 2/2/4/4, closure errors <= 2e-14) and the bond factor at Gamma re-closes locally (orders [2, 1, 2, 1])
-[10:49:37] OK  T0-i-b: the V325 certified mu_req = 0.9737449189568225 is read from its artifact and equals TARGET/folia of the certified data mu_req 0.9737449189568225
-[10:49:37] OK  T0-ii: the V384 lift anchors re-anchored on the published engine - coef_at_fifth to 3.1e-13 (<1e-8), closure_class max 3.6e-03 (<5e-3)
-[10:49:37] OK  T0-v: at beta = pi/2 the bond factor is monomial and its L1 bond ratio is 1 to 0.0e+00 over rungs 1..40 (apparatus check)
-[10:49:37] pair b0.7854_g0.7854 (order 2): factorization two-norm 1.7e-16, mp-vs-float rung1 9.9e-32
-[10:49:37] pair b0.7854_g0.7854: cross float 204 (deficit 0.886903); mp cross 204 deficit 0.88690277; gap 0.0770; bond ratio at cross 0.820034; bond closure at q_c: None
-[10:49:37] FAIL T0-iii/iv pair b1.5708_g1.5708: factorization two-norm dev 2.0e-31 and mp-vs-float rung 1 (relative, floor 1) dev 1.0e+00
+[10:50:29] V409: the certified ladder on V239's four CLOSED pairs; backend cupy (CUDA_VISIBLE_DEVICES=1); zero dials added
+[10:50:29] OK  T0-i: V239's closed set C is read from the artifact (four pairs, orders 2/2/4/4, closure errors <= 2e-14) and the bond factor at Gamma re-closes locally (orders [2, 1, 2, 1])
+[10:50:29] OK  T0-i-b: the V325 certified mu_req = 0.9737449189568225 is read from its artifact and equals TARGET/folia of the certified data mu_req 0.9737449189568225
+[10:50:29] OK  T0-ii: the V384 lift anchors re-anchored on the published engine - coef_at_fifth to 3.1e-13 (<1e-8), closure_class max 3.6e-03 (<5e-3)
+[10:50:29] OK  T0-v: at beta = pi/2 the bond factor is monomial and its L1 bond ratio is 1 to 0.0e+00 over rungs 1..40 (apparatus check)
+[10:50:29] pair b0.7854_g0.7854 (order 2): factorization two-norm 1.7e-16, mp-vs-float rung1 9.9e-32
+[10:50:29] pair b0.7854_g0.7854: cross float 204 (deficit 0.886903); mp cross 204 deficit 0.88690277; gap 0.0770; bond ratio at cross 0.820034; bond closure at q_c: None
+[10:50:29] FAIL T0-iii/iv pair b1.5708_g1.5708: factorization two-norm dev 2.0e-31 and mp-vs-float rung 1 (relative, floor 1) dev 1.0e+00
