@@ -5039,3 +5039,15 @@ pi/4+1e-8). Aucun seuil de porte, aucune decision, aucun point
 couru n'est change. Premier run consigne integralement (paire
 publiee lue 0,8869 au croisement 204 sous le lift tensor, ratio de
 liaison 0,820 au croisement).
+
+## AVENANT BIS V409 (2026-11-10, consomme AVANT re-run) : l'ancre
+mp vs float est deplacee du rung 1 au CRANS LE MIEUX CONDITIONNE
+(croisement en priorite, sinon premier rung avec 1e-6 x LOOP <=
+|F_float| <= 10 x LOOP), comparaison relative a plancher 1 <= 1e-10.
+Raison mesuree au run consigne : aux horloges de type pi/2 le
+contenu de Cartan s'annule des le rung 1 et le float y est un
+denominateur annule (l'ecart relatif 1.0 lu au rung 1 est du bruit
+sur zero, pas une divergence de machine). Pour la paire publiee
+l'ancre tombe au croisement 204 (deja mesuree : accord attendu a
+l'echelle 1e-23, profil V407). Seuil de porte, decisions, points
+courus inchanges.
