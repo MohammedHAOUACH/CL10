@@ -4743,3 +4743,85 @@ experience) / CONVENTION-TRIBUNAL-MAP (table complete, variante
 la plus proche enregistree, papier inchange) / TRIBUNAL-BROKEN (T0).
 Contingence: mp dps50, chaines n <= 400 x 4 angles + 1 variante D
 (blocks 1440^3 une fois) ; <= 1 h30 ; hote numpy.
+
+## V407_paritymix_step_ladder - BOOKING (2026-11-10, run
+following; tier 1; category root_rebuild; suite 301).
+Property: V191 (papier Section 6, Proposition 6) a etabli : a un
+quasi-impulsion dont le petit groupe contient l'inversion, un
+multiplet de parite unique NE PEUT PAS ETRE conique (multiplicite
+Hom_O_h(T1u, D (x) D*) = 0 pour les dix irreps, theoreme +
+resolution directe). La seule echappatoire NOMMEE : un espace
+gapless reducible MELANGEANT les parites, CONSTRUITE et CERTIFIEE
+par V191 : orites de saut O_h-invariantes #14 et #50 (|v| <= 1),
+poids -24 et +8, niveaux A1g = T1u = -192, T2g = A2u = +192,
+|T| = 96, TT^dag = 16 I a 3.9e-16 (isotropie forcee par Schur),
+equivariance P(Wq) = W P(q) W^T a 1.23e-14, anisotropie du cone
+1.04e-15 sur 215 directions, algebre tangente non abelienne
+(rho_comm = 1/sqrt(2)), gapless a Gamma a 2.9e-11 sur le multiplet
+4-dim A1g+T1u. Ce pas est HORS de la classe de circuits de
+l'automate (exponentielle d'un saut, pas produit de profondeur
+finie - V191 (5)). Son ECHELLE n'a jamais ete courue : ce dossier
+la lui donne. Question : l'echelle certifiee sur ce moteur
+atteint-elle la porte (COEF/3)^(1/10) +/- 5e-4 ?
+Machine: moteur G = B(q_c,g) (x) V206.step(g) sur bond(8) x
+interne(32) = 256 ; B = exp(-i g A(q_c)), A = -24 O14 + 8 O50
+(orites recalculees par la methode V191 (bibliotheque
+cl10.supercell / cl10.altcell), ancrees sur l'artefact V191) ;
+q_c = (g,g,g) (impulsion cubique de V384). Echelle : le lift
+blockwise FORCE de V384 (habillage L(g) = sum_lambda
+e^{i(g/2)E_lambda}(I_8 (x) A_lambda), norme de Cartan par bloc de
+liaison /256), identique a celui qui a ancre V384 sur le moteur
+publie.
+Fait algebrique VERIFIE avant usage (garde iii) : le moteur etant
+TENSOR et le lift I_8 (x) L, le functional FACTORISE EXACTEMENT :
+(L G G)^n = B^{2n} (x) (L S^2)^n, G^n = B^n (x) S^n, et
+norm_x(M (x) Y) = |M|_1 csum(Y)/256 avec |.|_1 la somme des
+valeurs absolues des coefficients ; donc F_n =
+(|B^{2n}|_1 / |B^n|_1) x F_n^{cert-32}. La chaine mp coute donc
+au niveau 32 (convention V405 : mp dps50 sur entrees float64
+certifiees) plus une chaine 8x8 (triviale) ; le ratio de liaison
+|B^{2n}|_1/|B^n|_1 est DEPLACEMENT mesure de la geometrie de
+liaison du saut parity-mixing sur la lecture certifiee - c'est
+exactement ce qui est mesure.
+T0 ancres: (i) V191 LU de son artefact : orites [14,50], poids
+[-24,+8], niveaux -192/-192/+192/+192, |T| = 96, isotropie
+TT^dag <= 1e-14, equivariance <= 2e-14, rho_comm = 1/sqrt(2),
+anisotropie du cone <= 1e-12, multiplets A1g,T2g,A2u,T1u x1 - les
+constructions sont RECALCULEES (methode V191) et ancrees a 1e-9
+sur les valeurs lues ; (ii) ancre de lift V384 re-ancre : le
+machineries levees sur le moteur PUBLIE (G = I_8 (x) V206.step(g))
+reproduit les lectures closure_class de V206 (5e-3) et
+coef_at_fifth (1e-8) ; (iii) garde de factorisation : sur les 3
+premieres traverses, F_n par la definition tensorielle (256,
+float64) == F_n de la forme factoree (32 x 8) a 1e-12 ; (iv)
+consignation, sans gate : ordre de fermeture de B(q_c,g) (cap 24,
+convention V384) et gap du moteur a Gamma a l'horloge certifiee -
+le gapless de V191 exigeait un angle interne REGLE (theta ~ 2.84
+a g = 0.02) ; a l'horloge certifiee le moteur peut etre gaps :
+CONSIGNE, pas un veto - si la porte passe sur un moteur gaps, la
+decision le dit et la batterie precede toute revendication.
+MESURE (horloges bookees, aucun cadran) : g dans {pi/4+1e-8
+(regularisation courante), pi/4 (fermee certifiee), 1/5 (lecture
+publiee)} ; fenetre de croisement (1e-9, LOOP] (V404) ; n*,
+deficit |F_{n*}|/LOOP. Prescan float64 n <= 600 (GPU 1 epingle,
+cupy, degeresse numpy consignee) : convention q_c + grille dense
+de g en 96 points sur [0.05,1.60] x directions (1,1,1),(1,0,0),
+(1,1,0) x kappa 40 points sur (0, pi/2] - paysage float complet
+enregistre (regle V404). Chaine mp exacte : nmax = min(400,
+max(120, n*+40)) ; divergence mp/float -> extension a 400
+(regle V404) ; mp sur la forme factorisee seulement (exacte par
+(iii)).
+GATE (apres T0) : |deficit_mp - (COEF/3)^(1/10)| <= 5e-4 (COEF
+lu au runtime, jamais recopie).
+Decisions: PARITYMIX-SUPPLIES-MU (une horloge bookee passe la
+porte : batterie de confirmation AVANT toute revendication, ligne
+data["next"] comme V404/V405 ; moteur gaps a l'horloge : la
+decision le dit) / PARITYMIX-MAP (carte complete des
+croisements/deficits sur la grille, variante la plus proche
+enregistree, papier inchange) / STEP-BROKEN (T0).
+Contingence: GPU 1 epingle (CUDA_VISIBLE_DEVICES=1 pose AVANT
+l'import de cupy ; cupy pour les grilles float, fallback numpy
+consigne dans data) ; mp CPU mpmath dps50 ; cout borne par
+l'artifice d'extension (chaines 32 et 8 : profil mp32 de
+V405/V406, minutes a quelques heures) ; aucun re-run des anciens
+dossiers - lecture d'artefacts.
