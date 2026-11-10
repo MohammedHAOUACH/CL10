@@ -659,7 +659,7 @@ def main():
                     nearest = ((g, "q_c", cr, d), abs(d - REQ))
                 if abs(d - REQ) <= 1e-3:
                     hits.append({"g": g, "q": "q_c", "n": cr, "deficit": d,
-                                 "closure": closure_k(Bq_c, g)})
+                                 "closure": closure_k(Bq_c)})
             # other momenta: the cert factor is q-INDEPENDENT, only the
             # 8x8 bond ratio chain moves with q - batched on the pinned GPU
             Bs = XP.stack([XP.asarray(Bq(qv, g)) for qv in qs])
@@ -682,7 +682,7 @@ def main():
                     if abs(dq - REQ) <= 1e-3:
                         hits.append({"g": g, "q": [float(x) for x in qs[qi]],
                                      "n": int(n), "deficit": dq,
-                                     "closure": closure_k(Bq(qs[qi], g), g)})
+                                     "closure": closure_k(Bq(qs[qi], g))})
         data["grid_scan"] = {"points": 96 * (1 + 2 * 40),
                              "band_hits": hits[:50],
                              "n_hits": len(hits),
