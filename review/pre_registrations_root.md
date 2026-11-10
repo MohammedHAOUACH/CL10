@@ -5028,3 +5028,14 @@ Contingence: GPU 1 epingle (cupy, repli consigne) ; chaines mp
 CPU dps50 : quatre au plus, nmax <= 400 - minutes ; aucun angle
 nouveau n'est evalue : SEULS les quatre points de C sont courus
 (zero cadran ajoute - c'est le sens du dossier).
+
+## AVENANT V409 (2026-11-10, consomme AVANT re-run) : l'ancre mp vs
+float a la traverse 1 est RELATIVE a plancher 1 (|Fm-Ff| /
+max(|Fm|,|Ff|,1) <= 1e-10), non absolue : aux horloges de type pi/2
+le contenu de Cartan du rung 1 s'annule (regle 4k+2 de la feuille
+certifiee) et le F-ratio y est un denominateur annule - la pratique
+du plancher 1 est deja consignee dans V407 (F_2 ~ 1.5e10 a
+pi/4+1e-8). Aucun seuil de porte, aucune decision, aucun point
+couru n'est change. Premier run consigne integralement (paire
+publiee lue 0,8869 au croisement 204 sous le lift tensor, ratio de
+liaison 0,820 au croisement).
