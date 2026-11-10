@@ -4962,3 +4962,15 @@ variete degeneree mesuree ; si 0 a 1e-15, l'enonce devient :
 l'espace booké porte la degenerescence A1g(+)T1u et sa fermeture,
 MAIS la variete est plate partout - la piece ouverte de V191 (5)
 n'est pas une question de parametres.
+
+## TROISIEME AVENANT V408 (2026-11-10, consomme AVANT re-run) :
+correction d'appareil. La fenetre de cluster de la garde de donnee
+lisait les phases dans l'ordre NON trie des valeurs propres (ph[t]
+au lieu des phases trieES phs[t]) : les degenerateurs exacts de la
+grille ({+i x4, -i x4}) y lisaient un split 1,36-1,57 au lieu de 0.
+Le tri est retabli (phases trieess + enroulement circulaire), les
+vecteurs propres etaient deja selectionnes sur les valeurs trieess
+(partie saine). Aucun seuil, aucune decision, aucun objectif de
+recherche n'est change ; les runs precedents sont consignes
+integralement dans leurs journaux. Re-run complet avec l'appareil
+corrige.
