@@ -2573,3 +2573,29 @@ mecanisme manquant est l'extension HORS presentations certifiees
 (exigee par la borne du facteur module, papier s.5.6). Le corpus est
 a 327 experiences (324 publication), 323 PASS + 4 rouges ; papier
 inchange.
+
+**V416, second compagnon de la vingtieme vague (booking 2026-11-10)
+- LE BALAYAGE DES OPERATEURS DE CRAN CERTIFIES EST CLOSE.**
+Troisieme et derniere famille monomiale engendree par le systeme de
+Weyl certifie : les produits $W_k = X_k Z_k = (S_5 Z_5) \otimes I$
+(decalage pondere), jamais juges. Ancre nouvelle : $W^5 = c\,I$ a
+phase NULLE ($c = 1$ mesure a $3\times10^{-16}$ ; le produit des
+cinq racines $\zeta^{0+1+2+3+4} = 1$) et les cinq $W_k$ COLLAPSENT
+a un seul operateur ($C_k C_k = I$ ; dev $0.0$ exact, mesure).
+Mesure : le denominateur kron-exact est identiquement nul sur la
+classe de fermeture (facteur 32 = identite contre generateurs de
+Cartan sans trace) - AUCUN cran defini ($n_{\rm max,eff} = 0$ sur
+les dix chaines) : le produit de Weyl tombe HORS DOMAINE du
+protocole certifie (ni nullite de contenu, ni evanescence -
+l'operateur sort du domaine). 13/13 ancres vertes ; controle $k=0$
+ecrase au rung 56 reproduit. Bilan du balayage des classes de
+generateurs comme operateurs de cran : diagonale (nullite mod-5,
+V414), permutation (evanescence sur la classe de fermeture, V415),
+ponderee (hors domaine, V416). Dans TOUTES les presentations
+certifiees existantes, plus aucun operateur de module certifie non
+juge ne subsiste : la porte O8 ne se fermera que par une EXTENSION
+hors presentations (exigence coherente avec la borne du facteur
+module, papier s.5.6, et la feuille nue qui manque la porte de
+$5.34\times10^{-4}$ au cinquieme EXACT). Decision : WRUNG-VOID.
+Le corpus est a 328 experiences (325 publication), 324 PASS +
+4 rouges ; papier inchange.
