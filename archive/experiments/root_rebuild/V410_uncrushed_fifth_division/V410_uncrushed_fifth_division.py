@@ -40,9 +40,11 @@ import time
 
 import numpy as np
 
-os.environ.setdefault("OMP_NUM_THREADS", "4")
-os.environ.setdefault("MKL_NUM_THREADS", "4")
-
+# threading: V404/V405 ran with the BLAS DEFAULT (no OMP/MKL pinning);
+# V410 must reproduce the exact float64 Krylov bits, so the same
+# default threading is kept (measured: pinning OMP to 4 changes the
+# Krylov bits and with them the bit-lottery rungs of the crushed
+# chain). cupy prescan threading is irrelevant to the mp chains.
 import scipy.linalg as sla  # noqa: E402
 import mpmath as mp  # noqa: E402
 
@@ -51,6 +53,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.dirname(HERE))))
 sys.path.insert(0, ROOT)
 os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")
+CACHE = os.path.join(HERE, "_chaincache")
+os.makedirs(CACHE, exist_ok=True)
 
 _BACKEND = "numpy"
 try:
@@ -126,7 +130,7 @@ data = {"conventions": "A(5) dressing: V79-verbatim bilinear convention "
         "window crossings (<= 1e-3), chain stops when a crush is "
         "established; dressings cached in _chaincache with sha256 of "
         "the float64 bits (probe and measure share exactly the same "
-        "bits); ",
+        "bits); "
         "no angle added: k is read from the module, B is read from V191",
         "target_deficit": TARGET_DEF, "coef_runtime": COEF, "loop": LOOP,
         "backend": _BACKEND, "gpu": _GPU_NAME, "smoke": SMOKE}
