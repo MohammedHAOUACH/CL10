@@ -4850,3 +4850,74 @@ interne jusqu'a 1e10 (consignee), la derive float64 y est du bruit
 machinifique - meme convention que la derive de ladder 5e-3 des
 ancres V384. L'identite algebrique elle-meme est exacte (verifiee a
 1e-23 relatif sur les traverses petits).
+
+## V408_paritymix_circuit_decomposition - BOOKING (2026-11-10, run
+following; tier 1; category root_rebuild; suite 301).
+Property: la piece ouverte NOMMEE par V191 (5) : la couche de
+liaison parity-mixing P(q) = exp(-i g A(q)), A = -24 O14 + 8 O50,
+est exponentielle d'un saut - pas un circuit de profondeur finie ;
+le produit six-etages du pas egale des poids pique les niveaux a
+(+6, -2, -6, +2) et la degenerescence A1g = T1u est inatteignable
+dans cette structure d'etages ; la realisation gamme-un exige
+96 g <= 1 (Lieb-Robinson) - "la factorisation est la piece
+ouverte". V407 a mesure que la GEOMETRIE parity-mixing tient
+l'echelle non ecrasee (deficits 0.886) mais avec horloge OUVERTE.
+Question : existe-t-il une factorisation en etages - produit fini
+d'operateurs de liaison equivariants a Gamma, gamme bornee - qui
+PORTE la donnee du cone parity-mixing a l'horloge CERTIFIEE
+pi/4 : multipliclet gapless 4-dim A1g + T1u a Gamma, linearite
+lineaire (operateurs tangents non nuls), et whose bond factor
+closes (ordre fini) at pi/4 - rendant le cinquieme chiffrable
+comme DONNEE et non cadran ? Si oui : courir l'echelle certifiee
+(lift V384, factorisation V407 gardee) sur le moteur decompose.
+Machine (espace de recherche booke, aucun cadran ajoute): etages
+du pas de la Section 5 (swap-rotation) avec ANGLES PAR ETAGE
+(a_s, b_s) s = 1..3 (la famille deux-angles de V191 est le cas
+particulier a = a_s, b = b_s) multiplies par les deux couches de
+liaison parity-mixing fixees aux POIDS BOOKES (-24, +8) - les
+poids ne sont PAS un degre de liberte (la garde de convention
+V405 les ressaisit) ; degres de liberte = 6 angles d'etages.
+Recherche : grille 6-dim (30^6 = 729M evaluee en GPU 1 par
+echelonnement : 2 niveaux de grille 9^6 puis raffinage polish
+Brent des 200 meilleurs candidats par niveau - cout borne) de
+l'objectif : splitting du multipliclet A1g+T1u a Gamma (fermeture
+de la degenerescence) + defect d'linearite + defaut de
+fermeture de U(q) a pi/4 ; puis GARDES de donnee sur les
+finalistes : multiplicite du cone (4-dim A1g+T1u par
+projecteurs O_h), TT^dag (isotropie <= 1e-9 - Schur force),
+rho_comm > 0 (non-abelien), ordre de fermeture de U(q) a pi/4
+(cap 24, convention V384), ecart de covariance Gamma <= 1e-12.
+T0 ancres: (i) la donnee V191 LUE de l'artefact (niveaux +-192,
+|T| = 96, TT^dag = 16 I, rho_comm = 1/sqrt2, cone anisotropy
+1.04e-15) ; (ii) la non-factorisation du pas actuel RE-GARDEE :
+produit six-etages poids egaux -> niveaux (+6, -2, -6, +2) a
+1e-9 et defaut O_h 1.07e-1 consigne ; (iii) l'ancrage de lift
+V384 re-ancre (coef_at_fifth a 1e-8, closure_class a 5e-3) AVANT
+toute echelle sur moteur decompose ; (iv) la factorisation V407
+du functional gardee sur le moteur decompose (DEUX normes,
+traverses 1..3, relatif 1e-9) AVANT sa chaine mp.
+MESURE (si >= 1 finaliste passe les gardes de donnee) : chaines
+mp dps50 (convention V405) aux horloges {pi/4, pi/4+1e-8} (le
+1/5 n'est PAS booke ici - l'horloge candidate est la fermee),
+fenetre (1e-9, LOOP], nmax = min(400, max(120, n*+40)),
+extension 400 selon la regle du second avenant V407.
+GATE (apres T0 et gardes de donnee) : |deficit_mp -
+(COEF/3)^(1/10)| <= 5e-4 (COEF lu au runtime).
+Decisions: PARITYMIX-DECOMP-CLOSES-DOOR (un moteur decompose
+passe la porte : drapeau PAPIER-A-REVISER CONSIGNE, batterie de
+contact physique AVANT toute revendication (contenu 16/45,
+anomalies, chiralite, doubleurs, unification - patron
+V385-V387), protocole d'errata consigne, AUCUNE edition de
+papier dans cette experience) / PARITYMIX-DECOMP-MAP
+(decomposition portee et mesuree, porte manquee - table des
+deficits enregistree) / PARITYMIX-DECOMP-OBSTRUCTED (l'espace
+booke est vide au seuil des gardes de donnee : l'obstruction de
+V191 (5) devient une mesure - la couche parity-mixing ne se
+factrise pas en circuit fini portant sa donnee de cone a pi/4) /
+DECOMP-BROKEN (T0).
+Contingence: GPU 1 epingle (CUDA_VISIBLE_DEVICES=1, cupy ; repli
+numpy consigne) ; chaine mp CPU dps50 (profil V407 : minutes) ;
+la grille 6-dim est BORNEE par bookage (9^6 + 200 polishes x 2
+niveaux ; < 2 h GPU) ; la fermeture a pi/4 est une GARDE de
+donnee, jamais un ajustement : si un finaliste ne ferme pas, il
+est exclu de l'echelle et consigne comme cadran.
