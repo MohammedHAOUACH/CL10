@@ -1,6 +1,6 @@
 # The verification program
 
-323 experiments (the 320 of the publication line-up - the founding suites,
+325 experiments (the 322 of the publication line-up - the founding suites,
 the root-rebuild and elected-theory arc, the tribunal and carrier arcs, the
 cubond arc (V383-V388: exact Clifford bond engine, certified ladder
 functional, content census, chiral ledger, doubler masses, Standard-Model
@@ -12,6 +12,7 @@ sheet, fifth-word presentation census, mixed-extension window, cyclotomic
 presentation workshop, degenerate-twist remeasurement, fifth-division
 scaffold and ladder, non-crushing candidate census, declared-convention
 tribunal, parity-mixing step ladder, parity-mixing circuit decomposition, two-dial closed-pair ladder, uncrushed-fifth sifted ladder, full-planes two-contact tribunal),
+the O2/O4 exact-contact dossiers (V412-V413),
 the four `beyond_step` lattice-sum
 measurements — plus the
 3 exploration experiments of `alt_step`: V191, V192, V201; retired
@@ -336,6 +337,7 @@ the claim asserts, not when a script merely mentions the word.
 | `V237_desert_threshold_matching` | **the root-coupling solution is not realizable by its own content, F2 unification side fires** (zero fitted inputs): at $\alpha_X = \pi/64$, $M_X = 1.235\times10^{17}$ GeV the three $\mathbf{10} \oplus \overline{\mathbf{10}}$ thresholds sit at $7.052\times10^4$ GeV - below the $10^6$ GeV desert floor - and the $(1,2)$ threshold at $4.877\times10^{17}$ GeV, above $M_X$ itself; restoring the ordering moves the $(1,2)$ threshold $+13.1$ e-folds, $1.12\times$ the full log-spacing from $1.0\times10^{12}$ GeV to $M_X$ - no one-loop threshold within the spectrum's own spacings restores the meeting; the driving beta-content is strictly integer-theoretic ($k_1 = 3/5$, $\Delta b = (6/5, 2, 2)$) |
 | `V238_desert_spectrum_bounds` | **no desert threshold is excluded today - F10 open** (zero fitted inputs): the colour pair at $M_{10} = 7.060\times10^4$ GeV sits $14.1\times$ above the strongest LHC colour probe (5 TeV, CMS $t$-channel dimuon + dielectron, fetched 2026-10-23) and pair production is kinematically closed at the LHC ($2M_{10} = 141.2$ TeV > 13.6 TeV); the $(1,2)$ doublet at $1.0\times10^{12}$ GeV is $10^9\times$ above the electroweak-precision doublet ceiling (oblique $STU$, PDG 2025) and fully decoupled ($(v/M)^2 = 6\times10^{-20}$); $\tau_p = 2.76\times10^{39}$ yr is $1.2\times10^5$ past the Super-Kamiokande bound - the spectrum's failure (V237) is internal ordering, not exclusion |
 | `V247_two_dial_desert_contacts` | **F2 re-contacted on the repaired slice: F2-FIRED-EXTENDED** (zero fitted parameters): the 2x2 and V237's desert rule at the C-points nearest $\bar v = 1$ (M_v empty, V240 MANIFOLD-EMPTY) with the internal dial as clock: $g = \pi/2$ reads hierarchy 3.4e+18 and coupling ratio 4.909 against 0.04, $g = \pi/4$ reads 2.7095 (dev 0.633) and 1.227 - at neither clock does the desert solution land in its own spectrum ((1,2) above $M_X$ at both); beta enters the running nowhere - $g10\_from\_root$/$pairwise\_meeting\_scales$ bitwise-identical across two-dial constructions; the clock row of Table 6 is unchanged |
+| `V412_o4_core_exact_mp` | **O4-CORE-CERTIFIED** (zero fitted inputs; mpmath dps 30 throughout): every published O4 number recomputed in exact arithmetic from the pinned constants - the 0-parameter down-run from $\alpha_{10} = 1/25$ reproduces the paper to print precision and the committed V38 artefact to $8.7\times10^{-16}$ (the SU(3) down pole at $2.19347\times10^9$ GeV); the desert meeting solved by an exact mp Cramer system sits $5\times10^{-15}$ from the V237 artefact and the identity $1/\alpha_i(M_X) = 25.000\ldots$ holds to spread $6.3\times10^{-30}$; the V237 e-fold demand in mp: required (1,2) shift 13.097 e-folds against its own spacing 11.724, ratio 1.1172 (the booked 12% - the ratio is real, not a float artefact); $\tau_p$ root solution $2.765\times10^{39}$ yr to $10^{-9}$ of the artefact; the F10 margins in mp at the pinned bounds (LQ reach 5 TeV: the colour pair clears it $\times14.1$, $2M_{10} = 141.2$ TeV > 13.6 TeV - F10 open CONFIRMED); the clock identity reads $(\pi/64)/\mathrm{pin} = 1.2257$ (the printed 1.226) and $g_{\rm obs}$ sits $1.0\times10^{-5}$ from the clock, $2.0\times10^{-5}$ from $0.2$ |
 
 ### `neutrino`
 | id | verdict |
@@ -351,6 +353,7 @@ the claim asserts, not when a script merely mentions the word.
 | `V305_onset_neutrino_contacts` | ONSET-SPEC / SUM-UNDER-BY-10.7% / BB-ENVELOPE-DECLARED |
 | `V306_coefficient_census_atm_gap` | R-COEFFICIENT-SUPPLIED at the 1e-3 word — but every satisfying expression is an underived two-number coincidence (best 4.7e-4; $2\alpha_{10}$ leaves 1.1% of the gap): the bounded census books the gap as declared residual |
 | `V307_onset_runaway_structure` | ONSET-RUNAWAY-EXACT: 6 critical modes at $r = 2$, singularity and tree-flatness exact to 0, pull 147/unit-$r$ at $r_{\rm atm}$; the minimising vacuum is the full 12-junction, seesaw inverse exactly 4x the triangle's |
+| `V413_o2_edge_exact_recontact` | **O2-CONTACTS-CERTIFIED** (mpmath dps 30; world pins dated 2026-11-10, PDG-2026 Table 14.7 NO + both ceilings): V305's float64 contacts reproduced to $3\times10^{-15}$ (edge sum 0.0573492 eV, margin 10.67%); re-scored at the 2026 pins the $d m^2_{3l} = d m^2_{32} + d m^2_{21}$ identity gives $m_{3l} = 0.0503379$ eV and the selected point MOVES $r = 1.91912 \to 1.90532$, the atmospheric residual at the edge MOVES $-2.70\% \to -3.16\%$ (drift recorded, no dial); the edge sum 0.0574 eV survives BOTH ceilings - margin 10.6% (tight 0.0642) and 25.4% (conservative 0.077) - while the bare ladder (0.14625 eV) is excluded at both (F3 stands); the $m_{\beta\beta}$ O(2) envelope computed EXACTLY (linear in $s_{13}$, no grid): [0.00288, 0.03346] eV, under the KamLAND-Zen mass-band edge 0.036 eV by 0.0025 (NME band recorded); the window in exact arithmetic: $r_{\min} = 1.2780$ (the printed 1.278) / 0.8993, $r_{\rm atm}$ and the edge $r^* = 2$ inside at both ceilings |
 
 ### `cosmology_darkmatter`
 | id | verdict |

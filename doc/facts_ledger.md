@@ -2449,3 +2449,45 @@ ou trouve. Les poids partiels par facteur h_k ne sont pas nommes
 deux a deux - podium 37.78/35.55/33.07 contre 0.04 pour la masse) -
 aucune sous-combinee supplementaire n'est defensable comme nommee.
 La carte des classes V389-V411 reste COMPLETE.
+
+**Dix-neuvieme vague (V412-V413, bookings 2026-11-10) - les DOSSIERS
+DE CONTACTS EXACTS O2/O4.** Les deux frontieres falsifiables publiees
+(O2, Table 3 : somme des masses sous le plafond; O4, Table 6 : la
+rencontre du desert et la descente 0-parametre) vivaient en float64.
+V412 (O4-CORE-CERTIFIED) : tout le noyau O4 re-evalue en mpmath dps 30
+a partir des constantes epinglees. La descente depuis alpha_10 = 1/25
+reproduit le papier AU PRECIS D'AFFICHAGE et l'artefact V38 a
+8.7e-16 (pole SU(3) a 2.19347e9 GeV) ; la rencontre du desert, resolue
+par un systeme Cramer mp exact, est a 5e-15 de l'artefact V237 et
+l'identite 1/alpha_i(M_X) = 25.000... tient a spread 6.3e-30 ; la
+demande en e-folds de V237 est REELLE, pas un artefact de float :
+13.097 e-folds requis contre 11.724 d'espacement propre, ratio 1.1172
+(les 12% consignes) ; tau_p racine a 1e-9 de l'artefact ; les marges
+F10 en mp aux bornes epinglees confirment l'OUVERTURE (la paire de
+couleur degage la portee LQ x14.1, production fermee a 141.2 TeV >
+13.6 TeV) ; l'identite d'horloge lit (pi/64)/epingle = 1.2257 (le
+1.226 affiche) et g_obs a 1.0e-5 de l'horloge. V413
+(O2-CONTACTS-CERTIFIED) : les contacts de V305 rejoues en mp a 3e-15
+(somme au bord 0.0573492 eV, marge 10.67%), puis RE-SCORES contre des
+epingles mondiales datees 2026-11-10 (PDG-2026 Table 14.7 NO, colonne
+du choix V397 ; plafond serre 0.0642 ET conservateur 0.077). L'identite
+NO dm2_3l = dm2_32 + dm2_21 (le pin manquant etait une IDENTITE, pas
+une collecte) donne m_3l = 0.0503379 eV ; le point selectionne BOUGE :
+r = 1.91912 -> 1.90532, et le residu atmospherique au bord PIRE :
+-2.70% -> -3.16% - derive consignee, aucun cadran. La somme au bord
+0.0574 eV survit aux DEUX plafonds : marge 10.6% (serre) et 25.4%
+(conservateur, la marge DOUBLE au plafond publie) ; l'echelle nue
+(0.14625 eV) exclue aux deux - F3 tient. L'enveloppe m_bbeta O(2) est
+calculee EXACTE (lineaire en s13, la grille de 201 points remplacee
+par ses bouts exacts) : [0.00288, 0.03346] eV, sous le bord de bande
+de masse KamLAND-Zen 0.036 eV de seulement 0.0025 - la bande d'elements
+nucleaires matriciels consignee ; LEGEND-200/nEXO sondera cette marge
+mince. La fenetre en arithmetique exacte : r_min = 1.2780 (l'affiche)
+/ 0.8993 (conservateur), r_atm et le bord r* = 2 a l'interieur aux
+deux plafonds ; la largeur consignee 1.72 borne la fenetre a 2.998,
+consignee sans gate. Les nombres du papier restent justes contre leurs
+entrees epinglees ; la derive est la donnee du futur re-contact. Le
+plafond PDG-2026 cite dans le papier (0.12 eV) reste TROIS fois plus
+lache que le pin serre - le papier n'est pas falsifie par les chiffres
+2026. Le corpus est a 325 experiences (322 de publication), 321 PASS +
+4 rouges (la ligne de rouge attendue).
