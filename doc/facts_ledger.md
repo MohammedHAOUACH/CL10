@@ -2218,3 +2218,55 @@ sous les DEUX conventions (V79 par appariement degere, Gram par
 dualite de Cartan) - la « non-vanille des liens » n'est pas
 rattrapable sur cette presentation ; c'est le produit des facteurs
 qui porte l'ecrasement.
+
+**Quatorzieme vague (V407, booking 2026-11-10) - l'echelle sur le
+pas parity-mixing : la premiere echelle NON ecrasee mesuree, la
+porte manquee de 7.8e-2.** Le pas nomme par le theoreme de parite
+(V191 ; papier Section 6) recoit son echelle : orites de saut
+O_h 14 et 50, poids -24 et +8, niveaux A1g = T1u = -192,
+T2g = A2u = +192, |T| = 96, TT^dag = 16 I (isotropie 3.9e-16),
+equivariant a 1.2e-14 ; moteur tensor B(q_c,g) (x) V206.step(g)
+sur liaison(8) x interne(32) ; lift blockwise force de V384.
+Fait algebrique : l'identite norm_x(M (x) Y) = |M|_1 csum(Y)/256
+FACTORISE l'echelle en F_n = (|B^2n|_1/|B^n|_1) x F_n^cert-32
+- gardee sur les DEUX normes aux traverses 1..3 a 1e-9 relatif
+(le F-ratio a pi/4+1e-8 a un denominateur annule aux rungs 4k+2 -
+consigne : F_2 ~ 1.5e10) ; chaine mp dps50 == float a 2.8e-23 a
+la traverse 1. T0 : V191 LU de son artefact et RECALCULE (paire
+[14,50], poids -24/+8, niveaux +-192, module de site
+A1g+T2g+A2u+T1u x1) ; ancre de lift sur le moteur publie :
+coef_at_fifth a 3.1e-13, closure_class a 3.6e-3 max. MESURE
+(horloges bookees pi/4+1e-8, pi/4, 1/5 ; fenetre (1e-9, LOOP] ;
+mp dps50 nmax 236/236/120 selon la regle d'extension) :
+traverses mp 196/196/10, deficits 0.8857389833, 0.8856555448,
+0.8695823672 - portes 0.0781, 0.0782, 0.0943. LE PAS
+D'ECRASEMENT EST TOMBE : premiere structure dont l'echelle ne
+s'ecrase pas - la geometrie de liaison parity-mixing tient le
+ratio de liaison d'ordre 1 et decale la traverse certifiee
+208 -> 196 (contre 1.353e-4 a la traverse 2 pour les
+presentations levees V404/V405). Consignations : B(Gamma) ferme
+a l'ordre 1 a pi/4 exact (niveaux +-192 entiers) ; B(q_c) ouvert
+aux trois horloges ; gap Gamma du moteur a l'horloge certifiee
+0.785 - le moteur booke est GAPS (le gapless V191 exigeait un
+angle interne regle). Grille float complete GPU 1 epingle (cupy) :
+96 horloges x 81 impulsions, 9 hits near-band, tous a liaison
+OUVERTE (fermeture None) et hors horloges bookees - plus proche
+1.37e-4 (g=1.274, q=(1.17,1.17,0), rung 5) : CADRANS consignes.
+PARITYMIX-MAP : la contrainte de V405 « une echelle qui ne
+s'ecrase pas » est SATISFAITE hors de la classe de circuits de
+l'automate ; « la lecture a la porte » ne l'est pas (-7.8e-2) ;
+la forme residuelle de V394 reste ouverte. Papier inchange.
+
+Fold 2026-11-10 (V407) : 319 verdicts JSON (315 PASS + 4 rouges
+inchanges) ; compteurs 319/316 alignes ; tableau complete (V407) ;
+papier inchange. V407 a mesure la premiere echelle NON ecrasee
+(deficits 0.886/0.886/0.870 aux horloges bookees, traverses
+196/196/10, factorisation tensoriellement exacte gardee) : la
+contrainte manquante des trois conditions de la chasse est tombee
+sur la geometrie de liaison parity-mixing, HORS classe de
+circuits ; la porte 5e-4 est manquee de 7.8e-2 et les hits
+near-band de la grille (plus proche 1.37e-4) sont tous a liaison
+ouverte et hors horloges - cadrans. La chasse V394 repart avec un
+resultat d'EXISTENCE : une echelle sans ecrasement existe (hors de
+la classe) - il reste a trouver une structure qui la porte avec
+e^{i/5} dans ses constantes ET sa lecture a la porte.
