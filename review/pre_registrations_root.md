@@ -5051,3 +5051,75 @@ sur zero, pas une divergence de machine). Pour la paire publiee
 l'ancre tombe au croisement 204 (deja mesuree : accord attendu a
 l'echelle 1e-23, profil V407). Seuil de porte, decisions, points
 courus inchanges.
+
+## V410_uncrushed_fifth_division - BOOKING (2026-11-10, run
+following; tier 1; category root_rebuild; suite 301).
+Property: la combinaison des briques que le programme n'a JAMAIS
+tensorisees. Brique 1 (mesuree V403/V404) : la presentation
+cinquieme division A(5) - module 160 = 5 x 32, zeta5 DANS la table
+de multiplication, contenu certifie intact (poids certifies avec
+multiplicite 5) - mais son cote certifie s'ECRASE : feuille 1.35343
+e-4 a la traverse 2 (V404), identique sous les vrais crochets
+non dilues de V405. Brique 2 (mesuree V407) : la geometrie de
+liaison parity-mixing de V191 est la premiere (seule) GEOMETRIE non
+ecrasee (deficits 0.886 aux traverses 196/196/10). Brique 3 (la
+piece inconnue, seule chose nouvelle de ce dossier) : le COTE
+CERTIFIE A(5) habille par les sifts certifies X_k = S (x) C_k aux
+quatre sifts non triviaux + le controle I5 - l'habillage certifie
+utilise jusqu'ici ne melangeait que les 45 plans (x) I5 ; le
+sift, lui, porte le cinquieme dans l'operateur de crans lui-meme.
+Question : existe-t-il un k dans {1..5} pour lequel la chaine
+factorisee F_n = (|B^2n|_1/|B^n|_1) x F_n^{A(5)}(g), B =
+exp(-i g A(q_c)) de V191 (moteur parity-mixing - la seule
+geometrie non ecrasée connue), cote interne = presentation A(5)
+aux crans (L5 S5 S5) avec S5 = S (x) C_k, s'ECRASE pas et lit a la
+porte 5e-4 autour de (COEF/3)^(1/10) ? Aucune constante nouvelle :
+generateurs, clocks, sifts, Cartan et poids sont lus des artefacts
+V403/V404/V191 ; les six variantes (k = 0..5) sont fixees d'avance
+par le module, aucun reglage.
+Machinerie : modules copies des dossiers certifies - V404 :
+constructeurs A(5) (45 plans (x) I5, Z_k, X_k, zeta5 dans la table),
+blocks_of/dressing_from_blocks, Krylov exact de l'habillage (cache
+_chaincache propre, meme convention de nom), CART32 ; V407 :
+chaine factorisee mp (cmm/cnorm1/cmp_csum/topairs, dps50 sur
+entrees flottees certifiees), bondrat_float, prescan float arbitre,
+fenetre (1e-9, LOOP], nmax = min(400, max(120, n*+40)), q_c =
+(g,g,g) (convention V384/V408) ; chaines mp du cote interne sur des
+PAIRES 160x160 exactes (le sift melange les 5 feuilles : 32
+paires ne suffisent plus - cout borne, 160^3 par produit, log n
+produits par chaine, minutes par variante).
+T0 ancres: (i) la garde C1a de V404 RE-COURUE sur ce moteur :
+l'habillage du CONTROLE (45 plans, k=0) par Krylov == l'habillage
+certifie V209 a 1e-10 (ancre sur le certifie) ; (ii) la feuille
+ecrasée de V404 RE-PRODUTE : k=0, B = identite, croisement 2,
+deficit 1.353430672121474e-4 a 1e-9 relatif (l'appareil doit
+retrouver l'ecrasement avant de pretendre le lever) ; (iii) donnees
+V191 lues de l'artefact (niveaux +-192, T=96, TTdag=16) et
+factorisation deux normes gardee sur le nouveau moteur tensor
+8 x 160, traverses 1..3, relatif 1e-9 avec plancher 1 ; (iv)
+commutateurs de Weyl exacts re-gardes : X_k Z_k X_k^-1 Z_k^-1 =
+zeta5 I pour les 5, 1 - zeta5 != 0 (garde G2 de V403 rejouee) ;
+(v) ordre des clocks C_k consigne (spectres certifies {+-1} de
+V403 G4 rejoues) et fermeture de B(q_c) consignee (cap 24) SANS
+etre une garde - la DONNEE cinquieme est la table zeta5, pas un
+angle.
+MESURE : six chaines (k = 0..5 ; k = 0 = controle I5 - attendue
+ecrasee, consigne d'appareil) aux horloges {pi/4, pi/4+1e-8},
+prescan float n <= 600 puis mp dps50 ; deficits, traverses, ratios
+de liaison au croisement.
+GATE : |deficit_mp - (COEF/3)^(1/10)| <= 5e-4 pour au moins une
+variante k != 0 NON ecrasee (deficit > 1e-3).
+Decisions: UNCRUSHED-FIFTH-DOOR (une variante non ecrasee lit a la
+porte : drapeau PAPIER-A-REVISER consigne, batterie de contact
+physique AVANT revendication, errata ouvert, aucune edition de
+papier) / UNCRUSHED-FIFTH-MAP (variante(s) non ecrasee(s) mesuree(s),
+porte manquee : table des deficits) / FIFTH-STILL-CRUSHED (toutes
+les variantes k != 0 restent ecrasees : le cinquieme ne peut pas
+porter une echelle vivante dans la classe A(5) x parity-mixing) /
+FIFTH-BROKEN (T0).
+Contingence: GPU 1 epingle (cupy) pour la grille float/moteur ;
+Krylov 12 coeurs CPU (profil V404, ~4 min, cache) ; chaines mp
+CPU dps50 sur paires 160 (profil estime : heures au pire si
+nmax 400 x 6 variantes - regle d'extension bookee, consignation du
+paysage float complet en data) ; aucun angle ajoute : k est lu du
+module, B est lu de V191.
