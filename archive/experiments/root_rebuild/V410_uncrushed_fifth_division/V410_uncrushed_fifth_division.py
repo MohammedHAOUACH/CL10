@@ -468,6 +468,7 @@ def _chain_worker(i):
     t0w = time.time()
     minval, minrung, crushed_at = None, None, None
     land, brat = {}, {}
+    vanish = 0
     logs = []
     for n in range(1, NM + 1):
         Xp2 = cmm(Xp2, Np)
@@ -483,6 +484,12 @@ def _chain_worker(i):
         F = num / den
         d = abs(F) / LOOP
         land[n] = float(d)
+        if d <= 1e-9 / LOOP:
+            # content annihilated BELOW the window floor: the rung is
+            # crushed-vanishing (the certified crush signature of the
+            # 4m+2 series under the control; mod-5 structure under the
+            # sifts)
+            vanish += 1
         if 1e-9 < abs(F) <= LOOP:
             if minval is None or d < minval:
                 minval, minrung = float(d), n
@@ -497,8 +504,8 @@ def _chain_worker(i):
                         % (tag, ctag, n, d, time.time() - t0w))
     return {"i": i, "minval": minval, "minrung": minrung,
             "crushed_at": crushed_at, "nmax_eff": max(land) if land else 0,
-            "landscape": land, "bond_at_min": (brat.get(minrung)
-                                               if minrung else None),
+            "landscape": land, "vanish_rungs": vanish,
+            "bond_at_min": (brat.get(minrung) if minrung else None),
             "logs": logs}
 
 
@@ -947,6 +954,7 @@ def main():
             row["crushed_rung"] = res["crushed_at"]
             row["cross_mp"] = res["minrung"]
             row["deficit_mp"] = res["minval"]
+            row["vanish_rungs"] = res["vanish_rungs"]
             row["landscape_mp"] = {str(n): v for n, v in
                                    sorted(res["landscape"].items())}
             if res["minrung"] is not None:
@@ -956,8 +964,14 @@ def main():
         variants[tag] = vdata
     data["variants"] = variants
 
-    # GATE: a non-crushed variant (deficit > 1e-3) reading at 5e-4.
-    cands, crushed = [], []
+    # GATE (semantique des avenants TROIS/QUATRE): crushed := minimum
+    # deficit over all window crossings <= 1e-3, OR vanishing rungs
+    # below the window floor (content annihilated - the crush
+    # signature); a candidate is a variant whose minimum window
+    # crossing reads > 1e-3; cells with NO window crossing at all and
+    # no vanishing rung are neither crushed nor living (all readings
+    # above the ceiling) - they join the MAP, never STILL-CRUSHED.
+    cands, crushed, nocross = [], [], []
     for tag in ("k1", "k2", "k3", "k4", "k5"):
         for ctag, r in variants[tag].items():
             d = r.get("deficit_mp")
@@ -965,12 +979,18 @@ def main():
                 cands.append((r["gap_to_target"], tag, ctag, d))
             elif d is not None:
                 crushed.append((d, tag, ctag))
+            elif r.get("vanish_rungs", 0) > 0:
+                crushed.append((0.0, tag, ctag))
+            else:
+                nocross.append((tag, ctag))
     data["noncrushed_candidates"] = [
         {"variant": t, "clock": c, "deficit_mp": d, "gap_to_target": g}
         for g, t, c, d in sorted(cands)]
     data["crushed_readings"] = [
-        {"variant": t, "clock": c, "deficit_mp": d}
+        {"variant": t, "clock": c, "min_deficit_or_vanish": d}
         for d, t, c in sorted(crushed)]
+    data["no_crossing_readings"] = [
+        {"variant": t, "clock": c} for t, c in nocross]
     if cands:
         gap, tag, ctag, d = min(cands)
         log("best non-crushed candidate %s/%s: deficit %.8f, gap %.4f "
@@ -995,15 +1015,32 @@ def main():
         dump("UNCRUSHED-FIFTH-MAP", True)
         sys.exit(0)
     k0 = variants["k0"]
-    k0def = {c: (r.get("deficit_mp") if r.get("deficit_mp") is not None
-                 else "none-in-window") for c, r in k0.items()}
+    k0def = {c: (("%.6e" % r["deficit_mp"]
+                  if r.get("deficit_mp") is not None else
+                  ("vanish x%d" % r.get("vanish_rungs", 0)
+                   if r.get("vanish_rungs", 0) else "no-crossing")))
+             for c, r in k0.items()}
+    if not crushed:
+        data["supplies_gate"] = (
+            "no variant k!=0 shows a crushed reading and no variant "
+            "shows a living reading either: every window cell is "
+            "either above the ceiling (|F| > LOOP - no crossing) or "
+            "undefined (the mod-5 content nullity of the sifted step) "
+            "- on the sifted fifth with the V191 bond factor, no "
+            "ladder lives AND none is annihilated in-window: the "
+            "class is mapped as non-reading, the door (5e-4 around "
+            "%.10f) is never approached. Control k=0: %s." % (
+                TARGET_DEF, k0def))
+        dump("UNCRUSHED-FIFTH-MAP", True)
+        sys.exit(0)
     data["next"] = (
         "every sifted variant k=1..5 with the V191 bond factor stays "
-        "crushed on the full window landscape (minima in data): the "
-        "fifth cannot carry a living ladder in the class A(5) x "
-        "certified-sifts x parity-mixing. The control k=0 crushed at "
-        "min-deficits %s (robust minimum semantics, AVENANT TROIS), "
-        "and the apparatus reads the certified anchors (T0)." % k0def)
+        "crushed on the full window landscape (minima and vanishing "
+        "rungs in data): the fifth cannot carry a living ladder in "
+        "the class A(5) x certified-sifts x parity-mixing. The "
+        "control k=0 crushed at %s (robust minimum semantics, "
+        "AVENANT TROIS), and the apparatus reads the certified "
+        "anchors (T0)." % k0def)
     dump("FIFTH-STILL-CRUSHED", True)
     sys.exit(0)
 
