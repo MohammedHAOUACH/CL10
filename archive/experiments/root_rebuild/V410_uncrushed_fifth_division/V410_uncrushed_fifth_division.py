@@ -66,6 +66,7 @@ except Exception:
     _GPU_NAME = None
 
 SMOKE = "--smoke" in sys.argv
+PROBE = "--probe" in sys.argv
 
 
 def _load(name, *parts):
@@ -108,12 +109,15 @@ data = {"conventions": "A(5) dressing: V79-verbatim bilinear convention "
         "here), q_c = (g,g,g) (convention V384/V408); window (1e-9, LOOP]; "
         "mp dps50 on certified float64 entries, pairs 160x160 (the sift "
         "mixes the five leaves - 32 pairs no longer suffice); prescan "
-        "float n <= 600, nmax = min(400, max(120, n*+40)); clock pair "
-        "{pi/4, pi/4+1e-8}; COST ADDENDUM (consumed before run): the mp "
-        "chain runs only for variants whose float prescan keeps "
-        "min-in-window > 1e-3 (non-crushed candidates) - variants the "
-        "float side already crushes are recorded with the full float "
-        "landscape (the crush value is float64-certified, V404 profile); "
+        "float n <= 600 (arbiter d'extension), nmax = min(400, max(120, "
+        "n*+40)); clock pair {pi/4, pi/4+1e-8}; AVENANT BIS COUT "
+        "(consumed before run, replacing the first cost rule): the float "
+        "side collapses under the crush (measured 0.68 vs 2.69e-6 raw, "
+        "cancellation amplification ~1e7) so it cannot arbitrate crush "
+        "detection - all twelve mp chains run, with early stop at the "
+        "first LIVING crossing (deficit > 1e-3) and nmax_effective "
+        "consigned; the denominator is evaluated in exact kron form "
+        "(S5^n (x) C_k^n - identity guarded by T0-iii); "
         "no angle added: k is read from the module, B is read from V191",
         "target_deficit": TARGET_DEF, "coef_runtime": COEF, "loop": LOOP,
         "backend": _BACKEND, "gpu": _GPU_NAME, "smoke": SMOKE}
@@ -425,13 +429,21 @@ def main():
     for z in range(5):
         for A in range(50, 55):
             zdep55[z, A] = zeta5 ** z
+    Dmeas_by = {}
     if SMOKE:
-        Dmeas = (45 * Dctrl + 10 * np.eye(M160, dtype=np.complex128)) / 55.0
+        for ctag, gv in (("pi4", G0), ("pi4_p1em8", G0 + 1e-8)):
+            Dmeas_by[ctag] = ((45 * dressing_from_blocks(
+                blC, 45, gv) + 10 * np.eye(M160, dtype=np.complex128))
+                / 55.0)
         Dctrl_k = Dctrl
-        log("SMOKE: A(5) dressing via the closed form (both Krylov runs "
+        log("SMOKE: A(5) dressings via the closed form (all Krylov runs "
             "skipped in smoke only, consigned)")
-        data["smoke_note"] = "Krylov dressing skipped in --smoke"
+        data["smoke_note"] = "Krylov dressings skipped in --smoke"
     else:
+        if PROBE:
+            log("PROBE: real Krylov dressings (the T0-ii anchor needs "
+                "the exact float64 Krylov bits); chains kept short, exit "
+                "before MESURE")
         t0k = time.time()
         Dctrl_k = dressing_krylov(T45, [0] * 45,
                                   np.ones((5, 45), np.complex128),
@@ -444,45 +456,132 @@ def main():
         chk("T0-i: the CONTROL dressing (45 planes, k=0) by Krylov == "
             "certified V209 dressing (%.1e <= 1e-10; off-block %.1e <= "
             "1e-12)" % (devC1, offb1), devC1 <= 1e-10 and offb1 <= 1e-12)
-        t0k = time.time()
-        Dmeas = dressing_krylov(TP55, ZSHIFT, zdep55, L55, 55, gfl)
-        log("A(5) dressing pi/4 Krylov done (%.0fs)" % (time.time() - t0k))
-        pred55 = (45 * Dctrl + 10 * np.eye(M160, dtype=np.complex128)) / 55.0
-        devD55 = float(np.abs(Dmeas - pred55).max())
-        chk("T0-C2c: the A(5) dressing equals the closed form "
-            "(45*certified+10*id)/55 to %.2e (<=1e-10) under the "
-            "V79-verbatim convention (shift adjoint links max %.1e)"
-            % (devD55, shift_link_norm), devD55 <= 1e-10)
+        clocks55 = (("pi4", G0),) if PROBE else \
+            (("pi4", G0), ("pi4_p1em8", G0 + 1e-8))
+        for ctag, gv in clocks55:
+            t0k = time.time()
+            Dmeas_by[ctag] = dressing_krylov(TP55, ZSHIFT, zdep55, L55,
+                                             55, gv)
+            log("A(5) dressing %s Krylov done (%.0fs)"
+                % (ctag, time.time() - t0k))
+            Dblk = dressing_from_blocks(blC, 45, gv)
+            pred55 = (45 * Dblk + 10 * np.eye(M160, dtype=np.complex128)) \
+                / 55.0
+            devD55 = float(np.abs(Dmeas_by[ctag] - pred55).max())
+            chk("T0-C2c: the A(5) dressing at %s equals the closed form "
+                "(45*certified+10*id)/55 to %.2e (<=1e-10) under the "
+                "V79-verbatim convention (shift adjoint links max %.1e)"
+                % (ctag, devD55, shift_link_norm), devD55 <= 1e-10)
+            import hashlib
+            data["dmeas_bits_sha256_" + ctag] = hashlib.sha256(
+                np.ascontiguousarray(Dmeas_by[ctag]).tobytes()).hexdigest()
+    Dmeas = Dmeas_by["pi4"]
     chk("T0-C2b: the 45-plane block of the 55-adjoint links equals the "
         "certified V79 links to %.1e (<=1e-9)" % dev45, dev45 <= 1e-9)
 
     # T0-(ii): the crushed V404 leaf RE-PRODUTED by this apparatus
     # (k=0 certified side, B = identity): the machine must find the
-    # crush before it may claim to lift it. V404 protocol verbatim.
-    def gfactors_float(gv):
-        Gm = np.eye(M160, dtype=np.complex128)
-        c, s = math.cos(gv), math.sin(gv)
-        F = np.eye(M160, dtype=np.complex128)
-        for Gen in FAM55:
-            Gm = Gm @ (c * F - 1j * s * Gen)
-        return Gm
+    # crush before it may claim to lift it. V404 protocol verbatim:
+    # G = gfactors_mp_full (mp-exact word over the 55 FAM entries),
+    # chain (D G^2)^n / G^n on pairs 160, dps50+6 (the float side
+    # collapses under the crush - amplification ~1e7, AVENANT BIS
+    # COUT measured before run).
+    def gfactors_mp_full(g_mp):
+        zm = mp.e ** (2 * mp.pi * mp.j / 5)
+        c, s = mp.cos(g_mp), mp.sin(g_mp)
+        G = V209.ceye(M160, mp.mpf(1), mp.mpf(0))
+        for A in range(55):
+            fac = [[(mp.mpf(0), mp.mpf(0))] * M160 for _ in range(M160)]
+            for i in range(M160):
+                fac[i][i] = (c, mp.mpf(0))
+            Tpart = TP55[A]
+            if A < 45:
+                for z in range(5):
+                    for a in range(DS):
+                        for b in range(DS):
+                            t = Tpart[a][b]
+                            if t != 0:
+                                tr = mp.mpf(t.real)
+                                ti = mp.mpf(t.imag)
+                                p, q = z * DS + a, z * DS + b
+                                u, v = fac[p][q]
+                                fac[p][q] = (u + s * ti, v - s * tr)
+            elif A < 50:
+                for z in range(5):
+                    w = (z + 1) % 5
+                    for a in range(DS):
+                        for b in range(DS):
+                            t = Tpart[a][b]
+                            if t != 0:
+                                tr = mp.mpf(t.real)
+                                ti = mp.mpf(t.imag)
+                                fac[w * DS + a][z * DS + b] = (s * ti,
+                                                               -s * tr)
+            else:
+                for z in range(5):
+                    zk = zm ** z
+                    for a in range(DS):
+                        for b in range(DS):
+                            t = Tpart[a][b]
+                            if t != 0:
+                                val = zk * (mp.mpf(t.real)
+                                            + 1j * mp.mpf(t.imag))
+                                p, q = z * DS + a, z * DS + b
+                                u, v = fac[p][q]
+                                fac[p][q] = (u + s * mp.im(val),
+                                             v - s * mp.re(val))
+            G = V209.cmm(G, fac)
+        return G
 
-    Gf0 = gfactors_float(gfl)
-    Xa = Dmeas @ Gf0
-    Xp = np.eye(M160, dtype=np.complex128)
-    Gp = np.eye(M160, dtype=np.complex128)
-    leaf = None
-    for n in range(1, 3):
-        Xp = Xp @ Xa
-        Gp = Gp @ Gf0
-    leaf = ctrace160(Xp) / ctrace160(Gp)
-    LEAF404 = 1.353430672121474e-4 / LOOP
-    devleaf = abs(leaf / LEAF404 - 1.0)
-    data["reproduced_crushed_leaf"] = leaf * LOOP
+    def eye_mpc(n):
+        return [[(mp.mpc(1) if i == j else mp.mpc(0)) for j in range(n)]
+                for i in range(n)]
+
+    LEAF404 = 1.353430672121474e-4
+    NM_ii = 6 if (SMOKE or PROBE) else 40
+    t0k = time.time()
+    mp.mp.dps = 56
+    with mp.workdps(56):
+        gmp = mp.pi / 4  # the pi/4 clock of the booked anchor
+        Gmp = gfactors_mp_full(gmp)
+        Gp0 = [[mp.mpc(e[0], e[1]) for e in row] for row in Gmp]
+    Dp = topairs(Dmeas, 56)
+    Xa = cmm(cmm(Dp, Gp0), Gp0)
+    Xp, Gp = eye_mpc(M160), eye_mpc(M160)
+    oii = {}
+    for n in range(1, NM_ii + 1):
+        Xp = cmm(Xp, Xa)
+        Gp = cmm(Gp, Gp0)
+        cg = cmp_ctrace160(Gp)
+        oii[n] = (cmp_ctrace160(Xp) / cg) if cg else None
+        log("  T0-ii mp rung %d |F|=%.6e (%.0fs)"
+            % (n, abs(oii[n]) if oii[n] is not None else 0.0,
+               time.time() - t0k))
+    crii = next((n for n in range(2, NM_ii + 1)
+                 if oii[n] is not None and 1e-9 < abs(oii[n]) <= LOOP),
+                None)
+    leaf_def = abs(oii[crii]) / LOOP if crii else None
+    devleaf = abs(leaf_def / LEAF404 - 1.0) if leaf_def else 9.9
+    data["reproduced_crushed_leaf"] = leaf_def
+    data["reproduced_cross"] = crii
+    # informational cross-check against the V404 cached n120 map
+    cf404 = os.path.join(ROOT, "archive", "experiments", "root_rebuild",
+                         "V404_fifth_division_ladder", "_chaincache",
+                         "c_A5_pi4_n120_d50.json")
+    if os.path.exists(cf404):
+        with open(cf404) as fh:
+            bl404 = json.load(fh)
+        dmax = max(abs(float(v) / float(oii[int(k)]) - 1.0)
+                   for k, v in bl404["out"].items()
+                   if int(k) <= NM_ii and v and oii[int(k)])
+        data["v404_cached_map_maxrel_dev"] = dmax
+        log("cross-check vs V404 cached mp map: max relative dev %.1e "
+            "(informational, not a guard)" % dmax)
     chk("T0-ii: the crushed V404 leaf is RE-PRODUCED by this apparatus "
-        "(k=0, B=identite, crossing 2, deficit %.10e vs booked "
+        "(k=0, B=identite, crossing %s == 2, deficit %.10e vs booked "
         "%.10e, relative %.1e <= 1e-9)"
-        % (leaf * LOOP, LEAF404 * LOOP, devleaf), devleaf <= 1e-9)
+        % (crii, leaf_def if leaf_def else 0.0, LEAF404, devleaf),
+        crii == 2 and devleaf <= 1e-9)
 
     # T0-(iv): Weyl commutators re-guarded WITH the certified clocks:
     # X_k = kron(S5, C_k), Z_k = kron(Z5, C_k), for the five C_k:
@@ -532,16 +631,31 @@ def main():
     with open(v191p) as fh:
         v191 = json.load(fh)
     lv = {n: V407m.LV[n] for n in ("A1g", "T1u", "T2g", "A2u")}
-    log("V191 anchor: levels recomputed %s; artifact levels %s"
-        % (lv, {n: v191.get("data", {}).get("levels", {}).get(n)
-                for n in lv}))
-    chk("T0-iii-V191: the V407 module re-ran the V191 construction; "
-        "levels A1g/T1u = %.3f/%.3f, T2g/A2u = %.3f/%.3f (booked "
-        "+-192), pair %s" % (lv["A1g"], lv["T1u"], lv["T2g"], lv["A2u"],
-                             str(V407m.PAIR)),
-        abs(lv["A1g"] + 192) <= 1e-9 and abs(lv["T1u"] + 192) <= 1e-9
-        and abs(lv["T2g"] - 192) <= 1e-9 and abs(lv["A2u"] - 192)
-        <= 1e-9)
+    art_lv = v191["data"]["construction"]["levels"]
+    art_T = float(v191["data"]["construction"]["T"])
+    art_tt = [float(x) for x in
+              v191["data"]["linear_coupling"]["A1g/T1u"]["TTdag"]]
+    wnz = [(int(i), float(V407m.WPM[i]))
+           for i in np.nonzero(np.abs(V407m.WPM) > 0)[0]]
+    log("V191 anchor: recomputed levels %s vs artifact %s; recomputed "
+        "TSCALE %.6f vs artifact T %.6f; artifact TTdag %s; weights %s"
+        % (lv, art_lv, V407m.TSCALE, art_T, art_tt, wnz))
+    chk("T0-iii-V191: the V407 module re-ran the V191 construction and "
+        "matches the artifact - levels A1g/T1u/T2g/A2u = %.3f/%.3f/"
+        "%.3f/%.3f (booked +-192, artifact %.3f/%.3f/%.3f/%.3f), T = "
+        "%.3f (artifact %.3f), TTdag eigenvalues all within 1e-6 of 16 "
+        "(%s), booked pair (14,50) with weights (-24,+8): %s"
+        % (lv["A1g"], lv["T1u"], lv["T2g"], lv["A2u"],
+           art_lv["A1g"], art_lv["T1u"], art_lv["T2g"], art_lv["A2u"],
+           V407m.TSCALE, art_T, art_tt, wnz),
+        all(abs(lv[n] - art_lv[n]) <= 1e-9 for n in lv)
+        and abs(lv["A1g"] + 192) <= 1e-9 and abs(lv["T1u"] + 192) <= 1e-9
+        and abs(lv["T2g"] - 192) <= 1e-9 and abs(lv["A2u"] - 192) <= 1e-9
+        and abs(V407m.TSCALE - art_T) <= 1e-9 and abs(art_T - 96) <= 1e-9
+        and max(abs(x - 16) for x in art_tt) <= 1e-6
+        and V407m.PAIR == (14, 50)
+        and [i for i, _ in wnz] == [14, 50]
+        and abs(wnz[0][1] + 24) <= 1e-9 and abs(wnz[1][1] - 8) <= 1e-9)
 
     CART160 = [np.kron(I5, C) for C in CART32]
 
@@ -572,6 +686,23 @@ def main():
         "holds at rungs 1..3 (relative devs %s <= 1e-9, floor 1)"
         % ["%.1e" % d for d in devs3], max(devs3) <= 1e-9)
 
+    if PROBE:
+        data["probe_verdict"] = (
+            "T0 anchors re-run end-to-end with the REAL Krylov dressings "
+            "(the T0-ii anchor is bit-sensitive: closed-form dressing "
+            "gives rung-2 content ~1e-55 vs certified 2.7e-6 raw - the "
+            "crush reproduction demands the exact float64 Krylov bits); "
+            "dmeas bit fingerprints consigned; exiting before MESURE")
+        out = {"id": "V410_probe", "status": "PROBE-T0-DONE",
+               "pass": all(c["pass"] for c in checks), "data": data,
+               "checks": checks}
+        resdir = os.path.join(HERE, "results")
+        os.makedirs(resdir, exist_ok=True)
+        with open(os.path.join(resdir, "v410_probe.json"), "w") as fh:
+            json.dump(out, fh, indent=1, default=str)
+        log("PROBE done (%.0fs)" % (time.time() - t0))
+        sys.exit(0)
+
     # ------------------------------------------------------------------
     # MESURE: six variantes {k0 (controle I5 + clock certifie), k1..k5
     # = sifts certifies X_k}, horloges {pi/4, pi/4+1e-8}, prescan
@@ -582,17 +713,15 @@ def main():
     variants = {}
     for kk in range(6):
         tag = "k%d" % kk
-        if kk == 0:
-            U = np.kron(I5, np.asarray(V206.step(gfl), dtype=np.complex128))
-        else:
-            U = np.kron(S5, CART32[kk - 1])
-        N = Dmeas @ U @ U
         vdata = {}
         for ctag, gv in [("pi4", G0), ("pi4_p1em8", G0 + 1e-8)]:
+            D = Dmeas_by[ctag]
             if kk == 0:
                 U = np.kron(I5, np.asarray(V206.step(gv),
                                           dtype=np.complex128))
-                N = Dmeas @ U @ U
+            else:
+                U = np.kron(S5, CART32[kk - 1])
+            N = D @ U @ U
             Bqmv = V407m.Bq(np.array([gv, gv, gv]), gv)
             row = {}
             # float prescan
@@ -605,14 +734,16 @@ def main():
                 for n in range(1, PMAX + 1):
                     Xp = Xp @ Xf
                     Gp = Gp @ Gf2
-                    Xd = _cp.diagonal(Xp.reshape(5, 32, 5, 32),
-                                      offset=0, axis1=0, axis2=2)
-                    Gd = _cp.diagonal(Gp.reshape(5, 32, 5, 32),
-                                      offset=0, axis1=0, axis2=2)
-                    cx = _cp.abs(_cp.einsum("ba,kab->k", Cst,
-                                            _cp.moveaxis(Xd, 2, 0))).sum()
-                    cg = _cp.abs(_cp.einsum("ba,kab->k", Cst,
-                                            _cp.moveaxis(Gd, 2, 0))).sum()
+                    Xd = _cp.moveaxis(_cp.diagonal(
+                        Xp.reshape(5, 32, 5, 32), offset=0,
+                        axis1=0, axis2=2), 2, 0)
+                    Gd = _cp.moveaxis(_cp.diagonal(
+                        Gp.reshape(5, 32, 5, 32), offset=0,
+                        axis1=0, axis2=2), 2, 0)
+                    cx = _cp.abs(_cp.einsum("kab,zba->k", Cst,
+                                            Xd)).sum()
+                    cg = _cp.abs(_cp.einsum("kab,zba->k", Cst,
+                                            Gd)).sum()
                     pf[n] = float(cx / cg) if float(abs(cg)) else None
             else:
                 pf = {}
@@ -643,57 +774,101 @@ def main():
                         "%.3e" % row["min_in_window_float"]
                         if row["min_in_window_float"] is not None
                         else "None"))
-            # cost addendum: mp only for non-crushed-by-float variants
-            do_mp = ((minin is not None and minin / LOOP > 1e-3)
-                     and (not SMOKE or cr is not None))
-            row["mp_run"] = do_mp
-            if do_mp:
-                NM = min(400, max(120, (cr or 2) + 40))
-                mp.mp.dps = 56
-                Np = topairs(N, 50)
-                Up = topairs(U, 50)
-                maxabs = float(np.abs(gv * V407m.Aq(
-                    np.array([gv, gv, gv]))).max())
-                s_bits = max(6, int(math.ceil(math.log2(maxabs + 1.0))))
-                Bp = cmp_expm([[(-1j * gv) *
-                                complex(V407m.Aq(np.array([gv, gv, gv]))[a][b])
-                                for b in range(NS)] for a in range(NS)],
-                              s_bits)
-                def Iid(n):
-                    return [[(mp.mpc(1) if i == j else mp.mpc(0))
-                            for j in range(n)] for i in range(n)]
-                Xp2, Gp2, Bn, B2n = Iid(M160), Iid(M160), Iid(NS), Iid(NS)
-                B2 = cmm(Bp, Bp)
-                out, bratio = {}, {}
-                for n in range(1, NM + 1):
-                    Xp2 = cmm(Xp2, Np)
-                    Gp2 = cmm(Gp2, Up)
-                    Bn = cmm(Bn, Bp)
-                    B2n = cmm(B2n, B2)
-                    bratio[n] = cnorm1(B2n) / cnorm1(Bn)
-                    num = cnorm1(B2n) * cmp_ctrace160(Xp2)
-                    den = cnorm1(Bn) * cmp_ctrace160(Gp2)
-                    out[n] = complex(num / den)
-                    if n % 20 == 0:
-                        log("  mp %s/%s rung %d F=%.6e (%.0fs)"
-                            % (tag, ctag, n, abs(out[n]), time.time() - t0))
-                crm = next((n for n in range(2, NM + 1)
-                            if 1e-9 < abs(out[n]) <= LOOP), None)
-                row["nmax_mp"] = NM
-                row["cross_mp"] = crm
-                row["deficit_mp"] = (abs(out[crm]) / LOOP
-                                     if crm is not None else None)
-                row["landscape_mp"] = {str(n): abs(out[n]) / LOOP
-                                       for n in out}
-                if crm is not None:
-                    row["bond_ratio_at_cross_mp"] = float(bratio[crm])
-                    row["gap_to_target"] = abs(row["deficit_mp"] -
-                                               TARGET_DEF)
-                log("  mp %s/%s: cross %s def %s (%.0fs)"
-                    % (tag, ctag, crm,
-                       "%.8f" % row["deficit_mp"]
-                       if row["deficit_mp"] is not None else "None",
-                       time.time() - t0))
+            # AVENANT BIS COUT: all twelve mp chains run (the float64
+            # content collapses under the crush - no float crush
+            # detection possible). nmax per the booked extension rule
+            # (float crossing = arbiter); early stop at the first
+            # LIVING crossing (deficit > 1e-3), crushed variants run
+            # the full nmax (that is the FIFTH-STILL-CRUSHED proof).
+            crf = next((n for n in range(2, PMAX + 1)
+                        if pf[n] is not None and abs(pf[n]) <= LOOP),
+                       None)
+            NM = 6 if SMOKE else (120 if crf is None else
+                                  min(400, max(120, crf + 40)))
+            row["cross_float_rule"] = crf
+            row["nmax_mp"] = NM
+            row["mp_run"] = True
+            mp.mp.dps = 56
+            Np = topairs(N, 56)
+            # exact kron form of the denominator (identity guarded by
+            # T0-iii): X_k^n = S5^n (x) B32^n, content factorizes
+            Sp5 = topairs(I5 if kk == 0 else S5, 56)
+            Bp32 = topairs(np.asarray(V206.step(gv), dtype=np.complex128)
+                           if kk == 0 else CART32[kk - 1], 56)
+
+            def cmp_ctrace_kron(Sn, Bn32):
+                tr5 = sum(Sn[i][i] for i in range(5))
+                tot = mp.mpf(0)
+                for k in range(5):
+                    Ck = CART32[k]
+                    acc = mp.mpc(0)
+                    for a in range(DS):
+                        for b in range(DS):
+                            c = Ck[a, b]
+                            if c != 0:
+                                acc += mp.mpc(complex(c)) * Bn32[b][a]
+                    tot += abs(tr5 * acc)
+                return tot
+
+            Aqm = V407m.Aq(np.array([gv, gv, gv]))
+            maxabs = float(np.abs(gv * Aqm).max())
+            s_bits = max(6, int(math.ceil(math.log2(maxabs + 1.0))))
+            Bp = cmp_expm([[(-1j * gv) * complex(Aqm[a][b])
+                            for b in range(NS)] for a in range(NS)],
+                          s_bits)
+
+            def Iid(n):
+                return [[(mp.mpc(1) if i == j else mp.mpc(0))
+                        for j in range(n)] for i in range(n)]
+
+            Xp2, Bn, B2n = Iid(M160), Iid(NS), Iid(NS)
+            Sn, Bn32 = Iid(5), Iid(32)
+            B2 = cmm(Bp, Bp)
+            out, bratio = {}, {}
+            crm, living = None, None
+            for n in range(1, NM + 1):
+                Xp2 = cmm(Xp2, Np)
+                Sn = cmm(Sn, Sp5)
+                Bn32 = cmm(Bn32, Bp32)
+                Bn = cmm(Bn, Bp)
+                B2n = cmm(B2n, B2)
+                bratio[n] = cnorm1(B2n) / cnorm1(Bn)
+                den = cnorm1(Bn) * cmp_ctrace_kron(Sn, Bn32)
+                # honest structure: the sifted step's Cartan content
+                # vanishes unless 5 | n (Tr5(S5^n) = 0 mod 5) - F is
+                # undefined there, not a crossing
+                if den == 0:
+                    out[n] = None
+                    continue
+                num = cnorm1(B2n) * cmp_ctrace160(Xp2)
+                out[n] = complex(num / den)
+                if crm is None and n >= 2 and 1e-9 < abs(out[n]) <= LOOP:
+                    crm = n
+                    if abs(out[n]) / LOOP > 1e-3:
+                        living = n
+                        break
+                if n % 20 == 0:
+                    log("  mp %s/%s rung %d F/LOOP=%s (%.0fs)"
+                        % (tag, ctag, n,
+                           "%.6e" % (abs(out[n]) / LOOP)
+                           if out[n] is not None else "undef(5n)",
+                           time.time() - t0))
+            row["nmax_effective"] = len(out)
+            row["stopped_at_living_cross"] = living
+            row["cross_mp"] = crm
+            row["deficit_mp"] = (abs(out[crm]) / LOOP
+                                 if crm is not None else None)
+            row["landscape_mp"] = {str(n): abs(out[n]) / LOOP
+                                   for n in out if out[n] is not None}
+            if crm is not None:
+                row["bond_ratio_at_cross_mp"] = float(bratio[crm])
+                row["gap_to_target"] = abs(row["deficit_mp"] -
+                                           TARGET_DEF)
+            log("  mp %s/%s: cross %s def %s nmax_eff %d (%.0fs)"
+                % (tag, ctag, crm,
+                   "%.8f" % row["deficit_mp"]
+                   if row["deficit_mp"] is not None else "None",
+                   len(out), time.time() - t0))
             vdata[ctag] = row
         variants[tag] = vdata
     data["variants"] = variants
@@ -737,7 +912,7 @@ def main():
         "fifth cannot carry a living ladder in the class A(5) x "
         "certified-sifts x parity-mixing. The control k=0 reproduced "
         "the V404 crush at %.3e, and the apparatus itself reads the "
-        "certified anchors (T0)." % (leaf * LOOP))
+        "certified anchors (T0)." % leaf_def)
     dump("FIFTH-STILL-CRUSHED", True)
     sys.exit(0)
 

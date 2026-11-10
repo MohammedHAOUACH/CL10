@@ -5158,3 +5158,25 @@ Cartan 32 - identite gardee par T0-iii sur le meme moteur), le numerateur
 requiert les paires 160 (le sift melange les feuilles). Gards, seuils,
 variantes, horloges, decisions inchangees. Coup de temps consigne : ~11 s
 par produit 160^3 dps56, ~4-5 h de chaines au total, contingence bookee.
+
+## AVENANT DIAGNOSTIC V410 (2026-11-10, consomme AVANT run) : la garde
+T0-ii (feuille ecrasee de V404 re-produite a 1e-9 relatif) est SENSIBLE
+AUX BITS float64 de l'habillage Krylov de V404. Mesure avant run (smoke
+consigne) : avec l'habillage en FORME FERMEE (45*Dctrl+10 id)/55 - egale
+a l'habillage Krylov certifie a 1e-10, donc certifiee en tant
+qu'operateur - le contenu mp du rung 2 vaut ~1,7e-55 (quasi-zero en
+dps56) contre 2,69e-6 brut consigne par V404 : l'amplification
+d'annulation du contenu a l'ecrasement est ~1e12 par 1e-13 de drift
+d'entree. Autrement dit la re-production a 1e-9 n'est possible que si le
+Krylov re-couru rend les MEMES BITS float64 que le run V404 (même code,
+même machine, même libraires epingles, workers=12, OMP=4 - determinisme
+attendu, pas suppose : une SONDE (--probe) courra les trois habitages
+reels + l'ancre mp complete AVANT les douze chaines, et l'ecart max a la
+carte mp cachee de V404 (n120, 40 chiffres) est enregistre en data avec
+l'empreinte sha256 des bits d'habillage). Si la sonde echoue, decision
+AMENDEE avant mesure : l'ancre (ii) serait replacee par l'ancre de
+paysage (traverse 2 constatee ecrasee sous l'habillage forme fermee a
+l'echelle du quasi-zero - l'appareil retrouve l'ecrasement, mais pas le
+chiffre certifie) ; cette decision ne serait pas prise au vol, elle
+serait consignee ici AVANT re-run. Gards et seuils bookees inchanges
+dans le cas ou la sonde passe.
