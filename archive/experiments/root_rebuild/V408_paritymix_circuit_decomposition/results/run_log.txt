@@ -1,12 +1,12 @@
-[09:40:07] OK  T0-i: the booked V191 data are read from the artifact (levels A1g = T1u = -192 and T2g = A2u = +192, |T| = 96, TT-dag = 16 x 3, rho_comm = 0.70710678, isotropy <= 1e-9) - the gapless 4-dim module IS A1g(+)T1u T = 96, rho = 0.7071067812, iso 3.95e-16
-[09:40:07] OK  T0-ii: the equal-weight stage generators give levels (+6, -2, -6, +2) exactly (all doubled, imaginary parts <= 1e-9 - matching the artifact's module-labelled stage_levels A1g 6 / T1u 2 / T2g -2 / A2u -6, so A1g = T1u is unreachable in that structure), and the stage PRODUCT's O_h defect on the bare engine at a generic momentum is 6.712e-01 (broken, not a convention slip); V191's parity-mixing product defects are consigneed levels [-6.0, -2.0, -2.0, -2.0, 2.0, 2.0, 2.0, 6.0]; artifact stage_levels {'A1g': 5.999999999999998, 'T2g': -2.0000000000000004, 'A2u': -5.999999999999998, 'T1u': 2.0000000000000004}
-[09:40:07] V408: circuit decomposition of the parity-mixing layer; backend cupy (CUDA_VISIBLE_DEVICES=1); engine clock = the certified pi/4 (closure axiom), six stage coefficients the only freedom
-[09:40:07] lift anchor pi/2: n*=102 coef=2.299501537 detune=5.8e-05 (< 5e-03)
-[09:40:07] lift anchor pi/4: n*=208 coef=2.701802412 detune=1.6e-03 (< 5e-03)
-[09:40:07] lift anchor 3pi/4: n*=208 coef=2.704843996 detune=3.6e-03 (< 5e-03)
-[09:40:07] lift anchor 1/5rad: n*=10 coef=2.088106866 detune=3.1e-13 (< 1e-08)
-[09:40:07] OK  T0-iii: the V384 lift anchor re-anchored on the published engine - the factored chain (bond factor = I8 identity) reproduces coef_at_fifth to 3.1e-13 (<1e-8) and the three closure_class readings to max 3.6e-03 (<5e-3)
-[09:40:07] search level 1: 15625 points x 6 coefficients (booked box, GPU proxy)
-[09:40:07] level 1: best proxy 0.00e+00; polishing 8 (CPU)
-[09:40:17] search done: best objective 1.000e-01, 0 points < 1e-9 (11s)
-[09:40:17] guards: 0 finalists pass ALL data guards (11s)
+[09:47:43] OK  T0-i: the booked V191 data are read from the artifact (levels A1g = T1u = -192 and T2g = A2u = +192, |T| = 96, TT-dag = 16 x 3, rho_comm = 0.70710678, isotropy <= 1e-9) - the gapless 4-dim module IS A1g(+)T1u T = 96, rho = 0.7071067812, iso 3.95e-16
+[09:47:43] OK  T0-ii: the equal-weight stage generators give levels (+6, -2, -6, +2) exactly (all doubled, imaginary parts <= 1e-9 - matching the artifact's module-labelled stage_levels A1g 6 / T1u 2 / T2g -2 / A2u -6, so A1g = T1u is unreachable in that structure), and the stage PRODUCT's O_h defect on the bare engine at a generic momentum is 6.712e-01 (broken, not a convention slip); V191's parity-mixing product defects are consigneed levels [-6.0, -2.0, -2.0, -2.0, 2.0, 2.0, 2.0, 6.0]; artifact stage_levels {'A1g': 5.999999999999998, 'T2g': -2.0000000000000004, 'A2u': -5.999999999999998, 'T1u': 2.0000000000000004}
+[09:47:43] V408: circuit decomposition of the parity-mixing layer; backend cupy (CUDA_VISIBLE_DEVICES=1); engine clock = the certified pi/4 (closure axiom), six stage coefficients the only freedom
+[09:47:43] lift anchor pi/2: n*=102 coef=2.299501537 detune=5.8e-05 (< 5e-03)
+[09:47:43] lift anchor pi/4: n*=208 coef=2.701802412 detune=1.6e-03 (< 5e-03)
+[09:47:43] lift anchor 3pi/4: n*=208 coef=2.704843996 detune=3.6e-03 (< 5e-03)
+[09:47:43] lift anchor 1/5rad: n*=10 coef=2.088106866 detune=3.1e-13 (< 1e-08)
+[09:47:43] OK  T0-iii: the V384 lift anchor re-anchored on the published engine - the factored chain (bond factor = I8 identity) reproduces coef_at_fifth to 3.1e-13 (<1e-8) and the three closure_class readings to max 3.6e-03 (<5e-3)
+[09:47:43] search level 1: 531441 points x 6 coefficients (booked box, GPU proxy)
+[09:47:45] level 1: best proxy 0.00e+00; polishing 200 (CPU)
+[09:52:31] search done: best objective 1.000e-01, 0 points < 1e-9 (288s)
+[09:52:31] guards: 0 finalists pass ALL data guards (288s)
