@@ -2270,3 +2270,38 @@ ouverte et hors horloges - cadrans. La chasse V394 repart avec un
 resultat d'EXISTENCE : une echelle sans ecrasement existe (hors de
 la classe) - il reste a trouver une structure qui la porte avec
 e^{i/5} dans ses constantes ET sa lecture a la porte.
+
+**Quinzieme vague (V408, booking 2026-11-10) - la factorisation en
+circuit fini de la couche parity-mixing : OBSTRUCTION MESUREE.**
+V191 (5) nommait la piece ouverte : "la factorisation est la piece
+ouverte" - P(q) = exp(-igA), A = -24 O14 + 8 O50 n'est pas un produit
+fini des pas de l'automate ; V407 avait mesure que la GEOMETRIE
+parity-mixing tient l'echelle non ecrasee mais avec horloge OUVERTE.
+V408 demande : existe-t-il six coefficients d'angles d'etages
+(beta_s = c_s g, poids bookes jamais regles) portant la donnee du
+cone a l'horloge certifiee pi/4 avec fermeture ? MESURE (grille GPU
+9^6 = 531 441 par lots, transformee de Cayley par lots H =
+i(I-U)(I+U)^-1 (phases exactes), 200 polishes, raffinage local,
+20 jitter de linearite a graine 20261110 ; 100 points aux gardes) :
+TROIS VOLETS - la variete degeneree EXISTE (36 clusters 4-dim
+exacts, split <= 1e-10, invariance O_h et covariance Gamma a 0.0,
+fermeture a Gamma ordre 2) MAIS sur elle : caractere O_h NON
+A1g+T1u (deviations 2.0 et 6.0, multiplicite A1g/T1u seulement 1),
+fermeture absente a q_c (cap 24), max min|S_k| = 7.162e-16 - plate
+partout. Aucun finaliste ; chaine mp non courue. T0 : donnees V191
+lues (module gapless = A1g+T1u exactement, T = 96, TT^dag = 16 x 3),
+non-factorisation re-gardee (niveaux d'etages epingles +6/+2/-2/-6
+par module - A1g = T1u inatteignable dans la structure d'etages ;
+defaut O_h du produit 0.67), ancre de lift V384 reproduite a
+3.1e-13. Appareil corrige en route et consigne avant re-run :
+fenetre de cluster sur phases TRIEES (les degenerateurs exacts
+lisaient split 1,36-1,57 au lieu de 0). Decision :
+PARITYMIX-DECOMP-OBSTRUCTED - l'obstruction de V191 (5) n'est pas
+une question de parametres dans l'espace booke. Enseignement
+consigne : le chemin "rendre le cinquieme chiffre DONNEE par
+fermeture d'une couche parity-mixing factorisee" est ferme dans
+cette classe ; V407 reste le porteur d'existence (non-ecrasement),
+et les trois conditions simultanees (constantes e^{i/5}, porte,
+horloge fermee) restent a reunir ailleurs. Pli : registre 320
+(316 PASS + 4 rouges inchanges V369/V373/V374/V381), compteurs
+README 320/317, papier inchange.
