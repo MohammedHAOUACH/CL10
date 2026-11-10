@@ -1,0 +1,52 @@
+[20:48:18] V414: fifth-clock tribunal; backend cupy (CUDA_VISIBLE_DEVICES=1)
+[20:48:31] OK  T0-i: control dressing on 160 == certified V209 dressing (7.8e-16 <= 1e-10; off-block 0.0e+00 <= 1e-12)
+[20:48:31] OK  T0-v: the bare mp32 chain at pi/4 + 1e-8 reproduces the certified V209 leaf (cross 208 == 208, |deficit - 0.9898678167368703| = 3.4e-15 <= 1e-9)
+[20:48:31] mp32 bare chain clock g15: cross 10 deficit 0.9644132015 def10 0.9644132015 (13s)
+[20:48:31] mp32 bare chain clock g15_p1em8: cross 10 deficit 0.9644158585 def10 0.9644158585 (13s)
+[20:48:31] OK  T0-vi (avenant): the bare mp32 chain at 1/5 EXACT re-derives V411's def10 anchor 0.9644132015 to 5.0e-11 relative (<= 1e-9)
+[20:48:31] bare mp32 at 1/5 EXACT: def10 = 0.9644132015, door miss 5.344e-04 (the booked near-miss signature)
+[20:48:42] OK  T0-ii-guard: the RELOADED V410 dressing at pi/4 equals the certified closed form (45*certified+10*id)/55 to 1.44e-15 <= 1e-10
+[20:52:33]   T0-ii mp rung 1 |F|=4.440574e+01 (254s)
+[20:53:00]   T0-ii mp rung 2 |F|=5.052595e-18 (282s)
+[20:53:28]   T0-ii mp rung 3 |F|=8.810876e-01 (309s)
+[20:53:55]   T0-ii mp rung 4 |F|=2.267706e+39 (337s)
+[20:54:23]   T0-ii mp rung 5 |F|=6.391839e+01 (365s)
+[20:54:50]   T0-ii mp rung 6 |F|=1.503021e-14 (392s)
+[20:54:50] OK  T0-ii (bit-robustness): the reloaded-bit mp chain at the OLD clock pi/4 matches V404's cached 40-digit map at rungs 1 and 3 (rel 1.5e-07 and 3.2e-07 <= 1e-6) - the apparatus re-finds the crush at the old clock before judging the fifth
+[20:54:50] OK  T0-iv: the Weyl switches X_k Z_k X_k^-1 Z_k^-1 = zeta5 I re-guarded for all five certified C_k (max dev 1.6e-16 <= 1e-9); |1 - zeta5| = 1.175571 != 0
+[20:54:50] A(5) dressing g15 RELOADED from own cache
+[20:54:55] OK  T0-C2c: the A(5) dressing at g15 equals the closed form (45*certified+10*id)/55 to 3.51e-16 (<=1e-10) under the V79-verbatim convention (shift adjoint links max 1.1e-17)
+[20:54:55] A(5) dressing g15_p1em8 RELOADED from own cache
+[20:54:59] OK  T0-C2c: the A(5) dressing at g15_p1em8 equals the closed form (45*certified+10*id)/55 to 1.39e-17 (<=1e-10) under the V79-verbatim convention (shift adjoint links max 1.1e-17)
+[20:54:59] OK  T0-C2b: the 45-plane block of the 55-adjoint links equals the certified V79 links to 0.0e+00 (<=1e-9)
+[20:54:59] OK  T0-iii-V191: the V407 module matches the V191 artifact - levels -192.000/-192.000/192.000/192.000, T = 96.000 (artifact 96.000), TTdag within 1e-6 of 16 ([15.99999999999999, 15.999999999999998, 16.000000000000004]), pair (14,50) weights (-24,+8): [(14, -24.0), (50, 7.999999999999996)]
+[20:54:59] OK  T0-iii: the two-norm factorization of the 8 x 160 tensor engine holds at rungs 1..3 UNDER THE FIFTH CLOCK (relative devs ['0.0e+00', '0.0e+00', '0.0e+00'] <= 1e-9, floor 1); B(q_c) closure None (consignation)
+[20:55:00] variant k0 clock g15: float cross 17 def 6.960e-01 min-in-window 5.822e-08
+[20:55:00] variant k0 clock g15_p1em8: float cross 17 def 6.960e-01 min-in-window 5.822e-08
+[20:55:00] variant k1 clock g15: float cross None def None min-in-window None
+[20:55:01] variant k1 clock g15_p1em8: float cross None def None min-in-window None
+[20:55:01] variant k2 clock g15: float cross None def None min-in-window None
+[20:55:01] variant k2 clock g15_p1em8: float cross None def None min-in-window None
+[20:55:02] variant k3 clock g15: float cross None def None min-in-window None
+[20:55:02] variant k3 clock g15_p1em8: float cross None def None min-in-window None
+[20:55:02] variant k4 clock g15: float cross None def None min-in-window None
+[20:55:03] variant k4 clock g15_p1em8: float cross None def None min-in-window None
+[20:55:03] variant k5 clock g15: float cross None def None min-in-window None
+[20:55:03] variant k5 clock g15_p1em8: float cross None def None min-in-window None
+[20:55:03] launching the twelve mp chains on six fork workers (405s)
+[20:55:23] chain k1/g15_p1em8 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 424s)
+[20:55:23] chain k2/g15 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 425s)
+[20:55:23] chain k1/g15 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 425s)
+[20:55:23] chain k2/g15_p1em8 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 425s)
+[20:55:42] chain k3/g15 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 444s)
+[20:55:42] chain k3/g15_p1em8 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 444s)
+[20:55:43] chain k4/g15 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 444s)
+[20:55:43] chain k4/g15_p1em8 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 445s)
+[20:56:01] chain k5/g15 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 462s)
+[20:56:01] chain k5/g15_p1em8 done: min-crossing None def None crushed_at None nmax_eff 119 (pool 463s)
+[20:56:44]   mp k0/g15_p1em8 rung 40 F/LOOP=3.058087e-02 (72s)
+[20:56:44]   mp k0/g15_p1em8: CRUSH established at rung 56 (2.339e-04), chain stops (nmax_eff 56)
+[20:56:44] chain k0/g15_p1em8 done: min-crossing 56 def 0.00023394 crushed_at 56 nmax_eff 56 (pool 506s)
+[20:56:45]   mp k0/g15 rung 40 F/LOOP=3.057828e-02 (73s)
+[20:56:45]   mp k0/g15: CRUSH established at rung 56 (2.339e-04), chain stops (nmax_eff 56)
+[20:56:45] chain k0/g15 done: min-crossing 56 def 0.00023392 crushed_at 56 nmax_eff 56 (pool 507s)
