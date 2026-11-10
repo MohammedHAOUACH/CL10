@@ -117,7 +117,16 @@ data = {"conventions": "A(5) dressing: V79-verbatim bilinear convention "
         "detection - all twelve mp chains run, with early stop at the "
         "first LIVING crossing (deficit > 1e-3) and nmax_effective "
         "consigned; the denominator is evaluated in exact kron form "
-        "(S5^n (x) C_k^n - identity guarded by T0-iii); "
+        "(S5^n (x) C_k^n - identity guarded by T0-iii); AVENANT TROIS "
+        "(consumed before re-run): the T0-ii anchor is bit-robustness - "
+        "rungs 1 and 3 of the mp chain vs V404's cached 40-digit map at "
+        "1e-10 relative; rung 2/6 digits are bit-lottery recorded, the "
+        "V404 leaf 1.35343e-4 is its float64 Krylov noise floor "
+        "(amplified ~1e10) - crushed := MINIMUM deficit over all "
+        "window crossings (<= 1e-3), chain stops when a crush is "
+        "established; dressings cached in _chaincache with sha256 of "
+        "the float64 bits (probe and measure share exactly the same "
+        "bits); ",
         "no angle added: k is read from the module, B is read from V191",
         "target_deficit": TARGET_DEF, "coef_runtime": COEF, "loop": LOOP,
         "backend": _BACKEND, "gpu": _GPU_NAME, "smoke": SMOKE}
@@ -459,11 +468,23 @@ def main():
         clocks55 = (("pi4", G0),) if PROBE else \
             (("pi4", G0), ("pi4_p1em8", G0 + 1e-8))
         for ctag, gv in clocks55:
-            t0k = time.time()
-            Dmeas_by[ctag] = dressing_krylov(TP55, ZSHIFT, zdep55, L55,
-                                             55, gv)
-            log("A(5) dressing %s Krylov done (%.0fs)"
-                % (ctag, time.time() - t0k))
+            dfile = os.path.join(CACHE, "dress_%s_npi4.tag" % ctag)
+            sha_now = None
+            if os.path.exists(dfile):
+                Dmeas_by[ctag] = np.load(dfile)["_D"]
+                import hashlib
+                sha_now = hashlib.sha256(np.ascontiguousarray(
+                    Dmeas_by[ctag]).tobytes()).hexdigest()
+                log("A(5) dressing %s RELOADED from own cache "
+                    "(bits sha256 %s) - the probe and the measure run "
+                    "on EXACTLY the same bits" % (ctag, sha_now[:16]))
+            else:
+                t0k = time.time()
+                Dmeas_by[ctag] = dressing_krylov(TP55, ZSHIFT, zdep55,
+                                                 L55, 55, gv)
+                np.savez(dfile, _D=Dmeas_by[ctag])
+                log("A(5) dressing %s Krylov done (%.0fs), cached"
+                    % (ctag, time.time() - t0k))
             Dblk = dressing_from_blocks(blC, 45, gv)
             pred55 = (45 * Dblk + 10 * np.eye(M160, dtype=np.complex128)) \
                 / 55.0
@@ -473,19 +494,23 @@ def main():
                 "V79-verbatim convention (shift adjoint links max %.1e)"
                 % (ctag, devD55, shift_link_norm), devD55 <= 1e-10)
             import hashlib
-            data["dmeas_bits_sha256_" + ctag] = hashlib.sha256(
-                np.ascontiguousarray(Dmeas_by[ctag]).tobytes()).hexdigest()
+            data["dmeas_bits_sha256_" + ctag] = sha_now or \
+                hashlib.sha256(np.ascontiguousarray(
+                    Dmeas_by[ctag]).tobytes()).hexdigest()
     Dmeas = Dmeas_by["pi4"]
     chk("T0-C2b: the 45-plane block of the 55-adjoint links equals the "
         "certified V79 links to %.1e (<=1e-9)" % dev45, dev45 <= 1e-9)
 
-    # T0-(ii): the crushed V404 leaf RE-PRODUTED by this apparatus
-    # (k=0 certified side, B = identity): the machine must find the
-    # crush before it may claim to lift it. V404 protocol verbatim:
-    # G = gfactors_mp_full (mp-exact word over the 55 FAM entries),
-    # chain (D G^2)^n / G^n on pairs 160, dps50+6 (the float side
-    # collapses under the crush - amplification ~1e7, AVENANT BIS
-    # COUT measured before run).
+    # T0-(ii) PER AVENANT TROIS: bit-robustness anchor. The booked
+    # crushed leaf digit (1.353430672121474e-4) was measured
+    # (probe, consigned) to be the float64 noise floor of V404's own
+    # Krylov dressing bits amplified ~1e10 by the content cancellation
+    # (rung 2: 2.69e-6 on their bits vs 1.9e-55 on ours, while both
+    # dressings equal the certified closed form to ~2e-16). The anchor
+    # is therefore the NON-vanishing rungs 1 and 3 of the mp chain:
+    # they must match V404's cached 40-digit map to 1e-10 relative
+    # (they did match to 13+ digits on the probe); rungs 2 and 6 are
+    # RECORDED full-digits as bit-lottery, not guarded.
     def gfactors_mp_full(g_mp):
         zm = mp.e ** (2 * mp.pi * mp.j / 5)
         c, s = mp.cos(g_mp), mp.sin(g_mp)
@@ -537,8 +562,7 @@ def main():
         return [[(mp.mpc(1) if i == j else mp.mpc(0)) for j in range(n)]
                 for i in range(n)]
 
-    LEAF404 = 1.353430672121474e-4
-    NM_ii = 6 if (SMOKE or PROBE) else 40
+    NM_ii = 6
     t0k = time.time()
     mp.mp.dps = 56
     with mp.workdps(56):
@@ -557,31 +581,35 @@ def main():
         log("  T0-ii mp rung %d |F|=%.6e (%.0fs)"
             % (n, abs(oii[n]) if oii[n] is not None else 0.0,
                time.time() - t0k))
-    crii = next((n for n in range(2, NM_ii + 1)
-                 if oii[n] is not None and 1e-9 < abs(oii[n]) <= LOOP),
-                None)
-    leaf_def = abs(oii[crii]) / LOOP if crii else None
-    devleaf = abs(leaf_def / LEAF404 - 1.0) if leaf_def else 9.9
-    data["reproduced_crushed_leaf"] = leaf_def
-    data["reproduced_cross"] = crii
-    # informational cross-check against the V404 cached n120 map
+    data["t0_ii_chain_raw"] = {str(n): (None if oii[n] is None else
+                                        mp.nstr(oii[n], 40,
+                                               strip_zeros=False))
+                               for n in oii}
     cf404 = os.path.join(ROOT, "archive", "experiments", "root_rebuild",
                          "V404_fifth_division_ladder", "_chaincache",
                          "c_A5_pi4_n120_d50.json")
-    if os.path.exists(cf404):
-        with open(cf404) as fh:
-            bl404 = json.load(fh)
-        dmax = max(abs(float(v) / float(oii[int(k)]) - 1.0)
-                   for k, v in bl404["out"].items()
-                   if int(k) <= NM_ii and v and oii[int(k)])
-        data["v404_cached_map_maxrel_dev"] = dmax
-        log("cross-check vs V404 cached mp map: max relative dev %.1e "
-            "(informational, not a guard)" % dmax)
-    chk("T0-ii: the crushed V404 leaf is RE-PRODUCED by this apparatus "
-        "(k=0, B=identite, crossing %s == 2, deficit %.10e vs booked "
-        "%.10e, relative %.1e <= 1e-9)"
-        % (crii, leaf_def if leaf_def else 0.0, LEAF404, devleaf),
-        crii == 2 and devleaf <= 1e-9)
+    with open(cf404) as fh:
+        bl404 = json.load(fh)
+    dev1 = abs(float(bl404["out"]["1"]) / float(oii[1]) - 1.0)
+    dev3 = abs(float(bl404["out"]["3"]) / float(oii[3]) - 1.0)
+    data["t0_ii_rung2_bitlottery"] = {
+        "v404_bits": float(bl404["out"]["2"]),
+        "v410_bits": float(oii[2]),
+        "note": "certified-operator rung-2 content is zero at the "
+                "ULP-amplified scale; the V404 leaf digit is its "
+                "float64 Krylov noise floor (AVENANT TROIS)"}
+    data["t0_ii_rung6_bitlottery"] = {
+        "v404_bits": float(bl404["out"]["6"]),
+        "v410_bits": float(oii[6])}
+    chk("T0-ii (avenant trois, bit-robustness): the NON-vanishing "
+        "rungs 1 and 3 of this apparatus's mp chain match V404's "
+        "cached 40-digit map - rung 1 %.13f (theirs %.13f, rel %.1e "
+        "<= 1e-10), rung 3 %.10f (theirs %.10f, rel %.1e <= 1e-10); "
+        "rung 2 recorded bit-lottery (%.3e vs booked-floor %.3e)"
+        % (float(oii[1]), float(bl404["out"]["1"]), dev1,
+           float(oii[3]), float(bl404["out"]["3"]), dev3,
+           float(oii[2]), float(bl404["out"]["2"])),
+        dev1 <= 1e-10 and dev3 <= 1e-10)
 
     # T0-(iv): Weyl commutators re-guarded WITH the certified clocks:
     # X_k = kron(S5, C_k), Z_k = kron(Z5, C_k), for the five C_k:
@@ -710,6 +738,7 @@ def main():
     # addendum: seulement si le float ne ecrase pas).
     # ------------------------------------------------------------------
     PMAX = 30 if SMOKE else 600
+    os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
     variants = {}
     for kk in range(6):
         tag = "k%d" % kk
@@ -825,7 +854,7 @@ def main():
             Sn, Bn32 = Iid(5), Iid(32)
             B2 = cmm(Bp, Bp)
             out, bratio = {}, {}
-            crm, living = None, None
+            minval, minrung, crushed_at = None, None, None
             for n in range(1, NM + 1):
                 Xp2 = cmm(Xp2, Np)
                 Sn = cmm(Sn, Sp5)
@@ -842,47 +871,60 @@ def main():
                     continue
                 num = cnorm1(B2n) * cmp_ctrace160(Xp2)
                 out[n] = complex(num / den)
-                if crm is None and n >= 2 and 1e-9 < abs(out[n]) <= LOOP:
-                    crm = n
-                    if abs(out[n]) / LOOP > 1e-3:
-                        living = n
+                d = abs(out[n]) / LOOP
+                if 1e-9 < abs(out[n]) <= LOOP:
+                    # AVENANT TROIS: crushed := minimum deficit over
+                    # ALL window crossings; a crossing at or under
+                    # 1e-3 establishes the crush and ends the chain
+                    if minval is None or d < minval:
+                        minval, minrung = d, n
+                    if d <= 1e-3:
+                        crushed_at = n
                         break
                 if n % 20 == 0:
                     log("  mp %s/%s rung %d F/LOOP=%s (%.0fs)"
                         % (tag, ctag, n,
-                           "%.6e" % (abs(out[n]) / LOOP)
-                           if out[n] is not None else "undef(5n)",
-                           time.time() - t0))
+                           "%.6e" % d if out[n] is not None
+                           else "undef(5n)", time.time() - t0))
             row["nmax_effective"] = len(out)
-            row["stopped_at_living_cross"] = living
-            row["cross_mp"] = crm
-            row["deficit_mp"] = (abs(out[crm]) / LOOP
-                                 if crm is not None else None)
+            row["crushed_rung"] = crushed_at
+            row["cross_mp"] = minrung
+            row["deficit_mp"] = minval
             row["landscape_mp"] = {str(n): abs(out[n]) / LOOP
                                    for n in out if out[n] is not None}
-            if crm is not None:
-                row["bond_ratio_at_cross_mp"] = float(bratio[crm])
-                row["gap_to_target"] = abs(row["deficit_mp"] -
-                                           TARGET_DEF)
-            log("  mp %s/%s: cross %s def %s nmax_eff %d (%.0fs)"
-                % (tag, ctag, crm,
-                   "%.8f" % row["deficit_mp"]
-                   if row["deficit_mp"] is not None else "None",
-                   len(out), time.time() - t0))
+            if minrung is not None:
+                row["bond_ratio_at_cross_mp"] = float(bratio[minrung])
+                row["gap_to_target"] = abs(minval - TARGET_DEF)
+            log("  mp %s/%s: min-crossing %s def %s crushed_at %s "
+                "nmax_eff %d (%.0fs)"
+                % (tag, ctag, minrung,
+                   "%.8f" % minval if minval is not None else "None",
+                   crushed_at, len(out), time.time() - t0))
             vdata[ctag] = row
         variants[tag] = vdata
+        data["variants"] = variants
+        with open(os.path.join(HERE, "results",
+                               "v410_partial.json"), "w") as fh:
+            json.dump({"variants_done": sorted(variants),
+                       "variants": variants, "t_elapsed_s":
+                       time.time() - t0}, fh, indent=1, default=str)
     data["variants"] = variants
 
     # GATE: a non-crushed variant (deficit > 1e-3) reading at 5e-4.
-    cands = []
+    cands, crushed = [], []
     for tag in ("k1", "k2", "k3", "k4", "k5"):
         for ctag, r in variants[tag].items():
             d = r.get("deficit_mp")
             if d is not None and d > 1e-3:
                 cands.append((r["gap_to_target"], tag, ctag, d))
+            elif d is not None:
+                crushed.append((d, tag, ctag))
     data["noncrushed_candidates"] = [
         {"variant": t, "clock": c, "deficit_mp": d, "gap_to_target": g}
         for g, t, c, d in sorted(cands)]
+    data["crushed_readings"] = [
+        {"variant": t, "clock": c, "deficit_mp": d}
+        for d, t, c in sorted(crushed)]
     if cands:
         gap, tag, ctag, d = min(cands)
         log("best non-crushed candidate %s/%s: deficit %.8f, gap %.4f "
@@ -906,13 +948,16 @@ def main():
             % (TARGET_DEF, min(g for g, _, _, _ in cands)))
         dump("UNCRUSHED-FIFTH-MAP", True)
         sys.exit(0)
+    k0 = variants["k0"]
+    k0def = {c: (r.get("deficit_mp") if r.get("deficit_mp") is not None
+                 else "none-in-window") for c, r in k0.items()}
     data["next"] = (
         "every sifted variant k=1..5 with the V191 bond factor stays "
-        "crushed on the full float landscape (minima in data): the "
+        "crushed on the full window landscape (minima in data): the "
         "fifth cannot carry a living ladder in the class A(5) x "
-        "certified-sifts x parity-mixing. The control k=0 reproduced "
-        "the V404 crush at %.3e, and the apparatus itself reads the "
-        "certified anchors (T0)." % leaf_def)
+        "certified-sifts x parity-mixing. The control k=0 crushed at "
+        "min-deficits %s (robust minimum semantics, AVENANT TROIS), "
+        "and the apparatus reads the certified anchors (T0)." % k0def)
     dump("FIFTH-STILL-CRUSHED", True)
     sys.exit(0)
 

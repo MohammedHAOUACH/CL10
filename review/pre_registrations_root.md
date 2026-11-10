@@ -5222,3 +5222,12 @@ decisions nommees - INCHANGE. Empreintes sha256 des bits d'habillage
 consignees ; cache d'habillage interne (meme empreinte verifiee au
 rechargement) pour que la sonde et le run partagent exactement les
 MEMES bits.
+
+## AVENANT QUATRE V410 (2026-11-10, consomme AVANT re-run ; 2 lignes) :
+sous la semantique de MINIMUM de l'avenant TROIS, la clause d'arret
+« a la premiere traverse vivante » de l'avenant BIS COUT est caduque
+(une traverse ecrasée posterieure changerait la classification) - la
+chaine va au bout de nmax SAUF des qu'une traverse ecrasee (<= 1e-3)
+etablit l'ecrasement (arret sur preuve de ecrasement, nmax_effectif
+consigne). Habillages Krylov caches en _chaincache avec l'empreinte
+sha256 des bits : la sonde et la mesure tournent sur les MEMES bits.
