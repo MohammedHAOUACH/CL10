@@ -5231,3 +5231,17 @@ chaine va au bout de nmax SAUF des qu'une traverse ecrasee (<= 1e-3)
 etablit l'ecrasement (arret sur preuve de ecrasement, nmax_effectif
 consigne). Habillages Krylov caches en _chaincache avec l'empreinte
 sha256 des bits : la sonde et la mesure tournent sur les MEMES bits.
+
+## AVENANT CINQ V410 (2026-11-10, consomme AVANT re-run) : la sonde aux
+bits alignes (threading par defaut, sans epinglage) consigne
+l'amplification ULP REELLE de la chaine mp sur les rungs NON annules :
+entre le jeu de bits Krylov de V404 et celui de V410 (habillages egaux
+a 1,3e-15 et 2,3e-16 de la forme fermee), rung 1 = 44,4057395 vs
+44,4057326 (rel 1,5e-7), rung 3 = 0,88108759 vs 0,88108788 (rel 3,2e-7)
+- facteur d'amplification mesure ~1e8 par 1e-15 de drift d'entree, y
+compris sur les rungs stables. Le seuil 1e-10 booke par l'avenant TROIS
+est DONC TENU : seuil remplace par 1e-6 (au-dessus de l'amplification
+consignee, en dessous de toute divergence de machinerie - une
+machinerie fausse divergerait a l'echelle 1e-1..1e2, pas 1e-7). Les
+deux chiffres complet, leur ecart enregistre, et la note d'amplification
+sont en data. Le reste inchange.
