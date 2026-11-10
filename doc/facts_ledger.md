@@ -2547,3 +2547,29 @@ cinquieme ET une composante hors-Cartan non annulante. Le corpus
 0.96388 requis) est a 326 experiences (323 publication), 322 PASS +
 4 rouges ; papier inchange - O8/F2 restent publies tels quels,
 dorenavant avec la definition et l'habitat ferme.
+
+**V415, compagnon de la vingtieme vague (booking 2026-11-10, consomme
+apres le pli V414) - LA FERMETURE DU CINQUIEME DANS LE CRAN EST JUGEE.**
+La condition (iv) de la definition (« la fermeture algebrique du
+cinquieme dans l'operateur de cran ») admet une REALISATION ALGEBRIQUE
+CERTIFIEE dans la presentation A(5) : les cinq clocks certifiees
+$Z_k = Z_5 \otimes C_k$ - non diagonales (elles melangent les feuilles),
+avec $Z_5^5 = I$ - n'avaient JAMAIS ete jugees comme operateurs de
+cran ; seules leurs soeurs sifts $X_k$ l'avaient ete (V410/V414,
+nullite mod-5). V415 (moteur V414 verbatim, seul changement le choix
+de l'operateur de cran ; habillages et feuilles nus recharges depuis
+le cache V414, sha consignees) : le denominateur du cran n'est defini
+que sur la classe $n \equiv 0 \pmod 5$ - la signature de fermeture
+elle-meme selecte l'echelle - et aux crans definis (5, 15, 25, ...) le
+contenu s'EVANOUIT exactement (paysage float $= 0.0$) : l'ecrasement
+des $Z_k$ vient de la fermeture, pas de la dynamique. Controle $k=0$ :
+reproduction exacte de l'ecrasement V414 (rung 56, $2.339\times10^{-4}$
+aux deux horloges). 11 ancres T0 vertes dont Weyl G2 a $1.6\times10^{-16}$
+et l'ancre def10 de V411 a $5.0\times10^{-11}$ relatif. Decision :
+ZRUNG-VOID. Bilan pour la definition : dans TOUTES les presentations
+certifiees existantes, les operateurs de module certifies (diagonaux
+ou non, periodiques ou non) sont juges - l'habitat restant du
+mecanisme manquant est l'extension HORS presentations certifiees
+(exigee par la borne du facteur module, papier s.5.6). Le corpus est
+a 327 experiences (324 publication), 323 PASS + 4 rouges ; papier
+inchange.
