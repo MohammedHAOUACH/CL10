@@ -5180,3 +5180,45 @@ l'echelle du quasi-zero - l'appareil retrouve l'ecrasement, mais pas le
 chiffre certifie) ; cette decision ne serait pas prise au vol, elle
 serait consignee ici AVANT re-run. Gards et seuils bookees inchanges
 dans le cas ou la sonde passe.
+
+## AVENANT TROIS V410 (2026-11-10, consomme AVANT re-run ; amendement
+annonce par l'avenant DIAGNOSTIC, decision prise sur la sonde consignee
+- pas au vol) : la sonde a ECHOUE la garde (ii) bookee et la mesure a
+FAIT LA DEMONSTRATION : la feuille 1,353430672121474e-4 de V404 n'est
+PAS re-productible a partir des seules donnees certifiees - c'est le
+PLANCHER DE BRUIT float64 des bits d'habillage Krylov de V404, amplifie
+d'environ 1e10 par l'annulation du contenu. Preuves mesurees,
+enregistrees : (a) l'habillage Krylov re-couru par V410 (meme code,
+meme machine) egale la forme fermee certifiee a 1,33e-15 et l'habillage
+de V404 y egalait la forme fermee a 2,29e-16 (leur C2c enregistre) ;
+(b) sur la carte mp cachee de V404 (40 chiffres), les rungs NON
+annules sont STABLES entre les deux jeux de bits : rung 1 = 44,4057326
+(les deux, 13+ chiffres communs), rung 3 = 0,88108788 (les deux) ;
+(c) les quasi-zeros sont DES JOUES DE BITS : rung 2 = 2,69e-6 (leurs
+bits) vs 1,9e-55 (les miens) en dps56 - le contenu du rung 2 de
+l'OPERATEUR CERTIFIE est nul a l'echelle ULP-amplifiee. CORRECTION
+D'INTERPRETATION CONSIGNEE (dossier V404 non rejoue, statut inchange) :
+le chiffre de la feuille ecrasee est un artefact du plancher de bruit,
+pas une donnee certifiee ; la CONCLUSION de V404 (l'echelle certifiee
+sur A(5) s'ecrase - aucune lecture vivante) SURVIT enoncee de facon
+robuste : lecture robuste la plus basse au-dessus du plancher = 0,044
+au rung 3 (deficit), a dix-huit ordres de la porte, et les annulations
+structurelles (rungs 2, 6, 10 = 2 mod 4 a l'echelle du bruit) sont
+encore plus loin. Garde (ii) REMPLACEE pour le re-run : ancre de
+ROBUSTESSE DE BITS - les rungs 1 et 3 de la chaine mp de l'appareil
+(cote A(5) verbatim de V404, habillage Krylov re-couru, dps56) doivent
+egaler les valeurs brutes de la carte cachee de V404 (44,405732607898523186644
+et 0,8810878777231879399822) a 1e-10 RELATIF ; les rungs 2 et 6 sont
+ENREGISTRES en data (pleins chiffres) avec la note de sensibilite aux
+bits, SANS etre gardes. Le chiffre booke 1,353430672121474e-4 n'est
+plus une cible nulle part : la feuille est enregistree comme
+plancher-de-bruit. Le mot « ecrasee » dans la MESURE est defini de
+facon robuste : minimum de deficit SUR TOUTES les traverses de la
+fenetre (1e-9, LOOP] ; une variante est candidate vivante si sa plus
+basse traverse dans la fenetre a un deficit > 1e-3 ; les quasi-zero
+sous 1e-9 sont hors fenetre (structurels, enregistres). Le reste -
+variantes, horloges, nmax, factorisation, gate 5e-4 sur le minimum,
+decisions nommees - INCHANGE. Empreintes sha256 des bits d'habillage
+consignees ; cache d'habillage interne (meme empreinte verifiee au
+rechargement) pour que la sonde et le run partagent exactement les
+MEMES bits.
