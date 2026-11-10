@@ -407,6 +407,7 @@ def clus_analysis(U, tol=1e-6):
     w, Vv = np.linalg.eig(U)
     ph = np.angle(w)
     order = np.argsort(ph)
+    phs = ph[order]
     Vs = Vv[:, order]
     best = None
     for a in range(NS):
@@ -415,7 +416,7 @@ def clus_analysis(U, tol=1e-6):
         for k in range(4):
             t = (a + k) % NS
             idx.append(order[t])
-            vals.append(ph[t] + (2 * math.pi if t < a else 0.0))
+            vals.append(phs[t] + (2 * math.pi if t < a else 0.0))
         s = float(np.std(vals))
         if best is None or s < best[0]:
             best = (s, Vs[:, [list(order).index(i) for i in idx]],

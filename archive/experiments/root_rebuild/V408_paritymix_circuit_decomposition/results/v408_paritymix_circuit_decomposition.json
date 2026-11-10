@@ -31,7 +31,7 @@
    "R": 0.7071067811865476,
    "generic": 0.7044629490796265
   },
-  "t0": "2026-11-10 09:47",
+  "t0": "2026-11-10 09:56",
   "t0_lift_anchors": {
    "pi/2": {
     "coef": 2.2995015370138363,
@@ -861,6 +861,14 @@
    0.77242074,
    0.290397843
   ],
+  "degenerate_locus": {
+   "n_measured": 100,
+   "n_split_le_1e-10": 0,
+   "closure_orders_on_locus": [],
+   "max_minT_on_locus": null,
+   "best_lin_obj": 10.001,
+   "note": "no exact degeneracy survived the guards"
+  },
   "finalist_guards": [
    {
     "coeff": [
@@ -871,7 +879,6 @@
      0.77242074,
      0.29039784
     ],
-    "obj": 0.10000000000000002,
     "split": 0.0010000000000000002,
     "minT": 0.0,
     "anisotropy": null,
@@ -882,7 +889,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000002,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -893,7 +902,6 @@
      0.30189364,
      0.53007559
     ],
-    "obj": 0.10000000000000002,
     "split": 0.0010000000000000002,
     "minT": 0.0,
     "anisotropy": null,
@@ -904,7 +912,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000002,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -915,7 +925,6 @@
      0.21254919,
      0.05114074
     ],
-    "obj": 0.10000000000000002,
     "split": 0.0010000000000000002,
     "minT": 0.0,
     "anisotropy": null,
@@ -926,7 +935,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000002,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -937,7 +948,6 @@
      1.94886894,
      0.76387171
     ],
-    "obj": 0.10000000000000005,
     "split": 0.0008987895963506172,
     "minT": 5.1260768989242035e-17,
     "anisotropy": 0.012578242041885623,
@@ -948,7 +958,9 @@
     "cov_defect": 0.00023483294088311754,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000005,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -959,7 +971,6 @@
      0.28927132,
      1.94731601
     ],
-    "obj": 0.10000000000000005,
     "split": 0.0010000000000000005,
     "minT": 0.0,
     "anisotropy": null,
@@ -970,7 +981,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000005,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -981,7 +994,6 @@
      0.28777675,
      0.05193476
     ],
-    "obj": 0.10000000000000005,
     "split": 0.0010000000000000005,
     "minT": 0.0,
     "anisotropy": null,
@@ -992,7 +1004,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000005,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1003,7 +1017,6 @@
      1.94875116,
      1.71115034
     ],
-    "obj": 0.10000000000000005,
     "split": 0.0010000000000000005,
     "minT": 0.0,
     "anisotropy": null,
@@ -1014,7 +1027,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000005,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1025,7 +1040,6 @@
      0.37836898,
      1.94801063
     ],
-    "obj": 0.10000000000000005,
     "split": 0.0010000000000000005,
     "minT": 0.0,
     "anisotropy": null,
@@ -1036,7 +1050,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000005,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1047,7 +1063,6 @@
      0.53447056,
      1.00615071
     ],
-    "obj": 0.10000000000000006,
     "split": 0.0010000000000000007,
     "minT": 0.0,
     "anisotropy": null,
@@ -1058,7 +1073,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000006,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1069,7 +1086,6 @@
      0.53075282,
      0.54225063
     ],
-    "obj": 0.10000000000000006,
     "split": 0.0010000000000000007,
     "minT": 0.0,
     "anisotropy": null,
@@ -1080,7 +1096,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000006,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1091,7 +1109,6 @@
      0.29205158,
      0.53251844
     ],
-    "obj": 0.10000000000000006,
     "split": 0.0010000000000000007,
     "minT": 0.0,
     "anisotropy": null,
@@ -1102,7 +1119,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000006,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1113,7 +1132,6 @@
      1.71128311,
      0.05219318
     ],
-    "obj": 0.10000000000000006,
     "split": 0.0010000000000000007,
     "minT": 0.0,
     "anisotropy": null,
@@ -1124,7 +1142,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000006,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1135,7 +1155,6 @@
      0.52561652,
      0.05222946
     ],
-    "obj": 0.10000000000000006,
     "split": 0.0010000000000000007,
     "minT": 0.0,
     "anisotropy": null,
@@ -1146,7 +1165,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000006,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1157,7 +1178,6 @@
      1.71954453,
      0.53886974
     ],
-    "obj": 0.10000000000000006,
     "split": 0.0010000000000000007,
     "minT": 0.0,
     "anisotropy": null,
@@ -1168,7 +1188,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000006,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1179,7 +1201,6 @@
      1.2346384,
      0.05228756
     ],
-    "obj": 0.10000000000000006,
     "split": 0.0010000000000000007,
     "minT": 0.0,
     "anisotropy": null,
@@ -1190,7 +1211,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000006,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1201,7 +1224,6 @@
      0.05220887,
      1.95
     ],
-    "obj": 0.10000000000000006,
     "split": 0.0009619126861851015,
     "minT": 7.540536860644368e-16,
     "anisotropy": 0.03040326538887106,
@@ -1212,7 +1234,9 @@
     "cov_defect": 0.001355980856555312,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000006,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1223,7 +1247,6 @@
      0.99915982,
      1.94974516
     ],
-    "obj": 0.10000000000000009,
     "split": 0.0010000000000000009,
     "minT": 0.0,
     "anisotropy": null,
@@ -1234,7 +1257,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000009,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1245,7 +1270,6 @@
      1.45195232,
      1.00746073
     ],
-    "obj": 0.10000000000000009,
     "split": 0.0010000000000000009,
     "minT": 0.0,
     "anisotropy": null,
@@ -1256,7 +1280,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000009,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1267,7 +1293,6 @@
      1.2174082,
      0.9869636
     ],
-    "obj": 0.10000000000000009,
     "split": 0.0010000000000000009,
     "minT": 0.0,
     "anisotropy": null,
@@ -1278,7 +1303,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000009,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1289,7 +1316,6 @@
      1.94930436,
      1.47515125
     ],
-    "obj": 0.10000000000000009,
     "split": 0.0010000000000000009,
     "minT": 0.0,
     "anisotropy": null,
@@ -1300,7 +1326,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000009,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1311,7 +1339,6 @@
      1.70477725,
      1.23717911
     ],
-    "obj": 0.10000000000000009,
     "split": 0.0010000000000000009,
     "minT": 0.0,
     "anisotropy": null,
@@ -1322,7 +1349,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000009,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1333,7 +1362,6 @@
      1.47349088,
      0.99893945
     ],
-    "obj": 0.10000000000000012,
     "split": 0.001000000000000001,
     "minT": 0.0,
     "anisotropy": null,
@@ -1344,7 +1372,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000012,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1355,7 +1385,6 @@
      0.53268203,
      1.71157941
     ],
-    "obj": 0.10000000000000012,
     "split": 0.001000000000000001,
     "minT": 0.0,
     "anisotropy": null,
@@ -1366,7 +1395,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000012,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1377,7 +1408,6 @@
      1.23304641,
      0.28957321
     ],
-    "obj": 0.10000000000000012,
     "split": 0.001000000000000001,
     "minT": 0.0,
     "anisotropy": null,
@@ -1388,7 +1418,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000012,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1399,7 +1431,6 @@
      1.23135513,
      0.76657351
     ],
-    "obj": 0.10000000000000012,
     "split": 0.001000000000000001,
     "minT": 0.0,
     "anisotropy": null,
@@ -1410,7 +1441,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000012,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1421,7 +1454,6 @@
      0.05228227,
      0.05
     ],
-    "obj": 0.10000000000000012,
     "split": 0.00095140211941308,
     "minT": 6.466219410734033e-17,
     "anisotropy": 0.03337927834222487,
@@ -1432,7 +1464,9 @@
     "cov_defect": 0.0012437422857672102,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000012,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1443,7 +1477,6 @@
      0.78275589,
      0.29679498
     ],
-    "obj": 0.10000000000000012,
     "split": 0.001000000000000001,
     "minT": 0.0,
     "anisotropy": null,
@@ -1454,7 +1487,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000012,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1465,7 +1500,6 @@
      1.94838661,
      1.23481966
     ],
-    "obj": 0.10000000000000012,
     "split": 0.001000000000000001,
     "minT": 0.0,
     "anisotropy": null,
@@ -1476,7 +1510,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000012,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1487,7 +1523,6 @@
      0.2884837,
      0.05230233
     ],
-    "obj": 0.10000000000000012,
     "split": 0.001000000000000001,
     "minT": 0.0,
     "anisotropy": null,
@@ -1498,7 +1533,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000012,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1509,7 +1546,6 @@
      1.00150221,
      1.71185717
     ],
-    "obj": 0.10000000000000013,
     "split": 0.0010000000000000013,
     "minT": 0.0,
     "anisotropy": null,
@@ -1520,7 +1556,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000013,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1531,7 +1569,6 @@
      0.52798771,
      1.23367589
     ],
-    "obj": 0.10000000000000013,
     "split": 0.0010000000000000013,
     "minT": 0.0,
     "anisotropy": null,
@@ -1542,7 +1579,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000013,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1553,7 +1592,6 @@
      1.95,
      0.82647658
     ],
-    "obj": 0.10000000000000013,
     "split": 0.0009335394848688888,
     "minT": 4.735350148311204e-17,
     "anisotropy": 0.07371200389610943,
@@ -1564,7 +1602,9 @@
     "cov_defect": 0.0008194777876222157,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000013,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1575,7 +1615,6 @@
      1.94892569,
      1.00045847
     ],
-    "obj": 0.10000000000000016,
     "split": 0.0010000000000000015,
     "minT": 0.0,
     "anisotropy": null,
@@ -1586,7 +1625,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000016,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1597,7 +1638,6 @@
      0.29589493,
      0.52664768
     ],
-    "obj": 0.10000000000000016,
     "split": 0.0010000000000000015,
     "minT": 0.0,
     "anisotropy": null,
@@ -1608,7 +1648,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000016,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1619,7 +1661,6 @@
      0.82365973,
      0.25885904
     ],
-    "obj": 0.10000000000000016,
     "split": 0.0010000000000000015,
     "minT": 0.0,
     "anisotropy": null,
@@ -1630,7 +1671,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000016,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1641,7 +1684,6 @@
      1.00015773,
      0.05248735
     ],
-    "obj": 0.10000000000000017,
     "split": 0.0010000000000000018,
     "minT": 0.0,
     "anisotropy": null,
@@ -1652,7 +1694,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000017,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1663,7 +1707,6 @@
      1.23801206,
      1.94823794
     ],
-    "obj": 0.10000000000000017,
     "split": 0.0009997604081821738,
     "minT": 5.706007843686103e-17,
     "anisotropy": 0.0282361941898579,
@@ -1674,7 +1717,9 @@
     "cov_defect": 0.0013097337819834964,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000017,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1685,7 +1730,6 @@
      0.29079595,
      1.00890401
     ],
-    "obj": 0.10000000000000017,
     "split": 0.0010000000000000018,
     "minT": 0.0,
     "anisotropy": null,
@@ -1696,7 +1740,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.10000000000000017,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1707,7 +1753,6 @@
      0.52706963,
      0.05219258
     ],
-    "obj": 0.1000000000000002,
     "split": 0.001000000000000002,
     "minT": 0.0,
     "anisotropy": null,
@@ -1718,7 +1763,9 @@
     "cov_defect": null,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.1000000000000002,
+    "tag": "polished"
    },
    {
     "coeff": [
@@ -1729,7 +1776,6 @@
      1.94749729,
      1.9493001
     ],
-    "obj": 0.1000000000000002,
     "split": 0.000864253666664755,
     "minT": 4.5021164724390645e-17,
     "anisotropy": 0.07669907781104057,
@@ -1740,10 +1786,1392 @@
     "cov_defect": 0.0008828508193181257,
     "closure_qc": null,
     "closure_Gamma": null,
-    "guards_pass": false
+    "guards_pass": false,
+    "obj": 0.1000000000000002,
+    "tag": "polished"
+   },
+   {
+    "coeff": [
+     1.0,
+     0.525,
+     1.95,
+     1.0,
+     1.475,
+     0.05
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.0,
+     0.7625,
+     0.05,
+     1.0,
+     1.2375,
+     1.95
+    ],
+    "split": 1.5707963267948966,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.2375,
+     1.475,
+     1.7125,
+     0.7625,
+     0.525,
+     0.2875
+    ],
+    "split": 1.5707963267948966,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.05,
+     0.525,
+     1.0,
+     1.95,
+     1.475,
+     1.0
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.05,
+     0.05,
+     0.2875,
+     1.95,
+     1.95,
+     1.7125
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.2375,
+     1.475,
+     0.525,
+     0.7625,
+     0.525,
+     1.475
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.0,
+     0.7625,
+     0.2875,
+     1.0,
+     1.2375,
+     1.7125
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.7625,
+     1.475,
+     1.7125,
+     1.2375,
+     0.525,
+     0.2875
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.2375,
+     1.475,
+     1.95,
+     0.7625,
+     0.525,
+     0.05
+    ],
+    "split": 1.5707963267948966,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.2875,
+     0.05,
+     1.475,
+     1.7125,
+     1.95,
+     0.525
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.7125,
+     1.475,
+     0.525,
+     0.2875,
+     0.525,
+     1.475
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.0,
+     1.475,
+     1.7125,
+     1.0,
+     0.525,
+     0.2875
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.7625,
+     0.2875,
+     1.2375,
+     1.2375,
+     1.7125,
+     0.7625
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.2375,
+     0.525,
+     0.2875,
+     0.7625,
+     1.475,
+     1.7125
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.05,
+     0.05,
+     1.2375,
+     1.95,
+     1.95,
+     0.7625
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.95,
+     0.05,
+     1.95,
+     0.05,
+     1.95,
+     0.05
+    ],
+    "split": 1.5707963267948966,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.7125,
+     1.7125,
+     1.95,
+     0.2875,
+     0.2875,
+     0.05
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.0,
+     1.7125,
+     0.2875,
+     1.0,
+     0.2875,
+     1.7125
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.525,
+     1.475,
+     1.0,
+     1.475,
+     0.525,
+     1.0
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.05,
+     0.2875,
+     0.05,
+     1.95,
+     1.7125,
+     1.95
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.0,
+     0.525,
+     1.7125,
+     1.0,
+     1.475,
+     0.2875
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.7125,
+     1.95,
+     0.2875,
+     0.2875,
+     0.05,
+     1.7125
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.7125,
+     1.475,
+     0.2875,
+     0.2875,
+     0.525,
+     1.7125
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.2875,
+     0.05,
+     0.05,
+     1.7125,
+     1.95,
+     1.95
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.7625,
+     1.7125,
+     1.7125,
+     1.2375,
+     0.2875,
+     0.2875
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.2375,
+     1.475,
+     1.475,
+     0.7625,
+     0.525,
+     0.525
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.05,
+     1.0,
+     1.475,
+     1.95,
+     1.0,
+     0.525
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.95,
+     0.7625,
+     1.7125,
+     0.05,
+     1.2375,
+     0.2875
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.475,
+     1.7125,
+     1.475,
+     0.525,
+     0.2875,
+     0.525
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.525,
+     0.525,
+     1.7125,
+     1.475,
+     1.475,
+     0.2875
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.475,
+     1.475,
+     0.525,
+     0.525,
+     0.525,
+     1.475
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.2375,
+     1.475,
+     1.0,
+     0.7625,
+     0.525,
+     1.0
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.2375,
+     0.2875,
+     0.7625,
+     0.7625,
+     1.7125,
+     1.2375
+    ],
+    "split": 1.5707963267948963,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.95,
+     0.05,
+     1.475,
+     0.05,
+     1.95,
+     0.525
+    ],
+    "split": 1.5707963267948966,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.525,
+     0.2875,
+     1.7125,
+     1.475,
+     1.7125,
+     0.2875
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.2875,
+     0.2875,
+     0.525,
+     1.7125,
+     1.7125,
+     1.475
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.95,
+     1.0,
+     1.7125,
+     0.05,
+     1.0,
+     0.2875
+    ],
+    "split": 1.3603495231756635,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.475,
+     0.7625,
+     1.95,
+     0.525,
+     1.2375,
+     0.05
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.7625,
+     0.2875,
+     1.95,
+     1.2375,
+     1.7125,
+     0.05
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     1.0,
+     1.475,
+     0.05,
+     1.0,
+     0.525,
+     1.95
+    ],
+    "split": 1.3603495231756633,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": 2,
+    "guards_pass": false,
+    "obj": 0.0,
+    "tag": "raw-grid"
+   },
+   {
+    "coeff": [
+     0.99562891,
+     0.52760481,
+     1.95,
+     1.00448552,
+     1.47285933,
+     0.05071368
+    ],
+    "split": 0.0006746492684746475,
+    "minT": 3.957430285337678e-17,
+    "anisotropy": 0.052563605071654695,
+    "rho_comm": 0.46772646352490427,
+    "chi_inner": 1.0,
+    "chi_dev": 6.0,
+    "inv_defect": 6.94147408006988e-29,
+    "cov_defect": 0.00047065453133232415,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.00178911,
+     0.76411648,
+     0.05102167,
+     0.99906308,
+     1.23601235,
+     1.94804114
+    ],
+    "split": 0.0010000000000000013,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.23368722,
+     1.46790291,
+     1.7061736,
+     0.76505541,
+     0.53189937,
+     0.29385878
+    ],
+    "split": 0.0010000000000003042,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     0.05155626,
+     0.52624274,
+     0.99818738,
+     1.94754751,
+     1.47443033,
+     1.00120856
+    ],
+    "split": 0.0010000000000001427,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     0.05112138,
+     0.05096604,
+     0.28800126,
+     1.94915439,
+     1.94779986,
+     1.71214743
+    ],
+    "split": 0.0010000000000002169,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.23647219,
+     1.46917519,
+     0.52450396,
+     0.76341544,
+     0.53019253,
+     1.47439661
+    ],
+    "split": 0.0010000000000001065,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.00112263,
+     0.76646618,
+     0.29266367,
+     0.99966979,
+     1.2345304,
+     1.70734209
+    ],
+    "split": 0.0010000000000001841,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     0.76718832,
+     1.47139761,
+     1.71240931,
+     1.2334512,
+     0.52787954,
+     0.28842114
+    ],
+    "split": 0.0010000000000002683,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.23444114,
+     1.46944864,
+     1.94835111,
+     0.76666896,
+     0.53011202,
+     0.05120641
+    ],
+    "split": 0.0010000000000001984,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     0.28982465,
+     0.05129061,
+     1.47241039,
+     1.71125049,
+     1.94938404,
+     0.52748936
+    ],
+    "split": 0.0010000000000002258,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.711801,
+     1.46586425,
+     0.53296603,
+     0.28902992,
+     0.53370627,
+     1.46617011
+    ],
+    "split": 0.001000000000000068,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.0019426,
+     1.4710999,
+     1.70640514,
+     0.99907391,
+     0.52934387,
+     0.29296962
+    ],
+    "split": 0.0010000000000002388,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.22923681,
+     0.52616721,
+     0.28889386,
+     0.7709265,
+     1.47441891,
+     1.70998769
+    ],
+    "split": 0.0010000000000001915,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     0.05401457,
+     0.05064327,
+     1.23136569,
+     1.94725049,
+     1.94925029,
+     0.76873146
+    ],
+    "split": 0.0010000000000001809,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.94947216,
+     0.05110797,
+     1.94904752,
+     0.05079728,
+     1.94972689,
+     0.05002969
+    ],
+    "split": 0.0010000000000002414,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.7080838,
+     1.70797989,
+     1.95,
+     0.29179072,
+     0.29108624,
+     0.05054365
+    ],
+    "split": 0.0008543915289210576,
+    "minT": 4.065158174460198e-17,
+    "anisotropy": 0.03858181045436537,
+    "rho_comm": 0.468498878236055,
+    "chi_inner": 1.0000000000000002,
+    "chi_dev": 6.000000000000002,
+    "inv_defect": 7.13540146247177e-29,
+    "cov_defect": 0.0011604367887579521,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     1.00603558,
+     1.70377898,
+     0.28691149,
+     0.9932155,
+     0.29614151,
+     1.71411513
+    ],
+    "split": 0.001000000000000089,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     0.52934537,
+     1.46590475,
+     1.00527559,
+     1.46974489,
+     0.53321964,
+     0.99488819
+    ],
+    "split": 0.001000000000000099,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     0.05003777,
+     0.28981098,
+     0.05170945,
+     1.94950486,
+     1.71095702,
+     1.94919726
+    ],
+    "split": 0.0010000000000001392,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001,
+    "tag": "jitter-lin"
+   },
+   {
+    "coeff": [
+     0.77009059,
+     0.29015695,
+     1.22328021,
+     1.23001518,
+     1.71019241,
+     0.77793959
+    ],
+    "split": 0.001000000000002014,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false,
+    "obj_lin": 10.001000000000001,
+    "tag": "jitter-lin"
    }
   ],
-  "obstruction_note": "no point of the booked six-coefficient space carries the A1g(+)T1u 4-dim cluster with linear tangents, exact Gamma-covariance and a closure of order <= 24 at the certified clock; best objective 1.00e-01 (guard 1e-9): split 0.0010000000000000002, minT 0.0, anisotropy None, cov None, closure(q_c) None"
+  "obstruction_note": "no point of the booked six-coefficient space passes ALL data guards: 100 points measured (polished, raw-grid, jitter-linearity), 0 carry the exact cluster (split <= 1e-10) with closure orders [] at the certified clock - the degeneracy AND the closure exist - but max min|S_k| on the measured locus is None: the linear A1g(+)T1u coupling is absent wherever the degeneracy is exact. V191 (5)'s obstruction is a measurement, not a parameter gap."
  },
  "checks": [
   {
