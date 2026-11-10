@@ -5503,3 +5503,37 @@ arret sur preuve de vie ou d'ecrasement, ~1 h au pire) ; GPU 1
 epingle pour le float ; aucun angle nouveau : memes horloges bookees
 V414 ; lecture des artefacts V414 (bits de dressing, ancre mp32),
 aucun re-run des dossiers passes hors les chaines de ce dossier.
+
+## V416_weyl_product_rung_operator - BOOKING (2026-11-10, run
+following; tier 1; category root_rebuild; suite 301).
+Property: complete la balayage des classes de generateurs du systeme
+de Weyl certifie comme operateurs de cran sur la machine factorisee
+vivante (moteur V414/V415 verbatim). Les trois familles non triviales
+ENGENDREES par les donnees certifiees {X_k = S5 (x) C_k, Z_k = Z5 (x)
+C_k} sont: diagonale (X_k, jugee V414: nullite mod-5), permutation
+(Z_k, jugee V415: evanescence exacte sur la classe n=0 mod 5), et le
+PRODUIT POONDERE W_k = X_k Z_k = (S5 Z5) (x) I32 - JAMAIS JUGEE. Le
+produit de deux cycles (diagonale x permutation) est un DECALAGE
+PONDERE: (S5 Z5)^5 = c I avec |c| = 1 (la fermeture du cinquieme a
+PRES dans le cran - la forme la plus proche de la condition (iv) de
+la definition: la phase c est une puissance de zeta5, lisible et
+consignee). Le denominateur kron-exact (cmp_ctrace_kron avec Sn =
+(S5 Z5)^n) n'est defini que sur la classe n = 0 mod 5; aux crans
+definis le contenu porte la PHASE c^(n/5) - premiere famille ou la
+fermeture ne force PAS l'evanescence: le test est si la chaine mp
+traverse (deficit > 1e-3) et lit la porte 0.9638787569864106 a 5e-4.
+Variants: k = 1..5 (W_k, fixees par le module, zero cadran) x
+horloges {1/5, 1/5+1e-8}; controle k0 rejoue (ancre d'appareil).
+Gates: T0 identique a V415 (dressings/feuilles rechargees du cache
+V414, sha consignees; G2 re-garde; V411 def10; V191; factorisation
+sous le cinquieme; PLUS une ancre nouvelle: phase c de W_k^5 lue
+exacte - |c| = 1 a 1e-12, c^5 = I consigne, arg(c) = multiple de
+2 pi/5 a 1e-9). Decisions: WRUNG-DOOR (lit la porte a 5e-4:
+PAPIER-A-REVISER consigne, batterie de contact physique AVANT toute
+revendication, pas d'edition du papier ici) / WRUNG-NEAR (gap dans
+(5e-4, 2e-3]) / WRUNG-VOID (traverse mais manque, ou ecrasee, ou
+sans traversee: le balayage des classes de generateurs certifies est
+ALORS COMPLETE - diagonale, permutation, pondere toutes jugees - et
+la balayage des operateurs de cran certifies est CLOSE dans les
+presentations existantes; papier inchange) / WRUNG-BROKEN (T0).
+Contingence: numpy/cupy host, dressings caches, ~15 min.
