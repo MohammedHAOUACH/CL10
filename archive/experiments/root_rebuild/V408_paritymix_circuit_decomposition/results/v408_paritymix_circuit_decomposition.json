@@ -1,0 +1,909 @@
+{
+ "id": "V408_paritymix_circuit_decomposition",
+ "tier": 1,
+ "property": "finite circuit decomposition of the parity-mixing bond layer carrying its own cone data at the certified closed clock - the open piece of V191 (5), pursued per V407's non-crushing result; ladder measured on the decomposed engine at the booked clock pair if a finalist passes the data guards",
+ "status": "PARITYMIX-DECOMP-OBSTRUCTED",
+ "pass": true,
+ "data": {
+  "conventions": "mp dps50 on certified float64 bond entries (V405 convention); window (1e-9, LOOP]; nmax = min(400, max(120, n*+40)) float-prescan arbiter (V404 second addendum rule); ladder momentum q_c = (g,g,g) (V384 convention); closure cap 24 (tol 1e-8, V384 closure_k); cluster tolerance 1e-10 (phase-window std); clock pair {pi/4, pi/4+1e-8}; stage coefficients c in [0.05, 1.95], six degrees of freedom - weights -24/+8 booked, never tuned",
+  "target_deficit": 0.9638787569864106,
+  "coef_runtime": 2.076564111173832,
+  "loop": 0.019894367886486918,
+  "objective_note": "the search objective is (cluster splitting + character + linearity); closure is a DATA GUARD on the finalists, never an adjustment term (booking: 'la fermeture est une GARDE, jamais un ajustement')",
+  "backend": "cupy (CUDA_VISIBLE_DEVICES=1)",
+  "gpu": "b'NVIDIA GeForce RTX 3090'",
+  "gpu_env": "1",
+  "smoke": true,
+  "stage_sum_levels": [
+   -6.0,
+   -2.0,
+   -2.0,
+   -2.0,
+   2.0,
+   2.0,
+   2.0,
+   6.0
+  ],
+  "oh_defect_generic": 0.6712121580280291,
+  "v191_engine_product_defects": {
+   "Gamma": 6.550210545578398e-17,
+   "M": 1.0,
+   "R": 0.7071067811865476,
+   "generic": 0.7044629490796265
+  },
+  "t0": "2026-11-10 09:40",
+  "t0_lift_anchors": {
+   "pi/2": {
+    "coef": 2.2995015370138363,
+    "v206": 2.2994437592056225,
+    "detune": 5.777780821381029e-05,
+    "n_star": 102
+   },
+   "pi/4": {
+    "coef": 2.7018024115886123,
+    "v206": 2.7002077805447326,
+    "detune": 0.0015946310438796907,
+    "n_star": 208
+   },
+   "3pi/4": {
+    "coef": 2.704843995596866,
+    "v206": 2.7084027105235036,
+    "detune": 0.0035587149266373963,
+    "n_star": 208
+   },
+   "1/5rad": {
+    "coef": 2.088106865906477,
+    "v206": 2.088106865906787,
+    "detune": 3.099742684753437e-13,
+    "n_star": 10
+   }
+  },
+  "level1_grid_best50": [
+   [
+    0.0,
+    [
+     1.95,
+     0.525,
+     1.475,
+     0.05,
+     1.475,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     0.525,
+     0.05,
+     1.0,
+     1.475,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.95,
+     0.525,
+     0.525,
+     0.05,
+     1.475,
+     1.475
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     0.525,
+     1.0,
+     1.95,
+     1.475,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     1.95,
+     1.0,
+     1.95,
+     0.05,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.95,
+     0.525,
+     1.0,
+     0.05,
+     1.475,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     1.95,
+     1.475,
+     1.475,
+     0.05,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.95,
+     1.0,
+     1.475,
+     0.05,
+     1.0,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     1.475,
+     1.95,
+     0.525,
+     0.525,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     1.95,
+     0.525,
+     0.525,
+     0.05,
+     1.475
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     1.95,
+     0.05,
+     0.525,
+     0.05,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     1.95,
+     1.0,
+     1.0,
+     0.05,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     1.95,
+     0.525,
+     1.0,
+     0.05,
+     1.475
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     1.95,
+     1.475,
+     1.0,
+     0.05,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     1.0,
+     1.0,
+     1.95,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     1.95,
+     1.475,
+     0.525,
+     0.05,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     1.95,
+     1.0,
+     0.525,
+     0.05,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.95,
+     1.475,
+     1.95,
+     0.05,
+     0.525,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     1.0,
+     1.95,
+     1.475,
+     1.0,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     0.05,
+     1.475,
+     1.95,
+     1.95,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.95,
+     1.0,
+     1.0,
+     0.05,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.95,
+     1.0,
+     1.95,
+     0.05,
+     1.0,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     0.05,
+     1.0,
+     1.475,
+     1.95,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     1.475,
+     0.05,
+     1.95,
+     0.525,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     0.525,
+     0.05,
+     0.525,
+     1.475,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     1.95,
+     0.05,
+     1.0,
+     0.05,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     1.0,
+     1.475,
+     1.95,
+     1.0,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     0.05,
+     1.95,
+     1.475,
+     1.95,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     1.95,
+     0.05,
+     1.95,
+     0.05,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     0.05,
+     0.05,
+     1.95,
+     1.95,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     1.475,
+     1.475,
+     1.475,
+     0.525,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     0.525,
+     1.95,
+     0.525,
+     1.475,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     0.525,
+     1.0,
+     1.0,
+     1.475,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     0.525,
+     0.525,
+     1.475,
+     1.475,
+     1.475
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.95,
+     0.05,
+     0.05,
+     0.05,
+     1.95,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     0.05,
+     1.0,
+     1.0,
+     1.95,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     1.0,
+     0.05,
+     1.475,
+     1.0,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.95,
+     1.95,
+     1.95,
+     0.05,
+     0.05,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     1.0,
+     0.05,
+     0.525,
+     1.0,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     1.475,
+     1.95,
+     1.0,
+     0.525,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     0.05,
+     1.0,
+     1.95,
+     1.95,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     0.525,
+     0.05,
+     1.475,
+     1.475,
+     1.95
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     1.475,
+     1.475,
+     1.0,
+     0.525,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     1.95,
+     1.95,
+     0.525,
+     0.05,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.475,
+     1.475,
+     1.475,
+     0.525,
+     0.525,
+     0.525
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.525,
+     1.95,
+     1.0,
+     1.475,
+     0.05,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     1.95,
+     1.95,
+     1.0,
+     0.05,
+     0.05
+    ]
+   ],
+   [
+    0.0,
+    [
+     1.0,
+     1.475,
+     1.0,
+     1.0,
+     0.525,
+     1.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     1.0,
+     0.525,
+     1.95,
+     1.0,
+     1.475
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.05,
+     0.525,
+     1.475,
+     1.95,
+     1.475,
+     0.525
+    ]
+   ]
+  ],
+  "polish_level1_best20": [
+   [
+    0.10000000000000012,
+    [
+     0.05217,
+     0.526534,
+     1.002147,
+     1.947166,
+     1.473491,
+     0.998939
+    ]
+   ],
+   [
+    0.10000000000000016,
+    [
+     0.525425,
+     1.948702,
+     1.474432,
+     1.47564,
+     0.051935,
+     0.525284
+    ]
+   ],
+   [
+    0.10000000000000055,
+    [
+     1.95,
+     0.531296,
+     0.546561,
+     0.050925,
+     1.469202,
+     1.453764
+    ]
+   ],
+   [
+    0.10000000000000066,
+    [
+     1.948295,
+     0.999771,
+     1.474747,
+     0.052404,
+     1.000607,
+     0.526247
+    ]
+   ],
+   [
+    0.10000000000000087,
+    [
+     1.947818,
+     0.52846,
+     1.475089,
+     0.052279,
+     1.472543,
+     0.524133
+    ]
+   ],
+   [
+    0.10000000000000098,
+    [
+     1.948421,
+     0.525462,
+     1.000201,
+     0.052052,
+     1.473795,
+     1.000718
+    ]
+   ],
+   [
+    0.10000000000000175,
+    [
+     1.003555,
+     0.52589,
+     0.05219,
+     0.996083,
+     1.473674,
+     1.94895
+    ]
+   ],
+   [
+    0.10000000000001232,
+    [
+     0.051273,
+     1.949095,
+     0.998433,
+     1.947548,
+     0.051312,
+     1.00131
+    ]
+   ]
+  ],
+  "search_best_obj": 0.10000000000000012,
+  "search_best_coeff": [
+   0.052170455,
+   0.526534036,
+   1.002146644,
+   1.947165531,
+   1.473490879,
+   0.998939452
+  ],
+  "finalist_guards": [
+   {
+    "coeff": [
+     0.05217045,
+     0.52653404,
+     1.00214664,
+     1.94716553,
+     1.47349088,
+     0.99893945
+    ],
+    "obj": 0.10000000000000012,
+    "split": 0.001000000000000001,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false
+   },
+   {
+    "coeff": [
+     0.52542542,
+     1.94870172,
+     1.47443176,
+     1.47563995,
+     0.05193509,
+     0.52528433
+    ],
+    "obj": 0.10000000000000016,
+    "split": 0.0010000000000000015,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false
+   },
+   {
+    "coeff": [
+     1.95,
+     0.53129585,
+     0.54656079,
+     0.05092472,
+     1.46920245,
+     1.45376368
+    ],
+    "obj": 0.10000000000000055,
+    "split": 0.0008634715077155851,
+    "minT": 3.847556811325384e-17,
+    "anisotropy": 0.1437821919773159,
+    "rho_comm": 0.521972067666926,
+    "chi_inner": 1.0,
+    "chi_dev": 2.0,
+    "inv_defect": 4.3029847082305463e-29,
+    "cov_defect": 0.00047143512133152553,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false
+   },
+   {
+    "coeff": [
+     1.94829491,
+     0.99977118,
+     1.47474741,
+     0.05240391,
+     1.00060736,
+     0.52624732
+    ],
+    "obj": 0.10000000000000066,
+    "split": 0.0010000000000000065,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false
+   },
+   {
+    "coeff": [
+     1.94781823,
+     0.52845987,
+     1.47508861,
+     0.052279,
+     1.47254294,
+     0.52413289
+    ],
+    "obj": 0.10000000000000087,
+    "split": 0.0010000000000000087,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false
+   },
+   {
+    "coeff": [
+     1.94842134,
+     0.52546184,
+     1.00020131,
+     0.05205198,
+     1.47379503,
+     1.00071786
+    ],
+    "obj": 0.10000000000000098,
+    "split": 0.0010000000000000098,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false
+   },
+   {
+    "coeff": [
+     1.00355501,
+     0.52588964,
+     0.05218957,
+     0.99608257,
+     1.47367381,
+     1.94895026
+    ],
+    "obj": 0.10000000000000175,
+    "split": 0.0010000000000000176,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false
+   },
+   {
+    "coeff": [
+     0.05127336,
+     1.94909494,
+     0.99843287,
+     1.94754778,
+     0.05131182,
+     1.00131027
+    ],
+    "obj": 0.10000000000001232,
+    "split": 0.0010000000000001232,
+    "minT": 0.0,
+    "anisotropy": null,
+    "rho_comm": null,
+    "chi_inner": null,
+    "chi_dev": null,
+    "inv_defect": null,
+    "cov_defect": null,
+    "closure_qc": null,
+    "closure_Gamma": null,
+    "guards_pass": false
+   }
+  ],
+  "obstruction_note": "no point of the booked six-coefficient space carries the A1g(+)T1u 4-dim cluster with linear tangents, exact Gamma-covariance and a closure of order <= 24 at the certified clock; best objective 1.00e-01 (guard 1e-9): split 0.001000000000000001, minT 0.0, anisotropy None, cov None, closure(q_c) None"
+ },
+ "checks": [
+  {
+   "name": "T0-i: the booked V191 data are read from the artifact (levels A1g = T1u = -192 and T2g = A2u = +192, |T| = 96, TT-dag = 16 x 3, rho_comm = 0.70710678, isotropy <= 1e-9) - the gapless 4-dim module IS A1g(+)T1u",
+   "pass": true,
+   "detail": "T = 96, rho = 0.7071067812, iso 3.95e-16"
+  },
+  {
+   "name": "T0-ii: the equal-weight stage generators give levels (+6, -2, -6, +2) exactly (all doubled, imaginary parts <= 1e-9 - matching the artifact's module-labelled stage_levels A1g 6 / T1u 2 / T2g -2 / A2u -6, so A1g = T1u is unreachable in that structure), and the stage PRODUCT's O_h defect on the bare engine at a generic momentum is 6.712e-01 (broken, not a convention slip); V191's parity-mixing product defects are consigneed",
+   "pass": true,
+   "detail": "levels [-6.0, -2.0, -2.0, -2.0, 2.0, 2.0, 2.0, 6.0]; artifact stage_levels {'A1g': 5.999999999999998, 'T2g': -2.0000000000000004, 'A2u': -5.999999999999998, 'T1u': 2.0000000000000004}"
+  },
+  {
+   "name": "T0-iii: the V384 lift anchor re-anchored on the published engine - the factored chain (bond factor = I8 identity) reproduces coef_at_fifth to 3.1e-13 (<1e-8) and the three closure_class readings to max 3.6e-03 (<5e-3)",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

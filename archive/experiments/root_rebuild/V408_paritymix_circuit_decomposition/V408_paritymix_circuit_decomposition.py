@@ -617,8 +617,9 @@ def main():
     # level 2: local 9^6 refinement around the top 5 (booked bound)
     if not SMOKE:
         for f1, c1 in pol[:5]:
-            gl2 = np.clip(c1 + np.linspace(-0.08, 0.08, 9), 0.05, 1.95)
-            cg2 = np.array(list(itertools.product(gl2, repeat=6)))
+            axes = [np.clip(np.asarray(c1)[s] + np.linspace(-0.08, 0.08, 9),
+                            0.05, 1.95) for s in range(6)]
+            cg2 = np.array(list(itertools.product(*axes)))
             ob2 = grid_proxy(cg2, G0)
             o2 = int(np.argsort(ob2)[0])
             r2 = polish(cg2[o2])
