@@ -6465,3 +6465,37 @@ leg 2 : escalade reservee idem V431. AUCUN claim sans tribunal.
 Provenance externe verifiee ce jour : recherche web des decimales de
 la porte (0.96387...) — ZERO hit vers une constante publiee connue ;
 consigne.
+ADDENDA V432 (2026-11-11, consomme AVANT run — regle du corpus : le
+booking precede l'execution ; les enonces ci-dessous sont tranchees
+PAR LES GARDES ELLES-MEMES, c'etait l'objet du theoreme-en-garde-fou) :
+(i) « j = 0..11 », « 12x12 », « A~_11 » : SU(2)_10 a k+1 = 11
+primaires (j = 0..10) ; la matrice S est 11x11 ; N_1 est la matrice
+d'adjacence du CHEMIN a 11 sommets (graphe de fusion de SU(2)_10,
+spectre 2cos(pi m/12), m = 1..11 — le « A~_11 » du booking designe ce
+graphe) ; U_11(N_1/2) = 0 exact reste l'enonce CORRECT (polynome
+caracteristique du chemin a 11 sommets) ; l'identite (i) somme_j
+d_j^2 = 6/sin^2(pi/12) reste VRAIE verbatim (le terme j = 11 est nul,
+la somme sur j = 0..10 vaut identiquement la meme) ; « S^2 = C
+(conjugaison) » : toutes les primaires de SU(2) sont auto-conjuguees,
+C = I — la garde (iii) devient S^2 = I exact (et S S^dag = I a dps60,
+identique).
+(ii) « (N_a)_{bc} = somme_x S_ax S_bx S_cx / S_0x^2 » : l'exposant de
+la formule de Verlinde (S reel symetrique) est 1, PAS 2 — avec
+l'exposant 2 la garde (ii) (EGALITE EXACTE avec l'adjacence
+tridiagonale) echoue ; la garde est binding, la formule est amendee
+(N_a)_{bc} = somme_x S_ax S_bx S_cx / S_0x.
+(iii) « sqrt(1/6) = s2*s3/12 » : s2*s3 = sqrt6, donc
+sqrt(1/6) = s2*s3/6 ; l'assert bookee (facteur)^2 = 1/6 ne passe
+qu'avec /6 (avec /12 le carre fait 1/24) — l'assert garde l'enonce,
+le facteur est amende.
+(iv) « les 7 valeurs lambda_1^(a) >= 0 (a = 0..5, soit 2cos(pi/12),
+sqrt3, sqrt2, 1, 2cos(5pi/12), 0) » : a = 0..5 enumere SIX valeurs —
+le pool kappa est exactement ces SIX (le zero est une valeur legitime
+du spectre epingle, conservee) ; « 21 chaines par kappa, 441 chaines »
+: 3 horloges x 13 champs = 39 chaines par kappa, grille reelle
+39 x 6 = 234 chaines — la chance bookee <= 1e-1 par cible reste
+CONSERVANTE (strictement moins de tests que booke) ; portes, NEAR,
+lecture bookee d10 = F_10, candidates <= 12 et extension dps50 sont
+INCHANGES.
+V433 : AUCUN amendement — 351 = 3 x 13 x 9 verbatim ; pool PINNE
+recopie verbatim ; garde m_W/m_Z recalcul par programme.
