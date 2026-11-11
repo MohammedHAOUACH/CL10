@@ -1,0 +1,446 @@
+{
+ "id": "V427_non_coincidence_tribunal",
+ "tier": 1,
+ "property": "the booked non-coincidence tribunal over the 29 V426 raw hits: independent dps80 re-derivation and class attribution - does any hit survive as independent data?",
+ "status": "TRIBUNAL-ALL-FAMILY",
+ "pass": true,
+ "data": {
+  "family_size": 3367,
+  "rows": [
+   {
+    "kind": "single",
+    "hit": {
+     "target": "observed_coefficient",
+     "value": "2.076564111159551",
+     "rel_dev": "6.87723e-12",
+     "tier": "B",
+     "dossier": "V315_closure_quantizer_census",
+     "path": "data/clock_leg/pi*5/8/residual",
+     "n_occ": 1
+    },
+    "class": "GRID-RESIDUAL",
+    "detail": "dossier scanned clock-grids against the coefficient - near-target BY CONSTRUCTION of the booked grid, not a relation"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "observed_coefficient",
+     "value": "2.0765641111687603",
+     "rel_dev": "2.44235e-12",
+     "tier": "B",
+     "dossier": "V315_closure_quantizer_census",
+     "path": "data/clock_leg/pi*8/9/residual",
+     "n_occ": 1
+    },
+    "class": "GRID-RESIDUAL",
+    "detail": "dossier scanned clock-grids against the coefficient - near-target BY CONSTRUCTION of the booked grid, not a relation"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "observed_coefficient",
+     "value": "2.0765641112",
+     "rel_dev": "1.26016e-11",
+     "tier": "A",
+     "dossier": "V355_elect_one_dial",
+     "path": "checks",
+     "n_occ": 1
+    },
+    "class": "GRID-RESIDUAL",
+    "detail": "dossier scanned clock-grids against the coefficient - near-target BY CONSTRUCTION of the booked grid, not a relation"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569791762",
+     "rel_dev": "7.50551e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-32-e4-w1-2/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 7.2e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569798789",
+     "rel_dev": "6.77647e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-32-e4-w2-3/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 6.5e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569804365",
+     "rel_dev": "6.19798e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-12-e4-w1-3/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 6.0e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569837548",
+     "rel_dev": "2.75533e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-32-e4-w1-1/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 2.7e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569842487",
+     "rel_dev": "2.24292e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-32-e4-w2-1/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 2.2e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569842955",
+     "rel_dev": "2.19436e-12",
+     "tier": "B",
+     "dossier": "V411_planes_full_two_contact_tribunal",
+     "path": "data/members/plane-24/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 2.1e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569845422",
+     "rel_dev": "1.93842e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-32-e4-w3-2/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 1.9e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569848449",
+     "rel_dev": "1.62437e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-12-e4-w3-2/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 1.6e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569853859",
+     "rel_dev": "1.0631e-12",
+     "tier": "B",
+     "dossier": "V411_planes_full_two_contact_tribunal",
+     "path": "data/members/plane-20/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 1.0e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569875586",
+     "rel_dev": "1.19102e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-12-e4-w1-1/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 1.1e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569878638",
+     "rel_dev": "1.50766e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-32-e4-w3-1/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 1.5e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569881307",
+     "rel_dev": "1.78456e-12",
+     "tier": "B",
+     "dossier": "V411_planes_full_two_contact_tribunal",
+     "path": "data/members/plane-39/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 1.7e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569887902",
+     "rel_dev": "2.46878e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/guard-single-e+4/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 2.4e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569887906",
+     "rel_dev": "2.46919e-12",
+     "tier": "B",
+     "dossier": "V392_two_contact_exact_ladder",
+     "path": "data/members/J_Ae-e+4/deficit_rung10",
+     "n_occ": 2
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 2.4e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569894306",
+     "rel_dev": "3.13317e-12",
+     "tier": "B",
+     "dossier": "V392_two_contact_exact_ladder",
+     "path": "data/members/step-pi4/deficit_rung10",
+     "n_occ": 2
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 3.0e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569905635",
+     "rel_dev": "4.30853e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-32-e4-w1-3/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 4.2e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569914037",
+     "rel_dev": "5.18022e-12",
+     "tier": "B",
+     "dossier": "V392_two_contact_exact_ladder",
+     "path": "data/members/I-identity/deficit_rung10",
+     "n_occ": 2
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 5.0e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.9638787569934356",
+     "rel_dev": "7.28826e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-12-e4-w1-2/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 7.0e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.963878756994773",
+     "rel_dev": "8.67578e-12",
+     "tier": "B",
+     "dossier": "V395_two_channel_exact_combinations",
+     "path": "data/combinations/comb-e-12-e4-w2-3/deficit_rung10",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 8.4e-12)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "value": "0.963878757",
+     "rel_dev": "1.40987e-11",
+     "tier": "A",
+     "dossier": "V353_inverse_external_sector",
+     "path": "checks",
+     "n_occ": 3
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9638787569864106 (rel dev 1.4e-11)"
+   },
+   {
+    "kind": "single",
+    "hit": {
+     "target": "mu_req",
+     "value": "0.973744919",
+     "rel_dev": "4.43417e-11",
+     "tier": "B",
+     "dossier": "V409_two_dial_closed_pair_ladder",
+     "path": "data/supplies_gate",
+     "n_occ": 1
+    },
+    "class": "FAMILY-COPY",
+    "detail": "dps80-close to family member 0.9737449189568225031 (rel dev 4.3e-11)"
+   },
+   {
+    "kind": "pair",
+    "hit": {
+     "target": "observed_coefficient",
+     "op": "product",
+     "a": "0.994472144",
+     "a_dossier": "V310_coefficient_expression_census",
+     "a_path": "checks",
+     "b": "2.0881068659",
+     "b_dossier": "V406_declared_convention_tribunal",
+     "b_path": "checks"
+    },
+    "class": "TAUTOLOGY (cofactor stored: a x (t/a))",
+    "detail": "factor matches t/0.99447214368139284894 at 1e-9 dps80",
+    "dps80_product": "2.0765641118326934896",
+    "dps80_dev_vs_target": "3.17284e-10"
+   },
+   {
+    "kind": "pair",
+    "hit": {
+     "target": "observed_coefficient",
+     "op": "product",
+     "a": "0.994472144",
+     "a_dossier": "V310_coefficient_expression_census",
+     "a_path": "checks",
+     "b": "2.08810686590679",
+     "b_dossier": "V319_rung_weight_double_target",
+     "b_path": "checks"
+    },
+    "class": "TAUTOLOGY (cofactor stored: a x (t/a))",
+    "detail": "factor matches t/0.99447214368139284894 at 1e-9 dps80",
+    "dps80_product": "2.0765641118394459555",
+    "dps80_dev_vs_target": "3.20536e-10"
+   },
+   {
+    "kind": "pair",
+    "hit": {
+     "target": "target_insertion_0.96388",
+     "op": "product",
+     "a": "0.9644132015",
+     "a_dossier": "V392_two_contact_exact_ladder",
+     "a_path": "data/scan_J_Ae-e-32/deficit10_curve/50",
+     "b": "0.999445834461",
+     "b_dossier": "V353_inverse_external_sector",
+     "b_path": "checks"
+    },
+    "class": "TAUTOLOGY (cofactor stored: a x (t/a))",
+    "detail": "factor matches t/0.99944583451081118368 at 1e-9 dps80",
+    "dps80_product": "0.96387875693837203689",
+    "dps80_dev_vs_target": "4.98388e-11"
+   },
+   {
+    "kind": "pair",
+    "hit": {
+     "target": "mu_req",
+     "op": "ratio",
+     "a": "0.963878757",
+     "a_dossier": "V353_inverse_external_sector",
+     "a_path": "checks",
+     "b": "0.9898678167",
+     "b_dossier": "V392_two_contact_exact_ladder",
+     "b_path": "data/scan_J_Ae-e-32/deficit208_curve/50"
+    },
+    "class": "TAUTOLOGY (family factors)",
+    "detail": "factors are family members (0.9638787569864106, 0.9898678167368703) - the product/ratio is the definition of the quotient itself",
+    "dps80_product": "0.97374491900682076191",
+    "dps80_dev_vs_target": "5.13464e-11"
+   },
+   {
+    "kind": "pair",
+    "hit": {
+     "target": "mu_req",
+     "op": "ratio",
+     "a": "0.963878757",
+     "a_dossier": "V353_inverse_external_sector",
+     "a_path": "checks",
+     "b": "0.989867816733",
+     "b_dossier": "V424_paritymix_goldencell_ladder",
+     "b_path": "checks"
+    },
+    "class": "TAUTOLOGY (family factors)",
+    "detail": "factors are family members (0.9638787569864106, 0.9898678167368703) - the product/ratio is the definition of the quotient itself",
+    "dps80_product": "0.9737449189743582636",
+    "dps80_dev_vs_target": "1.80086e-11"
+   }
+  ],
+  "class_counts": {
+   "GRID-RESIDUAL": 3,
+   "FAMILY-COPY": 21,
+   "TAUTOLOGY (cofactor stored: a x (t/a))": 3,
+   "TAUTOLOGY (family factors)": 2
+  },
+  "next": "ingredient hunt: data channel inside the corpus exhausted (V426 raw + V427 tribunal); crossing products of certified habitats exhausted (V423-V425); single named handle remaining: a theorem-pinned continuous family or new external certified input; consigned OPEN, never tuned"
+ },
+ "checks": [
+  {
+   "name": "VERDICT: TRIBUNAL-ALL-FAMILY - all 29 raw hits are target-family copies (truncated or dps-print), grid residuals built against the target, or stored-cofactor tautologies / the published decomposition: ZERO independent coincidence. The ARCHAEO-HIT is REFUTED as ingredient. The corpus's own certified data channel is EXHAUSTED modulo the targets themselves (fortress V426 CONFIRMED and hardened): the ingredient, if any, must be brought IN - new certified data or the theorem-pinned family",
+   "ok": true
+  }
+ ]
+}
