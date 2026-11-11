@@ -6115,3 +6115,29 @@ survivent - chacun recoit une contre-derivation complete de son
 protocole d'origine dps80, consignee ici comme obligation).
 Contingence : re-derivations mpmath dps80 sur les chaines de
 caracteres enregistrees ; secondes.
+
+## V427_non_coincidence_tribunal - BOOKING (2026-11-11, run
+following; tier 1; category theory_hunt; suite 301; tribunal OBLIGATOIRE
+reserve par le booking V426 (ARCHAEO-HIT declenche). Consignation
+d'honnetete: une premiere execution du script a servi de DRAFT de
+mise au point (avant ce booking) et n'est pas le run consigne; le
+run consigne est le re-run deterministe qui SUIT ce booking.
+Tribunal dps80 sur les 29 hits V426 (24 simples + 5 paires,
+provenance conservee): re-derivation depuis les chaines de
+caracteres enregistrees + attribution de classe CONSIGNEE :
+FAMILY-COPY (v a 1e-8 d'un membre de la famille-cible - cible,
+mu_req, COEF, LOOP, feuille, def10 V414/V392, coef_at_fifth,
+correcteur V310, jumeau, leurs produits/rapports/puissances <=3,
+et leurs TRONCS >= 6 chiffres) ; GRID-RESIDUAL (dossier scannant
+des grilles CONTRE la cible - pres par construction, pas
+relation : V315/V355) ; TAUTOLOGY (facteur == cofacteur enregistre
+de l'autre, verifie dps80 a 1e-9) ; PUBLISHED-DECOMPOSITION
+(COEF = coef_at_fifth x correcteur V310 - relation publiee du
+corpus) ; UNKNOWN sinon. Decision: TRIBUNAL-ALL-FAMILY (0 UNKNOWN
+- l'ARCHAE-HIT est REFUTE comme ingredient : le canal donnees du
+corpus est epuise modulo les cibles elles-memes - forteresse V426
+CONFIRMEE et DURCIE : l'ingredient doit etre APPORTE) /
+TRIBUNAL-LIVE-<n> (UNKNOWN survivants - chacun recoit une
+contre-derivation complete de son protocole d'origine dps80,
+consignee comme obligation - la chasse est REOUVERTE sur eux).
+Contingence : mpmath dps80 sur chaines enregistrees ; secondes.
