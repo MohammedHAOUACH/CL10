@@ -6214,3 +6214,20 @@ par chrono probe : ~6 s d'hyp2f1 dps50). Garde de branche : points
 z reels > 1 (coupe) : AUCUN des 62 z n'est sur [1,infinity) (les
 seuls z reels sont les 4 faces Y=0, |z| = phi/sqrt(phi+2) < 1) -
 verifie par le programme, consigne.
+SECOND ADDENDA V428 (2026-11-11, consomme AVANT run) :
+l'addenda 1 affirmait « aucun des 62 z sur la coupe [1,infinity),
+les seuls z reels sont les 4 faces Y=0 » - FAUX pour la carte
+standard : DEUX milieux d'arretes (l'axe d'arete (0,0,+-2phi) du
+dodecaedre certifie) tombent sur l'axe de la projection
+stereographique standard : l'un au pole z=infinity (hors domaine
+de 2F1), l'autre en z=0. RESOLUTION CONSIGNEE : la CARTE est un
+choix de convention, PAS un cadran - projection stereographique
+sur la carte d'axe generique u = (1,2,3)/sqrt6 (axe RATIONNEL
+certifie, aligne sur AUCUNE symetrie du groupe icosaedrical -
+verifiee par programme : aucun des 62 points n'est parallele a u),
+frame orthonormee u1=(2,-1,0)/sqrt5, u2=u3^u1 ; les 62 points
+PINES restent les directions exactes en paires, seules leurs
+coordonnees z sont recalculees dans la carte. Les compteurs
+z reels / sur-coupe sont re-verifies PAR PROGRAMME dans la carte
+generee et consignes (porte inchangee : aucun z sur [1,infinity)
+ni a l'infinity).
