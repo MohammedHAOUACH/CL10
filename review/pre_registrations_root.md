@@ -5537,3 +5537,63 @@ ALORS COMPLETE - diagonale, permutation, pondere toutes jugees - et
 la balayage des operateurs de cran certifies est CLOSE dans les
 presentations existantes; papier inchange) / WRUNG-BROKEN (T0).
 Contingence: numpy/cupy host, dressings caches, ~15 min.
+
+## V417_spectral_pentagon_name - BOOKING (2026-11-10, run following;
+tier 2; category root_rebuild; residual TRUE - it speaks to O8).
+Question: the elected dial beta_elect (V355) is unnamed as a number
+(V355 tribunal: findpoly <= 6, height 1e5; mixed pi/sqrt5 lattice
+<= 1e6), unnamed as a pair of published machine leaves (V364, N=525,
+1 376 025 exact tests), unnamed as an invariant of its own dressing
+machinery (V365, 226 invariants, C3 PSLQ dim-8). The territory those
+censuses never entered is the SPECTRAL side of the exactly-closed
+pentagon battery: the dodecahedral twisted hop K36 (V358: tr K = 0,
+tr K^2 = 180 exact, PENTGAP min|lambda| = 0.381966011250105...),
+whose entries live in the icosahedral ring Q(sqrt5, sqrt(10+2 sqrt5))
+(rotor half-angles: cos(pi/5) = sqrt(10+2 sqrt5)/4 exact; the
+booked {5,3,4}-cell tables), and the certified internal stage
+G32(1/5) whose entries live in Q(cos(1/5), sin(1/5)). An offline
+reconnaissance probe (not part of the record) ran the float-level
+classes and found ZERO hits and one consigned fact: PENTGAP equals
+1/phi^2 to float64 (the golden gap). THIS DOSSIER certifies the
+exact-math version for the record.
+MACHINERY: K36 rebuilt in mpmath dps 60 from the pentengine rotor
+construction with EXACT algebraic entries (cos/sin of the icosahedral
+angles replaced by their exact ring values - the same elements the
+float code certifies at 1e-14 via certify_rotors, re-guarded); the
+characteristic polynomial of K by exact ring arithmetic (coefficients
+exact in the icosahedral ring); eigenvalues as dps-50 roots. G32 =
+cl10.pentengine.internal32(0.2) rebuilt exact in Q(cos(1/5),
+sin(1/5)) as mp pairs.
+LEAVES (booked, <= 40): det' K (product over the 30 nonzero modes),
+sum 1/lambda^2, sum 1/lambda (pseudo-trace), moments m4, m6 (exact),
+logdet|I-K|, logdet|I+K|, the exact-ring factorization of the char
+poly at the golden points p_K(phi), p_K(1/phi), and the hop
+determinant phase leaf argdet U_hop(g)/(2 pi) AT g = pi/4 AND at the
+fifth (consignation: float probe says both are 0 mod 2pi to 1e-16 -
+this dossier certifies the rounding to exact 0 at dps 50).
+CLASSES (V364/V365 rules: exact mp arithmetic, relative tolerance
+1e-12, absolute 1e-15 for |value| < 1e-6):
+C1 ANCHOR TRIBUNAL (machinery green): MUST reproduce the booked
+zeros - findpoly(beta, deg <= 6, 1e5) zero; mixed {1, pi, sqrt5,
+pi sqrt5} at 1e6 zero; AND re-derive PENTGAP = 1/phi^2 from the
+exact char poly at 1e-30 (the golden gap, consigned as an exact
+fact of the closed cell).
+C2 direct/pair naming: beta and alpha DIRECT vs each leaf, and
+ordered pairs of leaves with + - x / ; test count <= 40 + 2*39*39
+< 3100; chance <= 3100 x 2e-24 ~ 6e-21.
+C3 PSLQ boxes on beta alone (record extension): findpoly deg <= 9
+height <= 1e12; mixed basis {1, pi, sqrt5, sqrt(10+2 sqrt5),
+cos(1/5), sin(1/5), log 2, log 3, log 5, log phi} at height <= 1e9;
+quadratic-over-Q(sqrt5) at height <= 1e9.
+Verdicts: BETA-SPECTRAL-NAME-<class>:<leaf-or-pair> (GREEN naming -
+the dial becomes a spectral invariant of the closed pentagon: the
+mechanism is DERIVED, the elected dial joins the root's arithmetic,
+paper protocol opens at the next fold) / BETA-NO-SPECTRAL-HIT
+(honest negative, pass TRUE: unnamed as number (V355), as pair of
+published values (V364), as invariant of its machinery (V365), and
+as spectral invariant of the exactly-closed golden battery (this) -
+O8 hardened four times over; paper unchanged) / PENTGAP-EXACT
+(first-time consignation of the golden gap identity, recorded in
+data under any non-BROKEN verdict) / V417-BROKEN (C1 moves).
+Cost: minutes (36x36 exact ring char poly + PSLQ); host mpmath, no
+GPU kernels needed (house pin: no cupy use).
