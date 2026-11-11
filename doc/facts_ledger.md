@@ -2854,3 +2854,55 @@ hauteur <= 3 sur la table certifiee — la forme residuelle de V394
 est serree d'un cran de plus. Le corpus est a 332 experiences
 (329 publication), 328 PASS + 4 rouges ; papier TOUCHE par ce pli —
 une phrase ajoutee au paragraphe cellule doree (Section 14).
+
+**V421, septieme compagnon de la vingtieme vague (booking 2026-11-11) —
+LA SUPERSTRUCTURE DE LA CELLULE DOREE EXISTE, ELLE EST EXACTE ET ELLE
+EST FERMEE ; le residu V394/O8 est des DONNEES intriquees nouvelles,
+pas une autre structure.** L'objectif consigne — TROUVER LA
+SUPERSTRUCTURE — est atteint comme THEOREME-MESURE. Construction
+canonique sans cadrans : trois champs tordus sur l'espace de face 36 —
+$K_E$ (aretes, = le hop certifie V417), $K_S$ (stellataire : paires de
+faces a produit scalaire exact $-1/\sqrt5$), $K_A$ (antipodal,
+permutation $\times I_3$) ; classification EXACTE des 132 paires de
+directions en 60/60/12 par produits scalaires en paires Fraction, et
+garde croisee consignee : la classe d'aretes reproduit edges30 du
+pentengine certifie paire par paire (T0-iv). P1 : charpolys de Newton
+exactes sur $\mathbb{Q}(\sqrt5)$ — $\det K_S$ nouvelle feuille,
+$\det(K_E + K_S) = 0$ EXACTE (le champ somme est singulier), et le
+PENTGAP $-(3-\sqrt5)/2$ n'est PAS racine du spectre stellataire
+(distinction honnete consignee : la beaute du saut d'aretes ne se
+reproduit pas sur la stellation). P2 : l'algebre de FUSION engendree
+par $\{K_E, K_S, K_A\}$ est FERMEE de dimension EXACTE 13 (depth 3
+atteint, depth 4 n'ajoute rien — la cloture est MESUREE, pas supposee) ;
+les six produits de generateurs se reduisent dans $\mathrm{span}\{K_E,
+K_S, K_A, I\}$ avec coefficients exacts CONSIGNES (table de
+multiplication complete de l'algebre dans le JSON) ; le projecteur du
+mode d'or $\Pi$ APPARTIENT a l'algebre — la structure ferme contient
+son propre projecteur d'or. P3 : theoreme-mesure d'heritage rung-10 —
+pour TOUT champ certifie de $C5$ de face (rotations de Rodrigues
+$2\pi/5$ ; les entrees retombent dans $\mathbb{Q}(\sqrt5)$ — fait
+algebrique consigne : $\sin 72 = \sigma$, $\sigma^2 = (5+\sqrt5)/8$,
+$1/|n_f| = 1/(2\sigma)$), $K^5 = I$ a deviation 0.0 et
+$\mu_K(20) = \mathrm{tr}(K^{20})/36 = 1$ EXACTS : la lecture rung-10
+certifiee est multipliee par 1 sous TOUTE extension certifiee du genre,
+independamment du choix de champ. Paysage des chaines bookees du module
+de face : KE/30, KE/60, KS/30 ECRESEE (min 0.0), Kfield DIVERGENTE
+($10^{137}$), Rf(0.2) MAP a $4.7\times10^{1}$ — AUCUNE ne lit la porte
+$5\times10^{-4}$ ; le jumeau d'horloge n'est pas atteint non plus. P4 :
+pool etendu aux constantes DE LA SUPERSTRUCTURE (50 noms : feuilles,
+spectres $K_S/K_F$, traces normalisees des 12 mots de la base,
+constantes de structure de la table de fusion ; 3137 expressions de
+hauteur 2 ; 31870 tests a porte 1e-9, plafond booke 900000, chance
+$\le 10^{-4}$) contre les 5 cibles OPEN : ZERO hit ; meilleur ratage
+jumeau a $2.0\times10^{-6}$ du cinquieme exact — coincidence au
+chargement des 31870 tests, pas approchee. Decision :
+GOLDEN-SUPER-CLOSED (pass TRUE, 7/7 checks, 82 s machine). La borne
+durcie : toute completion physique de la theorie doit desormais entrer
+COMME DONNEE intriquee nouvelle (un operateur hors de l'algebre de
+fusion certifiee de dimension 13, ou un module nouveau) — la voie
+« trouver la bonne structure dans la cellule » est officiellement
+EPUISEE, borne MESUREE a depth 4 et pool 3137 expressions. papier
+TOUCHE par ce pli : une phrase ajoutee au paragraphe cellule doree
+(Section 14) — la recherche de superstructure est close, le residu
+O8 est reformule en donnees nouvelles. Le corpus est a 333 experiences
+(330 publication), 329 PASS + 4 rouges.
