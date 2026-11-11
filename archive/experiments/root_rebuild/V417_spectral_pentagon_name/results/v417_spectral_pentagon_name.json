@@ -1,0 +1,90 @@
+{
+ "id": "V417_spectral_pentagon_name",
+ "tier": 2,
+ "property": "the elected dial beta_elect against the EXACT spectral invariants (Q(sqrt5) Fraction-pair arithmetic) of the closed icosahedral battery - fourth naming class",
+ "status": "BETA-NO-SPECTRAL-HIT",
+ "pass": true,
+ "data": {
+  "moments_m1_m2_m4_m6": [
+   "(0, 0)",
+   "(180, 0)",
+   "(9468/5, -936/5)",
+   "(152508/5, -183384/25)"
+  ],
+  "det_K_exact_pair": "(-189878268443301/3906250, -155253724500393/3906250)",
+  "PENTGAP_exact": {
+   "point": "-(3 - sqrt5)/2 = -1/phi^2",
+   "p_at_root_EXACT": "(0, 0)",
+   "p_at_plus_form_EXACT": "(-132578066682045300736/244140625, 295319610370197323776/1220703125)",
+   "exact_multiplicity": 3,
+   "deflated_q_at_root_EXACT": "(2081939835454488576/48828125, -23338927190962077696/1220703125)",
+   "multiplicity_float_1e-9": 3,
+   "float_deltas": [
+    "-1.7775468e-15",
+    "1.6534345e-16",
+    "6.0943266e-16"
+   ]
+  },
+  "leaves_exact": {
+   "det_K": "(-189878268443301/3906250, -155253724500393/3906250)",
+   "det_ImK_p1": "(6547118955038769152/48828125, -2931491861060124672/48828125)",
+   "det_IpK_pm1": "(-1727650594816/9765625, -96578782101504/1220703125)",
+   "p_at_phi": "(45869722632290304/244140625, 102567831641358336/1220703125)",
+   "p_at_invphi": "(-598461643750618637/488281250, -53528036643682931/97656250)",
+   "tr_pinv_K": "(-24740/1653, 10204/8265)",
+   "sum_inv2_K": "(152576836/4554015, 14464648/13662045)"
+  },
+  "hop_phase_leaf": {
+   "value": "0 exact: argdet U_hop(g)/(2 pi) = g tr K /(2 pi) = 0 since tr K = (0,0) exactly",
+   "exact": true
+  },
+  "eig_Qsqrt5_named": {
+   "distinct": 9,
+   "named": 1
+  },
+  "C3": {
+   "findpoly_deg9_1e12_zero": true,
+   "icosahedral_mixed_basis_zero": true,
+   "quadratic_Qsqrt5_zero": true
+  },
+  "next": "the elected dial is unnamed as a number (V355), as a pair of published values (V364), as an invariant of its own dressing machinery (V365), and as an exact spectral invariant of the closed golden icosahedral battery (this dossier) - the fourth independent certified absence. Consigned in the same run: PENTGAP-EXACT (the booked class, restored by the post-run note) - the closed cell's gap is an EXACT root of the exact charpoly at -(3 - sqrt5)/2 = -1/phi^2 (multiplicity and deflated factor in data.PENTGAP_exact). O8 stands with its dial named as a cost; paper unchanged.",
+  "consigned_class": "PENTGAP-EXACT - restored: the pre-run AMENDED 'NEAR-GOLDEN' premise was the product of a pair-multiplication bug (missing x0*y0 term) in the probes; the corrected exact machinery re-derives the booked identity"
+ },
+ "checks": [
+  {
+   "name": "T0-i: certify_rotors green (nv 1.3e-51, pair 4.4e-16, ring entries 270 == 270)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: all 270 twist entries exact in Q(sqrt5) (failures 0)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: exact tr K = (0,0) and tr K^2 = (180,0) as booked",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C1-golden (PENTGAP-EXACT, as booked): the charpoly of the closed cell at -(3 - sqrt5)/2 is EXACT zero in Q(sqrt5), multiplicity 3 (deflated factor non-zero at the root); float64 eigvalsh sees 3 eigenvalues within 1e-9",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C1-anchors: findpoly(beta,6,1e5) True, findpoly(alpha,6,1e5) True, mixed pi-sqrt5 True - booked zeros reproduced",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C2: 364 exact naming tests (bound 3100 booked)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C2/C3: zero hits in every booked class",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
