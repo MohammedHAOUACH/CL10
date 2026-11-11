@@ -2599,3 +2599,39 @@ module, papier s.5.6, et la feuille nue qui manque la porte de
 $5.34\times10^{-4}$ au cinquieme EXACT). Decision : WRUNG-VOID.
 Le corpus est a 328 experiences (325 publication), 324 PASS +
 4 rouges ; papier inchange.
+
+**V417, troisieme compagnon de la vingtieme vague (booking 2026-11-10 ;
+NOTE post-run 2026-11-11) — LE NAMING SPECTRAL DU CADRAN ELU EST CLOSE ;
+ET LE GAP DE LA CELLULE FERMEE RENTRE DANS L'OR EXACT.**
+Derniere classe de naming appelee au jugement : les invariants spectraux
+EXACTS de la cellule icosaedrale fermee — le hop tordu $K_{36}$ (V358)
+calcule en paires Fraction sur $\mathbb{Q}(\sqrt5)$ : algebr matrix
+exacte, charpoly par sommes de Newton exactes. T0-iii VERT — moments
+exacts $\mathrm{tr}\,K = (0,0)$ et $\mathrm{tr}\,K^2 = (180,0)$ en
+paires, l'ancre float V358 rejouee en EXACT.
+- NAMING : C2 (364 tests — direct + paires $+,-,\times,/$ sur les
+feuilles exactes $\det K$, $\mathrm{tr}\,K^{-1}$, $\sum 1/\lambda^2$,
+$\det(I\mp K)$, $p(\phi^{\pm1})$ ; chance $6\times10^{-21}$) : ZERO hit.
+C3 (findpoly deg $\le9$ a $10^{12}$, base icosaedrale mixte a $10^9$,
+quadratique sur $\mathbb{Q}(\sqrt5)$) : trois boites zero. Decision :
+BETA-NO-SPECTRAL-HIT (pass TRUE). Le cadran elu reste SANS NOM : comme
+nombre (V355), comme paire de valeurs publiees (V364), comme invariant
+de son habillage (V365), comme invariant spectral exact (V417) —
+QUATRIEME absence certifiee independante ; O8 durci quatre fois.
+- CONSIGNATION RESTAUREE PENTGAP-EXACT : $p(-(3-\sqrt5)/2) = (0,0)$ —
+le gap de la cellule fermee est EXACTEMENT $-1/\phi^2$, RACINE TRIPLE
+(multiplicite exacte 3 ; deflation par division synthetique exacte,
+facteur deflate non nul a la racine). La NOTE post-run retire la
+premiere de l'avenant "NEAR-GOLDEN" : ses sondes preliminaires
+utilisaient une MULTIPLICATION DE PAIRES FAUSSE (terme $x_0y_0$ absent) ;
+le "6,2e-14" etait la contamination float64 des moments autour de la
+racine triple exacte (ecarts float64 $\le 6\times10^{-16}$, 3 valeurs
+propres a $10^{-9}$). La classe bookee d'origine est le fait consigne.
+- Feuilles exactes nouvelles : $\mathrm{tr}\,K^{-1} =
+(-24740/1653,\ 10204/8265)$, $\sum 1/\lambda^2 =
+(152576836/4554015,\ 14464648/13662045)$, $\det K \ne 0$ ; phase de
+saut $= 0$ exact ($\mathrm{tr}\,K = 0$ exact — le saut de la cellule
+fermee ne tourne pas). 7/7 checks verts ; 9,1 s ; machine hote
+(mpmath/Fraction), aucun GPU (pin maison).
+Le corpus est a 329 experiences (326 publication), 325 PASS +
+4 rouges ; papier inchange.
