@@ -1,0 +1,8 @@
+OK  T0-i: certify_rotors green (nv 1.3e-51, pair 4.4e-16, ring entries 270 == 270)
+OK  T0-ii: all 270 twist entries exact in Q(sqrt5) (failures 0)
+OK  T0-iii: exact tr K = (0,0) and tr K^2 = (180,0) as booked
+OK  C1-golden (PENTGAP-EXACT, as booked): the charpoly of the closed cell at -(3 - sqrt5)/2 is EXACT zero in Q(sqrt5), multiplicity 3 (deflated factor non-zero at the root); float64 eigvalsh sees 3 eigenvalues within 1e-9
+OK  C1-anchors: findpoly(beta,6,1e5) True, findpoly(alpha,6,1e5) True, mixed pi-sqrt5 True - booked zeros reproduced
+OK  C2: 364 exact naming tests (bound 3100 booked)
+C3: findpoly(9,1e12) zero: True; mixed basis zero: True; Q(sqrt5)-quad zero: True
+OK  C2/C3: zero hits in every booked class
