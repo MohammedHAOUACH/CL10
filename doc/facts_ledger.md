@@ -2987,3 +2987,36 @@ fermee (borne V421/V422) ou famille continue EPINGLEE par theoreme
 (variete de caracteres, consigne V422). papier TOUCHE par ce pli :
 une clause au paragraphe cellule doree (Section 14). Le corpus est a
 335 experiences (332 publication), 331 PASS + 4 rouges.
+
+**V424, dixieme compagnon de la vingtieme vague (booking 2026-11-11)
+— FRAPPE nommee : le CROISEMENT certifie des deux seuls habitats non
+ecrases ne lit pas la porte.** La factorisation tensorielle CERTIFIEE
+de V407 — F_n = (|B^{2n}|_1/|B^n|_1)_horloge x contenu((DU^2)^n)/
+contenu(U^n)_forme, lift I (x) D, lien(8) x face(36) — rejouée et
+ANCRÉE avant mesure (11/11 gardes T0) : pas V191 rejoue (orites
+14/50, poids -24/+8, niveaux +-192, |T| = 96, equivariance 2,5e-14,
+isotropie TT^dag 3,9e-16) ; deficits mp CONSIGNES de V407 reproduits
+a 0.0e+00 aux trois horloges (croisements 196/196/10) ; feuille V209
+(ratio de lien force a 1) : traverse 208, 0.9898678167330 vs
+0.9898678167369 — dev 3,9e-12, ecart de convention float->mp (V407),
+consigne ; rho(A) = 7 rejoue a 3,2e-51 ; et la factorisation est
+VERIFIEE EXPLICITEMMENT sur le cote cellule — chaine kron complete
+288-dim contre produit factorise aux traverses 1..3, dev relative
+6,4e-16 : le produit est verifie, pas suppose. MESURE — grille
+BORNEE cons ignee : 3 horloges {pi/4+1e-8, pi/4, 1/5} x 25 formes
+canoniques V423 = 75 chaines : 39 MAP / 36 ECRASEE / 0 DIVERGENTE,
+30 croisements dans la fenetre (1e-9, LOOP] ; extension mp exacte en
+paires des 4 formes candidates (deficits dans (0.9, 1.001]) + 3 gaps
+les plus proches = 12 combos lus : deficits 0.8207 a 0.9918, gap le
+plus proche 0.0081 — pi/4+1e-8|E*A^2 : 0.95578648978903 @ traverse
+32 — vs porte 0.9638787569864106 : AUCUNE lecture. Decision :
+GOLDEN-MIX-MAP (pass TRUE, 11/11 checks, 353 s). L'echelle certifiee
+non ecrasee est desormais chartee de bout en bout SOUS CROISEMENTS :
+feuille 32 (porte 0.026), lien parity-mix (0.078), grille canonique
+de face (V423), lien x face (cette carte) — la chance bookee <= 1e-1
+(75 tirages) est tenue : la frappe nomee du pli a frappe, la carte
+est completee, la porte tient. Poignees restantes inchangees :
+DONNEE intriquee nouvelle hors de l'algebre fermee, ou famille
+continue EPINGLEE par theoreme. papier TOUCHE par ce pli : une
+clause au paragraphe cellule doree (Section 14). Le corpus est a
+336 experiences (333 publication), 332 PASS + 4 rouges.
