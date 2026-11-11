@@ -6551,3 +6551,15 @@ Protocole (reads relus des artefacts, AUCUN recompute de ladder — l'echelle de
   Verdicts bookes : TENSION-DISSOLUE-<convention> (un facteur nomme reproduit T a ±1,1e-6) ; TENSION-NON-DEFINITIONNELLE (aucune convention du pool ne reproduit T sur tout l'intervalle de lecture ; branches restantes DECLAREES sans etre ouvertes : new-algebra au critere machine V394, ou falsification enoncee au papier) ; BROKEN si gardes T0. Chance <= 1e-1 par axe (pool 4 facteurs x 2 orientations = 8 jugements par cible).
   Gardes T0 (12 checks) : (1) reads V394 relus bit (coef 2.076564111173832, coef_at_fifth_leaf 2.088106865906787, deficit_leaf 0.9898678167368703, mu_leaf 0.9737449189568225, required 0.9638787569864106) ; (2) reads V405 relus (REQ_runtime == REQ_booked) ; (3) read V353 relu (required 0.9638787569864106, branch_1_5 0.9644131499665388, difference 5.34392980128251e-4) ; (4) config relue (v_electroweak_gev 246.22, m_planck_gev 1.22089e19, f_10_measured 0.019186) ; (5) identite COEF == (v/m_P)/(1/16pi)^10 reproduite sur le float64 runtime a <= 1e-15 relatif ; (6) porte == (COEF/3)^0.1 == 0.9638787569864106 a <= 1e-16 ; (7) v sourcee (sqrt2 G_F)^-1/2 = 246.219650... vs epinglee a <= 2e-7 relatif ; (8) m_P reduite = m_P/sqrt(8 pi) definie exacte (rapport sqrt(8 pi) = 5.01327964...) ; (9) u10pred.hierarchy() rejoue en lecture seule : coefficient predit == 3 F10^10/loop^10 et ecart consigne vs COEF observe ; (10) tension interne horloges > 5e-4 CONSIGNEE ; (11) T0-pool : aucune constante exterieure au-dela des deux epinglees sourcee (v PDG via G_F ; m_P CODATA via G_N) ; (12) VERDICT.
   GPU immotive (JSON relus + mp dps30, secondes).
+
+ADDENDA V436 (2026-11-11, consomme AVANT run — regle du corpus) :
+la garde (7) bookee « v sourcee vs epinglee a <= 2e-7 relatif » est
+incoherente avec la consignation EXISTANTE du ledger l. 2041-2043 :
+l'ecart v=(sqrt2 G_F)^-1/2 vs v epinglee 246.22 « = exactement
+l'arrondi 5 chiffres de v = 246.22 dans le config » (1,42e-6 relatif
+pour G_F = 1.1663787e-5 PDG ; 1,41e-6 pour G_F = 1.1663785e-5 epingle
+V433). Garde amendee : <= 2e-6 RELATIF, la valeur de l'ecart etant
+CONSIGNEE et devant reproduire l'arrondi consigne (1,35e-6 a 1,45e-6)
+— c'est la garde qui verifie le ledger, pas l'inverse. G_F utilisee
+en exact : la valeur epinglee V433 1.1663785e-5 (PDG 2025 Table 1.1,
+deja sourcee par le corpus). 12 checks inchanges ; rien d'autre.
