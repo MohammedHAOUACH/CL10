@@ -5975,3 +5975,49 @@ T0: feuilles V417 reproduites paire par paire; champs E,S,A,KA,C
 reconstruits et accord exact A = E+S+KA; rho(A) = 7.0 rejoue.
 Contingence: numpy host + mp paires; 25 chaines float64 (36^3 x 400
 chacune, secondes) + 3 chaines mp; minutes; GPU immotivé consigne.
+## V424_paritymix_goldencell_ladder - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; suite 301; residual TRUE -
+frappe nommee du pli V423 : croiser les DEUX seuls habitats certifies
+NON ecrases du corpus - le pas parity-mixing V191/V407 (porte 0.078,
+seule echappatoire nommee du theoreme de parite) et le module de face
+certifie de la golden cell (algebre close dim 13, heritage rung-10
+exact V421). La factorisation tensorielle CERTIFIEE de V407 (G =
+B(q_c,g) (x) cote-interne, lift I (x) L, fonctionnel facteur exact)
+s'applique a TOUT cote interne certifie : on remplace le cote 32 par
+le cote cellule-36. Chaine bookee :
+    F_n = (|B^{2n}|_1 / |B^n|_1)_{clock}  x  contenu((D U^2)^n)/contenu(U^n)_{form}
+sur lien(8) x face(36), q_c = (g,g,g) V384, B = exp(-i g A(q_c)) du
+pas V191 (rejoue et ANCRE sur l'artefact V407), contenu = filtre C5
+certifie en paires exactes (V423), defricit = F(n*)/LOOP au premier
+croisement fenetre (1e-9, LOOP] (conventions V407/V209 lues).
+GRILLE BOOKEE BORNEE : 3 horloges {pi/4+1e-8, pi/4, 1/5} x 25 formes
+canoniques (D,U) de V423 (D,U dans {E, S, A/rho_A, KA, C} normalisees
+rayon spectral exact) = 75 chaines ; prescan float64 n <= 400 (cell)
+x 600 (bond) ; extension mp dps50 : chaine bond complexe 8x8 exacte
+(V407 convention float->mp) x chaine cellule EXACTE en paires pour
+les 3 combos au deficit float le plus proche de la porte + tout combo
+au deficit float dans (0.9, 1.001].
+ANCRAGE T0 (avant mesure) : (a) V191 rejoue (orites 14/50, poids
+-24/+8, niveaux +-192, |T| = 96, TT^dag = 16 I, equivariance <= 1e-13)
+; (b) chaine bond cert-32 reproduit les deficits mp CONSIGNES de
+V407 (0.8857389832522354 / 0.8856555448 / 0.8695823672 aux traverses
+196/196/10) a 1e-9 - garde de la machinerie bond ; (c) feuille V209 :
+ratio bond force a 1 => deficit 0.9898678167368703 a 208 a 1e-9 ;
+(d) feuilles V417 paire par paire + rho(A) = 7 rejoue ; (e) factori-
+sation tensorielle verifiee a 1e-12 aux traverses 1..3 sur le cote
+CELLULE (norme_x(M (x) Y) = |M|_1 x contenu(Y) x const - le produit
+exact est verifie, pas suppose).
+GATE : |deficit_mp - (COEF/3)^(1/10)| <= 5e-4 (REQ = 0.9638787569864106
+lu de la config, valeur bookee V407). CHANCE BOOKEE : 75 tirages
+bornes, fenetre 1e-3 => chance <= 1e-1 ; CONSIGNATION FORTERESSE :
+tout GOLDEN-MIX-READ declenche OBLIGATOIREMENT, avant tout claim ou
+toucher au papier : (i) re-run de confirmation mp dps80 independant,
+(ii) batterie physique (garde du dossier de derivation des constantes
+- mesurabilite/canal), (iii) tribunal de non-coincidence.
+Decisions: GOLDEN-MIX-READ-<clock>-<forme> / GOLDEN-MIX-MAP (paysage
+75 lignes consigne ; le croisement des deux habitats non ecrases ne
+lit pas non plus la porte - la carte de V423 est alors COMPLETEE par
+le croisement tensoriel, pass TRUE) / STEP-BROKEN (T0).
+Contingence : numpy host (bond 8x8 + cellule 36x36 float + mp paires
+; GPU immotivé : 75 chaines de taille <= 36^3 x 400, secondes-minutes,
+consigne) ; chaines bond mp ~ trivial 8x8.
