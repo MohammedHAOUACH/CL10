@@ -1,0 +1,92 @@
+{
+ "id": "V420_golden_cell_derivation_tribunal",
+ "tier": 1,
+ "property": "the booked combinatorial DERIVATION channel (products, ratios, sums of 2 and 3 certified golden-cell numbers, exact Q(sqrt5)) scanned against the five artifact-read OPEN targets",
+ "status": "GOLDEN-EXPR-NO-CONSTANT",
+ "pass": true,
+ "data": {
+  "n_distinct_values": 20805,
+  "targets": {
+   "observed_coefficient": "2.076564111173832",
+   "target_insertion_0.96388": "0.9638787569864106",
+   "sum_factor_2.31_exact": "2.29918173075941548",
+   "mu_req": "0.9737449189568225",
+   "clock_twin_0.1999980": "0.199998"
+  },
+  "scan": {
+   "ntests": 208050,
+   "hits": [],
+   "best_per_target": {
+    "observed_coefficient": [
+     "mult_o5_n1 - phi2",
+     "(-4/3, -1/3)",
+     "0.002125"
+    ],
+    "target_insertion_0.96388": [
+     "(m10/36^5 + comb_E_F) / phi2",
+     "(9084683771/2099520000, -9471239731/6298560000)",
+     "0.000741"
+    ],
+    "sum_factor_2.31_exact": [
+     "phi2 / m4/36^2",
+     "(82710/65789, 30690/65789)",
+     "0.001126"
+    ],
+    "mu_req": [
+     "(m6/36^3 + phi2) / comb_dim_F",
+     "(41869/58320, 617/5400)",
+     "0.0003351"
+    ],
+    "clock_twin_0.1999980": [
+     "comb_F_V * fnorm_4",
+     "(1/5, 0)",
+     "2.0e-6"
+    ]
+   },
+   "chance_booked": "<= 1e-4 (distinct tested values x 10 target-sign tests, bands 2e-9 relative over the target range)"
+  },
+  "next": "the golden-cell DERIVATION channel (all booked products, ratios and sums of two and three certified numbers) also carries NO open constant: per-target best misses consigned with expression provenance (sum factor best 1.126e-03, insertion 7.410e-04, twin 2.000e-06); anything that supplies the factor 2.31 must be RICHER than any height<=3 expression over the certified table - the V394 superstructure residual tightens accordingly; the closure map of the ledger is amended."
+ },
+ "checks": [
+  {
+   "name": "T0-i: the 7 V417 exact leaves REPRODUCED pair-by-pair (V417 anchor)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: golden-mode projector rebuilt EXACT (mult 3, Pi^2 = Pi, tr Pi = (3,0))",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: the 12 face weights are EXACTLY (1/4, 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "POOL: 62 booked names present",
+   "ok": true,
+   "detail": "got 62"
+  },
+  {
+   "name": "CORE: 32 booked names present",
+   "ok": true,
+   "detail": "got 32"
+  },
+  {
+   "name": "EXPR: distinct values within booked bound (<= 46000)",
+   "ok": true,
+   "detail": "got 20805"
+  },
+  {
+   "name": "SCAN: 208050 tests executed (booked bound 460000)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: GOLDEN-EXPR-NO-CONSTANT - 20805 distinct exact derived values, zero hits on the five OPEN targets: the combinatorial derivation channel is EXHAUSTED (chance booked <= 1e-4, consigned)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
