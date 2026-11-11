@@ -3100,3 +3100,34 @@ du dehors par un travail qui n'existe pas encore. papier TOUCHE par
 ce pli : clause V428 au paragraphe cellule doree (Section 14). Le
 corpus est a 340 experiences (337 publication), 336 PASS + 4
 rouges.
+
+**V429, quinzieme compagnon (booking 2026-11-11 + addenda b77cca7a)
+— LE TRIBUNAL DE GERSTENHABER : « ADAPTER/CORRIGER LA GOLDEN CELL
+DE L'INTERIEUR » EST UN THEOREME D'IMPOSSIBILITE.** Question posee
+directement a la campagne (« la solution est tres bien cachee dans
+la theorie ») : peut-il exister une deformation/correction de la
+superstructure fermee DEDANS cette cloture ? En caracteristique 0,
+juge exact : la cloture V421 (base 13, table 2197 constantes
+rejouee verbatim vs P2_reductions V421, projecteur d'or dedans)
+passe au critere de Wedderburn — forme de trace associative
+B(i,j) = tr13(L_i L_j) EN PAIRES EXACTES, det B =
+(4645748888655888384000000, 2077601987473440768000000) != 0 =>
+SEMI-SIMPLE ; centre dim 7 exacte (7 facteurs simples,
+sum n_i^2 = 13 consigne). Chaine Whitehead-Gerstenhaber : H2(A,A)=0
+— AUCUNE deformation formelle de la superstructure, meme
+infinitesimale ; H1 = interieures seules — aucune direction
+d'adaptation ; modules completement reductibles — aucune extension
+cachee des modules dont V423 tire ses chaines. Garde Whitehead II
+F_19 (premier bon prime selon regle bookee) : dim Der = 6 ==
+13 - dim centre. La garde a fait son travail de garde : elle a
+DENONCE un bug d'elimination F_p (rang 169 full impossible,
+verifie a part contre 11 derivations interieures exactes) — corrige
+sans deplacer aucune porte. Decision GOLDEN-RIGID (pass TRUE,
+10/10 ; 278 s). CONSEQUENCE POUR LA POSEE : la solution n'est pas
+« cachee dans la golden cell » — elle n'y EXISTE PAS, c'est un
+theoreme ; l'input exterieur est FORCE, exactement comme la carte
+V423-V428 ; toute « correction » future de la theorie doit porter
+un input nouveau nomme, pas un retouchage de la cloture. papier
+TOUCHE par ce pli : clause au paragraphe cellule doree (Section
+14). Le corpus est a 341 experiences (338 publication), 337 PASS
++ 4 rouges.

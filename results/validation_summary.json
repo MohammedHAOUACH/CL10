@@ -1,6 +1,6 @@
 {
-  "n": 340,
-  "n_pass": 336,
+  "n": 341,
+  "n_pass": 337,
   "n_inconclusive": 0,
   "n_failed": 4,
   "pass": false,
@@ -10,7 +10,7 @@
   "n_backend_gpu": 65,
   "hard_tier": false,
   "hard_tier_inconclusive": [],
-  "hard_tier_n": 200,
+  "hard_tier_n": 201,
   "n_untiered": 83,
   "untiered": [
     "V100_vertex_correction",
@@ -460723,6 +460723,103 @@
             "ok": true
           }
         ]
+      }
+    },
+    {
+      "id": "V429_gerstenhaber_rigidity_tribunal",
+      "dir": "V429_gerstenhaber_rigidity_tribunal",
+      "tier": 1,
+      "property": "the Gerstenhaber rigidity tribunal of the closed golden-cell superstructure: Wedderburn trace-form criterion exact, center exact, F_p Leibniz guard - can any adaptation/fix live inside the certified closure",
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "GOLDEN-RIGID",
+      "returncode": null,
+      "crashed": false,
+      "stale": false,
+      "wall_time": null,
+      "backend": null,
+      "verdict": {
+        "id": "V429_gerstenhaber_rigidity_tribunal",
+        "tier": 1,
+        "status": "GOLDEN-RIGID",
+        "pass": true,
+        "data": {
+          "dim": 13,
+          "table_symmetric": false,
+          "first_commutator_mismatch": [
+            "KE",
+            "KS"
+          ],
+          "star_closed_basis": true,
+          "trace_form_det_pair": "(4645748888655888384000000, 2077601987473440768000000)",
+          "semisimple": true,
+          "center_dim": 7,
+          "guard_prime": 19,
+          "denominator_prime_factors": [
+            2,
+            3,
+            5,
+            11,
+            41,
+            9189329
+          ],
+          "dimDer_modp": 6,
+          "theorem_chain": "semisimple (det trace form != 0, exact) over char 0 => Whitehead I: H^2(A,A)=0 (Gerstenhaber: NO formal deformation, even infinitesimal); Whitehead II: H^1(A,A)=0 (every derivation inner: no outer adaptation direction); Artin-Wedderburn/Maschke: every A-module completely reducible - the certified face-modules behind the V423 booked chains cannot be deformed or glued into richer indecomposables"
+        },
+        "checks": [
+          {
+            "name": "T0-iii: exact direction classes 60 edge / 60 star / 12 antipodal ordered pairs, dots in {+1/sqrt5, -1/sqrt5, -1}",
+            "ok": true,
+            "detail": "60/60/12"
+          },
+          {
+            "name": "T0-iv: edge class == certified pentengine edges30 pair-for-pair (unordered)",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "T0-i: the 7 V417 exact leaves REPRODUCED pair-by-pair",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "T0-ii: golden-mode projector EXACT (mult 3, Pi^2 = Pi, tr Pi = (3,0))",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "T0-V: closure replayed from zero - dim 13 == V421, the 6 generator reductions pair-by-pair vs V421 JSON, projector membership agrees",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "T0x: the 13-dim basis is closed under transpose (fields are real twisted relations): every b_i^T in the span",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "S1: associative trace form B(i,j)=tr13(L_i L_j) exact; det B = (4645748888655888384000000, 2077601987473440768000000) -> semisimple: True (Wedderburn criterion, char 0)",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "S2: center dim = 7 exact ([x,b_i]=0 system, 169 eq x 13 unk); semisimple => 7 simple factors with sum n_i^2 = 13",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "S3: Whitehead guard at p=19: dim Der = 6 == 13 - dim center (6): all derivations inner as the semisimple theorem demands",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "GOLDEN-RIGID: the certified icosahedral closure is SEMISIMPLE (det B = (4645748888655888384000000, 2077601987473440768000000) != 0, exact pairs) => the correction/adaptation the program seeks CANNOT live inside it: H^2=0 (no formal deformation of the superstructure), H^1=Inn (no outer derivation), modules completely reducible (no hidden module extensions) - the limitation is resolved BY THEOREM: the missing ingredient is not a deformation of the golden cell; it must be brought in from OUTSIDE, exactly as the V423-V428 map consigned; center dim 7, sum-of-squares constraint sum n_i^2 = 13 consigned",
+            "ok": true,
+            "detail": ""
+          }
+        ],
+        "property": "the Gerstenhaber rigidity tribunal of the closed golden-cell superstructure: Wedderburn trace-form criterion exact, center exact, F_p Leibniz guard - can any adaptation/fix live inside the certified closure"
       }
     },
     {
