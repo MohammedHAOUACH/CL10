@@ -3020,3 +3020,54 @@ DONNEE intriquee nouvelle hors de l'algebre fermee, ou famille
 continue EPINGLEE par theoreme. papier TOUCHE par ce pli : une
 clause au paragraphe cellule doree (Section 14). Le corpus est a
 336 experiences (333 publication), 332 PASS + 4 rouges.
+
+**V425, onzieme compagnon de la vingtieme vague (booking 2026-11-11)
+— LE LADDER CERTIFIE LUI-MEME COMME TROISIEME FACTEUR : LE
+CROISEEMENT DES TROIS HABITATS NE LIT PAS LA PORTE.** Campagne
+« ingredient », poignee des produits : le ladder certifie 32 (feuille
+V209, horloge certifiee FIXE — pas de cadran) entre comme troisieme
+facteur exact du croisement V424 : F = bond x ratio_cellule x
+ratio_cert32. T0 5/5 (deficits V407 a 0.0e+00 ; feuille a 208 a
+3.9e-12 ; rho(A)=7 a 3.2e-51 ; garde d'extraction des trois facteurs
+0.0e+00 aux traverses 17/43/127). Grille BORNEE 75 : 65 ECRASEE /
+10 DIVERGENTE — consigne : le facteur certifie OSCILLE (F_210 ~
+4e48), les produits piquent par la fenetre aux traverses 76-208 ;
+75/75 croisements. Extensions mp exactes (15 formes, nmax 248, 45
+combos) : deficits 1.4e-7 a 0.9796 ; gaps les plus proches 0.0019056
+(pi/4+1e-8|A*C^2 : 0.96197314042251 @ traverse 76) et 0.0021016
+(1/5|E*A^2 : 0.96177719552987 @ 32) vs porte 0.9638787569864106 —
+AUCUNE lecture ; deuxieme et troisieme manches les plus proches du
+corpus apres V418 (5.34e-4). Decision TRIPLE-MAP (pass TRUE, 11/11,
+2822 s). Carte des croisements certifiee COMPLETE : l'ingredient
+n'EST PAS un produit d'habitats certifies.
+
+**V426, douzieme compagnon (booking 2026-11-11) — ARCHEOLOGIE
+GLOBALLE : LA DONNEE DU CORPUS NE LIT PAS LES CINQ CIBLES, MODULO
+LES CIBLES ELLES-MEMES.** Extraction de tout nombre decimal des 334
+artefacts PASS (63243 valeurs distinctes, provenance dossier+chemin
+conservee, filtres consignes, famille-cible et derives exclus), 5
+cibles OPEN lues V419 verbatim, scan 1e-9 a trois niveaux bornes :
+SIMPLES 24 hits, PAIRES (TIER-A arc O8 cap 10000) 5, TRIPLETS (core
+600) 0. Decision ARCHAEO-HIT (pass TRUE, 89 s) — hits bruts ;
+consignation d'honnetete : le taux depasse la borne naive car les
+exclusions ne couvraient ni les TRONCS ni les copies dps des
+protocoles batis sur la cible ; le tribunal reserve (V427) tranche,
+AUCUN claim possible sur les hits bruts.
+
+**V427, treizieme compagnon (booking 2026-11-11 + erratum 84b7ac5b)
+— LE TRIBUNAL DE NON-COINCIDENCE REFUTE L'ARCHAEO-HIT : LES 29 HITS
+SONT LA FAMILLE DES CIBLES ELLES-MEMES.** Tribunal dps80 consigne :
+21 FAMILY-COPY (dont les deficits rung-10 de V392/V395/V411 egaux a
+la cible a 1e-11 PAR CONSTRUCTION de protocoles batis sur COEF —
+copies dps, pas relations ; et les troncs >= 6 chiffres), 3
+GRID-RESIDUAL (V315/V355 : grilles scannees CONTRE la cible), 3
+TAUTOLOGY cofacteur enregistre a x (t/a) verifiee dps80, 2 TAUTOLOGY
+facteurs familiaux (mu_req = cible/feuille). ZERO UNKNOWN (29/29
+classes, famille 3367 membres ; 4 s). Decision TRIBUNAL-ALL-FAMILY
+(pass TRUE, 1/1). FORTERESSE V426 CONFIRMEE ET DURCIE : le canal
+donnees certifiees du corpus est EPUISE modulo les cibles ;
+l'ingredient, s'il existe, doit etre APPORTE du dehors — nouvelle
+donnees certifiees (nouveau theoreme/input) ou famille continue
+EPINGLEE par theoreme ; consigne OPEN, jamais reglee. papier TOUCHE
+par ce pli : clause au paragraphe cellule doree (Section 14). Le
+corpus est a 339 experiences (336 publication), 335 PASS + 4 rouges.
