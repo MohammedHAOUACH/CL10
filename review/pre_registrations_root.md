@@ -5808,3 +5808,75 @@ non plus; la super-structure de V394 doit etre plus riche que toute
 expression de hauteur <= 3) / GOLDEN-BROKEN (T0).
 Contingence: numpy host; 12 s prevues; aucune donnee nouvelle hors
 artefacts certifies et moteur V419 rejoue.
+## V421_golden_cell_superstructure_closure - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; residual TRUE - parle a O8 et
+a l'objectif consigne de la vague: TROUVER LA SUPERSTRUCTURE de la
+theorie de la cellule doree. Prises de position conservees AVANT run
+(sondes de methode, sans dossier, consignent l'etat du terrain): (a)
+les chaines naivement generalisees au module de face sont ECRASEES
+(d10 <= 1e-10, crush au rung 1) ou DIVERGENTES - le rung-10 est une
+propriete de la dynamique certifiee 32, pas du module de face; (b)
+l'algèbre engendree par {hop-des-aretes, hop-des-pentagrammes, champ
+antipodal} sur l'espace des 12 directions ferme a DIMENSION 13
+(flottant; la dimension EXACTE est mesuree par le dossier); (c) les
+extensions tensorielles certifiees heritent le rung-10 EXACTEMENT
+(theoreme de factorisation V418 + table mu(10) dans {0,1}).
+PARTIE P1 (spectres exacts de la superstructure): sur les 12
+directions de face, trois champs tordus CANONIQUES en paires
+Q(sqrt5): KE (5 voisins d'arete, dot = -1/sqrt5; applications de
+Rodrigues certifiees de V417, 60 paires ordonnees), KS (5 paires de
+distance 2, dot = +1/sqrt5, MEME regle de Rodrigues - stellation du
+grand dododecaedre {5,5/2}: la superstructure geometrique de la
+cellule), KA (antipodes, permutation x I3, 12 paires - pas de map
+SO(3) canonique pour l'antipode, la convention permutation x I3 est
+BOOKEE). Charpolys EXACTS (Newton), feuilles: gap du pentagramme,
+multiplicite de PENTGAP dans KS, det != 0, relation exacte eventuelle
+au spectre de KE. Combinaisons bookees: Kfull = KE + KS (champ
+complet non-antipodal) et Kfull + KA.
+PARTIE P2 (algebre de FUSION de la cellule): dimension EXACTE sur le
+corps de l'algebre engendree par {KE, KS, KA} dans les 1296
+coordonnees-paires (mots de longueur <= 4, Gauss-Jordan sur le
+corps); base; TABLE DE MULTIPLICATION exacte de l'algebre fermee
+(produits des elements de base reduits dans la base - systemes
+exact sur le corps); questions consisees: la dimension est-elle 13
+exactement? le projecteur du mode d'or Pi (V419/V420, exact)
+appartient-il a l'algebre? KE, KS, KA engendrent-ils le champ
+complet? (reponse = theoreme structurel: la superstructure de la
+cellule existe et est closee, avec ses constantes de fusion
+enregistrees EN DATA).
+PARTIE P3 (heritage rung-10 par champs de C5 de face - censit de
+l'habitat restant en forme d'horloge): pour TOUT champ C5 de face
+certifie (R_f = rotation de 2 pi/5 autour de la normale f, R_f^5 = I
+EXACT en paires), le contenu ctrace1152 de la chaine certifiee
+tensorisee (I_cell x D32, K x U32) factorise: mu_K(2n) =
+tr(K^{2n})/36 = 1 au rung 10 - le rung-10 certifie (V414 def10
+0.9644132015, cible 0.9638787569864106) est HERITE EXACTEMENT par
+tout champ certifie de C5 de face. Garde mesuree float64 <= 1e-12
+sur les trois champs bookees {K, KE-conjuge, K diagonalise par le
+projecteur} plus le paysage float des chaines du module de face
+(formes bookees: D=KE/30, KE/60, Rf(0.2) diag; U=K, KE; landscape
+n=2..600, fenetre (1e-9, LOOP], crush <= 1e-3) - verdicts de forme
+ECRESEE/DIVERGENTE par forme, consignes.
+PARTIE P4 (constantes, garde d'honnetete): pool ETENDU (feuilles de
+P1, constantes de fusion de P2, combinatoire 60/30/12/13) contre les
+5 cibles OPEN lues des artefacts: nombres seuls (forme V419) +
+expressions E1/E2/E3 (formes V420, memes pools CORE etendus), porte
+1e-9, chance bookee <= 1e-4, meilleurs ratages avec provenance.
+T0: (i) les 7 feuilles V417 reproduites paire par paire (moteur
+rejoue); (ii) projecteur du mode d'or exact (Pi^2 = Pi, tr = (3,0));
+(iii) comptes de classes de direction exacts: 60 aretes, 60
+pentagrammes, 6 antipodes (paires ordonnees 60/60/12) et dots en
+{+-1/sqrt5, -1} en paires exactes. BROKEN si T0.
+DECISIONS: GOLDEN-SUPER-READ (une forme bookee du module de face ou
+un champ certifie lit la porte 5e-4 - alors dossier de derive des
+constantes en vague separee, batterie physique avant toute claim) /
+GOLDEN-SUPER-CLOSED (la superstructure est COMPLETEE comme
+structure: algebre de fusion fermee exacte + spectres exacts +
+heritage rung-10 demontre-mesure, et le canal constantes reste vide
+- la theorie de la cellule doree est fermee comme structure; le
+residu V394 est une DONNEE nouvelle intriquee, pas une structure de
+plus) / GOLDEN-BROKEN (T0).
+Contingence: host exact (36x36 paires, 1296-coordonnees Gauss-Jordan
+- GPU immotivé: toutes les matrices <= 36, la fermeture se juge en
+exact; le prescan float 1152 n'est PAS lance, la factorisation rend
+le 32-side ancre lu - consignation de la raison); minutes.
