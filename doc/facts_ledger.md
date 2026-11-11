@@ -2906,3 +2906,47 @@ TOUCHE par ce pli : une phrase ajoutee au paragraphe cellule doree
 (Section 14) — la recherche de superstructure est close, le residu
 O8 est reformule en donnees nouvelles. Le corpus est a 333 experiences
 (330 publication), 329 PASS + 4 rouges.
+
+**V422, huitieme compagnon de la vingtieme vague (booking 2026-11-11) —
+LA BORNE DURCIE DE V421 TIENT AUSSI POUR LES TOURS : lues a la facon
+des cordes, les donnees canoniques de l'algebre fermee ne fournissent
+AUCUNE constante ouverte.** Inspiration CONSIGNEE au booking (demande
+explicite du pli precedent : assouplir la rigidite par la methode des
+cordes, sans cadran) : la superstructure fermee de V421 est traitee
+comme ENTREE d'un condensat de filets de cordes ; ce que la theorie
+des cordes lit dans une telle donnee, c'est la TOURNEE canonique de
+l'anneau — la table de multiplication COMPLETE (2197 constantes en
+paires exactes) révele un FAIT NOUVEAU CONSIGNE : l'algebre n'est PAS
+commutative ($K_EK_S \ne K_SK_E$) — le libelle « algebre de fusion »
+de V421 est corrige en algebre assocative non commutative ; les
+dimensions quantiques $\rho(N_i)$ des representations regulieres sont
+des nombres algebriques avec polynomes de norme $\mathbb{Z}$ exacts
+($d_I = 1$ a deviation 0.0 ; $d_{K_SK_S} = 30.0$ exact ;
+$d_{K_SK_E} = 88.0132$), $D^2 = \sum d_i^2 = 11276.1402$ ; l'exposant
+de croissance de la tour des mots est $\lambda = 7.7082039325\ldots$
+(polynome exact consigne) ; la tour du module $A = K_E+K_S+K_A$ donne
+$\rho(A) = 7.0$ EXACT et des rapports $a_{2n}/a_n$ RATIONNELS exacts
+($r_2 = 1357/55$) — la structure est belle et muette. Garde T0-V : la
+closure est rejouee depuis zero (dim 13 ; les 6 reductions de
+generateurs reproduites PAIRE PAR PAIRE contre le JSON V421 — les
+coefficients V421 sont les coordonnees dans la base des rangees
+reduites normalisees, fait de convention consigne). Balayage booke :
+pool 257 noms (dimensions quantiques, ratios, densites $d_i^2/D^2$,
+$\lambda$ et normalisees, rapports $a$ exacts, rayons, noms V421
+re-derives) + 5494 expressions de hauteur 2, 57330 tests (plafond
+900000), porte 1e-9, chance <= 1e-4 : ZERO hit sur les 5 cibles OPEN.
+Consignations d'honnetete : les torsions $\theta_i$ et les matrices
+modulaires $S,T$ ne sont PAS certifiables depuis l'anneau seul (le
+corpus ne certifie aucun tressage) — consignees comme donnees
+requerrant un input nouveau, NON fabriquees ; les moduli continus
+(variete de caracteres de la sphere de face piquree) sont une
+direction OPEN nommee sous la contrainte sans cadran : une lecture de
+famille continue doit etre EPINGLEE par theoreme, pas reglee.
+Decision : GOLDEN-STRING-NO-CONSTANT (pass TRUE, 8/8 checks, 158 s).
+La borne durcie s'etend : ce qui produit les constantes ouvertes est
+hors de l'algebre certifiee ET hors de ses donnees de corde
+canoniques ; les deux asymptotes sans cadran restant nommees sont la
+donnee intriquee nouvelle (V421) et le tressage/moduli a epingler par
+theoreme (V422). papier TOUCHE par ce pli : une clause au paragraphe
+cellule doree (Section 14). Le corpus est a 334 experiences
+(331 publication), 330 PASS + 4 rouges.
