@@ -1,0 +1,47 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V433_measured_pinned_census/../../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V433_measured_pinned_census/../../../../.venv
+[    0.0s] OK  T0-pool: the 19 PINNED booking strings are recopiee verbatim (dps60-pinned parsing) and the DERIVED ratio m_W/m_Z is recomputed by the program = 0.8813571961 (0.88136... booked, garde de reproductibilite); uncertainties consignees (tribunal-only)
+[    0.0s] T0-pool m_W/m_Z recalcul = 0.881357196122 ; 19 pinned + 1 derived
+[    0.0s] OK  T0-targets: the five OPEN targets read verbatim from the V419 artifact (['clock_twin_0.1999980', 'mu_req', 'observed_coefficient', 'sum_factor_2.31_exact', 'target_insertion_0.96388'])
+[    0.1s] OK  CENSUS-expr: 8631 distinct measured combinations within booked bound (<= 60000)
+[    0.8s] OK  CENSUS-scan: 86310 tests executed (booked bound 600000), 0 hits at 1e-9
+[    0.8s] census: 86310 tests, 0 hits; closest rel gap 8.937e-5
+[    0.8s] OK  FD-i: exact direction classes 60 edge / 60 star / 12 antipodal ordered pairs, dots in {+1/sqrt5, -1/sqrt5, -1}
+[    0.8s] OK  FD-ii: edge class == certified pentengine edges30 pair-for-pair (unordered)
+[   35.9s] OK  T0-basis: closure replayed from zero - dim 13 == V421, the 6 generator reductions pair-by-pair vs the V421 JSON artifact
+[   35.9s] clock pi/4+1e-8: Bq replayed, rho(B) = 1.00000000000000, dev from 1 3.11e-15
+[   35.9s] clock pi/4: Bq replayed, rho(B) = 1.00000000000001, dev from 1 5.77e-15
+[   35.9s] clock 1/5: Bq replayed, rho(B) = 1.00000000000000, dev from 1 4.88e-15
+[   35.9s] OK  T0-clocks: the 3 booked V407 clocks replayed through V407m.Bq (8x8), rhos consigned, all |rho-1| <= 1e-9
+[   35.9s] basis field I: rho(M) = 1.00000000000000
+[   35.9s] basis field KE: rho(M) = 4.19389558785644
+[   35.9s] basis field KS: rho(M) = 4.94630020020800
+[   35.9s] basis field KA: rho(M) = 1.00000000000000
+[   35.9s] basis field KE*KE: rho(M) = 25.44133022449832
+[   35.9s] basis field KE*KS: rho(M) = 16.58167275627583
+[   36.0s] basis field KE*KA: rho(M) = 23.02909345233312
+[   36.0s] basis field KS*KE: rho(M) = 88.01315561749645
+[   36.0s] basis field KS*KS: rho(M) = 29.99999999999997
+[   36.0s] basis field KS*KA: rho(M) = 17.97319075568040
+[   36.0s] basis field KE*KE*KE: rho(M) = 25.69499112647926
+[   36.0s] basis field KE*KE*KS: rho(M) = 3.58712375903644
+[   36.0s] basis field KE*KE*KA: rho(M) = 11.70820393249937
+[   36.0s] OK  T0-basis-2: the 13 certified basis fields of the closure are the OPERANDS Mhat, all rho(M) consigned and nonzero
+[   36.0s] OK  T0-kappa: the 9 booked kappa values are the PINNED measured couplings recopiee verbatim from the booking strings (dps60-pinned decimal-exact mp.mpf, uncertainties consignees with the value) - AUCUN cadran
+[  195.1s] grid clock pi/4+1e-8 done (117 chains so far, 195s)
+[  353.3s] grid clock pi/4 done (234 chains so far, 353s)
+[  511.4s] grid clock 1/5 done (351 chains so far, 511s)
+[  532.4s] mp ext pi/4+1e-8|KE*KE*KE|k=alpha: F10_mp = 0.97367336401035 (float dev 2.9511e-14)
+[  553.8s] mp ext pi/4|KE*KE*KE|k=alpha: F10_mp = 0.97367083212192 (float dev 3.5333e-14)
+[  576.7s] mp ext 1/5|KE*KE*KS|k=alpha_s: F10_mp = 0.97467624537452 (float dev 8.2978e-15)
+[  599.9s] mp ext 1/5|KE*KE*KA|k=alpha_s: F10_mp = 0.97467624537452 (float dev 7.6781e-15)
+[  621.6s] mp ext pi/4|KE*KE*KE|k=eps_K: F10_mp = 0.97509226738861 (float dev 3.5667e-14)
+[  643.2s] mp ext pi/4+1e-8|KE*KE*KE|k=eps_K: F10_mp = 0.97509480581661 (float dev 2.9275e-14)
+[  664.8s] mp ext pi/4|KE*KE*KE|k=V_cb: F10_mp = 0.96551447368492 (float dev 3.5767e-14)
+[  686.5s] mp ext pi/4+1e-8|KE*KE*KE|k=V_cb: F10_mp = 0.9655169792293 (float dev 3.0434e-14)
+[  708.1s] mp ext pi/4+1e-8|KE*KE*KE|k=alpha_s: F10_mp = 0.97183915448011 (float dev 1.3099e-14)
+[  729.7s] mp ext pi/4|KE*KE*KE|k=alpha_s: F10_mp = 0.97183520120902 (float dev 1.9901e-14)
+[  753.1s] mp ext pi/4|KS*KA|k=eps_K: F10_mp = 0.97572947586921 (float dev 3.5623e-14)
+[  776.4s] mp ext pi/4|KE*KE*KS|k=eps_K: F10_mp = 0.97573071316942 (float dev 3.5661e-14)
+[  776.4s] OK  VERDICT: a measured-kappa d10 leg lands on cible mu_req (rel 7.3484282e-5, mp50-extension) - CONSIGNEE, no claim; escalade reservee idem V431 (the dossier V434_ingredient_tribunal MUST be BOOKed before any tribunal measure)
+[  776.4s] MEASURED-NEAR-mu_req
