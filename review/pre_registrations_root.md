@@ -6197,3 +6197,20 @@ et CARTEES : produits d'habitats (V423-V427) et periodes epinglees
 (V428) - le residuel O8 est permanent et la consigne est la
 limitation honnete du programme, pas un echec a cacher). GPU
 immotive (mpmath host ; <= 30 min).
+ADDENDA V428 (2026-11-11, consomme AVANT run) : l'ensemble
+genere par programme est l'ensemble de Kummer-Riemann complet du
+triangle (2,3,5) : 48 triplets ordonnes, 24 modulo l'echange a<->b
+(la fonction 2F1 est symetrique en a,b) ; leurs coordenees sont des
+SOIXANTIEMES (demi-sommes de trentiemes - le mot « trentiemes » du
+booking designait l'echelle, la generation complete donne /60 :
+correction consignee, ensemble CONSIGNE INTEGRAL dans data comme
+reserve) ; contrainte verifiee par construction : differences
+d'exposants Riemann P aux trois singularites = permutation exacte
+de (1/2,1/3,1/5) (les differences DEUX A DEUX des (a,b,c) ne
+peuvent PAS toutes trois etre (1/2,1/3,1/5) - 1/2+-1/3+-1/5
+jamais entier - la structure correcte est celle de Riemann P,
+consignee ici). Valeurs : 24 x 62 = 1488 (budget <= 30 min confirme
+par chrono probe : ~6 s d'hyp2f1 dps50). Garde de branche : points
+z reels > 1 (coupe) : AUCUN des 62 z n'est sur [1,infinity) (les
+seuls z reels sont les 4 faces Y=0, |z| = phi/sqrt(phi+2) < 1) -
+verifie par le programme, consigne.
