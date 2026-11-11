@@ -6290,3 +6290,18 @@ deformees par ces directions sera BOOK avant tout run).
 Chances : aucune loterie - theoreme structurel, pas de scan.
 GPU consigne immotive (matrices <= 13x13 paires exactes ; F_9 <=
 2197x169). Chrono attendu <= minutes.
+ADDENDA V429 (2026-11-11, consomme AVANT re-run - le premier run
+a CRACHE sur la garde S3 seulement, apres T0 5/5 et le juge S1) :
+le booking affirmait que les denominateurs des constantes de
+structure sont inversibles mod 3 (« denoms 2 et 5 ») - FAUX : la
+table des 2197 constantes contient des denominateurs divisibles
+par 3 (les multiplicateurs 1/3 des fonctionnelles de trace). La
+garde de derivation est donc deplacee au premier prime BOOKE
+correct : p = 11 (5 == 4^2 mod 11 : le prime SPLIT, sqrt5 -> 4,
+reduction directe en F_11 ; et 11 ne divise AUCUN denominateur -
+verifie par programme avant reduction, sinon prime suivant 19).
+Le JUGE S1 etait deja TOMBE AVANT le crash, exact : det B =
+(4645748888655888384000000, 2077601987473440768000000) != 0 =>
+SEMI-SIMPLE (branch GOLDEN-RIGID) ; centre dim 7 exacte ; T0
+5/5 + T0x etoile-conforme. La garde S3 ne change pas le verdict,
+elle verification le plumbming lineaire (Whitehead II).
