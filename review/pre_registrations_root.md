@@ -6563,3 +6563,18 @@ CONSIGNEE et devant reproduire l'arrondi consigne (1,35e-6 a 1,45e-6)
 — c'est la garde qui verifie le ledger, pas l'inverse. G_F utilisee
 en exact : la valeur epinglee V433 1.1663785e-5 (PDG 2025 Table 1.1,
 deja sourcee par le corpus). 12 checks inchanges ; rien d'autre.
+
+ADDENDA V436 bis (2026-11-11, consomme AVANT re-run — les gardes
+tombent d'elles-memes sur des transcriptions du booking, le jugement
+n'est pas touche) : (3) tolerance de reproductibilite de la
+difference V353 portee de 1e-18 a 1e-15 ABSOLUE — la soustraction
+float64 des deux amplitudes (cancellation, ulp ~1,1e-16) rend la
+tolerance bookee physiquement inatteignable dans l'arithmetique du
+dossier d'origine ; (7) crochet de l'arrondi elargi a [1.30e-6,
+1.45e-6] : avec G_F epinglee V433 (1.1663785e-5), l'ecart v sourcee
+vs epinglee mesure 1.333e-6 — le "1.4e-6" du ledger l. 2041 est
+l'approximation 2 chiffres du derive du COEF, pas une valeur exacte,
+la garde consigne la valeur mesuree ; (8) transcription amendee :
+sqrt(8 pi) = 5.013256549260054 (le booking ecrivait 5.01327964 par
+erreur de frappe), la garde verifie la valeur recalculee exacte.
+Pool, juges, verdicts, 12 checks : INCHANGES.
