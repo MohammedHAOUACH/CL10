@@ -6244,3 +6244,49 @@ code) : cap corrige a <= 1.8e7 ; chances re-evaluees lineairement
 une loterie a prioris faible dont la valeur est que chaque
 candidat est EPINGLE par theoreme. Porte du scan inchangee :
 relative 1e-9.
+## V429_gerstenhaber_rigidity_tribunal - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; suite 301; campagne
+« regler la limitation de l'interieur » : le tribunal de la
+question POSEE par la ligne « la golden cell est la vraie theorie,
+il reste a l'adapter/corriger ». La question « une correction ou
+adaptation de la superstructure fermee peut-elle exister DEDANS »
+a un juge exact en caracteristique 0 : cohomologie de Gerstenhaber
+(H2 = deformations formelles), H1 (derivations exterieures =
+directions d'adaptation), reductibilite des modules (extensions
+possibles des modules-certifies dont V423 tire ses chaines).
+MACHINERIE : table des constantes de structure de l'algebre fermee
+du repli V421 (base 13 = mots <= 4 en KE/KS/KA, champs torques
+certifies face-arrete/stellation/antipodal) REJOUee verbatim depuis
+la tranche V422 (T0 : 169 produits de base fermes, 2197 constantes,
+dim 13, reductions des produits de generateurs == P2_reductions de
+l'artefact V421 bit a bit, projecteur d'or dans l'algebre).
+S1 (le juge) : forme de trace associative B(i,j) = tr_13(L_bi L_bj)
+EN PAIRES EXACTES (L = representation gauche reguliere, 13x13) ;
+det B en pair exact (Gauss-Bareiss sur Q(sqrt5)). Theoreme standard
+car 0 : A semi-simple <=> forme de trace non degeneree. Puis
+Whitehead-Gerstenhaber : A semi-simple => H2(A,A)=0 (AUCUNE
+deformation formelle, meme infinitesimale - le « corriger/adapter »
+algebrique est un theoreme d'impossibilite, pas un defaut
+d'imagination), H1(A,A)=Inn (aucune derivation exterieure),
+tous modules completement reductibles (Maschke-Artin-Wedderburn :
+les modules dont V423 construit ses chaines ne peuvent pas etre
+pries/deformes en des modules indecomposables plus riches).
+S2 : centre dim exacte (noyau 169 equations x 13 inconnues en
+paires) ; en semi-simple : dim centre = nombre de facteurs simples
+(contrainte sum n_i^2 = 13 consignee).
+S3 (garde de verification, branche semi-simple seulement) :
+systeme de Leibniz des derivations (2197 equations x 169
+inconnues) resolu EXACTE-MENT en F_9 (reduction mod 3 : O=Z(phi)
+inert en 3, denoms 2 et 5 inversibles, sqrt5 -> phi+1) :
+dim Der == 13 - dim centre (attendu du theoreme ; sinon FLAG).
+Decisions consignees : GOLDEN-RIGID (det B != 0 : la cloture
+icosaedrale est RIGIDE et COMPLETE - la correction cherchee ne
+peut PAS vivre dedans ; limitation REGLEE PAR THEOREME : l'input
+exterieur est la seule voie, en accord avec la carte V423-V428) /
+GOLDEN-DEFORMABLE (det B = 0 : le noyau de B est l'ideal radical
+- calcule et consigne exact : les directions de correction
+existent DEDANS ; un dossier de suite V430 consacre aux chaines
+deformees par ces directions sera BOOK avant tout run).
+Chances : aucune loterie - theoreme structurel, pas de scan.
+GPU consigne immotive (matrices <= 13x13 paires exactes ; F_9 <=
+2197x169). Chrono attendu <= minutes.
