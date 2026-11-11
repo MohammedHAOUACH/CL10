@@ -5618,3 +5618,25 @@ at 1e-60 relative, Newton sums exact, determinants exact pairs). The
 naming classes C2/C3 and the decision words are UNCHANGED; PENTGAP-
 EXACT is struck from the decision list and PENTGAP-NEAR-GOLDEN
 consignation added under any non-BROKEN verdict.
+
+NOTE V417 (rectification post-run, 2026-11-11, run officiel couru):
+la premise factuelle de l'AVENANT est RETIREe. La sonde "symbolique
+exacte" preliminaire utilisait une MULTIPLICATION DE PAIRES FAUSSE
+(terme x0*y0 absent: (a,b)*(c,d) calculait (a + 5bd, ad+bc)) - la
+paire citee (0, -140324764694372953691/34359738368) est SANS VALEUR.
+Machine exacte corrigee (run officiel): T0-iii VERT - moments exacts
+tr K = (0,0) et tr K^2 = (180,0) en paires, comme consigne; le
+charpoly exact en p(3 - sqrt5)/2 forme negative = (0,0) - ZERO EXACT
+en Q(sqrt5), MULTIPLICITE EXACTE 3 (deflation par division
+synthetique exacte, facteur deflate non nul a la racine); float64
+eigvalsh voit 3 valeurs propres a 1e-9 (ecarts <= 6.2e-16 - bruit
+flottant autour d'une racine triple EXACTE; le "6.2e-14" de la
+sonde etait la contamination float64 des moments). La classe bookee
+PENTGAP-EXACT est RESTAUREe comme fait consigne: le gap de la cellule
+fermee est EXACTEMENT -(3 - sqrt5)/2 = -1/phi^2, racine triple du
+charpoly exact; la consignation NEAR-GOLDEN de l'avenant est
+remplacee. C1 anchors, C2 (364 tests, zero hit), C3 (trois boites
+zero) tous verts; verdict BETA-NO-SPECTRAL-HIT (pass TRUE) -
+quatrieme absence certifiee independante; feuilles exactes consignees
+(det K, tr K^-1 = (-24740/1653, 10204/8265), sum 1/lambda^2, phase
+de saut 0 exact); papier inchange.
