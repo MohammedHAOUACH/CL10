@@ -1,0 +1,43 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V432_verlinde_pinned_census/../../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V432_verlinde_pinned_census/../../../../.venv
+[    0.0s] OK  FIELD-irr: t = 2cos(pi/12) satisfies x^4 - 4x^2 + 1 = 0 EXACTLY and the polynomial is irreducible over Q (no rational root, no quadratic factorization - field arithmetic with exact inverses is valid)
+[    0.0s] OK  FIELD-pin: exact pins s3 = t^2 - 2 with s3^2 = 3, s2 = t^3 - 3t with s2^2 = 2, c30 = s3/2, and the booked assert (s2*s3/6)^2 = 1/6 for sqrt(1/6) - ADDENDA (iii): /12 fails the booked assert, /6 passes it
+[    0.0s] OK  TRIG-table: the 13 exact cos(m pi/12) by Chebyshev and 25 exact sin(pi m/12) by period-24 reduction agree with mp.cos/mp.sin at 50 dps (deviation < 1e-45)
+[    0.0s] OK  T0-i: exact identity somme_j d_j^2 = 6/sin^2(pi/12) (11 primaries; D = 6 + 2*sqrt3 is an exact square root of D^2 in the field)
+[    0.5s] OK  EXT-Q5: d_1 = 2cos(pi/12) is EXACTLY t and is NOT a pair a + b*sqrt5 (pslq at 80 dps, maxcoeff 1e8: no relation; closest bounded pair off by > 1e-8) - the pinned input lives STRICTLY OUTSIDE the Q(sqrt5) closure of V421/V430
+[    2.4s] OK  T0-ii: the fusion matrices from VERLINDE (N_a)_{bc} = sum_x S_ax S_bx S_cx / S_0x (addendum (ii)) on the EXACT S equal EXACTLY the path adjacency (a = 1) and N_a = U_a(N_1/2) for ALL 11 a; truncation U_11(N_1/2) = 0 EXACT - the Kac-Peterson theorem verifies itself in exact
+[    2.4s] OK  T0-iii: S symmetric, S^2 = I EXACT in the field (C = conjugaison = identity for SU(2), addendum (i)), S S^dag = I at dps60 (dev 7.77877e-61)
+[    2.4s] OK  T0-targets: the five OPEN targets read verbatim from the V419 artifact (['clock_twin_0.1999980', 'mu_req', 'observed_coefficient', 'sum_factor_2.31_exact', 'target_insertion_0.96388'])
+[    7.0s] OK  CENSUS-expr: 51 pinned values (pool + conjugees t->-t), 5380 distinct exact expressions within booked bound (<= 1200000)
+[    7.5s] OK  CENSUS-scan: 53800 tests executed (booked bound 2 x 10^6), 0 hits at 1e-9
+[    7.5s] census: 53800 tests, 0 hits; closest rel gap 1.0e-5
+[    7.5s] OK  FD-i: exact direction classes 60 edge / 60 star / 12 antipodal ordered pairs, dots in {+1/sqrt5, -1/sqrt5, -1}
+[    7.5s] OK  FD-ii: edge class == certified pentengine edges30 pair-for-pair (unordered)
+[   38.5s] OK  T0-basis: closure replayed from zero - dim 13 == V421, the 6 generator reductions pair-by-pair vs the V421 JSON artifact
+[   38.5s] clock pi/4+1e-8: Bq replayed, rho(B) = 1.00000000000000, dev from 1 3.11e-15
+[   38.5s] clock pi/4: Bq replayed, rho(B) = 1.00000000000001, dev from 1 5.77e-15
+[   38.5s] clock 1/5: Bq replayed, rho(B) = 1.00000000000000, dev from 1 4.88e-15
+[   38.5s] OK  T0-clocks: the 3 booked V407 clocks replayed through V407m.Bq (8x8), rhos consigned, all |rho-1| <= 1e-9
+[   38.5s] basis field I: rho(M) = 1.00000000000000
+[   38.5s] basis field KE: rho(M) = 4.19389558785644
+[   38.5s] basis field KS: rho(M) = 4.94630020020800
+[   38.6s] basis field KA: rho(M) = 1.00000000000000
+[   38.6s] basis field KE*KE: rho(M) = 25.44133022449832
+[   38.6s] basis field KE*KS: rho(M) = 16.58167275627583
+[   38.6s] basis field KE*KA: rho(M) = 23.02909345233312
+[   38.6s] basis field KS*KE: rho(M) = 88.01315561749645
+[   38.6s] basis field KS*KS: rho(M) = 29.99999999999997
+[   38.6s] basis field KS*KA: rho(M) = 17.97319075568040
+[   38.6s] basis field KE*KE*KE: rho(M) = 25.69499112647926
+[   38.6s] basis field KE*KE*KS: rho(M) = 3.58712375903644
+[   38.6s] basis field KE*KE*KA: rho(M) = 11.70820393249937
+[   38.6s] OK  T0-basis-2: the 13 certified basis fields of the closure are the OPERANDS Mhat, all rho(M) consigned and nonzero
+[   38.6s] OK  T0-kappa: the 6 booked lambda_1^(a) >= 0 (a = 0..5, addendum (iv)) are the EXACT field values 2cos(m pi/12), m = 1..6, from the same Chebyshev table the Verlinde guard verified - AUCUN cadran
+[  155.3s] grid clock pi/4+1e-8 done (78 chains so far, 155s)
+[  339.0s] grid clock pi/4 done (156 chains so far, 339s)
+[  524.3s] grid clock 1/5 done (234 chains so far, 524s)
+[  526.4s] mp ext pi/4|I|k=0: F10_mp = 0.97572797846917 (float dev 3.5401e-14)
+[  528.8s] mp ext pi/4+1e-8|I|k=0: F10_mp = 0.97573051998158 (float dev 2.9398e-14)
+[  531.1s] mp ext 1/5|I|k=0: F10_mp = 0.90166991260537 (float dev 1.9252e-14)
+[  531.1s] OK  VERDICT: VERLINDE-CENSUS-MAP - the theorem-pinned constants (51 exact values + conjugees, 5380 distinct exact singles/pairs/triples, 53800 tests at 1e-9) and the pinned lambda >= 0 couplings fed through the certified non-factorized operator (234 chains x 48 rungs, grid mode n<=48, 3 exact mp50 candidate extensions at rung 10) read NO OPEN target: closest census rel gaps and closest d10 rel gaps consigned per cible (0 consigned landscape hits at other rungs, never claims)
+[  531.2s] VERLINDE-CENSUS-MAP
