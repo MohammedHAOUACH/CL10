@@ -1,0 +1,23 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V436_definitions_audit_tribunal/../../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V436_definitions_audit_tribunal/../../../../.venv
+[    0.0s] OK  T0-i: les 5 reads V394 relus bit-identiques au booking
+[    0.0s] OK  T0-ii: V405 REQ_runtime == REQ_booked == porte V394 et COEF_runtime == coef V394 (la porte est la MEME cible des deux dossiers)
+[    0.0s] OK  T0-iii: V353 published-pair relu (required == porte ; difference = branch - required a 1e-15 abs (ADDENDA bis : ulp float64 de la soustraction ~1e-16) ; valeur bookee 5.34392980128251e-4)
+[    0.0s] OK  T0-iv: config relue (v_electroweak_gev 246.22, m_planck_gev 1.22089e19, f_10_measured 0.019186)
+[    0.0s] OK  T0-v: COEF == (v/m_P)/(1/16pi)^10 reproduit sur le float64 runtime a <= 1e-15 relatif (dev 8.044e-16) - l'origine sourcee de la cible est confirmee sur les artefacts
+[    0.0s] OK  T0-vi: porte == (COEF/3)^(1/10) a <= 1e-16 (dev 4.47e-17) - la porte EST une reparametrisation de (v/m_P), consigne
+[    0.0s] OK  T0-vii (AMENDEE ADDENDA V436/bis): v sourcee (sqrt2 G_F)^-1/2 vs epinglee 246.22 : ecart 1.333e-6 <= 2e-6 et dans [1.30e-6, 1.45e-6] (reproduit l'arrondi consigne au ledger)
+[    0.0s] OK  T0-viii: m_P reduite = m_P/sqrt(8 pi) definie exacte, rapport 5.01325654926 (ADDENDA bis : transcription du booking 5.01327964 corrigee)
+[    0.9s] OK  T0-ix: u10pred.hierarchy() rejouee en lecture seule : coefficient predit == 3 F10^10 / loop^10 a 1e-12 ; ecart consigne vs COEF observe
+[    0.9s] OK  T0-x: les deux lectures certifiees (pi/4 ~2.7095 vs cinquieme 2.088106865906787) different de > 5e-4 - CONSIGNEE, la tension est interne aux horloges
+[    0.9s] OK  T0-pool: aucune constante exterieure au-dela des deux epinglees sourcee (v PDG via G_F 1.1663785e-5 ; m_P CODATA via G_N) ; pool des conventions = 4 facteurs nommes, AUCUN produit de conventions (un produit n'est pas une convention)
+[    0.9s] juge A_mP_reduite: COEF' = 10.41034863 (gap 0.7397) ; porte' = 1.132490068 (gap deficit 0.1426) ; HIT=False
+[    0.9s] juge A_inverse: COEF' = 0.414214611 (gap 5.516) ; porte' = 0.8203712195 (gap deficit 0.1695) ; HIT=False
+[    0.9s] juge B_v_sur_sqrt2: COEF' = 1.468352565 (gap 0.8381) ; porte' = 0.9310455081 (gap deficit 0.05882) ; HIT=False
+[    0.9s] juge B_inverse: COEF' = 2.936705129 (gap 0.0772) ; porte' = 0.9978698679 (gap deficit 0.008002) ; HIT=False
+[    0.9s] recart V428 2F1 (3817 + 1.73e7 tests): gap 9.91767e-5 -> bande ±1,1e-6 : False
+[    0.9s] recart V433 census (53800 tests): gap 0.000150162 -> bande ±1,1e-6 : False
+[    0.9s] recart V353 published-pair: gap 0.000534393 -> bande ±1,1e-6 : False
+[    0.9s] recart V435 legB (<= 4,5e6 tests bookes): gap 0.0122933 -> bande ±1,1e-6 : False
+[    0.9s] OK  VERDICT: TENSION-NON-DEFINITIONNELLE - aucune des 4 conventions nommees (2 orientations, 2 echelles) ne reproduit le rapport de tension (intervalle 1.29974316-1.305040372) a l'etage ±1,1e-6 ; le gap le plus proche est B_inverse a 0.00800205 du deficit certifie, 4 ordres hors bande ; recartographie etage 2 : AUCUNE des 4 gaps consignees n'entre dans la bande ; la tension est interne aux horloges certifiees ; branches DECLAREES sans etre ouvertes : new-algebra V394 / falsification enoncee
+[    0.9s] TENSION-NON-DEFINITIONNELLE

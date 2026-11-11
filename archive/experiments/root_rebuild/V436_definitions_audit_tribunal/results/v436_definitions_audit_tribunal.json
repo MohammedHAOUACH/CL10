@@ -1,0 +1,167 @@
+{
+ "id": "V436_definitions_audit_tribunal",
+ "tier": 1,
+ "status": "TENSION-NON-DEFINITIONNELLE",
+ "pass": true,
+ "data": {
+  "COEF_from_pins": "2.0765641111738336704",
+  "v_sourcee": {
+   "v_src": "246.219671903892",
+   "rel_vs_pin": "1.33253e-6",
+   "consigne": "l'ecart est l'arrondi 5 chiffres de v=246.22 (ledger l. 2041-2043 dit 1.4e-6, approximation 2 chiffres ; valeur mesuree ici avec G_F epinglee V433 : 1.333e-6)"
+  },
+  "mP_reduite": {
+   "rapport_sqrt8pi": "5.013256549262001",
+   "mP_red_GeV": "2.4353232036e+18"
+  },
+  "hierarchy_replay": {
+   "coefficient_predit": "2.087681340553431",
+   "recalcule_3F10pow10_over_loop10": "2.087681340553431",
+   "ecart_predit_vs_recalcule": "1.512e-16",
+   "ecart_predit_vs_COEF_obs": "0.00535367",
+   "consigne": "la voie F10 (horloge 1/5, 'clock the data reads') manque le coefficient observe de 0.005354 relatif : hors de la bande sourcee \u00b11,1e-6 - l'accord apparent de la 1/5 est a 0,55 %, pas a la precision du monde"
+  },
+  "tension_interne_horloges": {
+   "pi4_read": "2.7095 (5 chiffres consignes ; etalee 2.699-2.710)",
+   "cinquieme_read": "2.088106865906787",
+   "rel": "0.297587",
+   "consigne": "la tension est D'ABORD interne au corpus : deux lectures certifiees de la MEME structure different de 30 % - redefinir la DONNEE ne peut fermer un desaccord entre horloges certifiees"
+  },
+  "juges_conventions": {
+   "A_mP_reduite": {
+    "enonce": "m_P -> m_P/sqrt(8 pi) (COEF x sqrt(8 pi))",
+    "COEF_altere": "10.41034863030465",
+    "gap_vs_intervalle_lecture_rel": "0.739682",
+    "porte_aleteree": "1.132490067972152",
+    "gap_vs_deficit_certifie": "0.142622",
+    "hit_etage_source": false
+   },
+   "A_inverse": {
+    "enonce": "orientation inverse",
+    "COEF_altere": "0.4142146109557317",
+    "gap_vs_intervalle_lecture_rel": "5.51595",
+    "porte_aleteree": "0.8203712195315377",
+    "gap_vs_deficit_certifie": "0.169497",
+    "hit_etage_source": false
+   },
+   "B_v_sur_sqrt2": {
+    "enonce": "v -> v/sqrt(2) (COEF / sqrt(2))",
+    "COEF_altere": "1.468352564579634",
+    "gap_vs_intervalle_lecture_rel": "0.838114",
+    "porte_aleteree": "0.9310455080520968",
+    "gap_vs_deficit_certifie": "0.0588223",
+    "hit_etage_source": false
+   },
+   "B_inverse": {
+    "enonce": "orientation inverse",
+    "COEF_altere": "2.936705129159267",
+    "gap_vs_intervalle_lecture_rel": "0.0771971",
+    "porte_aleteree": "0.997869867943858",
+    "gap_vs_deficit_certifie": "0.00800205",
+    "hit_etage_source": false
+   }
+  },
+  "T_ratio_intervalle": [
+   "1.29974316",
+   "1.305040372"
+  ],
+  "recartographie_etage2": {
+   "bande_rel": "1.1e-6",
+   "scans": [
+    {
+     "scan": "V428 2F1 (3817 + 1.73e7 tests)",
+     "gap_porte_consigne": "9.9176729e-5",
+     "dans_bande_1e6": false,
+     "attendu_uniforme_2.2e-6_x_N": "38.1"
+    },
+    {
+     "scan": "V433 census (53800 tests)",
+     "gap_porte_consigne": "0.00015016191",
+     "dans_bande_1e6": false,
+     "attendu_uniforme_2.2e-6_x_N": "0.118"
+    },
+    {
+     "scan": "V353 published-pair",
+     "gap_porte_consigne": "0.00053439298",
+     "dans_bande_1e6": false,
+     "attendu_uniforme_2.2e-6_x_N": "2.2e-06"
+    },
+    {
+     "scan": "V435 legB (<= 4,5e6 tests bookes)",
+     "gap_porte_consigne": "0.01229327",
+     "dans_bande_1e6": false,
+     "attendu_uniforme_2.2e-6_x_N": "9.9"
+    }
+   ],
+   "aucune_candidature": true,
+   "consigne": "attendus-uniformes consignes POUR MEMOIRE : les pools sont bornes (mondes de constantes, pas balayage uniforme) - l'absence de candidature a l'etage sourcee n'y est pas un hasard, c'est une propriete des ensembles testes"
+  },
+  "branches_restees_declarees": [
+   "new-algebra au critere machine V394 (G1-G5) - jamais cartographiee par hypothese",
+   "falsification enoncee au papier : O8 +30,48 % (pi/4) et +0,55 % (cinquieme) hors bande sourcee \u00b11,1e-6"
+  ]
+ },
+ "checks": [
+  {
+   "name": "T0-i: les 5 reads V394 relus bit-identiques au booking",
+   "ok": true,
+   "detail": "{'coef': 2.076564111173832, 'coef_at_fifth_leaf': 2.088106865906787, 'deficit_certified_leaf': 0.9898678167368703, 'mu_leaf': 0.9737449189568225, 'required_deficit_both_contacts': 0.9638787569864106}"
+  },
+  {
+   "name": "T0-ii: V405 REQ_runtime == REQ_booked == porte V394 et COEF_runtime == coef V394 (la porte est la MEME cible des deux dossiers)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: V353 published-pair relu (required == porte ; difference = branch - required a 1e-15 abs (ADDENDA bis : ulp float64 de la soustraction ~1e-16) ; valeur bookee 5.34392980128251e-4)",
+   "ok": true,
+   "detail": "0.00053439298"
+  },
+  {
+   "name": "T0-iv: config relue (v_electroweak_gev 246.22, m_planck_gev 1.22089e19, f_10_measured 0.019186)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-v: COEF == (v/m_P)/(1/16pi)^10 reproduit sur le float64 runtime a <= 1e-15 relatif (dev 8.044e-16) - l'origine sourcee de la cible est confirmee sur les artefacts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-vi: porte == (COEF/3)^(1/10) a <= 1e-16 (dev 4.47e-17) - la porte EST une reparametrisation de (v/m_P), consigne",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-vii (AMENDEE ADDENDA V436/bis): v sourcee (sqrt2 G_F)^-1/2 vs epinglee 246.22 : ecart 1.333e-6 <= 2e-6 et dans [1.30e-6, 1.45e-6] (reproduit l'arrondi consigne au ledger)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-viii: m_P reduite = m_P/sqrt(8 pi) definie exacte, rapport 5.01325654926 (ADDENDA bis : transcription du booking 5.01327964 corrigee)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ix: u10pred.hierarchy() rejouee en lecture seule : coefficient predit == 3 F10^10 / loop^10 a 1e-12 ; ecart consigne vs COEF observe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-x: les deux lectures certifiees (pi/4 ~2.7095 vs cinquieme 2.088106865906787) different de > 5e-4 - CONSIGNEE, la tension est interne aux horloges",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-pool: aucune constante exterieure au-dela des deux epinglees sourcee (v PDG via G_F 1.1663785e-5 ; m_P CODATA via G_N) ; pool des conventions = 4 facteurs nommes, AUCUN produit de conventions (un produit n'est pas une convention)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: TENSION-NON-DEFINITIONNELLE - aucune des 4 conventions nommees (2 orientations, 2 echelles) ne reproduit le rapport de tension (intervalle 1.29974316-1.305040372) a l'etage \u00b11,1e-6 ; le gap le plus proche est B_inverse a 0.00800205 du deficit certifie, 4 ordres hors bande ; recartographie etage 2 : AUCUNE des 4 gaps consignees n'entre dans la bande ; la tension est interne aux horloges certifiees ; branches DECLAREES sans etre ouvertes : new-algebra V394 / falsification enoncee",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "property": "les conventions definitionnelles nommees du corpus (m_P reduite vs ordinaire ; v vs v/sqrt2, deux orientations) ne dissolvent pas a l'etage sourcee \u00b11,1e-6 la tension entre la lecture certifiee du coefficient par l'horloge fermee et le coefficient observe - la tension est d'abord INTERNES aux horloges certifiees du corpus"
+}
