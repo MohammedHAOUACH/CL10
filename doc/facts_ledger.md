@@ -3131,3 +3131,100 @@ un input nouveau nomme, pas un retouchage de la cloture. papier
 TOUCHE par ce pli : clause au paragraphe cellule doree (Section
 14). Le corpus est a 341 experiences (338 publication), 337 PASS
 + 4 rouges.
+
+**V430, seizieme compagnon (booking 2026-11-11 856f5708) — LA
+PREMIERE FORME BOOKEE D'INPUT EXTERIEUR : NOUVELLE ALGEBRE
+CERTIFIEE — CARTEE ET CLOSE.** Le pli V429 a force l'input
+exterieur ; la campagne bookee lui donne DEUX formes nommees.
+Premiere forme : la nouvelle algebre certifiee — l'algebre de
+groupe C[I_h] elle-meme, donnee PINNEE par la theorie des
+caracteres, exterieure a la cloture des champs torques V421 (qui
+ne peut rien deformer, Theoreme V429), jouant sur le module de
+face certifie (36). I_h rejoue de zero par fermeture EXACTE des 3
+generateurs de rotation : C5 autour de NRM[0] (machinerie
+Rodrigues V421 verbatim), C2 autour de MID[0] = somme des aretes
+du dodecaedre (classe d'aretes certifiee V421, garde paire par
+paire OK), C3 autour de VERT[0] = somme de trois normales de
+faces deux-a-deux adjacentes — les 20 triangles de ce type
+(30 adjacences recomptees, consignees) sont les sommets du
+dodecaedre et la rotation de 120 deg est la permutation cyclique
+des coordonnees en base standard (1,1,1), sans sqrt5. Fermeture
+BFS : 60 matrices paires DISTINCTES (garde : 180/400/480 plient
+exactement a 60), 60 lifts 36x36 distincts, defect
+d'homomorphisme 0.0 exact sur les generateurs ; classes de
+conjugaison par EGALITE EXACTE {1,12,12,15,20} ; C5/C5' distingues
+par les traces paires phi=(1/2,1/2) vs 1-phi=(1/2,-1/2)
+(convention V419) ; table des caracteres EPINGLEE (1,3,3',4,5),
+garde d'orthogonalite OK. Cinq idempotents centraux
+e_chi = (chi(1)/60) somme_g chi(cl(g)) rho(g) : e^2 = e EXACT x5
+(T0-iii) ; quatre sommes de classes kappa_C centrales exactes vs
+les 60 (0 defect sur 240 paires). 18 chaines bookees = 9 D
+(5 idempotents + 4 sommes de classes) x U dans {K, KE} certifies
+V421, X = D U^2, protocole V423 verbatim : mode PRIMARY sans
+loterie, content en paires exactes, DENOMINATEURS COMMUNS ENTIERS
+consignes, rungs 1..248 TOUS EXACTS par chaine ; normalisation
+rho(DU^2) = 1 par rayon spectral (propriete power_rho, PAS un
+cadran). Lecture bookee d10 = F_10 (convention V407/V423) :
+AUCUNE des 5 cibles OPEN V419 (chargeur V428 verbatim) lue a NEAR
+5e-4 sur 18 chaines x 248 rungs — gaps relatifs EXACTES consignees
+par cible : 108.3116777 (sum_factor, chaine e_1*K^2) /
+120.0304131 (observed) / 257.1039525 (mu_req) / 259.7458775
+(target_insertion) / 1255.649628 (clock_twin) ; chance bookee
+<= 1e-2 par cible. Decision CHARACTER-IDEM-LADDER-MAP (pass TRUE,
+11/11 ; 262.8 s) : la carte de l'input par idempotents caracteriels
+et sommes de classes est COMPLETE et CLOSEE — l'algebre du groupe
+de symetrie lui-meme, la plus canonique des « nouvelles algebres
+certifiees » nommables, ne lit pas la porte ; aucune escalation
+V432 declenchee (pas de NEAR sur la lecture bookee). GPU immotive
+(36x36 paires, tout en temps entier). papier TOUCHE par ce pli :
+clause V430 au paragraphe cellule doree (Section 14).
+
+**V431, dix-septieme compagnon (booking 2026-11-11 856f5708) — LA
+SECONDE FORME BOOKEE D'INPUT EXTERIEUR : NOUVEL OPERATEUR CERTIFIE
+NON FACTORISE — CARTE ET CLOSE.** Les theoremes de factorisation
+(V407 : le moteur B(q_c,g) est tensor sur liaison(8) x interne(32)
+; V418/V424 : les extensions par le 32 et par les formes de face
+factorisent) coupent les PRODUITS tensoriels des habitats ; la
+seule direction restante de l'espace des produits est la SOMME
+couplee — operateur NON factorise sur liaison(8) x face(36) = 288.
+Operateur booke : X = Bhat (x) I36 + kappa . I8 (x) Mhat, Bhat =
+B(q_c) certifie V407 rejoue aux 3 horloges bookees {pi/4+1e-8,
+pi/4, 1/5} (V407m.Bq, rhos consignets, ecarts a 1 :
+3.11e-15/5.77e-15/4.88e-15), Mhat = l'un des 13 champs certifies
+de la base V421/V429 (basis_mats rejoues 13/13, rhos consignets,
+exclusion des rho nuls), kappa dans le pool CERTIFIE de 7
+constantes canoniques en paires exactes {1, 1/2, 1/sqrt5, 1/phi,
+1/phi^2, 1/3, 1/6} — garde T0 : (1/sqrt5)^2 = 1/5 = dot certifie
+des faces non adjacentes, 1/phi x phi = 1, 1/3 = 1/6/2 — AUCUN
+cadran. Grille BORNEE 3 x 13 x 7 = 273 chaines ; F_n =
+normcell(X^2n)/normcell(X^n), normcell = content du lift par blocs
+36 (V424 recopie verbatim), float prescan n = 1..48 ; 3 candidates
+retenues par la regle bookee (F_10 dans (0.9, 1.001] : KS*KE
+kappa=1/6 x 3 horloges ; cap 12), extension EXACTE mpmath dps50
+par binomial COMMUTANT X^n = somme_j C(n,j) kappa^(n-j) A^j (x)
+M^(n-j), rungs <= 20 — ecart exact-vs-float au rung 10 consigne :
+2.8e-15 / 5.4e-15 / 9.8e-15. La garde exact-vs-float a fait son
+travail : elle a DENONCE en construction un binomial faux
+(A^(n-j) (x) M^j au lieu du terme commutant) — ecart 2.0 vs 1,
+corrige AVANT le run consigne, prescan float intact. Lecture bookee
+d10 = F_10 : AUCUNE cible OPEN lue a 5e-4 — gaps relatifs consignes
+par cible : 0.009854937 (sum_factor, chaine pi/4|KS|k=1/phi) /
+0.014712116 (target_insertion, pi/4+1e-8|KS*KE|k=1/6) /
+0.019425498 (mu_req) / 0.022028271 (observed) / 0.027126921
+(clock_twin). 4 releves landscape a d'AUTRES rungs CONSIGNES sans
+jamais claimer (plus proche : 4.9432118e-4 au rung 20 vs
+target_insertion, chaine pi/4+1e-8|KS*KA|k=1/phi) — le tribunal
+reserve n'est booke que sur la lecture d10 ; pas de NEAR sur d10,
+donc V432_ingredient_tribunal N'EST PAS declenche. Decision
+COUPLED-SUM-MAP (pass TRUE, 8/8 ; 924 s) : la derniere direction
+non factorisee de l'espace des produits d'habitats certifies est
+CARTEE — l'ingredient n'est PAS une somme couplee des habitats
+certifies. La campagne « input exterieur » a donc charte dans
+l'ordre ses DEUX formes bookees (V430 algebre nouvelle, V431
+operateur non factorise) : aucune ne lit la porte ; le residuel
+reste ce que le pli V429 a enonce — un input nouveau NOMME apporte
+par un travail qui n'existe pas encore, jamais regle. GPU immotive
+(288x288 float64 + 3 chaines mpmath dps50). papier TOUCHE par ce
+pli : clause V431 au paragraphe cellule doree (Section 14). Le
+corpus est a 343 experiences (340 publication), 339 PASS
++ 4 rouges.
