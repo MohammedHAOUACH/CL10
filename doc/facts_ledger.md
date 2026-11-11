@@ -2635,3 +2635,45 @@ fermee ne tourne pas). 7/7 checks verts ; 9,1 s ; machine hote
 (mpmath/Fraction), aucun GPU (pin maison).
 Le corpus est a 329 experiences (326 publication), 325 PASS +
 4 rouges ; papier inchange.
+
+**V418, quatrieme compagnon de la vingtieme vague (booking 2026-11-11)
+- LA CLASSE DES EXTENSIONS TENSORIELLES CERTIFIEES DE L'OPERATEUR DE
+CRAN EST CLOSE.**
+La definition consignee de V414 exigeait une EXTENSION du module hors
+des presentations certifiees dont l'operateur de cran porte a la fois
+le cinquieme (fermeture 1/5 realisee algebriquement) et une composante
+hors-Cartan non annulante. L'extension certifiee la plus proche du
+repository : la cellule icosaedrale FERMEE (V358/V417) tensorisee avec
+le module 32 (dimension 1152). Garde de factorisation mesuree sur les
+VRAIS operateurs 1152x1152 :
+ctrace_1152(((I (x) D32)(O (x) U))^n) = c32((D32 U)^n) mu_O(n) avec
+mu_O(n) = tr(O^n)/36 - ecart relatif 9,3e-16 sur les trois
+combinaisons bookees. Le levage de l'algebre de la racine sur le
+facteur cellule est TRIVIAL (V403 rejoue : Burnside 25, G2 zeta5 a
+1,6e-16 avant de juger).
+- TABLE EXACTE : les 120 elements de I_h re-gardes (census d'ordres
+{1, 31, 20, 24, 20, 24}, fermetures O^k = I EXACTES en paires
+Q(sqrt5), dets +-1 exacts, 1080 entrees certifiees) donnent mu_O(10)
+EXACTEMENT dans {0, 1}. Les 48 porteurs certifies du cinquieme (ordres
+5 et 10, formes block-diagonales ET permutations de faces) ont tous
+mu(10) = 1 EXACT : l'ecran rung-10 de toute extension tensorielle
+certifiee HERITE l'ecran certifie de la feuille 32 - manque
+5,3444e-04, au-dessus de la porte 5e-4. Les elements d'ordre 3/6
+annulent le contenu exactement (mu = 0). Multiplicateur golden
+mu_C5(1) = phi/3 consigne : la structure zeta5-periodique de la
+cellule est LA composante hors-Cartan non annulante - elle est
+reelle, exacte, et ne bouge PAS l'ecran au dixieme.
+- Famille hop enregistree : exp(i g K36) ne ferme pas le cinquieme -
+IMPOSSIBILITE exacte (spectre algebrique sans zero, V417 det K != 0 ;
+les multiples rationnels non nuls de 2 pi sont transcendants,
+Lindemann-Weierstrass) + temoin float.
+- CENSUS D'ABSENCE consigne : pentengine.step reproduit mot
+EXACTement tensoriel (0.0e+00, bit a bit) ; TOUS les constructeurs
+certifies de cell x 32 sont des mots de l'algebre {cellule} (x) {32}
+- AUCUNE donnee certifiee INTRIQUEE n'existe dans le repository.
+Habitat restant de la definition : une extension NON tensorielle pour
+laquelle il FAUT des donnees certifiees que nulle construction du
+repository ne produit - c'est la forme exacte et mesuree du mecanisme
+manquant apres la vague vingt. Decision : ICOMBO-EXT-VOID (pass TRUE).
+Le corpus est a 330 experiences (327 publication), 326 PASS
++ 4 rouges ; papier inchange.

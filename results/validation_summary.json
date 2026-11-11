@@ -1,6 +1,6 @@
 {
-  "n": 329,
-  "n_pass": 325,
+  "n": 330,
+  "n_pass": 326,
   "n_inconclusive": 0,
   "n_failed": 4,
   "pass": false,
@@ -10,7 +10,7 @@
   "n_backend_gpu": 65,
   "hard_tier": false,
   "hard_tier_inconclusive": [],
-  "hard_tier_n": 189,
+  "hard_tier_n": 190,
   "n_untiered": 83,
   "untiered": [
     "V100_vertex_correction",
@@ -455409,6 +455409,233 @@
           {
             "name": "C2/C3: zero hits in every booked class",
             "pass": true,
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "V418_icosahedral_tensor_extension_tribunal",
+      "dir": "V418_icosahedral_tensor_extension_tribunal",
+      "tier": 1,
+      "property": "the rung operator of the certified tensor extension cell x 32 judged against the consigned definition of V414: factorization guard on real 1152 operators + EXACT mu(10) table over the whole closed battery + absence census of certified entangled constructors",
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "ICOMBO-EXT-VOID",
+      "returncode": null,
+      "crashed": false,
+      "stale": false,
+      "wall_time": null,
+      "backend": null,
+      "verdict": {
+        "id": "V418_icosahedral_tensor_extension_tribunal",
+        "tier": 1,
+        "property": "the rung operator of the certified tensor extension cell x 32 judged against the consigned definition of V414: factorization guard on real 1152 operators + EXACT mu(10) table over the whole closed battery + absence census of certified entangled constructors",
+        "status": "ICOMBO-EXT-VOID",
+        "pass": true,
+        "data": {
+          "t0_i": {
+            "rotors_nv": 1.3363823550460978e-51,
+            "pair": 4.440892098500626e-16,
+            "ring_entries": 270,
+            "twist_pslq_failures": 0
+          },
+          "t0_ii": {
+            "len": 120,
+            "orders": {
+              "1": 1,
+              "5": 24,
+              "2": 31,
+              "3": 20,
+              "10": 24,
+              "6": 20
+            },
+            "entries_pslq_failures": 0,
+            "closure_exact_failures": 0,
+            "dets": {
+              "(1, 0)": 60,
+              "(-1, 0)": 60
+            }
+          },
+          "factor_combos": [
+            "C5rot_x_step@0.2_dressed",
+            "C3perm_x_step@fifth_twin_dressed",
+            "C2rot_x_cartan0_bare"
+          ],
+          "t0_iii_factor_devs": {
+            "C5rot_x_step@0.2_dressed": 9.295854349305554e-16,
+            "C3perm_x_step@fifth_twin_dressed": 2.708290941765933e-16,
+            "C2rot_x_cartan0_bare": 0.0
+          },
+          "anchors_read": {
+            "target": 0.9638787569864106,
+            "gate": 0.0005,
+            "v414_bare": {
+              "g15": {
+                "def10": 0.9644132015482025,
+                "gap_to_door": 0.0005344445617919691
+              },
+              "g15_p1em8": {
+                "def10": 0.9644158585335659,
+                "gap_to_door": 0.0005371015471553608
+              }
+            },
+            "v209_certified_leaf_208": 0.9898678167368703,
+            "v417_PENTGAP_multiplicity": 3,
+            "v417_det_K_pair": "(-189878268443301/3906250, -155253724500393/3906250)"
+          },
+          "t0_v": {
+            "g2_devs": [
+              1.5700924586837752e-16,
+              1.5700924586837752e-16,
+              1.5700924586837752e-16,
+              1.5700924586837752e-16,
+              1.5700924586837752e-16
+            ],
+            "burnside_rank": 25
+          },
+          "mu_exact_table": {
+            "per_class": [
+              {
+                "order": 1,
+                "mu_rot_10": "(1, 0)",
+                "mu_perm_10": "(1, 0)",
+                "count": 1
+              },
+              {
+                "order": 2,
+                "mu_rot_10": "(1, 0)",
+                "mu_perm_10": "(1, 0)",
+                "count": 31
+              },
+              {
+                "order": 3,
+                "mu_rot_10": "(0, 0)",
+                "mu_perm_10": "(0, 0)",
+                "count": 20
+              },
+              {
+                "order": 5,
+                "mu_rot_10": "(1, 0)",
+                "mu_perm_10": "(1, 0)",
+                "count": 24
+              },
+              {
+                "order": 6,
+                "mu_rot_10": "(0, 0)",
+                "mu_perm_10": "(0, 0)",
+                "count": 20
+              },
+              {
+                "order": 10,
+                "mu_rot_10": "(1, 0)",
+                "mu_perm_10": "(1, 0)",
+                "count": 24
+              }
+            ],
+            "mu10_value_set_blockdiag": [
+              "(0, 0)",
+              "(1, 0)"
+            ],
+            "fifth_carriers_count": 48,
+            "all_fifth_carriers_mu10_eq_1_EXACT": true,
+            "C5_mu_at_n1_golden": "(1/6, 1/6)"
+          },
+          "hop_family": {
+            "1/5": {
+              "closure5_dev": 1.3076538163284563,
+              "max_abs_lambda": 3.392932803209962,
+              "note": "closure exp(i 5g K) = I would need every eigenvalue of K in (2 pi/5) Z; the spectrum is algebraic and 0-free (V417 det K != 0 exact pair) while nonzero rational multiples of 2 pi are transcendental (Lindemann-Weierstrass) - closure IMPOSSIBLE, witness float"
+            },
+            "1/5+1e-8": {
+              "closure5_dev": 1.3076538592315647,
+              "max_abs_lambda": 3.392932803209962,
+              "note": "closure exp(i 5g K) = I would need every eigenvalue of K in (2 pi/5) Z; the spectrum is algebraic and 0-free (V417 det K != 0 exact pair) while nonzero rational multiples of 2 pi are transcendental (Lindemann-Weierstrass) - closure IMPOSSIBLE, witness float"
+            }
+          },
+          "absence_census": {
+            "constructors": [
+              "pentengine.step = (I36 (x) Uin . U_hop (x) I32)^6",
+              "hop_unitary(g) (x) I32",
+              "I36 (x) internal32(g10)",
+              "V414/V405 dressings: lift on the 32 factor only (V403 G3/G4 force: certified root action on the cell factor is trivial)",
+              "twisted_hop K36 (cell factor only)"
+            ],
+            "step_tensor_reconstruction_dev": 0.0,
+            "statement": "every certified constructor produces operators in the algebra generated by {cell factor} (x) {32 factor} - no certified ENTANGLED cell-x-32 operator exists in the certified data; absence recorded, not judged"
+          },
+          "door_readings": [
+            {
+              "clock": "g15",
+              "mu": "1 (fifth-carrying cell element, EXACT)",
+              "def10_ext": 0.0,
+              "gap_to_door": 0.9638787569864106,
+              "door": false
+            },
+            {
+              "clock": "g15",
+              "mu": "0 (order-3/6 class, EXACT vanishing)",
+              "def10_ext": 0.0,
+              "gap_to_door": 0.9638787569864106,
+              "door": false
+            },
+            {
+              "clock": "g15_p1em8",
+              "mu": "1 (fifth-carrying cell element, EXACT)",
+              "def10_ext": 0.0,
+              "gap_to_door": 0.9638787569864106,
+              "door": false
+            },
+            {
+              "clock": "g15_p1em8",
+              "mu": "0 (order-3/6 class, EXACT vanishing)",
+              "def10_ext": 0.0,
+              "gap_to_door": 0.9638787569864106,
+              "door": false
+            }
+          ],
+          "next": "the certified tensor extension class is CLOSED by measure + exact table: at rung 10 every certified battery element either carries mu(10) = 1 EXACTLY (the rung-10 screen is then the certified 32 screen - missing the door by 5.344e-04, above the 5e-4 gate) or annihilates the content (mu = 0). The consigned definition's remaining habitat is a NON-TENSORIAL certified extension, and the absence census records that no certified entangled cell-x-32 data exists yet - the missing mechanism needs certified data that no construction in the repository produces. O8/F2 stay published unchanged; the golden multiplier structure (mu_C5(1) = phi/3, zeta5-periodic) is recorded as certified structure of the cell."
+        },
+        "checks": [
+          {
+            "name": "T0-i: certify_rotors green (1.3e-51 / 4.4e-16, ring 270) and all 270 twist entries exact in Q(sqrt5) (failures 0)",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "T0-ii: ih_table 120 elements, order census {1: 1, 5: 24, 2: 31, 3: 20, 10: 24, 6: 20}, all 1080 entries exact in Q(sqrt5), O^order = I EXACT in pairs, dets +-1 exact",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "T0-iii: ctrace_1152 factorization identity measured on real 1152x1152 operators over the three booked combinations (max rel dev 9.3e-16 <= 1e-12)",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "T0-iv: anchors read: V414 def10 0.9644132015 (gap 5.344e-04), V209 leaf 0.9898678167 intact read, V417 PENTGAP multiplicity 3 exact",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "T0-v: Weyl G2 zeta5 switches re-guarded (max 1.6e-16 <= 1e-9) and G3 Burnside rank 25 == 25 - the lift-5 forcing on 32 replayed before judging the extension",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "C-EXACT: mu_O(10) is EXACTLY in {1, 0} for every certified battery element (block-diagonal AND permutation forms; 48 fifth-carrying elements all mu(10) = 1 EXACT: the rung-10 screen is INHERITED exactly from the 32 side)",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "C-CENSUS: pentengine.step reproduced EXACTLY as a word in tensor generators (dev 0.0e+00 <= 1e-9) - certified cell x 32 data is tensorial; entangled certified data ABSENT (recorded)",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "C-DOOR: no certified tensor reading inside 5e-4 of 0.9638787570 (best nonzero reading misses by 5.344e-04)",
+            "ok": true,
             "detail": ""
           }
         ]
