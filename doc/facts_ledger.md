@@ -2727,7 +2727,9 @@ taille 1.6e-120 (equivalent observe 1e-122 M_P^4). HABITAT EPAISE :
 polynomes entiers en 16pi et 1/pi (degres <= 6, hauteurs <= 20),
 rationnels bornes, dictionnaires de phases a puissances entieres ;
 classes habillees (V375 : ZERO contact) ; canal cellule doree (V419 :
-0 hit, insertion 3.6e-2 du plus proche).
+0 hit, insertion 3.6e-2 du plus proche) et DERIVATION combinatoire
+exacte de ce canal (V420 : 20805 valeurs distinctes de hauteur <= 3,
+0 hit, insertion a 7.4e-4 du plus proche).
 - O2 (masses des neutrinos). ETAT : junction construite (cubique,
 symetrique, democratique en kappa = 2w0, spectre {3M,0,0}) ; effondrement
 en seesaw demontre : m3(r) = S17/(1+r), fenetre r > 1.278 (largeur 1.72),
@@ -2779,7 +2781,8 @@ HABITAT EPAISE : forces de classe portees par la racine, canal
 gravitationnel (ne s'equilibre jamais), fenetre de melange cinetique
 Z' VIDEE (au-dessus du plafond DD a chaque m_Z') ; V419 ferme le canal
 des constantes exactes de la cellule (lambda_B reste le nombre nomme,
-sans ancre decimale certifiee a toucher).
+sans ancre decimale certifiee a toucher) ; V420 ferme aussi sa
+derivation combinatoire (mu_req manque 3.4e-4 au plus proche).
 - O8 (hierarchie). ETAT : feuille certifiee 0.9898678167368703 a la
 traverse 208 (V209/V406, chaine mp), regle de selection exacte, loi de
 composition tranchee ; cadran SANS NOM spectral (V417 quadruple
@@ -2793,7 +2796,12 @@ l'habitat. HABITAT EPAISE : protocoles d'echelle (V404 cinquieme
 division, V405 census non ecrase, V406 conventions declarees, V414/V415/
 V416 horloge-cinquieme et cran), naming exact (V417), extensions (V418),
 CONSTANTES (V419 : meilleur ratage du facteur de somme 2.0e-1, de
-l'insertion 3.6e-2 — aucun candidat a 1e-9).
+l'insertion 3.6e-2 — aucun candidat a 1e-9) et DERIVATION (V420 :
+aucune somme, produit ou rapport de 2 et 3 nombres certifies —
+20805 valeurs exactes — n'atteint 2.2992 a 1e-9 pres ; ratage 1.1e-3 ;
+le jumeau manque 2.0e-6 seulement du cinquieme exact 1/5, au niveau
+de coincidence de 208050 tests) ; la super-structure requise doit
+depasser toute expression de hauteur <= 3 sur la table.
 - O9 (secteur quantique). ETAT : automate causal unitaire, limite RG,
 S-matrice n-corps bornee ; a l'horloge racine les 12 canaux M sont
 exactement sans gap (64/128 niveaux epingles, identiques sur les 12
@@ -2815,6 +2823,34 @@ echelles vides la ou l'horloge est libre), nommage spectral exact
 (V417), constantes (V419).
 SOMME : AUCUNE des dix portes n'est sans residu NOMME et sans habitat
 enregistre ; le repository ne possede plus de canal de fourniture
-certifie non explore pour les nombres ouverts. La forme residuelle de
-V394 (la super-structure de facteur 2.31) reste LA question ouverte
-maitresse du canal O8.
+certifie non explore pour les nombres ouverts — ni nombres seuls
+(V419), ni expressions de hauteur <= 3 (V420). La forme residuelle de
+V394 (la super-structure de facteur 2.31, desormais bornee : plus
+riche que toute expression de hauteur <= 3 sur la table certifiee)
+reste LA question ouverte maitresse du canal O8.
+
+**V420, sixieme compagnon de la vingtieme vague (booking 2026-11-11) —
+LE CANAL DE DERIVATION COMBINATOIRE DE LA CELLULE DOREE EST EPAISE.**
+V419 avait balaye les NOMBRES seuls ; V420 juge la DERIVATION : une
+constante ouverte atteinte comme produit, rapport ou somme de nombres
+certifies. Formes et pools BOOKES avant run (pool 62 noms : feuilles
+V417, moments normalises, phi-set, sqrt5, multipliers tr(O^n)/3 des
+ordres {2,3,5} n=1..6, poids de face k/4 et normalises k/12,
+combinatoire dodecaedrique ; CORE 32 ; E1 a+-b, a*b, a/b ; E2
+(a*b)/c ; E3 (a+b)/c), arithmetique EXACTE en paires Q(sqrt5), dedup
+par valeur canonique. T0 rejoue a zero : les 7 feuilles V417
+reproduites paire par paire, le projecteur du mode d'or re-construit
+exact (mult 3, Pi^2 = Pi, tr = (3,0)), les 12 poids de face exactement
+(1/4, 0). MESURE : 20805 valeurs exactes DISTINCTES, 208050 tests
+(plafond booke 460000) a porte 1e-9 contre les cinq cibles OPEN lues
+des artefacts, chance bookee <= 1e-4 : ZERO hit. Meilleurs ratages
+CONSIGNES avec la provenance de l'expression : jumeau a 2.0e-6 du
+QUENTIEME exact (1/5) — coincidente au chargement de 208050 tests,
+pas approchee ; mu_req a 3.4e-4 ; insertion a 7.4e-4 ; facteur de
+somme a 1.1e-3 (plus proche phi2/(m4/36^2)) ; observed a 2.1e-3.
+Decision : GOLDEN-EXPR-NO-CONSTANT (pass TRUE). Ce qui fournit le
+facteur 2.31 doit desormais etre PLUS RICHE que toute expression de
+hauteur <= 3 sur la table certifiee — la forme residuelle de V394
+est serree d'un cran de plus. Le corpus est a 332 experiences
+(329 publication), 328 PASS + 4 rouges ; papier TOUCHE par ce pli —
+une phrase ajoutee au paragraphe cellule doree (Section 14).
