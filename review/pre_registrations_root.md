@@ -6021,3 +6021,69 @@ le croisement tensoriel, pass TRUE) / STEP-BROKEN (T0).
 Contingence : numpy host (bond 8x8 + cellule 36x36 float + mp paires
 ; GPU immotivé : 75 chaines de taille <= 36^3 x 400, secondes-minutes,
 consigne) ; chaines bond mp ~ trivial 8x8.
+## V425_triple_habitat_ladder - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; suite 301; residual TRUE -
+suite de la campagne « ingredient » : le ladder CERTIFIE 32 (feuille
+V209, objet certifie du papier) entre comme TROISIEME facteur dans
+le croisement certifie de V424 : F_n = bond(g) x ratio_cellule
+(forme) x ratio_cert32 (chaine certifiee a son horloge certifiee
+pi/4+1e-8 FIXE - le ladder certifie est un objet, pas un cadran).
+Factorisation exacte par le meme calcul que V424 (produit de trois
+facteurs tensoriels - garde T0 rejouee : kron complet vs produit
+aux traverses 1..3, 1e-10). GRILLE BORNEE : 3 horloges {pi/4+1e-8,
+pi/4, 1/5} x 25 formes canoniques V423 = 75 chaines ;fenetre de
+croisement (1e-9, LOOP] sur F (conventions V407/V209 lues) ;
+extension mp dps50 : bond 8x8 float->mp (convention V407) x paires
+exactes (cellule) x chaine certifiee mp (V407 chain_mp machinerie)
+pour tout combo au deficit float dans (0.9,1.001] + 3 gaps les plus
+proches. ANCRAGE T0 : (a) V191/V407/V209/V417/rho(A)=7 rejoues
+(gardes V424 verbatim) ; (b) facteur cert32 == feuille V209 a 208
+(0.9898678167369, 1e-9) ; (c) facteur bond seul == deficits V407
+a 0.0e+00 ; (d) produit des TROIS facteurs == chaine certifiee
+seule quand bond=I et cellule=identité (garde d'identite du
+produit). GATE : |deficit_mp - 0.9638787569864106| <= 5e-4.
+CHANCE CUMULEE BOOKEE : 75 tirages de plus ; chance de la campagne
+(75 ici + 75 V424 + 25 V423) <= 3e-1 consignee en honnete ; tout
+READ declenche la forteresse V424 (re-run dps80 + batterie
+physique + tribunal de non-coincidence) AVANT claim. Decisions:
+TRIPLE-READ-<clock>-<forme> / TRIPLE-MAP (les trois habitats croises
+ne lisent pas - carte de croisement COMPLETEE) / STEP-BROKEN (T0).
+Contingence : numpy host ; chaines deja calculees en V424 recalculees
+(pas de cache inter-dossiers - consignation) ; minutes.
+## V426_certified_constant_archaeology - BOOKING (2026-11-11, run
+following; tier 1; category theory_hunt; suite 301; residual TRUE -
+autre poignee de la campagne « ingredient » : la DONNEE certifiee
+existe-t-elle DEJA dans le corpus ? archéologie GLOBALLE inédite :
+tous les artefacts PASS des 337 dossiers (hors dossiers rouges),
+extraction de tout nombre float ou chaine-decimale dans "data" et
+textes de checks (provenance dossier+chemin conservee), regles de
+filtrage CONSIGNEES : |v| dans [1e-6,1e-6+? non : [1e-6, 1e8] ;
+entiers exclus ; famille d'exclusion CONSIGNEE = cibles et leurs
+dérivés directs (2.076564111173832, 0.9638787569864106,
+2.29918173075941548, 0.9737449189568225, 0.199998, COEF config,
+LOOP, 1/LOOP, leaf 0.9898678167368703, leurs produits/puissances
+évidents), tolerances/powers-of-ten/incrusters de comptes ; dedup
+par valeur exacte. CIBLES = les 5 decimales OPEN LUES de V419
+(verbatim ci-dessus). SCAN A TROIS NIVEAUX, plafonds BOOKES :
+(i) SIMPLES : tout v vs chaque cible a 1e-9 (opportunite ~ n x
+2e-9 par cible, borne ~1e-2 en densities) ; (ii) PAIRES produit
+et ratio sur le sous-ensemble TIER-A (nombres imprimes dans les
+phrases de checks = audités number_audit) de l'arc O8 (root_rebuild
++ scales_loopfactor + mu-supply + golden-cell V417-V425), CAP 10000
+valeurs -> <= 1e8 paires, fenetre 1e-9 relative, chance bookee
+<= 1e-2 ; (iii) TRIPLETS a*b/c sur la liste CORE des constantes de
+moteur (V209/V206/V309/V325/V335/V404/V405/V407/V417/V419-V425 :
+<= 600 valeurs) -> <= 2.2e8, chance <= 2e-2. Hit => dossier de
+suivi OBLIGATOIRE (tribunal de non-coincidence : re-derivation
+independante de la valeur + canal physique nomme AVANT tout claim),
+consigne dans le JSON. Decisions: ARCHAEO-HIT-<cible> (suivi du
+tribunal ouvert - AUCUN claim possible seul) / ARCHAEO-NO-RELATION
+(consignation FORTERESSE : la donnee certifiee du corpus, seulee,
+par paires et triplets bornes, ne lit pas les cinq cibles - la
+poignee « donnee intriquee » exige de la DONNEE NOUVELLE, la seule
+poignee restante est la famille epinglee par theoreme ou un input
+exterieur au corpus - consigne OPEN, jamais reglee). GPU immotive
+(tris + bisect numpy, secondes-minutes). Contingence consignee :
+chaines de decimales mp (mpmath nstr) parsees en mpmath pour la
+precision ; floats64 bornes a 15 chiffres - consignation de la
+limite.
