@@ -6510,3 +6510,33 @@ Protocole (LEGENDE i-vi verbatim V419/V420 ; seuil hit = 1e-9 relatif ; chance c
   Verdicts bookes : THRESH-GALOIS-READ-<cible> (hit <= 1e-9, tribunal reserve) ; THRESH-GALOIS-NEAR-<cible> (NEAR 5e-4 leg A) ; sinon THRESH-GALOIS-MAP. Propriete : la moyenne certifiee C5/C5' du contenu et le seuil spectral de Galois ne lisent pas la porte rung-10.
   T0-pool relou : AUCUNE constante exterieure (ni theoreme ni labo) — 100 % paires exactes du corpus.
   GPU : optionnel, CL10_V435_GPU=1 + CUDA_VISIBLE_DEVICES=1 (le choisisseur corpus s'efface devant CUDA_VISIBLE_DEVICES, cl10/engine.py l. 69) ; fallback numpy consigne "GPU immotive".
+
+ADDENDA V435 (2026-11-11, consomme AVANT run — regle du corpus : le
+booking precede l'execution ; l'enonce est tranche PAR LA GARDE
+ELLE-MEME) : « T0-theta1-distinct : chaine pi/4|I|k=0 avec theta=1
+differe du d10 stocke de > 1e-6 » est MATHEMATIQUEMENT IMPOSSIBLE sur
+cette chaine, et la garde le prouve elle-meme (dev = 0.00e+00 exact
+aux deux theta) : pour un ladder pur kappa=0, X = Bhat (x) I36, donc
+X^n = Bhat^n (x) I36 ; chaque bloc 3x3 face de normcell est scalaire
+et le fonctionnel de contenu factorise : normcell(X^n) =
+12 (somme_k |tr Rtilde^k|) x somme_{a,b} |(Bhat^n)[a][b]| — le
+facteur de lecture theta s'ANNULE dans le rapport F_10. Pire : meme
+pour theta=1 (sigma complet) la multiset des valeurs absolues des
+traces des puissances de rotation, {3, phi, phi, -1/phi, -1/phi},
+est invariante par sigma (sigma(phi) = -1/phi permute les groupes
+k={1,4} et k={2,3}) : le d10 des ladders purs est doublement
+aveugle au melange. CONSEQUENCES consignees : (i) les 39 chaines
+kappa=0 lues par la jambe B sont inchangees par le blend (la jambe B
+multiplie des scalaires, hors lecture — conforme au booking) ;
+(ii) les chaines de grille de base I sont aveugles a la lecture
+(operateur factorise) mais actives par le couplage kappa=theta.
+GARDE AMENDEE (l'enonce — prouver que le melange change reellement
+la lecture — devient atteignable sur une chaine NON factorisee) :
+T0-theta1-distinct rejoue la chaine de grille pi/4|KE|k=1/2 (X =
+Bhat (x) I36 + (1/2) I8 (x) KhatE, non factorisee) avec le blend
+theta=0 et le blend theta=1 : exiger |d10(theta=0) - d10(theta=1)| >
+1e-6, les deux valeurs consignees. T0-theta0-control (pi/4|I|k=0,
+theta=0 vs d10 stocke V432 a 1e-9) reste BOOKE VERBATIM — il passe
+(dev 0.00e+00, l'annelement exact de C dans le rapport confirme le
+theoreme d'aveuglement). Nombre de checks : 12 INCHANGES. Portes,
+NEAR, readouts, grilles, pools : INCHANGES.
