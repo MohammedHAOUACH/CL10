@@ -6141,3 +6141,12 @@ TRIBUNAL-LIVE-<n> (UNKNOWN survivants - chacun recoit une
 contre-derivation complete de son protocole d'origine dps80,
 consignee comme obligation - la chasse est REOUVERTE sur eux).
 Contingence : mpmath dps80 sur chaines enregistrees ; secondes.
+
+ERRATUM V427 (meme jour, consomme avant le run consigne): le booking
+effectif de V427 est 207371a0, qui PRECEDE l'execution - le run
+lance est donc un run reglementaire, PAS un draft; la clause « draft
+de mise au point » du second booking (3a7b4440) est nulle et non
+avenue (ecrite sans verification de l'ordre). Le re-run apres
+3a7b4440 garde neanmoins valeur de run consigne (re-execution
+deterministe du protocole identique) - consignation redondante, pas
+une entorse.
