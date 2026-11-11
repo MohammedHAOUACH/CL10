@@ -6087,3 +6087,31 @@ exterieur au corpus - consigne OPEN, jamais reglee). GPU immotive
 chaines de decimales mp (mpmath nstr) parsees en mpmath pour la
 precision ; floats64 bornes a 15 chiffres - consignation de la
 limite.
+## V427_non_coincidence_tribunal - BOOKING (2026-11-11, run
+following; tier 1; category theory_hunt; suite 301; tribunal OBLIGATOIRE
+reserve par le BOOKING V426 (ARCHEO-HIT declenche) ; lit chaque hit
+V426 (24 singles + 5 paires, provenance conservee) dps80 :
+CLASSES CONSIGNEES : FAMILY-COPY (v coincide a 1e-8 avec un membre
+de la famille-cible, ou avec TRONQUE de membre - la liste
+d'exclusion V421-V426 ne couvrait ni les troncs ni les copies
+dps-different a 1e-11 ; consigne d'honnetete : le taux brut de hits
+depasse la borne naive a cause de ces copies - la borne ne vaut que
+hors famille, consigne) ; GRID-RESIDUAL (v issu d'un protocole qui
+SCANNAIT contre la cible - dossier V315/V355 : pres de la cible par
+construction de la grille, pas une relation) ; TAUTOLOGY (produit
+ou rapport dont un facteur est le cofacteur enregistre de l'autre :
+a x (t/a) = t - re-derive dps80 : |a - t/b| <= 1e-9 pour membres
+familiaux t, b) ; PUBLISHED-DECOMPOSITION (COEF = coef_at_fifth x
+correcteur V310 - relation DEJA PUBLIEE du corpus, pas une
+decouverte) ; UNKNOWN sinon - seul un UNKNOWN relance la chasse a
+l'ingredient. FAMILLE = cible V419, mu_req, COEF config, LOOP,
+feuille V209 lue, def10 V414/V392, coef_at_fifth, correcteur V310,
+jumeau 0.199998, leurs produits/rapports/puissances p<=3 et leurs
+TRONCS (>= 6 chiffres). Decision: TRIBUNAL-ALL-FAMILY (0 UNKNOWN :
+l'ARCHAE-HIT est refute comme ingredient - le canal DONNEE du corpus
+est epuise modulo la famille des cibles elles-memes ; la forteresse
+V426 est CONFIRMEE et DURCIE) / TRIBUNAL-LIVE-<n> (des UNKNOWN
+survivent - chacun recoit une contre-derivation complete de son
+protocole d'origine dps80, consignee ici comme obligation).
+Contingence : re-derivations mpmath dps80 sur les chaines de
+caracteres enregistrees ; secondes.
