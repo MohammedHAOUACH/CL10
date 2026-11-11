@@ -1,0 +1,315 @@
+{
+ "id": "V426_certified_constant_archaeology",
+ "tier": 1,
+ "property": "global archaeology of every certified decimal in every PASS dossier of the corpus vs the five OPEN targets at 1e-9, singles/pairs/triples with booked caps and chances - does the intricated certified data already exist?",
+ "status": "ARCHAEO-HIT",
+ "pass": true,
+ "data": {
+  "targets": {
+   "observed_coefficient": "2.076564111173832",
+   "target_insertion_0.96388": "0.9638787569864106",
+   "sum_factor_2.31_exact": "2.29918173075941548",
+   "mu_req": "0.9737449189568225",
+   "clock_twin_0.1999980": "0.199998"
+  },
+  "n_pass_dossiers": 334,
+  "n_distinct_values": 63243,
+  "n_o8_tierA": 632,
+  "pair_cap_used": 10000,
+  "core_used": 37,
+  "n_hits_singles": 24,
+  "hits_singles": [
+   {
+    "target": "observed_coefficient",
+    "value": "2.076564111159551",
+    "rel_dev": "6.87723e-12",
+    "tier": "B",
+    "dossier": "V315_closure_quantizer_census",
+    "path": "data/clock_leg/pi*5/8/residual",
+    "n_occ": 1
+   },
+   {
+    "target": "observed_coefficient",
+    "value": "2.0765641111687603",
+    "rel_dev": "2.44235e-12",
+    "tier": "B",
+    "dossier": "V315_closure_quantizer_census",
+    "path": "data/clock_leg/pi*8/9/residual",
+    "n_occ": 1
+   },
+   {
+    "target": "observed_coefficient",
+    "value": "2.0765641112",
+    "rel_dev": "1.26016e-11",
+    "tier": "A",
+    "dossier": "V355_elect_one_dial",
+    "path": "checks",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569791762",
+    "rel_dev": "7.50551e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-32-e4-w1-2/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569798789",
+    "rel_dev": "6.77647e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-32-e4-w2-3/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569804365",
+    "rel_dev": "6.19798e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-12-e4-w1-3/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569837548",
+    "rel_dev": "2.75533e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-32-e4-w1-1/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569842487",
+    "rel_dev": "2.24292e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-32-e4-w2-1/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569842955",
+    "rel_dev": "2.19436e-12",
+    "tier": "B",
+    "dossier": "V411_planes_full_two_contact_tribunal",
+    "path": "data/members/plane-24/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569845422",
+    "rel_dev": "1.93842e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-32-e4-w3-2/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569848449",
+    "rel_dev": "1.62437e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-12-e4-w3-2/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569853859",
+    "rel_dev": "1.0631e-12",
+    "tier": "B",
+    "dossier": "V411_planes_full_two_contact_tribunal",
+    "path": "data/members/plane-20/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569875586",
+    "rel_dev": "1.19102e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-12-e4-w1-1/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569878638",
+    "rel_dev": "1.50766e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-32-e4-w3-1/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569881307",
+    "rel_dev": "1.78456e-12",
+    "tier": "B",
+    "dossier": "V411_planes_full_two_contact_tribunal",
+    "path": "data/members/plane-39/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569887902",
+    "rel_dev": "2.46878e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/guard-single-e+4/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569887906",
+    "rel_dev": "2.46919e-12",
+    "tier": "B",
+    "dossier": "V392_two_contact_exact_ladder",
+    "path": "data/members/J_Ae-e+4/deficit_rung10",
+    "n_occ": 2
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569894306",
+    "rel_dev": "3.13317e-12",
+    "tier": "B",
+    "dossier": "V392_two_contact_exact_ladder",
+    "path": "data/members/step-pi4/deficit_rung10",
+    "n_occ": 2
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569905635",
+    "rel_dev": "4.30853e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-32-e4-w1-3/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569914037",
+    "rel_dev": "5.18022e-12",
+    "tier": "B",
+    "dossier": "V392_two_contact_exact_ladder",
+    "path": "data/members/I-identity/deficit_rung10",
+    "n_occ": 2
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.9638787569934356",
+    "rel_dev": "7.28826e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-12-e4-w1-2/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.963878756994773",
+    "rel_dev": "8.67578e-12",
+    "tier": "B",
+    "dossier": "V395_two_channel_exact_combinations",
+    "path": "data/combinations/comb-e-12-e4-w2-3/deficit_rung10",
+    "n_occ": 1
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "value": "0.963878757",
+    "rel_dev": "1.40987e-11",
+    "tier": "A",
+    "dossier": "V353_inverse_external_sector",
+    "path": "checks",
+    "n_occ": 3
+   },
+   {
+    "target": "mu_req",
+    "value": "0.973744919",
+    "rel_dev": "4.43417e-11",
+    "tier": "B",
+    "dossier": "V409_two_dial_closed_pair_ladder",
+    "path": "data/supplies_gate",
+    "n_occ": 1
+   }
+  ],
+  "n_hits_pairs": 5,
+  "hits_pairs": [
+   {
+    "target": "observed_coefficient",
+    "op": "product",
+    "a": "0.994472144",
+    "a_dossier": "V310_coefficient_expression_census",
+    "a_path": "checks",
+    "b": "2.0881068659",
+    "b_dossier": "V406_declared_convention_tribunal",
+    "b_path": "checks"
+   },
+   {
+    "target": "observed_coefficient",
+    "op": "product",
+    "a": "0.994472144",
+    "a_dossier": "V310_coefficient_expression_census",
+    "a_path": "checks",
+    "b": "2.08810686590679",
+    "b_dossier": "V319_rung_weight_double_target",
+    "b_path": "checks"
+   },
+   {
+    "target": "target_insertion_0.96388",
+    "op": "product",
+    "a": "0.9644132015",
+    "a_dossier": "V392_two_contact_exact_ladder",
+    "a_path": "data/scan_J_Ae-e-32/deficit10_curve/50",
+    "b": "0.999445834461",
+    "b_dossier": "V353_inverse_external_sector",
+    "b_path": "checks"
+   },
+   {
+    "target": "mu_req",
+    "op": "ratio",
+    "a": "0.963878757",
+    "a_dossier": "V353_inverse_external_sector",
+    "a_path": "checks",
+    "b": "0.9898678167",
+    "b_dossier": "V392_two_contact_exact_ladder",
+    "b_path": "data/scan_J_Ae-e-32/deficit208_curve/50"
+   },
+   {
+    "target": "mu_req",
+    "op": "ratio",
+    "a": "0.963878757",
+    "a_dossier": "V353_inverse_external_sector",
+    "a_path": "checks",
+    "b": "0.989867816733",
+    "b_dossier": "V424_paritymix_goldencell_ladder",
+    "b_path": "checks"
+   }
+  ],
+  "n_hits_triples": 0,
+  "hits_triples": [],
+  "chances_booked": {
+   "singles": "n_values x 2e-9 per target ~ 1e-2",
+   "pairs": "cap 10000 -> 1e8 pairs x ~1e-10 density <= 1e-2",
+   "triples": "cap 600 -> 2.2e8 x ~1e-10 <= 2e-2",
+   "total": "<= 5e-2"
+  }
+ },
+ "checks": [
+  {
+   "name": "T0: the five OPEN targets read verbatim from the V419 artifact (['clock_twin_0.1999980', 'mu_req', 'observed_coefficient', 'sum_factor_2.31_exact', 'target_insertion_0.96388'])",
+   "ok": true
+  },
+  {
+   "name": "T0: extraction produced a non-trivial value set (63243)",
+   "ok": true
+  },
+  {
+   "name": "VERDICT: ARCHAEO-HIT - 29 candidate coincidences at 1e-9 in the corpus's own certified data (provenance consigned); the booked follow-up is OBLIGATORY before any claim: non-coincidence tribunal = independent re-derivation + named physical channel",
+   "ok": true
+  }
+ ]
+}
