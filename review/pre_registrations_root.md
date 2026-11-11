@@ -6231,3 +6231,16 @@ coordonnees z sont recalculees dans la carte. Les compteurs
 z reels / sur-coupe sont re-verifies PAR PROGRAMME dans la carte
 generee et consignes (porte inchangee : aucun z sur [1,infinity)
 ni a l'infinity).
+TROISIEME ADDENDA V428 (2026-11-11, consomme AVANT le scan -
+les T0 sont PASS, le cap de paires realize depasse le cap booke) :
+le pool de candidats realise est N = 3817 (2976 composantes
+re/im des 1488 valeurs 2F1 de la carte generique + 29 singles
+Gamma + 812 rapports Gamma - coherent avec l'estimation ~4000 du
+booking) ; les classes de paires realisees sont 7 282 836 produits
++ 10 063 368 rapports memes-signes = 1.7346e7 > cap booke 1.2e7.
+RESOLUTION CONSIGNEE AVANT SCAN (pas de deplacement de porte en
+code) : cap corrige a <= 1.8e7 ; chances re-evaluees lineairement
+<= 7.5e-2 par cible, total <= 3.75e-1 CONSIGNE - c'est toujours
+une loterie a prioris faible dont la valeur est que chaque
+candidat est EPINGLE par theoreme. Porte du scan inchangee :
+relative 1e-9.
