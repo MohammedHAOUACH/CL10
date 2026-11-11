@@ -6,7 +6,7 @@ implementation in review/pre_registrations_root.md,
 
 The booked superstructure of the golden cell: three canonical twisted
 fields on the 12 face directions - KE (edge-adjacency, the V417 hop
-K36 itself), KS (distance-2 pairs, dot = +1/sqrt5: the great
+K36 itself), KS (distance-2 pairs, dot = -1/sqrt5: the great
 dodecahedron {5,5/2} stellation field, same certified Rodrigues
 rule), KA (antipodal permutation x I3, booked convention).
 
