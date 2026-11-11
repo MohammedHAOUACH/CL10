@@ -5763,3 +5763,48 @@ est epuisee pour O8 comme pour O1/O7 - renforce les verdicts publies
 GOLDEN-BROKEN (T0).
 Contingence: hote Fraction/mpmath; 36^3 x ~16 produits + Gauss-
 Jordan 36 exact - secondes; pas de GPU. Cadran: AUCUN.
+## V420_golden_cell_derivation_tribunal - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; residual TRUE - parle a
+O8/O1/O7/O2 et complete l'archeologie V419: V419 a balaye les NOMBRES
+seuls de la table certifiee; le canal non epuise est la DERIVATION -
+une constante ouverte serait atteinte comme produit, rapport ou somme
+de nombres certifies de la cellule. Balayage booke AVANT run, en
+paires Fraction exactes sur Q(sqrt5), mecanique identique V419
+(reconstruction K36, moments par produits exacts, table I_h, poids
+de face du projecteur re-derive).
+POOLS BOOKEES (noms fixes): feuilles V417 (7); moments normalises
+m2..m16 (8) et impairs m3,m5,m7 (3); phi, phi2, 1/phi, 1/phi^2 (4);
+sqrt5 (1); multipliers tr(O^n)/3, ordres {2,3,5}, n=1..6 (18);
+facesum k*(1/4) k dans {1,2,3,4,5,6,12} (7) et normalisees k/12 (7);
+combinatoire 30/12, 20/12, 12/6, 36/12, 60/12, 20/30, 12/20 (7).
+Total pool E1 = 62. CORE (sous-pool fixe pour E2/E3) = feuilles (7) +
+moments pairs (8) + phi-set (4) + multipliers d'ordre 5 (6) +
+combinatoire (7) = 32.
+FORMES BOOKEES: E1 = a+b et a*b (paires non ordonnees, a != b),
+a-b et a/b (ordonnees, a != b); E2 = (a*b)/c, a,b non ordonnes dans
+CORE, c dans CORE; E3 = (a+b)/c, paires non ordonnees dans CORE,
+c dans CORE. Dedup par forme canonique string (commutativite,
+fractions egales). DENOMINATEURS nuls exclus.
+CIBLES OPEN LUES DES ARTEFACTS (memes que V419): observed
+2.076564111173832, insertion 0.9638787569864106, facteur de somme
+observed/(feuille V209)^10 (mp dps50), mu_req 0.9737449189568225,
+jumeau 0.1999980. Pas de cibles EMBEDDEES ici (deja jugees par V419).
+PORTE: |cand - t| <= max(1e-9, 1e-9*|t|), signes +,- consignes.
+CHANCE BOOKEE: <= 1e-4 (<= ~5e4 expressions x 10 tests, bande 2e-9
+rapportee sur l'etendue des cibles; consignee avec le compte REEL des
+tests distincts). Meilleurs ratages par cible avec provenance de
+l'expression (noms des pool entries + forme) consignes EN DATA.
+T0: (i) les 7 feuilles V417 reproduites paire par paire (memes
+ancres que V419 T0-i); (ii) le projecteur du mode d'or re-construit
+garde Pi^2 = Pi exact et tr_Pi = (3,0); (iii) poids de face uniformes
+1/4 exacts. BROKEN si T0.
+DECISIONS: GOLDEN-EXPR-CONSTANT-<id> (une constante ouverte atteinte
+exactement par DERIVATION - protocole: batterie physique avant toute
+claim, number_audit, papier en vague separee) / GOLDEN-EXPR-NO-
+CONSTANT (canal de derivation combinatoire EPAISE - la table de
+cloture O1-O10 est amendee: il ne manque plus seulement les nombres,
+les COMBINAISONS de 2 et 3 nombres certifies ne les atteignent pas
+non plus; la super-structure de V394 doit etre plus riche que toute
+expression de hauteur <= 3) / GOLDEN-BROKEN (T0).
+Contingence: numpy host; 12 s prevues; aucune donnee nouvelle hors
+artefacts certifies et moteur V419 rejoue.
