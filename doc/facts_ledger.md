@@ -2950,3 +2950,40 @@ donnee intriquee nouvelle (V421) et le tressage/moduli a epingler par
 theoreme (V422). papier TOUCHE par ce pli : une clause au paragraphe
 cellule doree (Section 14). Le corpus est a 334 experiences
 (331 publication), 330 PASS + 4 rouges.
+
+**V423, neuvieme compagnon de la vingtieme vague (booking 2026-11-11) —
+L'ECHELLE CERTIFIEE DU MOTEUR EST CONSOLIDEE ET COMPLETEE COMME
+CARTE : la grille canonique complete des chaines du module de face
+ne lit pas la porte.** Consigne du pli precedent (consolider et
+completer l'echelle par le canal golden cell). PARTIE A — carte
+UNIQUE des echelles certifiees non ecrasees, 11 lignes LUES des
+artefacts, garde arithmetique rejouee (les portes enregistrees de
+V407 sont reproduites depuis les deficits a 1e-6) : V209 feuille
+certifiee 0.9898678167368703 @ traverse 208 (porte 0.026 vs cible
+d'insertion) ; V404 A(5) ecrasee 1.353e-4 @ 2 ; V407 parity-mix
+0.8857389833 / 0.8856555448 / 0.8695823672 @ 196/196/10 (portes
+0.0781/0.0782/0.0943) ; V405 census NO-CRUSH ; V421 chaines de face.
+PARTIE B — MESURE : grille BOOKEE COMPLETE des 25 formes (D,U),
+X = (D/rho_D)(U/rho_U)^2 sur le module de face 36 ; normalisation
+par RAYON SPECTRAL EXACT — rho_E = 3.39293280321, rho_S =
+4.94630020021, rho_A = 7.0 rejoue a 3.2e-51 pres, certificats
+polynomes de norme Z — AUCUN cadran : la normalisation est une
+propriete, pas un reglage ; contenu = filtre C5 certifie en paires
+exactes ; fait consigne : le contenu est EXACTEMENT nul aux puissances
+impaires de K_A (bloc diagonal nul) — garde a la V404, non pas un
+bruit mais zero exact. Prescan float n <= 400 : 12 ECRASEE / 13 MAP /
+0 DIVERGENTE ; extension mp exacte dps50 des 3 formes les plus
+proches : d10 = 0.60506075877274 (S*E^2), 0.5404508764336 (A*S^2),
+0.42299701709947 (E*C^2) vs cible 0.9638787569864106 — gaps
+0.36..0.54 : AUCUNE ne lit la porte 5e-4. Decision :
+GOLDEN-LADDER-MAP (pass TRUE, 7/7 checks, 179 s). La voie des
+echelles canoniques de la cellule est CARTEE JUSQU'AU BORD :
+l'habitat non ecrase du corpus est charte de bout en bout dans un
+seul dossier — feuille 32 (porte 0.026), pas parity-mix (porte 0.078,
+seule non-ecrasee hors classe), presentations levees (ecrasees),
+module de face canonique (0.42-0.61, loin). Poignees nommees
+restantes pour O8 : DONNEE intriquee nouvelle hors de l'algebre
+fermee (borne V421/V422) ou famille continue EPINGLEE par theoreme
+(variete de caracteres, consigne V422). papier TOUCHE par ce pli :
+une clause au paragraphe cellule doree (Section 14). Le corpus est a
+335 experiences (332 publication), 331 PASS + 4 rouges.
