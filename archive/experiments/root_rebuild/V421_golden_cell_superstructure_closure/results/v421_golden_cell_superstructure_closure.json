@@ -1,0 +1,198 @@
+{
+ "id": "V421_golden_cell_superstructure_closure",
+ "tier": 1,
+ "status": "GOLDEN-SUPER-CLOSED",
+ "pass": true,
+ "data": {
+  "P1_KA": {
+   "charpoly": "(t-1)^18 (t+1)^18 (exact: permutation x I3 on 6 antipodal transpositions)",
+   "det_KA": [
+    "1",
+    "0"
+   ],
+   "tr_KA": [
+    "0",
+    "0"
+   ]
+  },
+  "P1_KS": {
+   "det_KS": "(-189878268443301/3906250, 155253724500393/3906250)",
+   "p_KS_at_minus_golden": "(76652859591167/97656250, -34268739603893/97656250)",
+   "p_KS_at_plus_form": "(1264462973225379888507/488281250, -2820352802972237926317/2441406250)",
+   "tr_KS": "(0, 0)",
+   "m2_KS_over36": "(5, 0)"
+  },
+  "P1_Kfull": {
+   "det_Kfull": "(0, 0)",
+   "p_Kfull_at_minus_golden": "(-9705523049/6250, 6160904891/6250)",
+   "tr_Kfull": "(0, 0)",
+   "m2_Kfull_over36": "(10, 0)"
+  },
+  "P2_dim": 13,
+  "P2_reductions": {
+   "KE*KE": {
+    "I": "(5, 0)",
+    "KE": "(-1/4, 9/20)",
+    "KS": "(13/10, -3/10)",
+    "KE*KE": "(-1, 3/5)"
+   },
+   "KE*KS": {
+    "KE": "(23/20, -3/20)",
+    "KS": "(-3/10, -1/2)",
+    "KE*KE": "(2, -22/25)",
+    "KE*KS": "(-6/25, -2/25)"
+   },
+   "KE*KA": {
+    "KS": "(1, 0)",
+    "KE*KA": "(-1/4, 1/4)"
+   },
+   "KS*KS": {
+    "I": "(5, 0)",
+    "KE": "(1/2, 1/5)",
+    "KS": "(13/10, 3/10)",
+    "KE*KE": "(0, -4/5)",
+    "KE*KS": "(-6/5, -2/5)",
+    "KE*KA": "(5, -1)",
+    "KS*KE": "(6, -6/5)",
+    "KS*KS": "(9/2, 19/10)"
+   },
+   "KS*KA": {
+    "KE": "(1/2, 0)",
+    "KE*KE": "(0, -2/5)",
+    "KE*KS": "(-1/5, -2/5)",
+    "KE*KA": "(-17/2, 9/2)",
+    "KS*KE": "(-39/4, 21/4)",
+    "KS*KS": "(13/4, 3/4)",
+    "KS*KA": "(85/44, -31/44)"
+   },
+   "KA*KA": {
+    "I": "(1, 0)"
+   }
+  },
+  "P2_not_in_span3": [],
+  "P2_projector_in_algebra": true,
+  "P2_projector_coeffs": {
+   "I": "(1/8, 0)",
+   "KE": "(0, 1/40)",
+   "KS": "(0, -1/40)",
+   "KA": "(-1/8, 0)",
+   "KE*KE": "(-3/20, 1/20)",
+   "KE*KS": "(-1/16, -11/400)",
+   "KE*KA": "(3/16, -1/40)",
+   "KS*KE": "(-1/16, 1/20)",
+   "KS*KS": "(1/32, 31/480)",
+   "KS*KA": "(29/528, -4/55)",
+   "KE*KE*KE": "(-1/16, 1/80)",
+   "KE*KE*KS": "(13661/7216, -31753/36080)",
+   "KE*KE*KA": "(3971765/73514632, 4471661/73514632)"
+  },
+  "P3_field_K5_identity_dev": "0.0",
+  "P3_mu_K20_over36": "1.0",
+  "P3_inheritance": "the certified rung-10 readout def10 = 0.9644132015 (V414 anchor) is multiplied by mu_K(20) = 1 EXACT for every certified face C5 field; the door gap 5.344445e-04 stays 5.344445e-04 under every such extension",
+  "P3_landscapes": {
+   "KE/30": {
+    "d10": 1.4483627380373053e-10,
+    "min": 0.0,
+    "max": 0.10422656465076906,
+    "verdict": "ECRESEE",
+    "gap_to_target": null
+   },
+   "KE/60": {
+    "d10": 1.414416736364556e-13,
+    "min": 0.0,
+    "max": 0.026056641162692264,
+    "verdict": "ECRESEE",
+    "gap_to_target": null
+   },
+   "Rf(0.2)": {
+    "d10": 46.911525320409645,
+    "min": 46.504673298746624,
+    "max": 50.26541469861116,
+    "verdict": "MAP",
+    "gap_to_target": 45.947646563423234
+   },
+   "Kfield": {
+    "d10": 529049.1687013622,
+    "min": 269.8005762708327,
+    "max": 5.302224338319683e+137,
+    "verdict": "DIVERGENTE",
+    "gap_to_target": null
+   },
+   "KS/30": {
+    "d10": 4.1037748373421085e-10,
+    "min": 0.0,
+    "max": 0.10422656465076907,
+    "verdict": "ECRESEE",
+    "gap_to_target": null
+   }
+  },
+  "P4": {
+   "pool": 50,
+   "exprs": 3137,
+   "ntests": 31870,
+   "hits": [],
+   "best_per_target": {
+    "observed_coefficient": [
+     "comb_30_12 + fc_KE_KS_on_KE_KS",
+     "0.00455"
+    ],
+    "target_insertion_0.96388": [
+     "1/phi * fc_KS_KA_on_KE_KA",
+     "0.001679"
+    ],
+    "sum_factor_2.31_exact": [
+     "fc_KE_KA_on_KE_KA + fc_KS_KA_on_KS_KE",
+     "0.0008079"
+    ],
+    "mu_req": [
+     "1/phi + fc_KS_KA_on_KS_KA",
+     "0.0006957"
+    ],
+    "clock_twin_0.1999980": [
+     "comb_60_30 / leaf_m2_Kfull_36",
+     "2.0e-6"
+    ]
+   },
+   "chance_booked": "<= 1e-4"
+  },
+  "next": "the superstructure of the golden cell is CLOSED and COMPLETE as certified structure (dim-13 fusion algebra, exact stellation spectra, rung-10 inheritance theorem-measurement); no booked form reads the 5e-4 door (best landscape gaps consigned); the completion of the theory requires new certified intricated data (the V418 absence census stands): the door stays open with its named residue 5.34e-4 and no certified clock-field extension can close it - that is the theorem-shape of the golden-cell superstructure verdict"
+ },
+ "checks": [
+  {
+   "name": "T0-iii: exact direction classes 60 edge / 60 star / 12 antipodal ordered pairs, dots in {+1/sqrt5, -1/sqrt5, -1}",
+   "ok": true,
+   "detail": "60/60/12"
+  },
+  {
+   "name": "T0-iv: edge class == certified pentengine edges30 pair-for-pair (unordered)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-i: the 7 V417 exact leaves REPRODUCED pair-by-pair",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: golden-mode projector EXACT (mult 3, Pi^2 = Pi, tr Pi = (3,0))",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P3-i: face C5-field K has K^5 = I exact and mu_K(20) = tr(K^20)/36 = 1 EXACT (rung-10 heritage: every certified face C5-field inherits the certified rung-10 content)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P4: 31870 tests executed (extended pool, booked bound 900000)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: GOLDEN-SUPER-CLOSED - the superstructure exists and is EXACT (fusion algebra dim 13 closed, stellation/antipodal spectra exact, rung-10 heritage mu=1 EXACT for every certified face C5 field, booked face-module chains ECRASEE/DIVERGENTE), and the extended constant pool still yields ZERO open hits (chance <= 1e-4): the golden-cell theory is complete AS STRUCTURE; the V394 residual is new INTRICATED DATA, not another structure",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "property": "the booked superstructure of the golden cell (edge/stellation/antipodal twisted fields, fusion algebra, rung-10 heritage under face C5-fields, extended constant pool)"
+}
