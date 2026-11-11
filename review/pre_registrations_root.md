@@ -6305,3 +6305,76 @@ Le JUGE S1 etait deja TOMBE AVANT le crash, exact : det B =
 SEMI-SIMPLE (branch GOLDEN-RIGID) ; centre dim 7 exacte ; T0
 5/5 + T0x etoile-conforme. La garde S3 ne change pas le verdict,
 elle verification le plumbming lineaire (Whitehead II).
+
+## V430_character_idempotent_ladder - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; suite 301; campagne
+« input exterieur » : la premiere des deux formes nommees par le
+pli V429 — NOUVELLE ALGEBRE CERTIFIEE. Objet : les idempotents
+caracteriels de l'algèbre de groupe C[I_h], construits EN PAIRES
+EXACTES Q(sqrt5) — donnee PINNEE par la theorie des caracteres,
+exterieure a la cloture des champs torques V421 (V429 a prouve
+qu'aucune deformation n'y vit ; l'input doit venir d'ailleurs).
+Construction bookée : groupe I_h rejoue par fermeture exacte des
+trois generateurs de rotation (C5 autour de NRM[0], C2 autour de
+MID[0], C3 autour de VERT[0] — machinerie Rodrigues+er_pair de
+V421 P3 copiee verbatim) -> 60 matrices 36x36 paires distinctes
+(garde taille exacte 60) ; classes de conjugaison par egalite
+exacte (tailles {1,12,12,20,15} consignees) ; table des caracteres
+de I_h CONSIGNEE en paires : 1:(1,1,1,1,1); 3:(3,-1,0,phi,1-phi);
+3prime:(3,-1,0,1-phi,phi); 4:(4,0,1,-1,-1); 5:(5,1,-1,0,0) avec
+C5/C5' distingués par la trace de la repere de definition
+(1+2cos(2 pi/5) = phi vs 1-phi) ; e_chi = (chi(1)/60) sum_g
+chi(cl(g)) rho(g) et sommes de classes kappa_C. T0 : (i) 60
+distincts ; (ii) tailles de classes {1,12,12,20,15} ; (iii)
+IDEMPOTENCE EXACTE e^2 = e pour les 5 ; (iv) chaque kappa_C commute
+avec les 60 (centralité exacte). CHAINES BOOKÉES : protocole de
+V423 verbatim (fonctionnel content en paires exactes, X = D U^2,
+rung n = 1..248, d10 = F_10), D dans {e_1,e_3,e_3prime,e_4,e_5,
+kappa_C2,kappa_C3,kappa_C5,kappa_C5prime} (9) x U dans {K, KE}
+(certifies V421) = 18 chaines, normalisation rho(DU^2)=1 par la
+propriete exacte (power_rho, PAS un cadran). Cibles : les 5 cibles
+OPEN lues du JSON V419 (chargeur de V428 lignes 83-96 recopie) ;
+porte target_insertion ; porte 1e-9 relatif, NEAR 5e-4 ;
+chance bookee <= 1e-2 par cible (18 chaines x 248 rungs, densite
+de fenetre) CONSIGNEE. Decision: CHARACTER-IDEM-LADDER-MAP (map
+complet, gaps clos consignes — la nouvelle algèbre certifiee ne
+lit pas la porte : la carte de l'input par idempotents est close)
+/ CHARACTER-DOOR-READ-<cible> (lecture <= 5e-4 : le dossier
+suivant V432_ingredient_tribunal DOIT être BOOK avant toute
+mesure du tribunal — protocole V427 : re-derivation dps120 +
+audit de construction, famille vs independant) — AUCUN claim ne
+peut sortir de ce dossier. GPU consigne immotive (36x36 paires).
+
+## V431_coupled_sum_habitat_ladder - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; suite 301; seconde
+forme nommee : NOUVEL OPÉRATEUR CERTIFIE NON FACTORISE. Les
+theorèmes de factorisation V407/V418/V424 coupent les PRODUITS
+tensoriels des habitats ; la seule direction restante de l'espace
+des produits est la SOMME couplée — operateur non factorise sur
+liaison(8) x face(36) = 288. Operateur booke : X = Bhat (x) I36 +
+kappa . I8 (x) Mhat, avec Bhat = B(q_c) certifie V407 a l'une des
+3 horloges bookees {pi/4+1e-8, pi/4, 1/5} (machinerie V424 :
+V407m.Bq), normalise par rho (propriete, numpy eigvals, consigne)
+; Mhat = l'un des 13 elements de la base certifiee V421/V429
+(basis_mats recopies de la tranche V429), normalise rho=1 ; kappa
+dans le pool CERTIFIE {1, 1/2, 1/sqrt5 (=pair (0,1/5) apres
+normalisation reelle), 1/phi = (-1/2,1/2), 1/phi^2 = (3/2,-1/2),
+1/3, 1/6} — 7 constantes canoniques certifiees (aucune est un
+cadran : 1/sqrt5 est le dot certifie des faces non adjacentes,
+1/3 le multiplicateur des fonctionnelles de trace, 1/6 sa moitie)
+; grille BORNEE 3 x 13 x 7 = 273 chaines. PROTOCOLE : F_n =
+norm_x(X^{2n}) / norm_x(X^n) avec norm_x = content du lift par
+blocs 36 (normcell de V424 recopie verbatim), float64 prescan
+n = 1..48 ; d10 = F_10 si dans (1e-9, LOOP] ; extension exacte
+des candidates (d10 dans (0.9, 1.001]) en chaine mpmath dps50
+n <= 20 (<= 12 candidates ; ecart float-vs-mp consigne a rung 10
+comme V407) ; rungs 1..48 landscape consigne. Cibles/porte/NEAR
+identiques V430 (chargeur V419) ; chance bookee <= 1e-1 par cible
+(273 x 48) CONSIGNEE. Decision: COUPLED-SUM-MAP (la derniere
+direction non factorisee de l'espace des produits est chartee —
+l'ingredient n'est pas une somme couplee des habitats certifies)
+/ COUPLED-SUM-NEAR-<...> ou COUPLED-SUM-DOOR-READ (escalade
+V432_ingredient_tribunal BOOK avant tribunal, meme protocole
+reserve) ; papier : clause selon verdict au paragraphe cellule
+doree (Section 14). GPU immotive (288x288 float64 + mpmath <= 12
+chaines).
