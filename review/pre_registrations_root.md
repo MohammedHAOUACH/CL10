@@ -5880,3 +5880,51 @@ Contingence: host exact (36x36 paires, 1296-coordonnees Gauss-Jordan
 - GPU immotivé: toutes les matrices <= 36, la fermeture se juge en
 exact; le prescan float 1152 n'est PAS lance, la factorisation rend
 le 32-side ancre lu - consignation de la raison); minutes.
+## V422_golden_cell_string_data - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; suite 301; residual TRUE -
+parle a O8 et a l'objectif consigne; inspiration CONSIGNEE du pli
+precedent : assouplir la rigidite de l'algebre certifiee par la
+ methode des cordes - la donnee manquante devient la donnee
+CANONIQUE de l'algebre fermee lue par ses TOURS, pas par ses
+points).
+Property: la superstructure certifiee (V421, algebre de fusion
+commutative fermee de dimension 13) est l'ENTREE d'un condensat de
+type filet de cordes ; ses donnees de corde canoniques sont calcul
+EXACTEMENT : (1) table de multiplication COMPLETE 13x13 en paires
+(169 produits de matrices 36x36, reductions dans la base par
+coords exactes) ; (2) dimensions quantiques d_i = rayon spectral des
+N_i (13x13) - nombres algebriques, polynome minimal via polynome
+caracteristique exact sur Q(sqrt5) norme vers Z (conserve en data) ;
+(3) tour de croissance des mots sur {KE,KS,KA} : exposant lambda =
+rayon spectral de N_KE+N_KS+N_KA, polynome caracteristique exact sur
+Q(sqrt5) + normee Z ; (4) tour du module : a_n = tr(A^n)/36 paires
+EXACTES pour A = KE+KS+KA, n <= 40, rapports a_2n/a_n paires exactes,
+valeurs propres du module (charpoly exacte 36, rayons en data) ;
+(5) dimension totale D2 = somme d_i^2 et densites normalisees
+d_i^2/D2. CONSIGNATION d'honnetete : les torsions theta_i et les
+matrices modulaires S,T ne sont PAS certifiables depuis l'anneau
+seul (tressage non certifie dans le corpus) - consignees comme
+donnees non-certifiables sans input nouveau, NON fabriquees ; les
+moduli continus de la variete de caracteres sont consignés comme
+direction OPEN nommee (contrainte sans cadran : une lecture de
+famille continue doit etre EPINGLEE par theoreme, pas reglee).
+T0 (avant mesure): closure rejouee depuis zero - dimension 13
+regetee, table des 6 produits de generateurs reproduite paire par
+paire contre le JSON V421, coefficients d'appartenance du projecteur
+reproduits paire par paire, feuilles V417 reproduites paire par
+paire, projecteur exact rejoue.
+Pools et balayage (BOOKES): pool nouveau (13 d_i, ratios d_i/d_j,
+densites d_i^2/D2, lambda et 1/lambda et lambda/13 et lambda^2/169,
+rapports a exacts n=2,5,10,20, rayons des poles du module) + noms du
+pool V421 re-derive (50 : feuilles, spectres KS/Kfull, traces de mots,
+constantes de structure des 6 reductions) ; expressions de hauteur 2
+sur l'union (add, mul, sub, div), arithmetique mp dps35 pour les
+algebriques, porte 1e-9 ; plafond booke 900000 tests ; chance bookee
+<= 1e-4 ; cibles OPEN lues des artefacts (5, memes que V421).
+Decisions: GOLDEN-STRING-CONSTANT-<target> (hit 1e-9 - ouvre alors le
+dossier de NOMMAGE des constantes, batterie physique avant claim) /
+GOLDEN-STRING-NO-CONSTANT (negatif honnete, pass TRUE - la tour ne
+nourrit pas plus que les points : la borne V421 tient aussi pour les
+tours) / BROKEN (T0).
+Contingence: numpy host; 169 mm 36x36 paires + 13 charpolys 13x13 +
+charpoly 36; minutes; GPU immotive (arithmetique exacte, consigne).
