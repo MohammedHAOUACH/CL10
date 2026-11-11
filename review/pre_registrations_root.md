@@ -5640,3 +5640,71 @@ zero) tous verts; verdict BETA-NO-SPECTRAL-HIT (pass TRUE) -
 quatrieme absence certifiee independante; feuilles exactes consignees
 (det K, tr K^-1 = (-24740/1653, 10204/8265), sum 1/lambda^2, phase
 de saut 0 exact); papier inchange.
+## V418_icosahedral_tensor_extension_tribunal - BOOKING (2026-11-11,
+run following; tier 1; category root_rebuild; residual TRUE - parle a
+la definition consignee de V414 et a O8; CONDITION: ouvre seulement
+si V417 est rendu non-BROKEN - vrai: BETA-NO-SPECTRAL-HIT).
+Property: la cible de la definition consignee (V414): l'operateur de
+cran d'une EXTENSION du module HORS presentations certifiees qui
+porte a la fois le cinquieme (condition (iv): fermeture algebrique
+de l'horloge 1/5 dans l'operateur) et une composante hors-Cartan
+non annulante. L'extension certifiee construite la plus proche dans
+le repository: la cellule icosaedrale FERMEE (V358, cl10.pentengine:
+rotors certifies a 1e-30, twists exacts dans Q(sqrt5); V417:
+charpoly exact sur paires Fraction, PENTGAP-EXACT racine triple).
+Le module du protocole se generalise au produit tensoriel certifie
+cellule x 32 (dimension 1152); le levage certifie de l'algebre de la
+racine sur le facteur cellule est TRIVIAL - fait mesure V403 (G3:
+rang de Burnside 25 du systeme de Weyl; G4: l'irreductibilite et la
+stabilite spectrale forcent le levage 5 SUR 32, pas sur la cellule).
+Question jugee: un element CERTIFIE de la batterie fermee - table
+complete ih_table re-gardee: 60 rotations (classes {1E, 15C2, 20C3,
+12C5, 12C5-squared}), permutations certifiees des 12 faces,
+produits (le groupe d'icosahedre agit sur les faces: les produits
+resteront dans la table), et la famille d'horloges hop exp(i g K36)
+aux horloges bookees - tensore avec le protocole certifie, fait-elle
+passer l'ecran rung-10 a l'interieur de 5e-4 de
+0.9638787569864106?
+Machinery: (a) THEOREME DE FACTORISATION (garde sur machine): pour
+tout operateur certifie de type tensoriel,
+ctrace_1152(((I (x) D32) (O (x) U))^n) = c32((D32 U)^n) mu_O(n) avec
+mu_O(n) = tr(O^n)/36 - identite mesuree sur les vrais operateurs
+1152x1152 float64 a 1e-12 sur trois combinaisons bookees;
+(b) TABLE EXACTE des multiplicateurs mu_O(10) en paires Q(sqrt5)
+sur TOUTE la batterie: rotations block-diagonales mu = tr3(O^10)/3,
+produits permutation-rotation mu = fix(sigma^10) tr3(O^10)/36 -
+table consignée sans cadran; la famille hop (exp(i g K36)) est
+ENREGISTREE en data (fermeture mesuree: exp(i 5g K36) != I - hors
+condition (iv)); (c) le cote 32 est LU dans l'artefact V414
+(def10 nu = 0.9644132015482025, manque la porte de 5.3444e-04;
+paysages des variants k=0..5 lus, pas re-executes) - garde de
+continuite: la feuille certifiee 0.9898678167368703 lue dans
+l'artefact V209; (d) CENSUS D'ABSENCE consigne: les constructeurs
+certifies du repository pour cellx32 (pentengine.step,
+hop_unitary, internal32; levages V209/V414 sur 160) ne produisent
+quadrque du TENSORIEL - aucun operateur certifie intrique cell x 32
+n'existe dans les donnees certifiees (enumeration console en data;
+absence enregistree, pas jugee).
+Horloges bookees: {1/5 exact, 1/5+1e-8, pi/4+1e-8}. Cadran: AUCUN.
+Gardes T0: (i) certify_rotors vert + ih_table: 60 elements, census
+des classes {1,15,20,12,12}, entrees certifiees dans l'anneau
+(_in_ring, pslq 1e-35 avec verification de valeur), fermetures
+O^ordre = I EXACTES en paires; (ii) identite de factorisation
+mesuree <= 1e-12 (float64, 1152); (iii) ancres relues: V414 def10
+et gap 5.3444e-4, V417 multiplicite 3 (artefacts); (iv) ancrages
+V403 re-gardes sur les bits du module 160 (G2 zeta5, G3 Burnside
+25) - la machine qui force le levage est rejouee avant de juger
+l'extension.
+Decisions: ICOMBO-EXT-DOOR (une combinaison certifiee porte
+def(10) a l'interieur de 5e-4: l'habitat du mecanisme EST OUVERT
+dans l'extension certifiee - batterie physique AVANT tout claim,
+protocole papier au pli suivant) / ICOMBO-EXT-VOID (table mesuree:
+mu_O(10) EXACTEMENT dans {0, 1} pour toute la classe tensorielle
+certifiee - l'ecran rung-10 herite de l'ecran certifie (5.3444e-04
+de manque) ou s'annule: l'extension tensorielle certifiee ne ouvre
+pas la porte; l'habitat restant = extensions NON tensorielles pour
+lesquelles le recensement d'absence (d) enregistre qu'aucune donnee
+certifiee ne existe encore) / EXT-BROKEN (T0 en echec).
+Contingence: hote numpy/mpmath/Fraction; 1152^3 quelques matmuls +
+tables petites; PAS de GPU (petites tailles, pin maison des dossiers
+de naming). Couts: minutes.
