@@ -6150,3 +6150,50 @@ avenue (ecrite sans verification de l'ordre). Le re-run apres
 3a7b4440 garde neanmoins valeur de run consigne (re-execution
 deterministe du protocole identique) - consignation redondante, pas
 une entorse.
+## V428_icosahedral_period_census - BOOKING (2026-11-11, run
+following; tier 1; category couplings_unification; suite 301;
+campagne « ingredient » : ATTAQUE DE LA DERNIERE POIGNEE NOMMEE -
+la famille epinglee par theoreme. DONNEE NOUVELLE CERTIFIEE PAR
+THEOREME : les periodes icosaedriques - les valeurs des fonctions
+hypergeometriques 2F1 aux PARAMETRES A DIFFERENCES D'EXPOSANTS
+(+-1/2, +-1/3, +-1/5) (la triade du triangle (2,3,5) = le groupe
+icosaedral, theoreme de Schwarz : la monodromie projective est
+FINIE icosaedrale - les parametres sont EPINGLES, pas choisis)
+evaluees aux points de ramification du dessin icosaedral certifie
+du corpus : les 12 centres de faces / 20 sommets / 30 milieux
+d'arretes du dodecaedre certifie, en coordonnee stereographique
+EXACTE en paires Q(sqrt5) (12 NRM rejouees + 20 sommets standards
+(0,+-1,+-phi) etc. en phi exact + 30 milieux d'arretes : 62 points
+ALGEBRIQUES certifies, theoreme : ce sont les points critiques du
+map de Belyi icosaedral de Klein - EPINGLES par la geometrie,
+AUCUN cadran). + MONOMES GAMMA Chowla-Selberg : rapports de
+Gamma(k/30) (produits invariants par les formules de
+multiplication/reflexion - valeurs EPINGLEES par theoreme,
+transcendantes periodiques). Ensemble BOOKE BORNE : triplets
+(a,b,c) de trentiemes dans [-1/2,3/2] dont les differences deux a
+deux sont dans {+-1/2,+-1/3,+-1/5} modulo entiers (l'ensemble de
+Kummer-Riemann du triangle (2,3,5), genere par programme puis
+CONSIGNE integral) x 62 points z (hyp2f1 mpmath dps50,
+continuation analytique) ~ <= 3100 valeurs ; monomes Gamma :
+{k/30, 1<=k<=29} simples + rapports de deux (<= 841). SCAN contre
+les 5 cibles OPEN (V419 verbatim) a 1e-9 : SIMPLES (<= ~4000) et
+PAIRES produit/rapport (<= ~1.2e7, fenetre logs bisect, chance
+bookee <= 5e-2 par cible, total <= 2.5e-1 CONSIGNEE EN HONNETETE
+- c'est une loterie a prioris faible, consigne : la valeur du
+scan est que le candidat est EPINGLE par theoreme, donc un hit
+serait structurellement different des cadrans des grilles
+precedentes). T0 : (i) racines/z exacts : les 12 z_f reproduisent
+les normales certifiees (module/dot gardees V417 rejouees), les
+20+30 en paires exactes, 62 distincts ; (ii) garde de finitude
+icosaedrale : les differences d'exposants exactement
+(1/2,1/3,1/5) par construction ; (iii) ancre numerique : 2F1(a,b;c;0)=1 exact et hyp2f1 rejoue une valeur classique consigne e (Gauss/Gamma
+formule aux z=1 special : Re(c-a-b)>0 : 2F1 = Gamma(c)Gamma(c-a-b)
+/ (Gamma(c-a)Gamma(c-b)) a 1e-30). Decision: PERIOD-HIT-<cible>
+(=> tribunal de non-coincidence OBLIGATOIRE, dossier de suite -
+re-derivation dps120 + canal physique nomme AVANT tout claim) /
+PERIOD-NO-RELATION (la famille epinglee icosaedrale ne fournit pas
+l'ingredient - les DEUX poignees nommees sont desormais ATTAQUEES
+et CARTEES : produits d'habitats (V423-V427) et periodes epinglees
+(V428) - le residuel O8 est permanent et la consigne est la
+limitation honnete du programme, pas un echec a cacher). GPU
+immotive (mpmath host ; <= 30 min).
