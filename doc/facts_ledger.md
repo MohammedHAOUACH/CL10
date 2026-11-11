@@ -3352,3 +3352,93 @@ factorise (V431), constantes epinglees — par theoreme (V432) et
 par mesure (V433) ; la porte rung-10 reste fermee sur les trois.
 Le corpus est a 345 experiences (342 publication), 341 PASS
 + 4 rouges.
+
+**V435, vingtieme compagnon (booking 2026-11-11 + addenda) —
+THRESH-GALOIS-MAP : LES SEUILS INVENTES PAR LE CORPS DORE LUI-MEME
+(NON PUNCHED, NON SCANNES) NE LISENT PAS LA PORTE ; LA PORTE DU
+CORPUS NE BOUGE PAS.** Suite 302, tier 1, 12/12 checks, pass TRUE,
+GPU cupy actif (echelle de rung-loop avec probe d'allocation reelle
+- pas de faux GPU). LEGende A (contenu mele C5/C5') : 273 chaines
+= 3 horloges x 13 champs x 7 theta, poids de melange EXACTS en
+Q(sqrt5) (pool theta {1/2,1/3,1/6,1/phi,1/phi^2,1/sqrt5,1}, kappa
+certifie 6 constantes), prescan n<=48 ; regle de candidate bookee
+F_10 dans (0,9 ; 1,001] ou d10 <= 5e-4 : 2 retenues (KS*KE|k=1/6
+aux deux pi/4, d10 = 0,0099 des deux cotes) ; plus proches d10 au
+rung 10 par cible : target 0,009913, sum_factor 0,010298, mu_req
+0,019945, observed 0,04928 ; NEAR tompees a d'AUTRES rungs
+CONSIGNEES sans claim (mu_req 3,52e-4 au rung 7 et 1,80e-4 au rung
+15 - sous la porte 1e-9 de trois a quatre ordres, jamais au rung
+booke) ; chance bookee <= 1e-1 par cible. LEGENDE B (seuils
+galoisien EXACTS) : donnee spectrale exacte de la cellule dodeca-
+edrale (traces rationnelles, S et sigma conjugues de Q(sqrt5),
+gap delta_A(m) en paires exactes - controle float 6,98e-16) ;
+multiplicateurs : 46 simples, 1081 produits de deux, 2254 avec
+inverses, 126 classes apres dedup-12 (cap 4186 JAMAIS atteint) ;
+lecture bookee kappa=0 = 39 chaines V432 rejouees : le replay est
+BIT-IDENTIQUE au JSON V432 (garde ; addenda consigne : le booking
+ecrivait 54 chaines - compte REEL 39 consigne, honnetete prime ;
+78 valeurs stockees land10/d10 identiques pour les ladders purs,
+cecite du blend a kappa=0 CONSIGNEE, controle theta=0/theta=1
+d10 = 0,9757279784692031 dev 0,0) ; gaps legB par cible : target
+0,012293 (pi/4|I|k=0, multiplicateur m=1,0), mu_req 0,0020365
+(meme chaine), observed 0,017797, sum_factor 0,047163 ; ZERO hit
+a 1e-9, ZERO NEAR a la lecture bookee ; chance <= 1e-2 par cible
+(<= 4,5e6 tests bookes) ; meilleur gap de porte du corpus INCHANGE
+(0,001697, V433). papier TOUCHE par ce pli : clause Section 14 au
+paragraphe cellule doree (seuils inventes par le spectre, ferme).
+
+**V436, vingt-et-unieme compagnon (booking 2026-11-11 + addenda +
+addenda bis) — TENSION-NON-DEFINITIONNELLE : LES CONVENTIONS
+NOMMEES NE DISSOLVENT PAS LE +30 % ; LA TENSION EST D'ABORD
+INTERNE AUX HORLOGES CERTIFIEES.** Suite 303, tier 1, 12/12
+checks, pass TRUE, 1,3 s (GPU immotive : JSON relus + mp dps30).
+TRIBUNAL des conventions definitionnelles : m_P ordinaire vs
+m_P/sqrt(8pi) = 5,013256549260054, v vs v/sqrt2, 2 orientations,
+2 echelles - toutes DECLAREES a priori, sourcees par les artefacts
+relus (V394/V405/V353/V246/V433), AUCUNE experience re-run.
+Etage de precision CONSIGNE (addenda) : DEUX ETAGES - 1e-9 pour
+les identites certifiees, bande +/-1,1e-6 pour toute confrontation
+a la cible sourcee (incertitude globale de v/M_P dominee par G_N ;
+le booking ecrivait 2e-7, corrige AVANT run car la cible
+2,076564111173832 = 3(F10/loop)^10 est epinglee sur G_F (v =
+246,22, ADDENDA bis : crochets d'arrondi elargis a [1,30e-6,
+1,45e-6] car G_F epingle 1,1663785e-5 exactement) et M_P (CODATA)).
+Verdict : le rapport de tension requis est dans [1,29974316 ;
+1,305040372] (intervalle des lectures sourcees) et AUCUNE des 4
+conventions n'y entre - gaps COEF 0,0772..5,516, gaps deficit
+0,0080..0,170, plus proche B_inverse 0,00800205 = 4 ordres hors
+bande. FAIT NOUVEAU (le tribunal le pose en lisant) : la tension
+est D'ABORD interne - pi/4 lit 2,7095, le cinquieme
+lit 2,088106865906787, MEME structure fermee, 29,8 % d'ecart ; et
+la voie F10 (l'horloge que la donnee lit) predit 2,087681340553431
+(recalcule 3F10^10/loop^10 bit-identique, dev 1,512e-16) et manque
+le COEF observe de 5,35e-3 relatif = 3 ordres hors bande :
+l'accord 0,55 % de la 1/5 n'est PAS la precision du monde.
+Recartographie etage 2 : AUCUNE des 4 gaps consignees du corpus
+(V428 9,92e-5, V433 1,50e-4, V353 5,34e-4, V435 legB 1,23e-2)
+n'entre dans la bande. ADDENDA bis (consomme AVANT re-run - les
+gardes tombent d'elles-memes sur transcriptions du booking, le
+jugement n'est pas touche) : tolerance V353 1e-18 -> 1e-15 abs
+(ulp float64 de la soustraction ~1e-16), crochet arrondi (7),
+sqrt(8pi) 5,01327964 -> 5,013256549260054 (faute de frappe du
+booking). Branches DECLAREES par le verdict : new-algebra au
+critere machine V394 / falsification enoncee au papier. LES DEUX
+BRANCHES RESOLUES LE 2026-11-11 (decision de l'auteur, meme
+conversation) : (1) FALSIFICATION ENONCEE - ligne O8 du papier
+amendee : « O8 fails, at sourced precision, against every
+certified read », avec l'audit des conventions et la tension
+interne 2,710 vs 2,088 chiffres a l'appui ; (2) PROBLEME OUVERTE
+POSE OFFICIELLEMENT - Section 14 apres tableau 7 : la voie de
+sortie est qualifiee par machine, suite d'acceptation G0-G4
+(G0 unitarite exacte ; G1 cloture a l'horloge propre 1e-12 sans
+regularization ; G2 contact coefficient (coef/3)^0.1 =
+0,9638787569864106 a 1e-9 OU rung-10 = COEF a 1e-4 ; G3 vitesse
+canal spin-2 1 +/- 5e-4 ; G4 cone null gap < 1e-8 et comm > 0,5
+et anisotropie < 0,1), rejouee contre TOUS les candidats certifies
+: zero hit ; enonce officiel : exhiber algebre a fonctionnelle de
+mots passant G0-G4, cloture hors recensement {pi/2,pi/4},
+constantes ne portant pas le datum (Hermite-Lindemann) ; le
+programme new-algebra n'est PAS ouvert - il est pose. papier
+TOUCHE par ce pli (O8 + Section 14 + clause V435 cellule doree).
+Le corpus est a 347 experiences (344 publication), 343 PASS
++ 4 rouges.
