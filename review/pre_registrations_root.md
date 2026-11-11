@@ -6378,3 +6378,90 @@ V432_ingredient_tribunal BOOK avant tribunal, meme protocole
 reserve) ; papier : clause selon verdict au paragraphe cellule
 doree (Section 14). GPU immotive (288x288 float64 + mpmath <= 12
 chaines).
+
+## V432_verlinde_pinned_census - BOOKING (2026-11-11, run following;
+tier 1; category root_rebuild; suite 301; campagne « input exterieur »
+: TROISIEME forme nommee — CONSTANTE EPINGLEE PAR THEOREME. Le theoreme
+WZW de Kac-Peterson epingle les donnees modulaires de SU(2)_10 (niveau
+k = 10 FIXE par la donnee icosaedrale E8 du corpus, pas un cadran) :
+dimensions quantiques d_j = sin(pi(j+1)/12)/sin(pi/12) (j = 0..11),
+matrice S_jk = sqrt(1/6) sin(pi(j+1)(k+1)/12), conformations
+h_j = j(j+2)/48, total quantique D avec D^2 = somme d_j^2 =
+6/sin^2(pi/12). TOUTES ces valeurs vivent dans le sous-corps reel
+Q(2cos(pi/12)) = Q(sqrt2,sqrt3), DEGRE 4, polynome minimal
+x^4 - 4x^2 + 1 — strictement PLUS GRAND que Q(sqrt5) de la cloture
+V421/V430 : l'input est bien exterieur. Arithmetique EXACTE par
+polynomes modulaires sur Q (Fraction, base 1,t,t^2,t^3, t = 2cos(pi/12),
+reduction t^4 = 4t^2 - 1) — aucun float n'entre dans les valeurs.
+GARDES T0 (theoreme en garde-fou) : (i) identite exacte somme_j d_j^2 = 6/sin^2(pi/12) ;
+(ii) les matrices de fusion N_a calculees par VERLINDE
+(N_a)_{bc} = somme_x S_ax S_bx S_cx / S_0x^2 a partir des S EXACTES
+sont EXACTEMENT la matrice d'adjacence tridiagonale de A~_11 pour a=1
+et N_j = U_j(N_1/2) (Tchebychev de 2e espece, troncature niveau 10 :
+U_11(N_1/2) = 0 exact) — le theoreme se verifie lui-meme en exact ;
+(iii) S symetrique, S^2 = C (conjugaison) exact, S S^dag = I a dps60.
+LEGENDE 1 : recensement des constantes EPINGLEES (d_j, ratios S_0j = d_j/D,
+valeurs lambda_1^(a) = 2cos(pi(a+1)/12 = spectre de N_1, h_j rationnels,
+D, c = 5/2) et de leurs produits, quotients, sommes, differences de
+paires et triples (protocole V419/V420 verbatim : singles, paires,
+triples, tolerance 1e-9 relatif sur les 5 cibles OPEN) — chance bookee
+<= 1e-2 par cible CONSIGNEE. LEGENDE 2 : les 7 valeurs lambda_1^(a) >= 0
+(a = 0..5, soit 2cos(pi/12), sqrt3, sqrt2, 1, 2cos(5pi/12), 0) entrent
+comme kappa dans l'operateur CERTIFIE non factorise de V431
+(X = Bhat (x) I36 + kappa I8 (x) Mhat, machinerie V431 recopiee verbatim,
+normcell verbatim, 3 horloges bookees x 13 champs = 21 chaines par kappa,
+441 chaines, prescan float n=1..48, extension exacte dps50 au BINOMIAL
+COMMUTANT corrige de V431 (X^n = somme_j C(n,j) kappa^(n-j) A^j (x)
+M^(n-j)) pour les candidates F_10 dans (0.9, 1.001], <= 12, ecart
+exact-vs-float consigne au rung 10). Lecture bookee d10 = F_10 ; porte
+1e-9 relatif, NEAR 5e-4 ; chance bookee <= 1e-1 par cible CONSIGNEE.
+Decision: VERLINDE-CENSUS-MAP (les constantes que le theoreme epingle
+ne lisent pas la porte : la carte de l'input epingle-continu est close)
+/ hit <= 1e-9 : tribunal V434_ingredient_tribunal OBLIGATOIRE, BOOK
+AVANT toute mesure du tribunal (protocole V427 : re-derivation dps120
++ audit construction, famille vs independant) / NEAR sur la leg 2 :
+escalade reservee idem V431. AUCUN claim ne peut sortir de ce dossier
+sans tribunal. GPU consigne immotive (arithmetique de corps + 12x12).
+
+## V433_measured_pinned_census - BOOKING (2026-11-11, run following;
+tier 1; category root_rebuild; suite 301; TROISIEME forme, versant
+MESURE : DONNEE PHYSIQUE A SOURCE NOMMEE. Le residuel V429 exige un
+input NOMME — la categorie « mesure experimentale publiee » n'a jamais
+ete scannee par le corpus (V426 n'archeologise que les decimales
+INTERNES). Pool PINNE dans ce booking, valeurs recopiees des sources
+primaires (PDG 2025, Table 1.1 Phys. Constants revisee sept. 2025 ;
+CKM review rpp2025 eqs. 12.9/12.10/12.11/12.15 et Sec. 12.3.1 ;
+CODATA 2022 via PDG) : alpha = 7.2973525643e-3 ; alpha^-1 =
+137.035999177 ; G_F = 1.1663785e-5 GeV^-2 ; sin2theta_hat(M_Z) MSbar
+= 0.23122 ; s_bar^2 effectif = 0.23154 ; alpha_s(m_Z) = 0.1180 ;
+m_W = 80.3692 GeV ; m_Z = 91.1880 GeV ; m_p/m_e = 1836.152673426 ;
+m_e = 0.51099895069 MeV ; m_p = 938.27208943 MeV ; m_n =
+939.56542194 MeV ; G_N = 6.70883e-57 GeV^-2 (forme GeV de la Table
+1.1) ; |V_cd| = 0.221 ; |V_cs| = 0.975 ; |V_cb| = 41.1e-3 ;
+|V_tb| = 1.010 ; |epsilon_K| = 2.228e-3 ; Re(epsilon'/epsilon) =
+1.67e-3 ; et le rapport DERIVE m_W/m_Z calcule par programme a partir
+des deux masses PINNEES (garde de reproductibilite, consigne). 19
+entrees + 1 derivee. AUCUN cadran : chaque valeur est recopiee
+verbatim avec sa reference en commentaire dans le script ; la marge
+d'incertitude experimental est CONSIGNEE avec la valeur et intervient
+AU TRIBUNAL seulement (un hit dans la marge n'est PAS une lecture
+exacte a 1e-9 — il passe au tribunal). LEGENDE 1 : census singles/
+paires/triples (produits, quotients, sommes, differences — protocole
+V419/V420 verbatim) a 1e-9 relatif sur les 5 cibles OPEN ; chance
+bookee <= 1e-2 par cible CONSIGNEE. LEGENDE 2 : les 9 couplages O(1)
+ou petits {alpha, sin2theta_hat, s_bar^2, alpha_s, |V_cd|, |V_cs|,
+|V_cb|, |V_tb|, |epsilon_K|} entrent comme kappa dans l'operateur
+certifie V431 (machinerie recopiee verbatim, 351 chaines, prescan
+n=1..48, extension dps50 binomial commutant, candidates F_10 dans
+(0.9, 1.001], <= 12). Lecture bookee d10 = F_10 ; porte 1e-9, NEAR
+5e-4 ; chance bookee <= 1e-1 par cible CONSIGNEE. Decision:
+MEASURED-CENSUS-MAP (la mesure publiee ne lit pas la porte : la carte
+de l'input mesure est close) / hit <= 1e-9 : tribunal
+V434_ingredient_tribunal OBLIGATOIRE BOOK AVANT mesure
+(famille vs independant — les constantes DERIVEES de la famille-cible
+(masse de Planck, v, rapports contenant G_N et M_P) sont declarees
+FAMILLE a priori, consignees : la porte O8 vient de v/M_P) / NEAR
+leg 2 : escalade reservee idem V431. AUCUN claim sans tribunal.
+Provenance externe verifiee ce jour : recherche web des decimales de
+la porte (0.96387...) — ZERO hit vers une constante publiee connue ;
+consigne.
