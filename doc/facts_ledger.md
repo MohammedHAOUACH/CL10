@@ -3071,3 +3071,32 @@ donnees certifiees (nouveau theoreme/input) ou famille continue
 EPINGLEE par theoreme ; consigne OPEN, jamais reglee. papier TOUCHE
 par ce pli : clause au paragraphe cellule doree (Section 14). Le
 corpus est a 339 experiences (336 publication), 335 PASS + 4 rouges.
+
+**V428, quatorzieme compagnon (booking 2026-11-11 + trois addenda
+avant run 77f7d72a/9c756472/ee4ea3da) — LA POIGNEE « FAMILLE
+EPINGLEE » EST ATTAQUEE ET CARTEE : ZERO RELEVE PAR LES PERIODES
+ICOSAEDRIQUES EPINGLEES.** Donnees PINNEES par theoreme : les 24
+triplets de parametres Kummer-Riemann du triangle (2,3,5) (theoreme
+de Schwarz : monodromie projective FINIE icosaedrale — differences
+d'exposants exactement (1/2,1/3,1/5), aucun cadran) evalues aux 62
+points de ramification du dessin de Klein certifie (12 normales de
+faces rejouees en paires exactes Q(sqrt5) + garde d'adjacence
+6/-1, 30/+1/sqrt5, 30/-1/sqrt5 ; 20 sommets, 30 milieux d'arretes
+construits par produit scalaire exact +sqrt5 ; carte stereographique
+d'axe generique (1,2,3)/sqrt6 consignee = addenda 2 — deux milieux
+sur l'axe standard) + monomes Gamma(k/30) Chowla-Selberg (29 + 812
+rapports). Scan 3817 simples + 1.73e7 produits/rapports a 1e-9 vs
+les 5 cibles OPEN : ZERO hit (0 candidat fenetre) ; gaps clos
+consignes (2.9e-5 mu_req, 9.9e-5 target_insertion — echelle de
+hasard pour un pool de 3817, consignes comme tels). T0 8/8 : ancre
+Gauss-Gamma exacte 0.0e+00 a dps70, 2F1(.,0)=1 x24, 62 z distincts
+hors coupe. Decision PERIOD-NO-RELATION (pass TRUE, 12/12 ; 2.6 s).
+LES DEUX POIGNEES NOMMEES SONT DESORMAIS ATTAQUEES ET CARTEES :
+produits d'habitats certifies (V423-V425), donnees du corpus
+(V426-V427), famille epinglee par theoreme (V428) — le residuel O8
+est PERMANENT et sa limite est la consigne honnete du programme,
+pas un echec a cacher ; il reste que l'ingredient doit etre APPORTE
+du dehors par un travail qui n'existe pas encore. papier TOUCHE par
+ce pli : clause V428 au paragraphe cellule doree (Section 14). Le
+corpus est a 340 experiences (337 publication), 336 PASS + 4
+rouges.

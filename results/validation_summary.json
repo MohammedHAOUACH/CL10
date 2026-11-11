@@ -1,6 +1,6 @@
 {
-  "n": 339,
-  "n_pass": 335,
+  "n": 340,
+  "n_pass": 336,
   "n_inconclusive": 0,
   "n_failed": 4,
   "pass": false,
@@ -10,7 +10,7 @@
   "n_backend_gpu": 65,
   "hard_tier": false,
   "hard_tier_inconclusive": [],
-  "hard_tier_n": 199,
+  "hard_tier_n": 200,
   "n_untiered": 83,
   "untiered": [
     "V100_vertex_correction",
@@ -460584,6 +460584,142 @@
         "checks": [
           {
             "name": "VERDICT: TRIBUNAL-ALL-FAMILY - all 29 raw hits are target-family copies (truncated or dps-print), grid residuals built against the target, or stored-cofactor tautologies / the published decomposition: ZERO independent coincidence. The ARCHAEO-HIT is REFUTED as ingredient. The corpus's own certified data channel is EXHAUSTED modulo the targets themselves (fortress V426 CONFIRMED and hardened): the ingredient, if any, must be brought IN - new certified data or the theorem-pinned family",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "V428_icosahedral_period_census",
+      "dir": "V428_icosahedral_period_census",
+      "tier": 1,
+      "property": "the theorem-pinned handle attacked with NEW certified data: Kummer-Riemann 2F1 values of the triangle (2,3,5) at the 62 ramification points of the certified Klein dessin + Chowla-Selberg Gamma monomials - pinned constants, no dials",
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "PERIOD-NO-RELATION",
+      "returncode": null,
+      "crashed": false,
+      "stale": false,
+      "wall_time": null,
+      "backend": null,
+      "verdict": {
+        "id": "V428_icosahedral_period_census",
+        "tier": 1,
+        "property": "the theorem-pinned handle attacked with NEW certified data: Kummer-Riemann 2F1 values of the triangle (2,3,5) at the 62 ramification points of the certified Klein dessin + Chowla-Selberg Gamma monomials - pinned constants, no dials",
+        "status": "PERIOD-NO-RELATION",
+        "pass": true,
+        "data": {
+          "targets": {
+            "observed_coefficient": "2.0765641111738322167",
+            "target_insertion_0.96388": "0.96387875698641056754",
+            "sum_factor_2.31_exact": "2.299181730759415565",
+            "mu_req": "0.97374491895682246945",
+            "clock_twin_0.1999980": "0.1999980000000000091"
+          },
+          "n_points": 62,
+          "real_z": 0,
+          "min_sep": "0.085972916",
+          "kummer_triples": [
+            "(-1/60,11/60,1/2)",
+            "(-1/60,11/60,2/3)",
+            "(-1/60,19/60,1/2)",
+            "(-1/60,19/60,4/5)",
+            "(-1/60,29/60,2/3)",
+            "(-1/60,29/60,4/5)",
+            "(11/60,31/60,1/2)",
+            "(11/60,31/60,6/5)",
+            "(11/60,41/60,2/3)",
+            "(11/60,41/60,6/5)",
+            "(19/60,31/60,1/2)",
+            "(19/60,31/60,4/3)",
+            "(19/60,49/60,4/5)",
+            "(19/60,49/60,4/3)",
+            "(29/60,41/60,2/3)",
+            "(29/60,41/60,3/2)",
+            "(29/60,49/60,4/5)",
+            "(29/60,49/60,3/2)",
+            "(31/60,61/60,6/5)",
+            "(31/60,61/60,4/3)",
+            "(41/60,61/60,6/5)",
+            "(41/60,61/60,3/2)",
+            "(49/60,61/60,4/3)",
+            "(49/60,61/60,3/2)"
+          ],
+          "n_singles": 3817,
+          "pair_window_checks": 0,
+          "closest_single": {
+            "observed_coefficient": [
+              0.00041299497134056763,
+              "GAM|12/27|ratio"
+            ],
+            "target_insertion_0.96388": [
+              9.917672868819949e-05,
+              "2F1|9|52|re"
+            ],
+            "sum_factor_2.31_exact": [
+              0.000808004388562091,
+              "GAM|10/24|ratio"
+            ],
+            "mu_req": [
+              2.9460157094152173e-05,
+              "2F1|7|11|re"
+            ],
+            "clock_twin_0.1999980": [
+              0.0005190666571307234,
+              "GAM|14/3|ratio"
+            ]
+          },
+          "chances_booked": "<= 5e-2 per target; total <= 2.5e-1 (consigned low-prior lottery: the candidates are PINNED, so a hit would be structural)",
+          "hits": []
+        },
+        "checks": [
+          {
+            "check": "T0a: the five OPEN targets read verbatim from the V419 artifact (['clock_twin_0.1999980', 'mu_req', 'observed_coefficient', 'sum_factor_2.31_exact', 'target_insertion_0.96388'])",
+            "ok": true
+          },
+          {
+            "check": "T0b-1: the 12 face normals recovered as exact pairs == the certified (0,+-1,+-phi)-class (6 antipodal pairs)",
+            "ok": true
+          },
+          {
+            "check": "T0b-2: icosahedral face adjacency: dots among the 66 pairs == 6 x -1, 30 x +1/sqrt5, 30 x -1/sqrt5 ({'(Fraction(0, 1), Fraction(1, 5))': 30, '(Fraction(0, 1), Fraction(-1, 5))': 30, '(Fraction(-1, 1), Fraction(0, 1))': 6})",
+            "ok": true
+          },
+          {
+            "check": "T0b-3: 20 distinct vertex directions (10 antipodal pairs), norm^2 = 3 for all",
+            "ok": true
+          },
+          {
+            "check": "T0b-4: dodecahedron edges by exact dot = +sqrt5: 30 edges, every vertex degree 3; 30 midpoints (15 antipodal pairs), norm^2 = 6+2sqrt5",
+            "ok": true
+          },
+          {
+            "check": "T0b-5: 62 distinct ramification points (min pairwise sep 8.6e-02), NONE on the 2F1 cut [1,inf) (count 0); 0 real z all inside the unit disk",
+            "ok": true
+          },
+          {
+            "check": "T0c: Kummer-Riemann set: 48 ordered / 24 modulo a<->b, every triple's Riemann-P differences an exact permutation of (1/2,1/3,1/5)",
+            "ok": true
+          },
+          {
+            "check": "T0d: 2F1(...,0)=1 for all 24 (bad 0); Gauss Gamma closed form at z=1 for (Fraction(-1, 60), Fraction(11, 60), Fraction(1, 2)) rel dev 0.0e+00 <= 1e-30",
+            "ok": true
+          },
+          {
+            "check": "T0e: Gamma monomials: 29 singles + 812 ordered ratios <= 841 as booked",
+            "ok": true
+          },
+          {
+            "check": "T0f: pair budget: 7282836 products + 10063368 same-sign ratios = 1.73e+07 <= 1.8e7 (third addendum cap)",
+            "ok": true
+          },
+          {
+            "check": "census complete: 3817 singles + 17346204 product/ratio pair classes vs the five OPEN targets at 1e-9",
+            "ok": true
+          },
+          {
+            "check": "PERIOD-NO-RELATION: the pinned icosahedral periods (24 Kummer x 62 Belyi points) + Chowla-Selberg Gamma monomials and their products/ratios carry NO 1e-9 reading of any OPEN target - closest gaps consigned; the theorem-pinned handle is now ATTACKED and MAPPED like the habitat-product handle (V423-V427): the O8 residual is PERMANENT, consigned OPEN, never tuned",
             "ok": true
           }
         ]
