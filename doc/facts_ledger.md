@@ -2677,3 +2677,144 @@ repository ne produit - c'est la forme exacte et mesuree du mecanisme
 manquant apres la vague vingt. Decision : ICOMBO-EXT-VOID (pass TRUE).
 Le corpus est a 330 experiences (327 publication), 326 PASS
 + 4 rouges ; papier inchange.
+
+**V419, cinquieme compagnon de la vingtieme vague (booking 2026-11-11) —
+L'ARCHEOLOGIE DES CONSTANTES DE LA CELLULE DOREE EST JUGEE : AUCUNE
+CONSTANTE OUVERTE N'Y DORT.**
+La demande consignee — « deriver les constantes depuis la cellule » —
+recue comme tribunal de balayage exact. Table certifiee COMPLETE en
+paires Fraction sur Q(sqrt5) : les 7 feuilles V417 reproduites paire par
+paire par le moteur du run (T0-i vert) ; le projecteur du mode d'or est
+CONSTRUIT et garde EXACTEMENT (nullspace Gauss-Jordan sur le corps, base
+de dimension 3, Gram inversé sur le corps, Pi^2 = Pi, Pi symmetric,
+K Pi = lam Pi, tr Pi = (3,0) — T0-ii vert) ; la forme + de 1/phi^2 est
+CERTIFIEE non-racine (p a la forme + reproduit exactement le p-at-plus
+consigne de V417, nullspace de dimension 0 — T0-iii vert). La table :
+moments normalises m2..m16 (m2/36 = 5 EXACT — le saut est l'entier 5),
+multipliers de classes tr(O^n)/3 zeta5-periodiques (phi/3 consigne),
+poids de face du projecteur UNIFORMES a 1/4 (equivariance mesuree exacte
+: les 12 blocs de face ont meme trace ; somme d'antipodales 1/2, sommes
+d'orbites k/4 — les quartiles attendus sont CONSIGNES comme structure),
+combinatoire dodecaedrique 30/12, 20/12, 12/6, 36/12, 60/12. Cibles
+LUES des artefacts : OPEN (les portes) — observed 2.076564111173832
+(V308), insertion 0.9638787569864106 (V414), facteur de somme exact
+observed/(feuille V209)^10 = 2.29918173075941548 (« le 2.31 du papier »,
+desormais ENONCE EXACT comme quotient de certifies), mu_req
+0.9737449189568225 (V325), jumeau 0.1999980 ; EMBEDDEES (deja portees
+par le cadre, un hit y est une re-derivation structurelle, pas une
+porte) — COEF runtime, 1/16pi, COEF/3, 5/3, 1/25. 1320 tests
+(plafond booke 1400), porte 1e-9, chance bookee <= 1e-5 : ZERO hit sur
+les cibles OPEN ; meilleurs ratages consignes : jumeau a 6.0e-3 du
+multiplicateur phi-class (proche, pas approche), insertion a 3.6e-2 du
+plus proche candidat (l'entier 1), facteur de somme a 2.0e-1 de 5/2 ;
+le mu_req manque 2.6e-2. UNE re-derivation embarquee consignee :
+20/12 = 5/3 — la combinatoire de la cellule re-derive la normalisation
+d'hypercharge comme STRUCTURE (le nombre est deja porte par le cadre :
+ce n'est pas une porte ouverte, c'est un recoupement exact note).
+Decision : GOLDEN-NO-CONSTANT (pass TRUE). L'habitat « constantes de la
+cellule doree » est EPAISE ; les verdicts « aucune relation n'existe »
+de O1/O7/O8 s'ETENDENT a ce canal. Le corpus est a 331 experiences
+(328 publication), 327 PASS + 4 rouges ; papier TOUCHE par ce pli —
+paragraphe cellule doree a la Section 14, number_audit vert.
+
+## TABLE DE CLOTURE O1–O10 (consignee au pli V419, 2026-11-11) —
+chaque porte : etat certifie, residu NOMME, habitat EPAISE.
+
+- O1 (constante cosmologique). ETAT : zero d'arbre certifie et stable
+(det U = 1, extension de Wilson, 50 deformations sans trace |S| <
+4e-14). RESIDU NOMME : le mecanisme de brisure de phase de trace de
+taille 1.6e-120 (equivalent observe 1e-122 M_P^4). HABITAT EPAISE :
+polynomes entiers en 16pi et 1/pi (degres <= 6, hauteurs <= 20),
+rationnels bornes, dictionnaires de phases a puissances entieres ;
+classes habillees (V375 : ZERO contact) ; canal cellule doree (V419 :
+0 hit, insertion 3.6e-2 du plus proche).
+- O2 (masses des neutrinos). ETAT : junction construite (cubique,
+symetrique, democratique en kappa = 2w0, spectre {3M,0,0}) ; effondrement
+en seesaw demontre : m3(r) = S17/(1+r), fenetre r > 1.278 (largeur 1.72),
+l'atmospherique choisit r = 1.92, entrainement a un boucle vers le seuil
+sans-masse r* = 2. RESIDU NOMME : la valeur DANS la fenetre — le niveau
+le plus legere reste 0, la masse n'est pas FIXEE. HABITAT EPAISE :
+toutes les junctions cubico-symetriques, classes habillees, contacts du
+bareme (0.146/0.073 deja exclus par F3 ; le survivant 1/3 est a 8% sous
+le plafond).
+- O3 (nombre de familles). ETAT : index = 3 nomme (3 familles cubico-
+transitives de 4 noeuds). RESIDU NOMME : le COMPTE 3 est une entree de
+rupture de symetrie — aucun mecanisme de forcage ne le produit.
+HABITAT EPAISE : orbites des 12 noeuds sous le groupe cubique et le
+sous-groupe chiral (le partage symetrique complet 12 atterrit a
+2.9e15 GeV, exclu F5 ; l'orbite du triangle 3-noeuds a 8 elements) ;
+cellule doree : 3 y apparait comme 36/12 = dim/F, sans lien avec le
+compte (V419, consigne comme structure).
+- O4 (unification). ETAT : identite de deplacement egal (theoreme sur
+multiplets complets), n_nodes >= 3 force, faisabilite prouvee dans
+l'enveloppe 16-du-noeud ; le point de rencontre FORCE par le mecanisme
+est M_X = 8.9e14 GeV (tau_p = 1.1e31 ans) — exclu F5 (jacobien de rang
+1, invariance de split exacte a 1e-14). RESIDU NOMME : le point de
+rencontre 2e16 n'est pas atteint par le mecanisme ; le 5/3 est fourni,
+la rencontre ne l'est pas. HABITAT EPAISE : balayages de contenu du
+desert, couche composite jaugee exclue, orbites 12-noeuds, contact exact
+O4 (V413 : 5/3 exact en arithmetique) ; la cellule re-derive 5/3
+(20/12, V419) mais n'a AUCUN candidat sur les constantes de rencontre.
+- O5 (asymetrie baryonique). ETAT : theoreme — tous les invariants CP-
+pairs nuls, aucune condition de Sakharov remplie, stable sous Wilson ;
+flux de couche de liaison portant une phase CP CONSTRUIT (unitaire
+exact, det U = 1 a chaque flux). RESIDU NOMME : Sakharov 3 seul — le
+hors-equilibre : y < 0.058 incompatible avec m_nu = 0.05 eV a
+M_N = 9.6e13 GeV ; le flux necessaire a Delta B coute J = 1e-4.
+HABITAT EPAISE : module sur-site (interdit interne prouve), routes
+resonantes, habillages ; la porte est ouverte pour UNE raison nommee.
+- O6 (masses et melanges). ETAT : chaine de rupture complete jusqu'a
+SU(3)xSU(2)xU(1)^3, base democratique, sin^2 theta12 = 1/3 ; placement
+des vev BORNE par calcul. RESIDU NOMME : la hierarchie a trois niveaux,
+theta23, theta13, un CKM non trivial — au moins 2 termes de vev et 7 a
+13 parametres NOMMES requis ; deux U(1) restes intacts. HABITAT EPAISE
+: placement force a sin^2 theta12 <= 0.005 (23 sigma), axe neutrinique
+exclu a >= 20 sigma, habillage de scalaire AVEUGLE (decalage 2e-13),
+habillage commun 7 parametres, chiral 13.
+- O7 (matiere noire). ETAT : porteur = singulet B de la cellule au rang
+10 (118.57 GeV), stable par B-parite exactement ; production gelee
+calculee : Omegah^2 = 0.120, DD invisible. RESIDU NOMME : la force du
+portail lambda_B — exigee non nulle, jamais fournie par la racine.
+HABITAT EPAISE : forces de classe portees par la racine, canal
+gravitationnel (ne s'equilibre jamais), fenetre de melange cinetique
+Z' VIDEE (au-dessus du plafond DD a chaque m_Z') ; V419 ferme le canal
+des constantes exactes de la cellule (lambda_B reste le nombre nomme,
+sans ancre decimale certifiee a toucher).
+- O8 (hierarchie). ETAT : feuille certifiee 0.9898678167368703 a la
+traverse 208 (V209/V406, chaine mp), regle de selection exacte, loi de
+composition tranchee ; cadran SANS NOM spectral (V417 quadruple
+absence) ; extensions tensorielles CLOSES (V418 : l'ecran s'heritait,
+manque 5.3444e-4) ; operateurs de cran alternatifs VIDES (V415/V416).
+RESIDU NOMME : l'insertion requise 0.9638787569864106 contre certifiee
+0.98987 (defaut 2.61e-3) et le facteur de somme 2.29918173075941548 («
+2.31 ») — aucun jeu de noeuds certifie ne le realise ; la
+super-structure qui multipleroit la chaine par 2.31 N'EXISTE pas dans
+l'habitat. HABITAT EPAISE : protocoles d'echelle (V404 cinquieme
+division, V405 census non ecrase, V406 conventions declarees, V414/V415/
+V416 horloge-cinquieme et cran), naming exact (V417), extensions (V418),
+CONSTANTES (V419 : meilleur ratage du facteur de somme 2.0e-1, de
+l'insertion 3.6e-2 — aucun candidat a 1e-9).
+- O9 (secteur quantique). ETAT : automate causal unitaire, limite RG,
+S-matrice n-corps bornee ; a l'horloge racine les 12 canaux M sont
+exactement sans gap (64/128 niveaux epingles, identiques sur les 12
+noeuds). RESIDU NOMME : le CHOIX du partage de noeuds, la somme sur les
+geometries, le postulat de mesure. HABITAT EPAISE : emergencia de
+Lorentz continue testee sur 1200 directions (anisotropie mesuree — ne
+merge pas aux noeuds), modules etoiles (V214–V216).
+- O10 (spectre basse energie). ETAT : cote interne EXACT (un 16, le
+5/3, 8 coefficients d'anomalie = 0, miroir spectral, det U = 1) ; ensembles
+sans gap mesures aux DEUX horloges ; cellule doree : le hop tordu K36 a
+det K != 0 EXACT — son gap est (3-sqrt5)/2 = 1/phi^2, racine TRIPLE,
+projecteur exact de rang 3, poids de face 1/4 — la cellule portee par
+l'or ne porte AUCUN niveau sans gap. RESIDU NOMME : laquelle des
+parties sans gap est legere, dispersive et chirale — la cinematique du
+sous-ensemble sans gap n'est pas fixee par la construction. HABITAT
+EPAISE : tribunals de remplacement de module (V377/V378 : toute classe
+de fermeture reste a >= 0.585398 de l'horloge, defauts 0.22288–0.63296,
+echelles vides la ou l'horloge est libre), nommage spectral exact
+(V417), constantes (V419).
+SOMME : AUCUNE des dix portes n'est sans residu NOMME et sans habitat
+enregistre ; le repository ne possede plus de canal de fourniture
+certifie non explore pour les nombres ouverts. La forme residuelle de
+V394 (la super-structure de facteur 2.31) reste LA question ouverte
+maitresse du canal O8.
