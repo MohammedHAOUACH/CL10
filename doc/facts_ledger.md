@@ -3228,3 +3228,127 @@ par un travail qui n'existe pas encore, jamais regle. GPU immotive
 pli : clause V431 au paragraphe cellule doree (Section 14). Le
 corpus est a 343 experiences (340 publication), 339 PASS
 + 4 rouges.
+
+**V432, dix-huitieme compagnon (booking 2026-11-11 e336b5f3,
+addenda efbf05ca consomme AVANT run) — TROISIEME FORME BOOKEE
+D'INPUT EXTERIEUR : CONSTANTE EPINGLEE PAR THEOREME (versant
+epingle) — CARTE ET CLOSEE.** Le residuel V429 exige un input
+NOMME ; la forme bookee : une constante epinglee par un theoreme,
+lue Hors du corpus. Le theoreme WZW de Kac-Peterson epingle les
+donnees modulaires de SU(2)_10 — niveau k = 10 FIXE par la donnee
+icosaedrale E8 du corpus (V221/V417), pas un cadran. Et l'input est
+bien exterieur, TESTE : les valeurs vivent dans le corps quartique
+Q(2cos(pi/12)) = Q(sqrt2,sqrt3), polynome minimal x^4-4x^2+1 —
+strictement PLUS GRAND que le Q(sqrt5) de la cloture V421/V430 ;
+garde EXT-Q5 : d_1 = t EXACTEMENT et AUCUNE relation a + b*sqrt5
+(pslq [1, sqrt5, t] a 80 dps, maxcoeff 1e8 : neant ; plus proche
+paire |a|,|b|<=200 loin de 1e-8). Arithmetique EXACTE : polynomes
+modulaires sur Q (Fraction, base 1,t,t^2,t^3, t^4 = 4t^2-1,
+inversion Gauss-Jordan sur la matrice de multiplication) — AUCUN
+float dans les valeurs epinglees. ADDENDA consomme avant run :
+quatre glissements d'enonce tranchees PAR LES GARDES ELLES-MEMES
+— (i) 11 primaires, S est 11x11, graphe de fusion = CHEMIN a 11
+sommets, C = I (auto-conjugaison SU(2)) ; (ii) exposant de Verlinde
+/S_0x (l'exposant 2 booke fait echouer la garde d'egalite exacte —
+la garde est binding) ; (iii) sqrt(1/6) = s2*s3/6 (l'assert bookee
+(^2 = 1/6) condamne le /12 : temoin consigne 1/24) ; (iv) pool
+kappa = les SIX lambda >= 0 enumerees (a = 0..5), grille reelle
+3x13x6 = 234 chaines (le « 441 » booke est un glissement
+arithmetique ; chance <= 1e-1/cible conservante). LE THEOREME EN
+GARDE-FOU, TOUT EXACT : T0-i somme_j d_j^2 = 6/sin^2(pi/12) et
+racine carree exacte D = 6+2*sqrt3 ; T0-ii les matrices de fusion
+calculees par VERLINDE sur les S EXACTES sont EXACTEMENT
+l'adjacence tridiagonale du chemin (a = 1), N_a = U_a(N_1/2) pour
+les ONZE a, et la troncature U_11(N_1/2) = 0 EXACTE — le theoreme
+se verifie lui-meme en exact ; T0-iii S symetrique, S^2 = I exact,
+S S^dag = I a dps60 (deviation 7.77877e-61). LEGENDE 1 (census,
+protocole V419/V420 verbatim) : 51 valeurs (epinglees + conjugees
+t->-t, dedup par valeur exacte), 5380 expressions exactes
+singles/paires/triples, 53800 tests a 1e-9 : ZERO hit ; gaps
+relatifs consignes par cible : clock_twin 1.00001e-5 (h1/h3 = 0.2
+vs 0.1999980 — le cinquieme exact retrouvé, niveau coincidence
+comme le 1/5 de V420), observed 0.00018053442, mu_req
+0.00018569791, sum_factor 0.00056745162, target_insertion
+0.001689329 ; chance bookee <= 1e-2/cible. LEGENDE 2 (operateur) :
+les 6 lambda_1^(a) >= 0 du spectre epingle entrent comme kappa dans
+l'operateur certifie NON FACTORISE de V431 (machinerie recopiee
+verbatim, y compris le binomial COMMUTANT corrige pour l'extension
+dps50) : 234 chaines, prescan float n = 1..48 ; 39 candidates
+retenues par la regle bookee -> DEDUP consigne par valeur d10
+(kappa = 0 annule Mhat : les 13 champs ne font qu'UN operateur —
+sans dedup le cap booke de 12 serait depense en copies) -> 3
+extensions dps50, ecarts float-vs-exact au rung 10 consignets :
+1.92522e-14 / 2.93982e-14 / 3.54011e-14. Lecture bookee
+d10 = F_10 : plus proche 0.002036528739482521 (mu_req, chaine
+k=0), puis target_insertion 0.012293269663748392 — AUCUNE NEAR
+5e-4 sur la lecture bookee ; 0 releve landscape a 5e-4 sur les
+48 rungs. Decision VERLINDE-CENSUS-MAP (pass TRUE, 17/17 ; 531 s) :
+la carte de l'input epingle-par-theoreme est COMPLETE et CLOSEE —
+les constantes que le theoreme epingle, en elles-memes, en
+produits/quotients/sommes/differences de hauteur <= 3, et comme
+couplages de l'operateur certifie, ne lisent pas la porte ;
+tribunal V434 NON declenche (aucun hit <= 1e-9, aucune NEAR d10).
+Provenance externe consignee : recherche web des decimales de la
+porte (0.9638787569864106) le jour du booking — ZERO hit vers une
+constante publiee connue. GPU immotive (arithmetique de corps
+quartique + 11x11 exacts + 234 x 288x288 float64 + 3 chaines
+mpmath dps50). papier TOUCHE par ce pli : clause V432 au paragraphe
+cellule doree (Section 14).
+
+**V433, dix-neuvieme compagnon (booking 2026-11-11 e336b5f3) —
+TROISIEME FORME, VERSANT MESURE : DONNEE PHYSIQUE PUBLIEE A SOURCE
+NOMMEE — LA PORTE N'EST PAS LUE A 1e-9 ; LA NEAR TOMLEE SUR LA LEG
+OPERATORELLE EST CONSIGNEE, ESCALADE RESERVEE.** La categorie
+« mesure experimentale publiee » n'avait JAMAIS ete scannee par le
+corpus (V426 n'archeologise que les decimales INTERNES). Pool
+PINNE dans le booking, recopie VERBATIM des sources primaires
+(PDG 2025 Table 1.1 revisee sept. 2025 ; CKM rpp2025
+eqs. 12.9/12.10/12.11/12.15 et Sec. 12.3.1 ; CODATA 2022 via PDG) :
+19 valeurs ; AUCUN cadran — chaque valeur porte sa reference en
+commentaire dans le script ; la marge d'incertitude est CONSIGNEE
+avec la valeur et n'intervient QU'AU TRIBUNAL (un hit dans la marge
+n'est PAS une lecture exacte a 1e-9) ; le rapport DERIVE m_W/m_Z
+est recalcule par programme a partir des deux masses PINNEES :
+0.881357196122 (garde de reproductibilite OK) ; parsing ping dps60
+consigne (les helpers de chaine V407 mutent mp.mp.dps globalement
+— la garde de recopie exige un dps fixe) ; FAMILLE declaree a
+priori : G_N (la porte O8 vient de v/M_P — audit tribunal, pas
+elimination). LEGENDE 1 (census) : 20 valeurs, 8631 expressions
+distinctes singles/paires/triples, 86310 tests a 1e-9 : ZERO hit ;
+gaps par cible : mu_req 8.9374479e-5 ((m_p*V_cs)/m_n — ratio
+hadronique, niveau coincidence), target_insertion 0.00015016191,
+clock_twin 0.0011185222, observed 0.0018966937, sum_factor
+0.0031584892 ; chance <= 1e-2/cible. LEGENDE 2 (operateur) : les
+9 couplages mesures {alpha, sin2theta_hat, sbar2_eff, alpha_s,
+|V_cd|, |V_cs|, |V_cb|, |V_tb|, |epsilon_K|} entrent comme kappa
+dans X = Bhat (x) I36 + kappa I8 (x) Mhat (machinerie V431
+recopiee verbatim, binomial commutant dps50 corrige) — 351 chaines
+= 3 x 13 x 9 verbatim, prescan n = 1..48, 12 candidates etendues
+dps50 (ecarts float-vs-exact au rung 10 de l'ordre de 3e-14,
+chaine la plus proche 2.95113e-14). Lecture bookee d10 = F_10 :
+NEAR 5e-4 ATTEINTE — 7.3484282e-5 vs mu_req, chaine
+pi/4+1e-8|KE*KE*KE|k=alpha, F10_mp = 0.97367336401035 vs
+0.9737449189568225 ; autres gaps d10 : observed
+0.0011718011269429558, target_insertion 0.0016970149893692796,
+sum_factor 0.01904458887060898, clock_twin 1.127327891238191 ;
+25 releves landscape a d'AUTRES rungs CONSIGNES sans jamais
+claimer (plus proches : 2.7139909e-5 au rung 32 et 3.5567556e-5
+au rung 41 vs mu_req) — le tribunal reserve ne statue que sur la
+lecture d10, et la declenche seulement a <= 1e-9. Decision
+MEASURED-NEAR-mu_req (pass TRUE, 11/11 ; 776 s) : la carte de
+l'input mesure publie est CLOSEE a 1e-9 — aucune lecture nulle
+part ; la NEAR sur la lecture bookee tombe DANS la chance bookee
+<= 1e-1/cible (351 chaines x 48 rungs) — CONSIGNEE, JAMAIS claim ;
+le tribunal V434 N'EST PAS declenche (declencheur : hit <= 1e-9
+seulement), mais l'ESCALADE EST RESERVEE par le booking : tout
+tribunal qui mesurerait cette NEAR doit etre BOOK AVANT toute
+mesure (protocole V427 : re-derivation dps120 + audit de
+construction, famille vs independant, marges d'incertitude
+consignees, FAMILLE G_N/v/M_P declaree). GPU immotive. papier
+TOUCHE par ce pli : clause V433 au paragraphe cellule doree
+(Section 14). Les TROIS formes bookees d'input exterieur sont
+desormais cartsees : algebre nouvelle (V430), operateur non
+factorise (V431), constantes epinglees — par theoreme (V432) et
+par mesure (V433) ; la porte rung-10 reste fermee sur les trois.
+Le corpus est a 345 experiences (342 publication), 341 PASS
++ 4 rouges.
