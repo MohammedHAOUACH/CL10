@@ -1,0 +1,9 @@
+OK  T0-i: certify_rotors green (1.3e-51 / 4.4e-16, ring 270) and all 270 twist entries exact in Q(sqrt5) (failures 0)
+OK  T0-ii: ih_table 120 elements, order census {1: 1, 5: 24, 2: 31, 3: 20, 10: 24, 6: 20}, all 1080 entries exact in Q(sqrt5), O^order = I EXACT in pairs, dets +-1 exact
+OK  T0-iii: ctrace_1152 factorization identity measured on real 1152x1152 operators over the three booked combinations (max rel dev 9.3e-16 <= 1e-12)
+OK  T0-iv: anchors read: V414 def10 0.9644132015 (gap 5.344e-04), V209 leaf 0.9898678167 intact read, V417 PENTGAP multiplicity 3 exact
+OK  T0-v: Weyl G2 zeta5 switches re-guarded (max 1.6e-16 <= 1e-9) and G3 Burnside rank 25 == 25 - the lift-5 forcing on 32 replayed before judging the extension
+OK  C-EXACT: mu_O(10) is EXACTLY in {1, 0} for every certified battery element (block-diagonal AND permutation forms; 48 fifth-carrying elements all mu(10) = 1 EXACT: the rung-10 screen is INHERITED exactly from the 32 side)
+OK  C-CENSUS: pentengine.step reproduced EXACTLY as a word in tensor generators (dev 0.0e+00 <= 1e-9) - certified cell x 32 data is tensorial; entangled certified data ABSENT (recorded)
+OK  C-DOOR: no certified tensor reading inside 5e-4 of 0.9638787570 (best nonzero reading misses by 5.344e-04)
+ICOMBO-EXT-VOID
