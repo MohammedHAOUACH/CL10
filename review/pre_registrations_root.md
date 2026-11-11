@@ -5708,3 +5708,58 @@ certifiee ne existe encore) / EXT-BROKEN (T0 en echec).
 Contingence: hote numpy/mpmath/Fraction; 1152^3 quelques matmuls +
 tables petites; PAS de GPU (petites tailles, pin maison des dossiers
 de naming). Couts: minutes.
+## V419_golden_cell_constant_archaeology - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; residual TRUE - parle a
+O8/O4/O1/O7 et a la demande explicite du registre:Deriver les
+constantes cherchees depuis la cellule doree, archéologiquement.)
+Property: la cellule dorée (V358/V417/V418: K36 aux entrees exactes
+dans Q(sqrt5), PENTGAP-EXACT racine triple, multiplicateur golden
+phi/3) porte-t-elle EN EXACT les constantes que la theorie cherche
+sans les produire? Papier l.877: la valeur observee exige un facteur
+de somme 2.31 - "non-integer over exactly equal channels, realized by
+no node set" - et l'amplitude d'insertion 0.9638787569864106; O1/O7:
+le facteur de phase 1.6e-120 et le portail lambda_B sont consignes
+"no relation exists" sur les boites polynomiales en 16 pi et 1/pi;
+V417: zero hit sur les 7 feuilles deja. Cette vague: TABLE COMPLETE
+des constantes certifiees de la cellule, calculees EXACTES en paires
+Q(sqrt5), balayees contre la liste consignee des cibles.
+Table certifiee (tout EXACT, paires, sans float interne):
+(a) les 7 feuilles V417 relues (ancre); (b) moments m2..m16 de K36
+(puissances exactes, traces exacts) normalises m_k/36^{k/2} et leurs
+racines quand exactes; (c) l'or et ses puissances phi, phi^2, 1/phi,
+1/phi^2 = (3 - sqrt5)/2 = PENTGAP; (d) MULTIPLICATEURS de classes:
+tr(R^n)/3 sur les 5 classes propres de I (I_h sous-groupe direct) -
+zeta5-periodiques; (e) POIDS DE PROJECTION des deux modes d'or:
+projecteur EXACT Pi(lam) = nullspace exact de (K36 - lam I) sur
+Q(sqrt5) (Gauss-Jordan en paires), Pi = B(B^T B)^-1 B^T - gardes
+Pi^2 = Pi, Pi symetrique, K Pi = lam Pi, tr Pi = multiplicite, TOUT
+EXACT; poids par face tr3(Pi_uu)/3 (attendu uniforme 1/4 par
+equivariance I_h - mesure exacte), sommes d'orbites de faces
+(paires opposees, orbites 2/3/4/6/12): les sommes exactes; (f)
+combinatoire certifie du dodecaedre: F/E/V = 12/30/20 et ratios
+30/12, 20/12 = 5/3 (le facteur d'unification DEJA la), 12/6 axes
+C5, 36/12; (g) ratios de traces: m4/m2^2, m6/m2^3, m2/4 et m2/36.
+Cibles LUES dans les artefacts (aucune constante codee en dur):
+observed coefficient 2.076564111173832 (V308/V59/V255), target_deficit
+0.9638787569864106 (V414), facteur de somme exact = observed /
+(0.9898678167368703)^10 (feuille V209 a la 10e puissance, mp dps 50 -
+~2.2988, le "2.31" du papier), mu_req 0.9737449189568225 (V325),
+COEF runtime (V414 coef_runtime), LOOP 1/(16 pi) et COEF/3, 5/3 et
+1/25 (normalisations consignees), jumeau d'horloge 0.1999980.
+Test booke: candidate (paire -> mp dps 50) vs cible: |c - t| <=
+max(1e-9, 1e-9 |t|) - compte de tests consigne (~1 400), chance
+<= 1e-5 (densite 2e-9 par test sur l'eventail des cibles).
+Gardes T0: (i) relire les 7 feuilles V417 depuis l'artefat et les
+REPRODUIRE exactes depuis la machine de V417 recopiee (moments/
+charpoly: egualite paire par paire); (ii) projecteurs gardes EXACTS
+(supra); (iii) cible lues != 0 et cles d'artefats presentes.
+Decisions: GOLDEN-CONSTANT-<id> (une constante cherchee EST portee
+exacte par la cellule: la derivation est LA - batterie physique AVANT
+toute affirmation au papier, protocole papier au pli suivant) /
+GOLDEN-NO-CONSTANT (honest negative, pass TRUE: table consignee,
+meilleurs manquages enregistres, la voie "constantes de la cellule"
+est epuisee pour O8 comme pour O1/O7 - renforce les verdicts publies
+"no relation exists"; papier inchange ici sauf consignation ledger) /
+GOLDEN-BROKEN (T0).
+Contingence: hote Fraction/mpmath; 36^3 x ~16 produits + Gauss-
+Jordan 36 exact - secondes; pas de GPU. Cadran: AUCUN.
