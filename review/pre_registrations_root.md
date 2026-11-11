@@ -5928,3 +5928,50 @@ nourrit pas plus que les points : la borne V421 tient aussi pour les
 tours) / BROKEN (T0).
 Contingence: numpy host; 169 mm 36x36 paires + 13 charpolys 13x13 +
 charpoly 36; minutes; GPU immotive (arithmetique exacte, consigne).
+## V423_golden_cell_ladder_completion - BOOKING (2026-11-11, run
+following; tier 1; category root_rebuild; suite 301; residual TRUE -
+parle a O8 et a la consigne du pli precedent : consolider et
+completer l'echelle certifiee du moteur par le canal golden cell).
+PARTIE A (consolidation, ancres LUES des artefacts, rejouees leger) :
+carte CONSOLIDEE de toutes les echelles certifiees NON ecrasees du
+corpus en un seul dossier : V209 (feuille pi/4@1e-8 : deficit
+0.9898678167368703, traverse 208), V404 (presentation A(5) :
+deficits et traverses consignees, rung-10 consigne), V405 (census
+des presentations candidates), V407 (pas parity-mixing : deficits
+0.8857389833 / 0.8856555448 / 0.8695823672, traverses 196/196/10,
+portes 0.0781/0.0782/0.0943), V421 (chaines du module de face :
+ECRESEE/DIVERGENTE) - table unique deficits/traverses/portes vs
+cible d'insertion 0.9638787569864106 LUE de V414. Garde A : les
+deficits lus reproduisent les portes enregistrees (arithmetique
+|deficit - cible| verifiee paire par paire decimalement).
+PARTIE B (completion, MESURE) : la chaine d'echelle CANONIQUE du
+module de face 36. Champs certifies exacts en paires : E = KE,
+S = KS (stellataire), A = KE+KS+KA (rayon spectral EXACT 7 consigne
+V422), KA (permutation, rayon 1), C = champ C5 de face (2pi/5 booke,
+unitaire, rayon 1). Normalisations CANONIQUES rayon 1 : E/rho_E,
+S/rho_S avec rho calcules par iteration de puissance dps60 +
+certificat polynome de norme Z (aucun cadran : le rayon est une
+propriete, pas un reglage). Grille BOOKEE 5x5 = 25 formes (D,U) :
+X = (D/ho_D)(U/ho_U)^2, contenu = filtre certifie de face
+(somme k=0..4 |somme_f tr(R_f^k M_ff)|, R_f rotations C5 exactes en
+paires) comme consigne V421 P3. Prescan float64 n = 1..400 :
+ds[n] = |contenu(X^n)| / contenu(U^n) / LOOP, lecture d10 = ds[10],
+croisement fenetre (1e-9, LOOP] ; extension mp EXACTE dps50 en
+paires (valeur absolue par signe exact de paire) pour les 3 formes
+au plus pres de la cible, n <= min(400, n*+40) comme avenant V404.
+Lecture : forme qui LIT la porte = |d10_mp - cible| <= 5e-4 (ou
+deficit au croisement dans la porte 5e-4). Grille BORNEE (25 formes
+deterministes, pas de balayage de hasard) : pas de probabilite de
+match a consigner - la borne est la liste complete des formes
+canoniques.
+Decisions: GOLDEN-LADDER-READ-<forme> (lit la porte : ouvre le
+dossier de derive des constantes - batterie physique avant claim,
+papier) / GOLDEN-LADDER-MAP (paysage complet consigne : 25 deficits
++ traverses + verdicts ecrasee/divergente/map ; l'echelle certifiee
+du moteur est alors COMPLETE comme carte et fermee par l'echantillon
+complet des formes canoniques du module de face; pass TRUE) / BROKEN
+(garde A ou T0).
+T0: feuilles V417 reproduites paire par paire; champs E,S,A,KA,C
+reconstruits et accord exact A = E+S+KA; rho(A) = 7.0 rejoue.
+Contingence: numpy host + mp paires; 25 chaines float64 (36^3 x 400
+chacune, secondes) + 3 chaines mp; minutes; GPU immotivé consigne.
