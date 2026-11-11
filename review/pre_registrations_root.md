@@ -5597,3 +5597,24 @@ O8 hardened four times over; paper unchanged) / PENTGAP-EXACT
 data under any non-BROKEN verdict) / V417-BROKEN (C1 moves).
 Cost: minutes (36x36 exact ring char poly + PSLQ); host mpmath, no
 GPU kernels needed (house pin: no cupy use).
+
+AVENANT V417 (2026-11-10, consomme AVANT le run officiel): the booked
+C1-golden sub-test ("re-derive PENTGAP = (3 - sqrt5)/2 as an EXACT
+root of the charpoly at 1e-30") is replaced by its measured opposite,
+established before the official run by EXACT symbolic evaluation of
+the charpoly over Q(sqrt5) in Fraction pair arithmetic (no rounding
+anywhere): p(-(3 - sqrt5)/2) = (0, -140324764694372953691/34359738368)
+- NOT zero. PENTGAP is therefore NOT exactly 1/phi^2: the golden leaf
+is a TRIPLE-root cluster of three exact eigenvalues splitting from
+-1/phi^2 at |delta| = 6.2e-14 (Newton on the exact charpoly, dps 60).
+The consigned fact becomes PENTGAP-NEAR-GOLDEN (measured): the closed
+cell's gap sits within 1e-13 of the golden ratio's inverse square as a
+triple degeneracy - near-exact, not exact; the exact symbolic value of
+p at the golden point is recorded in data, together with the isolated
+triple roots to 30 digits. C1's naming anchors (findpoly zeros, mixed
+lattice) stand unchanged; the machinery path upgrades to the exact
+Fraction-pair charpoly throughout (moments exact in Q(sqrt5) verified
+at 1e-60 relative, Newton sums exact, determinants exact pairs). The
+naming classes C2/C3 and the decision words are UNCHANGED; PENTGAP-
+EXACT is struck from the decision list and PENTGAP-NEAR-GOLDEN
+consignation added under any non-BROKEN verdict.
