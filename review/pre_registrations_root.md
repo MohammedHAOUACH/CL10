@@ -6660,3 +6660,99 @@ l'artefact lui-meme. La garde reelle : le replay dps50 concorde a
 l'artefact) et la derive dps120-vs-dps50 est 6,34e-49 ; 1e-25
 reste 9 ordres sous le bruit float64 (1e-16) qui signerait un
 vrai artefact.objet, juges, chance, verdicts : INCHANGES.
+
+## V438_new_algebra_closure_root_program - BOOKING (2026-11-12,
+run suivant ; PROGRAMME new-algebra OUVERT par decision auteur
+2026-11-12 : le probleme pose Section 14 (suite G0-G4, V394) cesse
+d'etre seulement pose - premier geste de construction : le
+root-scan de cloture, jamais scane par le corpus)
+
+tier 1 ; categorie root_rebuild ; suite 305. L'inversion est la
+nouveaute : V394/V411 evaluent la deviation de cloture sur des
+grilles d'horloges ; ici on calcule le polynome de cloture et on
+cherche ses RACINES sur le cercle unite. Si t0 est algebrique sans
+etre racine de l'unite, g_w = arg(t0) est TRANSCENDANTE
+(Hermite-Lindemann : log d'un algebrique != 0,1 est transcendant)
+et hors des deux recensements {pi*p/q} et rationnels - exactement
+la clause d'echappee du papier. Rigidity preservee : un polynome
+non nul ne peut pas avoir de racine transcendante, donc le scan
+des racines ne peut PAS tricher - toute cloture trouvee est
+arithmetiquement reelle.
+
+JAMBE A (exacte, CPU, exhaustive) : presentation jouet Cl(3,0)
+4x4 : H1,H2,H3 matrices de Pauli tensorisees (carrees = +I,
+antiquadratiques), plans T_ab = i H_a H_b (a<b, 3 plans),
+facteurs R_ab(m) = cos(m g) I - i sin(m g) T_ab. Mots : longueur
+L dans {2,3,4} x repetitions des 3 plans (81+729+6561 = 7371
+mots), multiplicateurs entiers m dans {1,2,3} par facteur
+(3^L), k <= 12. Entrees dans Z[i][1/2][t,t^-1] (cos g =
+(t+t^-1)/2, sin g = (t-t^-1)/(2i)) ; W^k par convolution exacte
+(denombre : degres <= 144 bilateres) ; substitution de Cayley
+t = (1+x i)/(1-x i) (x reel <=> |t|=1) ; gcd exact sur Q(i)[x]
+des 16 entrees de W^k - I ; racine reelle x de tout gcd non
+trivial => temoin. Classification obligatoire : PERIODIC
+(x dans {0,+/-1} <=> t0 racine de l'unite pour rationnels de
+Gauss ; sinon test racine-de-l'unite numerique sur t0 pour les
+racines de degre > 1), IDENTITY (gcd = tout : cloture identique
+en g, classe V356), TRANSCENDANTALE (sinon : g_w = 2 atan x
+transcendante prouvee, H-L). Garde A-exact : audit croise du gcd
+(100 mots au hasard : division exacte dans Q(i)[x] + accord
+numerique <= 1e-9). Audit datum (T0-constants) : les decimales
+bookees (0.2, 0.1999980, 2.076564111173832, 0.9638787569864106,
+0.9737449189568225, 0.9898678167368703) n'apparaissent NULLE
+PART dans les constantes/pools de la jambe A (seuls entiers,
+dyadiques, +/-i) ni dans le pool de multiplicateurs de la jambe B ;
+liste consignee.
+
+JAMBE B (GPU 1, numerique, classe certifiee) : classe ray V411
+recertifiee a la relecture = 4096 membres (m1..m6) in {1,2,3,4}^6
+du produit six-etapes V333 (machine V394 recopiee :
+V333.build(mults, g, cache) + closure_dist, kmax = V333.K_MAX).
+Root-scan de g dans [0.05, 1.55] (fenetre bookee V394 - elle
+n'est PAS centree sur 0.2, consigne) : grille 4096 equidistante,
+brackets minimum dev < 0.2, deux raffinements x512 par bracket,
+puis polishing golden-section float64 (~1e-14 sur g_w). Witness
+numerique = min dev <= 1e-12. Puis VERIFICATION mp dps40 (CPU,
+pattern V437 : memes matrices etapes float64 -> mpc, arithmetique
+dps40) : G1 = dev <= 1e-12 + 1e-13 de marge de plafond float64 ;
+tout temoin qui echoue au mp est DEGRADE et consigne.
+Calibration obligatoire (T0-V333-leaves) : le scan du membre
+(1,1,1,1,1,1) retrouve {pi/2, pi/4, 3pi/4} en k=2 (dev <= 1e-12)
+et le cinquieme 0.2 avec min_dev == 0.058175231162639354
+bit-identique a l'artefact V333 relu - si cette calibration
+tombe : MACHINERY-BROKEN, exit. GPU : CL10_V438_GPU=1 +
+CUDA_VISIBLE_DEVICES=1, probe reelle recopiee de V435 l. 93-111 ;
+fallback numpy si cupy indisponible avec classe redite a {1,2}^6
+(64 membres) CONSIGNEE.
+
+JAMBE C (jugement des temoins) : G0 unitarite exacte (structure :
+produit de rotations ; verifiee numeriquement dps40 en 3 horloges
+aleatoires, dev <= 1e-30). G1 : ci-dessus. G2 pour les temoins de
+leg B uniquement : lecture rung-10 bare recopiee de V411
+(scan_plane-NN / deficit_rung10_bare_mp) re-evaluee a g_w :
+deficit (first crossing 1/(16 pi)) vs 0,9638787569864106 a 1e-9
+OU read rung-10 vs COEF 2,076564111173832 a 1e-4 relatif. G2 des
+temoins de leg A : NOT-EVALUABLE consigne (le jouet n'a pas de
+contenu de mots - leconsignation honnete, precedent toy V394
+shape_of_any_solution (b)). G3/G4 : NON EVALUES par ce dossier
+(pas de couche bande pour le jouet ; heritent F8-alume pour la
+classe six-etapes) - claim suspendu au tribunal V439. Chance
+book : G1-gate 1e-12, esperance de faux temoin ~ membres x
+1,5 rad x 1e-12/(k^2 ||dW/dg||) << 1e-1 ; formule + valeur au
+JSON (pattern attendu_uniforme V436/V437).
+
+Gardes 12 checks : T0-V333-leaves (calibration ci-dessus) ;
+T0-V411-ray (4096 membres relus bit-identiques au JSON V411,
+total 626688 testes recalcule) ; T0-constants (audit datum) ;
+T0-gpu (probe reelle) ; A-unit ; A-exact ; A-scan (7371 mots
+exhaustifs, compte exact) ; B-scan (couverture : aucun gap >
+1,5/4096 ; kmax = V333.K_MAX) ; B-mp (chaque temoin re-verifie) ;
+C-G2 (releves par temoin) ; chance ; VERDICT.
+
+Verdicts : ZERO-CLOSURE-ROOT-IN-CLASS / CLOSURE-AT-UNNAMED-CLOCK /
+HIT-NEW-ALGEBRA-PROPOSE (claim interdit sans V439 booke AVANT
+toute mesure) / MACHINERY-BROKEN. papier NON touche par ce
+dossier ; si HIT : booker V439_new_algebra_tribunal (suite 306,
+G3/G4 + audit dps120 de la presentation) dans la foulee. Pli
+(ledger 23e + README) consigne apres verdict. GPU 1 demande par
+l'auteur.
