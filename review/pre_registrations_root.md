@@ -6756,3 +6756,48 @@ dossier ; si HIT : booker V439_new_algebra_tribunal (suite 306,
 G3/G4 + audit dps120 de la presentation) dans la foulee. Pli
 (ledger 23e + README) consigne apres verdict. GPU 1 demande par
 l'auteur.
+
+ADDENDA V438 (2026-11-12, consomme AVANT run — regle du corpus : la
+garde verifie l'artefact, pas l'inverse ; precedents V436 bis /
+V437 bis — le jugement n'est pas touche) :
+(1) classe ray : le booking ecrit « classe ray V411 = 4096 membres
+{1,2,3,4}^6 ». Relecture : le JSON V411 ne contient PAS de classe de
+4096 multiplicateurs — ses cles `members` = les 45 plans certifies
+du tribunal two-contact (alpha_mp, deficit_rung10, r_exact), et ses
+cles scan_plane-NN / deficit_rung10_bare_mp / no_fifth_read_mp sont
+bien la lecture rung-10 pour G2, comme booke. La classe certifiee de
+4096 membres est celle de V333 : MULTS = (-2,-1,1,2), produit
+six-etapes, et c'est le JSON V333 qui consigne n_members = 4096 et
+closure_tests = 626688 = 4096 x 153 horloges bookees (74 rationnelles
++ 79 pi-grille). La garde T0-V411-ray devient T0-V333-ray : 4096
+membres relus bit-identiques au JSON V333 (n_members, total 626688,
+enumeration spot (0, 1234, 4000, 4095) identique a V333.member_of).
+(2) fenetre et calibration : fenetre bookee [0.05, 1.55] (consignee,
+non recentree). Elle ne contient ni pi/2 (1,5708) ni 3pi/4 (2,3562) :
+la calibration « le scan retrouve {pi/2, pi/4, 3pi/4} » est decomposee
+en (i) reproduire directe des trois feuilles k=2 + cinquieme
+bit-identique, code V333/V394 recopie (c'est LA garde) et (ii) le
+root-scan lui-meme retrouve pi/4 dans la fenetre bookee (le scan sait
+retrouver ce que le recensement savait). pi/2 et 3pi/4 hors fenetre
+sont consignés.
+(3) G0 a 1e-30 : applicable a la representation EXACTE de la jambe A
+(entrees 0, +/-1, +/-i ; cos/sin en dps40 ; dev ~1e-39). Pour la classe
+six-etapes, le plafond inherent est la couche interne U16C en float64
+(feuille V333 worst_unitarity_dev = 8,22e-15) : G0 leg B = structure
+(produit de rotations certifiees) + re-verif float64 <= 1e-10 (garde
+V333 T0d) + chaine mp dps40 via la factorisation EXACTE
+M(c,g) = kron(P(c,g), U16C^6) (SC.bond_product, docstring certifiee)
+: dev <= 1e-13 avec plafond consigne. Equivalence kron auditee <= 1e-13
+contre le chemin dense 128 (precedent T0e de V333).
+(4) clotures triviales de la jambe A : R_ab(m) = cos(mg)I -
+i sin(mg)T_ab donne R(0) = I et R(pi) = (-1)^m I : tout mot ferme en
+g = 0 (x = 0) et, pour k pair, en g = pi (x = infini) — facteurs
+(t-1) et (t+1) dans tout gcd ; classe PERIODIC (racines de l'unite
+1, -1), regle de classification bookee {0,+/-1} qui couvre ; consigne
+une fois par comptage, JAMAIS comptee comme nouvelle. Les facteurs
+sont deflates avant le gcd (maitrise des couts) et la division exacte
+est auditee par A-exact.
+(5) grille : « grille 4096 equidistante » + garde « aucun gap >
+1,5/4096 » sont incoherentes d'un index ; la garde est la regle —
+grille de 4097 noeuds (4096 intervalles), gap = 1,5/4096 exact.
+Pools, juges, chance, verdicts, 12 checks : INCHANGES.
