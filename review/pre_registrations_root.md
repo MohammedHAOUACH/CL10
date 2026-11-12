@@ -6648,3 +6648,15 @@ propre booking) : le compte ecrit « 16 checks » ; l'enumeration du
 meme booking (7 gardes heritees + 4 gardes T0 + 4 gardes T1 +
 audit famille + verdict) fait 17 — c'est 17 qui est booke, rien
 d'autre n'est change (pool, gardes, chance, verdicts : INCHANGES).
+
+ADDENDA V437 bis (2026-11-12, consomme AVANT re-run - la garde
+tombe d'elle-meme sur une transcription du booking, le jugement
+n'est pas touche) : (5) T1-i tolerance 1e-40 -> 1e-25 RELATIF. Le
+mp10 STOCKE de V433 est une chaine de 30 chiffres significatifs
+(mp.nstr(...,30)) : son plancher d'arrondi est 5,1e-31 relatif, la
+tolerance bookee 1e-40 est physiquement inatteignable contre
+l'artefact lui-meme. La garde reelle : le replay dps50 concorde a
+1,06e-32 (deja mesure au run BROKEN - sous le plancher de
+l'artefact) et la derive dps120-vs-dps50 est 6,34e-49 ; 1e-25
+reste 9 ordres sous le bruit float64 (1e-16) qui signerait un
+vrai artefact.objet, juges, chance, verdicts : INCHANGES.
