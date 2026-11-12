@@ -6979,3 +6979,52 @@ AVANT l'import de numpy (le BLAS n'intervient que dans la calibration
 16x16 et np.roots de degrees <= 40 - rien de paralllisable n'est
 ralenti). Semantique, pool, gardes, chance, verdicts : INCHANGES.
 Releve : le run gele a ete arrete a 1h03 sans aucun mot scanne.
+
+ADDENDA V438 novies (2026-11-12, consomme AVANT run - DEFAUT D'ENGINE
+TUE AVANT RUN, jugement INCHANGE) : le deuxieme run parallele (BLAS
+epingle) debite mais 50x plus lentement que le profil sur les mots
+L3/L4 (4 chunks en 43 min) : le chaine est dans la QUEUE temoin, pas
+dans le gcd. Deux defauts de plus y sont tues :
+(1) `cayley` book : la ligne `term = [(x * a, y * b) ...]` ne
+multipliait PAS le terme par le nombre gaussien a+bi (elle scalait
+separement reel et imaginaire). Test de verite de terrain (l'identite
+de substitution (1-ix)^D p((1+ix)/(1-ix)) en 4 points reels x polys
+gaussiennes aleatoires) : ecarts 3,4 a 53,3 - l'objet calcene
+n'etait PAS la substitution de Cayley. La garde A-exact DEJA BOOKEE
+(laur_eval vs la substitution par l'image de Cayley, 5 points reels x
+5 x-values x mots echantillonnes) aurait echoue sur tout run complet
+- la reparation est IMPOSEE par la garde du corpus, pas choisie.
+Scalaire gaussien correct : (x*a - y*b, x*b + y*a).
+(2) `cayley` et `real_gcd` etaient Fractionnels O(D^3)/Euclide complet
+par candidat - le defaut de cout de septies etait aussi dans la queue.
+Repations : `cayley_int` (entiers precalcules (1+/-xi)^m, coefficients
+binomiaux gaussiens, valeurs identiques a `cayley` repare) et
+`real_gcd_fast` (chaine GF(p) + relevage entier equilibre + division
+exacte verifiee + maximalite ; certificat non probabiliste quand le
+pgcd des coefficients directeurs est unitaire ; hors certificat : le
+chemin Fractionnel d'origine, SEMANTIQUE INCHANGEE). Newton de
+classify_x : conversions mp/hors-boucle (valeurs identiques).
+Garde A-gcd-v2 ETENDUE (toujours 13 checks) : sur les 60+ audits
+fixes, equality stricte cayley_int==cayley et real_gcd_fast==real_gcd
+sur les pgcd repares, PLUS 240 verifications de verite de terrain de
+l'identite de substitution (0 divergence exigee partout,
+MACHINERY-BROKEN sinon). Releve d'execution : runs arretes a 2h58
+(seriel, engine septies non repare) puis 1h06 (queue non reparee) ;
+semantique bookee (audits, bornes, verdicts, chance) : INCHANGEE.
+
+ADDENDA V438 decies (2026-11-12, consomme AVANT run - stockage,
+jugement INCHANGE) : le deferlement de temoins de la jambe A est MESURE
+apres reparation de la queue : 31 767 lignes pour 60 mots L4 (25 297
+TRANSCENDANTALE, 6 470 PERIODIC) - extrapolation > 10^6 lignes pour
+les 7371 mots, JSON ingerable. Les listes par chunk sont DONC PLAFONNEES
+(20 IDENTITY, 60 PERIODIC, 200 TRANSCENDANTALE en tete, 200 lignes
+triviales) ; les COMPTEURS STRICTS sont conserves partout (n_transc,
+n_periodic, identity, trivial_rows, triv_g0, triv_gpi, cand_verified)
+et l'arbre de verdict, la chance bookee et le ledger ne lisent que les
+agregets ; les lignes consignees sont des exemplaires (le tribunal
+V439 re-derive les temoins lui-meme, l'engine exact coute desormais
+des centiemes de seconde par mot). Garde A-exact bookee (accord
+numerique laur_eval vs image de Cayley, 5 reels x-values, 100 mots
+echantillonnes, tolerance 1e-9) est la nete de correction du defaut
+novies : attendue ~1e-13 float64. Semantique, pool, gardes, chance,
+verdicts : INCHANGES.

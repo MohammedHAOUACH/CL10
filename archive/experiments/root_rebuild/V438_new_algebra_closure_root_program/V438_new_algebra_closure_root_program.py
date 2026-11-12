@@ -1034,17 +1034,52 @@ def padd(a, b):
 
 
 def cayley(p, D):
-    """q(x) = (1 - x i)^D * p((1 + x i)/(1 - x i)), p dense Z[i]."""
+    """q(x) = (1 - x i)^D * p((1 + x i)/(1 - x i)), p dense Z[i].
+    (ADDENDA V438 neufvieme DEFECT FIX: the booked line
+    `term = [(x * a, y * b) ...]` scaled real and imaginary parts of
+    the term by a and b separately - not multiplication by the
+    Gaussian number a+bi. Ground-truth test (the substitution identity
+    at 4 real x-points, random Gaussian polys): discrepancies
+    3.4..53.3. The booked A-exact numeric guard would have failed
+    every full run, so the repair is forced by the machinery's own
+    guard.) Correct Gaussian scalar multiplication below."""
+    q = [(Fraction(0), Fraction(0))]
     pre = [pow_cay(m, +1) for m in range(D + 1)]
     post = [pow_cay(D - m, -1) for m in range(D + 1)]
-    q = [(Fraction(0), Fraction(0))]
     for m, (a, b) in enumerate(p):
         if a == 0 and b == 0:
             continue
         term = pconv(pre[m], post[m])
-        term = [(x * a, y * b) for x, y in term]
+        term = [(x * a - y * b, x * b + y * a) for x, y in term]
         q = padd(q, term)
     return q
+
+
+# integer powers of (1+xi) and (1-xi): Gaussian-binomial coefficients,
+# exact ints (cayley_int replays cayley() entirely in Z[i])
+PCP = [[(1, 0)]]
+PCN = [[(1, 0)]]
+for _m in range(1, 241):
+    PCP.append(_pmuli(PCP[-1], [(1, 0), (0, 1)]))
+    PCN.append(_pmuli(PCN[-1], [(1, 0), (0, -1)]))
+
+
+def cayley_int(p, D):
+    q = [(0, 0)]
+    for m, (a, b) in enumerate(p):
+        if a == 0 and b == 0:
+            continue
+        term = _pmuli(PCP[m], PCN[D - m])
+        term = [(x * a - y * b, x * b + y * a) for x, y in term]
+        n = max(len(q), len(term))
+        qq = [(0, 0)] * n
+        for i, (x, y) in enumerate(q):
+            qq[i] = (qq[i][0] + x, qq[i][1] + y)
+        for i, (x, y) in enumerate(term):
+            qq[i] = (qq[i][0] + x, qq[i][1] + y)
+        q = qq
+    return _trim_g(q)
+
 
 
 def real_gcd(f, g):
@@ -1091,6 +1126,89 @@ def real_gcd(f, g):
     return [c / lead for c in f]
 
 
+# ---- certified fast real gcd (ADDENDA V438 neufvieme) ------------
+# Same gcd, same monic normalization as real_gcd; the Fraction Euclid
+# is replaced by a gcd chain in GF(p), a balanced int lift, exact
+# division verification in Z[x] and a maximality check. Outside the
+# certificate (non-unit lc gcd, lift failing exact division) the
+# ORIGINAL Fraction path is used - the judgment never depends on the
+# fast path.
+def _trim_i(f):
+    while f and f[-1] == 0:
+        f.pop()
+    return f
+
+
+def _content_i(f):
+    c = 0
+    for v in f:
+        c = math.gcd(c, abs(v))
+        if c == 1:
+            return 1
+    return c if c else 1
+
+
+def _divrem_i(f, g):
+    f = list(f)
+    dg = len(g) - 1
+    q = [0] * (len(f) - dg) if len(f) >= len(g) else []
+    for sh in range(len(f) - len(g), -1, -1):
+        c = f[sh + dg]
+        if c == 0:
+            continue
+        q[sh] = c
+        for i in range(dg):
+            f[sh + i] -= c * g[i]
+    return q, f[:dg]
+
+
+def _conv_i(a, b):
+    n = len(a) + len(b) - 1
+    cr = [0] * n
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b):
+                cr[i + j] += x * y
+    return _trim_i(cr)
+
+
+def real_gcd_fast(f, g):
+    f = _trim_i(list(f))
+    g = _trim_i(list(g))
+    if not f or not g:
+        return real_gcd([Fraction(v) for v in f],
+                        [Fraction(v) for v in g])
+    c1 = _content_i(f)
+    c2 = _content_i(g)
+    f = [v // c1 for v in f]
+    g = [v // c2 for v in g]
+    unit = math.gcd(abs(f[-1]), abs(g[-1])) == 1
+    for p in (P1, P2):
+        h = _monic_img(gcd_modp([v % p for v in f],
+                                [v % p for v in g], p), p)
+        if len(h) <= 1:
+            if unit:
+                return [Fraction(1)]
+            break
+        cand = [w if w <= p // 2 else w - p for w in h]
+        for _ in range(6):
+            qf, rf = _divrem_i(f, cand)
+            qg, rg = _divrem_i(g, cand)
+            if any(rf) or any(rg):
+                break
+            qf = _trim_i(qf)
+            qg = _trim_i(qg)
+            h2 = _monic_img(gcd_modp([v % p for v in qf],
+                                     [v % p for v in qg], p), p)
+            if len(h2) <= 1:
+                if math.gcd(abs(qf[-1]), abs(qg[-1])) == 1:
+                    return [Fraction(v) for v in cand]
+                break
+            cand2 = [w if w <= p // 2 else w - p for w in h2]
+            cand = _conv_i(cand, cand2)
+    return real_gcd([Fraction(v) for v in f], [Fraction(v) for v in g])
+
+
 # ---- witness classification ---------------------------------------
 def root_of_unity_test(xc):
     t0 = (1 + xc * 1j) / (1 - xc * 1j)
@@ -1119,17 +1237,20 @@ def classify_x(x0, Greal):
             else mp.mpf(repr(x0))
         if fr is None:
             # Newton-refine on the real polynomial Greal
+            # (conversions hoisted out of the 300-step loop - same
+            # exact values)
             dg = [Fraction((k) * c) for k, c in enumerate(Greal)][1:]
-            dgm = [mp.mpf(c.numerator) / mp.mpf(c.denominator)
+            Gm = [mp.mpf(c.numerator) / mp.mpf(c.denominator)
+                  for c in Greal]
+            dGm = [mp.mpf(c.numerator) / mp.mpf(c.denominator)
                    for c in dg]
             for _ in range(300):
                 v = mp.mpf(0)
                 dv = mp.mpf(0)
-                for c in reversed(Greal):
-                    cm = mp.mpf(c.numerator) / mp.mpf(c.denominator)
+                for cm in reversed(Gm):
                     v = v * xm + cm
-                for c in reversed(dgm):
-                    dv = dv * xm + c
+                for cm in reversed(dGm):
+                    dv = dv * xm + cm
                 if dv == 0:
                     break
                 step = v / dv
@@ -1179,7 +1300,8 @@ SAMPLE_A = set(int(v) for v in rngA.choice(7371, size=100,
                                           replace=False))
 STAT_A = {"n_words": 0, "n_wk": 0, "identity": 0, "trivial": {},
           "maxdeg_t": 0, "cand_modp": 0, "cand_exact": 0,
-          "cand_verified": 0,
+          "cand_verified": 0, "trivial_rows": 0, "triv_g0": 0,
+          "triv_gpi": 0,
           "modp_false_pos": 0, "n_periodic": 0, "n_transc": 0}
 AEX = {"sampled_words": 0, "deflate_ok": 0, "deflate_total": 0,
        "deflate_bad": 0, "gcd_div_ok": 0, "gcd_div_total": 0,
@@ -1225,7 +1347,8 @@ def _legA_worker(chunk):
     rngW = np.random.default_rng(0x438D0000 + lo)
     memo = {}
     st = {"n_wk": 0, "identity": 0, "cand_modp": 0, "cand_exact": 0,
-          "cand_verified": 0,
+          "cand_verified": 0, "trivial_rows": 0, "triv_g0": 0,
+          "triv_gpi": 0,
           "modp_false_pos": 0, "n_periodic": 0, "n_transc": 0,
           "maxdeg_t": 0}
     aex = {"sampled_words": 0, "deflate_ok": 0, "deflate_total": 0,
@@ -1286,8 +1409,10 @@ def _legA_worker(chunk):
                     aex["deflate_bad"] += 1
                 if v1 >= 1:
                     triv.append((wi, k, sgnI, "g=0 (x=0, t0=1)", v1))
+                    st["triv_g0"] += 1
                 if v2 >= 1:
                     triv.append((wi, k, sgnI, "g=pi (x=inf, t0=-1)", v2))
+                    st["triv_gpi"] += 1
                 degmax = max(e[0] + len(e[1]) - 1 for e in nz)
                 st["maxdeg_t"] = max(st["maxdeg_t"], degmax)
                 if not coprime_fast(nz, P1, R1, rngW):
@@ -1322,10 +1447,10 @@ def _legA_worker(chunk):
                     st["cand_exact"] += 1
                     # roots via Cayley
                     D = len(gp) - 1
-                    q = cayley(gp, D)
+                    q = cayley_int(gp, D)
                     qr = [c[0] for c in q]
                     qi = [c[1] for c in q]
-                    G = real_gcd(qr, qi)
+                    G = real_gcd_fast(qr, qi)
                     if len(G) <= 1:
                         # no real root (all circle roots of the gcd
                         # were trivial): the coprime filter missed a
@@ -1335,8 +1460,8 @@ def _legA_worker(chunk):
                     if in_s:
                         aex["cayley_div_total"] += 1
                         okc = all(
-                            not div_rem_fr(cayley(e[1],
-                                                  len(e[1]) - 1), q)
+                            not div_rem_fr(cayley_int(e[1],
+                                                      len(e[1]) - 1), q)
                             for e in nz)
                         aex["cayley_div_ok"] += int(okc)
                         for xt in (0.1, 0.3, 0.7, 1.3, 2.5):
@@ -1347,7 +1472,7 @@ def _legA_worker(chunk):
                             for e in nz:
                                 Dd = len(e[1]) - 1
                                 v_exact = laur_eval(e, zt)
-                                qe = cayley(e[1], Dd)
+                                qe = cayley_int(e[1], Dd)
                                 acc = 0j
                                 for mm, cq in enumerate(qe):
                                     acc += complex(cq[0], cq[1]) \
@@ -1379,8 +1504,27 @@ def _legA_worker(chunk):
                                      "k": k, "sign": sgnI,
                                      "class": cls,
                                      "detail": det})
+                        if len(wits) >= 4000:
+                            wits = (
+                                [w for w in wits
+                                 if w["class"] == "IDENTITY"][:20]
+                                + [w for w in wits
+                                   if w["class"] == "PERIODIC"][:60]
+                                + [w for w in wits if w["class"] ==
+                                   "TRANSCENDANTALE"][:200])
     st["n_words"] = hi - lo
-    return st, aex, wits, triv
+    # ADDENDA V438 decies: the witness flood measured 31 767 rows for
+    # 60 L4 words (> 10^6 rows over 7371 words: JSON-unfriendly).
+    # Storage per chunk is CAPPED (20 IDENTITY, 60 PERIODIC,
+    # 200 TRANSCENDANTALE head rows, 200 trivial rows); the exact
+    # aggregate counts stay in st (class counts, identity, trivial_rows
+    # in the verdict tree, chance book and ledger all read the
+    # aggregates, never the lists). Judgment UNCHANGED.
+    st["trivial_rows"] = len(triv)
+    wits2 = ([w for w in wits if w["class"] == "IDENTITY"][:20]
+             + [w for w in wits if w["class"] == "PERIODIC"][:60]
+             + [w for w in wits if w["class"] == "TRANSCENDANTALE"][:200])
+    return st, aex, wits2, triv[:200]
 
 
 # ---- engine equivalence guard (ADDENDA V438 septies): the fast
@@ -1417,6 +1561,19 @@ rngG = np.random.default_rng(4380002)
 _gn = 0
 _gfail = 0
 _gfallback = 0
+_gn2 = 0
+_g2fail = 0
+
+
+def _pairlist_eq(a, b):
+    for i in range(max(len(a), len(b))):
+        xa = a[i] if i < len(a) else (0, 0)
+        xb = b[i] if i < len(b) else (0, 0)
+        if not (xa[0] == xb[0] and xa[1] == xb[1]):
+            return False
+    return True
+
+
 for _wi in (0, 17, 81, 300, 809, 810, 4000, 7370):
     for nz in _audits_for_word(_wi)[::2][:12]:
         if coprime_fast(nz, P1, R1, rngG):
@@ -1431,6 +1588,7 @@ for _wi in (0, 17, 81, 300, 809, 810, 4000, 7370):
                 _gfail += 1
         elif kind == "fallback":
             _gfallback += 1
+            gp = prf([(a, b) for a, b in gcur])
         else:
             pv = prf([(a, b) for a, b in gcur])
             if len(pv) <= 1 or len(gp) != len(pv) or gp[-1] != (1, 0):
@@ -1440,14 +1598,57 @@ for _wi in (0, 17, 81, 300, 809, 810, 4000, 7370):
                 if c < 1 or any(pv[i] != (c * gp[i][0], c * gp[i][1])
                                 for i in range(len(gp))):
                     _gfail += 1
+        if gp and len(gp) > 1:
+            # tail engine v2 equivalence on the SAME gcd:
+            # cayley_int == Fraction cayley (values), and
+            # real_gcd_fast == original real_gcd on the image pair
+            _gn2 += 1
+            Dg = len(gp) - 1
+            q1 = cayley(gp, Dg)
+            q2 = cayley_int(gp, Dg)
+            if not _pairlist_eq(q1, q2):
+                _g2fail += 1
+            else:
+                G1 = real_gcd([c[0] for c in q1], [c[1] for c in q1])
+                G2 = real_gcd_fast([c[0] for c in q2],
+                                   [c[1] for c in q2])
+                if len(G1) != len(G2) or any(
+                        str(G1[i]) != str(G2[i])
+                        for i in range(len(G1))):
+                    _g2fail += 1
     if _gn >= 60:
         break
+_gtn = 0
+_gtfail = 0
+rngC = np.random.default_rng(4380009)
+for _ in range(80):
+    _d = int(rngC.integers(1, 7))
+    _p = [(int(rngC.integers(-5, 6)), int(rngC.integers(-5, 6)))
+          for _k in range(_d + 1)]
+    if _p[-1] == (0, 0):
+        _p[-1] = (1, 0)
+    for _xt in (0.13, 1.7, -0.9):
+        _q = cayley_int(_p, _d)
+        _acc = sum(complex(a, b) * _xt ** m
+                   for m, (a, b) in enumerate(_q))
+        _s = sum(complex(a, b)
+                 * ((1 + 1j * _xt) / (1 - 1j * _xt)) ** m
+                 for m, (a, b) in enumerate(_p)) * (1 - 1j * _xt) ** _d
+        _gtn += 1
+        if abs(_s - _acc) > 1e-9 * max(1.0, abs(_s)):
+            _gtfail += 1
 chk("A-gcd-v2: %d fixed candidate audits - the fast certified gcd "
     "engine == the booked exact Fraction engine (coprime verdicts and "
     "primitive gcd up to positive rational factor): mismatches %d, "
-    "fallbacks %d (fallback IS the booked exact path, not a failure)"
-    % (_gn, _gfail, _gfallback), _gn >= 24 and _gfail == 0)
-if _gn < 24 or _gfail:
+    "fallbacks %d (fallback IS the booked exact path, not a failure); "
+    "tail v2: cayley_int == Fraction cayley and real_gcd_fast == "
+    "original real_gcd on %d repaired gcds (%d mismatches); cayley "
+    "ground truth (the substitution identity, ADDENDA neufvieme): "
+    "%d checks, %d mismatches"
+    % (_gn, _gfail, _gfallback, _gn2, _g2fail, _gtn, _gtfail),
+    _gn >= 24 and _gfail == 0 and _g2fail == 0 and _gtfail == 0
+    and _gn2 >= 24)
+if _gn < 24 or _gfail or _g2fail or _gtfail or _gn2 < 24:
     dump("MACHINERY-BROKEN", False)
     sys.exit(0)
 
@@ -1494,7 +1695,7 @@ log("jambe A: %d words / %d (word,k,sign) audits in %.1fs: identity %d, "
     "(fast-certified %d), false-pos %d, TRANSCENDANTALE %d, PERIODIC %d, "
     "maxdeg %d"
     % (STAT_A["n_words"], STAT_A["n_wk"], time.time() - tscan,
-       STAT_A["identity"], len(TRIV), STAT_A["cand_modp"],
+       STAT_A["identity"], STAT_A["trivial_rows"], STAT_A["cand_modp"],
        STAT_A["cand_exact"], STAT_A["cand_verified"],
        STAT_A["modp_false_pos"],
        STAT_A["n_transc"], STAT_A["n_periodic"], STAT_A["maxdeg_t"]))
@@ -1579,9 +1780,12 @@ chk("A-exact: 100 seeded words - deflation of (t-1)/(t+1) and the exact "
 okA_scan = (STAT_A["n_words"] == 7371 and STAT_A["maxdeg_t"] <= 144)
 data["legA_scan"] = dict(STAT_A,
                          trivial_closures_aggregated={
-                             lbl: sum(1 for t in TRIV if t[3] == lbl)
-                             for lbl in ("g=0 (x=0, t0=1)",
-                                         "g=pi (x=inf, t0=-1)")},
+                             "g=0 (x=0, t0=1)": STAT_A["triv_g0"],
+                             "g=pi (x=inf, t0=-1)": STAT_A["triv_gpi"]},
+                         witness_lists="head rows only (ADDENDA decies: "
+                                       "flood > 10^6 rows); every count "
+                                       "in legA_scan is the exact "
+                                       "aggregate",
                          note_trivial="the trivial closures g=0 and g=pi "
                                       "are PERIODIC (roots of unity 1, "
                                       "-1): recorded by count (deflation "
