@@ -6968,3 +6968,14 @@ Semantique bookee inchangee (les memes audits (mot,k,signe), les memes
 bornes, les memes verdicts) - c'est la reparation d'un defaut de
 l'engine, pas une modification du jugement ; pool, gardes (1->13),
 chance, verdicts : pour le reste INCHANGES.
+
+ADDENDA V438 octies (2026-11-12, consomme AVANT run - machinerie,
+jugement INCHANGE) : le premier run avec pool fork a gele au demarrage
+du pool (0 chunk en 1 h, workers en attente futex) - defaut connu
+fork x threads OpenBLAS : la garde A-gcd-v2 appelle np.roots (LAPACK)
+avant le pool et le pool herite alors d'un thread-pool BLAS non
+fork-safe. Correctif : le script epingle OPENBLAS/OMP/MKL a 1 thread
+AVANT l'import de numpy (le BLAS n'intervient que dans la calibration
+16x16 et np.roots de degrees <= 40 - rien de paralllisable n'est
+ralenti). Semantique, pool, gardes, chance, verdicts : INCHANGES.
+Releve : le run gele a ete arrete a 1h03 sans aucun mot scanne.

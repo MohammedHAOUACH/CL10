@@ -113,6 +113,13 @@ from fractions import Fraction
 
 os.environ["CL10_BACKEND"] = "numpy"
 os.environ.setdefault("CL10_ANGLE", "0.2")
+# ADDENDA V438 octies: single-threaded BLAS BEFORE numpy is imported -
+# the jambe-A fork pool must not inherit an OpenBLAS thread pool (the
+# fork after a LAPACK call (np.roots in the A-gcd-v2 guard) deadlocked
+# the pool workers; observed: Pool started, zero chunks, futex wait).
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -1479,7 +1486,7 @@ with _mp_ctx("fork").Pool(_NW) as _pool:
         WIT_A.extend(wits)
         TRIV.extend(triv)
         _done += 1
-        if _done % 8 == 0 or _done == len(CHUNKS):
+        if _done == 1 or _done % 4 == 0 or _done == len(CHUNKS):
             log("  jambe A chunks %d/%d (%.1fs)"
                 % (_done, len(CHUNKS), time.time() - tscan))
 log("jambe A: %d words / %d (word,k,sign) audits in %.1fs: identity %d, "
