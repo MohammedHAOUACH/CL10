@@ -1,0 +1,184 @@
+{
+ "id": "V437_near_v433_tribunal",
+ "tier": 1,
+ "status": "NEAR-COINCIDENCE-CERTIFIEE",
+ "pass": true,
+ "data": {
+  "pdg_pool": {
+   "alpha": "7.2973525643e-3",
+   "alpha_inv": "137.035999177",
+   "G_F": "1.1663785e-5",
+   "sin2theta_hat": "0.23122",
+   "sbar2_eff": "0.23154",
+   "alpha_s": "0.1180",
+   "m_W": "80.3692",
+   "m_Z": "91.1880",
+   "mp_over_me": "1836.152673426",
+   "m_e": "0.51099895069",
+   "m_p": "938.27208943",
+   "m_n": "939.56542194",
+   "G_N": "6.70883e-57",
+   "V_cd": "0.221",
+   "V_cs": "0.975",
+   "V_cb": "41.1e-3",
+   "V_tb": "1.010",
+   "eps_K": "2.228e-3",
+   "eps_p_over_eps": "1.67e-3"
+  },
+  "pdg_uncertainties": {
+   "alpha": "72973525643e-14? - Table 1.1: 11 uncertainty on last digits",
+   "alpha_inv": "137.035999177(21)",
+   "G_F": "1.1663785(6)e-5",
+   "sin2theta_hat": "0.23122(4)",
+   "sbar2_eff": "0.23154(4)",
+   "alpha_s": "0.1180(9)",
+   "m_W": "80.3692(13)",
+   "m_Z": "91.1876(21)",
+   "mp_over_me": "1836.152673426(76)",
+   "m_e": "0.51099895069(16)",
+   "m_p": "938.27208943(28)",
+   "m_n": "939.56542194(56)",
+   "G_N": "6.70883(15)e-57",
+   "V_cd": "0.221(4)",
+   "V_cs": "0.975(4)",
+   "V_cb": "41.1(9)e-3",
+   "V_tb": "1.010(30)",
+   "eps_K": "2.228(11)e-3",
+   "eps_p_over_eps": "1.67(23)e-3"
+  },
+  "derived_mW_over_mZ": "0.881357196122296793",
+  "FAMILLE_declared_apriori": {
+   "G_N": "t"
+  },
+  "web_provenance": "web search 2026-11-11 (jour du booking) des decimales de la porte 0.9638787569864106 / 0.96387875 : ZERO hit vers une constante publiee connue (consigne)",
+  "booked_chance_per_cible": "census: <= 1e-2 (351 chaines x 48 rungs) + operator: <= 1e-1",
+  "LOOPF": "0.019894367886486918",
+  "basis_rho_zeros_excluded": [],
+  "object": {
+   "chain": "pi/4+1e-8|KE*KE*KE|k=alpha",
+   "mp10_stored": "0.973673364010350811254134316299",
+   "d10_float_stored": "0.9736733640103213",
+   "gap_stored": "7.3484282e-5",
+   "dev_stored": "2.95113e-14"
+  },
+  "doors_arithmetique": {
+   "ratio": "0.989867816736870303152931",
+   "deficit_V392": "0.9898678167368703",
+   "dev": "3.15e-18"
+  },
+  "sigma_alpha": "1.11828e-12",
+  "gap_dps120": "7.34842822578e-5",
+  "marge_sweep": {
+   "gap_hi": "7.348428258e-5",
+   "gap_lo": "7.348428194e-5",
+   "shift_max": "3.18e-13"
+  },
+  "FAMILLE": {
+   "declared": {
+    "alpha": [
+     "CODATA 2022 alpha (via electron g-2 / R_K, PDG 2025 Table 1.1)"
+    ],
+    "mu_req": [
+     "COEF observe v/M_P : v <- G_F (muon, PDG), M_P <- G_N (CODATA)",
+     "deficit certifie interne 16 pi F_208 (V392, structure certifiee)"
+    ]
+   },
+   "verdict_sources": "DISJOINTES -> INDEPENDANT (declaree a priori au booking; aucun source commune mesuree)"
+  },
+  "chance": {
+   "formule": "attendu_uniforme fentre O(1): N x 2 x gap; 351 lectures d10 bookees",
+   "attendu_NEAR_5e-4": "0.351",
+   "attendu_gap_7.35e-5": "0.0516",
+   "attendu_hit_1e-9": "7.02e-7",
+   "book_V433": "<= 1e-1 par cible (operateur)"
+  }
+ },
+ "checks": [
+  {
+   "name": "T0-pool: the 19 PINNED booking strings are recopiee verbatim (dps60-pinned parsing) and the DERIVED ratio m_W/m_Z is recomputed by the program = 0.8813571961 (0.88136... booked, garde de reproductibilite); uncertainties consignees (tribunal-only)",
+   "ok": true,
+   "detail": "m_W/m_Z = 0.881357196122"
+  },
+  {
+   "name": "T0-targets: the five OPEN targets read verbatim from the V419 artifact (['clock_twin_0.1999980', 'mu_req', 'observed_coefficient', 'sum_factor_2.31_exact', 'target_insertion_0.96388'])",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FD-i: exact direction classes 60 edge / 60 star / 12 antipodal ordered pairs, dots in {+1/sqrt5, -1/sqrt5, -1}",
+   "ok": true,
+   "detail": "60/60/12"
+  },
+  {
+   "name": "FD-ii: edge class == certified pentengine edges30 pair-for-pair (unordered)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-basis: closure replayed from zero - dim 13 == V421, the 6 generator reductions pair-by-pair vs the V421 JSON artifact",
+   "ok": true,
+   "detail": "names=['I', 'KE', 'KS', 'KA', 'KE*KE', 'KE*KS', 'KE*KA', 'KS*KE', 'KS*KS', 'KS*KA', 'KE*KE*KE', 'KE*KE*KS', 'KE*KE*KA']"
+  },
+  {
+   "name": "T0-clocks: the 3 booked V407 clocks replayed through V407m.Bq (8x8), rhos consigned, all |rho-1| <= 1e-9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-basis-2: the 13 certified basis fields of the closure are the OPERANDS Mhat, all rho(M) consigned and nonzero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-i: the V433 object record re-read bit-identical to the booking (chain keys, stored mp10, gap 7.3484282e-5, dev 2.95113e-14, pinned alpha string; the word KE*KE*KE is in the replayed basis)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: the five OPEN V419 targets == the V433 target keys; the V392 certified crossing deficit re-read = 0.9898678167368703",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: arithmetique des portes VERIFIEE (pas supposee): target_insertion / mu_req == deficit certifie V392 a <= 1e-14 (dev 3.15e-18)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iv: sigma_alpha derive de la marge bookee alpha_inv 137.035999177(21) = 1.11828e-12 (<= 2e-12 abs, consigne pour le sweep de marge)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T1-i: audit de construction - le replay nominatif dps50 (machinerie recopiee) reproduit le mp10 STOCKE de V433 a <= 1e-25 relatif (ADDENDA bis : l'artefact stocke n'a que 30 chiffres, plancher d'arrondi 5,1e-31 ; 1e-25 reste 9 ordres sous le bruit float64 - dev 1.06e-32)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T1-ii: stabilite arithmetique dps120 : |F10_120 - F10_50| <= 1e-25 relatif (dev 6.34e-49 ; plafond float64 de l'entree B de V407 consigne identique au booking V433 - la garde audite l'arithmetique du dossier)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T1-iii: gap vs mu_req au dps120 == 7,3484282e-5 aux chiffres joins (7.348428226e-5)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T1-iv: sensibilite a la marge - kappa +/- sigma_alpha deplace le gap de 3.18e-13 (<= 1e-8) et ne le traverse JAMAIS sous 1e-9 (min 7.348428194e-5) : la NEAR n'est pas un effet de l'incertitude de alpha",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T1-v: FAMILLE declaree a priori, liste de sources consignee - alpha (g-2 electron / R_K) vs mu_req (G_F, G_N + deficit interne) : DISJOINTES, INDEPENDANT",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: NEAR-COINCIDENCE-CERTIFIEE - la NEAR la plus proche du corpus (7,3484282e-5 vs mu_req, chaine pi/4+1e-8|KE*KE*KE|k=alpha, kappa = alpha) est STABLE (replay dps50 bit-identique, derive dps120 a 6.34e-49), INSENSIBLE a la marge experimentelle de alpha (deplacement 3.18e-13, jamais sous 1e-9), INDEPENDANTE de la famille de la porte (sources disjointes) et AU NIVEAU DE LA CHANCE (attendu 0.351 NEAR 5e-4 sur 351 lectures du corpus ; 0.0516 a la taille de gap observee) : l'escalade reservee par V433 est FERMEE - la poignee la plus proche du corpus est certifiee coincidence ; la NEAR reste JAMAIS claim",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "property": "the tribunal of the closest door-approach of the corpus: the booked V433 chain pi/4+1e-8|KE*KE*KE|k=alpha (dps50 readout 0.9736733640103508..., gap 7.3484282e-5 to mu_req) re-derived at dps50/dps120 with the commuting binomial, swept by the pinned alpha uncertainty, judged against a declared a priori family and a booked chance formula - reserved escalation of V433 consumed under the V427 protocol, no new measure, no re-run"
+}
