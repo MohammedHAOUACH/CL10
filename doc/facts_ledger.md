@@ -3442,3 +3442,38 @@ programme new-algebra n'est PAS ouvert - il est pose. papier
 TOUCHE par ce pli (O8 + Section 14 + clause V435 cellule doree).
 Le corpus est a 347 experiences (344 publication), 343 PASS
 + 4 rouges.
+
+**V437, vingt-deuxieme compagnon (booking 2026-11-12 + addenda +
+addenda bis) — NEAR-COINCIDENCE-CERTIFIEE : l'escalade reservee
+par V433 est CONSOMMEE et FERMEE ; la poignee la plus proche de
+la porte dans tout le corpus est une coincidence CERTIFIEE.**
+V433 avait reserve : « tout tribunal qui mesurerait cette NEAR
+doit etre BOOK AVANT toute mesure » — consomme sous protocole
+V427 SANS mesure nouvelle (artefacts relus + re-derivation d'UNE
+chaine). Objet : chaine bookee pi/4+1e-8|KE*KE*KE|k=alpha, ecart
+7,3484282e-5 relatif vs mu_req. Tribunal : (1) audit de
+construction — replay dps50 de la machinerie recopiee concordant
+avec le mp10 stocke a 1,06e-32 (sous le plancher d'arrondi
+30 chiffres de l'artefact, 5,1e-31 ; addenda bis : la tolerance
+bookee 1e-40 etait inatteignable contre l'artefact lui-meme),
+derive dps120-vs-dps50 6,34e-49 : la machinerie V433 se reproduit
+elle-meme, PAS un artefact ; (2) marge — sigma_alpha 1,118e-12
+(alpha_inv 137.035999177(21)) : le gap bouge de 3,18e-13, ne
+traverse JAMAIS 1e-9 : pas un effet de l'incertitude mesuree ;
+(3) FAMILLE declaree a priori — alpha (g-2 electron / R_K) vs
+mu_req (G_F, G_N + deficit certifie interne) : DISJOINTES,
+INDEPENDANT ; la garde d'arithmetique des portes
+target_insertion / mu_req == deficit V392 passe a 3,15e-18 — la
+coherence des deux portes est VERIFIEE, pas supposee ; (4) chance
+— attendu_uniforme 0,351 NEAR <= 5e-4 sur 351 lectures d10
+bookees ; 0,0516 a la taille de gap observee ; p(hit a 1e-9)
+7e-7 <= 1e-1 booke par V433 : la NEAR est AU NIVEAU DU HASARD.
+17/17 checks (addenda : compte booke 16->17, arithmetique du
+propre booking), 124 s, GPU immotive. La NEAR reste JAMAIS claim.
+La carte input-exterieur est desormais closee sur ses TROIS
+formes ET leurs poignees reservees : zero lecture a 1e-9 nulle
+part, et la plus proche approche est certifiee coincidence.
+La seule voie vivante du corpus : le probleme new-algebra pose
+officiellement (suite G0-G4, Section 14 du papier) — pose, pas
+ouvert. Le corpus est a 348 experiences (345 publication),
+344 PASS + 4 rouges.
