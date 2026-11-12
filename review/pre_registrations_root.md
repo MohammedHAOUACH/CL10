@@ -6801,3 +6801,21 @@ est auditee par A-exact.
 1,5/4096 » sont incoherentes d'un index ; la garde est la regle —
 grille de 4097 noeuds (4096 intervalles), gap = 1,5/4096 exact.
 Pools, juges, chance, verdicts, 12 checks : INCHANGES.
+
+ADDENDA V438 bis (2026-11-12, consomme AVANT run — la garde tombe
+d'elle-meme sur une transcription du booking, le jugement n'est pas
+touche ; precedent V437 bis) : « min_dev == 0.058175231162639354
+bit-identique a l'artefact V333 » est physiquement inatteignable dans
+l'environment d'aujourd'hui : le zgemm 128x128 de numpy n'est pas
+reproductible bit-á-bit contre l'artefact produit á l'epoque de V333
+(ecart mesure 1-2 ulp = ~1,4e-17 ; deplus le threadage BLAS change le
+dernier ulp : 1/2 threads deterministes entre eux, 4 threads different
+de 1 ulp). La garde reelle est celle du precedent V394 — le dossier
+new-algebra lui-meme — sur les MEMES feuilles V333 : fermeture
+{pi/2, pi/4, 3pi/4} k=2 a <= 1e-14 (mesure : <= 9,4e-16) et cinquieme
+abs(min_dev - leaf) <= 1e-12 (mesure attendue ~1,4e-17), avec
+l'abs_diff consigne et le drapeau bit_identical mesure (faux ici,
+1-2 ulp). MACHINERY-BROKEN si la tolerance V394 tombe. Calibree aussi
+en dur : la garde n'est pas l'egalite bit-a-bit mais la reproduction
+sous 1e-12 avec ulp consigne. Pool, juges, chance, verdicts :
+INCHANGES.
