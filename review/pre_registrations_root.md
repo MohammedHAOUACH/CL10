@@ -6819,3 +6819,19 @@ l'abs_diff consigne et le drapeau bit_identical mesure (faux ici,
 en dur : la garde n'est pas l'egalite bit-a-bit mais la reproduction
 sous 1e-12 avec ulp consigne. Pool, juges, chance, verdicts :
 INCHANGES.
+
+ADDENDA V438 ter (2026-11-12, consomme AVANT run — la garde A-unit
+tombe d'elle-meme sur une transcription du booking, precedent V436
+bis) : le booking ecrit « H_a carrees = +I ... plans T_ab = i H_a H_b ».
+Avec H_a^2 = +I, i H_a H_b a pour carre +I (i^2 x (-H_a^2 H_b^2) =
++I) : les facteurs cos I - i sin T ne seraient PAS unitaires et la
+garde A-unit (T^2 = -I exact) tombe. La convention corrigee, seule
+coherente avec l'enonce de la garde : T_ab = H_a H_b (SANS le i) —
+car H_a H_b anticommute donc (H_a H_b)^2 = -H_a^2 H_b^2 = -I, T_ab
+reelle antisymetrique, R = cos I - i sin T exactement unitaire ; les
+H de l'enonce (X(x)I, Z(x)X, Z(x)Z, carrees +I, anticommution) sont
+CONSERVES tels quels, l'essence du booking aussi (3 plans, entrees
+dyadiques gaussiennes, 7371 mots, root-scan). L'audit de fumee a
+verifie la fabrication des mots contre le produit numerique des
+facteurs unitaires apres correction. Pools, juges, chance, verdicts,
+12 checks : INCHANGES.
