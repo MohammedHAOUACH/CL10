@@ -6885,3 +6885,32 @@ plusieurs minimums locaux sont SEPARES aux maxima interieurs (un
 bracket par minimum) - sinon deux racines distantes de ~0.013 rad
 (pi/15 vs pi/16) partageraient un bracket et le polishing n'en
 retiendrait qu'une.
+
+ADDENDA V438 quinque (2026-11-12, consomme AVANT run - l'audit
+d'algebre hors-ligne attrape la chaine de transcriptions ; le
+jugement est INCHANGE) : (a) l'ADDENDA V438 ter etait FAUX - sa
+convention T_ab = H_a H_b rend T anti-hermitien et les facteurs
+cos I - i sin T NON unitaires (dev 0,72 mesure hors-ligne) ; la
+reserve originale T_ab = i H_a H_b etait correcte : les H (Pauli
+tensorisees, reelles symetriques hermitiennes, carrees +I,
+anticommutation) donnent T hermitien de carre +I et R = exp(-i mg
+T) exactement unitaire. (b) L'erreur de transcription reelle etait
+dans la GARDE reservee elle-meme : « T_ab^2 = -I » est incompatible
+avec la garde d'unitarite des facteurs bookee au meme titre (un T
+avec T^2 = -I rend jamais R = cos I - i sin T unitaire) ; la garde
+A-unit devient « H_a^2 = +I, anticommution, T_ab = i H_a H_b
+hermitien de carre +I sur les entiers de Gauss, + unitarite mp dps40
+des facteurs <= 1e-30 » (les trois enoncees au booking, le signe et
+la correction de signe au seul endroit coherent). (c) VRAI defaut
+trouve sous le tape-ale : la fabrique kron4 du script melangeait
+l'ordre des colonnes (majeure l vs k) - les H n'etaient PAS les
+produits de Kroneconsistency enonces (H^2 != +I) ; kron4 corrige,
+l'algebre complete est verifiee hors-ligne EXACTEMENT (H^2 = +I,
+anticommution, T hermitien T^2 = +I, facteur = cos I - i sin T a
+2.8e-17, unitarite 0). Verification fumee du pipeline jambe A apres
+correction : mot de meme plan = 30 lignes PERIODIC (x=1, t0 = i,
+cloture k pair) - le root-scan exact fonctionne de bout en bout ;
+convolution Kronecker de l'engine (chemin grande taille) prouvee
+exacte contre l'ecole classique sur 80 essais (bornes 1-900 bits,
+degres <= 130, 75 via chemin emballe), 6x plus rapide. Pools, juges,
+chance, verdicts, 13 checks : INCHANGES.
