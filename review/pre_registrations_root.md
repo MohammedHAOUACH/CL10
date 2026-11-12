@@ -6835,3 +6835,53 @@ dyadiques gaussiennes, 7371 mots, root-scan). L'audit de fumee a
 verifie la fabrication des mots contre le produit numerique des
 facteurs unitaires apres correction. Pools, juges, chance, verdicts,
 12 checks : INCHANGES.
+
+ADDENDA V438 quater (2026-11-12, consomme AVANT run - la cle est dans
+l'artefact V333 lui-meme, precedent V436 bis ; le jugement, les pools,
+la chance et le vocabulaire des verdicts sont INCHANGES) :
+(4a) deferlement des temoins. Le booking ecrit « brackets minimum
+dev < 0.2, deux raffinements x512, polishing, temoin = min dev
+<= 1e-12, chaque temoin re-verifie en mp dps40 ». L'artefact V333
+certifie members_with_pi_closure = 4096 et son pi_closure_ledger
+(79 horloges) consigne par horloge le nombre de membres fermes
+(4096/512/64) : dans la fenetre bookee [0.05,1.55], chaque membre
+ferme sur ~36 horloges NOMMEES - le scan dense re-trouve ~10^5
+racines du recensement ; les raffiner et les re-verifier en mp comme
+des temoins NOUVEAUX couterait ~30 h et confondrait le scan avec le
+recensement. Protocole precise, a porte inchangee : une passee
+dediee evalue dev aux horloges bookees (recensements {pi*a/b, b<=16}
+et {p/q, q<=12}) pour les 4096 membres ; les brackets contenant une
+horloge nommee fermee (dev <= 1e-9) sont ABSORBES et consignes en
+aggregate par horloge ; la chaine raffinage/polishing/temoin/mp ne
+s'applique qu'aux brackets survivants, c-a-d aux racines HORS
+recensement - ce qui est exactement l'objet du dossier (le scan sait
+retrouver ce que le recensement savait, et ne devient temoin que ce
+qu'il ne nommait pas). NOUVELLE GARDE B-ledger : par horloge pi
+testablee, le compte des fermetures du scan == le compte du
+pi_closure_ledger V333, exactement. Les 12 checks deviennent 13.
+(4b) etiquette des temoins survivants : PERIODIC nomme (a 1e-9 d'une
+valeur bookee) ; PERIODIC-UNNAMED si g_w = pi*p/q reduit avec
+16 < q <= 512 - le recensement n'a que b <= 16, et les membres tout
+|m_j| = 2 ferment (k*q/2 entier, k <= 16) sur pi/18, pi/20, ...,
+pi/32 dans la fenetre : les etiquette TRANSCENDANTALE serait une
+fausse affirmation de transcendance (ces racines sont des fractions
+rationnelles de pi) ; TRANSCENDANTALE = ni valeur bookee, ni
+pi*p/q q <= 512, ni IDENTITY. Le verdict reserve
+CLOSURE-AT-UNNAMED-CLOCK se declenche par tout temoin
+TRANSCENDANTALE OU par toute fermeture PERIODIC a horloge non nommee
+(lecture litterale du nom booke) ; ZERO-CLOSURE-ROOT-IN-CLASS =
+aucune racine hors recensement (retrouvailles du recensement
+consignees en aggregate, ledger-verifiees) ; garde tombee =
+MACHINERY-BROKEN (rollup de tous les checks).
+(4c) cinquieme : « le cinquieme 0.2 reproduit la feuille V333 » est
+evalue EN g = 0.2 par la machine du scan (kron) : 0.2 n'est pas un
+noeud de la grille (0.15/(1.5/4096) = 409.6), donc un min-de-zone sur
+les noeuds derive de bien plus que 1e-6 - la garde bookee etait
+inatteignable du fait d'une transcription, pas d'une machine cassee
+(precedent V437 bis) ; tolerance 1e-12 entre le kron et le chemin
+dense V333 (T0e 1e-13).
+(4d) completeness des brackets : les runs dev < 0.2 contenant
+plusieurs minimums locaux sont SEPARES aux maxima interieurs (un
+bracket par minimum) - sinon deux racines distantes de ~0.013 rad
+(pi/15 vs pi/16) partageraient un bracket et le polishing n'en
+retiendrait qu'une.
