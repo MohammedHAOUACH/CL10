@@ -6578,3 +6578,67 @@ la garde consigne la valeur mesuree ; (8) transcription amendee :
 sqrt(8 pi) = 5.013256549260054 (le booking ecrivait 5.01327964 par
 erreur de frappe), la garde verifie la valeur recalculee exacte.
 Pool, juges, verdicts, 12 checks : INCHANGES.
+
+## V437_near_v433_tribunal - BOOKING (2026-11-12, run suivant ;
+escalade reservee CONSOMMEE - autorisee par le booking V433
+lui-meme : « tout tribunal qui mesurerait cette NEAR doit etre
+BOOK AVANT toute mesure » ; decision auteur 2026-11-11/12)
+
+tier 1 ; categorie root_rebuild ; suite 304 ; tribunal de la NEAR
+la plus proche d'une porte dans tout le corpus (protocole V427 :
+re-derivation + audit de construction + famille + marge + chance).
+AUCUNE mesure nouvelle, AUCUNE experience re-run : tous les
+intrants sont des ARTEFACTS RELUS. L'objet n'est JAMAIS claim ;
+le tribunal statue sur sa nature.
+
+OBJET. Chaine bookee pi/4+1e-8|KE*KE*KE|k=alpha (V433,
+MEASURED-NEAR-mu_req) : F10_mp stocke = 0,973673364010350811254
+134316299 (dps50), d10 float64 = 0,9736733640103213, gap relatif
+stocke 7,3484282e-5 vs mu_req = 0,9737449189568225 ; kappa = alpha
+= "7.2973525643e-3" epingle (marge consignee : alpha_inv
+137.035999177(21) -> sigma_alpha/alpha = 1,53e-10).
+
+POOL RE-LU : (i) V433 JSON : enregistrement chaine (d10, mp10,
+dev float-vs-exact 2,95113e-14, mp_best_rel) + pool kappa ;
+(ii) V419 JSON : les 5 cibles OPEN ; (iii) V421 JSON : dim 13 +
+reductions (garde du replay de base) ; (iv) V392 JSON :
+deficit_certified_leaf = 0,9898678167368703.
+
+GARDES BOOKEES (16 checks = 7 gardes heritees de la machinerie
+rejouee [pool epingle, classes de faces x2, cibles, base fermee,
+horloges, bases-operands] + 4 gardes T0 du tribunal + 4 gardes T1
++ audit famille + verdict) :
+(1) T0-i : V433 relu bit-identique aux chaines bookees (mp10, gap
+7,3484282e-5, alpha string, dev 2,95113e-14) ; (2) T0-ii : cibles
+V419 == 5 OPEN + deficit V392 == 0,9898678167368703 ; (3) T0-iii
+arithmetique des portes : target_insertion / mu_req == deficit
+certifie a <= 1e-14 (la coherence des deux portes est VERIFIEE,
+pas supposee) ; (4) T0-iv : sigma_alpha derive de la marge bookee
+consigne (<= 2e-12 abs) ; (5) T1-i audit de construction : replay
+nominatif dps50 de la chaine (machinerie V431/V433 recopiee,
+binomial commutant, operands paires exactes) reproduit le mp10
+STOCKE a <= 1e-40 relatif ; (6) T1-ii stabilite dps120 :
+|F10_120 - F10_50| <= 1e-25 relatif (plafond float64 de la matrice
+B de V407 : inherent a la machinerie V433, consigne identique au
+booking V433 - ecarts float-vs-exact ~1e-14 au rung 10 - donc la
+garde audite l'arithmetique du dossier, pas l'entree) ; (7) T1-iii
+gap au dps120 == 7,3484282e-5 aux 8 chiffres joins ; (8) T1-iv
+sensibilite a la marge : re-deriations kappa +/- sigma_alpha
+(dps60) - deplacement du gap consigne, garde <= 1e-8 : la NEAR NE
+TRAVERSE PAS 1e-9 dans l'incertitude experimentelle de alpha ;
+(9) T1-v FAMILLE declaree a priori, liste de sources consignee :
+alpha <- CODATA via g-2 electron / R_K ; mu_req <- COEF observe
+v/M_P <- G_F (muon) et G_N - sources DISJOINTES -> INDEPENDANT ;
+(10) chance calculee consignee : fentre des 351 lectures d10 ~O(1),
+attendu_uniforme NEAR<=5e-4 ~ 351x2x5e-4 = 0,35 ; attendu a
+<= 7,35e-5 ~ 5,2e-2 ; p(hit a 1e-9) ~ 7e-6 <= 1e-1 booke par V433.
+
+VERDICTS : NEAR-ARTEFACT (garde T1-i ou T1-ii tombe - machinerie
+V433 non reproductible, ALARME, le dossier est juge BROKEN) /
+NEAR-PORT-INSUR (si la marge traverse <= 1e-9 - attendu impossible
+a 1,53e-10) / NEAR-COINCIDENCE-CERTIFIEE (stable + independante +
+niveau de chance : ESCALADE FERMEE, la poignee la plus proche du
+corpus est certifiee coincidence ; la NEAR reste jamais claim).
+GPU immotive (une chaine : replay dps50 + extension dps120 +
+2 marges dps60). papier NON touche (la carte est deja closee au
+pli 2026-11-11) ; consigne au ledger au prochain pli.
