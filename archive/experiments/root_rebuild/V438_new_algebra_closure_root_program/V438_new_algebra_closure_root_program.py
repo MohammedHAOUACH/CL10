@@ -1056,15 +1056,22 @@ def cayley(p, D):
 
 
 # integer powers of (1+xi) and (1-xi): Gaussian-binomial coefficients,
-# exact ints (cayley_int replays cayley() entirely in Z[i])
+# exact ints (cayley_int replays cayley() entirely in Z[i]). Tables
+# extend lazily: Laurent entries can span up to 2*144 (offset plus
+# degree), a fixed table would IndexError (observed crash at chunk
+# 8/50, D=288 > 240).
 PCP = [[(1, 0)]]
 PCN = [[(1, 0)]]
-for _m in range(1, 241):
-    PCP.append(_pmuli(PCP[-1], [(1, 0), (0, 1)]))
-    PCN.append(_pmuli(PCN[-1], [(1, 0), (0, -1)]))
+
+
+def _ensure_pc(D):
+    while len(PCP) <= D:
+        PCP.append(_pmuli(PCP[-1], [(1, 0), (0, 1)]))
+        PCN.append(_pmuli(PCN[-1], [(1, 0), (0, -1)]))
 
 
 def cayley_int(p, D):
+    _ensure_pc(D)
     q = [(0, 0)]
     for m, (a, b) in enumerate(p):
         if a == 0 and b == 0:

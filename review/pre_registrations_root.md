@@ -7028,3 +7028,14 @@ numerique laur_eval vs image de Cayley, 5 reels x-values, 100 mots
 echantillonnes, tolerance 1e-9) est la nete de correction du defaut
 novies : attendue ~1e-13 float64. Semantique, pool, gardes, chance,
 verdicts : INCHANGES.
+
+ADDENDA V438 undecies (2026-11-12, consomme AVANT re-run -
+machinerie, jugement INCHANGE) : le run novies/decies a plante a
+chunk 8/50 (2430 s) : la table de precalcul de cayley_int etait bornee
+a D=240 alors qu'une entree Laurent (decalage + portee) atteint D=288
+a k=12, L=4 - la version Fraction d'origine calculait les puissances
+a la volee et n'avait pas cette borne. Tables a extension PARESSEUSE
+(verification ciblee : 64 entrees larges >240 sur les mots
+echantillonnes, cayley_int OK 64/64). Semantique, pool, gardes,
+chance, verdicts : INCHANGES. Releve : run arrete a 2430 s, 8 chunks
+consommes, aucun resultat perdu (le scan repart de zero).
