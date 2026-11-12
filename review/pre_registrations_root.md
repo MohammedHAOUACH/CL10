@@ -6904,7 +6904,7 @@ des facteurs <= 1e-30 » (les trois enoncees au booking, le signe et
 la correction de signe au seul endroit coherent). (c) VRAI defaut
 trouve sous le tape-ale : la fabrique kron4 du script melangeait
 l'ordre des colonnes (majeure l vs k) - les H n'etaient PAS les
-produits de Kroneconsistency enonces (H^2 != +I) ; kron4 corrige,
+produits de Kronecker enonces (H^2 != +I) ; kron4 corrige,
 l'algebre complete est verifiee hors-ligne EXACTEMENT (H^2 = +I,
 anticommution, T hermitien T^2 = +I, facteur = cos I - i sin T a
 2.8e-17, unitarite 0). Verification fumee du pipeline jambe A apres
