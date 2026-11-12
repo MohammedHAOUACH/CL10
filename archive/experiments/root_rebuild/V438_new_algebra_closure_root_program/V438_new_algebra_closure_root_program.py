@@ -176,27 +176,10 @@ def dump(status, ok):
     log("%s" % status)
 
 
-# ---------------- GPU (probe recopiee de V435 l. 89-111) -------------
-USE_GPU = False
-if os.environ.get("CL10_V438_GPU") == "1":
-    try:
-        import cupy as cp
-        _p = cp.empty(4096, dtype=cp.float64)
-        cp.add(_p[:1], _p[1:2])
-        del _p
-        _m = cp.eye(64, dtype=cp.complex128)
-        cp.matmul(_m, _m)
-        _m = cp.linalg.inv(_m)
-        del _m
-        USE_GPU = True
-    except Exception:
-        USE_GPU = False
-log("backend leg-B scan: %s" % (("cupy on CUDA_VISIBLE_DEVICES=%s"
-                                 % os.environ.get("CUDA_VISIBLE_DEVICES",
-                                                 "unset"))
-                                if USE_GPU else "numpy host"))
-data["gpu_backend"] = "cupy" if USE_GPU else "numpy host"
-XP = cp if USE_GPU else np
+# ---------------- GPU probe MOVED to the jambe-B section -----------
+# (ADDENDA V438 sexies: the jambe-A fork pool must be created BEFORE
+# any CUDA context exists; USE_GPU/XP are bound there, before any
+# cupy use.)
 
 # ---------------- pinned certified constants, read from artifacts ----
 def jload(name):
@@ -379,8 +362,7 @@ if not calib_ok:
     dump("MACHINERY-BROKEN", False)
     sys.exit(0)
 
-chk("T0-gpu: real cupy probe (empty+add, c128 64x64 matmul + inv) on the "
-    "visible card - backend %s" % data["gpu_backend"], USE_GPU)
+# (the T0-gpu chk travels with the probe to the jambe-B section)
 
 # ================================================================
 # JAMBE A - the exact Cl(3,0) closure-polynomial engine
@@ -695,8 +677,10 @@ def to_fr(p):
 
 
 def prf(fr):
-    """primitive part of a Q(i)[t] poly as Z[i] dense ints."""
-    co = [(a, b) for a, b in fr if not (a == 0 and b == 0)]
+    """primitive part of a Q(i)[t] poly as Z[i] dense ints.
+    (ADDENDA V438 septies fix: trim TRAILING zeros only - dropping
+    internal zero coefficients silently deleted common powers of t.)"""
+    co = [(a, b) for a, b in fr]
     while co and co[-1] == (Fraction(0), Fraction(0)):
         co.pop()
     if not co:
@@ -745,7 +729,11 @@ def div_rem_fr(f, g):
 
 
 def monic_fr(fr):
-    co = [x for x in fr if x != (Fraction(0), Fraction(0))]
+    co = [x for x in fr]
+    while co and co[-1] == (Fraction(0), Fraction(0)):
+        co.pop()
+    if not co:
+        return []
     lead = co[-1]
     den = lead[0] * lead[0] + lead[1] * lead[1]
     return [((x[0] * lead[0] + x[1] * lead[1]) / den,
@@ -784,6 +772,227 @@ def gcd_entries(nz):
             return [(Fraction(1), Fraction(0))]
         gcur = fgcd_fr(prf(gcur), de)
     return gcur
+
+
+# ---- fast CERTIFIED exact gcd (ADDENDA V438 septies) --------------
+# Same verdicts as gcd_entries, but the heavy Fraction Euclid is
+# replaced by a gcd chain in GF(p) (images of Z[i] via a+bi -> a+b*r),
+# a lattice-minimal Gaussian lift of the candidate, and EXACT
+# divisibility verification in Z[i][t] plus a maximality check.
+# Certification: after stripping the common integer content, let g be
+# the Z[i]-gcd of the entries' leading coefficients. If g is a unit,
+# the true monic gcd G lies in Z[i][t] and is monic, so its mod-p
+# image has full degree: a trivial mod-p chain CERTIFIES coprimality
+# (no probability), and a candidate that divides every entry exactly
+# (and whose quotients are coprime-certified) IS the gcd. A non-unit
+# g, a lift that fails exact division, or a non-unit quotient lc falls
+# back to the original Fraction path - the judgment never depends on
+# the fast path being right, only on it being fast.
+def _zi_divmod(z, w):
+    ar, ai = z
+    br, bi = w
+    n = br * br + bi * bi
+    nr = ar * br + ai * bi
+    ni = ai * br - ar * bi
+    qr = (2 * nr + n) // (2 * n) if nr >= 0 else -((-2 * nr + n) //
+                                                   (2 * n))
+    qi = (2 * ni + n) // (2 * n) if ni >= 0 else -((-2 * ni + n) //
+                                                   (2 * n))
+    rr = ar - (qr * br - qi * bi)
+    ri = ai - (qr * bi + qi * br)
+    return (qr, qi), (rr, ri)
+
+
+def _zi_gcd(a, b):
+    while b != (0, 0):
+        a, b = b, _zi_divmod(a, b)[1]
+    return a
+
+
+def _zi_unit(z):
+    return z[0] * z[0] + z[1] * z[1] == 1
+
+
+def _lat_reduce(b1, b2):
+    def dn(u):
+        return u[0] * u[0] + u[1] * u[1]
+    b1, b2 = list(b1), list(b2)
+    while True:
+        if dn(b1) > dn(b2):
+            b1, b2 = b2, b1
+        d = dn(b2)
+        k = (2 * (b1[0] * b2[0] + b1[1] * b2[1]) + d) // (2 * d)
+        if k == 0:
+            return b1, b2
+        b1 = [b1[0] - k * b2[0], b1[1] - k * b2[1]]
+
+
+_LAT = {}
+
+
+def _lat(p, r):
+    if (p, r) not in _LAT:
+        rr = r if r <= p // 2 else r - p
+        _LAT[(p, r)] = _lat_reduce([p, 0], [rr, -1])
+    return _LAT[(p, r)]
+
+
+def _min_gauss(w, p, r):
+    # shortest Gaussian (c, d) with c + d*r = w (mod p), w balanced
+    b1, b2 = _lat(p, r)
+    t0 = w if w <= p // 2 else w - p
+    det = b1[0] * b2[1] - b1[1] * b2[0]
+    xn = t0 * b2[1]
+    yn = -t0 * b1[1]
+    if det < 0:
+        xn, yn = -xn, -yn
+        det = -det
+    xr = (2 * xn + det) // (2 * det)
+    yr = (2 * yn + det) // (2 * det)
+    return (t0 - xr * b1[0] - yr * b2[0], -xr * b1[1] - yr * b2[1])
+
+
+def _trim_g(p):
+    while p and p[-1] == (0, 0):
+        p.pop()
+    return p
+
+
+def _monic_img(f, p):
+    while f and f[-1] == 0:
+        f.pop()
+    if not f:
+        return []
+    inv = pow(f[-1], p - 2, p)
+    if inv != 1:
+        f = [x * inv % p for x in f]
+    return f
+
+
+def _chain_img(polys, p):
+    g = _monic_img(list(polys[0]), p)
+    for pp in polys[1:]:
+        if len(g) <= 1:
+            return g
+        g = _monic_img(gcd_modp(g, list(pp), p), p)
+    return g
+
+
+def _divmod_monic(f, g):
+    """exact division test: f (dense Z[i]) by monic g (dense Z[i]);
+    returns (quotient, remainder)."""
+    f = list(f)
+    dg = len(g) - 1
+    q = [(0, 0)] * (len(f) - dg) if len(f) >= len(g) else []
+    for sh in range(len(f) - len(g), -1, -1):
+        c = f[sh + dg]
+        if c == (0, 0):
+            continue
+        q[sh] = c
+        for i in range(len(g)):
+            gi = g[i]
+            f[sh + i] = (f[sh + i][0] - c[0] * gi[0] + c[1] * gi[1],
+                         f[sh + i][1] - c[0] * gi[1] - c[1] * gi[0])
+    return q, f[:dg]
+
+
+def _pmuli(a, b):
+    n = len(a) + len(b) - 1
+    cr = [0] * n
+    ci = [0] * n
+    for i, (a0, a1) in enumerate(a):
+        for j, (b0, b1) in enumerate(b):
+            cr[i + j] += a0 * b0 - a1 * b1
+            ci[i + j] += a0 * b1 + a1 * b0
+    return _trim_g([(cr[i], ci[i]) for i in range(n)])
+
+
+def _aligned(nz):
+    o0 = min(e[0] for e in nz)
+    out = []
+    for e in nz:
+        sh = e[0] - o0
+        out.append([(0, 0)] * sh + list(e[1]))
+    return out
+
+
+def _lc_gcd_gauss(polys):
+    g = None
+    for pp in polys:
+        t = _trim_g(pp)
+        if not t:
+            continue
+        g = t[-1] if g is None else _zi_gcd(g, t[-1])
+        if _zi_unit(g):
+            return g
+    return g if g is not None else (1, 0)
+
+
+def _content_int(entries):
+    c = 0
+    for e in entries:
+        for a, b in e[1]:
+            c = math.gcd(c, abs(a))
+            if c == 1:
+                return 1
+            c = math.gcd(c, abs(b))
+            if c == 1:
+                return 1
+    return c
+
+
+def gcd_entries_fast(nz):
+    """returns (kind, gp): kind 'coprime' (certified, gp None),
+    'gcd' (gp = primitive Z[i] dense, divides every entry, quotients
+    certified coprime), 'fallback' (use gcd_entries)."""
+    c = _content_int(nz)
+    ents = ([[e[0], [(a // c, b // c) for a, b in e[1]]] for e in nz]
+            if c > 1 else [[e[0], list(e[1])] for e in nz])
+    polys = _aligned(ents)
+    unit_lc = _zi_unit(_lc_gcd_gauss(polys))
+    for (p, r) in ((P1, R1), (P2, R2)):
+        imgs = [[(a + b * r) % p for a, b in pp] for pp in polys]
+        gimg = _chain_img(imgs, p)
+        if len(gimg) <= 1:
+            if unit_lc:
+                return ("coprime", None)
+            return ("fallback", None)
+        cand = [_min_gauss(w, p, r) for w in gimg]
+        if cand and cand[-1] != (1, 0):
+            return ("fallback", None)
+        ghat = _trim_g(cand)
+        if len(ghat) <= 1:
+            return ("fallback", None)
+        for _ in range(8):
+            quots = []
+            okd = True
+            for pp in polys:
+                q, rr = _divmod_monic(pp, ghat)
+                if _trim_g(rr):
+                    okd = False
+                    break
+                quots.append(q)
+            if not okd:
+                break
+            quots = [_trim_g(q) if _trim_g(q) else [(0, 0)]
+                     for q in quots]
+            qimgs = [[(a + b * r) % p for a, b in q] for q in quots]
+            if len(_chain_img(qimgs, p)) <= 1:
+                if _zi_unit(_lc_gcd_gauss(quots)):
+                    return ("gcd", ghat)
+                return ("fallback", None)
+            gh2 = _trim_g([w for w in
+                           _chain_img(qimgs, p)])
+            if len(gh2) <= 1:
+                return ("fallback", None)
+            cand2 = [_min_gauss(w, p, r) for w in gh2]
+            if not cand2 or cand2[-1] != (1, 0):
+                return ("fallback", None)
+            ghat = _pmuli(ghat, _trim_g(cand2))
+        # lift or maximality failed on this map: try the next prime,
+        # else the original exact path
+    return ("fallback", None)
+
 
 
 # ---- Cayley substitution on polys --------------------------------
@@ -834,7 +1043,7 @@ def cayley(p, D):
 def real_gcd(f, g):
     """gcd of two dense rational polys over Q[x] -> Q[x] monic-ish."""
     def pr(f):
-        co = [c for c in f if c != 0]
+        co = [c for c in f]
         while co and co[-1] == 0:
             co.pop()
         if not co:
@@ -963,6 +1172,7 @@ SAMPLE_A = set(int(v) for v in rngA.choice(7371, size=100,
                                           replace=False))
 STAT_A = {"n_words": 0, "n_wk": 0, "identity": 0, "trivial": {},
           "maxdeg_t": 0, "cand_modp": 0, "cand_exact": 0,
+          "cand_verified": 0,
           "modp_false_pos": 0, "n_periodic": 0, "n_transc": 0}
 AEX = {"sampled_words": 0, "deflate_ok": 0, "deflate_total": 0,
        "deflate_bad": 0, "gcd_div_ok": 0, "gcd_div_total": 0,
@@ -987,150 +1197,299 @@ def word_matrix(planes, mults, memo):
 
 
 tscan = time.time()
-memo = {}
-for L in (2, 3, 4):
-    for planes in itertools.product(list(PLANES), repeat=L):
-        for mults in itertools.product((1, 2, 3), repeat=L):
-            wi = STAT_A["n_words"]
-            STAT_A["n_words"] += 1
-            in_s = wi in SAMPLE_A
-            if in_s:
-                AEX["sampled_words"] += 1
-            W = word_matrix(planes, mults, memo)
-            sgn = 1
-            for m in mults:
-                sgn *= (-1) ** m
-            Uk = m_eye()
-            den_pow = 0
-            for k in range(1, K_A + 1):
-                Uk = mmul4(Uk, W)
-                den_pow += L
-                for sgnI in (1, -1):
-                    STAT_A["n_wk"] += 1
-                    E = m_subI_scaled(Uk, sgnI * (1 << den_pow))
-                    ents = [e for row in E for e in row]
-                    if all(not e[1] for e in ents):
-                        STAT_A["identity"] += 1
-                        WIT_A.append({"leg": "A", "word": [str(planes),
-                                                           str(mults)],
-                                      "k": k, "sign": sgnI,
-                                      "class": "IDENTITY",
-                                      "why": "W^k %s I identically zero "
-                                             "for every clock"
-                                             % ("-" if sgnI == 1
-                                                else "+")})
+PL_LIST = list(PLANES)
+
+
+def _word_at(wi):
+    if wi < 81:
+        L, idx, M = 2, wi, 9
+    elif wi < 810:
+        L, idx, M = 3, wi - 81, 27
+    else:
+        L, idx, M = 4, wi - 810, 81
+    pidx, midx = divmod(idx, M)
+    planes = tuple(itertools.product(PL_LIST, repeat=L))[pidx]
+    mults = tuple(itertools.product((1, 2, 3), repeat=L))[midx]
+    return L, planes, mults
+
+
+def _legA_worker(chunk):
+    lo, hi = chunk
+    rngW = np.random.default_rng(0x438D0000 + lo)
+    memo = {}
+    st = {"n_wk": 0, "identity": 0, "cand_modp": 0, "cand_exact": 0,
+          "cand_verified": 0,
+          "modp_false_pos": 0, "n_periodic": 0, "n_transc": 0,
+          "maxdeg_t": 0}
+    aex = {"sampled_words": 0, "deflate_ok": 0, "deflate_total": 0,
+           "deflate_bad": 0, "gcd_div_ok": 0, "gcd_div_total": 0,
+           "cayley_div_ok": 0, "cayley_div_total": 0,
+           "num_agree_max": 0.0, "num_points": 0}
+    wits = []
+    triv = []
+    for wi in range(lo, hi):
+        L, planes, mults = _word_at(wi)
+        in_s = wi in SAMPLE_A
+        if in_s:
+            aex["sampled_words"] += 1
+        W = word_matrix(planes, mults, memo)
+        sgn = 1
+        for m in mults:
+            sgn *= (-1) ** m
+        Uk = m_eye()
+        den_pow = 0
+        for k in range(1, K_A + 1):
+            Uk = mmul4(Uk, W)
+            den_pow += L
+            for sgnI in (1, -1):
+                st["n_wk"] += 1
+                E = m_subI_scaled(Uk, sgnI * (1 << den_pow))
+                ents = [e for row in E for e in row]
+                if all(not e[1] for e in ents):
+                    st["identity"] += 1
+                    wits.append({"leg": "A", "word": [str(planes),
+                                                      str(mults)],
+                                 "k": k, "sign": sgnI,
+                                 "class": "IDENTITY",
+                                 "why": "W^k %s I identically zero "
+                                        "for every clock"
+                                        % ("-" if sgnI == 1 else "+")})
+                    continue
+                # deflation of the trivial factors (per entry)
+                v1 = K_A + 2
+                v2 = K_A + 2
+                nz = []
+                for e in ents:
+                    if not e[1]:
                         continue
-                    # deflation of the trivial factors (per entry)
-                    v1 = K_A + 2
-                    v2 = K_A + 2
-                    nz = []
-                    for e in ents:
-                        if not e[1]:
-                            continue
-                        e2, n1 = deflate_factor(e, (1, 0), K_A + 2)
-                        e3, n2 = deflate_factor(e2, (-1, 0), K_A + 2)
-                        v1 = min(v1, n1)
-                        v2 = min(v2, n2)
-                        nz.append(e3)
-                    AEX["deflate_total"] += 1
-                    defl_ok = True
-                    if sgnI == 1:
-                        defl_ok &= (v1 >= 1)
-                    if (sgn ** k) == sgnI:
-                        defl_ok &= (v2 >= 1)
-                    if defl_ok:
-                        AEX["deflate_ok"] += 1
-                    elif in_s:
-                        AEX["deflate_bad"] += 1
-                    if v1 >= 1:
-                        TRIV.append((wi, k, sgnI, "g=0 (x=0, t0=1)", v1))
-                    if v2 >= 1:
-                        TRIV.append((wi, k, sgnI, "g=pi (x=inf, t0=-1)",
-                                     v2))
-                    degmax = max(e[0] + len(e[1]) - 1 for e in nz)
-                    STAT_A["maxdeg_t"] = max(STAT_A["maxdeg_t"], degmax)
-                    if not coprime_fast(nz, P1, R1, rngA):
-                        if coprime_fast(nz, P2, R2, rngA):
-                            STAT_A["modp_false_pos"] += 1
-                            continue
-                        STAT_A["cand_modp"] += 1
+                    e2, n1 = deflate_factor(e, (1, 0), K_A + 2)
+                    e3, n2 = deflate_factor(e2, (-1, 0), K_A + 2)
+                    v1 = min(v1, n1)
+                    v2 = min(v2, n2)
+                    nz.append(e3)
+                aex["deflate_total"] += 1
+                defl_ok = True
+                if sgnI == 1:
+                    defl_ok &= (v1 >= 1)
+                if (sgn ** k) == sgnI:
+                    defl_ok &= (v2 >= 1)
+                if defl_ok:
+                    aex["deflate_ok"] += 1
+                elif in_s:
+                    aex["deflate_bad"] += 1
+                if v1 >= 1:
+                    triv.append((wi, k, sgnI, "g=0 (x=0, t0=1)", v1))
+                if v2 >= 1:
+                    triv.append((wi, k, sgnI, "g=pi (x=inf, t0=-1)", v2))
+                degmax = max(e[0] + len(e[1]) - 1 for e in nz)
+                st["maxdeg_t"] = max(st["maxdeg_t"], degmax)
+                if not coprime_fast(nz, P1, R1, rngW):
+                    if coprime_fast(nz, P2, R2, rngW):
+                        st["modp_false_pos"] += 1
+                        continue
+                    st["cand_modp"] += 1
+                    kind, gp = gcd_entries_fast(nz)
+                    if kind == "coprime":
+                        st["modp_false_pos"] += 1
+                        continue
+                    if kind == "fallback":
                         gcur = gcd_entries(nz)
                         if len(gcur) <= 1:
-                            STAT_A["modp_false_pos"] += 1
+                            st["modp_false_pos"] += 1
                             continue
-                        STAT_A["cand_exact"] += 1
                         if in_s:
-                            AEX["gcd_div_total"] += 1
+                            aex["gcd_div_total"] += 1
                             okd = all(not prf(div_rem_fr(
                                 to_fr(e[1]), gcur)) for e in nz)
-                            AEX["gcd_div_ok"] += int(okd)
-                        # roots via Cayley
+                            aex["gcd_div_ok"] += int(okd)
                         gp = prf([(a, b) for a, b in gcur])
-                        D = len(gp) - 1
-                        q = cayley(gp, D)
-                        qr = [c[0] for c in q]
-                        qi = [c[1] for c in q]
-                        G = real_gcd(qr, qi)
-                        if len(G) <= 1:
-                            # no real root (all circle roots of the gcd
-                            # were trivial): the coprime filter missed a
-                            # complex-only factor
-                            STAT_A["modp_false_pos"] += 1
-                            continue
+                    else:
+                        st["cand_verified"] += 1
                         if in_s:
-                            AEX["cayley_div_total"] += 1
-                            okc = all(
-                                not div_rem_fr(cayley(e[1],
-                                                      len(e[1]) - 1), q)
-                                for e in nz)
-                            AEX["cayley_div_ok"] += int(okc)
-                            for xt in (0.1, 0.3, 0.7, 1.3, 2.5):
-                                gg2 = 2 * math.atan(xt)
-                                zt = complex(math.cos(gg2),
-                                             math.sin(gg2))
-                                theta = (1.0 + xt * 1j) / (1.0 - xt * 1j)
-                                for e in nz:
-                                    Dd = len(e[1]) - 1
-                                    v_exact = laur_eval(e, zt)
-                                    qe = cayley(e[1], Dd)
-                                    acc = 0j
-                                    for mm, cq in enumerate(qe):
-                                        acc += complex(cq[0], cq[1]) \
-                                            * xt ** mm
-                                    v_rat = (theta ** e[0]) * acc \
-                                        / complex(1.0, -xt) ** Dd
-                                    AEX["num_agree_max"] = max(
-                                        AEX["num_agree_max"],
-                                        abs(v_exact - v_rat)
-                                        / max(1.0, abs(v_exact)))
-                                    AEX["num_points"] += 1
-                        gd = len(G) - 1
-                        rts = (np.roots([complex(c) for c in
-                                         G[::-1]])
-                               if gd >= 1 else [])
-                        for rt in rts:
-                            if abs(rt.imag) > 1e-9 * (1 + abs(rt)):
-                                continue
-                            cls, det = classify_x(float(rt.real), G)
-                            det["gcd_t_deg"] = D
-                            det["G_x_deg"] = gd
-                            det["G_x"] = [str(c) for c in G]
-                            if cls == "TRANSCENDANTALE":
-                                STAT_A["n_transc"] += 1
-                            else:
-                                STAT_A["n_periodic"] += 1
-                            WIT_A.append({"leg": "A",
-                                          "word": [str(planes),
-                                                   str(mults)],
-                                          "k": k, "sign": sgnI,
-                                          "class": cls,
-                                          "detail": det})
+                            aex["gcd_div_total"] += 1
+                            gcur_m = monic_fr(to_fr(gp))
+                            okd = all(not prf(div_rem_fr(
+                                to_fr(e[1]), gcur_m)) for e in nz)
+                            aex["gcd_div_ok"] += int(okd)
+                        gp = _trim_g(list(gp))
+                    st["cand_exact"] += 1
+                    # roots via Cayley
+                    D = len(gp) - 1
+                    q = cayley(gp, D)
+                    qr = [c[0] for c in q]
+                    qi = [c[1] for c in q]
+                    G = real_gcd(qr, qi)
+                    if len(G) <= 1:
+                        # no real root (all circle roots of the gcd
+                        # were trivial): the coprime filter missed a
+                        # complex-only factor
+                        st["modp_false_pos"] += 1
+                        continue
+                    if in_s:
+                        aex["cayley_div_total"] += 1
+                        okc = all(
+                            not div_rem_fr(cayley(e[1],
+                                                  len(e[1]) - 1), q)
+                            for e in nz)
+                        aex["cayley_div_ok"] += int(okc)
+                        for xt in (0.1, 0.3, 0.7, 1.3, 2.5):
+                            gg2 = 2 * math.atan(xt)
+                            zt = complex(math.cos(gg2),
+                                         math.sin(gg2))
+                            theta = (1.0 + xt * 1j) / (1.0 - xt * 1j)
+                            for e in nz:
+                                Dd = len(e[1]) - 1
+                                v_exact = laur_eval(e, zt)
+                                qe = cayley(e[1], Dd)
+                                acc = 0j
+                                for mm, cq in enumerate(qe):
+                                    acc += complex(cq[0], cq[1]) \
+                                        * xt ** mm
+                                v_rat = (theta ** e[0]) * acc \
+                                    / complex(1.0, -xt) ** Dd
+                                aex["num_agree_max"] = max(
+                                    aex["num_agree_max"],
+                                    abs(v_exact - v_rat)
+                                    / max(1.0, abs(v_exact)))
+                                aex["num_points"] += 1
+                    gd = len(G) - 1
+                    rts = (np.roots([complex(c) for c in
+                                     G[::-1]])
+                           if gd >= 1 else [])
+                    for rt in rts:
+                        if abs(rt.imag) > 1e-9 * (1 + abs(rt)):
+                            continue
+                        cls, det = classify_x(float(rt.real), G)
+                        det["gcd_t_deg"] = D
+                        det["G_x_deg"] = gd
+                        det["G_x"] = [str(c) for c in G]
+                        if cls == "TRANSCENDANTALE":
+                            st["n_transc"] += 1
+                        else:
+                            st["n_periodic"] += 1
+                        wits.append({"leg": "A",
+                                     "word": [str(planes), str(mults)],
+                                     "k": k, "sign": sgnI,
+                                     "class": cls,
+                                     "detail": det})
+    st["n_words"] = hi - lo
+    return st, aex, wits, triv
+
+
+# ---- engine equivalence guard (ADDENDA V438 septies): the fast
+# certified gcd path must agree with the booked exact Fraction engine
+# on a fixed sample of candidate audits - verdicts AND the primitive
+# gcd up to the positive rational factor.
+def _audits_for_word(wi):
+    L, planes, mults = _word_at(wi)
+    memo = {}
+    W = word_matrix(planes, mults, memo)
+    out = []
+    Uk = m_eye()
+    den_pow = 0
+    for k in range(1, K_A + 1):
+        Uk = mmul4(Uk, W)
+        den_pow += L
+        for sgnI in (1, -1):
+            E = m_subI_scaled(Uk, sgnI * (1 << den_pow))
+            nz = []
+            for row in E:
+                for e in row:
+                    if not e[1]:
+                        continue
+                    e2, _ = deflate_factor(e, (1, 0), K_A + 2)
+                    e3, _ = deflate_factor(e2, (-1, 0), K_A + 2)
+                    if e3[1]:
+                        nz.append(e3)
+            if nz:
+                out.append(nz)
+    return out
+
+
+rngG = np.random.default_rng(4380002)
+_gn = 0
+_gfail = 0
+_gfallback = 0
+for _wi in (0, 17, 81, 300, 809, 810, 4000, 7370):
+    for nz in _audits_for_word(_wi)[::2][:12]:
+        if coprime_fast(nz, P1, R1, rngG):
+            continue
+        if coprime_fast(nz, P2, R2, rngG):
+            continue
+        _gn += 1
+        kind, gp = gcd_entries_fast(nz)
+        gcur = gcd_entries(nz)
+        if kind == "coprime":
+            if len(gcur) > 1:
+                _gfail += 1
+        elif kind == "fallback":
+            _gfallback += 1
+        else:
+            pv = prf([(a, b) for a, b in gcur])
+            if len(pv) <= 1 or len(gp) != len(pv) or gp[-1] != (1, 0):
+                _gfail += 1
+            else:
+                c = pv[-1][0]
+                if c < 1 or any(pv[i] != (c * gp[i][0], c * gp[i][1])
+                                for i in range(len(gp))):
+                    _gfail += 1
+    if _gn >= 60:
+        break
+chk("A-gcd-v2: %d fixed candidate audits - the fast certified gcd "
+    "engine == the booked exact Fraction engine (coprime verdicts and "
+    "primitive gcd up to positive rational factor): mismatches %d, "
+    "fallbacks %d (fallback IS the booked exact path, not a failure)"
+    % (_gn, _gfail, _gfallback), _gn >= 24 and _gfail == 0)
+if _gn < 24 or _gfail:
+    dump("MACHINERY-BROKEN", False)
+    sys.exit(0)
+
+
+CHUNKS = [(0, 27), (27, 54), (54, 81)]
+for _a0 in range(81, 810, 122):
+    CHUNKS.append((_a0, min(810, _a0 + 122)))
+for _a0 in range(810, 7371, 161):
+    CHUNKS.append((_a0, min(7371, _a0 + 161)))
+# fork pool created BEFORE any CUDA context exists (the GPU probe and
+# cupy import now live in jambe B, after this pool has closed):
+# ADDENDA V438 sexies. Same per-word semantics as booked; per-chunk
+# deterministic rng seeds (the A-exact numeric points do not depend on
+# the seed); memo prefix-sharing per chunk.
+from multiprocessing import get_context as _mp_ctx
+_NW = min(6, max(1, (os.cpu_count() or 4) - 6))
+log("jambe A: fork pool %d workers x %d word-chunks" % (_NW, len(CHUNKS)))
+# explicit "fork": on Python >= 3.14 the Pool default is forkserver,
+# which re-imports this module (a straight-line script: it would
+# re-run). fork is safe here: single-threaded parent, no CUDA context
+# yet, workers inherit the already-computed globals.
+with _mp_ctx("fork").Pool(_NW) as _pool:
+    _done = 0
+    for st, aex, wits, triv in _pool.imap_unordered(_legA_worker,
+                                                    CHUNKS):
+        for _key in st:
+            if _key == "maxdeg_t":
+                STAT_A[_key] = max(STAT_A[_key], st[_key])
+            else:
+                STAT_A[_key] += st[_key]
+        for _key in aex:
+            if _key == "num_agree_max":
+                AEX[_key] = max(AEX[_key], aex[_key])
+            else:
+                AEX[_key] += aex[_key]
+        WIT_A.extend(wits)
+        TRIV.extend(triv)
+        _done += 1
+        if _done % 8 == 0 or _done == len(CHUNKS):
+            log("  jambe A chunks %d/%d (%.1fs)"
+                % (_done, len(CHUNKS), time.time() - tscan))
 log("jambe A: %d words / %d (word,k,sign) audits in %.1fs: identity %d, "
-    "trivial-closure rows %d, modp-candidates %d, exact gcd %d, "
-    "false-pos %d, TRANSCENDANTALE %d, PERIODIC %d, maxdeg %d"
+    "trivial-closure rows %d, modp-candidates %d, exact gcd %d "
+    "(fast-certified %d), false-pos %d, TRANSCENDANTALE %d, PERIODIC %d, "
+    "maxdeg %d"
     % (STAT_A["n_words"], STAT_A["n_wk"], time.time() - tscan,
        STAT_A["identity"], len(TRIV), STAT_A["cand_modp"],
-       STAT_A["cand_exact"], STAT_A["modp_false_pos"],
+       STAT_A["cand_exact"], STAT_A["cand_verified"],
+       STAT_A["modp_false_pos"],
        STAT_A["n_transc"], STAT_A["n_periodic"], STAT_A["maxdeg_t"]))
 
 # ---- A guards -----------------------------------------------------
@@ -1229,6 +1588,30 @@ chk("A-scan: 7371 words exhaustive (3^L x 3^L, L in {2,3,4}: 81+729+6561) "
 # ================================================================
 # JAMBE B - root-scan of the certified V333 4096-member class
 # (GPU 1, via the EXACT kron factorisation M = kron(P, U16C^6))
+# ---- GPU probe (recopiee de V435 l. 89-111), placed here so the
+# jambe-A fork pool ran before any CUDA context (ADDENDA V438 sexies)
+USE_GPU = False
+if os.environ.get("CL10_V438_GPU") == "1":
+    try:
+        import cupy as cp
+        _p = cp.empty(4096, dtype=cp.float64)
+        cp.add(_p[:1], _p[1:2])
+        del _p
+        _m = cp.eye(64, dtype=cp.complex128)
+        cp.matmul(_m, _m)
+        _m = cp.linalg.inv(_m)
+        del _m
+        USE_GPU = True
+    except Exception:
+        USE_GPU = False
+log("backend leg-B scan: %s" % (("cupy on CUDA_VISIBLE_DEVICES=%s"
+                                 % os.environ.get("CUDA_VISIBLE_DEVICES",
+                                                 "unset"))
+                                if USE_GPU else "numpy host"))
+data["gpu_backend"] = "cupy" if USE_GPU else "numpy host"
+XP = cp if USE_GPU else np
+chk("T0-gpu: real cupy probe (empty+add, c128 64x64 matmul + inv) on the "
+    "visible card - backend %s" % data["gpu_backend"], USE_GPU)
 # ================================================================
 U16C = np.asarray(V333.U16C, dtype=complex)
 U6 = np.linalg.matrix_power(U16C, 6)

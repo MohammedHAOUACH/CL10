@@ -6914,3 +6914,57 @@ convolution Kronecker de l'engine (chemin grande taille) prouvee
 exacte contre l'ecole classique sur 80 essais (bornes 1-900 bits,
 degres <= 130, 75 via chemin emballe), 6x plus rapide. Pools, juges,
 chance, verdicts, 13 checks : INCHANGES.
+
+ADDENDA V438 sexies (2026-11-12, consomme AVANT run - machinerie,
+jugement INCHANGE) : deux modifications d'execution, aucune de
+semantique. (1) La jambe A (7371 mots, 147 420 audits (mot,k,signe))
+est paralllisee en pool fork (6 workers, 50 blocs de mots contigus) :
+le corps par mot est recopie a l'identique ; les stats sont fusionnees
+en somme (max pour maxdeg et num_agree_max) ; les memo de produits
+prefixes sont par worker (partage de prefixes legerement reduit,
+aucun effet sur les resultats) ; les tirages coprime_fast utilisent un
+rng deterministe par bloc (0x438D0000+lo) au lieu d'un rng global -
+les filtres mod-p sont des filtres, le jugement exact (gcd) ne depend
+pas du tirage, et la garde bookee (compte de mots/audits) est
+inchangee. (2) La sonde GPU (import cupy) est deplacee de l'en-tete a
+l'entree de la jambe B : un pool fork ne doit pas naitre apres un
+contexte CUDA (Python 3.14 ; le fork herite des globals, pas du
+contexte). Les 12 checks sont inchanges (le check T0-gpu voyage avec
+la sonde, meme texte, meme garde) ; pool, gardes, chance, verdicts :
+INCHANGES. Releve d'execution : le run seriel initial (2 h 58 min de
+jambe A) a ete arrete avant son terme pour ce switch ; le profil de
+cout par mot (L2 ~0,44 s/mot, 1803 candidats mod-p sur les 81 mots
+L2) rendait le parallelisage gagnant dans tous les cas.
+
+ADDENDA V438 septies (2026-11-12, consomme AVANT run - DEFAUT
+D'ENGINE TUE AVANT RUN, jugement INCHANGE) : le profil de cout de la
+jambe A (extrapolation 127,8 h seriel : L2 0,44 s/mot, L3 23,4 s/mot,
+L4 67,5 s/mot) a force l'examen de l'exact-gcd. DEFAUX CONSTATE :
+`prf`, `monic_fr` et le `pr` interne de `real_gcd` (pattern commun
+`co = [x for x in fr if x != 0]`) COMprimaient les coefficients
+internes nuls : toute puissance commune de t etait silencieusement
+supprimee du pgcd (ex. fgcd_fr((t^2+1)(t+3), (t^2+1)(t+i)) renvoyait
+1 ; 57 des 69 audits-echantillon fixes renvoyaient un faux pgcd, le
+facteur t^k commun etant detruit). L'engine exact booke est donc REPARA
+(trim des zeros de FIN seulement). En contrepartie du defaut de cout,
+l'exact-gcd passe par une voie rapide CERTIFIEE : chaine de gcd dans
+GF(p) (images a+bi -> a+br), relevage gaussien minimal par reseau,
+DIVISION EXACTE verifiee dans Z[i][t] sur chaque entree, maximalite
+certifiee (pgcd des coefficients directeurs unitaire + chaine triviale
+sur les quotients). Le certificat N'EST PAS PROBABILISTE : si le pgcd
+des coefficients directeurs est unitaire, le vrai pgcd est unitaire
+entier, son image mod-p est de plein degre - une chaine triviale PROUVE
+la coprimalite ; un candidat qui divise exactement toutes les entrees
+avec quotients certifies coprimes EST le pgcd. Hors certificat (lc non
+unitaire, relevage qui echoue a la division) : repli sur l'engine exact
+Fraction REPARA, qui reste le chemin reserve. Garde NOUVELLE (13e) :
+A-gcd-v2 - N >= 24 audits candidats fixes (mots 0,17,81,300,809,810,
+4000,7370, tranches degres croissantes), engine rapide == engine exact
+repare (verdicts de coprimalite ET pgcd primitif au rationnel positif
+pres), 0 divergence exigee - sinon MACHINERY-BROKEN avant scan.
+Releve : sur les mots reels testes, 91/91 audits passent par la voie
+rapide certifiee (0 repli) et concordent avec l'engine exact repare.
+Semantique bookee inchangee (les memes audits (mot,k,signe), les memes
+bornes, les memes verdicts) - c'est la reparation d'un defaut de
+l'engine, pas une modification du jugement ; pool, gardes (1->13),
+chance, verdicts : pour le reste INCHANGES.
