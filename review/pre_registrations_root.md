@@ -6642,3 +6642,9 @@ corpus est certifiee coincidence ; la NEAR reste jamais claim).
 GPU immotive (une chaine : replay dps50 + extension dps120 +
 2 marges dps60). papier NON touche (la carte est deja closee au
 pli 2026-11-11) ; consigne au ledger au prochain pli.
+
+ADDENDA V437 (2026-11-12, consomme AVANT run - arithmetic du
+propre booking) : le compte ecrit « 16 checks » ; l'enumeration du
+meme booking (7 gardes heritees + 4 gardes T0 + 4 gardes T1 +
+audit famille + verdict) fait 17 — c'est 17 qui est booke, rien
+d'autre n'est change (pool, gardes, chance, verdicts : INCHANGES).
