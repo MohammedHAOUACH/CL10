@@ -7075,3 +7075,30 @@ le scan officiel est RE-EXECUTE identique (engine deterministe,
 memes graines) - aucun cache, precedent undecies « le scan repart de
 zero » ; runtime re-attendu ~26 h jambe A + ~1 h 30 jambes B/C.
 Pool, 12 checks, chance bookee, arbre de verdict, ledger : INCHANGES.
+
+ADDENDA V438 terdecies (2026-11-13, consomme AVANT re-run du re-run -
+DEFAUT DE LA GARDE B-ledger elle-meme, jugement INCHANGE) : le run-1
+a fait tomber une TROISIEME garde, B-ledger (audit crosscheck du
+recensement, ajoute par l'ADDENDA quater). Les lignes de CEN_DEV sont
+[rangee des horloges rationnelles nommees, PUIS rangee des horloges
+pi*a/b] ; la boucle de crosscheck indexait les horloges pi par son
+rang li dans CENSUS_P - elle lisait donc les rangees RATIONNELLES
+(ou la cloture est nulle, resultat V394 de l'extension rationnelle)
+et chaque compteur se trouvait incoherent avec le pi_closure_ledger
+V333 (4096 attendus, 0 lus). Le message de la garde portait aussi un
+%d non forme, symptome de transcription. Verification ciblee (GPU 1,
+harnais extrait du dossier, meme machinerie bond-kron) : passe de
+recensement 109 horloges x 4096 membres en 85,4 s ; avec index corrige
+(decals len(CENSUS_R)), les 39 horloges pi de la fenetre reproduisent
+EXACTEMENT les compteurs de l'artefat : mine == v333 == 4096 sur
+chaque ligne, zero desaccord. Le bloc d'absorption des brackets
+(l. 2093) indexait deja CEN_LABELS plein-bloc correctement - non
+touche. Reparations : index de bloc len(CENSUS_R) + li ; %d forme.
+Semantique de la garde (egalite exacte par horloge pi contre
+l'artefat V333), 12 checks, pool, chance, arbre de verdict :
+INCHANGES. Protocole : le re-run lance sous duodecies (v438I, ~1 h de
+jambe A consommee) est ARRETE avant sa jambe B - il porterait le meme
+defaut de garde ; run-III relance avec les trois gardes reparees
+(duodecies + terdecies). Le run-1 finit et reste archive BROKEN
+comme evidence. Releve : 1 h de scan perdue par l'arret de v438I ;
+le scan repart de zero (precedent undecies).

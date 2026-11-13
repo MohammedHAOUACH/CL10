@@ -2035,7 +2035,12 @@ ledger_match = True
 for li, lab in enumerate(CENSUS_P):
     if lab not in LEDGER:
         continue
-    mine = int(CEN_CLOSE[li].sum())
+    # ADDENDA V438 terdecies: CEN_DEV rows are [all CENSUS_R rows,
+    # then all CENSUS_P rows] - the run-1 loop indexed CENSUS_P at
+    # li, reading the RATIONAL-grid rows (which close 0 - the V394
+    # extension result) instead of the pi rows, so every per-clock
+    # count mismatched the ledger. The offset is the row block.
+    mine = int(CEN_CLOSE[len(CENSUS_R) + li].sum())
     ledger_rows.append({"clock": lab, "mine": mine, "v333": LEDGER[lab]})
     ledger_match &= (mine == LEDGER[lab])
 data["census_ledger_crosscheck"] = {
@@ -2044,7 +2049,7 @@ data["census_ledger_crosscheck"] = {
             "pi_closure_ledger artifact"}
 chk("B-ledger: the census clock pass reproduces the V333 "
     "pi_closure_ledger per-clock closed counts exactly (%d pi clocks "
-    "checked)", ledger_match)
+    "checked)" % len(ledger_rows), ledger_match)
 
 # ---- brackets (per member, booked gate dev < 0.2) ----
 # multi-minimum runs are split at interior maxima (one bracket per
