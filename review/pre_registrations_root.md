@@ -7039,3 +7039,39 @@ a la volee et n'avait pas cette borne. Tables a extension PARESSEUSE
 echantillonnes, cayley_int OK 64/64). Semantique, pool, gardes,
 chance, verdicts : INCHANGES. Releve : run arrete a 2430 s, 8 chunks
 consommes, aucun resultat perdu (le scan repart de zero).
+
+ADDENDA V438 duodecies (2026-11-13, consomme AVANT re-run - DEFAUTS
+DES GARDES ELLES-MEMES, non de la machinerie ; jugement INCHANGE) :
+le run-1 a termine l'integralite du scan (94 726 s, 7371 mots, 176 904
+audits (mot,k,signe)) puis a fait tomber DEUX gardes A. Diagnostic
+audite : les deux de fautes sont dans le CODE DES GARDES, pas dans le
+scan. (1) A-unit : les entrees de PLANES sont des paires gaussiennes
+(re, im) ; T_ab^2 = (I, 0) EXACTEMENT (verifie par extraction des
+defs mm4int/mm4pair/PLANES du dossier : (0,P)^2 = (-P^2, 0) = (I, 0)
+sur les 3 plans) ; la garde comparait la paire (1, 0) a l'ENTIER 1 -
+toujours False. Litteral old = False / litteral repare (paire) = True,
+meme harnais. Les relations H (carrees, anticommutation) et l'unite
+des facteurs dps40 (pire ecart 1,148e-41) etaient PASSEES. (2)
+A-exact : la voie d'audit float64 (laur_eval vs image de Cayley, 5
+reels x 100 mots) annule catastrophiquement et outrepasse float64 sur
+les entrees de degre eleve (zt = cos/sin float incoherent avec theta
+exact ; puissances x^mm x coefficients ~10^600) : verification ciblee
+SUR LES MEMES FORMULES avec entrees synthetiques (degres 40-240) :
+ratios float 2e-4 -> 2,2e+17 (-> 1,8e+25 consigne par le run-1 aux
+maxdeg reels 144), tandis que la re-audit MP a precision adaptative
+(dps = 60 + chiffres des coefficients + 2D, meme x reel rationnel
+exact, z = (1+ix)/(1-ix) coherent des deux cotes) donne 1e-300 a
+1e-642 : l'identite est EXACTE, la voie float64 ment. Les audits de
+division EXACTE de cette meme garde sont tous verts dans le run-1 :
+deflate_bad 0, gcd_div 100 %, cayley_div 100 % - c'est l'algebre
+vraie qui a passe. Reparations (machinerie) : (1) litteral de paire
+(1, 0) dans la garde T2 ; (2) voie float64 conservee quand finie et
+<= 1e-9, sinon re-audit mp_agree de l'IDENTITE bookee a precision
+adaptative + compteur enregistre num_overflow_recovered ; tolerance
+1e-9, points (5 reels x 100 mots) et semantique de la garde :
+INCHANGES. Protocole : le run-1 est enregistre BROKEN (verdict
+MACHINERY-BROKEN, exit 1) et archive comme evidence (JSON + log) ;
+le scan officiel est RE-EXECUTE identique (engine deterministe,
+memes graines) - aucun cache, precedent undecies « le scan repart de
+zero » ; runtime re-attendu ~26 h jambe A + ~1 h 30 jambes B/C.
+Pool, 12 checks, chance bookee, arbre de verdict, ledger : INCHANGES.

@@ -1313,7 +1313,7 @@ STAT_A = {"n_words": 0, "n_wk": 0, "identity": 0, "trivial": {},
 AEX = {"sampled_words": 0, "deflate_ok": 0, "deflate_total": 0,
        "deflate_bad": 0, "gcd_div_ok": 0, "gcd_div_total": 0,
        "cayley_div_ok": 0, "cayley_div_total": 0, "num_agree_max": 0.0,
-       "num_points": 0}
+       "num_points": 0, "num_overflow_recovered": 0}
 WIT_A = []
 TRIV = []
 
@@ -1349,6 +1349,36 @@ def _word_at(wi):
     return L, planes, mults
 
 
+def mp_agree(e, qe, Dd, xt):
+    """ADDENDA V438 duodecies: re-audit of the booked A-exact numeric
+    check (laur_eval of a Laurent entry vs its exact Cayley image at a
+    real x) at adaptive mp precision. Same exact rational x on both
+    sides; z = (1 + i x)/(1 - i x) EXACT and consistent (the float
+    channel mixed float cos/sin z with the exact theta, a second
+    overflow/cancellation channel). dps = 60 + decimal digits of the
+    largest coefficient + 2*Dd (power-growth margin). Returns the
+    booked relative deviation as mp.mpf. Booked semantics and
+    tolerance (1e-9) UNCHANGED - this is the audit, not the scan."""
+    dmax = 0
+    for c in e[1]:
+        dmax = max(dmax, abs(c[0]), abs(c[1]))
+    for cq in qe:
+        dmax = max(dmax, abs(cq[0]), abs(cq[1]))
+    ndig = len(str(dmax)) if dmax else 1
+    with mp.workdps(60 + ndig + 2 * Dd):
+        j = mp.mpc(0, 1)
+        z = (1 + j * xt) / (1 - j * xt)
+        s = mp.mpc(0)
+        for c in reversed(e[1]):
+            s = s * z + mp.mpc(c[0], c[1])
+        v_exact = z ** e[0] * s
+        acc = mp.mpc(0)
+        for cq in reversed(qe):
+            acc = acc * xt + mp.mpc(cq[0], cq[1])
+        v_rat = z ** e[0] * acc / (1 - j * xt) ** Dd
+        return abs(v_exact - v_rat) / max(mp.mpf(1), abs(v_exact))
+
+
 def _legA_worker(chunk):
     lo, hi = chunk
     rngW = np.random.default_rng(0x438D0000 + lo)
@@ -1361,7 +1391,8 @@ def _legA_worker(chunk):
     aex = {"sampled_words": 0, "deflate_ok": 0, "deflate_total": 0,
            "deflate_bad": 0, "gcd_div_ok": 0, "gcd_div_total": 0,
            "cayley_div_ok": 0, "cayley_div_total": 0,
-           "num_agree_max": 0.0, "num_points": 0}
+           "num_agree_max": 0.0, "num_points": 0,
+           "num_overflow_recovered": 0}
     wits = []
     triv = []
     for wi in range(lo, hi):
@@ -1486,10 +1517,28 @@ def _legA_worker(chunk):
                                         * xt ** mm
                                 v_rat = (theta ** e[0]) * acc \
                                     / complex(1.0, -xt) ** Dd
-                                aex["num_agree_max"] = max(
-                                    aex["num_agree_max"],
-                                    abs(v_exact - v_rat)
-                                    / max(1.0, abs(v_exact)))
+                                rf = abs(v_exact - v_rat) \
+                                    / max(1.0, abs(v_exact))
+                                if math.isfinite(rf) and rf <= 1e-9:
+                                    aex["num_agree_max"] = max(
+                                        aex["num_agree_max"], rf)
+                                else:
+                                    # ADDENDA V438 duodecies: the
+                                    # float64 audit channel overflows
+                                    # (coefficients + powers past
+                                    # float64; and its zt = float
+                                    # cos/sin is inconsistent with the
+                                    # exact theta at condition number
+                                    # kappa). The SAME identity is
+                                    # re-audited at adaptive precision
+                                    # on the SAME exact real x with a
+                                    # consistent z on both sides.
+                                    rm = mp_agree(e, qe, Dd,
+                                                  mp.mpf(repr(xt)))
+                                    aex["num_agree_max"] = max(
+                                        aex["num_agree_max"],
+                                        float(rm))
+                                    aex["num_overflow_recovered"] += 1
                                 aex["num_points"] += 1
                     gd = len(G) - 1
                     rts = (np.roots([complex(c) for c in
@@ -1736,8 +1785,12 @@ for a in range(3):
 T2_ok = True
 for ab, T in PLANES.items():
     TT = mm4pair(T, T)
-    T2_ok &= all(TT[i][j] == (1 if i == j else 0) for i in range(4)
-                 for j in range(4))
+    # ADDENDA V438 duodecies: PLANES entries are Gaussian-pair tuples
+    # (re, im); the run-1 guard compared (1, 0) with the INT 1 - always
+    # False. T_ab^2 = +I holds EXACTLY ((0,P)^2 = (-P^2, 0) = (I, 0));
+    # the literal now matches the pair representation.
+    T2_ok &= all(TT[i][j] == ((1 if i == j else 0), 0)
+                 for i in range(4) for j in range(4))
 okA_unit &= T2_ok
 # mp dps40 unitarity of the exact factors (the leg-A G0 representation):
 rngG0 = np.random.default_rng(438)
