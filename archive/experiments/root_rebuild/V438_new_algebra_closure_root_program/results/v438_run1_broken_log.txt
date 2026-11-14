@@ -1,0 +1,50 @@
+[    0.0s] OK  T0-V333-ray: the certified 4096-member class re-read bit-identical from the V333 artifact (n_members = 4096, closure_tests = 626688 = 4096 x 153 booked clocks, spot enumeration (0,1234,4000,4095) == V333.member_of)
+[    0.0s] OK  T0-constants: datum audit - the six booked decimals hit no leg-A constant/pool and no leg-B multiplier pool; full pool lists consigned
+[    0.0s] OK  T0-V333-leaves: calibration - {pi/2, pi/4, 3pi/4} close at k=2 (dev <= 1e-14 vs V333 leaves) and the fifth min_dev == leaf 0.058175231162639354 BIT-FOR-BIT; the in-window scan half (the root-scan finds pi/4 for the identity member) is audited in B-scan
+[   18.0s] OK  A-gcd-v2: 69 fixed candidate audits - the fast certified gcd engine == the booked exact Fraction engine (coprime verdicts and primitive gcd up to positive rational factor): mismatches 0, fallbacks 0 (fallback IS the booked exact path, not a failure); tail v2: cayley_int == Fraction cayley and real_gcd_fast == original real_gcd on 69 repaired gcds (0 mismatches); cayley ground truth (the substitution identity, ADDENDA neufvieme): 240 checks, 0 mismatches
+[   18.0s] jambe A: fork pool 6 workers x 50 word-chunks
+[   31.0s]   jambe A chunks 1/50 (30.9s)
+[  346.5s]   jambe A chunks 4/50 (346.4s)
+[ 1388.6s]   jambe A chunks 8/50 (1388.6s)
+[ 5442.1s]   jambe A chunks 12/50 (5442.0s)
+[14939.4s]   jambe A chunks 16/50 (14939.4s)
+[27680.6s]   jambe A chunks 20/50 (27680.6s)
+[35493.0s]   jambe A chunks 24/50 (35492.9s)
+[45901.6s]   jambe A chunks 28/50 (45901.5s)
+[54926.2s]   jambe A chunks 32/50 (54926.1s)
+[66996.7s]   jambe A chunks 36/50 (66996.7s)
+[76792.0s]   jambe A chunks 40/50 (76792.0s)
+[83362.8s]   jambe A chunks 44/50 (83362.8s)
+[91755.7s]   jambe A chunks 48/50 (91755.7s)
+[94725.9s]   jambe A chunks 50/50 (94725.8s)
+[94726.0s] jambe A: 7371 words / 176904 (word,k,sign) audits in 94725.9s: identity 0, trivial-closure rows 176904, modp-candidates 161301, exact gcd 161301 (fast-certified 101775), false-pos 0, TRANSCENDANTALE 2851731, PERIODIC 697419, maxdeg 144
+[94726.0s] FAIL A-unit: Cl(3,0) exact (H_a^2 = +I, anticommute, T_ab = i H_a H_b Hermitian with T_ab^2 = +I over the Gaussian integers, ADDENDA quinque) + mp dps40 factor unitarity worst dev 1.148e-41 <= 1e-30
+[94726.0s] FAIL A-exact: 100 seeded words - deflation of (t-1)/(t+1) and the exact gcd divide EXACTLY in Q(i)[t] and their Cayley images divide exactly in Q(i)[x]; numeric agreement 1.8e+25 <= 1e-9 at 5 real x-points (167820 points)
+[94726.0s] OK  A-scan: 7371 words exhaustive (3^L x 3^L, L in {2,3,4}: 81+729+6561) x k <= 12, bilateral degrees <= 144 (max seen 144)
+[94727.7s] backend leg-B scan: cupy on CUDA_VISIBLE_DEVICES=1
+[94727.7s] OK  T0-gpu: real cupy probe (empty+add, c128 64x64 matmul + inv) on the visible card - backend cupy
+[94728.2s] leg B machinery: stage replica dev 1.1e-16, bond/kron equivalence max 3.6e-15 (35 rows)
+[94728.2s] leg B grid: 4097 nodes, gap 0.00036621 = 1.5/4096 (booked)
+[94728.5s]   grid 0/4097 (0.3s, 0.33s/clock)
+[94898.0s]   grid 512/4097 (169.8s, 0.33s/clock)
+[95073.4s]   grid 1024/4097 (345.2s, 0.34s/clock)
+[95252.2s]   grid 1536/4097 (523.9s, 0.34s/clock)
+[95430.6s]   grid 2048/4097 (702.4s, 0.34s/clock)
+[95608.6s]   grid 2560/4097 (880.4s, 0.34s/clock)
+[95786.8s]   grid 3072/4097 (1058.6s, 0.34s/clock)
+[95966.4s]   grid 3584/4097 (1238.2s, 0.35s/clock)
+[96144.9s]   grid 4096/4097 (1416.7s, 0.35s/clock)
+[96144.9s] leg B grid pass done in 1416.7s
+[96183.0s] census clock pass: 109 named clocks x 4096 members in 38.1s
+[96183.0s] FAIL B-ledger: the census clock pass reproduces the V333 pi_closure_ledger per-clock closed counts exactly (%d pi clocks checked)
+[96186.9s] brackets: 151128 refined + 94672 absorbed as census closures (members with any dev < 0.2: 4096)
+[109462.3s] refine x2 done in 13275.4s (151128 brackets x 2 x 513 evals)
+[110276.4s] golden polish done in 814.1s (width now 1.78e-10)
+[110277.4s] witness candidates (polished dev <= 1e-12): 113192
+[171406.6s] mp dps40 verification of 113192 witnesses done in 61129.1s
+[171977.6s] OK  B-scan: coverage gap 0.0003662109 == 1.5/4096 exactly, kmax = V333.K_MAX = 16, stage replica <= 1e-15, bond/kron equivalence <= 1e-13 (max 3.6e-15), census re-find pi/4 for the identity member, fifth evaluated at 0.2 reproduces the V333 leaf (0.0581752312 vs 0.0581752312), ledger cross-check MISMATCH
+[171977.6s] OK  B-mp: every witness re-verified in mp dps40 via the exact kron chain (113192/113192 verified; 113192 pass G1 <= 1e-12+1e-13, the rest DEGRADE consigned)
+[171995.2s] OK  C-G2: bare rung-10 machinery re-anchored on the V411 leaf (0.964413201548 vs 0.964413201548 <= 1e-12); doors arithmetique VERIFIEE target_insertion/mu_req == V392 deficit at 8.79e-19 <= 1e-14; G0 leg B float64 <= 1e-10 + mp chain <= 1e-13 with the U16C ceiling consigned; G2 re-evaluated at every TRANSCENDANTALE leg-B witness (0 rows)
+[171995.2s] OK  chance: E_false = 4096 x 1.50 x 1e-12 / (16^2 x slope_med 15.915) = 1.51e-12 <= 1e-1 booked (the G1 gate 1e-12 cannot be met by chance at this slope)
+[171995.2s] FAIL VERDICT: MACHINERY-BROKEN (paper untouched; the claim stays suspended to the V439 tribunal)
+[171995.9s] MACHINERY-BROKEN
