@@ -1497,9 +1497,18 @@ def _legA_worker(chunk):
                         continue
                     if in_s:
                         aex["cayley_div_total"] += 1
+                        # ADDENDA V438 quatuordecies: div_rem_fr returns
+                        # an UNTRIMMED remainder - an exact division
+                        # yields [(0,0),(0,0)], truthy as a list, and
+                        # the run-1/run-III guard tested "not r":
+                        # 0/2174 measured while the divisions are
+                        # EXACT (probe on word 0: 184/184 remainders
+                        # literally zero). The booked semantics is
+                        # "remainder = zero polynomial": trim first,
+                        # exactly like the prf()-wrapped gcd test.
                         okc = all(
-                            not div_rem_fr(cayley_int(e[1],
-                                                      len(e[1]) - 1), q)
+                            not _trim_g(div_rem_fr(
+                                cayley_int(e[1], len(e[1]) - 1), q))
                             for e in nz)
                         aex["cayley_div_ok"] += int(okc)
                         for xt in (0.1, 0.3, 0.7, 1.3, 2.5):

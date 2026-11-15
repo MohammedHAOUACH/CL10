@@ -7102,3 +7102,42 @@ defaut de garde ; run-III relance avec les trois gardes reparees
 (duodecies + terdecies). Le run-1 finit et reste archive BROKEN
 comme evidence. Releve : 1 h de scan perdue par l'arret de v438I ;
 le scan repart de zero (precedent undecies).
+
+ADDENDA V438 quatuordecies (2026-11-15, consomme AVANT re-run -
+QUATRIEME DEFAUT DE GARDE, A-exact, jugement INCHANGE) : le re-run
+v438J (arrete a ~103 ks, jambe B grid 512/4097) a passe A-unit
+(1,148e-41, litteral paire repare - duodecies) et l'audit numerique
+repare (pire ecart REEL 9,9e-10 <= 1e-9 sur 167 820 points - la voie
+mp adaptative a bien remplace le mensonge float64 1,8e+25), mais a
+encore FAILLE A-exact. Releve d'abord une ERRATUM de l'ADDENDA
+duodecies : il affirmait « dans le run-1 : gcd_div 100 %, cayley_div
+100 % » - FAUX, relire l'evidence gzip le montre : gcd_div 2174/2174
+MAIS cayley_div 0/2174. Le texte du log etait descriptif, pas la
+mesure ; la mesure etait tombee des le run-1, masquee par le
+1,8e+25. Diagnostic (harnais instrumente sur le mot 0, memes
+fonctions que le worker) : 184/184 divisions « ratees » alors que le
+reste de la division est LITTERALEMENT le polynome nul -
+div_rem_fr renvoie le reste NON TRONQUE [(0,0),(0,0)] ; la garde
+testait « not r » sur la liste brute (vraie, donc « echec » partout)
+tandis que le test jumeau de division dans Q(i)[t] passe parce qu'il
+applique prf qui tronque. Les divisions de Cayley sont DONC EXACTES,
+comme le prouvait la multiplicativite du deplacement (1+ix)^m
+(1-ix)^(D-m) ; seul le test etait faux. Releve de verification :
+harnais avec _trim_g(div_rem_fr(...)) : 184/184 OK. Repare dans le
+dossier (semantique bookee inchangee : « reste = polynome nul »,
+troncature du reste avant test de vide - parite stricte avec le test
+gcd). Audit statique des autres tests de reste du dossier : les trois
+autres passent deja par prf (qui tronque) - seuls sites bruts,
+repare ; A-gcd-v2 utilise _pairlist_eq (tolerant aux queues) - non
+touche. Protocole : v438J arrete avant pollution de verdict (103 ks
+consommees, aucun resultat perdu hors temps ; le scan repart de zero,
+precedent undecies) ; run-IV relance avec les QUATRE gardes reparees
+(gcd-v2 jamais en defaut, A-unit duodecies, audit numerique mp
+duodecies, B-ledger terdecies, cayley-div quatuordecies). Releve
+d'audit : les agregats jambe A de run-1 et run-III sont NUMERIQUEMENT
+IDENTIQUES (7371 mots / 176 904 audits / 161 301 candidats /
+101 775 certifies / 0 faux-positifs / 2 851 731 TRANSCENDANTALE /
+697 419 PERIODIC / maxdeg 144) - la reproduction deterministe du
+scan lourd est etablie entre deux executions completes ; consigne
+pour le pliage. Runtime deja consomme : run-1 47,8 h (archive
+BROKEN), v438I 0,4 h (arrete), v438J ~29 h (arrete).
