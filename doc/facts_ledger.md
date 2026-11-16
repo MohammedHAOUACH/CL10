@@ -3477,3 +3477,79 @@ La seule voie vivante du corpus : le probleme new-algebra pose
 officiellement (suite G0-G4, Section 14 du papier) — pose, pas
 ouvert. Le corpus est a 348 experiences (345 publication),
 344 PASS + 4 rouges.
+
+**V438, vingt-troisieme compagnon (booking 2026-11-12 e5eb9244 +
+addenda jusqu'a quatuordecies) — CLOSURE-AT-UNNAMED-CLOCK : le
+programme new-algebra est OUVERT et le root-scan de cloture trouve
+des clotures HORS du recensement certifie — DONNEE NOUVELLE
+certifiee, sans claim vers O8.**
+Premiere inversion jamais scannee (V394/V411 evaluaient la
+deviation W(g)^k - I sur grilles ; ici le polynome de cloture
+lui-meme et ses RACINES sur le cercle unite ; un polynome non nul
+ne peut pas avoir de racine transcendante — le scan ne peut pas
+tricher). Jambe A exacte, CPU, exhaustive (jouet Cl(3,0) 4x4,
+Z[i][1/2][t,t^-1], substitution de Cayley t=(1+xi)/(1-ix), gcd
+exact Q(i)[x] certifie chaine GF(p) + relevage) : 7 371 mots x
+multiplicateurs {1,2,3}^L x k<=12, 176 904 audits (mot,k,signe),
+161 301 candidats mod-p -> 161 301 gcd exacts (101 775 certifies
+fast), 0 faux-positif mod-p, maxdeg 144 ; temoins jouet :
+2 851 731 TRANSCENDANTALE (racine algebrique non racine de
+l'unite -> g_w = 2 atan x transcendante par Hermite-Lindemann,
+consignee avec son polynome) + 697 419 PERIODIC. Jambe B GPU 1
+(classe ray certifiee 4096 membres relue bit-a-bit du JSON V333/
+V411, 626 688 tests bookes re-comptes) : calibration OBLIGATOIRE
+passee — {pi/2, pi/4, 3pi/4} fermes a k=2 et cinquieme
+0,058175231162639354 reproduit BIT-A-BIT ; B-ledger : lepassage
+109 horloges nommees reproduit l'artefat V333 (39 horloges pi
+verifiees) ; grille 4 097 pilotis x 4096 membres (1 406 s cupy,
+gap 0,00036621 = 1,5/4096 exactement), 151 128 brackets raffines
+x2 + 94 672 absorbes comme clotures censitaires, polish golden
+(1,78e-10), 113 192 temoins a dev <= 1e-12, REVÉRIFIES UN A UN en
+mp dps40 via la chaine kron exacte : 113 192/113 192 passent
+G1 <= 1e-12+1e-13, 0 degrade — en 42 529 s. Classes de temoins :
+IDENTITY 113 176 (membres a cloture identique — rappel de la
+classe fermee V356, jamais comptes comme nouveaux) + PERIODIC_
+UNNAMED 16 + TRANSCENDANTALE 0 dans la classe certifiee. LA
+DONNEE : les 16 = DEUX horloges nommables NON censitaires,
+pi*128/429 et pi*79/186 (denominateurs > 16, hors des 79 horloges
+du recensement V333), chacune sur 8 membres miroirs
+c = (+-1,+-2,+-2,+-1,2,2) a signes dependants ; re-verification
+mp : 8 clotures a dev_mp = 0,0 EXACT et 8 a 2,43e-59. Prevues
+par l'ADDENDA quater (membres tout |m|=2) — prediction AVANT run
+confirmee. Jambe C : G0 unitarite float64 <= 1e-10 + chaine mp
+<= 1e-13 ; G2 ancre bare rung-10 rejouee sur la feuille V411 a
+0,0 (0,964413201548) ; arithmetique des portes
+target_insertion/mu_req == deficit V392 a 8,79e-19 <= 1e-14 ;
+G2 re-evaluee a chaque temoin TRANSCENDANTALE de leg B : 0 rangee
+(il n'y en a pas), 0 hit aux portes. Chance : E_false = 4096 x
+1,50 x 1e-12 / (16^2 x pente_med 15,915) = 1,51e-12 <= 1e-1.
+Verdict CLOSURE-AT-UNNAMED-CLOCK, pass True, 14 lignes OK (12
+checks bookes + A-gcd-v2 + B-ledger). Audit anti-contrebande :
+les six decimales bookees du datum n'apparaissent dans AUCUN pool
+ni constante des deux jambes (listes consignees). Reproduction :
+le scan lourd est rejoue MOT POUR MOT identique sur TROIS
+executions completes (run-1 == run-III == run-IV : 7371/176 904/
+161 301/101 775/0/2 851 731/697 419/144 puis 151 128/94 672/
+113 192) ; run-IV officiel en 152 652 s = 42,4 h de mur (jambe A
+94,5 ks, mp 42,5 ks). HONNETETE DU DOSSIER : run-1 (47,8 h)
+archive BROKEN comme evidence — QUATRE gardes tombees, toutes des
+defauts DE GARDE et non du scan, chacune reparee par ADDENDA
+consomme AVANT re-run : A-unit comparait (1,0) a l'entier 1 ;
+audit A-exact en float64 outrepasse/annule aux degres eleves (le
+re-audit mp adaptatif donne l'identite exacte a 1e-300 et l'ecart
+reel 9,9e-10) ; B-ledger indexait les rangees rationnelles au lieu
+des rangees pi ; cayley_div testait la liste brute d'un reste
+exact [(0,0),(0,0)] (les divisions etaient en fait EXACTES, prouve
+184/184 au harnais avec troncature) ; un ERRATUM duodecies corrige
+la consigne precedente. Chronometre : 42,4 h contre 5-9 h estimés
+au booking — cause mesuree : queue de classification L4 (~13-25
+s/mot) et la re-verification mp bookee « chaque temoin » ;
+contention etrangere mesuree sur la machine (load 8-10 par
+rafales, efficacite workers 58-79 % au lieu de 96) a ajoute ~15 %.
+Ce que la donnee ne dit PAS : les deux horloges non censitaires
+ne lisent pas les portes (0 hit G2) ; le jouet n'a pas de contenu
+de mots — G2 NOT-EVALUABLE consigne ; G3/G4 non evalues. papier
+NON touche par ce dossier ; V439 tribunal NON declenche (pas de
+HIT : aucun temoin TRANSCENDANTALE dans la classe certifiee). Le
+corpus est a 349 experiences (346 publication), 345 PASS
++ 4 rouges.
