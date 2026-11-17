@@ -8287,3 +8287,19 @@ aux seuils ni aux verdicts ; complete l'ADDENDA V451-0) :
  smoke etait FAUSSE (spectre V371-perime), ce qui a rougi la
  garde sans que le spectre mesure soit en cause ; le census
  exact est dans le pli V373 et c'est lui qui gate.
+
+ADDENDA V451-2 (2026-11-18, consomme AVANT le commit de
+l'implementation - hygiene, seuils et filtres d'acceptation
+INTACTS) : deux OOM successifs au bloc geant cv 96 | lkv 128
+(s = 17 859 600 : alloc 2 286 144 000 refusee avec 22,7 Go puis
+23,7 Go deja alloues) malgre le cache disque des membres
+(ADDENDA V451-1). Le solve tourne ici avec les piles ll (1,1 Go)
+et Jr residentes (V373 les rechargait bloc par bloc sans autre
+resident que ses npz hote). Amendement : le lot de polish
+Rayleigh-Krylov fp64 passe de 4 a 2 candidats des que
+s >= 1,2e7 (sous-lots sequentiels, MEME math sur le sous-espace
+de chaque sous-lot, MEMES filtres |w.Mw| <= 1e-4 et ||Mw|| <=
+1e-5, liste de deflation partagee inchangee) - B/MB passent de
+2,3 a 1,15 Go par sous-lot ; telemetrie pool VRAM (utilise/
+reservee) ajoutee a l'entree des blocs geants et a la fin de
+chaque polish (consignee dans le log, jamais portee).
