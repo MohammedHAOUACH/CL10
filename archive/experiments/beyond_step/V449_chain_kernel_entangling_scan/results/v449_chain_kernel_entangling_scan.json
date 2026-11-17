@@ -1,0 +1,181 @@
+{
+ "id": "V449_chain_kernel_entangling_scan",
+ "tier": 1,
+ "suite": 314,
+ "status": "CADRE-POUR-MOTEUR",
+ "paper": false,
+ "verdict": "CADRE-POUR-MOTEUR",
+ "gpu_backend": "GPU 1 RTX 3090 epingle (R, P, echantillons en VRAM ; streaming par canal) ; calibrage contact eigsh CPU verbatim - ordre auteur 2026-11-17",
+ "checks": [
+  {
+   "name": "T0-gpu: ordre auteur 2026-11-17 - GPU 1 (RTX 3090) et sa VRAM ; device visible unique, VRAM libre >= 20 Go",
+   "ok": true,
+   "detail": "device visible unique : b'NVIDIA GeForce RTX 3090', VRAM libre 23.3 Go / 23.6 Go ; GPU 0 (moteur d'inference) jamais visible (CUDA_VISIBLE_DEVICES=1 epingle)"
+  },
+  {
+   "name": "T0-compte: 22 vecteurs dans l'artefact npz == compte chain_ell2_links3 22 du json V373 (lus, jamais re-cherches)",
+   "ok": true,
+   "detail": "npz=22 json=22"
+  },
+  {
+   "name": "T0-hom: metas de la base lue == chain_hom_counts chain_ell2 {0:2, 64:12, 96:8} et formes de bloc (X in {2,90,420} ; 45,45,45)",
+   "ok": true,
+   "detail": "obs={0.0: 2, 64.0: 12, 96.0: 8} booked={0.0: 2, 64.0: 12, 96.0: 8}"
+  },
+  {
+   "name": "T0-gram: base lue orthonormee (Gram rejoue sur GPU par canal, inter-canal structurellement nul) <= 1e-12 : 1.3e-15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-contact-calibrage: machinerie de ce script rejouee sur le contact re-tire A1a verbatim (ker 2, residu 4.0e-15) retrouve min/max V448 [0.022222222222 ; 0.022222222222] lus de SON artefact a 3.3e-16 <= 1e-12 ; amplitude CP^1 constatee 3.5e-17",
+   "ok": true,
+   "detail": "obs=[0.022222222222 ; 0.022222222222]"
+  },
+  {
+   "name": "W-cp21-entier: purete min 0.002122887564 max 0.393600553278 sur la sphere entiere de C^22 (echantillons 20000 graines epinglees + polish 40) - hygiene normalisation |tr rho - 1| <= 1.1e-15 <= 1e-9 ; produit consigne : max >= 1-1e-9 (chaine vide du canal singulet, hors debat) ; min = etat le plus intrique du noyau de chaine",
+   "ok": true,
+   "detail": "min=0.002122887564 max=0.393600553278 produit=False tr-1=1.1e-15"
+  },
+  {
+   "name": "W-cp11-charge: bloc charge C2=64 (les 12 vecteurs de la matiere chargee) : purete min 0.011111111111 max 0.022211267063 - AMPLITUDE 1.110e-02 (seuils bookes : <= 1e-09 RIGIDE-CHAINE, >= 1e-06 CADRE-POUR-MOTEUR)",
+   "ok": true,
+   "detail": "min=0.011111111111 max=0.022211267063 amp=1.110e-02"
+  },
+  {
+   "name": "W-nul-haar (CONSIGNEE, jamais porte): sous-espace Haar dim 12 graine 4490 dans C^90 (x) C^91125 : purete min 0.011063 max 0.011186 amplitude 1.227e-04 - le cadre non contraint pour la meme recherche",
+   "ok": true,
+   "detail": "null_min=0.011063 null_max=0.011186"
+  },
+  {
+   "name": "W-determinisme: double recherche du bloc charge (rejou a graines fixees) - min/max identiques a 0.0e+00 <= 1e-12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "datum-audit: 31 codons (>= 9 chiffres) de COEF (V411), REQ_DEF (calcule), DEF_CERT (V392), feuille du cinquieme (V394) et bornes de l'intervalle V436 : ZERO litterale dans la source - le temoin ne regarde pas la porte G2",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "chance: E_false = 0 consigne - temoin de seuils de rang (amplitude de purete, graines fixees, seuils bookes 1e-9 / 1e-6 fixes AVANT le run) ; le cadre Haar consigne montre qu'un sous-espace non contraint a une amplitude d'echelle O(1) : aucune cible continue n'est reglee",
+   "ok": true,
+   "detail": "E_false = 0 consigne ; null amplitude 1.227e-04 vs certifiee 1.110e-02"
+  },
+  {
+   "name": "VERDICT: CADRE-POUR-MOTEUR - papier NON touche, portes G2 non evaluees",
+   "ok": true,
+   "detail": "CADRE-POUR-MOTEUR"
+  }
+ ],
+ "pass": true,
+ "ledger_B": {
+  "provenance": "base du noyau chain_ell2_links3 lue de l'artefact plie V373 (v373_channels_ell3.npz) ; comptes chain_kernel_dims et chain_hom_counts lus du json V373 ; calibrage : A1a de V373 verbatim (V79 epingle) rejoue sur le contact, min/max lus de l'artefact V448 ; genealogie : V383/V384 (ladder fonctionnel, probleme nomme OUVERT), amendement V448-1 (rigidite du contact)",
+  "witness_semantics": "purete quartique exacte de la reduction paire|liaisons (scalaire de similitude : independant de la base de paire) ; identite des blocs de canal consignee d'avance ; la coupure matiere1|matiere2 (qui exige l'embedding exact) est remise a V450"
+ },
+ "data": {
+  "object": {
+   "kernel": "chain_ell2_links3",
+   "ker": 22,
+   "channels": {
+    "0": 2,
+    "64": 12,
+    "96": 8
+   },
+   "basis_source": "v373_channels_ell3.npz (plie)",
+   "gram_dev": 1.3322676295502228e-15,
+   "space_per_channel": "C^X_r (x) C^45^3"
+  },
+  "contact_calibration": {
+   "ker": 2,
+   "res": 4.002966042486721e-15,
+   "obs": [
+    0.022222222222221838,
+    0.022222222222221873
+   ],
+   "ref": [
+    0.02222222222222216,
+    0.022222222222222202
+   ],
+   "dev": 3.2959746043559335e-16
+  },
+  "witness": {
+   "cp21": {
+    "min": 0.002122887563908886,
+    "max": 0.393600553278082,
+    "sample": 20000,
+    "polish": 40
+   },
+   "cp11_charged": {
+    "min": 0.011111111111113282,
+    "max": 0.022211267062619285,
+    "amplitude": 0.011100155951506003,
+    "thresholds": [
+     1e-09,
+     1e-06
+    ]
+   }
+  },
+  "null_haar": {
+   "dim": 12,
+   "seed": 4490,
+   "min": 0.011063468547125841,
+   "max": 0.011186119490633022,
+   "amplitude": 0.00012265094350718056,
+   "status": "CONSIGNEE, jamais porte"
+  },
+  "determinism": {
+   "dev": 0.0
+  },
+  "memory": {
+   "rss_peaks_mb": {
+    "base-lue": [
+     698,
+     733,
+     18907
+    ],
+    "contact-calibre": [
+     822,
+     884,
+     18907
+    ],
+    "R-canaux": [
+     822,
+     884,
+     5743
+    ],
+    "P-global": [
+     879,
+     1395,
+     4965
+    ],
+    "cp21": [
+     880,
+     1395,
+     4965
+    ],
+    "cp11": [
+     881,
+     1395,
+     4965
+    ],
+    "nul-haar": [
+     948,
+     1395,
+     4965
+    ]
+   },
+   "host_note": "moteur d'inference Strata ~53 Go RSS + 23,6 Go VRAM GPU 0 (jamais visible) ; scope systemd MemoryMax dur, MemorySwapMax=0, nice 19, BLAS 1 fil ; R et P en VRAM GPU 1 en streaming par canal"
+  },
+  "chance": {
+   "E_false": 0.0
+  },
+  "verdict_tree": {
+   "RIGIDE-CHAINE": "amplitude <= 1e-9 dans le bloc charge : la rigidite du contact se propage a la chaine ell=2 - le fonctionnel n'a toujours aucun cadran dans le secteur charge ; l'intuition moteur est close PAR LA DONNEE (pas par le papier, NON touche par le scan)",
+   "CADRE-POUR-MOTEUR": "amplitude >= 1e-6 : une structure d'intrication variable existe dans le noyau de chaine certifie - terrain ou vivre pour V383/V384 ; datum sans aucun claim, papier NON touche",
+   "QUASI-RIGIDE": "bande (1e-9 ; 1e-6) consignee sans claim, arret au pli, tribunal reserve (pattern V433/V437)",
+   "MACHINERY-BROKEN": "une garde de rejou est tombee"
+  }
+ },
+ "property": "chain-kernel entangling scan: certified 22-dim ell=2 kernel, purity amplitude on the charged CP^11 vs booked rigid/room thresholds, Haar null consigned; no gate touched, paper untouched"
+}
