@@ -7141,3 +7141,139 @@ IDENTIQUES (7371 mots / 176 904 audits / 161 301 candidats /
 scan lourd est etablie entre deux executions completes ; consigne
 pour le pliage. Runtime deja consomme : run-1 47,8 h (archive
 BROKEN), v438I 0,4 h (arrete), v438J ~29 h (arrete).
+
+## V439_ordered_stage_class_root_scan - BOOKING (2026-11-17,
+run suivant ; decision auteur 2026-11-17 « fait A et B » suite a la
+ donnee V438 ; axe A ; GPU 1 exige par l'auteur ; BUDGET DURCITE
+ 4 h de mur impose par l'auteur, les contingences de budget sont
+ CONSIGNEES ICI avant toute mesure)
+
+tier 1 ; categorie root_rebuild ; suite 306. Ce que V438 n'a pas
+scane : les PERMUTATIONS D'ETAPES de la classe six-etapes. V315
+avait cense 720 ordres par le dial `stages=` du moteur (consigne au
+ledger) mais sans root-scan : ici le root-scan de V438 (racines du
+polynome de cloture, pas la grille) applique a la classe ordonnee.
+
+CLASSE : quotient PROUVE 720 -> 120. Une rotation cyclique du
+produit de six facteurs est une CONJUGAISON du produit
+(F2..F6F1 = F1^-1 (F1..F6) F1) : spectre identique, done deviation
+de cloture identique. 120 representants (ordres modulo rotation
+cyclique) x classe ray {1,2,3}^6 = 729 membres relus des membres
+epingles V411 (les 4096 certifies dont les six multiplicateurs
+sont <= 3 ; compte 729 est une garde) = 87 480 membres. Le quotient
+est rejoue a l'execution : 120 x 6 paires, spectres egaux <= 1e-14
+(garde S-quotient).
+
+PROTOCOLE (budget 4 h = 14,4 ks ; chaque etape chronometree et
+consignee) : T0 (relure classe + dial stages= du moteur ancre sur
+le precedent V315 + probe cupy GPU 1 + audit datum des six
+decimales bookees) ; S-quotient ; CRIBLE IDENTITE : 5 horloges
+aleatoires par membre, dev <= 1e-12 aux cinq => IDENTITY-MEMBER
+(la classe identique Fermee V356 ; CONSIGNEE, jamais root-scanee,
+jamais comptee comme nouvelle — precedent V438 ou 113 176 temoins
+sur 113 192 etaient IDENTITY). AMENAGEMENT DE PROTOCOLE CONSIGNE
+ici avant mesure : la re-verif mp dps40 ne s'applique plus qu'aux
+candidats PERIODIC/TRANSCENDANTALE, avec contre-echantillonmp
+amorce 1 % + 100 sur les temoins identity (le protocole V438 mp'ait
+100 % des temoins, 42,5 ks — sous le budget 4 h l'amenagement est
+la seule issue ; il NE TOUCHE PAS le jugement : seuls les temoins
+non-identity alimentent les verdicts) ; passe censitaire 109
+horloges nommees x 87 480 membres (clotures censitaires absorbees,
+jamais comptees nouvelles) ; grille NON-ID : 513 pilotis, pas
+1,5/512 = 0,0029297 (garde : ecart exact bookee ; marge consigne
+: min de grille estime pente_med x pas/2 ~ 0,023 vs portique de
+bracket 0,2, soit ~10x) ; brackets dev < 0,2 ; raffinements 2 x 513 ;
+polissage golden ; temoin = dev <= 1e-12 ; mp dps40 chaine kron
+exacte sur TOUS les temoins non-censitaires attendus en nombre
+faible. CONTINGENCES DE BUDGET (consignees, dans l'ordre) :
+raffinements > 1,5 h -> un seul raffinement x513 consigne ; mp >
+1 h -> 20 000 temoins par dev croissant, reste consigne
+UNVERIFIED-MP-PENDING ; toute derivee de protocole est consignee
+avec son compteur, le jugement ne bouge pas.
+
+JUGEMENT : classes V438 recopiees (IDENTITY / PERIODIC / PERIODIC_
+UNNAMED q > 16 hors du recensement 79 horloges / TRANSCENDANTALE
+Hermite-Lindemann). G2 UPGRADEEE a l'inscription, plus large
+qu'en V438 ou elle ne tournait que sur les TRANSCENDANTALE :
+lecture bare rung-10 re-evaluee a CHAQUE temoin PERIODIC_UNNAMED et
+TRANSCENDANTALE (deficit first-crossing vs 0,9638787569864106 a
+1e-9 OU read vs COEF 2,076564111173832 a 1e-4 relatif) ; chaine
+d'ancrage recopiee de V438 (ancre V411 0,964413201548 a <= 1e-12 ;
+portes target_insertion/mu_req == deficit V392 a <= 1e-14).
+G3/G4 : NOT-EVALUABLE consigne (la classe ordonnee n'a pas
+d'algebres de mots — precedente V394 (ii) et note honnete V438).
+Chance : E_false = |NON-ID| x 1,50 x 1e-12 / (16^2 x pente_med)
+<= 1e-1 bookee ; la formule ne s'applique qu'aux membres NON-ID
+(les membres identity ont dev = 0 partout — leur criblage les
+exclut du compte de chance par construction, consigne).
+
+12 checks : T0-stages ; T0-ray (729 relus bit-identiques des
+membres V411) ; T0-constants ; T0-gpu ; S-quotient ; S-sieve
+(spot : 10 IDENTITY <= 1e-12 aux 5 horloges ET 10 NON-ID > 1e-12
+au moins une — consignes) ; B-scan (couverture exacte 1,5/512,
+kmax = V333.K_MAX = 16, replica d'etage <= 1e-15) ; B-mp ; C-G2 ;
+chance ; VERDICT. (12 exactement ; si une garde tombe sur
+transcription du booking : ADDENDA consomme AVANT re-run.)
+
+Verdicts : ZERO-CLOSURE-NONID (cartographie negative de la classe
+ordonnee) / PERIODIC-UNNAMED-EXTENDED (nouvelles horloges ration-
+nelles non censitaires dans la classe ordonnee — DONNEE NOUVELLE,
+sans claim) / TRANSCENDANTALE-PHYS-CLASS (premiere cloture
+transcendante dans une classe physique ordonnee — DONNEE
+MAJEURE, tribunal consigne, papier non touche) / G2-HIT-ORDERED
+(temoin aux portes bookees -> tribunal V441 booker AVANT toute
+claim, suite 307+1) / MACHINERY-BROKEN. papier NON touche. Pli :
+ledger 24e + README ; corpus 350 experiences (347 publication),
+346 PASS + 4 rouges (ajuster si pass False).
+
+## V440_author_presentation_battery - BOOKING CONDITIONNEL
+(2026-11-17 ; axe B de la decision auteur ; AUCUNE mesure avant
+soumission de la presentation ; batterie + chance GELEES ici, le
+code ne pourra pas s'adapter au contenu)
+
+tier 1 ; categorie root_rebuild ; suite 307. Le pas que V394 a
+declare explicitement humain : « inventer la presentation est
+l'etape humaine ouverte ». L'auteur soumet DONC, en JSON consigne
+au dossier : generateurs (matrices unitaires, entrees exactes
+Fraction/Gaussiennes exigees si possible), relations, algebres de
+mots (ensemble de mots sur les generateurs), horloge-echeance
+eventuel. Sans algebres de mots, la regle jouet V394 (ii) s'applique
+d'office : G2 = FAIL-INHERITED consigne (lecture heritee du
+cinquieme 2,08810686590646 manque COEF de 5,55e-3 — ce n'est PAS
+une porte franchie, c'est la leconsignation honnete).
+
+BATTERIE (gelee) : G0 unitarite (structure exacte si fournie,
+sinon mp dps40 <= 1e-30, precedent V438 A-unit) ; G1 cloture a
+l'horaire propre du produit de SES mots : machine exacte de la
+jambe A V438 (Z[i][1/2][t,t^-1], Cayley, gcd certifie) si les
+entrees sont dyadiques-gaussiennes, sinon machine numerique de
+V439, portique 1e-12 sans regularisation ; G2 contact de
+coefficient : ladder rung-10 de SES mots (pattern porteur
+V392/V390/V391) vs deficit 0,9638787569864106 a 1e-9 OU read vs
+COEF 2,076564111173832 a 1e-4 ; G3 vitesse du canal spin-2
+1 +/- 5e-4 (definition et mesure recopiaes de V394, lecture des
+artefats certifies seulement) ; G4 cone : gap < 1e-8 ET
+comm_ratio > 0,5 ET anisotropie < 0,1 (texte V394 recopie) ; audit
+datum G4-constantes : les six decimales bookees ne doivent
+apparaitre dans AUCUNE constante de la presentation — si elles y
+sont : G4 = PORTE-FERTEE-DATAUM consigne (le datum dans la
+presentation est la faute que V394 nomme ; la clause d'echappement
+Hermite-Lindemann documentee par V438 est la seule sortie propre).
+Chance bookee par porte (pattern attendu_uniforme V436/V437/V438)
+: G1 1e-12 ; G2 1e-9/1e-4 ; G3 5e-4 ; G4 1e-8 — esperances
+consignees AVANT soumission, formule au JSON.
+
+Verdicts : REJETEE-AU-G<n> (etape de premiere chute consigne avec
+le nombre) / CANDIDAT-G2-MANQUE (G0+G1 passent, G2 manque — la
+classe des algebres fermees qui ne lisent pas, ou la regle jouet
+FAIT-INHERITED s'applique) / HIT-NEW-ALGEBRA-PROPOSE (les cinq
+portes -> tribunal V441 booker dans la foulee AVANT toute mesure
+nouvelle ni claim : re-audit dps120 de la presentation, G3/G4
+rejoues, clause papier redigee seulement apres tribunal) /
+BATTERIE-INAPPLICABLE (presentation hors format consigne).
+Gardes : re-ancrage des portes (chaine V411/V392 <= 1e-12/1e-14
+comme V438 C-G2) ; gel consigne (empreinte sha256 du code de la
+batterie CONSIGNEE au commit AVANT la soumission de la
+presentation — la presentation ne pourra pas avoir ete ecrite
+apres lecture du code) ; audit datum ; 10 checks.
+papier NON touche tant que V441 n'a pas statue.
