@@ -3898,5 +3898,44 @@ E_false = 1,24e-109 <= 1e-1 ; AUCUN ajustement - la grille vient des
 formules de la famille, pas de la porte ; 10,3 min, 10 lignes OK,
 CPU seul, GPU immotive. Tribunal V441 NON declenche.
 Papier NON touche.**
-Le corpus est a 357 experiences (354 publication), 353 PASS
+**V448, trente-deuxieme compagnon (booking 2026-11-17, commit
+a7bbdfd2 + ADDENDA GPU auteur en cours de run) -
+KERNEL-ENTANGLANT-AUCUN-PRODUIT : 1er temoin structurel
+d'intrication du corpus, sur le noyau de contact certifie ell=1
+(voie ENTANGLEMENT approuvee par l'auteur, genealogie V97/V383/
+V384 ; ni les portes G2 ni le papier ne sont evalues) ; noyau
+re-tire in-script par A1a de V373 verbatim : compte 2 == artefact,
+J.L [-64 ; -64] == -string_casimir (npz) a 2,8e-14, residu
+4,0e-15 <= 1e-8, leak de span 4,8e-14 <= 1e-12 ; recherche d'etat
+PRODUIT sur la sphere unite entiere du noyau (CP^1, purete
+quartique EXACTE par le tenseur precalcule tr(G_ij G_kl), grille
+401 x 1440 + polish Nelder-Mead) : ZERO etat factorisable sur les
+deux coupures - sigma2/sigma1 = 1,000 partout, purete min
+0,022222222222 = 1/45 (paire|liaison, CONSTANTE sur tout CP^1 :
+la flattening d'un seul vecteur de noyau est deja rang 45
+maximalement mele) et 0,031250000000 = 1/32 (matiere1|(matiere2,
+liaison), plafond 1/16) - temoin de RANG ENTIER, E_false = 0
+consigne ; PPT de rho_12 CONSIGNEE comme donnee : autovalor min
+-3,750e-02 => NPT, les deux bouts de matiere sont intriques
+(donnee dans la lignee V97, AUCUN claim, le probleme nomme de
+V384 reste OUVERT) ; determinisme : second eigsh - projecteurs
+identiques a 5,1e-16, puretes rejouees a 0,0e+00 exactement ;
+datum-audit 31 codons zero litterale ; ADDENDA memoire (ordre
+auteur « utilise GPU 1 et sa VRAM pour eviter les problemes de
+RAM » - hote sature par le moteur d'inference : 53 Go RSS +
+23,6 Go VRAM GPU 0, jamais visible ici) : CUDA_VISIBLE_DEVICES=1
+epingle (GPU 1 RTX 3090 libre), assemblage PT + autovalor PPT en
+cuSOLVER sur device, replay eigsh A1a reste CPU verbatim ; OOM
+consignes corriges : formateurs de projecteurs 46080^2 = 34 Go ->
+identite exacte ||P-Q|| = ||W1 - W1b W1b^H W1|| (l'ancienne voie
+sqrt(1-sigma^2) sur le Gram 2x2 donnait 3,3e-08 = sqrt(eps) par
+cancellation alors que le noyau rejoue est identique a 4e-15 de
+residu) ; eigvalsh subset_by_index pathologique 1-3 s/eval ->
+syevd complet ; scope systemd MemoryMax 1 400 Mo swap interdit,
+nice 19, BLAS 1 fil ; RSS pic 875 Mo (dont ~300 Mo de contexte
+CUDA), GPU 1 rendu a 23 MiB apres run. 72,6 s, 10 lignes OK,
+GPU 1 + CPU. Tribunal reserve (pattern V433/V437) NON declenche -
+bande QUASI vide.
+Papier NON touche.**
+Le corpus est a 358 experiences (355 publication), 354 PASS
 + 4 rouges.

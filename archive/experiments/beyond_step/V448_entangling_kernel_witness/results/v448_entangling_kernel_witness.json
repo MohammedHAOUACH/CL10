@@ -1,0 +1,171 @@
+{
+ "id": "V448_entangling_kernel_witness",
+ "tier": 1,
+ "suite": 313,
+ "status": [
+  "done",
+  "done",
+  "done",
+  "okV"
+ ],
+ "paper": false,
+ "verdict": "KERNEL-ENTANGLANT-AUCUN-PRODUIT",
+ "gpu_backend": "GPU 1 RTX 3090 epingle (cuSOLVER pour l'assemblage PT + autovalor PPT) ; replay eigsh A1a CPU numpy/scipy verbatim - ordre auteur ADDENDA 2026-11-17",
+ "checks": [
+  {
+   "name": "T0-gpu: ordre auteur 2026-11-17 - GPU 1 (RTX 3090) et sa VRAM pour preserver la RAM hote ; device visible unique avec VRAM libre >= 20 Go - replay eigsh A1a reste CPU verbatim",
+   "ok": true,
+   "detail": "device visible unique : b'NVIDIA GeForce RTX 3090', VRAM libre 23.3 Go / 23.6 Go ; GPU 0 (moteur d'inference, 23,6 Go VRAM) jamais visible (CUDA_VISIBLE_DEVICES=1 epingle)"
+  },
+  {
+   "name": "T0-coupleurs: V79 epingle - 45 racines T 32x32 unitaires a <= 1e-12 (max 0.0e+00), K_M/K_F hermitiens (<= 1e-12: 0.0e+00 / 0.0e+00), L adjointes 45x45",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-replay-ker1: noyau ell=1 re-tire in-script (A1a verbatim, v0 epingle): ker 2 == artefact V373 2, residu 4.0e-15 <= 1e-8, J.L [-64. -64.] == -string_casimir 64 (npz) a 2.8e-14 <= 1e-12, leak 4.8e-14 <= 1e-12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W-coupure-paire-liaison: temoin de purete sur la sphere unite entiere du noyau (CP^1, quartique exacte tr(G_ij G_kl), grille 401 x 1440 + polish 3 points): min purity 0.022222222222, sigma2/sigma1 1.000e+00 -> aucun-produit; calcul propre: PSD >= -1e-10 sur 200 echantillons epingles (worst 0.0e+00), purete > 1+1e-9 en 0 pts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W-coupure-m1-paire: idem coupure matiere1|(matiere2,liaison): min purity 0.031250000000, sigma2/sigma1 1.000e+00 -> aucun-produit (PSD 0.0e+00, pts hors garde 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W-ppt-consignee: etat reduit rho_12 (32x32, rang de Schmidt jusqu'a 45 - consigne par la purete), coupure matiere1|matiere2 - transposition partielle 1024x1024 grille 45 x 20 + polish 3 points : autovalor min -3.750e-02 => NPT (intrification certifiee des deux bouts de matiere) (DONNEE CONSIGNEE, jamais porte) ; hygiene: hermitecite 4.3e-19 <= 1e-10, |trace-1| 6.7e-16 <= 1e-10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W-determinisme: double derivation eigsh (v0 epingle) - projets de noyau identiques a 5.1e-16 <= 1e-12, puretes minimales rejouees identiques a 0.0e+00 / 0.0e+00 <= 1e-12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "datum-audit: 31 codons (>= 9 chiffres) de COEF (V411), REQ_DEF (calcule), DEF_CERT (V392), feuille du cinquieme (V394) et bornes de l'intervalle V436 : ZERO litterale dans la source - le temoin ne regarde pas la porte G2",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "chance: E_false = 0 consigne - temoin de RANG ENTIER, aucune cible continue ; le seul continu (sigma2/sigma1, observe min 1.000e+00 sur les deux coupures) n'est la cible d'aucun reglage - la porte 1e-9 n'est le cadran de rien",
+   "ok": true,
+   "detail": "E_false = 0 consigne (pattern V444)"
+  },
+  {
+   "name": "VERDICT: KERNEL-ENTANGLANT-AUCUN-PRODUIT - papier NON touche, portes G2 non evaluees",
+   "ok": true,
+   "detail": "KERNEL-ENTANGLANT-AUCUN-PRODUIT"
+  }
+ ],
+ "pass": true,
+ "ledger_B": {
+  "provenance": "machinerie epinglee : module V79 gauged_bond_layer (45 racines 32x32, liaisons adjointes 45x45) + A1a de V373 (re-derivation ell=1 verbatim) ; compte de noyau et string_casimir LUS des artefacts V373 (json + v373_channels.npz) ; genealogie : V97 (l'intrication est la couche de liaison, pas la cellule partagee), V383/V384 (ladder fonctionnel pour moteur intrique : probleme nomme OUVERT)",
+  "witness_semantics": "purete quartique exacte sur CP^1 ; produit = rang 1 = purete 1 ; gardes consignees 1e-12 (factorisable) et 1e-9 (quasi) ; PPT = DONNEE consignee, jamais porte"
+ },
+ "data": {
+  "kernel": {
+   "ker": 2,
+   "res": 4.002966042486721e-15,
+   "jl": [
+    -64.00000000000003,
+    -63.99999999999997
+   ],
+   "leak": 4.816804270573113e-14,
+   "ker_booked_artifact": 2,
+   "string_casimir_npz": 64.0,
+   "space": "C^32 (x) C^32 (x) C^45 (46080)"
+  },
+  "witness": {
+   "grid": [
+    401,
+    1440
+   ],
+   "ppt_grid": [
+    45,
+    20
+   ],
+   "cut_pair_link": {
+    "cut": "paire|liaison (1024|45)",
+    "flatten_side": "F^H F (45)",
+    "min_purity": 0.022222222222222164,
+    "theta_star": 1.2448560889849556,
+    "phi_star": 3.878994262557397,
+    "sigma2_over_sigma1": 0.9999999999999998,
+    "class": "aucun-produit",
+    "worst_psd_dev": 0.0,
+    "purity_range_cp1": [
+     0.02222222222222216,
+     0.022222222222222202
+    ],
+    "n_bad_purity_pts": 0
+   },
+   "cut_m1": {
+    "cut": "matiere1|(matiere2,liaison) (32|1440)",
+    "flatten_side": "F F^H (32)",
+    "min_purity": 0.031249999999999917,
+    "theta_star": 0.10997164162321647,
+    "phi_star": 1.5234787843955544,
+    "sigma2_over_sigma1": 0.9999999999999999,
+    "class": "aucun-produit",
+    "worst_psd_dev": 0.0,
+    "purity_range_cp1": [
+     0.03125000000097858,
+     0.062499947187795224
+    ],
+    "n_bad_purity_pts": 0
+   },
+   "ppt_min_eig": -0.037500000000000026,
+   "ppt_sign": "NPT (intrification certifiee des deux bouts de matiere)"
+  },
+  "determinism": {
+   "proj_dev": 5.140243240790751e-16
+  },
+  "memory": {
+   "rss_peaks_mb": {
+    "noyau1": [
+     574,
+     574,
+     281
+    ],
+    "temoins": [
+     552,
+     617,
+     281
+    ],
+    "ppt": [
+     875,
+     875,
+     297
+    ],
+    "avant-determinisme": [
+     875,
+     875,
+     297
+    ],
+    "noyau2": [
+     875,
+     875,
+     297
+    ]
+   },
+   "host_note": "moteur d'inference Strata ~53 Go RSS + 23,6 Go VRAM GPU 0 (jamais visible) ; scope systemd MemoryMax dur, MemorySwapMax=0, nice 19, BLAS 1 fil ; PPT en VRAM GPU 1 (ordre auteur 2026-11-17)"
+  },
+  "chance": {
+   "E_false": 0.0,
+   "sigma2_over_sigma1_min_obs": 0.9999999999999998
+  },
+  "verdict_tree": {
+   "KERNEL-ENTANGLANT-AUCUN-PRODUIT": "aucun etat factorise dans le noyau de contact certifie sur les deux coupures : l'algebre certifiee FORCE l'intrication de la liaison (datum structurel ligne V97/V384 ; le probleme ouvert de V384 reste OUVERT ; AUCUN claim, papier NON touche)",
+   "KERNEL-SEPARABLE": "un etat produit existe dans le noyau (theta*, phi* consignees) : l'algebre ne force pas l'intrication ; papier NON touche",
+   "QUASI-PRODUIT-NEAR": "quasi-produit consigne sans claim, arret au pli, tribunal reserve (pattern V433/V437)",
+   "MACHINERY-BROKEN": "une garde de rejou est tombee"
+  }
+ },
+ "property": "structural entanglement witness on the certified ell=1 contact kernel: product-state search over the whole unit sphere of the 2-dim kernel, two cuts, PPT consigned; no gate touched, paper untouched"
+}
