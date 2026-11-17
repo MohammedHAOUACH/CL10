@@ -7542,3 +7542,93 @@ de la fenetre, consigne, jugement inchange). Le calibrage 0,2
 (rejoue de la feuille V333) est deja hors fenetre dans le code
 recopie - test de FEUILLE via la machinerie, pas via la grille -
 verifie a la relecture, sans changement.
+
+## V444_gnn_message_passing_tribunal - BOOKING (2026-11-17, run
+suivant ; suite 309, root_rebuild, tier 1, CPU, GPU immotive)
+L'auteur designe les reseaux de neurones de graphes (GNN ; PyTorch
+Geometric et DGL presentees comme les frameworks de reference) comme
+source possible de la piece manquante. Recherche documentaire consignee
+dans l'experience (ledger B) : les deux frameworks implantent EXACTEMENT
+le message passing (PyG : classe de base MessagePassing, doc officielle
+« Creating Message Passing Networks » ; DGL : update_all(message_func,
+reduce_func), doc officielle chapitre 2) ; Morris et al. (AAAI 2019,
+arXiv:1810.02244) et Xu et al. (GIN, ICLR 2019, arXiv:1810.00826)
+certifient qu'AUCUNE architecture de message passing ne discrimine plus
+que le test 1-WL de Weisfeiler-Leman ; Keriven (arXiv:2105.10973)
+certifie que les extensions d'ordre k discriminent au plus comme k-WL.
+V444 = tribunal de fermeture : certifier que tout GNN (PyG, DGL ou
+autre) qui lit les graphes du corpus ne porte AUCUN bit structurel sur
+la cible, donc que tout « hit » GNN vers 2,0766 est du reglage pur,
+frappe par la clause G4 FABRIQUE REGLEE et la garde de chance. Le
+corpus n'avait AUCUNE experience WL/message-passing a ce jour (correction
+consignee au pli : les references V347/V358/V372 citees en conversation
+comme des WL du corpus etaient FAUSSES - ces IDs designent d'autres
+experiences ; V444 est la PREMIERE experience WL du corpus). 10 checks
+geles : T0-imports (numpy/mpmath seuls ; torch/PyG/DGL ABSENTS de
+l'environnement, consigne - le tribunal est independent des
+bibliotheques puisque la borne est un theoreme sur la CLASSE des
+architectures ; les deux architectures canoniques sont rejouees par la
+machine elle-meme, GIN et GCN, float64), T0-graphes (graphe de Cayley de
+S6 - le groupe de symetrie certifie du corpus - construit par BFS sur
+les 720 elements pour TROIS systemes generateurs distincts, regularite
+verifiee ; paire CFI sur C6 (Cai-Furer-Immerman 1992) : 12 sommets,
+3-reguliere, NON isomorphe certifiee par invariants de comptage de
+cycles A^3/A^4 - consignes), WL-uniforme (1-WL couleur uniforme sur
+chaque graphe de Cayley : STALL a 1 cellule a l'etape 1, consigne -
+transitivite de sommets = zero discrimination 1-WL, independamment des
+generateurs), WL-cfi (les deux membres de la paire ont la MEME coloration
+stable - consignee - donc 1-WL-équivalents NON isomorphes),
+gnn-pair-nodisc (GIN et GCN entraines (Adam 200 epochs, graine 4440) a
+discriminer la paire : difference de readout entre les deux membres
+consignee, attendue bruit machine ; si une difference >= 1e-3 etait
+mesuree la borne theorique serait EN BRECHE - branche reservee),
+gnn-cayley-zero (readout GIN identique a 0.0 pres entre les trois
+systemes generateurs et entre graphes non isomorphes : canal structurel
+= 0 bit, consigne), tune-door (regler le readout d'un GNN sur le graphe
+de Cayley pour viser le COEF LU depuis l'artefact V436 : la porte 1e-9
+EST atteignable par reglage - consigne avec le |delta| atteint - et le
+readout reste identique sur TOUT autre graphe a 1e-12 : le hit ne vient
+d'AUCUNE structure, clause G4 FABRIQUE REGLEE), datum-audit (COEF,
+portes et bandes lus depuis les artefacts V436/V438, ZERO litterale dans
+la source), chance-ledger (E_false du reglage = 1 par construction : le
+reglage hit TOUS les cibles - zero valeur probante, consigne >= 1e-1),
+VERDICT. Verdicts : GNN-NON-DEBLOCANT-MESSAGE-PASSING (papier NON
+touche ; canal apprentissage de graphes FERME par le theoreme rejoue) /
+GNN-DEBLOCANT-STRUCTUREL (la borne 1-WL/K-WL serait en BRECHE numerique
+- tribunal V445 reserve, papier JAMAIS touche avant tribunal) /
+MACHINERY-BROKEN. Papier NON touche. Pli ledger 28e + README.
+
+ADDENDA V444 (2026-11-17, consomme AVANT le commit de l'implementation -
+le smoke DEV a faux-battu trois points, jugement INCHANGE) :
+(1) la paire regular pair « prisme vs torsade » avait une torsade MAL
+construite (echanger UNE arete de matching casse la 3-regularite - le
+smoke a montre un sommet de degre 4) : la torsade correcte echange DEUX
+rung-aretes (supprime (0,6),(1,7), ajoute (0,7),(1,6)) - les deux
+membres restent 3-regular et la paire reste non isomorphe (polynomes
+characteristiques distincts consignees) ;
+(2) les trois systemes generateurs de S6 n'avaient pas le MEME degre
+(union S v S^-1 : 4, 5, 5) - un GNN distingue le degre sans voir la
+structure (la borne 1-WL compare des graphes de MEME degre) : systemes
+ramenes a degre uniforme 4 : (12)/(23)/6-cycle, (12)/(45)/6-cycle,
+(12)/(34)/6-cycle - les trois engendrent bien S6 (verifie BFS 720) ;
+(3) LECONS du smoke initial : la pretendue « discrimination » de la paire
+par GCN (2,6e-3 mesuree) etait un SIGNAL REEL du bug (1) - la torsade non
+3-regular rendait les membres reellement discriminables (la normalisation
+D^-1/2 depend du degre). Construction corrigee : toutes les differences
+de readout sur la paire (poids frais, entraine float64, controle float32,
+re-evaluation dps40 des memes poids) sont NULLES au bit64 pres - exactement
+ce que prédit la borne théorique (graphes 1-WL-équivalents : états
+identiques pour TOUT jeu de poids). La garde BRECHE est redéfinie plus
+forte que la version float64 du booking : BRECHE = difference exacte
+dps40 >= 1e-3 ; le controle float32 reste consigne. Planchers de loss
+consignes dans les DEUX conventions (somme ponderee par 0,5 : plancher
+theorique 0,25 ; moyenne des deux graphes : 0,125) pour eviter toute
+confusion ulterieure. tune-door precise : l'atteinte de la porte est
+CONSIGNEE des deux facons - reglage exact du biais (a=0, b0=COEF lu de
+l'artefact : delta=0.0 EXACT, transfert 0.0 : lecture sans aucun input
+structurel) et reglage entraine Adam lr decroissante (delta atteint
+consigne) ; la porte 1e-9 est triviale a atteindre pour n'importe quelle
+cible, ce qui EST la preuve de non-valeur probante. Ces trois
+amendements ne changent ni les 10 checks nommes, ni les verdicts
+reserves, ni le papier.
+
