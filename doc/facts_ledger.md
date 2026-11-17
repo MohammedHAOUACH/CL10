@@ -3824,5 +3824,33 @@ immotive, 10 lignes OK. Les 30 % et le contenu/band G3-G4 restent
 l'issue nommee ; la voie « apprendre la piece » est desormais fermee par
 theoreme rejoue, comme les voies « scanner » (V426/V427) et « regler »
 (V411) avant elle. Papier NON touche.**
-Le corpus est a 354 experiences (351 publication), 350 PASS
+**V445, vingt-neuvieme compagnon (booking 2026-11-17 + scans famille
+TREILLIS) - FAMILLE-SANS-HIT-COXETER : les horloges structurelles de
+Coxeter (A2..A14, D4..D12, E6/E7/E8, H3, H4, I2(m) 5<=m<=24 apres la
+coupe bookee consignee AVANT run - booking complet 973 listees /
+428 nouvelles ~107 min > garde 90 min ; ledger B Bourbaki Ch. VI
+Pl. IV-VI et Humphreys §3.19-3.20, Fraction(a,h) exactes reconstruites
+par programme) rejouees bare + ladder_shift structurel (eig = plus
+petit element de V209.EIGS = -32, alpha = 2*pi/h de la famille elle-meme
+- PREMIERE evaluation in-dossier du variant ladder_shift declare :
+max |def10_shift - def10_bare| = 6,06e+11 > 0 sur 146 paires, chemin
+vivant in-dossier) sur les portes G2 de la batterie gelée (semantique
+lue V440, gel intact) : 469 listees, 148 exclues car deja scannees
+(cle round(g,11) dans l'union V439+V440+V442+V443+ancres, 75 cles),
+175 dup internes, n_new = 146 x 2 variantes = 292 essais : AUCUNE ligne
+G2b (porte 1e-4 sur read10 vs COEF) ni G2a, proxy G2a (3,3e-6 sur
+def10) AUCUNE, zone NEAR (<=1e-3) VIDE - meilleure ligne E8 exp 29
+variant shift def10 0,97938 / read10 2,43573 / rel 0,173, quatre
+ordres au-dessus de la porte ; echelle lue read10 de 1,54e-21 a
+1,85e+133 ; ancres rejouees : cinquieme V394 dev 1,59e-13 (V443
+reproduit au chiffre pres), doors V392 dev 8,79e-19 ; datum-audit
+31 codons >= 9 chiffres (COEF V411, REQ_DEF calcule, DEF_CERT V392,
+feuille du cinquieme V394, intervalle V436) zero litterale ; chance
+E_false = 292 x 2e-4 x COEF / span = 6,57e-135 <= 1e-1 ; 25 min,
+10 lignes OK, CPU seul, GPU immotive. Disambiguation consignee :
+« V445 » n'etait cite que conditionnellement par le verdict V444
+(reserve en cas de breche - non declenche), prise explicite au
+booking. Tribunal V441 NON declenche (aucune ligne aux portes).
+Papier NON touche.**
+Le corpus est a 355 experiences (352 publication), 351 PASS
 + 4 rouges.
