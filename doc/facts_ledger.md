@@ -3959,5 +3959,55 @@ toutes backedees ; UN jeton inexplique PREEXISTANT a HEAD,
 etranger a l'amendement (L1224 : « 5,55e-03 » de la feuille du
 cinquieme 2,088 vs coefficient observe - absent des artefacts
 V436 rel/rel_vs_pin, a resoudre a la prochaine porte).**
-Le corpus est a 358 experiences (355 publication), 354 PASS
+**V449, trente-troisieme compagnon (booking 2026-11-17, commit
+04c45909 + implementation 338f3cd1) - CADRE-POUR-MOTEUR : scan
+d'intrification du noyau de chaine certifie ell=2 links3
+(reponse a la question posee par V448, ordre auteur « trouve la
+reponce » ; ni les portes G2 ni le papier ne sont evalues) ;
+base du noyau LUE de l'artefact plie V373 (22 vecteurs npz,
+comptes chain_kernel_dims et chain_hom_counts {0:2, 64:12, 96:8}
+relus du json, X in {2, 90, 420}, Gram GPU par canal rejoue a
+1,3e-15), jamais re-cherchee ; purete quartique EXACTE de la
+reduction paire|liaisons identifiee aux contractions de bloc
+P[ijkl] = tr(R_ij R_kl) par blocs de canal (U_r orthonormaux
+dans 1024 - identite prouvee dans le script, recouvrement inter-
+canaux structurellement nul ; hygiene |tr rho - 1| <= 1,1e-15) ;
+recherche echantillons 20 000 + polish Nelder-Mead a graines
+fixees : (a) CP^21 entier : purete min 0,002122887564 max
+0,393600553278 - AUCUN etat produit trouve (l'attente chaine
+vide du canal singulet, purete 1, n'est PAS atteinte par la
+recherche : consignee, non porte) - l'absence de factorisable
+du contact descend jusqu'a la chaine ell=2 ; (b) CP^11 du bloc
+charge C2=64 (les 12 vecteurs de la matiere chargee) : min
+0,011111111111 = 1/90 EXACTEMENT (maximallement mele rang 90
+dans son propre canal) max 0,022211267063 (sous le 1/45 du
+contact, ecart 1,1e-05) - AMPLITUDE 1,110e-02 >= 1e-06 bookee :
+VERDICT CADRE-POUR-MOTEUR, une structure d'intrication VARIABLE
+existe dans le noyau de chaine certifie - terrain ou vivre pour
+le moteur V383/V384 (donnee sans AUCUN claim, probleme nomme
+reste OUVERT) ; (c) sous-espace Haar dim 12 graine 4490 dans le
+meme cadre C^90 (x) C^91125, CONSIGNE sans jamais porter :
+amplitude 1,227e-04 - le bloc certifie a une amplitude ~90x le
+cadre non contraint, il n'est pas un sous-espace au hasard ;
+calibrage de la machinerie : noyau de contact re-tire A1a de
+V373 verbatim in-script (ker 2, residu 4,0e-15), min/max de
+purete CP^1 de V448 RELUS DE SON ARTEFACT retrouves a 3,3e-16
+(amplitude CP^1 du contact constatee 3,5e-17 = la rigidite
+V448-1 confirmee par le rejou) ; determinisme : double recherche
+a graines fixees identique a 0,0e+00 ; datum-audit 31 codons
+zero litterale ; chance E_false = 0 consigne (temoin de rang
+entier 1/90, seuils fixes AVANT le run) ; hygiene (ordre auteur
+V448-1 en vigueur) : CUDA_VISIBLE_DEVICES=1, scope systemd
+MemoryMax 1 500 Mo swap interdit nice 19 BLAS 1 fil - OOM
+consigne corrige : la copie hote integrale d'un membre npz
+614 Mo (np.load puis staging cupy) depassait le plafond (sonde
+VmHWM 2,3 Go) -> lecture du flux zip par morceaux (4 M de
+composantes) et piles GPU du Gram reutilisees pour R (pas de
+re-lecture des 22 membres) ; HWM final 1 395 Mo, GPU 1 a 4 965
+Mo pendant le run. 73,2 s, 12 lignes OK, GPU 1 + CPU. Tribunal
+reserve (pattern V433/V437) NON declenche - le verdict CADRE est
+franc (1,11e-02 loin des deux seuils). Coupure matiere1|matiere2
+remise a V450 (exigerait l'embedding exact 22 -> 1024^2).
+Papier NON touche.**
+Le corpus est a 359 experiences (355 publication), 355 PASS
 + 4 rouges.
