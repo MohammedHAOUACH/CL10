@@ -7997,3 +7997,21 @@ Aussi consigné : hygiene RAM - pic hote 1 516 Mo au tier
 (dictionnaire de regroupement) frôlait le plafond 1 500 Mo ; le
 tier stream désormais candidat par candidat (cache de valeurs
 conservé). Re-run à l'identique (mêmes graines, mêmes filets).
+
+ADDENDA V450-2 (2026-11-17, consomme AVANT le 3e run officiel ;
+les runs 1 et 2 ont certify l'ABSENCE (zero hit 1e-09, tier
+exact sur captures par seuil adaptatif - certificat valide,
+frappe nulle) mais leur TABLE des meilleurs ratages etait
+FAUSSEE pour trois cibles : le minimum-float unique par cible
+etait remporte par des expressions mal conditionnees (M
+gigantesque, ecart float 1e-07 pour un ecart exact 1,9 a 4,6)
+et la table annoncait donc des ratages PEUT-ETRE sous-estimes) :
+la table est recontruite en revalidant EXACTEMENT un top-24
+d'ecarts float par (cible, signe, bloc) (~94 000 candidats,
+dedupes) plus le min-exact du tier, et une garde T0-INCLUSION
+est BOOKEE : pour chaque cible, meilleur ratage height-4 <=
+meilleur ratage height-3 de V420 (les formes degenerees de
+V420 peuplent le top-24 de chaque bloc : la garde attrape le
+bug de la table elle-meme). Cadres intouches : pool 62, CORE
+32, compte 4 728 427 520, filet 1e-05, tolerance 1e-09, graines
+4500-4505, verdicts, pliage.

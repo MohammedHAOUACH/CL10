@@ -671,8 +671,7 @@ def gmax(x):
 
 def gpu_pass(net, collect=True):
     cands = []
-    bests = {ti: (float("inf"), None, None, None)
-             for ti in range(len(tvals))}
+    bests = [[] for _ in range(len(tvals))]
     maxM = 0.0
     cnt = [0] * len(tvals)
     nq = P ** 4
@@ -728,12 +727,17 @@ def gpu_pass(net, collect=True):
                         dd = cp.abs(v - sgn * tv_)
                         with warnings.catch_warnings():
                             warnings.simplefilter("ignore")
-                            mn = cp.nanmin(dd)
-                        if (not cp.isnan(mn)
-                                and float(mn) < bests[ti][0]):
-                            arg = int(cp.nanargmin(dd))
-                            bests[ti] = (float(mn), shape, o,
-                                         off + arg)
+                            dd2 = cp.nan_to_num(dd, nan=1e300)
+                            ap = cp.argpartition(dd2, 24)[:24]
+                        sel = ap[cp.argsort(dd[ap])]
+                        dv = dd[sel].get()
+                        qqv = (off + sel).get()
+                        for i2 in range(dv.size):
+                            if dv[i2] < 1e299:
+                                bests[ti].append((float(dv[i2]),
+                                                  shape, o,
+                                                  int(qqv[i2]),
+                                                  sgn))
                         thr = cp.maximum(net, EPS16 * M)
                         idx = cp.flatnonzero(dd <= thr)
                         if idx.size:
@@ -897,30 +901,53 @@ with mp.workdps(50):
         if bt is None:
             continue
         best_exact[tn] = {"expr": bt[0], "value": bt[1],
-                          "dev_exact": mp.nstr(bt[2], 8)}
-    for ti, (diff, shape, o, qq) in bests.items():
+                          "dev_exact": mp.nstr(bt[2], 10),
+                          "source": "tier"}
+    seen = set()
+    for ti, lst in enumerate(bests):
         tn = TNAMES[ti]
-        if qq is None:
-            continue
-        i4 = decode_q(qq)
-        o1, o2, o3 = o // 16, (o // 4) % 4, o % 4
-        pr = exact_tree(shape, [pool[NAMES[i]] for i in i4],
-                        o1, o2, o3)
-        if pr is None:
-            continue
-        d = abs(pm2mp_cached(pr) - targets[tn])
-        cur = best_exact.get(tn)
-        if cur is not None:
-            if d <= mp.mpf(cur["dev_exact"]):
+        for (fdiff, shape, o, qq, sgn) in lst:
+            keyt = (shape, o, qq)
+            if keyt in seen:
                 continue
-        best_exact[tn] = {"expr": provenance(shape, i4, o1, o2, o3),
-                          "value": pstr(pr),
-                          "dev_exact": mp.nstr(d, 8),
-                          "source": "float-best"}
+            seen.add(keyt)
+            i4 = decode_q(qq)
+            o1, o2, o3 = o // 16, (o // 4) % 4, o % 4
+            pr = exact_tree(shape, [pool[NAMES[i]] for i in i4],
+                            o1, o2, o3)
+            if pr is None:
+                continue
+            d = abs(sgn * pm2mp_cached(pr) - targets[tn])
+            cur = best_exact.get(tn)
+            if cur is not None and d >= mp.mpf(cur["dev_exact"]):
+                continue
+            best_exact[tn] = {
+                "expr": provenance(shape, i4, o1, o2, o3),
+                "value": pstr(pr),
+                "dev_exact": mp.nstr(d, 10),
+                "source": "float-candidat"}
 data["hits"] = hits
 data["best_exact_height4"] = best_exact
 data["n_exact_checked"] = nexact
+data["n_floatbest_recheck"] = len(seen)
 rss("tier-exact")
+if not SMOKE:
+    inc_ok = True
+    for tn in TNAMES:
+        d4 = mp.mpf(best_exact[tn]["dev_exact"])
+        d420 = next((mp.mpf(e[2]) for k, e in best420.items()
+                     if k.startswith(tn)), None)
+        if d420 is None or d4 > d420 * (1 + mp.mpf(10) ** -9):
+            inc_ok = False
+    chk("T0-inclusion: meilleur ratage height-4 <= meilleur ratage "
+        "height-3 de V420 pour les 5 cibles (les expressions "
+        "degenerees de V420 peuplent le top-24 float de chaque "
+        "bloc : table des ratages correcte et non sous-estimee, "
+        "ADDENDA V450-2) [height4 <= V420]", inc_ok,
+        detail=str({tn: [best_exact[tn]["dev_exact"],
+                         next(e[2] for k, e in best420.items()
+                              if k.startswith(tn))]
+                    for tn in TNAMES}))
 
 # ---------------- chance : densite sur VALEURS DISTINCTES ------------
 E_false = mp.mpf(0)
