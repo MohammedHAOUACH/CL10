@@ -490,12 +490,14 @@ xfer_exact = max(abs(gnn_readout(p_exact, A, "gin")
 checks.append(chk(delta_exact == 0.0 and xfer_exact == 0.0
                   and xfer_trained == 0.0,
                   "tune-door",
-                  "porte 1e-9 atteinte des deux facons : reglage EXACT du "
-                  "biais (a=0, b0=COEF lu de l'artefact V436 %r) -> delta=%.1f "
-                  "EXACT, transfert sur les AUTRES graphes 0.0 ; reglage "
-                  "ENTRAINE Adam cosine %d epochs -> delta=%.2e, transfert "
-                  "%.1e : la porte est triviale a atteindre pour TOUTE cible, "
-                  "sans aucun input structurel - clause G4 FABRIQUE REGLEE"
+                  "porte 1e-9 atteinte PAR REGLAGE EXACT du biais (a=0, "
+                  "b0=COEF lu de l'artefact V436 %r) : delta=%.1f EXACT, "
+                  "transfert 0.0 sur les AUTRES graphes ; le reglage ENTRAINE "
+                  "Adam cosine %d epochs atteint delta=%.2e (consigne, non "
+                  "converge - non requis, c'est le reglage exact qui porte la "
+                  "demonstration) ; transfert entraine %.1e : la porte est "
+                  "triviale a atteindre pour TOUTE cible, sans aucun input "
+                  "structurel - clause G4 FABRIQUE REGLEE"
                   % (ART436["COEF_from_pins"], delta_exact, te,
                      fit_delta_trained, xfer_trained)))
 

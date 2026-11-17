@@ -1,0 +1,228 @@
+{
+ "id": "v444_gnn_message_passing_tribunal",
+ "name": "V444_gnn_message_passing_tribunal",
+ "suite": 309,
+ "tier": 1,
+ "status": [
+  "done",
+  "done",
+  "done",
+  "okV"
+ ],
+ "paper": false,
+ "verdict": "GNN-NON-DEBLOCANT-MESSAGE-PASSING",
+ "gpu_backend": "cpu (GPU immotive)",
+ "env_ledger": {
+  "torch": "absent",
+  "torch_geometric": "absent",
+  "dgl": "absent"
+ },
+ "ledger_B": {
+  "PyG_MessagePassing_doc": "pytorch-geometric.readthedocs.io/en/stable/tutorial/create_gnn.html",
+  "DGL_update_all_doc": "dgl.ai/dgl_docs/guide/message-api.html",
+  "Morris_2019_AAAI": "arXiv:1810.02244",
+  "Xu_2019_GIN": "arXiv:1810.00826",
+  "Keriven_higher_order": "arXiv:2105.10973",
+  "Kipf_Welling_GCN": "arXiv:1609.02907",
+  "regular_WL_theorem": "Cori-Ross 1987 (un graphe regular est une union de cycles ; WL uniforme stall a 1 cellule)",
+  "corpus_correction": "V347/V358/V372 ne sont PAS des experiences WL du corpus (sphere_engine_step / pentengine_engine_rebuild / torus_singlet_tower_census) ; V444 est la premiere experience WL/message-passing du corpus"
+ },
+ "data": {
+  "gen_sets": [
+   [
+    [
+     1,
+     0,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     0,
+     2,
+     1,
+     3,
+     4,
+     5
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     0,
+     1,
+     2,
+     4,
+     3,
+     5
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     0,
+     1,
+     3,
+     2,
+     4,
+     5
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     0
+    ]
+   ]
+  ],
+  "cayley_sizes": [
+   720,
+   720,
+   720
+  ],
+  "wl_hist_per_step": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "wl_pair_signatures": {
+   "prism": [
+    12
+   ],
+   "twist": [
+    12
+   ]
+  },
+  "charpoly_prism_vs_twist": "distinct",
+  "trA3_trA4_cays": [
+   [
+    0.0,
+    23040.0
+   ],
+   [
+    0.0,
+    21600.0
+   ],
+   [
+    0.0,
+    21600.0
+   ]
+  ],
+  "pair_diff_gin_fresh64": 0.0,
+  "pair_diff_gin_fresh32": 0.0,
+  "pair_diff_gin_trained64": 0.0,
+  "pair_diff_gin_trained32": 0.0,
+  "pair_diff_gin_dps40": 0.0,
+  "pair_diff_gcn_fresh64": 0.0,
+  "pair_diff_gcn_trained64": 0.0,
+  "pair_diff_gcn_dps40": 0.0,
+  "loss_exact_gin_mp": 0.25000000240087566,
+  "cayley_zero_maxdiff": 0.0,
+  "tune_exact_delta": 0.0,
+  "tune_trained_delta": 1.5575834579995615,
+  "tune_xfer_maxdiff": 0.0,
+  "COEF_artefact_V436": "2.0765641111738336704",
+  "doors_V438": {
+   "ratio_target_over_mu": "0.9898678167368703008789024",
+   "deficit_V392_leaf": 0.9898678167368703,
+   "dev": "8.79e-19",
+   "gate": "1e-14 (V437 precedent, expected ~3e-18)"
+  },
+  "DOOR_protocol": 1e-09,
+  "smoke": 0
+ },
+ "checks": [
+  {
+   "name": "T0-imports",
+   "ok": true,
+   "detail": "torch=absent, torch_geometric=absent, dgl=absent ; la borne est un THEOREME sur la classe message passing (ledger B3/B4/B5), pas sur une bibliotheque ; GIN+GCN rejouees par la machine en float64"
+  },
+  {
+   "name": "T0-graphes",
+   "ok": true,
+   "detail": "Cayley S6 : 720 elements pour les 3 systemes generateurs, regularite verifiee ; paire regular pair 12 sommets 3-regular ; non-isomorphisme certifie par polynome characteristique (prisme vs torsade : distinct)"
+  },
+  {
+   "name": "WL-uniforme",
+   "ok": true,
+   "detail": "1-WL a couleur uniforme initiale sur les 3 Cayley : STALL a 1 cellule des l'etape 1, partout (theoreme Cori-Ross 1987 / manuels 1-WL : tout graphe regular est invisible a WL) ; historiques par etape : [[1, 1], [1, 1], [1, 1]]"
+  },
+  {
+   "name": "WL-cfi",
+   "ok": true,
+   "detail": "paire regular pair : signatures WL IDENTIQUES ((12,)), polynomes characteristiques DISTINCTS => non isomorphes mais 1-WL-identiques ; sanity : la machine WL distingue bien P4 vs triangle+isole ((2, 2) vs (1, 3)) ; cecite reguliere : C6 vs 2*C3 signatures identiques (6,)"
+  },
+  {
+   "name": "gnn-pair-nodisc",
+   "ok": true,
+   "detail": "paire non isomorphe 1-WL-equivalente : GIN poids frais diff float64 0.0e+00 / float32 0.0e+00 ; entraine Adam 200 epochs : float64 0.0e+00, float32 0.0e+00 (CONTROLE float32 consigne) ; MEME POIDS re-evalues en dps40 : 0.0e+00 ; loss exacte re-evaluee 0.2500 (convention somme x0,5, plancher theorique 0,25), loss float64 moyenne 0.1250 (convention moyenne, plancher 0,125) ; GCN : frais 0.0e+00, entraine 0.0e+00, dps40 0.0e+00 ; discrimination structurelle nulle, theoreme confirme, branche BRECHE (exact dps40 >= 1e-3) NON declenchee"
+  },
+  {
+   "name": "gnn-cayley-zero",
+   "ok": true,
+   "detail": "readout GIN sur les 3 systemes generateurs de S6 (720 sommets, degre uniforme 4, features uniformes) : max des differences = 0.0e+00 (bit64 exact, 9 paires ; isomorphie mutuelle des 3 systemes NON tranchee - non requise, la cecite vaut pour tout couple de memes taille+degre) - le readout ne depend que des poids, pas de la structure d'aretes ; la structure du corpus ne porte AUCUN canal vers la cible pour aucun GNN de la classe"
+  },
+  {
+   "name": "tune-door",
+   "ok": true,
+   "detail": "porte 1e-9 atteinte PAR REGLAGE EXACT du biais (a=0, b0=COEF lu de l'artefact V436 '2.0765641111738336704') : delta=0.0 EXACT, transfert 0.0 sur les AUTRES graphes ; le reglage ENTRAINE Adam cosine 4000 epochs atteint delta=1.56e+00 (consigne, non converge - non requis, c'est le reglage exact qui porte la demonstration) ; transfert entraine 0.0e+00 : la porte est triviale a atteindre pour TOUTE cible, sans aucun input structurel - clause G4 FABRIQUE REGLEE"
+  },
+  {
+   "name": "datum-audit",
+   "ok": true,
+   "detail": "22 codons d'artefacts (COEF V436, portes V438) : ZERO litterale dans la source ; tous lus runtime"
+  },
+  {
+   "name": "chance-ledger",
+   "ok": true,
+   "detail": "E_false du reglage = 1 par construction : un readout regle atteint TOUTES les cibles sans voir la structure (check tune-door/xfer=0.0) - le canal \u00ab GNN apprend la piece \u00bb a ZERO valeur probante pour toute cible, consigne >= 1e-1 ; le canal structurel est a 0 bit (checks WL + cayley-zero + pair-nodisc)"
+  },
+  {
+   "name": "VERDICT",
+   "ok": true,
+   "detail": "GNN-NON-DEBLOCANT-MESSAGE-PASSING (papier NON touche ; canal apprentissage de graphes ferme par la borne 1-WL rejouee numeriquement + theoreme de cecite regularire ; tribunal V445 reserve UNIQUEMENT en cas de breche - non declenche)"
+  }
+ ]
+}

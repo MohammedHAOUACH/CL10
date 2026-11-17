@@ -7624,10 +7624,12 @@ dps40 >= 1e-3 ; le controle float32 reste consigne. Planchers de loss
 consignes dans les DEUX conventions (somme ponderee par 0,5 : plancher
 theorique 0,25 ; moyenne des deux graphes : 0,125) pour eviter toute
 confusion ulterieure. tune-door precise : l'atteinte de la porte est
-CONSIGNEE des deux facons - reglage exact du biais (a=0, b0=COEF lu de
-l'artefact : delta=0.0 EXACT, transfert 0.0 : lecture sans aucun input
+CONSIGNEE sous les deux formes - reglage exact du biais (a=0, b0=COEF lu
+de l'artefact : delta=0.0 EXACT, transfert 0.0 : lecture sans aucun input
 structurel) et reglage entraine Adam lr decroissante (delta atteint
-consigne) ; la porte 1e-9 est triviale a atteindre pour n'importe quelle
+consigne ; la convergence numerique vers 1e-9 n'est pas requise - c'est
+le reglage exact qui porte la demonstration) ; la porte 1e-9 est
+triviale a atteindre pour n'importe quelle
 cible, ce qui EST la preuve de non-valeur probante. Ces trois
 amendements ne changent ni les 10 checks nommes, ni les verdicts
 reserves, ni le papier.

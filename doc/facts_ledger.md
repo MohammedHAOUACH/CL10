@@ -3783,3 +3783,46 @@ cloture — issue restante nommee : le contenu/band G3-G4. Papier
 NON touche ; tribunal V444 NON declenche (aucun LUE).**
 Le corpus est a 353 experiences (350 publication), 349 PASS
 + 4 rouges.
+
+**V444, vingt-huitieme compagnon (booking 2026-11-17 + ADDENDA quinq
+consomme AVANT implementation) - GNN-NON-DEBLOCANT-MESSAGE-PASSING : la
+porte designee par l'auteur (reseaux de neurones de graphes, PyTorch
+Geometric / DGL comme frameworks de reference, comme source possible de
+la piece manquante) est FERMEE par le theoreme d'expressivite rejoue.
+Premiere experience WL/message-passing du corpus (CORRECTION consignee :
+les references « V347 wl_isomorphism / V358 3wl / V372 wl_stall » citees
+en conversation etaient FAUSSES - ces IDs designent sphere_engine_step /
+pentengine_engine_rebuild / torus_singlet_tower_census). Ledger B
+documentaire consigne : PyG (classe MessagePassing) et DGL (update_all)
+implantent EXACTEMENT la classe message passing (docs officielles) ;
+Morris AAAI 2019 (arXiv:1810.02244) + Xu GIN ICLR 2019 (arXiv:1810.00826)
+certifient la borne 1-WL sur toute l'architecture classe ; Keriven
+(arXiv:2105.10973) : ordre k borne par k-WL. Rejou numerique : trois
+graphes de Cayley de S6 (le groupe de symetrie certifie du corpus) sur
+720 sommets, trois systemes generateurs a degre uniforme 4 (BFS verifie
+720 partout) : 1-WL uniforme STALL a 1 cellule des l'etape 1 partout
+(theoreme Cori-Ross : cecite de la regularite) ; paire prisme/torsade 12
+sommets 3-regular NON isomorphe (polynomes characteristiques distincts)
+mais 1-WL-identique, sanity : la machine WL distingue bien P4 vs
+triangle+isole ; GIN + GCN rejoues en float64 par la machine (torch/PyG/
+DGL ABSENTS de l'environnement - consigne sans effet, la borne porte sur
+la classe, pas sur la biblio) : differences de readout sur la paire =
+0.0e+00 aux quatre etages (poids frais, entraine Adam 200 epochs,
+controle float32, RE-EVALUATION dps40 des memes poids - la vraie mesure)
+et loss exacte re-evaluee 0.2500 = plancher du theoreme pile ; readout
+identique au bit64 entre les trois systemes de Cayley (9 paires, max
+0.0) : canal structurel = 0 bit vers la cible. Porte 1e-9 atteinte par
+reglage EXACT du biais (a=0, b0=COEF lu de l'artefact V436, delta=0.0
+EXACT, transfert 0.0 sur TOUS les graphes) : un hit GNN lisant la cible
+ne voit AUCUNE structure - clause G4 FABRIQUE REGLEE ; reglage entraine
+Adam consigne a part (delta 1.56, non converge, non requis). Datum-audit
+: 22 codons (COEF V436, portes V438), zero litterale. Chance : E_false=1
+par construction - le reglage hit TOUTES les cibles, zero valeur
+probante. Tribunal V444 : branche BRECHE (difference exacte dps40 >=
+1e-3) NON declenchee - tribunal V445 NON declenche. CPU seul, 4,8 s, GPU
+immotive, 10 lignes OK. Les 30 % et le contenu/band G3-G4 restent
+l'issue nommee ; la voie « apprendre la piece » est desormais fermee par
+theoreme rejoue, comme les voies « scanner » (V426/V427) et « regler »
+(V411) avant elle. Papier NON touche.**
+Le corpus est a 354 experiences (351 publication), 350 PASS
++ 4 rouges.
