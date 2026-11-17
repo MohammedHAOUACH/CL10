@@ -7776,3 +7776,90 @@ MACHINERY-BROKEN. Desambiguation ID : « V448 » n'est cite nulle
 part dans le depot - aucune reserve preexistante, aucun
 conflit. Papier NON touche. Pli ledger 32e + README.
 
+
+## BOOKING V449_chain_kernel_entangling_scan (2026-11-17)
+
+Ordre auteur « trouve la reponce » : trancher la question laissee
+ouverte par le pli V448 et l'amendement V448-1. Au contact (noyau
+2), l'intrication de liaison est FORCEE et RIGIDE (purete 1/45
+constante sur tout CP^1, aucun cadran). La survie de l'intuition
+« moteur » (V383/V384, ladder fonctionnel) se joue donc hors
+contact : dans le noyau de chaine ell=2 (liaisons 3, compte 22
+certifie par V373), l'algebre certifiee laisse-t-elle au
+fonctionnel un cadran - la structure d'intrication varie-t-elle
+sur CP^21 / CP^11 - ou la rigidite se propage-t-elle ?
+
+Objet epingle : la base du noyau chain_ell2_links3 de V373,
+LUE de l'artefact plie archive/experiments/beyond_step/
+V373_full_lattice_pair_string/results/v373_channels_ell3.npz -
+22 vecteurs orthonormes (Gram rejoue : deviation <= 1e-12),
+chacun en representation de bloc (X_r, 45,45,45) : canal de
+paire C2=0 (X=2, 2 vecteurs), C2=64 (X=90, 12 vecteurs), C2=96
+(X=420, 8 vecteurs) ; metas == chain_hom_counts["chain_ell2"]
+de l'artefact json (0:2 + 64:12 + 96:8 = 22 == chain_kernel_dims
+["chain_ell2_links3"], compte LU, jamais re-searche). La base de
+canal de paire est epinglee telle que pliee ; le temoin choisi
+est INDEPENDANT de la base cote paire : la purete (et le spectre
+de Schmidt) de la reduction paire|liaisons est un scalaire de
+similitude - la coupure matiere1|matiere2 exigerait l'embedding
+exact (32,32) des canaux et est REMISE a V450, consigne ici.
+
+Temoins (sans porte reglable ; les portes G2 ne sont pas
+evaluees) : quartique exacte par le tenseur P[ijkl] =
+tr(G_ij G_kl), G_ij = contraction sur les 3 indices de liaison.
+Identite de structure CONSIGNEE d'avance (semantique, pas
+ajustement) : avec U_r la base de canal (orthonormee, commune
+aux vecteurs d'un canal), tr(G_ij G_kl) = tr(R_ij R_kl) si les
+canaux de (i,l) et (j,k) correspondent, ZERO sinon, R_ij =
+contractions de bloc (X_i x X_j) calculees en VRAM GPU 1 en
+streaming par canal (pic hote borne). Recherche : (a) purete min
+et max sur CP^21 entier (echantillons 20 000 graines epinglees +
+polish 40 points), (b) meme recherche restreinte au bloc charge
+C2=64 (CP^11 des 12 vecteurs - le secteur de la matiere chargee,
+la question du cadran), (c) rappel consigne : les 2 vecteurs du
+canal singulet (C2=0) - purete attendue 1 (chaine vide) ; la
+question n'est pas la (produit trivial consigne) mais le bloc
+charge.
+
+Gardes de rejou : T0-gpu (GPU 1 et VRAM, ordre auteur 2026-11-17,
+device visible unique, VRAM libre >= 20 Go, GPU 0 du moteur
+jamais visible) ; T0-compte (22 == json artefact) ; T0-gram
+(orthonormalite de la base lue <= 1e-12) ; T0-hom (metas ==
+chain_hom_counts, formes X ∈ {2, 90, 420}) ; T0-contact-calibrage
+: la MACHINERIE de ce script, appliquee au noyau de contact
+re-tire in-script A1a de V373 verbatim (V79 epingle, eigsh CPU,
+v0 epingle - code V448 rejoue), doit retrouver la purete
+constante 1/45 du run officiel V448 a <= 1e-12 (le
+temoin se calibre sur un fait deja plie) ; W-determinisme :
+double lecture + double recherche a graines fixees, valeurs
+identiques a 1e-12 ; datum-audit : codons >= 9 chiffres de COEF
+V411, REQ_DEF calcule, DEF_CERT V392, cinquieme V394, intervalle
+V436 : ZERO litterale dans la source.
+
+Hasard consigne (reference, JAMAIS porte) : sous-espace de
+dimension 12 tire au hasard (graine epinglee 4490) dans le fibré
+du bloc 64 (C^90 (x) C^91125) - meme recherche min/max ; le
+domaine observe du noyau certifie est consigne CONTRE ce cadre
+non contraint. E_false consigne : seuils booked ci-dessous,
+fixes par la logique du rang, pas par reglage.
+
+Verdictes bookes (seuils fixes avant run) : RIGIDE-CHAINE
+(amplitude de purete du bloc charge C2=64 <= 1e-9 : la rigidite
+du contact se propage a la chaine, le fonctionnel n'a toujours
+aucun cadran dans le secteur charge - l'intuition moteur est
+close par la donnee, papier NON touche par le scan) /
+CADRE-POUR-MOTEUR (amplitude >= 1e-6 : une structure d'intrication
+variable existe dans le noyau de chaine certifie - l'intuition a
+un terrain ou vivre, datum structurel, AUCUN claim papier) /
+QUASI-RIGIDE (bande (1e-9 ; 1e-6) consignee sans claim, arret au
+pli, tribunal reserve pattern V433/V437) / MACHINERY-BROKEN.
+
+Hygiene RAM/CPU (ordre auteur en vigueur depuis V448) : CUDA_
+VISIBLE_DEVICES=1 epingle ; R et P en VRAM GPU 1, streaming par
+canal ; scope systemd MemoryMax 1500M, MemorySwapMax=0, nice 19,
+BLAS 1 fil ; pic hote consigne par sondes VmHWM. Budget estime
+< 15 min ; GPU 1 + CPU. Papier NON touche par le scan (toute
+correction eventuelle passerait par un ordre auteur separe,
+pattern amendement V448-1). Pli : ledger 33e + README.
+Desambiguation ID : « V449 » absent du depot - aucune reserve,
+aucun conflit.
