@@ -3631,7 +3631,13 @@ bookee s'arrete a 1,55 ; aucun TRANSCENDANTALE ; le tribunal V441
 (HIT) n'est PAS declenche. Papier NON touche ; V440 (batterie
 gelee) attend toujours la presentation de l'auteur. V438 reste la
 seule source des horloges q=429/186 et V439 la seule du doublement
-18/24. Le corpus est a 350 experiences (347 publication),
+18/24. MISE AU PROPRE (ADDENDA quinq, re-run run-II) : les trois
+erratum sont corriges dans le script et l'artefact officiel est
+remplace — 12 lignes OK (11 chk emis dont T0-gpu + VERDICT),
+n_degrade = 0 consigne ; les agregats du scan reproduits MOT POUR
+MOT sur run-II (767 040 / 1 863 960 / 655 560 / 20 000/20 000 /
+635 560 pending) ; run-I conserve dans l'histoire git avec son
+erratum. Le corpus est a 350 experiences (347 publication),
 346 PASS + 4 rouges.
 
 **V440, vingt-cinquieme compagnon (booking 2026-11-17 8619d5db +

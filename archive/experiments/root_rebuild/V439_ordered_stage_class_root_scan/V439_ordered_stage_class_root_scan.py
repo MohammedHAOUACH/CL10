@@ -264,6 +264,11 @@ log("backend scan: %s" % (("cupy on CUDA_VISIBLE_DEVICES=%s"
                            % os.environ.get("CUDA_VISIBLE_DEVICES", "unset"))
                           if USE_GPU else "numpy host"))
 data["gpu_backend"] = "cupy" if USE_GPU else "numpy host"
+chk("T0-gpu: backend scan == cupy demande et actif "
+    "(CUDA_VISIBLE_DEVICES consigne)", USE_GPU,
+    detail="CL10_V439_GPU=%s USE_GPU=%s CUDA_VISIBLE_DEVICES=%s"
+           % (os.environ.get("CL10_V439_GPU", "unset"), USE_GPU,
+              os.environ.get("CUDA_VISIBLE_DEVICES", "unset")))
 XP = cp if USE_GPU else np
 
 # ---- stage replica (V438 verbatim) + E1/E2 ----
@@ -1110,7 +1115,7 @@ nG1 = sum(1 for w in WIT_B if w["g1_mp_ok"])
 data["B_mp_summary"] = {"n_witness": len(WIT_B),
                         "n_mp_verified": len(mpres),
                         "n_G1_pass (dev_mp <= 1e-12 + 1e-13)": nG1,
-                        "n_degrade": len(WIT_B) - len(mp_pending) - nG1,
+                        "n_degrade": len(mpres) - nG1,
                         "n_pending": len(mp_pending),
                         "identity_spot": {"n_sampled": int(n_spot),
                                           "n_pass": int(spot_pass)}}
