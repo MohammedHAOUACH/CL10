@@ -1,0 +1,41 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V442_upper_window_root_scan/../../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V442_upper_window_root_scan/../../../../.venv
+[    0.1s] ordering classes: 720 permutations -> 120 rotation classes
+[    0.1s] OK  T0-ray: the 729-member booked ray re-read from the V333 certified class (729 == 3^6, multiplier value 2 excluded, V333.member_of consistency at 3 spots)
+[    0.6s] backend scan: cupy on CUDA_VISIBLE_DEVICES=1
+[    0.6s] OK  T0-gpu: backend scan == cupy demande et actif (CUDA_VISIBLE_DEVICES consigne)
+[    0.8s] OK  T0-stages: the 720 recorded V315 orderings re-read (family P, distinct 720, default T0/F1/T2/F0/T1/F2), identity closure leaf replayed (k=2, dev 7.6e-15), stage replica <= 1e-15 (max 1.1e-16), identity-ordering dial == V333.build <= 1e-13 (max 1.0e-15)
+[  356.7s] OK  S-quotient: 720 orderings -> 120 cyclic-conjugacy classes; the conjugation equality REPLAYED on 120 x 6 x 3 pairs (max |dmind| 7.2e-16 <= 1e-14)
+[  363.0s] S-sieve: 960 IDENTITY members (dev <= 1e-12 at all 5 seeded clocks) / 86520 NON-ID in 6.3s
+[  363.3s] OK  S-sieve: 960/87480 members IDENTITY at the 5 seeded clocks (spot on 4 fresh clocks: identity max 9.3e-15 <= 1e-12, every NON-ID spot member non-identity somewhere)
+[  769.6s] census full-class V333-batch pass (108/108 clocks x 4096, the certified code path) in 406.3s
+[  907.8s] census clock pass: 108 named clocks x 87480 ordered members in 138.2s
+[  907.8s] OK  B-ledger: the census clock pass reproduces the V333 pi_closure_ledger per-clock closed counts exactly on the identity ordering of the FULL certified class, via the V333 module's own batch_stack/batch_closure (40 pi clocks checked)
+[  907.8s] grid: 513 nodes, gap 0.0029296875 = 1.5/512 (booked)
+[  909.1s]   grid 0/513 (1.3s, 68423.9 evals/s)
+[  990.1s]   grid 64/513 (82.3s, 68318.7 evals/s)
+[ 1071.2s]   grid 128/513 (163.4s, 68292.0 evals/s)
+[ 1152.3s]   grid 192/513 (244.5s, 68288.7 evals/s)
+[ 1233.4s]   grid 256/513 (325.6s, 68297.3 evals/s)
+[ 1314.4s]   grid 320/513 (406.6s, 68309.2 evals/s)
+[ 1395.4s]   grid 384/513 (487.6s, 68313.9 evals/s)
+[ 1476.5s]   grid 448/513 (568.7s, 68314.4 evals/s)
+[ 1557.5s]   grid 512/513 (649.6s, 68322.3 evals/s)
+[ 1557.5s] grid pass done in 649.6s (86520 NON-ID members)
+[ 1577.1s] brackets: 642000 refined + 1950480 absorbed as census closures
+[ 1577.4s] cascade gates (ADDENDA ter): c1 0.03 c2 0.000461538 (grid slope max 63.9, sub-half-step 2.03e-04, margin need 3.89e-02)
+[ 2201.7s] cascade x65: 628560 brackets survive dev <= 0.03 (13440 dropped, 624.4s)
+[ 2201.7s] cascade DENSITY branch (quater bis): 628560 survivors > 300k - etages 2-3 SAUTES, golden x55 (final width 8.66e-16 vs needed 1.56e-02 from slope max 63.9)
+[ 3221.7s] golden polish done in 1020.1s over 628560 cascade survivors (width now 2.66e-15)
+[ 3224.7s] witness candidates (polished dev <= 1e-12): 628560
+[ 3225.0s] mp CAP: 608560 witnesses UNVERIFIED-MP-PENDING by ascending dev (booked contingency)
+[ 3415.9s] mp dps40 verification of 20000 witnesses done in 190.9s
+[ 3418.2s] identity spot-sample: 109/109 pass at 3 fresh clocks (2.3s)
+[ 3419.0s] OK  B-scan: coverage gap 0.0029296875 == 1.5/512 exactly, kmax = V333.K_MAX = 16, stage replica <= 1e-15, dial identity == V333.build <= 1e-13 (max 1.0e-15), census re-find pi*1/4 for the identity member (ADDENDA quinq bis: direct out-of-window calibration (ADDENDA quinq bis)), fifth at 0.2 reproduces the V333 leaf (0.0581752312 vs 0.0581752312)
+[ 3419.0s] OK  B-mp: every non-identity witness re-verified in mp dps40 via the exact ordered-kron chain (20000/20000 verified; 20000 pass G1 <= 1e-12+1e-13; 608560 pending by booked cap; 109 identity spot members pass at 3 fresh clocks)
+[ 3964.4s] G2 dedup: 20000 G1-passing UNNAMED/TRANS witnesses -> 7 distinct-clock readings (535.8s)
+[ 4116.0s] OK  C-G2: bare rung-10 machinery re-anchored on the V411 leaf (0.964413201548 vs 0.964413201548 <= 1e-12); doors arithmetique VERIFIEE target_insertion/mu_req == V392 deficit at 8.79e-19 <= 1e-14; G0 scan float64 <= 1e-10 + mp chain <= 1e-13 (U16C ceiling consigned); G2 re-evaluated per DISTINCT witness clock at every PERIODIC_UNNAMED/TRANSCENDANTALE witness (7 readings, 0 clocks G2-PENDING by 1,2 h booked budget, quater) + the 2 V438-certified non-census clocks imported from the artifact (ADDENDA V439 bis)
+[ 4116.0s] OK  T0-constants: datum audit - the six booked decimals hit no class pool (multipliers [-2, -1, 1, 2], order set, k bound) under the V438 numeric-equality semantics; scan parameters consigned
+[ 4116.0s] OK  chance: E_false = 86520 x 1.50 x 1e-12 / (16^2 x slope_med 14.263) = 3.55e-11 <= 1e-1 booked (NON-ID members only - identity excluded by the booked sieve)
+[ 4116.0s] OK  VERDICT: PERIODIC-UNNAMED-EXTENDED (paper untouched; the claim stays suspended to the V441 tribunal)
+[ 4116.0s] PERIODIC-UNNAMED-EXTENDED

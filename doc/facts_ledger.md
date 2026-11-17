@@ -3698,3 +3698,51 @@ montree — gelee, auto-hachee, incapable de s'adapter au contenu,
 avec certificat EXACT et portiques numeriques operationnels.
 Le corpus est a 351 experiences (348 publication), 347 PASS
 + 4 rouges.
+
+CONTEXTE DES DOSSIERS SUIVANTS - la tension des 30 % : V436 a
+certifie que DEUX lectures certifiees de la MEME structure
+divergent de 30 % (l'horloge fermee lit dans l'etalee consignee
+autour de 2,71 - lue depuis l'artefact V436 - quand le cinquieme
+lit sa propre feuille ; l'intervalle de ratio REQUIS, l'etalee et
+la feuille sont epingles dans l'artefact V436, la feuille du
+cinquieme dans V394) sans jamais etre ATTAQUEE par un scan. V442
+acheve la cartographie demandee par la consigne V439 (fenetre
+jumelle [1,55 ; 3,05]) ; V443 attaque la tension elle-meme : scan
+du rapport lecture-rung-10/lecture-du-cinquieme sur TOUTES les
+horloges de cloture certifiees du programme.
+
+**V442, vingt-sixieme compagnon (booking 2026-11-17 d8ef9028 +
+ADDENDA quinq bis) — PERIODIC-UNNAMED-EXTENDED : la fenetre
+jumelle [1,55 ; 3,05], que V439 avait consignee non scansee, est
+balayee avec la machinerie IDENTIQUE — seules constantes changeees,
+les graines fraiches 4420-4425 et la fenetre ; la clause de garde
+liee a la fenetre (re-trouvaille censitaire pi*1/4, hors [1,55 ;
+3,05]) est amendee par ADDENDA quinq bis en calibration directe
+HORS fenetre, source consignee au JSON — la consigne V439
+« candidates NON scansees » est LEVEE : la cartographie est
+desormais COMPLETE sur [0,05 ; 3,05].**
+Horloges censitaires dans la fenetre : 108 (68 rationnelles +
+40 pi), et les 40 pi sont TOUTES dans le ledger V333 — B-ledger
+rejoue leurs comptes COMPTES EXACTS par le batch certifie du module
+V333 ; test de feuille a 0,2 reproduit (0,0581752312 vs
+0,0581752312) ; grille 513 x 86 520 NON-ID a ~68 300 evals/s
+(649,6 s), 642 000 brackets raffines + 1 950 480 absorbés en
+clotures censitaires (absorption superieure a V439 : census plus
+dense dans la fenetre), cascade x65 -> 628 560 temoins dev <=
+1e-12, cap mp 20 000 par dev -> 20 000/20 000 G1 + 608 560 pending
+CONSIGNEES, n_degrade 0 ; G2 dedup par horloge : 7 lectures
+(535,8 s), 0 HIT aux portes — dont 11π/18 ou le ladder bare est
+quasi nul (read10 2,98e-15) et dfull 4,8e-6 a 13π/18, 1,8e-6 a
+19π/24, 4,8e-7 a 13π/24, consignés sans claim. SEPT horloges
+nommables NON censitaires CONFIRMÉES par la grille, exactement la
+serie de doublement : q=9→18 : 11π/18 (1,9199), 13π/18 (2,2689),
+17π/18 (2,9671) ; q=12→24 : 13π/24 (1,7017), 17π/24 (2,2253),
+19π/24 (2,4871), 23π/24 (3,0107) — resultat consigne, JAMAIS
+prediction ; le second doublement (q→36 : 19π/36 1,658, 23π/36
+2,007, 25π/36 2,182, 29π/36 2,531, 31π/36 2,705 dans la fenetre)
+n'est PAS confirme par la grille — consigne, protocole inchange
+(V439 ne fermait deja pas en q=36). Chance 3,55e-11. 12 lignes OK
+(T0-gpu emise des la premiere version), 68,7 min contre 4 h
+bookees. Papier NON touche ; tribunal V441 NON declenche (0 HIT).
+Le corpus est a 352 experiences (349 publication), 348 PASS
++ 4 rouges.

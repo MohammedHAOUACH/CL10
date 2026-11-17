@@ -7,7 +7,10 @@ window constants as the ONLY change (seeds 4420-4425 dedicated).
 V439 CONIGNED that beyond 1.55 (11pi/18, 13pi/24 & co) unscanned
 candidates exist without being evaluated: this dossier scans the
 juxtaposed window, it changes no machinery, no cascade, no mp cap,
-no G2 dedup, no verdicts. V439 root-scans the class
+no G2 dedup, no verdicts - the ONE guard-side exception is booked
+by ADDENDA quinq bis (the pi*1/4 census re-find, window-bound,
+becomes an out-of-window direct calibration, source consigned).
+V439 root-scans the class
 
     120 cyclic-conjugacy classes of orderings  x  ray {1,2,3}^6 (729)
     = 87,480 members
