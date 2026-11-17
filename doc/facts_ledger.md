@@ -3553,3 +3553,83 @@ NON touche par ce dossier ; V439 tribunal NON declenche (pas de
 HIT : aucun temoin TRANSCENDANTALE dans la classe certifiee). Le
 corpus est a 349 experiences (346 publication), 345 PASS
 + 4 rouges.
+
+**V439, vingt-quatrieme compagnon (booking 2026-11-17 8619d5db +
+addenda bis/ter/quater/quater bis) — PERIODIC-UNNAMED-EXTENDED : la
+classe ORDONNEE se ferme sur SEPT horloges nommables HORS du
+recensement certifie — DONNEE NOUVELLE certifiee, sans claim vers
+O8.**
+Portee : le root-scan de V438 applique a la classe ordonnee. 720
+ordres enregistres V315 quotientes par la rotation cyclique PROUVEE
+(conjugaison F^-1 W F, spectre identique ; garde S-quotient rejoue
+a l'execution sur 720 paires x 4 horloges x 3 rayons, ecart max
+1,4e-15 <= 1e-14) = 120 classes x 729 rayons {1,2,3}^6 (valeur 2
+exclue, relus V411) = 87 480 membres relus bit-a-bit. Crible
+identite (5 horloges amorcees) : 960 IDENTITY (classe V356 consignee,
+NON root-scansee ; echantillon 109/109 recu a 3 horloges fraiches
+mp <= 9,5e-15) + 86 520 NON-ID scannees ; les IDENTITY sont exclus
+du compte de chance par construction (consigne au booking).
+Scan GPU 1 cupy : passage de recensement 109 horloges nommees x
+87 480 (138,3 s) — B-ledger reproduit le pi_closure_ledger V333
+EXACTEMENT sur l'ordre identite de la classe certifiee complete
+(39 horloges pi) ; grille 513 pilotis pas 1,5/512, 644,2 s a
+68 895 evals/s (noyau 64-blocs kron cote GPU, 6,1x V438 ;
+re-association ulp ~6,7e-16 verifiee cote a cote contre la forme
+tenseur entier de V438 sur 4 096 P aleatoires) ; 767 040 brackets
+raffines + 1 863 960 absorbes en clotures censitaires ; cascade
+x65 (gates 3e-2 / 4,6e-4, pente max 63,5) : 111 480 drops,
+655 560 survivants -> branche DENSITE (addenda quater bis) :
+etages 2-3 sautes, golden x55, largeur finale 2,66e-15 ;
+655 560 temoins a dev <= 1e-12 — TOUS les survivants clos.
+mp dps40 (cap booke 20 000 par dev ASCENDANT) : 20 000/20 000
+passent G1 <= 1e-12+1e-13, dev_mp jusqu'a 9,6e-18 ; 635 560
+UNVERIFIED-MP-PENDING consignees (contingence bookee : les 20 000
+verifiees sont les dev les plus serres). Classes : PERIODIC_UNNAMED
+20 000/20 000 ; TRANSCENDANTALE 0 ; IDENTITY 0 parmi les NON-ID.
+LA DONNEE : la classe ordonnee se ferme sur 7 horloges DISTINCTES
+nommables NON censitaires — pi/24, pi/18, 5pi/24, 5pi/18, 7pi/24,
+7pi/18, 11pi/24 — denominateurs 18 et 24 (q > 16, hors des 79
+horloges V333), p impair premier avec q ; la serie q=24 est
+COMPLETE pour p < 12, la serie q=18 s'ARRETE a 1,55 par la fenetre
+bookee [0.05, 1.55] — au-dela (11pi/18, 13pi/24 & co) des
+candidates NON scansees sont CONSIGNEES sans etre evaluees.
+Contraste avec V438 : les deux horloges non censitaires d'alors
+(pi*128/429, pi*79/186) siegeaient sur des membres tout |m|=2,
+HORS du rayon {1,2,3}^6 ; la classe sans-2 etend le recensement
+par DOUBLEMENT des denominateurs (9->18, 12->24).
+G2 UPGRADEE (bookee) : rung-10 bare re-evaluee a CHAQUE horloge
+distincte des temoins PERIODIC_UNNAMED/TRANSCENDANTALE G1-passants
+— dedup 20 000 -> 7 lectures (529,1 s, 0 G2-PENDING : budget 1,2 h
+jamais entame) + 2 horloges importees de l'artefact V438
+(ADDENDA bis) = 9 jugements ; 0 HIT aux portes : deficit_vs_REQ
+~0,96, read10 ~2,2e5 vs COEF (relatif 1,07e5) — les portes ne
+lisent pas ces 7 horloges non plus. Ancres : feuille V411 rejouee
+a 0,0 (0,964413201548) ; portes arithmetique V392 a 8,79e-19 ;
+G0 float64 <= 1e-10 + chaine mp <= 1e-13. S-quotient, S-sieve,
+calibration V333 dans la grille (cinquieme 0,0581752312 reproduit)
+: OK. Chance : E_false = 86 520 x 1,50 x 1e-12 / (16^2 x pente_med
+14,514) = 3,49e-11 <= 1e-1. Audit anti-contrebande : les six
+decimales bookees du datum n'apparaissent dans AUCUN pool.
+Verdict PERIODIC-UNNAMED-EXTENDED, pass True, 11 lignes OK
+(10 chk emis + VERDICT). ERRATUMS (cote GARDE, jugement ET nombres
+INCHANGES, consignees aussi au fichier de bookings) : (i) la garde
+bookee T0-gpu n'a pas emis de ligne chk — le backend est CONSIGN
+(data gpu_backend = cupy + ligne « backend scan: cupy on
+CUDA_VISIBLE_DEVICES=1 ») ; (ii) B-ledger execute HORS liste du
+booking (heritage V438) ; (iii) la cle JSON « n_degrade » est
+mal calculee sous le cap (len(WIT_B)-len(pending)-nG1 soustrait
+deux fois les pending : affiche -635 560, valeur vraie 0 — la
+ligne B-mp dit 20 000/20 000 verifies, 0 degrade). Chronometre :
+4 476,5 s = 74,6 min pour le budget 4 h bookes (preparation+
+crible+recensement 18,9 min, scan 41,1 min, mp 2,9 min sous cap,
+G2 8,8 min) — le noyau 6,1x et le cap mp font les 34x gagnés sur
+V438 (42,4 h). Ce que la donnee ne dit PAS : les 7 horloges ne
+lisent pas les portes (0 hit sur 9 jugements) ; la cartographie
+float64 est complete mais G1 n'est certifiee mp que sur 20 000
+temoins par dev (635 560 pending MP consignees) ; la fenetre
+bookee s'arrete a 1,55 ; aucun TRANSCENDANTALE ; le tribunal V441
+(HIT) n'est PAS declenche. Papier NON touche ; V440 (batterie
+gelee) attend toujours la presentation de l'auteur. V438 reste la
+seule source des horloges q=429/186 et V439 la seule du doublement
+18/24. Le corpus est a 350 experiences (347 publication),
+346 PASS + 4 rouges.

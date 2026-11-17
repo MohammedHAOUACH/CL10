@@ -7392,3 +7392,17 @@ phi^55 = 7,7e-16 << 1e-12 / pente_max (1,6e-14 pour pente 63) - tout
 temoin vrai passe la porte 1e-12. Sous le seuil, le protocole ter
 (survivants x65/x129 + golden 30) s'applique tel quel. Le nombre
 d'evaluations conserve est consigne dans le JSON (cle cascade).
+
+ERRATUM V439 (2026-11-17, consomme APRES run - trois defauts cote
+GARDE, jugement, nombres et verdict INCHANGES) : (i) la garde
+bookee T0-gpu n'a pas emis de ligne chk au run officiel - le
+backend est CONSIGN (data["gpu_backend"] = "cupy", ligne « backend
+scan: cupy on CUDA_VISIBLE_DEVICES=1 ») ; (ii) B-ledger a ete
+execute HORS liste des 12 noms du booking (heritage V438) - d'ou
+11 lignes OK (10 chk + VERDICT) au lieu de 12 ; (iii) la cle JSON
+« n_degrade » est mal calculee sous le cap mp (len(WIT_B) -
+len(mp_pending) - nG1 : les pending sont soustraites deux fois
+quand WIT_B a deja ete tronque au cap - affiche -635 560, valeur
+vraie 0, la ligne B-mp est juste : 20 000/20 000 verifies,
+0 degrade). Rien d'autre n'est change ; le dossier official
+conserve l'artefat tel quel avec cet erratum consigne.
