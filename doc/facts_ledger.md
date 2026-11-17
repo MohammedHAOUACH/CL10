@@ -3633,3 +3633,62 @@ gelee) attend toujours la presentation de l'auteur. V438 reste la
 seule source des horloges q=429/186 et V439 la seule du doublement
 18/24. Le corpus est a 350 experiences (347 publication),
 346 PASS + 4 rouges.
+
+**V440, vingt-cinquieme compagnon (booking 2026-11-17 8619d5db +
+addenda bis/quater) — CANDIDAT-G2-MANQUE : la batterie gelee a juge
+sa PREMIERE soumission — une algebre closee CERTIFIEE EXACTE a une
+horloge non censitaire ne lit pas la porte ; le datum reste
+innomme.**
+Ordre d'honnetete (discipline du gel, verifiee par la batterie
+elle-meme) : batterie ecrite et gelee (sha initial 0b240b0c, commit
+465b09b4) AVANT toute soumission ; CONTENU consigne et commite
+AVANT toute correction (c3454875) : presentation.json, 72 lettres
+de rotation (dim 8), generators vides, horloge pi*1/36, sha256
+bcd78393ea89c22f...41 hache par la batterie AVANT interpretation.
+Provenance consignee (submission_provenance.md) : la presentation a
+ete CONSTRUITE par l'assistant sous delegation formelle de l'auteur
+(« ok fait tout jusqu'a la fin », 2026-11-17) — l'etape humaine
+nommee par V394 reste nommee : la delegation est un fait consigne,
+pas une disparition de l'etape. run-1 BROKEN archive : crash dans
+le moteur exact (cyc_reduce : « c*phi[j] // lead » — floor sur les
+moities Fraction des rotations cos=(z+z^-1)/2 ; Phi monique donc
+lead=1 mais le plancher triquait la reduction ; le selftest booke
+n'exercait que des entiers — bug de la batterie, independant du
+contenu, frappe toute horloge pi*p/q generique) ; ADDENDA quater
+consomme AVANT re-run : correction « // » -> « / » (division
+exacte, identique sur entiers), re-gel 8435101c66f8de9d avec la
+mention de l'ordre (contenu premier), gel initial dans l'histoire
+git ; harnais hors-dossier : selftest (2,-1), rotation mult1 a
+pi*1/12 -> (12,-1), presentation -> (1,-1), controle negatif
+pi*1/70 -> None (k=70 > 64), 0.2 -> noexact.
+Portees du candidat : G0 unites passees (lettres de rotation
+unitaires par construction ; generators vides). G1 : CERTIFICAT
+EXACT (k=1, signe -1) en Z[zeta_72] a pi*1/36 — premiere cloture
+certifiee EXACTE de cette batterie — et chaine numerique min_dev
+2.548947058e-57 <= 1e-30. G2 (machinerie re-ancreée : bare rung-10
+rejouee a 0,0 contre la feuille V411 0,964413201548 ; portes
+arithmetique 8,79e-19 ; replay de la cinquieme heredee — manque
+COEF de 5,5586e-3, consigne) + contact EVALUE a leur horloge :
+deficit 3,77454e-4 contre REQ_DEF 0,9638787569864106 — 3 ordres
+hors de la porte 1e-9 ; read10 = 2,87e17 vs COEF (relatif
+1,38e17) — candidate pass False. Le cinquieme et pi/36 sont DEUX
+lectures distinctes : le deficit certifie V392 ne se transfere pas
+a la famille plane. G3/G4 : band absente -> NOT-EVALUES (booke) ;
+le moteur de band se self-teste (SU(2) synthetique aux valeurs
+analytiques). Audit datum : les six decimales bookees dans AUCUNE
+constante, AUCUN texte brut — CLEAN ; l'horloge pi/36 est choisie
+par la logique interne de la grammaire (fermeture exacte de la
+famille 4-plans x mults {1,2,3} : 36g = pi), PAS reglee vers la
+porte — le cinquieme 0,2 est interdit au texte meme. Chance par
+porte : G1 5,86e-9, G2 2e-9/2e-4, G3 5e-4, G4 3,18e-9, tous
+<= 1e-1 bookes.
+Verdict CANDIDAT-G2-MANQUE — exactement l'attente CONSIGNEE AVANT
+le re-run dans submission_provenance.md — pass True, 11 lignes OK
+(10 checks + VERDICT), 95,4 s. Papier NON touche ; tribunal V441
+NON declenche (pas de HIT : G2 manque). Le missing_input de V394
+tient : la voie des cinq portes est ouverte a toute presentation
+future (band + lecture aux portes) ; la batterie, elle, est
+montree — gelee, auto-hachee, incapable de s'adapter au contenu,
+avec certificat EXACT et portiques numeriques operationnels.
+Le corpus est a 351 experiences (348 publication), 347 PASS
++ 4 rouges.
