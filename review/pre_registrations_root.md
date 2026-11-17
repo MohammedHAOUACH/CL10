@@ -7497,3 +7497,30 @@ re-run livre 12 lignes (11 chk + VERDICT). Jugement, gardes,
 nombres du scan : INCHANGES. run-I (artefact avec n_degrade
 -635 560 et 11 lignes) conserve dans l'histoire git ; run-II
 remplace l'artefact officiel.
+
+ADDENDA V443 (2026-11-17, consomme AVANT le run officiel - exerce
+sur le smoke DEV a 6 horloges ; scan, jugements et verdicts
+INCHANGES) : trois defauts cote GARDE corriges avant run. (i) Le
+smoke DEV montre que le ladder BARE (machinerie V209/V411, sans
+contacts) DIVERGE a pi*1/4 (def10 ~3,4e3, read10 ~1,18e35) : la
+lecture certifiee ~2,7095 de V436 n'est PAS la lecture bare rung-10
+de pi/4 mais 3 x (deficit_certified_leaf)^10 (feuille V394, ladder
+deux-contacts certifie de V392). La garde T0-ancre-pi4 devient
+garde D'ARTEFACT : reproduire le ratio consigne de V436 (1 + rel) a
+<= 1e-4 depuis les feuilles V394 et verifier que 3 x (feuille
+certifiee)^10 tombe dans l'etalee consignee ; la DIVERGENCE de la
+lecture bare a pi/4 est CONSIGNEE (les deux machineries sont
+distinctes - la tension des 30 % est entre lecture certifiee et
+cinquieme, pas dans le ladder bare). Le scan bare de pi/4 reste a
+son tour, la divergence est une DONNEE. (ii) L'ancre bookee
+ratio(0.2) == 1 a 1e-15 est inatteignable sur les feuilles float64
+des artefacts : le produit 3*def10^10 amplifie d'un facteur ~22
+l'arrondi de coef_at_fifth_leaf (ecart vrai 7,6e-14 sur le ratio,
+1,59e-13 sur read10 - meme nature que l'erreur des 12 checks de
+V439) ; tolerance CONSIGNEE 1e-12 sur le ratio comme sur la
+feuille. (iii) datum-audit : les decimales bannies sont utilisees
+en version chaine NATIVE de l'artefact (pas de round-trip
+float->str, qui fabriquait « 2.71 » et entrait en collision avec un
+nombre du commentaire) et la docstring est purgee de tout nombre
+booke. Cote smoke : 6 horloges lues en 37 s (~6 s/horloge), le scan
+complet des ~45-90 horloges reste tres sous le budget consigne.
