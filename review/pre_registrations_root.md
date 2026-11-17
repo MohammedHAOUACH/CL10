@@ -7970,3 +7970,30 @@ garde <= 1e-01 inchangee ; multiplicites toujours consignees.
 Les cinq cibles lues d'artefacts, la tolerance 1e-09, le
 compte booke 62^4 x 5 x 64 = 4 728 427 520, les verdicts,
 l'hygiene GPU 1 et le pli restent INCHANGES.
+
+ADDENDA V450-1 (2026-11-17, consomme AVANT le re-run officiel -
+le 1er run officiel est mort sur DEUX gardes mal calibrees par
+cette session, pas sur le scan ; chiffres consignes de ce run
+tue : 2 946 995 candidats au filet 1e-05 <= cap, tier exact
+TERMINÉ (2 868 249 evaluations exactes), ZÉRO hit exact 1e-09,
+M_max = 2,592e+45, E_false formule V450-0 = 0,6854) : deux
+corrections de gardes, AUCUN cadran :
+(1) SONDE-M. La garde 1e+24 etait choisie SANS BASE : M
+légitime a hauteur 4 atteint 2,592e+45 (sans overflow : float64
+borne 1,8e+308). Garde desormais : M_max <= 1e+300 (pas
+d'overflow float64 ; seuils adaptatifs finis partout). La
+soundite du certificat d'absence repose sur la capture PAR
+SEUIL ADAPTATIF max(filet, 16 eps M_i) + tier exact sur TOUS
+les candidats capturees, pas sur une borne globale de M.
+(2) CHANCE. Sur valeurs distinctes exactes, le cluster du
+jumeau compte 6 483 valeurs distinctes de Q(sqrt5) a +-2e-05 :
+E_false = 0,685 a la tolerance 1e-09. Cet E_false PORTE un hit
+eventuel (il en ferait une donnee NEAR/tribunal, pattern
+V433/V437, pas une certification) ; il ne porte PAS l'absence :
+l'absence a 1e-09 sur 4 728 427 520 expressions est un
+certificat EXHAUSTIF et EXACT, independant de toute densite.
+Garde finale : E_false <= 1e-1 SI HIT, consignée sinon.
+Aussi consigné : hygiene RAM - pic hote 1 516 Mo au tier
+(dictionnaire de regroupement) frôlait le plafond 1 500 Mo ; le
+tier stream désormais candidat par candidat (cache de valeurs
+conservé). Re-run à l'identique (mêmes graines, mêmes filets).

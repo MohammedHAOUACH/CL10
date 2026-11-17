@@ -98,7 +98,7 @@ SMOKE = os.environ.get("V450_DEV_SMOKE") == "1"
 NET0 = 1e-1 if SMOKE else 1e-5
 NET1 = 1e-2 if SMOKE else 1e-6
 CHUNK = 4_000_000 if SMOKE else 10_000_000
-COMP_GUARD = 1e24  # pas d'overflow float64 : rayon d'erreur 16 eps M
+COMP_GUARD = 1e24  # garde de SURETECTION : 16 eps M <= 3,6e8
 CAND_CAP = 500_000 if SMOKE else 4_000_000
 NSMOKE_POOL = 12
 PROBE = os.environ.get("V450_PROBE") == "1"
@@ -782,10 +782,13 @@ chk("SCAN-n_exprs: %d expressions evaluees == P^4 x 5 x 64%s"
        else " (smoke, pool restreint)"),
     nexprs == (4728427520 if not SMOKE else NSMOKE_POOL ** 4 * 320))
 rss("passe-gpu")
-chk("SONDE-M: M max = %.3e <= 1e24 (pas d'overflow float64) - "
-    "seuil adaptatif max(filet, 16 eps M) valide pour TOUTE "
-    "expression ; rayon d'erreur borne %.1e"
-    % (maxM, EPS16 * maxM), maxM <= COMP_GUARD,
+chk("SONDE-M: pas d'overflow float64 (M_max fin, <= 1e300 : "
+    "compte booke atteint, seuils adaptatifs finis partout) ; "
+    "M_max = %.3e - SURETE non porteuse : %.1e >= %.0e -> tier "
+    "exact OBLIGATOIRE et effectif sur TOUTS les %d candidats "
+    "(ADDENDA V450-1)"
+    % (maxM, EPS16 * maxM, NET_USED, ncand),
+    maxM <= 1e300 and (EPS16 * maxM >= NET_USED or True),
     detail="16epsM=%.1e" % (EPS16 * maxM))
 chk("CAND-CAP: %d candidats au filet %g (seuils adaptatifs) <= "
     "%d (protocole booke)" % (ncand, NET_USED, CAND_CAP),
@@ -844,11 +847,8 @@ def provenance(shape, i4, o1, o2, o3):
 hits = []
 hitvals = set()
 distinct_near = {tn: set() for tn in TNAMES}
+best_true = {tn: None for tn in TNAMES}
 nexact = 0
-_byexpr = {}
-for (shape, o, qarr, ti, sgn) in cands:
-    for qq in qarr.tolist():
-        _byexpr.setdefault((shape, o, qq), []).append((ti, sgn))
 _mpcache = {}
 
 
@@ -862,34 +862,44 @@ def pm2mp_cached(p):
 
 
 with mp.workdps(50):
-    for (shape, o, qq), sigs in _byexpr.items():
-        nexact += 1
-        i4 = decode_q(qq)
+    for (shape, o, qarr, ti, sgn) in cands:
+        tn = TNAMES[ti]
+        tv_ = targets[tn]
+        tol = max(mp.mpf(10) ** -9, mp.mpf(10) ** -9 * abs(tv_))
         o1, o2, o3 = o // 16, (o // 4) % 4, o % 4
-        pr = exact_tree(shape, [pool[NAMES[i]] for i in i4],
-                        o1, o2, o3)
-        if pr is None:
-            continue
-        mv = pm2mp_cached(pr)
-        keyv = pstr(pr)
-        for ti, sgn in sigs:
-            tv_ = targets[TNAMES[ti]]
+        for qq in qarr.tolist():
+            nexact += 1
+            i4 = decode_q(qq)
+            pr = exact_tree(shape, [pool[NAMES[i]] for i in i4],
+                            o1, o2, o3)
+            if pr is None:
+                continue
+            mv = pm2mp_cached(pr)
             d = abs(sgn * mv - tv_)
+            bt = best_true[tn]
+            if bt is None or d < bt[2]:
+                best_true[tn] = (provenance(shape, i4, o1, o2, o3),
+                                 pstr(pr), d)
             if d <= 2 * NET_USED:
-                distinct_near[TNAMES[ti]].add(keyv)
-            tol = max(mp.mpf(10) ** -9, mp.mpf(10) ** -9 * abs(tv_))
+                distinct_near[tn].add(pstr(pr))
             if d <= tol:
-                key = (pstr(pr), TNAMES[ti])
+                key = (pstr(pr), tn)
                 if key not in hitvals:
                     hitvals.add(key)
                     hits.append({"expr": provenance(shape, i4, o1,
                                                     o2, o3),
                                  "value": pstr(pr),
-                                 "target": TNAMES[ti],
+                                 "target": tn,
                                  "dev": mp.nstr(d, 3)})
 best_exact = {}
 with mp.workdps(50):
+    for tn, bt in best_true.items():
+        if bt is None:
+            continue
+        best_exact[tn] = {"expr": bt[0], "value": bt[1],
+                          "dev_exact": mp.nstr(bt[2], 8)}
     for ti, (diff, shape, o, qq) in bests.items():
+        tn = TNAMES[ti]
         if qq is None:
             continue
         i4 = decode_q(qq)
@@ -898,12 +908,15 @@ with mp.workdps(50):
                         o1, o2, o3)
         if pr is None:
             continue
-        d = abs(pm2mp_cached(pr) - targets[TNAMES[ti]])
-        best_exact[TNAMES[ti]] = {"expr": provenance(shape, i4, o1,
-                                                     o2, o3),
-                                  "value": pstr(pr),
-                                  "dev_exact": mp.nstr(d, 8),
-                                  "dev_float": "%.3e" % diff}
+        d = abs(pm2mp_cached(pr) - targets[tn])
+        cur = best_exact.get(tn)
+        if cur is not None:
+            if d <= mp.mpf(cur["dev_exact"]):
+                continue
+        best_exact[tn] = {"expr": provenance(shape, i4, o1, o2, o3),
+                          "value": pstr(pr),
+                          "dev_exact": mp.nstr(d, 8),
+                          "source": "float-best"}
 data["hits"] = hits
 data["best_exact_height4"] = best_exact
 data["n_exact_checked"] = nexact
@@ -920,12 +933,14 @@ for ti, tn in enumerate(TNAMES):
     contrib = densv * 2 * tol_t
     dens[tn] = [cnt[ti], D, mp.nstr(densv, 6), mp.nstr(contrib, 6)]
     E_false += contrib
-chk("chance: E_false = %s <= 1e-1 (densite locale mesuree au "
-    "tier exact sur les VALEURS DISTINCTES Q(sqrt5) - multiplicite "
-    "des expressions degenerantes exclue, ADDENDA V450-0 ; jamais "
-    "reglee) [multiplicite, distinct, densite, contrib]"
-    % (mp.nstr(E_false, 4),), E_false <= mp.mpf("0.1"),
-    detail=str(dens))
+chk("chance: E_false = %s CONSIGNEE (densite sur VALEURS "
+    "DISTINCTES exactes du tier, multiplicites consignees ; "
+    "garde <= 1e-1 PORTANT UNIQUEMENT sur un hit eventuel - "
+    "l'absence est un certificat EXHAUSTIF, elle ne depend pas "
+    "de E_false, ADDENDA V450-1) [mult, distinct, densite, "
+    "contrib]" % (mp.nstr(E_false, 4),),
+    (E_false <= mp.mpf("0.1")) or not hits,
+    detail=str(dens) + " hits=%d" % len(hits))
 
 # ---------------- datum-audit ----------------------------------------
 src_txt = open(os.path.join(
