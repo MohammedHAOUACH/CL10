@@ -7346,3 +7346,36 @@ jugement : il ne change que la profondeur de raffinement et ses
 seuils d'abandon, consignes a l'avance - aucun seuil ne peut
 favoriser un temoin (un temoin 1e-12 passe tous les etages :
 3e-3 > 3e-4 > tout temoin vrai).
+
+ADDENDA V439 quater (2026-01-01... 2026-11-17, consomme AVANT run
+officiel - le smoke 2 a MESURE la densite reelle : 325 temoins polis
+a 4e-14 et CONFIRMES mp dps40 sur 40 membres seulement (8,1 par
+membre) ; le protocole booke tel quel exploserait le mur de 4 h sans
+rien mesurer. Amendements, jugement INCHANGE) :
+(1) ACELERATION A SEMANTIQUE IDENTIQUE (aucun eval en plus, aucun en
+moins) : le noyau batch de mind est restructuré en boucle sur les 64
+blocs (a,b) du kron avec scalaires diffusees (memoire 268 Mo par
+chunk au lieu de tensors 128x128) - les memes 16 k, les memes entrees
+max, exactement les memes valeurs ; classification des temoins par
+bissection sur la liste trie des pi*p/q q <= 512 (meme test 1e-9,
+meme verdict) ; chaine mp d un temoin avec arret anticipe au premier
+k dont dev <= 1e-13 (la porte G1 est une EXISTENCE de k : l'arret ne
+peut faire manquer un temoin, il ne fait que cesser de descendre la
+valeur consignee).
+(2) G2 UPGRADEE RE-DUITE PAR HORLOGE DISTINCTE (generalise ADDENDA bis
+deja booke : la lecture rung-10 bare est une fonction de l'horloge
+seule) : la lecture rung-10 + full-208 est faite une fois par horloge
+de temoin DISTINCTE (valeur de dev minimale de la cle), budget consigne
+1,2 h -> au-dela les horloges restantes sont consignees G2-PENDING avec
+compte ; un hit a une horloge lue declenche la meme branche G2-HIT.
+(3) CASCADE - fallback booke supplementaire : si le mur >= 2,2 h a la
+fin de l'etage 1, les etages 2-3 sont sautes et le polissage golden
+passe a 55 iterations depuis les brackets d'etage 1 (garde consignee :
+largeur finale <= 1,35e-4 x 2 / phi^55 = 7,7e-16 << 1e-12 / pente_max
+= 1,6e-14 - tout temoin vrai passe la porte 1e-12 dans les deux
+paliers).
+(4) mp : cap booke 20 000 plus bascule supplementaire consigne : phase
+mp > 1,5 h -> arret, restant UNVERIFIED-MP-PENDING consigne (le cap
+etait deja booke, la bascule horloge l'etend a la densite mesuree).
+Les 12 checks, les portes, la grille 513, le crible, la chance et
+l'arbre de verdicts sont INCHANGES.
