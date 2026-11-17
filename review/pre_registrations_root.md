@@ -7294,3 +7294,55 @@ reduisent a DEUX lectures ; un hit aux portes a une horloge
 importee declenche la meme branche G2-HIT (tribunal AVANT claim)
 qu'un temoin du scan. 12 checks inchanges (le bloc importe est
 consigne dans C-G2) ; jugement INCHANGE sinon.
+
+ADDENDA V440 bis (2026-11-17, consomme AVANT implementation de la
+batterie - gel du protocole de mesure des PORTES CANDIDAT, la
+presentation n'existe pas encore) : G3/G4 ne peuvent pas etre lus
+d'artefats pour un candidat qui n'a pas d'artefat. La batterie
+mesure donc les deux portes SUR LE BLOC DE BANDE FOURNI PAR LA
+PRESENTATION elle-meme : "band" = {terms: [{path: [i,j,k] entiers,
+matrix: entries exactes Fraction/reelles], node: [kx,ky,kz] par
+default Gamma, spin2_declare : nom du canal}. Module du candidat
+T(k) = somme_path e^{i k.path} M_path (semantique exacte du module
+certifie, generalisee). Mesures RECOPIEES de V192 cone_at (le seul
+precedent operatoire du corpus pour les deux portes) : node_reel =
+le node declare si gap(node) < 1e-8, sinon recherche sur une grille
+[0,1/2]^3 pas 1/32 (27k nodes, consigne) ; espace gapless fenetre
+1e-12, QR, rang 1e-8 ; tangentes S_a = i Q^dag T^dag dT/dk_a Q
+(difference centrale DQ=1e-5) ; rho_comm = max norm[[S_a,S_b]] /
+(moyenne des ||S_a||^2) ; vitesse v = max des valeurs propres de
+ somme d_a S_a sur 13 directions (DIRS de V192) ; vitesse direction
+ centrale du canal declare v2 = |lambda| max sur les 6 axes
+ signés (difference centrale, k0 = 1e-4 depuis le node) ;
+ GATE G3 : |v2 - 1| <= 5e-4 ; GATE G4 : gap < 1e-8 ET rho_comm >
+ 0,5 ET anisotropie < 0,1 (semantiques mot pour mot de V394, mesures
+ de V192). Si "band" absent : G3 = G4 = NOT-EVALUE (le bloc est la
+ moitie de l'invention ; c'est une donnee d'entree, pas une excuse).
+ Empreinte GELEE : la batterie est ecrite et COMMITEE AVANT toute
+ soumission ; au run, son sha256 est consigne et doit egaler celui
+ du commit de gel ; le JSON de la presentation est hashe sans etre
+ interprete avant ce run. Chance bookee par porte INCHANGE.
+
+ADDENDA V439 ter (2026-11-17, consomme AVANT run officiel - le smoke
+a mesure le risque de budget : classe 21,4x plus grande que V438, le
+protocole de raffinements booke 2x513 couterait ~22 h si la classe
+ordonnee degenere peu vers l'identity ; le budget DUR de 4 h impose
+par l'auteur est la contrainte maftresse) : le raffinage est
+remplace par une CASCADE A ABANDON ANTICIPE, consignee ici avant
+toute mesure officielle : etage 1 x65 sur chaque bracket, abandon si
+min > 3e-3 (garde : min de sous-grille pour une vraie racine <=
+pente x demi-pas ~ 1e-3, la pente max de grille est consignee avec
+la marge) ; etage 2 x65 local, abandon si min > 3e-4 ; etage 3 x129
+local ; puis polissage golden sur les survivants SEULS. Cout consigne :
+66 + survivants x (66 + 129 + 62), soit ~66 evals/bracket au pis
+contre 1026 bookees. La porte TEMOIN 1e-12, la porte de bracket 0,2,
+la grille 513 pilotis et les 12 checks sont INCHANGES. Coupe
+d'horloge bookee : si le mur >= 3,6 h a la fin de la cascade, les
+brackets non polis sont consignés UNREFINED-PENDING avec leur compte
+et la couverture incomplete est declaree dans le JSON et le verdict
+(le verdict s'applique a la portion complete, consigne explicite).
+Le cap mp booke 20 000 temoins reste. L'amendement NE TOUCHE PAS le
+jugement : il ne change que la profondeur de raffinement et ses
+seuils d'abandon, consignes a l'avance - aucun seuil ne peut
+favoriser un temoin (un temoin 1e-12 passe tous les etages :
+3e-3 > 3e-4 > tout temoin vrai).
