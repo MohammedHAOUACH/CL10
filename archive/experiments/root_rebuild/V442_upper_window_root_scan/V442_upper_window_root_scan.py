@@ -625,8 +625,19 @@ id_order_idx = int(np.where((ORD == np.arange(6)).all(1))[0][0])
 _idx1 = np.where((MC == 1).all(1))[0]
 ones_r = int(_idx1[0]) if len(_idx1) else 0
 ident_mid = id_order_idx * N_RAY + ones_r
-pi4_row = CEN_LABELS.index("pi*1/4")
-pi4_in_census = bool(CEN_CLOSE[pi4_row, ident_mid])
+try:
+    pi4_row = CEN_LABELS.index("pi*1/4")
+    pi4_in_census = bool(CEN_CLOSE[pi4_row, ident_mid])
+    pi4_src = "census pass at the clock"
+except ValueError:
+    # ADDENDA V442 (quinq bis): pi*1/4 falls OUTSIDE the booked
+    # window - the re-find becomes an out-of-window direct
+    # machinery test at the clock for the identity member (same
+    # semantics as the 0.2 leaf calibration; judgment untouched)
+    pi4_dev = float(mind_batch_ord(np.array([ident_mid]),
+                                   np.array([math.pi / 4]))[0])
+    pi4_in_census = pi4_dev <= 1e-9
+    pi4_src = "direct out-of-window calibration (ADDENDA quinq bis)"
 
 # ================================================================
 # the booked grid: 513 nodes over NON-ID members only
@@ -1046,6 +1057,7 @@ fifth_dev = float(mind_batch_ord(np.array([ident_mid]),
 fifth_ok = abs(fifth_dev - leaf_fifth) <= 1e-12
 data["calibration_in_scan"] = {
     "pi/4 witness for identity member (identity ordering)": pi4_in_census,
+    "pi4_source": pi4_src,
     "fifth_direct_min_dev": fifth_dev, "fifth_leaf_V333": leaf_fifth,
     "fifth_zone_agrees": fifth_ok}
 
@@ -1107,9 +1119,11 @@ data["scan"] = {
                      "clock list are complete"}
 chk("B-scan: coverage gap %s == 1.5/512 exactly, kmax = V333.K_MAX = %d, "
     "stage replica <= 1e-15, dial identity == V333.build <= 1e-13 "
-    "(max %.1e), census re-find pi/4 for the identity member, fifth at "
+    "(max %.1e), census re-find pi*1/4 for the identity member (ADDENDA "
+    "quinq bis: %s), fifth at "
     "0.2 reproduces the V333 leaf (%.10f vs %.10f)"
-    % ("%.10f" % gap, KMAX, max(eq_rows.values()), fifth_dev, leaf_fifth),
+    % ("%.10f" % gap, KMAX, max(eq_rows.values()), pi4_src,
+       fifth_dev, leaf_fifth),
     okBscan)
 
 okBmp = (len(mpres) == len(WIT_B)
