@@ -3937,5 +3937,27 @@ CUDA), GPU 1 rendu a 23 MiB apres run. 72,6 s, 10 lignes OK,
 GPU 1 + CPU. Tribunal reserve (pattern V433/V437) NON declenche -
 bande QUASI vide.
 Papier NON touche.**
+**Amendement V448-1 (2026-11-17, ordre auteur « je ne veux pas
+chercher pour chercher, je veux corriger ma theorie ») : premier
+toucher du papier lie a V448 - final_publication 7.2/7.3 amendes
+avec les donnees du run officiel : maximality rigide (purete
+paire-flux 1/45 en TOUT point de la sphere du noyau, aucune
+superposition ne lui echappe), ZÉRO etat factorisable dans le
+noyau sur les deux coupures (min 1/45 et 1/32, rapports de
+Schmidt 1,000), NPT -3,75e-02 entre les deux bouts de matiere
+(l'intrication n'habite pas seulement matiere-flux : les deux
+champs de matiere sont non-separables via la liaison), et seule
+liberte du noyau = rang cote matiere (32 <-> 16) - le spectre
+matiere-flux n'a aucun cadran ; 7.3 : « au contact l'intrication
+n'a pas besoin d'etre generee : l'algebre certifiee interdit deja
+les etats produits ; la porte de liaison propage ce que le
+contact impose ». L'entree V448 ci-dessus reste vraie a son pli
+(« papier NON touche » = etat au moment du scan) ; consignation
+ici, pas par reecriture de l'entree. number_audit rejoue : 857
+jetons, 841 artefact-backed + 12 bib + 5 derived, insertions
+toutes backedees ; UN jeton inexplique PREEXISTANT a HEAD,
+etranger a l'amendement (L1224 : « 5,55e-03 » de la feuille du
+cinquieme 2,088 vs coefficient observe - absent des artefacts
+V436 rel/rel_vs_pin, a resoudre a la prochaine porte).**
 Le corpus est a 358 experiences (355 publication), 354 PASS
 + 4 rouges.
