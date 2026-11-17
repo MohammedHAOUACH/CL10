@@ -336,6 +336,9 @@ U6P = [np.linalg.matrix_power(U6, k) for k in range(KMAX + 1)]
 U6Pg = [XP.asarray(u) for u in U6P]
 I128g = XP.asarray(I128R)
 I8g = XP.asarray(I8c)
+I16g = XP.asarray(np.eye(16, dtype=complex))
+OFFMg = XP.asarray(np.where(np.eye(8, dtype=bool), 0.0, 1.0))
+CMAXK = [float(np.abs(u).max()) for u in U6P]
 E1Lg = [XP.asarray(E) for E in E1L]
 E2Lg = [XP.asarray(E) for E in E2L]
 MIDXg = XP.asarray(MIDX)
@@ -394,10 +397,23 @@ def mind_batch_ord(mids, gs, kcap=None):
         for k in range(1, KMAX + 1):
             Pk = XP.matmul(Pk, P)
             Uk = U6Pg[k]
-            T = Pk[:, :, None, :, None] * Uk[None, None, :, None, :]
-            d1 = XP.abs(T - I128g).reshape(nb, -1).max(1)
-            d2 = XP.abs(T + I128g).reshape(nb, -1).max(1)
-            mindb = XP.minimum(XP.minimum(mindb, d1), d2)
+            # quater sexies: M^k = kron(Pk, U6^k) block structure - the
+            # off-diagonal 16x16 blocks are z_ab * Uk entries and NEVER
+            # carry the -+ I, so their entry-max is max|z_ab| x max|Uk|
+            # exactly (real arithmetic identity; ulp-only re-association
+            # ~1e-16 vs V438's full-tensor product form, far under every
+            # gate and checked independently by the dial-identity and
+            # V333-leaf guards which run through THIS kernel). Only the
+            # 8 diagonal blocks need the 16x16 scan against -+ I: 8x
+            # fewer big-tensor passes (V438 materialised all 64).
+            off = (XP.abs(Pk) * OFFMg).max(axis=(1, 2)) * CMAXK[k]
+            mxm = off
+            mxp = off
+            for a in range(8):
+                Zu = Pk[:, a, a][:, None, None] * Uk
+                mxm = XP.maximum(mxm, XP.abs(Zu - I16g).reshape(nb, -1).max(1))
+                mxp = XP.maximum(mxp, XP.abs(Zu + I16g).reshape(nb, -1).max(1))
+            mindb = XP.minimum(mindb, XP.minimum(mxm, mxp))
             if kcap is not None and bool(XP.all(mindb <= kcap)):
                 break
         out[bb] = XP.asnumpy(mindb) if USE_GPU else np.asarray(mindb)
@@ -1264,7 +1280,8 @@ for w in g2_wits:
     if key not in byclock or w["dev_f64"] < byclock[key]["dev_f64"]:
         byclock[key] = w
 tG2 = time.time()
-G2_BUDGET = 4320.0
+G2_BUDGET = 300.0 if SMOKE else 4320.0   # smoke variant: exercise the
+# G2-PENDING bookkeeping cheaply; official budget 1,2 h as booked
 clock_rows = {}
 g2_pending_clocks = 0
 _g2_keys = sorted(byclock, key=lambda k: byclock[k]["dev_f64"])
