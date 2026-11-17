@@ -7481,3 +7481,19 @@ TENSION-LUE-PAR-CLOTURE (un ratio DANS l'intervalle : AUCUN
 claim possible — le tribunal V444 est BOOKE dans la foulee, AVANT
 toute mesure ou claim supplementaire, precedent V437 ; papier non
 touche) / MACHINERY-BROKEN. Pli ledger 27e + README.
+
+ADDENDA V439 quinq (2026-11-17, consomme AVANT re-run de mise au
+propre - precedent V438 run-IV) : les trois erratum consignes sont
+CORRIGES dans le script. (i) la garde bookee T0-gpu EMET enfin sa
+ligne : chk("T0-gpu: backend scan == cupy demande et actif
+(CUDA_VISIBLE_DEVICES consigne)", USE_GPU quand CL10_V439_GPU=1
+demande, sinon FAIL) apres data["gpu_backend"] (l. 266) - le smoke
+demande cupy comme l'officiel, donc aucun impact DEV. (ii) la cle
+« n_degrade » (l. 1113) est corrigee : len(mpres) - nG1 (les
+pending ne sont plus soustraites deux fois fois ; valeur officielle
+0). (iii) le compte booke « 12 checks » etait une erreur de
+transcription du booking (11 noms livres) ; avec T0-gpu emise, le
+re-run livre 12 lignes (11 chk + VERDICT). Jugement, gardes,
+nombres du scan : INCHANGES. run-I (artefact avec n_degrade
+-635 560 et 11 lignes) conserve dans l'histoire git ; run-II
+remplace l'artefact officiel.
