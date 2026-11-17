@@ -4009,5 +4009,65 @@ reserve (pattern V433/V437) NON declenche - le verdict CADRE est
 franc (1,11e-02 loin des deux seuils). Coupure matiere1|matiere2
 remise a V450 (exigerait l'embedding exact 22 -> 1024^2).
 Papier NON touche.**
-Le corpus est a 359 experiences (355 publication), 355 PASS
+
+**V450, trente-quatrieme compagnon (booking 2026-11-17, commit
+e789c808 ; ADDENDA V450-0 640122ba consomme AVANT implementation
+- sonde PROBE pool complet consignee : seuils filets fixes par
+les donnees 76 016 632 candidats a 1e-02 / 2 946 995 a 1e-05,
+choix 1e-05 ; ADDENDA V450-1 a39247df ; ADDENDA V450-2
+193713aad4 ; ordre auteur « ok lance la recherche utilise gpu
+1 ») - HAUTEUR-4-VIDEE : la question maitresse O8 (le facteur
+maitre 2,29918173075941548 - « 2.31 ») attaquee a l'habitat
+suivant : apres V420 (hauteur <=3 fermee, 20 805 valeurs
+exactes), les quadruples ordonnes du pool 62 noms rejoues
+VERBATIM, hauteur 4 : 62^4 x 5 formes catalanes x 4^3 arbres
+d'operateurs = 4 728 427 520 expressions (garde de compte booke
+OK), pre-filtre float64 GPU 1 en paires Q(sqrt5) + tier exact
+Fraction/mpmath-50 sur les 2 946 995 candidats captures par
+SEUIL ADAPTATIF max(1e-05, 16 eps M_i) (soundite : tout hit
+exact est capture, M_max legitime 2,592e+45 consigne) : ZERO
+hit exact a 1e-09 sur les cinq cibles OPEN lues d'artefacts
+(coefficient observe V308, target_deficit V414, facteur 2.31,
+mu_req V325, jumeau d'horloge V209 0,199998) - le facteur 2.31
+n'est pas inscriptible dans Q(sqrt5) a 1e-09 pres par aucune
+expression height-4 du pool certifie ; certificat EXHAUSTIF,
+independant de toute densite (ADDENDA V450-1) ;
+chance consignée : E_false = 0,685 a la tolerance 1e-09 - le
+cluster du jumeau compte 6 483 valeurs DISTINCTES de Q(sqrt5)
+a +-2e-05 (densite 3,2e+08/unite) : un hit y serait une donnee
+NEAR/tribunal (pattern V433/V437), JAMAIS une certification -
+la garde chance ne porte que les hits eventuels ;
+table des meilleurs ratages (ADDENDA V450-2 : les runs 1 et 2
+la sous-estimaient - le min-float unique par cible etait remporte
+par des expressions mal conditionnees ; table recontruite par
+revalidation exacte du top-24 float par cible-signe-bloc, 153
+480 dedupes, + min-exact du tier ; garde T0-INCLUSION booksee :
+height-4 <= V420 par cible, attrape le bug lui-meme) : records
+ecroules partout - facteur 2.31 : 4,277e-07 par
+phi2 - (fnorm_3 * (facesum_5 + m10/36^5)) contre 1,126e-03 a
+V420 (x 3,8e-04) mais 428 fois au-dessus du 1e-09 ; insertion :
+4,413e-07 (vs 7,41e-04) ; mu_req : 1,177e-07 (vs 3,351e-04) ;
+coefficient observe : 1,261e-07 (vs 2,125e-03) ; jumeau :
+2,106e-08 (vs 2,0e-06 du 1/5 exact) - la chasse resserre de
+deux a quatre ordres a chaque niveau de hauteur sans jamais
+toucher le 1e-09 ;
+runs intermediaires consignés : #1 tue par deux gardes mal
+calibrees (donnees deja propres : zero hit, tier termine), #2
+table fausse ; #3 officiel propre 16/16 ;
+hygiene : scope systemd 1 500 Mo swap 0 nice 19 BLAS 1 fil,
+hwm 623 Mo apres tier streaming (pic 1 516 Mo du run #1
+consigne), GPU 1 (sonde 126 s + run 125,3 s), CPU a cote ;
+datum-audit 39 codons, zero litterale ; replay V420 vert (20
+805 distincts, 5 meilleurs ratages identiques) ;
+la coupure matiere1|matiere2 remise a V450 par V449 n'est PAS
+traitee ici (pool de V450 = cellule dorée, pas le noyau de
+chaîne) - reste remise. Nom honnete : O8 se resserre - hauteurs
+<=4 fermees (4,7e9 valeurs) ; habitat suivant : hauteur 5
+(62^5 x 14 arbres x 4^4 operateurs ~ 3,3e+12 expressions,
+~700 x le present compte : campagne GPU de plusieurs jours)
+ou la donnee enchevetree
+certifiee (forme V418/V449) ; la fourniture par recherche n'a
+pas encore epuise son habitat.**
+
+Le corpus est a 360 experiences (356 publication), 356 PASS
 + 4 rouges.
