@@ -6,8 +6,8 @@
  "pass": false,
  "data": {
   "freeze": {
-   "battery_sha256_at_run": "92ea7c6782b05f6f855c779a68e0547c4b67feeb3216a7224be20fac500b1298",
-   "battery_sha256_at_gel": "92ea7c6782b05f6f855c779a68e0547c4b67feeb3216a7224be20fac500b1298",
+   "battery_sha256_at_run": "0b240b0c57fc74c734c4de391ad8471f8383b1d0a0bdf5aa5dc376c32658e640",
+   "battery_sha256_at_gel": "0b240b0c57fc74c734c4de391ad8471f8383b1d0a0bdf5aa5dc376c32658e640",
    "note": "the battery was written and committed BEFORE any presentation existed; gel hash pinned in freeze.json at commit time"
   },
   "submission": {

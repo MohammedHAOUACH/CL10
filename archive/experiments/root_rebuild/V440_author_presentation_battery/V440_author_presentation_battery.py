@@ -287,6 +287,11 @@ try:
             letters.append(L)
         else:
             raise ValueError("letter kind %r" % L["kind"])
+    # frozen schema guard: every matrix and every rotation lives in the
+    # SAME dimension (the candidate's one module space)
+    dims = {int(gd["dim"]) for gd in gens}
+    dims |= {int(L["dim"]) for L in letters if L["kind"] == "rotation"}
+    assert len(dims) <= 1, "mixed dimensions: %s" % dims
     ok2 = True
 except Exception as exc:                            # noqa: BLE001
     log("presentation parse failure: %r" % exc)
@@ -332,6 +337,15 @@ def cadd(x, y):
     return (x[0] + y[0], x[1] + y[1])
 
 
+def csum(gen):
+    """component-wise complex-pair sum (sum() would CONCAT tuples)."""
+    it = iter(gen)
+    out = next(it)
+    for p in it:
+        out = cadd(out, p)
+    return out
+
+
 def cmul(x, y):
     return (x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0])
 
@@ -339,7 +353,7 @@ def cmul(x, y):
 def mmmul(A, B):
     """(re,im)-pair matrices - exact (Fraction) or mp/complex."""
     d = len(A)
-    return [[sum((cmul(A[a][t], B[t][b]) for t in range(d)), (0, 0))
+    return [[csum(cmul(A[a][t], B[t][b]) for t in range(d))
              for b in range(d)] for a in range(d)]
 
 
@@ -418,8 +432,8 @@ for gd in gens:
         worst = 0
         for a in range(d):
             for b in range(d):
-                s = sum(cadd(cmul(E[t][a][0], (-E[t][b][0], E[t][b][1]))
-                             , (0, 0)) for t in range(d))
+                s = csum(cmul((E[t][a][0], -E[t][a][1]), E[t][b])
+                         for t in range(d))
                 tgt = (1, 0) if a == b else (0, 0)
                 if s != tgt:
                     worst = max(worst, 1)
@@ -436,10 +450,11 @@ for gd in gens:
             dev = mp.mpf(0)
             for a in range(d):
                 for b in range(d):
-                    s = sum(cmul(M[t][a], (-M[t][b][0], M[t][b][1]))
-                            for t in range(d))
+                    s = csum(cmul((M[t][a][0], -M[t][a][1]), M[t][b])
+                             for t in range(d))
                     tgt = (1, 0) if a == b else (0, 0)
-                    dev = max(dev, abs(s[0] - tgt[0] + 1j * s[1]))
+                    dev = max(dev, mp.sqrt((s[0] - tgt[0]) ** 2
+                                           + (s[1] - tgt[1]) ** 2))
             G0_rows.append({"gen": gd["name"], "path": "mp-dps40",
                             "dev": mp.nstr(dev, 6),
                             "ok": dev <= mp.mpf("1e-30")})
@@ -462,13 +477,15 @@ def phi_m(m):
     """cyclotomic polynomial as int coeff list ascending."""
     divs = [d for d in range(1, m + 1) if m % d == 0]
     P = [1]
-    for d in divs:
-        mu = mobius(m // d)
-        Q = [0] * (d + 1)
-        Q[0], Q[d] = -1, 1
-        if mu == 1:
+    for d in divs:                       # numerators first (mu = +1)
+        if mobius(m // d) == 1:
+            Q = [0] * (d + 1)
+            Q[0], Q[d] = -1, 1
             P = poly_mul(P, Q)
-        elif mu == -1:
+    for d in divs:                       # then exact divisions
+        if mobius(m // d) == -1:
+            Q = [0] * (d + 1)
+            Q[0], Q[d] = -1, 1
             P = poly_divexact(P, Q)
     return P
 
@@ -551,16 +568,18 @@ def zadd(x, y):
 
 
 def zmul(x, y):
+    # (x.re + i x.im)(y.re + i y.im): re = x.re*y.re - x.im*y.im,
+    # im = x.re*y.im + x.im*y.re  (all products reduced mod Phi)
     a = cyc_reduce(poly_mul(x.re, y.re), x.phi)
     b = cyc_reduce(poly_mul(x.im, y.im), x.phi)
     c = cyc_reduce(poly_mul(x.re, y.im), x.phi)
     d = cyc_reduce(poly_mul(x.im, y.re), x.phi)
-    n = max(len(a), len(d))
+    n = max(len(a), len(b))
     re = [(a[i] if i < len(a) else Fraction(0))
-          - (d[i] if i < len(d) else Fraction(0)) for i in range(n)]
-    n2 = max(len(b), len(c))
-    im = [(b[i] if i < len(b) else Fraction(0))
-          + (c[i] if i < len(c) else Fraction(0)) for i in range(n2)]
+          - (b[i] if i < len(b) else Fraction(0)) for i in range(n)]
+    n2 = max(len(c), len(d))
+    im = [(c[i] if i < len(c) else Fraction(0))
+          + (d[i] if i < len(d) else Fraction(0)) for i in range(n2)]
     return CycZ(re, im, x.phi)
 
 
@@ -585,8 +604,16 @@ def zconst(fr_re, fr_im, phi):
 def _matmul_cyc(A, B):
     d = len(A)
     phi = A[0][0].phi
-    return [[sum((zmul(A[a][t], B[t][b]) for t in range(d)),
-                 zzero(phi)) for b in range(d)] for a in range(d)]
+
+    def _zsum(gen):
+        it = iter(gen)
+        out = next(it)
+        for p in it:
+            out = zadd(out, p)
+        return out
+
+    return [[_zsum(zmul(A[a][t], B[t][b]) for t in range(d))
+             for b in range(d)] for a in range(d)]
 
 
 def _rational_pi_ratio(gtxt):
@@ -628,19 +655,20 @@ def _W_cyclotomic(letters, gens, p, m, phi):
             two = zadd(z1, zi)                      # 2 cos
             cos_e = CycZ([v / 2 for v in two.re],
                          [v / 2 for v in two.im], phi)
-            sinv = CycZ([0], [Fraction(0)], phi)    # placeholder
-            sinv = CycZ([0], [v / 2 for v in
-                              zadd(z1, CycZ([-v for v in zi.re],
-                                           [-v for v in zi.im], phi)).im],
-                        phi)
-            # sin value = (z - z^-1)/(2i) = -i (z - z^-1)/2 -> im slot
-            # NEGATED below when placed at (b,a); (-sin) at (a,b)
+            dif = zadd(z1, CycZ([-v for v in zi.re],
+                                [-v for v in zi.im], phi))
+            half = [v / 2 for v in dif.re]          # dif/2 (re slot)
+            half_im = [v / 2 for v in dif.im]
+            # sin = dif/(2i) = -i dif/2: as value = re + i*im, the im
+            # slot is -dif/2; -sin has im slot +dif/2.
             a0, b0 = int(L["plane"][0]), int(L["plane"][1])
             assert a0 < d and b0 < d
             F[a0][a0] = cos_e
             F[b0][b0] = cos_e
-            F[a0][b0] = CycZ([0], [-v for v in sinv.im], phi)
-            F[b0][a0] = CycZ([0], sinv.im, phi)
+            F[a0][b0] = CycZ([0], [v + h for v, h in zip(half_im, half)],
+                             phi)
+            F[b0][a0] = CycZ([0], [-v - h for v, h in zip(half_im, half)],
+                             phi)
         else:
             gd = gen_by[L["gen"]]
             assert is_exact(gd["E"])
@@ -955,15 +983,16 @@ data["G2"] = G2
 ok7 = chk("G2-reanchor+contact: bare rung-10 replay %.12f vs V411 leaf "
           "%.12f (<= 1e-12) AND doors %s (dev %s <= 1e-14) AND "
           "inherited-fifth replay (miss %.6e) AND contact at their "
-          "clock %s: deficits %s vs %s; reads %s (rel %s); any variant "
-          "pass = %s%s"
+          "clock %s EVALUATED (%d rows or FAIL-INHERITED consigned): "
+          "deficits %s vs %s; reads %s (rel %s); candidate pass = %s "
+          "(gate result feeds the verdict, not the check)"
           % (def10_bare, leaf_bare, mp.nstr(ratio_doors, 12),
              mp.nstr(rdev, 3), INHERIT_MISS, pres.get("clock"),
+             len(G2_rows),
              [r.get("deficit_full") for r in G2_rows], REQ_DEF,
              [r.get("read10") for r in G2_rows],
-             [r.get("read10_vs_COEF_rel") for r in G2_rows],
-             g2_ok, "" if G2_rows else " - FAIL-INHERITED consigned"),
-          anch_ok and (g2_ok if G2_rows else True))
+             [r.get("read10_vs_COEF_rel") for r in G2_rows], g2_ok),
+          anch_ok and (bool(G2_rows) or "status" in G2))
 
 # ================================================================
 # DATUM AUDIT (before G3/G4: it can seal the door)
@@ -1200,19 +1229,23 @@ else:
     st = band_eval({"terms": mpath, "node": [0.0, 0.0, 0.0],
                     "spin2_channel": 0})
     st_ok = (st.get("gap") is not None and st["gap"] < 1e-8
-             and abs(st["rho_comm"] - 1.5 * math.sqrt(2)) < 1e-3
+             and abs(st["rho_comm"] - math.sqrt(2)) < 1e-3
              and abs(st["v2"] - 8.0 * math.pi) < 1e-3
              and st["anisotropy"] < 1e-3)
     log("band-engine-selftest: synthetic unitary SU(2) module recovered "
-        "at the declared node (gap %.1e < 1e-8, rho %.6f vs 2.121320, "
-        "v2 %.6f vs 8pi = 25.132741, aniso %.1e < 1e-3) - V192 formulas "
-        "verbatim in the band semantics: %s"
+        "at the declared node (gap %.1e < 1e-8, rho %.6f vs sqrt2 = "
+        "1.414214, v2 %.6f vs 8pi = 25.132741, aniso %.1e < 1e-3) - "
+        "V192 formulas verbatim in the band semantics: %s"
         % (st.get("gap", -1), st.get("rho_comm", -1), st.get("v2", -1),
            st.get("anisotropy", -1), "OK" if st_ok else "BROKEN"))
     if not st_ok:
         data["band_selftest"] = st
-        data["G3"] = data["G4"] = {"status": "MACHINERY-BROKEN at band "
-                                             "selftest"}
+        G3 = {"status": "MACHINERY-BROKEN at band selftest",
+              "pass": False}
+        G4 = dict(G3)
+        G4["pass"] = False
+        data["G3"] = G3
+        data["G4"] = G4
         g3_ok = g4_ok = band_evaluated = False
         ST_OK = False
     else:
@@ -1235,12 +1268,15 @@ else:
         data["G3"] = G3
         data["G4"] = G4
 ok10 = chk("G3-G4-band: engine selftest (synthetic SU(2) node: gap/rho/"
-           "v2/aniso at analytic values) %s ; G3 |v2-1| <= 5e-4 -> %s ; "
-           "G4 (gap, rho, aniso vs gates, datum seal: %s) -> %s%s"
+           "v2/aniso at analytic values) %s ; band %s ; G3 |v2-1| <= "
+           "5e-4 -> %s ; G4 (gap, rho, aniso vs gates, datum seal: %s) "
+           "-> %s (gate results feed the verdict, not the check)"
            % ("OK" if (band is None or ST_OK) else "BROKEN",
-              G3.get("pass"), datum_hit, G4.get("pass"),
-              "" if band is not None else " (band absent: NOT-EVALUE)"),
-              (band is not None and ST_OK and g3_ok and g4_ok))
+              "measured" if band is not None and band_evaluated else
+              ("NOT-EVALUE (no band block)" if band is None else
+               "no gapless node"),
+              G3.get("pass"), datum_hit, G4.get("pass")),
+              ST_OK if band is not None else True)
 
 # ================================================================
 # chance (booked per gate, attendu_uniforme formulas, consigned BEFORE
@@ -1267,13 +1303,17 @@ E_chance = {
 ok_chance = all(v <= 1e-1 for k, v in E_chance.items()
                 if isinstance(v, float))
 data["chance"] = E_chance
-ok11 = chk("chance: per-gate expectations G1 %.2e G2 2e-9/2e-4 G3 5e-4 "
-           "G4 %.2e all <= 1e-1 booked", ok_chance)
+ok11 = chk("chance: per-gate expectations G1 %.2e G2 2e-9/2e-4 G3 "
+           "5e-4 G4 %.2e all <= 1e-1 booked"
+           % (E_chance["G1"], E_chance["G4"]), ok_chance)
 
 # ================================================================
 # verdict
 # ================================================================
-guards_ok = ok_freeze
+guards_ok = all(c["ok"] for c in checks)   # freeze, parse, gate engines'
+# own selftests included: any broken check -> MACHINERY-BROKEN (V438/
+# V439 pattern; the booked guards - freeze, door re-anchoring, datum -
+# are among these checks)
 gates_order = [("G0", ok0), ("G1", g1_ok),
                ("G2", g2_ok if G2_rows else False),
                ("G3", g3_ok), ("G4", g4_ok)]

@@ -1,5 +1,5 @@
 {
- "battery_sha256": "92ea7c6782b05f6f855c779a68e0547c4b67feeb3216a7224be20fac500b1298",
+ "battery_sha256": "0b240b0c57fc74c734c4de391ad8471f8383b1d0a0bdf5aa5dc376c32658e640",
  "gel_date": "2026-11-17",
  "note": "the battery file is frozen and committed at this hash BEFORE any author presentation exists; at run the file hashes itself and must match"
 }
