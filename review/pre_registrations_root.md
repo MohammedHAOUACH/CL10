@@ -8246,3 +8246,44 @@ temoins par vecteur (rho_12 = F F^H 1024x1024, PT, rho_m1 32x32)
 se font pendant que le membre plonge est resident. Pic VRAM
 consigne : 6,5 Go de piles de membres + 3,3 Go plonges + piles
 hom_null <= 24 Go, GPU 1 libre.
+
+ADDENDA V451-1 (2026-11-17, consomme AVANT le
+commit de l'implementation - hygiene et fait mesure, SANS toucher
+aux seuils ni aux verdicts ; complete l'ADDENDA V451-0) :
+
+(1) Correction de fait sur l'ADDENDA V451-0 : la fusion 45x45 du
+ canal de paire de liaisons a SIX canaux, pas trois - le
+ link_pair_census du json V373 (lu au runtime) est
+ {0:1, 64:45, 80:54, 96:210, 128:945, 144:770} et le noyau est
+ re-solu sur 36 blocs (6 canaux de paire x 6 canaux ll), non 18.
+ Le spectre rejoue in-script correspond EXACTEMENT a ce census
+ (garde T0-ll-gens : somme gL^2 == cv.I par bloc, defaut 8,5e-13
+ <= 1e-08, a cote du pli 3,4e-13). Les plus grands blocs
+ atteignent s = 420 x 945 x 45 = 17 859 600 - exactement le
+ regime s ~ 1,8e7 documente par V373 (voies fp32 + polish fp64
+ par lots de 4, "k = 12 etait un OOM mesure sur la carte 24 Go").
+
+(2) Plafond hote : la garde cgroup 1500 Mo a TUE le run pendant
+ la reconstruction dense C2ll 2025^2 cote hote (mesure
+ 2026-11-17 : 1,08 Go deja residents + ~400 Mo d'anonymes +
+ page cache -> SIGKILL 137, sans hit dans le log). Amendement :
+ plafond 1800 Mo ; de plus, l'appareillage dense est allege -
+ C2ll 2025 et les piles de blocs gL vivent en VRAM (cuSOLVER
+ eigh 2025 ~0,5 s ; MEMES octets, MEMES valeurs propres - la
+ petite voie ARPACK de hom_mv rapatrie les blocs ll a
+ l'identique) ; les modes acceptes de la grande voie restent en
+ VRAM (V373 les rapatriait hote : 8 x 63 Mo d'anonymes de plus,
+ incompatible du premier coup avec 1200/1500 Mo ici) ; la
+ machinerie de contact (C_MM 1024^2, C_MF 1440^2 + fermetures
+ e4) est lachee apres T0-contact-rho12, le spectre dense 1024 et
+ les generateurs de paire materialises apres T0-embed ; la
+ pile npz (6,5 Go VRAM) est lachee APRES le diagnostic
+ T0-diag-npz, DEPLACE avant le solve pour que les grands blocs
+ aient leurs ~7 Go de stack fp64.
+
+(3) Garde supplementaire LUE d'artefact : T0-ll-gens compare le
+ recensement ll rejoue AU link_pair_census du json V373 (zero
+ litterale) - ma litterale de census {0:1, 45:45, 210:210} au
+ smoke etait FAUSSE (spectre V371-perime), ce qui a rougi la
+ garde sans que le spectre mesure soit en cause ; le census
+ exact est dans le pli V373 et c'est lui qui gate.
