@@ -3852,5 +3852,29 @@ E_false = 292 x 2e-4 x COEF / span = 6,57e-135 <= 1e-1 ; 25 min,
 (reserve en cas de breche - non declenche), prise explicite au
 booking. Tribunal V441 NON declenche (aucune ligne aux portes).
 Papier NON touche.**
-Le corpus est a 355 experiences (352 publication), 351 PASS
+**V446, trentieme compagnon (booking 2026-11-17 + scans famille
+GROUPES) - FAMILLE-SANS-HIT-GROUPES : les horloges de torsion
+enumerees par la theorie des groupes finis elle-meme (cycliques
+C_q 3<=q<=64, diedrales D_q 3<=q<=32, polyedraux T/O/I - table
+classique des sous-groupes finis de SO(3), ledger B : Klein
+Lectures on the Icosahedron + Bourbaki Ch. V §15 ; symetriques
+S_n 3<=n<=10 : ordres d'elements CALCULES in-script comme lcm des
+longueurs de cycles sur TOUTES les permutations - exact par
+definition, 154 listees) rejouees bare + ladder_shift structurel
+(eig = min(EIGS) = -32, alpha = 2*pi/q de la torsion de la famille)
+sur les portes G2 de la batterie gelée (semantique lue, gel intact) :
+43 nouvelles seulement apres exclusion - 96 horloges de torsion
+DEJA scannees (cle round(g,11) dans l'union V439+V440+V442+V443+
+ancres) + 15 dup internes (D_q = C_q, S_n recouvre C_q et O/I) :
+la famille des groupes est massivement dans la grille deja balayee,
+consigne ; 86 essais : AUCUNE ligne G2a/G2b, proxy 3,3e-6 AUCUN,
+zone NEAR (<=1e-3) VIDE - meilleure ligne C_27 torsion 2*pi/27
+variant shift def10 0,94169 / read10 1,64517 / rel 0,208 ; ladder
+ledger max |def10_shift - def10_bare| = 4,23e+03 sur 43 paires ;
+echelle lue read10 de 3,96e-06 a 3,60e+48 ; ancres cinquieme V394
+1,59e-13 et doors V392 8,79e-19 rejouees ; datum-audit 31 codons
+zero litterale ; chance E_false = 9,92e-51 <= 1e-1 ; 7,6 min,
+10 lignes OK, CPU seul, GPU immotive. Tribunal V441 NON declenche.
+Papier NON touche.**
+Le corpus est a 356 experiences (353 publication), 352 PASS
 + 4 rouges.
