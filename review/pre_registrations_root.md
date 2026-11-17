@@ -8015,3 +8015,155 @@ V420 peuplent le top-24 de chaque bloc : la garde attrape le
 bug de la table elle-meme). Cadres intouches : pool 62, CORE
 32, compte 4 728 427 520, filet 1e-05, tolerance 1e-09, graines
 4500-4505, verdicts, pliage.
+
+BOOKING V451_matiere_cut_entangling_scan (2026-11-17, suite
+316, beyond_step, tier 1, GPU 1 + CPU ; ID : « V451 » absent du
+depot - aucune reserve) : LA coupure remise deux fois, traitée
+ici. Le pli V449 a consigne : le temoin de purete de la reduction
+paire|liaisons est un scalaire de similitude independant de la
+base de paire, mais « la coupure matiere1|matiere2 exigerait
+l'embedding exact (32,32) des canaux - REMISE a V450 » ; le pli
+V450 n'a pas traitee cette remise (sa pool = cellule doree, pas
+le noyau de chaine) et l'a remise a V451 par la regle
+d'attribution des IDs. Cet epingle ENFIN la coupure matiere sur
+le noyau-chaine certifie : les 22 vecteurs m0..m21 de
+v373_channels_ell3.npz (ell=2 links3, metas/Casimir de canal
+0,0/64,0/96,0 ; formes membres (X, 91125), 91125 = 45^3 fibres
+de liaison - comptes et formes LUS de l'artefact plie, jamais
+re-cherches) sont d'abord PLONGES dans C^32 (x) C^32 = C^1024 par
+la base propre E_cv du sous-espace de canal de la paire
+(nR = 2, 90, 420 = dimensions exactes des canaux 0/64/96 de la
+fusion 32x32) : w_i[(a,b),L] = sum_alpha E_cv[(a,b),alpha]
+m_i[alpha,L] - c'est l'embedding exact exige, et la plongee
+d'un membre d'un canal donne est l'isometrie canonique du
+sous-espace propre de Casimir de paire ; les membres des autres
+canaux restent zero hors de leur sous-espace. La machinerie
+rho_12 de V448 (coupure 32|32 : H_ij[(a,b),(d,e)] = sum_l
+w_i[a,b,l] conj(w_j[d,e,l)], transposition partielle PT[(a,b),
+(d,e)] = [(a,e),(d,b)], autovalor min -> NPT) est REJOUTEE
+verbatim, generalisee aux melanges du noyau-chaine a 22
+composantes.
+
+Cadrage exact consigne d'avance (semantique, pas ajustement) :
+pour le melange alpha sur le noyau, rho_m1 = sum_{i,k} alpha_i
+conj(alpha_k) R1[ik] avec R1[ik][a,d] = sum_{b,L} psi_i[a,b,L]
+conj(psi_k[d,b,L]) (32x32, contraction sur matiere2 et les 3
+liaisons) ; purete quartique EXACTE purity(alpha) = tr(rho_m1^2)
+= sum alpha_i conj(alpha_k) alpha_j conj(alpha_l) Q[ijkl],
+Q[ijkl] = tr(R1[ik] R1[jl]) - MEME quartique que V449/V448, MEME
+recherche (echantillonnage a graine epinglee + polish
+Nelder-Mead). Le CADRAGE DE L'EMBEDDING est certifie par gardes
+T0 (voir plus bas), et le fait que la coupure ne depende PAS du
+choix de base interne au canal est CONSIGNE d'avance : si E_cv
+est reconstitue a une rotation pres qui commute avec les
+generateurs Jr, la plongee des 22 membres reste une base
+orthonormee du MEME sous-espace noyau (argument de commutant :
+la garde T0-hom-residu force la rotation a commuter avec Jr sur
+l'espace des solutions, donc le span - seul objet dont dependent
+les min/max - est l'exact noyau Hom ; les temoins PAR VECTEUR de
+base sont consignes, jamais portes, et leur valeur peut dependre
+de la base choisie).
+
+Protocole (gardes T0 dans l'ordre, seuils fixes AVANT le run) :
+(1) T0-gpu : ordre auteur 2026-11-17 (ADDENDA V448) - GPU 1
+(RTX 3090) et sa VRAM, device visible unique, VRAM libre
+>= 20 Go, GPU 0 du moteur d'inference jamais visible ; cupy
+absent -> enterrement sys.exit(1).
+(2) T0-compte / T0-hom : 22 membres npz == chain_kernel_dims
+["chain_ell2_links3"] du json V373 ; metas == chain_hom_counts
+["chain_ell2"] = {0:2, 64:12, 96:8} et formes de bloc (X in
+{2,90,420} ; 45,45,45).
+(3) T0-gram : Gram GPU rejoue par canal <= 1e-12 (piles
+construites a la garde, REUTILISEES pour l'embedding).
+(4) T0-contact-calibrage : A1a de V373 verbatim (V79 epingle,
+eigsh CPU, v0 epingle) re-tire le noyau de contact (compte 2) ;
+la purete quartique sur CP^1 retrouve min/max du run officiel
+V448 LUS de SON artefact <= 1e-12 (calibrage V449 rejoue).
+(5) T0-contact-rho12 : LA garde d'exactitude de la machinerie
+matiere - rho_12 du contact RECONSTRUIT in-script par la
+machinerie V448 verbatim sur les 2 vecteurs du noyau de contact
+(H einsum "abl,del->abde", blocs PT en VRAM, grille PPT 45x20 +
+polish 3 points Nelder-Mead, cuSOLVER) : l'autovalor min de
+PT(rho_12) doit reproduire la valeur LUE de l'artefact V448
+(witness/ppt_min_eig, -3,750e-02 consigne au pli V448, lue au
+runtime - JAMAIS de litterale) a <= 1e-09 ; hygiene hermitecite
+<= 1e-10 et |trace-1| <= 1e-10 comme V448.
+(6) T0-embed : la base propre E_cv est RECONSTITUEE en rejouant
+la construction V373 (Jpair = [kron(t,I32) + kron(I32,t)] pour
+les 45 generateurs epingles V79, C2pair = sum J^2, eigh dense
+1024, chan_split, pair_ch[cv] = (E, Jr = E^H J E, nR)). Gardes
+: recensement nR {0:2, 64:90, 96:420} == pair_census LU de
+l'artefact json V373 ET == X des blocs npz ; E_cv orthonormal
+(E^H E = I <= 1e-12) ; INTERTWINEMENT Jpair_a E_cv = E_cv Jr_a
+pour les 45 generateurs (norme max <= 1e-10 - certifie
+l'invariance du sous-espace de canal et que Jr est bien
+l'action restreinte) ; T0-hom-residu : chaque membre m de la
+base lue satisfait l'equation d'entrelacement rejouee avec NOS
+Jr et l'action de liaison V373 verbatim ("prod" materialise,
+generateurs de paire de liaisons kron(La,I45)+kron(I45,La) +
+Ls sur la troisieme legende, conventions d'indice recopiees de
+hom_mv) : max des residus <= 1e-08 - c'est CE qui epingle E_cv
+au repli npz (une base de canal tournee sans raison rendrait
+l'equation FAUSSE ; une tournee convenablement laisse le span
+invariant, consignation ci-dessus).
+(7) Plongee GPU par canal : Mc (nch, X, 91125) en VRAM (garde 3)
+-> Me = E_cv Mc : (nch, 1024, 91125) par canal, UN canal a la
+fois en index plonge (pic VRAM ~1,8 Go par pile plongee,
+dechargee apres contraction) ; R1 complet (22x22x32x32,
+7,9 Mo) rapatrie hote, blocs inter-canaux inclus (la contraction
+ne porte que sur matiere2 + liaisons, pas sur l'indice de paire
+- les blocs inter-canaux sont NON NULS en general et CALCULES).
+Q[ijkl] = tr(R1[ik] R1[jl]) hote.
+(8) Cadran : search min/max de la quartique sur CP^21 entier
+(graine FULL_SEARCH 4512, 20 000 echantillons + polish 40) et
+sur CP^11 du bloc charge C2=64 (les 12 vecteurs de la matiere
+chargee, graine CH_SEARCH 4511) - MEME selection de canal que
+V449 (metas 64,0). Hygiene de normalisation : |tr rho_m1 - 1|
+<= 1e-9 sur 200 melanges a graine fixee (4519, derivee de la
+convention V449). Graines epinglees : NULL_SEED 4510,
+CH_SEARCH 4511, FULL_SEARCH 4512, DET 4513 (+ derives +5/+9
+comme V449). Seuils bookes seuls : AMP_RIGID 1e-09, AMP_ROOM
+1e-06.
+(9) Determinisme : W-determinisme verbatim V449 - double
+recherche du bloc charge (DET 4513 puis rejou a graines fixees),
+min/max identiques <= 1e-12.
+(10) Temoins consignes PAR VECTEUR DE BASE : pour chacun des 22
+vecteurs plonges : purete tr(rho_m1^2), rang de Schmidt de
+rho_m1 (valeur propre > 1e-12 de la 32x32), autovalor min de
+PT(rho_12) (NPT = < -1e-09) - tableau json consigne, JAMAIS
+garde.
+(11) datum-audit : codons >= 9 chiffres de COEF (V411), REQ_DEF
+calcule, DEF_CERT (V392), cinquieme V394 (coef_at_fifth_leaf),
+intervalle V436, PLUS autovalor min PPT V448 et bornes de
+purete V448 (purity_range_cp1 des deux coupures) et V449
+(cp11 charge) relues de leurs artefacts : ZERO litterale dans
+la source.
+(12) chance : E_false = 0 consigne - temoin de rang entier,
+aucune cible continue reglee, seuils bookes fixes AVANT le run
+(convention V449 litterale).
+
+Verdicts bookes (seuils fixes avant run, amplitude = max-min de
+la purete de coupure matiere sur CP^11 du bloc charge) :
+COUPURE-MATIERE-CADRE si amplitude >= 1e-06 - l'intrication
+matiere1|matiere2 de la chaine certifiee a un cadran : donnee
+pour la porte nommee contenu/bande G3-G4, le pli consigne la
+direction (moteur a booker par ordre auteur) SANS toucher le
+papier ; COUPURE-MATIERE-RIGIDE si <= 1e-09 - la coupure chaine
+est rigide comme le contact (1/45 du V448) : certifie que le
+cadran V449 etait propre a la coupure paire|liaisons ;
+COUPURE-MATIERE-QUASI entre les deux (bande consignee, non
+portee, tribunal reserve pattern V433/V437) ; MACHINERY-BROKEN
+si une garde T0 tombe.
+
+Hygiene RAM/CPU (ordre auteur en vigueur, rabot du plafond a
+cause du moteur d'inference : RAM hote 59/62 GiB occupee, ~3,1
+GiB disponible le 2026-11-17) : CUDA_VISIBLE_DEVICES=1 epingle ;
+scope systemd MemoryMax=1200M, MemorySwapMax=0, nice -n 19,
+BLAS 1 fil ; streaming zip par morceaux 4M composantes (H2D_CHUNK
+1<<22 verbatim V449 - la copie hote integrale OOM), flux zip ->
+GPU sans station hote ; piles plongeees GPU par canal, dechargees
+apres contraction ; R1/Q hote <= 12 Mo. Pas de tribunal :
+aucun critere de distance a une cible - c'est un cadran, pas une
+chasse. Budget estime < 15 min ; GPU 1 + CPU. Papier NON touche
+par le scan (toute correction passerait par un ordre auteur
+separe, pattern amendement V448-1). Pli : ledger 35e + README.
