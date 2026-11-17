@@ -7717,3 +7717,62 @@ famille, pas de la porte. Verdicts reserves :
 FAMILLE-SANS-HIT-ANYONS / HIT-G2-STRUCTUREL-ANYONS (meme clause
 V441) / MACHINERY-BROKEN. Papier NON touche. Pli ledger 31e + README.
 
+## V448_entangling_kernel_witness - BOOKING (2026-11-17, run
+suivant ; suite 313, beyond_step, tier 1, CPU numpy/scipy, GPU
+immotive)
+L'auteur approuve la voie ENTANGLEMENT : V97 consignait « the
+entanglement is the bond layer, not the shared cell » ; V383/V384
+laissent OUVERT et NOMME le « ladder functional for an entangling
+engine ». V448 n'evalue ni les portes G2 ni le papier : temoin
+STRUCTUREL sur le noyau de contact certifie - l'algebre certifiee
+force-t-elle l'intrication de la liaison, ou admet-elle des etats
+separables ? Temoins sans porte reglable : le temoin est un RANG
+ENTIER, jamais une valeur lue sur un cadran.
+Objet : le noyau de contact ell=1 de la machinerie paire+ligne de
+flux, RE-TIRE in-script par la machinerie A1a de V373 verbatim
+(module epingle V79 : 45 racines T 32x32, liaisons adjointes L
+45x45, K_M/K_F/C_MM/C_MF ; eigsh 46080 CPU, v0 epingle, tol 1e-9 ;
+mesure prealable consignee : 10 s CPU). Compte de noyau 2 LU de
+l'artefact V373 (data.chain_kernel_dims.links1_contact) ; spectre
+J.L garde a -string_casimir (npz v373_channels.string_casimir) a
+1e-12 comme V373 A1a ; residu <= 1e-8, fuite de span <= 1e-12.
+Les vecteurs du noyau vivent dans C^32 (x) C^32 (x) C^45
+(matiere1 | matiere2 | liaison). Temoins sur la SPHERE UNITE
+ENTIERE du noyau (dim 2 : parametre CP^1 = (theta, phi) ; forme
+quartique de la purete evaluee exactement via le tenseur 2x2x2x2
+tr(G_ij G_kl) precalcule ; grille 401 x 1440 consignee + polish
+Nelder-Mead sur les 3 meilleurs points, simplexe initial epingle) :
+(a) coupure paire|liaison (1024|45) - etat FACTORISABLE = purete 1
+= produit de rang 1 ; (b) coupure matiere1|matiere2-liaison
+(32|1440) ; (c) matiere1|matiere2 par etat reduit rho_12 (32x32,
+rang <= 2) - PPT CONSIGNEE COMME DONNEE, jamais comme porte
+(transposition partielle 1024x1024 sur grille fixe 45 x 20 +
+polish sur 3 meilleurs points, autovalor minimum consigne).
+Gardes consignees : sigma2/sigma1 <= 1e-9 = factorisable ; bande
+(1e-12 ; 1e-9] = QUASI-PRODUIT, consigne sans claim, arret au pli,
+tribunal reserve (pattern V433/V437).
+10 checks : T0-backend (numpy/scipy seuls, cupy absent - GPU
+immotive), T0-coupleurs (V79 epingle : 45 T unitaires a 1e-12,
+K_M/K_F hermitiens), T0-replay-ker1 (ker = 2 = artefact, residu
+<= 1e-8, J.L = -string_casimir (npz) a 1e-12, leak <= 1e-12),
+W-coupure-paire-liaison, W-coupure-m1-paire, W-ppt-consignee
+(calcul propre : hermitecite/trace/autovalor reels - le signe est
+une DONNEE), W-determinisme (double eigsh v0 epingle : temoins
+identiques a 1e-12 ; grille identique 0.0), datum-audit (codons
+>= 9 chiffres de COEF V411, REQ_DEF calcule, DEF_CERT V392,
+feuille du cinquieme V394, intervalle V436 : ZERO litterale - le
+temoin ne regarde pas la porte), chance (E_false = 0 consigne -
+temoin de rang, aucune cible continue ; le seul continu sigma2/
+sigma1 n'est l'objet d'aucun reglage, consigne), VERDICT. Verdicts
+reserves : KERNEL-ENTANGLANT-AUCUN-PRODUIT (aucun etat factorise
+dans le noyau de contact certifie sur les deux coupures :
+l'algebre certifiee FORCE l'intrication de la liaison - datum
+structurel ligne V97/V384, AUCUN claim, le probleme ouvert de V384
+reste OUVERT, papier NON touche) / KERNEL-SEPARABLE (un etat
+produit existe dans le noyau, (theta*, phi*) consignees :
+l'algebre ne force pas l'intrication ; papier NON touche) /
+QUASI-PRODUIT-NEAR (consigne, tribunal reserve, arret au pli) /
+MACHINERY-BROKEN. Desambiguation ID : « V448 » n'est cite nulle
+part dans le depot - aucune reserve preexistante, aucun
+conflit. Papier NON touche. Pli ledger 32e + README.
+
