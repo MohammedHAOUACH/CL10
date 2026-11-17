@@ -8167,3 +8167,82 @@ aucun critere de distance a une cible - c'est un cadran, pas une
 chasse. Budget estime < 15 min ; GPU 1 + CPU. Papier NON touche
 par le scan (toute correction passerait par un ordre auteur
 separe, pattern amendement V448-1). Pli : ledger 35e + README.
+
+ADDENDA V451-0 (2026-11-17, consomme AVANT le commit de
+l'implementation - amendement du booking V451 ci-dessus, point (6)
+et point (7) seulement ; cadres intouches : seuils 1e-09/1e-06,
+graines 4510-4513, parametres de recherche, temoins consignes,
+verdicts, pliage, hygiene 1200 Mo, GPU 1) :
+
+Diagnostic (sonde DEV-SMOKE du 2026-11-17, 16 gardes joueEs) :
+quinze gardes T0 vertes (Gram de la base lue 1,3e-15 ;
+recensement exact ; entrelacement Jpair E = E Jr a 6,7e-14 ;
+calibrage contact a 3,3e-16 ; PPT du contact reproduit l'artefact
+V448 a 0,0e+00) mais T0-hom-residu TOMbee : max des residus
+1,0e-01 >> 1e-08 (canal 64 dominant), suivi au run officiel
+amorce d'un OOM plonge (voir (7)). La cause est documentee par
+V373 lui-meme dans le docstring de _ck_sig : « the fusion
+channels carry degenerate eigenspaces (a 20-fold at cv 36), whose
+eigenbasis LAPACK/cuSOLVER may rotate freely ; two processes
+build the same channels from last-bit-different coupling bytes »
+(mesure 2026-11-05 dans V373). Le repli npz provient du
+sous-processus de pliage de V373, dont les octets des
+generateurs different des notres au dernier bit : la base lue
+est donc une autre base ORTHONORMEE du MEME Hom (Gram 1,3e-15)
+dans une base propre de canaux TOURNEE a l'interieur des
+eigenspaces degeneres - l'equation d'entrelacement rejouee dans
+NOTRE base propre est FAUSSE pour ces membres (residu 1e-01),
+sans que le span soit en cause.
+
+(6) amendement : les 22 vecteurs du noyau ne sont plus PRIS de
+l'artefact comme base de travail ; ils sont RE-SOLUS in-script
+par hom_null de V373 RECOPIE VERBATIM (petite voie : ARPACK
+plafonne k=4, ncv=12, 300 matvec sur M-32I complementaire des
+modes deja trouves ; grande voie s >= 6e4 : Lanczos complexe64
+recharge window 12 sur M-32I + polish Rayleigh-Krylov fp64 exact,
+acceptation sur le VRAI M : |w.Mw| <= 1e-4 et ||Mw|| <= 1e-5 ;
+plafond maxvec 40) sur la pile AUTO-CONSISTANTE : nos Jr (garde
+d'entrelacement 6,7e-14), nos blocs ll_ch (C2ll 2025 eigh, blocs
+de generateurs gL = E^H (la1+la2) E, garde gdefect bookee :
+somme gL^2 == cv.I par bloc <= 1e-8), et Ls sur la troisieme
+legende : right = ("prod", gL, Ls) verbatim V373, pour les 18
+blocs (6 canaux de paire x 3 canaux ll) comme dans la phase n2
+de V373. Exploration des nullspaces ensemencee a NULL_SEED+5 =
+4515 (cupy ET numpy, derive comme les graines derivees de V449) -
+le span 22-dim est l'objet certifie, INDEPENDANT de la base ; la
+base resolue est enregistree, jamais portee. Expansion bloc ->
+(X,45,45,45) recopie verbatim de la boucle basis3 de V373
+(Ell transposee, la troisieme liaison gardee comme axe de fibre
+separe). Gardes reenumerees : T0-compte/T0-hom/T0-gram gardent
+la base npz LUE (invariantes pliees : 22 == 22, Gram 1,3e-15) ;
+T0-hom-residu porte desormais sur MES membres resolus sous MA
+pile <= 1e-08 (non-vacuee : toute erreur de convention d'indice
+tombe a O(1) ; le residu est verifie par une MATERIALIZATION
+independante de l'action, pas par le matvec du solveur) ;
+T0-resolu-compte : comptes resolus par canal == {0:2, 64:12,
+96:8} du json V373 == compte npz (les canaux 36/84/100 resolus
+vides) ; T0-resolu-gram : mes 22 membres orthonormes <= 1e-12
+(recouvrement inter-canal structurellement nul) ; NOUVELLE
+T0-temoin-V449 : le tenseur quartique P rebati from mes membres
+(Rpair/V449 verbatim sur les blocs resolus) + la recherche de
+V449 a SES graines (4491/4492) et SES parametres complets
+(20 000 echantillons + 40 polish, JOUES meme au DEV-SMOKE -
+le calibrage sur fait plie n'est jamais rabote) retrouve les
+min/max CP^21 et CP^11 de V449 LUS de SON artefact a <= 1e-09 -
+punche non-vacuee d'identite de span avec l'objet plie V449,
+pattern du calibrage contact ; T0-diag-npz : residu des membres
+npz sous ma pile (1,0e-01) CONSIGNE, JAMAIS porte - diagnostic
+documentant la rotation de base, analogon du residu de pliage
+consigne par V373 ce jour-la.
+
+(7) amendement memoire : la plonge par canal (nch,1024,91125)
+fp64 etait sous-estimee d'un facteur 10 : la pile du canal 64
+fait 12 x 1024 x 91125 x 16 = 17,9 Go (mesure OOM au run amorce :
+alloc 17 915 904 000 octets echouee) ; la plonge se fait MEMBRE
+PAR MEMBRE (150 Mo par membre plonges, 22 resident au plus =
+3,3 Go), la contraction R1 (22x22x32x32) etant reprise par paires
+en GEMM (484 GEMM de 32 x 2,9M x 32 ~ 6e9 flops chacun) ; les
+temoins par vecteur (rho_12 = F F^H 1024x1024, PT, rho_m1 32x32)
+se font pendant que le membre plonge est resident. Pic VRAM
+consigne : 6,5 Go de piles de membres + 3,3 Go plonges + piles
+hom_null <= 24 Go, GPU 1 libre.
