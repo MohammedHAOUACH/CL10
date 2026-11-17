@@ -3876,5 +3876,27 @@ echelle lue read10 de 3,96e-06 a 3,60e+48 ; ancres cinquieme V394
 zero litterale ; chance E_false = 9,92e-51 <= 1e-1 ; 7,6 min,
 10 lignes OK, CPU seul, GPU immotive. Tribunal V441 NON declenche.
 Papier NON touche.**
-Le corpus est a 356 experiences (353 publication), 352 PASS
+**V447, trente et unieme compagnon (booking 2026-11-17 + scans
+famille ANYONS) - FAMILLE-SANS-HIT-ANYONS : les twists modulaires de
+SU(2)_k (poids conformes h_j = j(j+2)/(4(k+2)) en Fraction exacte,
+k = 1..16, j = 1..k - theorie WZW/SU(2)_k standard consignee au
+ledger B : Di Francesco-Mathieu-Senechal CFT §12.5 ; Ising k=2 et
+Fibonacci k=3 inclus de droit ; l'exemplaire Lee-Yang (3,4) tombe
+sur la cle pi, collapse par dedup interne consigne) rejouees bare +
+ladder_shift structurel (eig = min(EIGS) = -32, alpha = 2*pi/(k+2)
+- denominateur de niveau de la famille) sur les portes G2 de la
+batterie gelée (semantique lue, gel intact) : 136 listees = 60
+nouvelles + 49 exclues (cle round(g,11) dans l'union scannee) + 21
+dup internes + 6 angles nuls sautes et comptes ; 120 essais :
+AUCUNE ligne G2a/G2b, proxy 3,3e-6 AUCUN, zone NEAR (<=1e-3) VIDE -
+meilleure ligne SU(2)_9 j=4 twist variant shift def10 0,94380 /
+read10 1,68230 / rel 0,190 ; ladder ledger max |def10_shift -
+def10_bare| = 2,93e+09 sur 60 paires ; echelle lue read10 de
+1,54e-21 a 4,03e+107 ; ancres cinquieme V394 1,59e-13 et doors V392
+8,79e-19 rejouees ; datum-audit 31 codons zero litterale ; chance
+E_false = 1,24e-109 <= 1e-1 ; AUCUN ajustement - la grille vient des
+formules de la famille, pas de la porte ; 10,3 min, 10 lignes OK,
+CPU seul, GPU immotive. Tribunal V441 NON declenche.
+Papier NON touche.**
+Le corpus est a 357 experiences (354 publication), 353 PASS
 + 4 rouges.

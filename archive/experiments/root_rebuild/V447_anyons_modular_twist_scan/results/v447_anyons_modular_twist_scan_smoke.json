@@ -1,0 +1,348 @@
+{
+ "id": "V447_anyons_modular_twist_scan",
+ "tier": 1,
+ "suite": 312,
+ "status": [
+  "done",
+  "done",
+  "done",
+  "okV"
+ ],
+ "paper": false,
+ "verdict": "FAMILLE-SANS-HIT-ANYONS",
+ "gpu_backend": "cpu/mpmath (GPU immotive)",
+ "checks": [
+  {
+   "name": "T0-backend: numpy seul (CL10_BACKEND=numpy), aucun cupy/torch importe - GPU immotive",
+   "ok": true,
+   "detail": "CL10_BACKEND=numpy cupy=False torch=False"
+  },
+  {
+   "name": "T0-pool-exclusion: arithmetique de la famille consignee - 136 listees (SU(2)_k k<=16, j<=k, h_j = j(j+2)/(4(k+2)) en Fraction exacte) = 60 nouvelles + 49 exclues par cle round(g,11) dans l'union scannee (75 cles) + 21 dup internes + 6 angles nuls sautes et comptes",
+   "ok": true,
+   "detail": "n_new=60 n_excluded=49 n_dup=21 n_skipped=6"
+  },
+  {
+   "name": "T0-anchor-cinquieme: read10 bare a l'ancre 0,2 reproduit la feuille V394 a <= 1e-12 (replay d'ancre, hors essais)",
+   "ok": true,
+   "detail": "def10=0.9644132015482024 read10=2.0881068659066277 dev=1.59e-13"
+  },
+  {
+   "name": "T0-anchor-doors: garde C-G2 de V438 (batterie l. 905-912) - TARGETS[target_insertion_0.96388]/TARGETS[mu_req] reproduit la feuille certifiee V392 a <= 1e-14",
+   "ok": true,
+   "detail": "ratio=0.989867816737 DEF_CERT=0.9898678167368703 dev=8.79e-19"
+  },
+  {
+   "name": "scan-g2b: 6 lignes = 2 x 60 horloges nouvelles, chaque horloge jugee bare + ladder_shift structurel (eig=-32, alpha de la famille) aux portes G2 de la batterie, dps50, 31.1s (5.2s/essai)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "g2a-near-replay: aucune zone NEAR (0 lignes a rel <= 1e-3 a COEF) - consigne, rien a rejouer au rung-208",
+   "ok": true,
+   "detail": "0 NEAR"
+  },
+  {
+   "name": "ladder-shift-ledger: max |def10_shift - def10_bare| = 5.461e+01 > 0 sur 3 horloges - le variant ladder_shift (jamais scanne par aucune experience) est EVALUE in-dossier, chemin vivant",
+   "ok": true,
+   "detail": "EIG_MIN=-32, 3 paires"
+  },
+  {
+   "name": "datum-audit: 31 codons (>= 9 chiffres) de COEF (V411), REQ_DEF (calcule), DEF_CERT (V392), feuille du cinquieme (V394) et bornes de l'intervalle V436 : ZERO litterale dans la source, tous lus runtime (l'ancre 0,2 est une expression, precedente V443)",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "chance: E_false = 6 essais x 2e-4 x COEF / (5.17503e+38 - 1.72827e+17) = 4.82e-42 <= 1e-1 (formule bookee pattern V436/V438/V443)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: FAMILLE-SANS-HIT-ANYONS - papier NON touche",
+   "ok": true,
+   "detail": "FAMILLE-SANS-HIT-ANYONS"
+  }
+ ],
+ "pass": true,
+ "ledger_B": {
+  "anyon_data": "twists modulaires de SU(2)_k : poids conformes des primaires integrables h_j = j(j+2)/(4(k+2)) en Fraction exacte, k = 1..16, j = 1..k ; horloge = 2*pi*(h_j mod 1), angles nuls sautes et comptes ; Ising k=2 et Fibonacci k=3 inclus de droit ; l'exemplaire Lee-Yang (3,4) tombe sur la cle pi (deja dans la famille O/I de V446) - collapse par dedup interne, consigne",
+  "provenance": "theorie WZW / SU(2)_k standard : Di Francesco-Mathieu-Senechal, Conformal Field Theory, \u00a712.5 (forme equivalente : h = J(J+1)/(k+2) avec le label de spin J = notre j/2) ; aucun ajustement : la grille vient des formules de la famille, pas de la porte",
+  "eig_shift": "shift_eig eig = min(V209.EIGS) = -32 (EIGS=(-32, -12, 4), plus petit element epingle)"
+ },
+ "data": {
+  "pool": {
+   "n_liste": 136,
+   "n_new": 60,
+   "n_excluded": 49,
+   "n_dup_interne": 21,
+   "n_skipped_zero_angle": 6,
+   "n_scanned_keys": 75,
+   "excluded_sample": [
+    {
+     "key": 1.57079632679,
+     "expr": "pi*2*1/4",
+     "src": "SU(2)_1 j=1 twist"
+    },
+    {
+     "key": 1.1780972451,
+     "expr": "pi*2*3/16",
+     "src": "SU(2)_2 j=1 twist"
+    },
+    {
+     "key": 0.94247779608,
+     "expr": "pi*2*3/20",
+     "src": "SU(2)_3 j=1 twist"
+    },
+    {
+     "key": 2.51327412287,
+     "expr": "pi*2*2/5",
+     "src": "SU(2)_3 j=2 twist"
+    },
+    {
+     "key": 0.7853981634,
+     "expr": "pi*2*1/8",
+     "src": "SU(2)_4 j=1 twist"
+    },
+    {
+     "key": 2.09439510239,
+     "expr": "pi*2*1/3",
+     "src": "SU(2)_4 j=2 twist"
+    },
+    {
+     "key": 0.67319842577,
+     "expr": "pi*2*3/28",
+     "src": "SU(2)_5 j=1 twist"
+    },
+    {
+     "key": 1.79519580205,
+     "expr": "pi*2*2/7",
+     "src": "SU(2)_5 j=2 twist"
+    },
+    {
+     "key": 1.57079632679,
+     "expr": "pi*2*1/4",
+     "src": "SU(2)_5 j=5 twist"
+    },
+    {
+     "key": 0.58904862255,
+     "expr": "pi*2*3/32",
+     "src": "SU(2)_6 j=1 twist"
+    },
+    {
+     "key": 1.57079632679,
+     "expr": "pi*2*1/4",
+     "src": "SU(2)_6 j=2 twist"
+    },
+    {
+     "key": 2.94524311274,
+     "expr": "pi*2*15/32",
+     "src": "SU(2)_6 j=3 twist"
+    }
+   ],
+   "dup_collapsed": [
+    {
+     "key": 4.71238898038,
+     "kept": "pi*2*3/4",
+     "dropped": "pi*2*3/4",
+     "src": "SU(2)_6 j=4 twist"
+    },
+    {
+     "key": 3.14159265359,
+     "kept": "pi*2*1/2",
+     "dropped": "pi*2*1/2",
+     "src": "SU(2)_6 j=6 twist"
+    },
+    {
+     "key": 4.71238898038,
+     "kept": "pi*2*3/4",
+     "dropped": "pi*2*3/4",
+     "src": "SU(2)_7 j=7 twist"
+    },
+    {
+     "key": 3.14159265359,
+     "kept": "pi*2*1/2",
+     "dropped": "pi*2*1/2",
+     "src": "SU(2)_10 j=4 twist"
+    },
+    {
+     "key": 4.18879020479,
+     "kept": "pi*2*2/3",
+     "dropped": "pi*2*2/3",
+     "src": "SU(2)_10 j=8 twist"
+    },
+    {
+     "key": 3.14159265359,
+     "kept": "pi*2*1/2",
+     "dropped": "pi*2*1/2",
+     "src": "SU(2)_10 j=10 twist"
+    },
+    {
+     "key": 4.71238898038,
+     "kept": "pi*2*3/4",
+     "dropped": "pi*2*3/4",
+     "src": "SU(2)_11 j=11 twist"
+    },
+    {
+     "key": 3.92699081699,
+     "kept": "pi*2*5/8",
+     "dropped": "pi*2*5/8",
+     "src": "SU(2)_12 j=5 twist"
+    },
+    {
+     "key": 5.38558740615,
+     "kept": "pi*2*6/7",
+     "dropped": "pi*2*6/7",
+     "src": "SU(2)_12 j=6 twist"
+    },
+    {
+     "key": 5.02654824574,
+     "kept": "pi*2*4/5",
+     "dropped": "pi*2*4/5",
+     "src": "SU(2)_13 j=12 twist"
+    },
+    {
+     "key": 4.71238898038,
+     "kept": "pi*2*3/4",
+     "dropped": "pi*2*3/4",
+     "src": "SU(2)_14 j=6 twist"
+    },
+    {
+     "key": 3.43611696486,
+     "kept": "pi*2*35/64",
+     "dropped": "pi*2*35/64",
+     "src": "SU(2)_14 j=9 twist"
+    }
+   ]
+  },
+  "anchors": {
+   "def10_02": "0.9644132015482024",
+   "read10_02": "2.0881068659066277",
+   "anchor_dev_vs_V394": "1.59e-13",
+   "ratio_doors": "0.989867816737",
+   "doors_dev_vs_V392": "8.79e-19"
+  },
+  "scan": {
+   "n_trials": 6,
+   "dps": 50,
+   "scan_seconds": 31.0520236492157,
+   "rows": [
+    {
+     "expr": "pi*2*1/2",
+     "src": "SU(2)_2 j=2 twist",
+     "alpha": "pi*2*1/4",
+     "variant": "bare",
+     "g_key": 3.14159265359,
+     "def10": 100.53096491487337,
+     "read10": 3.163149837879459e+20,
+     "rel_to_COEF": 1.523261343513929e+20,
+     "G2b_ok": false,
+     "proxy_g2a_ok": false,
+     "near": false,
+     "cross": null,
+     "dfull": null,
+     "G2a_ok": false
+    },
+    {
+     "expr": "pi*2*1/2",
+     "src": "SU(2)_2 j=2 twist",
+     "alpha": "pi*2*1/4",
+     "variant": "shift",
+     "g_key": 3.14159265359,
+     "def10": 141.6809154843723,
+     "read10": 9.777657018400962e+21,
+     "rel_to_COEF": 4.7085745948262033e+21,
+     "G2b_ok": false,
+     "proxy_g2a_ok": false,
+     "near": false,
+     "cross": null,
+     "dfull": null,
+     "G2a_ok": false
+    },
+    {
+     "expr": "pi*2*3/4",
+     "src": "SU(2)_3 j=3 twist",
+     "alpha": "pi*2*1/5",
+     "variant": "bare",
+     "g_key": 4.71238898038,
+     "def10": 63.80566936234465,
+     "read10": 3.355165483306916e+18,
+     "rel_to_COEF": 1.6157293026750428e+18,
+     "G2b_ok": false,
+     "proxy_g2a_ok": false,
+     "near": false,
+     "cross": null,
+     "dfull": null,
+     "G2a_ok": false
+    },
+    {
+     "expr": "pi*2*3/4",
+     "src": "SU(2)_3 j=3 twist",
+     "alpha": "pi*2*1/5",
+     "variant": "shift",
+     "g_key": 4.71238898038,
+     "def10": 47.4295552195749,
+     "read10": 1.7282707291014832e+17,
+     "rel_to_COEF": 8.322741974600211e+16,
+     "G2b_ok": false,
+     "proxy_g2a_ok": false,
+     "near": false,
+     "cross": null,
+     "dfull": null,
+     "G2a_ok": false
+    },
+    {
+     "expr": "pi*2*5/8",
+     "src": "SU(2)_4 j=3 twist",
+     "alpha": "pi*2*1/6",
+     "variant": "bare",
+     "g_key": 3.92699081699,
+     "def10": 6608.528890176771,
+     "read10": 4.7661662161674486e+38,
+     "rel_to_COEF": 2.2952174654859313e+38,
+     "G2b_ok": false,
+     "proxy_g2a_ok": false,
+     "near": false,
+     "cross": null,
+     "dfull": null,
+     "G2a_ok": false
+    },
+    {
+     "expr": "pi*2*5/8",
+     "src": "SU(2)_4 j=3 twist",
+     "alpha": "pi*2*1/6",
+     "variant": "shift",
+     "g_key": 3.92699081699,
+     "def10": 6663.143057904235,
+     "read10": 5.175027137810003e+38,
+     "rel_to_COEF": 2.4921104578296328e+38,
+     "G2b_ok": false,
+     "proxy_g2a_ok": false,
+     "near": false,
+     "cross": null,
+     "dfull": null,
+     "G2a_ok": false
+    }
+   ],
+   "near_rows": [],
+   "read10_min": 1.7282707291014832e+17,
+   "read10_max": 5.175027137810003e+38
+  },
+  "ladder_ledger": {
+   "max_abs_def10_shift_minus_bare": 54.61416772746452,
+   "n_pairs": 3,
+   "eig": -32
+  },
+  "chance": {
+   "E_false": 4.81519587637008e-42,
+   "n_trials": 6,
+   "gate_window": 0.0002
+  },
+  "hits": [],
+  "verdict_tree": {
+   "FAMILLE-SANS-HIT-ANYONS": "aucune horloge de la famille ne lit G2a/G2b : le papier n'est pas touche",
+   "HIT-G2-STRUCTUREL-ANYONS": "une ligne aux portes G2 : arret des mesures au pli, tribunal V441 active dans le meme commit (sa reservation V440 en vigueur), aucun claim avant delibere",
+   "MACHINERY-BROKEN": "une garde bookee est tombee (y compris un ledger ladder_shift identiquement nul)"
+  }
+ },
+ "property": "structural-clock scan: SU(2)_k modular twist clocks (anyon theory's own enumeration) outside the scanned windows, bare + structural ladder_shift, replayed against the frozen battery's G2 gates (read-only semantics), exclusion by round(g,11) against the already-scanned union, anchors as guards, datum-audit, booked chance, GPU untouched, paper untouched"
+}
