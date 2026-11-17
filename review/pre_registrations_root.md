@@ -7425,3 +7425,59 @@ c'est l'inverse : le contenu fige a devoile le bug. re-gel :
 freeze.json regere au nouveau sha256 du script avec la mention du
 re-gel ; run-1 archivé BROKEN. 10 checks, portes, verdicts, chance
 : INCHANGES.
+
+## V442_upper_window_root_scan - BOOKING (2026-11-17, run
+suivant ; suite 305, root_rebuild, tier 1, GPU 1)
+
+Achever la cartographie : V439 consigne que la fenetre bookee
+[0,05 ; 1,55] laisse « au-dela (11pi/18, 13pi/24 & co) des
+candidates NON scansees CONSIGNEES sans etre evaluees ». V442 =
+V439 rejoue a l'IDENTIQUE (machinerie, cascade, densite, cap mp
+20 000 par dev, G2 upgaradee dedup par horloge budget 1,2 h,
+chance, verdicts) avec la SEULE constante changeee :
+G_LO, G_HI = 1.55, 3.05 (largeur 1,5 identique, 513 pilotis pas
+1,5/512 identique). Graines dediees 4420 (horloges fraiches
+S-quotient) et 4421 (crible). Nom de dossier
+V442_upper_window_root_scan ; id JSON v442_upper_window_root_scan ;
+smokes via V442_DEV_SMOKE/V442_DEV_DENSITY ; CL10_V442_GPU. Les
+11 lignes de V439 (10 chk emis + VERDICT) : INCHANGEES ; le nom
+T0-gpu est EMIS ici des la premiere version (cf. ERRATUM V439
+deja consigne). Verdicts : les memes que V439 (ZERO-CLOSURE-NONID
+/ PERIODIC-UNNAMED-EXTENDED / ... / MACHINERY-BROKEN). Papier non
+touche. Pli ledger 26e + README.
+
+## V443_tension_ratio_clock_scan - BOOKING (2026-11-17, run
+suivant ; suite 308, root_rebuild, tier 1, CPU/mp, GPU immotive)
+
+Le 30 % attaque frontalement, pour la premiere fois. V436 a
+certifie la tension INTERNE : pi/4 lit ~2,7095 (etalée
+[2,699 ; 2,710]) vs cinquieme lit 2,088106865906787 — rapport
+1,29759, manque l'intervalle requis [1,29974316 ; 1,305040372]
+de 1,66e-3 (relatif). L'intervalle est LU depuis l'artefact V436
+(data/T_ratio_intervalle) et la feuille du cinquieme depuis
+l'artefact V394 (coef_at_fifth_leaf) — AUCUNE decimale recopiee a
+la main. Scan : pour CHAQUE horloge ou une algebre certifiee du
+programme se ferme — ledger censitaire V333 (cles
+census_closures_per_clock de l'artefact V439), les 7 horloges
+V439, les 2 importees V438 (pi*128/429, pi*79/186), pi*1/36
+(certificat EXACT V440), et les horloges de V442 si pliees —
+re-calculer la lecture bare rung-10 (def10 -> read10 = 3*def10^10,
+machinerie recopiee du bloc G2 de V439, dps50, precedent
+V209/V411 certifie) et poser ratio(g) = read10(g) / cinquieme_read.
+Gardes : (a) ancre : ratio(0.2) == 1.0 a 1e-15 et
+3*0.9644132015482024^10 reproduit la feuille a 1e-12 (rejouee
+V439 C-G2) ; (b) auto-verification : read10(pi/4) dans l'etalée
+consignee [2,699 ; 2,710] et ratio(pi/4) consigne avec son ecart
+a l'intervalle (attendu ~1,66e-3 SOUS la borne basse) ; (c) audit
+anti-contrebande : l'intervalle et la feuille sont lus des
+artefacts, la liste d'horloges est l'UNION des listes d'artefacts
+— AUCUN reglage. Chance bookee (attendu_uniforme V436/V437/V438) :
+E_false = n_reads x (hi-lo = 5,297e-3) / (ratio_max - ratio_min)
+sur l'etendue OBSERVEE du scan <= 1e-1.
+Verdicts : TENSION-NON-LUE-PAR-CLOTURES (aucun ratio dans
+l'intervalle : le 30 % certifie non-inscriptible en horloge de
+cloture — issue restante nommee : contenu/band G3-G4) /
+TENSION-LUE-PAR-CLOTURE (un ratio DANS l'intervalle : AUCUN
+claim possible — le tribunal V444 est BOOKE dans la foulee, AVANT
+toute mesure ou claim supplementaire, precedent V437 ; papier non
+touche) / MACHINERY-BROKEN. Pli ledger 27e + README.
