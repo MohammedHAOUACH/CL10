@@ -7406,3 +7406,22 @@ quand WIT_B a deja ete tronque au cap - affiche -635 560, valeur
 vraie 0, la ligne B-mp est juste : 20 000/20 000 verifies,
 0 degrade). Rien d'autre n'est change ; le dossier official
 conserve l'artefat tel quel avec cet erratum consigne.
+
+ADDENDA V440 quater (2026-11-17, consomme AVANT re-run - precedent
+V438 run-1 BROKEN) : le run-1 de la batterie sur la soumission a
+CRACHE (AssertionError, cyc_reduce ligne 541 : « c * phi[j] // lead
+» - division entiere PLAFOND appliquee a des coefficients Fraction
+; Phi_m est monique done lead=1, mais la moitie v/2 des rotations
+cos=(z+z^-1)/2 rend le coefficient fractionnaire et le plancher
+trique la reduction - le selftest booke n'exerce que des entiers
+(cos pi/2 = 0, sin = 1) : le bug frappe TOUTE horloge pi*p/q
+generique, independamment du contenu). Correction : « // » -> « /
+» (division exacte, identique sur entiers - semantique INCHANGEE).
+Ordre de gel PRESERVE : le CONTENU (presentation.json sha256
+bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41,
+provenance, attente CANDIDAT-G2-MANQUE) est COMMITE AVANT la
+correction (c3454875) - la batterie n'a pu etre adaptee au contenu,
+c'est l'inverse : le contenu fige a devoile le bug. re-gel :
+freeze.json regere au nouveau sha256 du script avec la mention du
+re-gel ; run-1 archivé BROKEN. 10 checks, portes, verdicts, chance
+: INCHANGES.

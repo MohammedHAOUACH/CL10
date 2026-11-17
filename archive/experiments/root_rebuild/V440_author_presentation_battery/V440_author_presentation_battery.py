@@ -538,7 +538,7 @@ def cyc_reduce(p, phi):
         c = p[i]
         if c:
             for j in range(dn + 1):
-                p[i - dn + j] -= c * phi[j] // lead
+                p[i - dn + j] -= c * phi[j] / lead
             assert p[i] == 0
     return p[:dn]
 

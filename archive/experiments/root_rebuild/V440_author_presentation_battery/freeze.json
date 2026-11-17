@@ -1,5 +1,5 @@
 {
- "battery_sha256": "0b240b0c57fc74c734c4de391ad8471f8383b1d0a0bdf5aa5dc376c32658e640",
+ "battery_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
  "gel_date": "2026-11-17",
- "note": "the battery file is frozen and committed at this hash BEFORE any author presentation exists; at run the file hashes itself and must match"
+ "note": "re-gel 2026-11-17 (ADDENDA quater) : correction du bug cyc_reduce (// -> /, floor sur Fraction) APRES consignation du contenu (presentation.json bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41 commit c3454875) ; gel initial 0b240b0c57fc74c734c4de391ad8471f8383b1d0a0bdf5aa5dc376c32658e640 conserve dans l'histoire git ; la batterie se hache elle-meme au run et refuse si le code a bouge depuis ce re-gel"
 }
