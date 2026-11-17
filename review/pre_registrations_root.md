@@ -7347,7 +7347,7 @@ seuils d'abandon, consignes a l'avance - aucun seuil ne peut
 favoriser un temoin (un temoin 1e-12 passe tous les etages :
 3e-3 > 3e-4 > tout temoin vrai).
 
-ADDENDA V439 quater (2026-01-01... 2026-11-17, consomme AVANT run
+ADDENDA V439 quater (2026-11-17, consomme AVANT run
 officiel - le smoke 2 a MESURE la densite reelle : 325 temoins polis
 a 4e-14 et CONFIRMES mp dps40 sur 40 membres seulement (8,1 par
 membre) ; le protocole booke tel quel exploserait le mur de 4 h sans
@@ -7379,3 +7379,16 @@ mp > 1,5 h -> arret, restant UNVERIFIED-MP-PENDING consigne (le cap
 etait deja booke, la bascule horloge l'etend a la densite mesuree).
 Les 12 checks, les portes, la grille 513, le crible, la chance et
 l'arbre de verdicts sont INCHANGES.
+
+ADDENDA V439 quater bis (2026-11-17, consomme AVANT run officiel -
+complete (3) de quater, jugement INCHANGE) : le declencheur du palier
+polish-x55 n'est pas l'horloge mais la DENSITE MESUREE : si les
+survivants d'etage 1 depassent 300 000 (le smoke a montre ~90 % de
+survivants - les etages 2-3 ne filtrent rien sur une classe riche en
+vraies racines), les etages 2-3 sont SAUTES et le polissage golden
+passe a 55 iterations depuis les brackets d'etage 1 ; garde consignee
+et revifiee a l'execution : largeur finale 2 x (gap x 3 / 65) /
+phi^55 = 7,7e-16 << 1e-12 / pente_max (1,6e-14 pour pente 63) - tout
+temoin vrai passe la porte 1e-12. Sous le seuil, le protocole ter
+(survivants x65/x129 + golden 30) s'applique tel quel. Le nombre
+d'evaluations conserve est consigne dans le JSON (cle cascade).
