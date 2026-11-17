@@ -1,0 +1,77 @@
+{
+ "id": "V440_author_presentation_battery",
+ "tier": 1,
+ "suite": 307,
+ "status": "BATTERIE-INAPPLICABLE (aucune presentation soumise)",
+ "pass": false,
+ "data": {
+  "freeze": {
+   "battery_sha256_at_run": "92ea7c6782b05f6f855c779a68e0547c4b67feeb3216a7224be20fac500b1298",
+   "battery_sha256_at_gel": "92ea7c6782b05f6f855c779a68e0547c4b67feeb3216a7224be20fac500b1298",
+   "note": "the battery was written and committed BEFORE any presentation existed; gel hash pinned in freeze.json at commit time"
+  },
+  "submission": {
+   "present": false,
+   "path": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/presentation.json",
+   "note": "no measurement was performed - the battery refuses to evaluate anything"
+  }
+ },
+ "checks": [
+  {
+   "name": "freeze: battery self-hash == gel-commit hash (the code cannot have adapted to the content)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "submission: absent - battery idle (no measurement)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "presentation-parsed",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  },
+  {
+   "name": "G0-unitarity",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  },
+  {
+   "name": "G1-selftest",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  },
+  {
+   "name": "G1-closure",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  },
+  {
+   "name": "G2-reanchor+contact",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  },
+  {
+   "name": "G3-G4-band",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  },
+  {
+   "name": "datum-audit",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  },
+  {
+   "name": "chance",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  },
+  {
+   "name": "verdict",
+   "ok": false,
+   "detail": "not evaluated: no submission"
+  }
+ ],
+ "property": "frozen battery over the author's presentation JSON (the human step V394 named): generators with exact entries, word-product clock closure (exact cyclotomic certificate or dps50/1e-12 portiques), certified-skeleton rung-10 coefficient contact, spin-2 speed and cone measured on the presentation's own band block (ADDENDA bis, V192 formulas verbatim), datum anti-smuggling audit, booked per-gate chance, code frozen and hashed BEFORE any submission"
+}
