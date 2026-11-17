@@ -7524,3 +7524,21 @@ float->str, qui fabriquait « 2.71 » et entrait en collision avec un
 nombre du commentaire) et la docstring est purgee de tout nombre
 booke. Cote smoke : 6 horloges lues en 37 s (~6 s/horloge), le scan
 complet des ~45-90 horloges reste tres sous le budget consigne.
+
+ADDENDA V442 (quinq bis) (2026-11-17, consomme AVANT le run
+officiel - preparation DEV ; jugement, grille, cascade, cap mp,
+G2, chance et verdicts INCHANGES) : une clause de la garde bookee
+B-scan, « census re-find pi/4 for the identity member », est
+liee a la fenetre - l'horloge censitaire pi*1/4 tombe HORS de la
+fenetre bookee [1,55 ; 3,05] et la lookup de sa rangee crashe
+(lu a la relecture DEV avant run, pas au crash du run). La garde
+est amendee : les re-trouvailles censitaires DANS la fenetre sont
+deja couvertes par B-ledger (le ledger V333 contient 40 horloges
+pi DANS la fenetre - verifie sur l'artefact - que la garde rejoue
+par le propre batch du module V333) ; la clause pi/4 devient un
+test de machinerie HORS fenetre, evaluation directe a pi*1/4 du
+membre identite (semantique du test de feuille a 0,2 : INDEPENDANT
+de la fenetre, consigne, jugement inchange). Le calibrage 0,2
+(rejoue de la feuille V333) est deja hors fenetre dans le code
+recopie - test de FEUILLE via la machinerie, pas via la grille -
+verifie a la relecture, sans changement.
