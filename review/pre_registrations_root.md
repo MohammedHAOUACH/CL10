@@ -7632,5 +7632,88 @@ le reglage exact qui porte la demonstration) ; la porte 1e-9 est
 triviale a atteindre pour n'importe quelle
 cible, ce qui EST la preuve de non-valeur probante. Ces trois
 amendements ne changent ni les 10 checks nommes, ni les verdicts
-reserves, ni le papier.
+reservees, ni le papier.
+
+## V445_treillis_coxeter_clock_scan - BOOKING (2026-11-17, run
+suivant ; suite 310, root_rebuild, tier 1, CPU/mp, GPU immotive)
+L'auteur designe les familles (groupes, treillis, anyons) comme
+source d'exploration de la piece manquante. V443 a certifie
+l'intervalle de tension non lu par toute horloge de cloture SCANNEE
+dans [0,05 ; 3,05]. Les portes G2 de la batterie gelee (semantique
+consignee V440, rejou en lecture seule - le gel n'est pas touche)
+restent ouvertes sur deux faces JAMAIS scannees : les horloges hors
+fenetres (la grammaire accepte toute horloge rationnelle en pi,
+q <= 256) et le variant ladder_shift declare (jamais scanne nulle
+part - le harnais hors-dossier du pli V443 a seulement montre que
+le chemin est vivant). V445 = face TREILLIS : rejou de la machinerie
+bare rung-10 certifiee (V209/V411/V439/V443) sur les horloges
+structurelles enumerees par la theorie des reseaux eux-memes :
+systemes de Coxeter A2..A14, D4..D12, E6, E7, E8, H3, H4, I2(m)
+(5 <= m <= 40) ; horloges = 2*pi*a/h (a = exposants du type,
+h = nombre de Coxeter, donnees standard consignees au ledger B du
+JSON), fractions exactes Fraction(a,h) reconstruites par programme,
+AUCUNE recopie de decimale. Exclusion : toute horloge dont la cle
+round(g,11) appartient a l'union deja scannee (artefacts V439+V440+
+V442+V443 + ancres) - comptages n_new / n_excluded consignes, on ne
+rejoue pas ce qui est scanne. Variant par horloge : bare +
+ladder_shift structurel (eig = plus petit element de V209.EIGS,
+alpha = 2*pi/h - la phase de la famille elle-meme, jamais reglee
+vers la porte). Portes : G2b = read10 = 3*def10^10 vs COEF (artefact
+V411) a 1e-4 ; proxy G2a def10 vs (COEF/3)^(1/10) a 3,3e-6 ; la
+vraie porte G2a (dfull rung-208 first-crossing, semantique batterie)
+est rejouee seulement sur la zone NEAR (distance relative <= 1e-3
+a COEF), consignee. 10 checks geles : T0-backend (numpy seul, GPU
+immotive), T0-pool-exclusion (arithmetique de la famille consignee),
+T0-anchor-cinquieme (read10 a l'ancre 0,2 reproduit la feuille V394
+a <= 1e-12 - replay d'ancre, hors essais), T0-anchor-doors (garde
+C-G2 de V438 : ratio target/mu_req vs feuille V392 <= 1e-14),
+scan-g2b (lignes = 2 x n_new consignees), g2a-near-replay (dfull
+rejoues ou « aucune zone NEAR » consigne), ladder-shift-ledger
+(max |def10_shift - def10_bare| > 0 - chemin vivant in-dossier),
+datum-audit (codons COEF/REQ_DEF/DEF_CERT/feuille/intervalle lus
+runtime, zero litterale), chance (E_false = 2 x n_new x 2e-4 x COEF
+/ (read10max - read10min) <= 1e-1, formule bookee pattern V436/
+V438/V443), VERDICT. Verdicts reserves : FAMILLE-SANS-HIT-COXETER
+(papier NON touche) / HIT-G2-STRUCTUREL-COXETER (arret des mesures
+au pli, tribunal V441 active dans le meme commit - sa reservation
+V440 est en vigueur - aucun claim avant delibere) /
+MACHINERY-BROKEN. Disambiguation : « V445 » n'etait cite que
+conditionnellement par le verdict V444 (reserve en cas de breche,
+non declenche) - la presente prise est explicite (precedent :
+V444 malgre sa reservation conditionnelle V439). Papier NON touche.
+Pli ledger 29e + README.
+
+## V446_groupes_torsion_clock_scan - BOOKING (2026-11-17, run
+suivant ; suite 311, root_rebuild, tier 1, CPU/mp, GPU immotive)
+Meme protocole que V445 (10 checks, memes portes G2b/zone NEAR G2a,
+exclusion par cle round(g,11) de l'union scannee, variante ladder_shift
+structurelle, chance bookee, datum-audit), face GROUPES : horloges
+de torsion enumerees par la theorie des groupes finis eux-memes -
+cycliques C_q (3 <= q <= 64) : 2*pi/q ; diedrales D_q (3 <= q <= 32)
+: 2*pi/q ; polyedraux T/O/I : angles de rotation standard
+(T : 2*pi/3, pi ; O : pi/2, 2*pi/3, pi ; I : 2*pi/5, 4*pi/5,
+2*pi/3, pi) ; symetriques S_n (3 <= n <= 10) : ordres d'elements m
+CALCULES in-script (lcm des longueurs de cycles sur toutes les
+permutations - exact), horloges 2*pi/m pour m > 2, dedupliees.
+alpha structurel = 2*pi/q (ou 2*pi/m) de la torsion de la famille,
+eig = plus petit element de V209.EIGS. Ledger B : donnees de torsion
+standard, provenance consignee. Verdicts reserves :
+FAMILLE-SANS-HIT-GROUPES / HIT-G2-STRUCTUREL-GROUPES (meme clause
+V441) / MACHINERY-BROKEN. Papier NON touche. Pli ledger 30e + README.
+
+## V447_anyons_modular_twist_scan - BOOKING (2026-11-17, run
+suivant ; suite 312, root_rebuild, tier 1, CPU/mp, GPU immotive)
+Meme protocole que V445/V446 (10 checks, portes, exclusion, chance,
+datum-audit), face ANYONS : twists modulaires de SU(2)_k (theorie
+WZW/SU(2)_k standard, consignee au ledger B) : poids conformes
+h_j = j(j+2)/(4(k+2)) en Fraction exacte pour k = 1..16 et
+niveaux j = 1..k ; horloges = 2*pi*(h_j mod 1) (angles nuls sautes
+et comptes) ; Ising = niveau k=2 et Fibonacci k=3 sont inclus de
+droit ; l'exemplaire Lee-Yang (3,4) donne la cle pi (deja dans la
+famille O) - exclus par dedup, consigne. alpha structurel =
+2*pi/(k+2) (denominateur de niveau), eig = plus petit element de
+V209.EIGS. AUCUN ajustement : la grille vient des formules de la
+famille, pas de la porte. Verdicts reserves :
+FAMILLE-SANS-HIT-ANYONS / HIT-G2-STRUCTUREL-ANYONS (meme clause
+V441) / MACHINERY-BROKEN. Papier NON touche. Pli ledger 31e + README.
 
