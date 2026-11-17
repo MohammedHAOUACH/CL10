@@ -7863,3 +7863,71 @@ correction eventuelle passerait par un ordre auteur separe,
 pattern amendement V448-1). Pli : ledger 33e + README.
 Desambiguation ID : « V449 » absent du depot - aucune reserve,
 aucun conflit.
+
+BOOKING V450_superstructure_height4_scan (2026-11-17, ordre
+auteur « ok lance la recherche utilise gpu 1 », suite 315,
+root_rebuild, tier 1, GPU 1 + CPU) : LA question maitresse du
+canal O8 attaquee frontalement a la hauteur ou V420 s'est
+arrete. V420 a certifie qu'AUCUNE somme/produit/rapport de 2 ou
+3 nombres certifies de la cellule doree (20 805 valeurs exactes,
+Q(sqrt5)) n'atteint les cinq cibles OPEN a 1e-9 ; le ledger
+nomme la consequence : « la super-structure requise doit
+depasser toute expression de hauteur <= 3 sur la table ». Ce
+scan enumere TOUTES les expressions de HAUTEUR 4 : quadruples
+ORDONNES avec repetition du pool booked 62 noms de V420 (lus des
+artefacts/machinerie V417/V419/V420, jamais redurcis), 5
+parenthrisations de Catalan sur 4 feuilles x 3 operations
+binaires dans {+ - * /} (4^3 jeux ordonnes) =
+62^4 x 5 x 64 = 4 728 427 520 expressions (compte exact booke).
+Machinerie : arithmetique de paires Q(sqrt5) en float64 SUR GPU
+1 (CUDA_VISIBLE_DEVICES=1 epingle, ordre auteur ; GPU 0 du
+moteur jamais visible), prefiltre par cible et par signe a
+FILET ABSOLU 1e-2 (garde de validite : le maximum des
+composantes de paires observe pendant le passe GPU doit rester
+<= 1e12, sinon FILET-INSECURISE = MACHINERY-BROKEN - le filet
+large ne presume rien, il ne fait que GARANTIR qu'aucun candidat
+a 1e-9 ne peut etre missing par erreur float64) ; TOUT
+candidat attrape par le filet est revrifie EXACTE-ment (Fraction
+Q(sqrt5) + mpmath dps50, tolerance |v-t| <= max(1e-9, 1e-9|t|),
+signes +/-) avec provenance ecrite de l'expression. Cibles :
+les CINQ cibles OPEN lues des artefacts, liste verbatim de
+V420 : coefficient_observed (V308), target_deficit (V414),
+sum_factor = observed/leaf^10 (V308/V209, calculee au runtime),
+mu_req (V325), jumeau d'horloge 0.1999980 (ancre de contact,
+litterale autorisee au meme titre que V420). Aucune reglette :
+seuils 1e-9 et filet 1e-2 fixes AVANT le run.
+Gardes de rejou : T0-i / T0-ii / T0-iii verbatim V420 (les
+feuilles exactes V417 paire par paire ; projecteur du mode dore
+reconstruit exact, Pi^2 = Pi, tr Pi = (3,0), multiplicite 3 ;
+12 poids de face exactement (1/4, 0)) ; T0-pool (62 noms + CORE
+32, comptes bookes) ; T0-replay : l'enumeration exacte hote de
+V420 (E1 paires sur 62, E2 (a*b)/c et E3 (a+b)/c sur CORE,
+Fraction verbatim) rejouee dans ce script : compte distinct
+20 805 retrouve ET meilleurs ratages des cinq cibles relus de
+l'artefact V420 coherents a 1e-12 relatif avec le passe GPU
+(float64) sur le meme sous-ensemble hauteur <= 3 ; datum-audit
+: codons (>= 9 chiffres) des quatre cibles lues d'artefacts
+(coefficient_observed, target_deficit, mu_req, feuille V209) :
+ZERO litterale dans la source. Chance : E_false bookee <= 1e-1
+et CONSIGNEE par mesure empirique de la densite locale des
+valeurs autour des cibles (jamais reglee) ; si le filet 1e-2
+rapporte > 500 000 candidats, seconde passe bookee au filet
+1e-3 jusqu'a <= 500 000 (protocole fixe a l'avance).
+Verdict : SUPER-STRUCTURE-CERTIFIEE si au moins un hit exact
+(provenance exacte consignee ; papier NON touche au scan,
+amendement sous ordre auteur separate, pattern V448-1) ;
+HAUTEUR-4-VIDEE si zero hit - le certificat V420 est ETENDU a
+la hauteur 4 : meilleurs ratages par cible consignees avec
+provenance exacte, et le residu nomme se resserre : l'objet
+manquant doit etre plus riche que toute expression de hauteur
+<= 4 (ou des donnees certifiees que nulle construction du
+repository ne produit, forme deja mesuree par V418) ;
+MACHINERY-BROKEN si une garde tombe.
+Hygiene : scope systemd MemoryMax 1500M, MemorySwapMax=0,
+nice 19, BLAS 1 fil ; chunks GPU <= 2 Go VRAM, tableaux de
+test par cible en streaming ; pic hote consigne par sondes
+VmHWM. Budget estime < 20 min ; GPU 1 + CPU. Papier NON touche
+par le scan. Desambiguation ID : la coupure matiere1|matiere2
+reservee au pli V449 (« remise a V450 ») est REMISE A V451 par
+la regle d'ordre d'attribution des IDs - consignee ici.
+Pli : ledger 34e + README.
