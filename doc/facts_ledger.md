@@ -3746,3 +3746,40 @@ n'est PAS confirme par la grille — consigne, protocole inchange
 bookees. Papier NON touche ; tribunal V441 NON declenche (0 HIT).
 Le corpus est a 352 experiences (349 publication), 348 PASS
 + 4 rouges.
+
+**V443, vingt-septieme compagnon (booking 2026-11-17 d8ef9028 +
+ADDENDA) — TENSION-NON-LUE-PAR-CLOTURES : l'attaque frontale des
+30 % est EXECUTEE pour la premiere fois. Le rapport lecture-bare-
+rung-10/lecture-du-cinquieme est scane sur l'UNION de TOUTES les
+horloges de cloture certifiees du programme : 28+29 clefs
+censitaires (V439+V442), 7+7 non-nommees (V439+V442), 2 importees
+(V438), pi*1/36 (certificat EXACT V440), ancres 0,2 et pi*1/4 —
+76 listees, 75 dedupliees round(g,11) (1 collapse : l'ancre pi*1/4
+identique a la clef censitaire), comptes consignes. La machinerie
+bare rung-10 (V209/V411/V439, dps50) rejouee : a 0,2 la feuille
+V394 est reproduite a 1,59e-13 (ratio-1 a 7,6e-14 — ADDENDA : le
+1e-15 booke inatteignable sur les feuilles float64, tolerance
+consignee 1e-12) ; la garde pi/4 devient garde d'ARTEFACT (ADDENDA)
+— la lecture de V436 est celle du deux-contacts V392,
+3 x (feuille certifiee)^10 = 2,7095259, et le ladder BARE DIVERGE a
+pi/4 (read10 5,64e34 consigne : les deux machineries sont
+distinctes, le 30 % n'est pas une tension du ladder bare) ; le
+ratio certifie 1,2975992 reproduit le rel V436 a 1,2e-5 et
+l'intervalle requis (LU de l'artefact V436, aucune decimale
+recopiee) reste AU-DESSUS de 2,144e-3 (1,652e-3 relatif) — l'ecart
+V436 reproduit au chiffre pres. Resultat du scan : etendue
+2,60e-16 (pi*6/7) a 1,09e+103 ; les seules lectures bare d'ordre 1
+sont le cinquieme (1,0 EXACT), pi*15/16 (0,7238) et pi*14/15
+(2,0589) — la grille bare SAUTE par-dessus l'intervalle, AUCUNE
+horloge dedans. NEAR consigne sans claim, tribunal reserve
+(V433/V437) : le ratio le plus proche de l'intervalle est la
+lecture CERTIFIEE V436 de pi/4, 2,144e-3 sous la borne basse.
+Datum-audit : les 8 decimales d'artefact (bornes d'intervalle,
+cinquieme, etalee, rel, feuille certifiee) — ZERO litterale dans la
+source. Chance E_false 3,65e-104. CPU/mp seul, GPU IMMOBILE ;
+7,5 s/horloge, 9 min 35 s pour 75 lectures ; 10 lignes OK.
+Le 30 % est desormais certifie NON INSCRIPTIBLE en horloge de
+cloture — issue restante nommee : le contenu/band G3-G4. Papier
+NON touche ; tribunal V444 NON declenche (aucun LUE).**
+Le corpus est a 353 experiences (350 publication), 349 PASS
++ 4 rouges.

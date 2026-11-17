@@ -1,0 +1,873 @@
+{
+ "id": "V443_tension_ratio_clock_scan",
+ "tier": 1,
+ "suite": 308,
+ "status": "TENSION-NON-LUE-PAR-CLOTURES",
+ "pass": true,
+ "data": {
+  "scan": {
+   "n_listed": 76,
+   "n_union": 75,
+   "n_rows": 75,
+   "scan_seconds": 563.8532717227936,
+   "dps": 50,
+   "gpu_backend": "none (mpmath only, GPU untouched)",
+   "interval": [
+    "1.29974316",
+    "1.305040372"
+   ],
+   "cinquieme": "2.088106865906787",
+   "ratio_min": 2.5952465043450264e-16,
+   "ratio_max": 1.0879848606886895e+103,
+   "dup_collapsed": [
+    {
+     "key": 0.7853981634,
+     "kept": "pi*1/4",
+     "dropped": "pi*1/4",
+     "src": "V436 pi/4 anchor clock"
+    }
+   ],
+   "rows": [
+    {
+     "clock": "pi*1/10",
+     "src": "V439 census key",
+     "g_key": 0.31415926536,
+     "def10": 16.933332366376487,
+     "read10": 5814944611776.323,
+     "ratio": 2784792630453.3794,
+     "inside": false,
+     "dist_to_interval": 2784792630452.0747
+    },
+    {
+     "clock": "pi*1/12",
+     "src": "V439 census key",
+     "g_key": 0.2617993878,
+     "def10": 2.637726196340917,
+     "read10": 48912.33320164276,
+     "ratio": 23424.24805945071,
+     "inside": false,
+     "dist_to_interval": 23422.943019078713
+    },
+    {
+     "clock": "pi*1/14",
+     "src": "V439 census key",
+     "g_key": 0.22439947526,
+     "def10": 3.3391330409696196,
+     "read10": 516961.83771265426,
+     "ratio": 247574.4159234671,
+     "inside": false,
+     "dist_to_interval": 247573.11088309513
+    },
+    {
+     "clock": "pi*1/15",
+     "src": "V439 census key",
+     "g_key": 0.20943951024,
+     "def10": 7.266827072896579,
+     "read10": 1231883135.5117893,
+     "ratio": 589952150.2587601,
+     "inside": false,
+     "dist_to_interval": 589952148.9537197
+    },
+    {
+     "clock": "pi*1/16",
+     "src": "V439 census key",
+     "g_key": 0.19634954085,
+     "def10": 0.7487299158067647,
+     "read10": 0.16610133139732228,
+     "ratio": 0.07954637480931354,
+     "inside": false,
+     "dist_to_interval": 1.2201967851906865
+    },
+    {
+     "clock": "pi*1/3",
+     "src": "V439 census key",
+     "g_key": 1.0471975512,
+     "def10": 2423.4418238634594,
+     "read10": 2.0962701086046704e+34,
+     "ratio": 1.0039093989063335e+34,
+     "inside": false,
+     "dist_to_interval": 1.0039093989063335e+34
+    },
+    {
+     "clock": "pi*1/4",
+     "src": "V439 census key",
+     "g_key": 0.7853981634,
+     "def10": 2879.973694362511,
+     "read10": 1.1776235013006557e+35,
+     "ratio": 5.639670653490513e+34,
+     "inside": false,
+     "dist_to_interval": 5.639670653490513e+34
+    },
+    {
+     "clock": "pi*1/5",
+     "src": "V439 census key",
+     "g_key": 0.62831853072,
+     "def10": 2017100.1443747606,
+     "read10": 3.3449979766481145e+63,
+     "ratio": 1.6019285369264405e+63,
+     "inside": false,
+     "dist_to_interval": 1.6019285369264405e+63
+    },
+    {
+     "clock": "pi*1/6",
+     "src": "V439 census key",
+     "g_key": 0.5235987756,
+     "def10": 1309.2999390798427,
+     "read10": 4.441326810078448e+31,
+     "ratio": 2.12696336695859e+31,
+     "inside": false,
+     "dist_to_interval": 2.12696336695859e+31
+    },
+    {
+     "clock": "pi*1/7",
+     "src": "V439 census key",
+     "g_key": 0.44879895051,
+     "def10": 248.40670951997765,
+     "read10": 2.6838267376826977e+24,
+     "ratio": 1.285291850480656e+24,
+     "inside": false,
+     "dist_to_interval": 1.285291850480656e+24
+    },
+    {
+     "clock": "pi*1/8",
+     "src": "V439 census key",
+     "g_key": 0.3926990817,
+     "def10": 15.965427152475016,
+     "read10": 3227949114192.2373,
+     "ratio": 1545873521559.6638,
+     "inside": false,
+     "dist_to_interval": 1545873521558.3586
+    },
+    {
+     "clock": "pi*1/9",
+     "src": "V439 census key",
+     "g_key": 0.3490658504,
+     "def10": 117.8615661615666,
+     "read10": 1.5518271020275894e+21,
+     "ratio": 7.431741772247315e+20,
+     "inside": false,
+     "dist_to_interval": 7.431741772247315e+20
+    },
+    {
+     "clock": "pi*2/15",
+     "src": "V439 census key",
+     "g_key": 0.41887902048,
+     "def10": 35.51291868639537,
+     "read10": 9571608447502198.0,
+     "ratio": 4583869055641271.0,
+     "inside": false,
+     "dist_to_interval": 4583869055641270.0
+    },
+    {
+     "clock": "pi*2/5",
+     "src": "V439 census key",
+     "g_key": 1.25663706144,
+     "def10": 10.426919954281955,
+     "read10": 45570275083.68288,
+     "ratio": 21823727428.765198,
+     "inside": false,
+     "dist_to_interval": 21823727427.460155
+    },
+    {
+     "clock": "pi*2/7",
+     "src": "V439 census key",
+     "g_key": 0.89759790103,
+     "def10": 14610812.514225649,
+     "read10": 1.3300407097235667e+72,
+     "ratio": 6.36960076823453e+71,
+     "inside": false,
+     "dist_to_interval": 6.36960076823453e+71
+    },
+    {
+     "clock": "pi*2/9",
+     "src": "V439 census key",
+     "g_key": 0.6981317008,
+     "def10": 1618297720.8750653,
+     "read10": 3.695774627919583e+92,
+     "ratio": 1.7699164196343208e+92,
+     "inside": false,
+     "dist_to_interval": 1.7699164196343208e+92
+    },
+    {
+     "clock": "pi*3/10",
+     "src": "V439 census key",
+     "g_key": 0.94247779608,
+     "def10": 1549120.555308982,
+     "read10": 2.3876651530795464e+62,
+     "ratio": 1.1434592702431792e+62,
+     "inside": false,
+     "dist_to_interval": 1.1434592702431792e+62
+    },
+    {
+     "clock": "pi*3/14",
+     "src": "V439 census key",
+     "g_key": 0.67319842577,
+     "def10": 23302011.817329597,
+     "read10": 1.4159745134133089e+74,
+     "ratio": 6.781140067744588e+73,
+     "inside": false,
+     "dist_to_interval": 6.781140067744588e+73
+    },
+    {
+     "clock": "pi*3/16",
+     "src": "V439 census key",
+     "g_key": 0.58904862255,
+     "def10": 3529474.8591043386,
+     "read10": 8.99957875482287e+65,
+     "ratio": 4.309922495712252e+65,
+     "inside": false,
+     "dist_to_interval": 4.309922495712252e+65
+    },
+    {
+     "clock": "pi*3/7",
+     "src": "V439 census key",
+     "g_key": 1.34639685154,
+     "def10": 5.345682370281904,
+     "read10": 57167968.232381485,
+     "ratio": 27377893.902741212,
+     "inside": false,
+     "dist_to_interval": 27377892.597700838
+    },
+    {
+     "clock": "pi*3/8",
+     "src": "V439 census key",
+     "g_key": 1.1780972451,
+     "def10": 9.26983643775638,
+     "read10": 14055359799.034739,
+     "ratio": 6731149649.723995,
+     "inside": false,
+     "dist_to_interval": 6731149648.418955
+    },
+    {
+     "clock": "pi*4/15",
+     "src": "V439 census key",
+     "g_key": 0.83775804096,
+     "def10": 19405526572.05564,
+     "read10": 2.271828657606692e+103,
+     "ratio": 1.0879848606886895e+103,
+     "inside": false,
+     "dist_to_interval": 1.0879848606886895e+103
+    },
+    {
+     "clock": "pi*4/9",
+     "src": "V439 census key",
+     "g_key": 1.3962634016,
+     "def10": 2.9138107085523868,
+     "read10": 132353.2485019011,
+     "ratio": 63384.32704900141,
+     "inside": false,
+     "dist_to_interval": 63383.02200862941
+    },
+    {
+     "clock": "pi*5/12",
+     "src": "V439 census key",
+     "g_key": 1.308996939,
+     "def10": 3.0866053649438108,
+     "read10": 235468.23141804416,
+     "ratio": 112766.36998930085,
+     "inside": false,
+     "dist_to_interval": 112765.06494892885
+    },
+    {
+     "clock": "pi*5/14",
+     "src": "V439 census key",
+     "g_key": 1.12199737628,
+     "def10": 323.74858581650835,
+     "read10": 3.7948975427134364e+25,
+     "ratio": 1.8173866504028057e+25,
+     "inside": false,
+     "dist_to_interval": 1.8173866504028057e+25
+    },
+    {
+     "clock": "pi*5/16",
+     "src": "V439 census key",
+     "g_key": 0.98174770425,
+     "def10": 3814733.0766517054,
+     "read10": 1.957775119904028e+66,
+     "ratio": 9.375837759404326e+65,
+     "inside": false,
+     "dist_to_interval": 9.375837759404326e+65
+    },
+    {
+     "clock": "pi*7/15",
+     "src": "V439 census key",
+     "g_key": 1.46607657168,
+     "def10": 12.048986769026019,
+     "read10": 193475745847.14874,
+     "ratio": 92656055590.87582,
+     "inside": false,
+     "dist_to_interval": 92656055589.57079
+    },
+    {
+     "clock": "pi*7/16",
+     "src": "V439 census key",
+     "g_key": 1.37444678595,
+     "def10": 1.2952238177565443,
+     "read10": 39.862953675843876,
+     "ratio": 19.090475840436874,
+     "inside": false,
+     "dist_to_interval": 17.785435468436873
+    },
+    {
+     "clock": "0.1308996939",
+     "src": "V439 unnamed distinct clock",
+     "g_key": 0.1308996939,
+     "def10": 2.326996930315277,
+     "read10": 13966.235424856679,
+     "ratio": 6688.467746975997,
+     "inside": false,
+     "dist_to_interval": 6687.162706603997
+    },
+    {
+     "clock": "0.1745329252",
+     "src": "V439 unnamed distinct clock",
+     "g_key": 0.1745329252,
+     "def10": 1.7379796974406418,
+     "read10": 754.3419205664658,
+     "ratio": 361.2563767127327,
+     "inside": false,
+     "dist_to_interval": 359.95133634073267
+    },
+    {
+     "clock": "0.6544984695",
+     "src": "V439 unnamed distinct clock",
+     "g_key": 0.6544984695,
+     "def10": 168058828.28564382,
+     "read10": 5.391809848782368e+82,
+     "ratio": 2.582152253228144e+82,
+     "inside": false,
+     "dist_to_interval": 2.582152253228144e+82
+    },
+    {
+     "clock": "0.872664626",
+     "src": "V439 unnamed distinct clock",
+     "g_key": 0.872664626,
+     "def10": 1012918595.3359466,
+     "read10": 3.41088200110246e+90,
+     "ratio": 1.6334805736205658e+90,
+     "inside": false,
+     "dist_to_interval": 1.6334805736205658e+90
+    },
+    {
+     "clock": "0.9162978573",
+     "src": "V439 unnamed distinct clock",
+     "g_key": 0.9162978573,
+     "def10": 111243795.75580944,
+     "read10": 8.707214534258805e+80,
+     "ratio": 4.169908483336932e+80,
+     "inside": false,
+     "dist_to_interval": 4.169908483336932e+80
+    },
+    {
+     "clock": "1.2217304764",
+     "src": "V439 unnamed distinct clock",
+     "g_key": 1.2217304764,
+     "def10": 56.01840875124159,
+     "read10": 9.12912043379573e+17,
+     "ratio": 4.371960354544064e+17,
+     "inside": false,
+     "dist_to_interval": 4.371960354544064e+17
+    },
+    {
+     "clock": "1.4398966329",
+     "src": "V439 unnamed distinct clock",
+     "g_key": 1.4398966329,
+     "def10": 3.068196803572488,
+     "read10": 221795.83488472432,
+     "ratio": 106218.62247859937,
+     "inside": false,
+     "dist_to_interval": 106217.31743822737
+    },
+    {
+     "clock": "pi*128/429",
+     "src": "V438 imported clock (via V439)",
+     "g_key": 0.93735165422,
+     "def10": 3786226.528004433,
+     "read10": 1.816298377329839e+66,
+     "ratio": 8.698301830165615e+65,
+     "inside": false,
+     "dist_to_interval": 8.698301830165615e+65
+    },
+    {
+     "clock": "pi*79/186",
+     "src": "V438 imported clock (via V439)",
+     "g_key": 1.33433236362,
+     "def10": 4.556741332168657,
+     "read10": 11578839.022048417,
+     "ratio": 5545137.181961307,
+     "inside": false,
+     "dist_to_interval": 5545135.876920936
+    },
+    {
+     "clock": "pi*1/36",
+     "src": "V440 EXACT certificate clock",
+     "g_key": 0.0872664626,
+     "def10": 49.89417041171692,
+     "read10": 2.868265274148242e+17,
+     "ratio": 1.3736199621673392e+17,
+     "inside": false,
+     "dist_to_interval": 1.3736199621673392e+17
+    },
+    {
+     "clock": "pi*1/2",
+     "src": "V442 census key",
+     "g_key": 1.57079632679,
+     "def10": 63.80566936234465,
+     "read10": 3.355165483306915e+18,
+     "ratio": 1.6067977832398397e+18,
+     "inside": false,
+     "dist_to_interval": 1.6067977832398397e+18
+    },
+    {
+     "clock": "pi*11/12",
+     "src": "V442 census key",
+     "g_key": 2.87979326579,
+     "def10": 11.624398370199089,
+     "read10": 135153128668.09857,
+     "ratio": 64725197198.854385,
+     "inside": false,
+     "dist_to_interval": 64725197197.54935
+    },
+    {
+     "clock": "pi*11/14",
+     "src": "V442 census key",
+     "g_key": 2.46839422782,
+     "def10": 27.775905826309607,
+     "read10": 819980576483935.5,
+     "ratio": 392690905753929.7,
+     "inside": false,
+     "dist_to_interval": 392690905753928.4
+    },
+    {
+     "clock": "pi*11/15",
+     "src": "V442 census key",
+     "g_key": 2.30383461263,
+     "def10": 12.331560934744301,
+     "read10": 243950542060.9456,
+     "ratio": 116828571393.54646,
+     "inside": false,
+     "dist_to_interval": 116828571392.24141
+    },
+    {
+     "clock": "pi*11/16",
+     "src": "V442 census key",
+     "g_key": 2.15984494934,
+     "def10": 107.62470816447045,
+     "read10": 6.255198889328534e+20,
+     "ratio": 2.9956315892923105e+20,
+     "inside": false,
+     "dist_to_interval": 2.9956315892923105e+20
+    },
+    {
+     "clock": "pi*13/14",
+     "src": "V442 census key",
+     "g_key": 2.91719317833,
+     "def10": 0.38127860898146804,
+     "read10": 0.00019478058255951574,
+     "ratio": 9.32809454055072e-05,
+     "inside": false,
+     "dist_to_interval": 1.2996498790545945
+    },
+    {
+     "clock": "pi*13/15",
+     "src": "V442 census key",
+     "g_key": 2.72271363311,
+     "def10": 0.14452575493527128,
+     "read10": 1.1928167273455016e-08,
+     "ratio": 5.7124314220743e-09,
+     "inside": false,
+     "dist_to_interval": 1.2997431542875686
+    },
+    {
+     "clock": "pi*13/16",
+     "src": "V442 census key",
+     "g_key": 2.55254403104,
+     "def10": 99.57674470328922,
+     "read10": 2.875414773600365e+20,
+     "ratio": 1.3770438767039252e+20,
+     "inside": false,
+     "dist_to_interval": 1.3770438767039252e+20
+    },
+    {
+     "clock": "pi*14/15",
+     "src": "V442 census key",
+     "g_key": 2.93215314335,
+     "def10": 1.0366391341831558,
+     "read10": 4.299295077149135,
+     "ratio": 2.0589439876594207,
+     "inside": false,
+     "dist_to_interval": 0.7539036156594205
+    },
+    {
+     "clock": "pi*15/16",
+     "src": "V442 census key",
+     "g_key": 2.94524311274,
+     "def10": 0.9337371457046716,
+     "read10": 1.5113589292135794,
+     "ratio": 0.7237938603095645,
+     "inside": false,
+     "dist_to_interval": 0.5759492996904355
+    },
+    {
+     "clock": "pi*2/3",
+     "src": "V442 census key",
+     "g_key": 2.09439510239,
+     "def10": 7.552540193498075,
+     "read10": 1811555762.1127722,
+     "ratio": 867558931.8203219,
+     "inside": false,
+     "dist_to_interval": 867558930.5152816
+    },
+    {
+     "clock": "pi*3/4",
+     "src": "V442 census key",
+     "g_key": 2.35619449019,
+     "def10": 3863.357096480485,
+     "read10": 2.2221316253419752e+36,
+     "ratio": 1.0641848181352473e+36,
+     "inside": false,
+     "dist_to_interval": 1.0641848181352473e+36
+    },
+    {
+     "clock": "pi*3/5",
+     "src": "V442 census key",
+     "g_key": 1.88495559215,
+     "def10": 1.2331687772196036,
+     "read10": 24.397563498913733,
+     "ratio": 11.684058846441646,
+     "inside": false,
+     "dist_to_interval": 10.379018474441645
+    },
+    {
+     "clock": "pi*4/5",
+     "src": "V442 census key",
+     "g_key": 2.51327412287,
+     "def10": 1.6729082153784556,
+     "read10": 515.0417012585056,
+     "ratio": 246.6548574058934,
+     "inside": false,
+     "dist_to_interval": 245.3498170338934
+    },
+    {
+     "clock": "pi*4/7",
+     "src": "V442 census key",
+     "g_key": 1.79519580205,
+     "def10": 0.6103962654947073,
+     "read10": 0.021539714044108028,
+     "ratio": 0.010315427048200492,
+     "inside": false,
+     "dist_to_interval": 1.2894277329517996
+    },
+    {
+     "clock": "pi*5/6",
+     "src": "V442 census key",
+     "g_key": 2.61799387799,
+     "def10": 4.080370454067987,
+     "read10": 3838108.0478121103,
+     "ratio": 1838080.2776324204,
+     "inside": false,
+     "dist_to_interval": 1838078.9725920486
+    },
+    {
+     "clock": "pi*5/7",
+     "src": "V442 census key",
+     "g_key": 2.24399475256,
+     "def10": 17.41603066818397,
+     "read10": 7702169336913.026,
+     "ratio": 3688589632393.293,
+     "inside": false,
+     "dist_to_interval": 3688589632391.988
+    },
+    {
+     "clock": "pi*5/8",
+     "src": "V442 census key",
+     "g_key": 1.96349540849,
+     "def10": 0.0737502558922151,
+     "read10": 1.428093261801803e-11,
+     "ratio": 6.839177080056366e-12,
+     "inside": false,
+     "dist_to_interval": 1.2997431599931608
+    },
+    {
+     "clock": "pi*5/9",
+     "src": "V442 census key",
+     "g_key": 1.74532925199,
+     "def10": 0.636300243812134,
+     "read10": 0.032639398836676485,
+     "ratio": 0.015631095979612333,
+     "inside": false,
+     "dist_to_interval": 1.2841120640203876
+    },
+    {
+     "clock": "pi*6/7",
+     "src": "V442 census key",
+     "g_key": 2.69279370308,
+     "def10": 0.026649005603057278,
+     "read10": 5.419152044443437e-16,
+     "ratio": 2.5952465043450264e-16,
+     "inside": false,
+     "dist_to_interval": 1.2997431599999998
+    },
+    {
+     "clock": "pi*7/10",
+     "src": "V442 census key",
+     "g_key": 2.19911485751,
+     "def10": 1.2847832621574318,
+     "read10": 36.76376282026989,
+     "ratio": 17.606264995591957,
+     "inside": false,
+     "dist_to_interval": 16.301224623591956
+    },
+    {
+     "clock": "pi*7/12",
+     "src": "V442 census key",
+     "g_key": 1.83259571459,
+     "def10": 13.60259848936316,
+     "read10": 650638930817.2216,
+     "ratio": 311592735716.9401,
+     "inside": false,
+     "dist_to_interval": 311592735715.6351
+    },
+    {
+     "clock": "pi*7/8",
+     "src": "V442 census key",
+     "g_key": 2.74889357189,
+     "def10": 0.12701996910406502,
+     "read10": 3.279754090488395e-09,
+     "ratio": 1.5706830641850889e-09,
+     "inside": false,
+     "dist_to_interval": 1.2997431584293169
+    },
+    {
+     "clock": "pi*7/9",
+     "src": "V442 census key",
+     "g_key": 2.44346095279,
+     "def10": 8.035370115263516,
+     "read10": 3366511556.651832,
+     "ratio": 1612231448.3123362,
+     "inside": false,
+     "dist_to_interval": 1612231447.0072958
+    },
+    {
+     "clock": "pi*8/15",
+     "src": "V442 census key",
+     "g_key": 1.67551608191,
+     "def10": 51.77417352035661,
+     "read10": 4.151958498278421e+17,
+     "ratio": 1.9883841033564058e+17,
+     "inside": false,
+     "dist_to_interval": 1.9883841033564058e+17
+    },
+    {
+     "clock": "pi*8/9",
+     "src": "V442 census key",
+     "g_key": 2.79252680319,
+     "def10": 0.06649760888104608,
+     "read10": 5.072026886915163e-12,
+     "ratio": 2.429007331821866e-12,
+     "inside": false,
+     "dist_to_interval": 1.299743159997571
+    },
+    {
+     "clock": "pi*9/10",
+     "src": "V442 census key",
+     "g_key": 2.82743338823,
+     "def10": 2.00266779260373,
+     "read10": 3113.2241389360843,
+     "ratio": 1490.9314220295555,
+     "inside": false,
+     "dist_to_interval": 1489.6263816575554
+    },
+    {
+     "clock": "pi*9/14",
+     "src": "V442 census key",
+     "g_key": 2.01959527731,
+     "def10": 0.03473166201540198,
+     "read10": 7.662613419972665e-15,
+     "ratio": 3.669646197272129e-15,
+     "inside": false,
+     "dist_to_interval": 1.2997431599999962
+    },
+    {
+     "clock": "pi*9/16",
+     "src": "V442 census key",
+     "g_key": 1.76714586764,
+     "def10": 1.6152668206633134,
+     "read10": 362.7137150315772,
+     "ratio": 173.70457468136533,
+     "inside": false,
+     "dist_to_interval": 172.39953430936532
+    },
+    {
+     "clock": "1.70169602069",
+     "src": "V442 unnamed distinct clock",
+     "g_key": 1.70169602069,
+     "def10": 25.985952632735916,
+     "read10": 421218735003047.7,
+     "ratio": 201722786261769.25,
+     "inside": false,
+     "dist_to_interval": 201722786261767.97
+    },
+    {
+     "clock": "1.91986217719",
+     "src": "V442 unnamed distinct clock",
+     "g_key": 1.91986217719,
+     "def10": 0.03160564007826123,
+     "read10": 2.9837824533664605e-15,
+     "ratio": 1.428941450307772e-15,
+     "inside": false,
+     "dist_to_interval": 1.2997431599999987
+    },
+    {
+     "clock": "2.22529479629",
+     "src": "V442 unnamed distinct clock",
+     "g_key": 2.22529479629,
+     "def10": 5.8966000802508285,
+     "read10": 152453709.08320278,
+     "ratio": 73010491.73888801,
+     "inside": false,
+     "dist_to_interval": 73010490.43384764
+    },
+    {
+     "clock": "2.26892802759",
+     "src": "V442 unnamed distinct clock",
+     "g_key": 2.26892802759,
+     "def10": 5.029467507857866,
+     "read10": 31070004.967687465,
+     "ratio": 14879509.030393863,
+     "inside": false,
+     "dist_to_interval": 14879507.72535349
+    },
+    {
+     "clock": "2.48709418409",
+     "src": "V442 unnamed distinct clock",
+     "g_key": 2.48709418409,
+     "def10": 8.908143555236611,
+     "read10": 9440463679.443968,
+     "ratio": 4521063473.130398,
+     "inside": false,
+     "dist_to_interval": 4521063471.825357
+    },
+    {
+     "clock": "2.96705972839",
+     "src": "V442 unnamed distinct clock",
+     "g_key": 2.96705972839,
+     "def10": 0.3795294259993801,
+     "read10": 0.00018602691801649775,
+     "ratio": 8.908879188791575e-05,
+     "inside": false,
+     "dist_to_interval": 1.2996540712081122
+    },
+    {
+     "clock": "3.01069295969",
+     "src": "V442 unnamed distinct clock",
+     "g_key": 3.01069295969,
+     "def10": 19.708394235540528,
+     "read10": 26523673024202.57,
+     "ratio": 12702258422336.219,
+     "inside": false,
+     "dist_to_interval": 12702258422334.914
+    },
+    {
+     "clock": "0.2",
+     "src": "fifth anchor clock",
+     "g_key": 0.2,
+     "def10": 0.9644132015482024,
+     "read10": 2.0881068659066275,
+     "ratio": 0.9999999999999236,
+     "inside": false,
+     "dist_to_interval": 0.2997431600000764
+    }
+   ]
+  },
+  "auto_pi4": {
+   "cert_read10": "2.70952585008",
+   "cert_ratio": "1.2975992246",
+   "V436_ratio": "1.297587",
+   "pi4_read_V436": 2.7095,
+   "dev": "1.222e-5",
+   "gap_below_low_bound": "0.00214394",
+   "gap_relative": "0.0016522",
+   "bare_pi4_row": {
+    "clock": "pi*1/4",
+    "src": "V439 census key",
+    "g_key": 0.7853981634,
+    "def10": 2879.973694362511,
+    "read10": 1.1776235013006557e+35,
+    "ratio": 5.639670653490513e+34,
+    "inside": false,
+    "dist_to_interval": 5.639670653490513e+34
+   },
+   "note": "ADDENDA V443: the certified (two-contact) pi/4 reading and the bare-ladder divergence at pi/4 are two consigned, distinct machineries"
+  },
+  "closest": {
+   "clock": "pi*1/4 (V436 CERTIFIED two-contact reading, ADDENDA V443 - not a bare rung-10 row)",
+   "src": "V394 certified leaf read in V436 semantics",
+   "g_key": 0.7853981634,
+   "def10": 0.9898678167368703,
+   "read10": 2.7095258500787756,
+   "ratio": 1.2975992245981767,
+   "inside": false,
+   "dist_to_interval": 0.002143935401823338
+  },
+  "NEAR_note": "closest ratio 1.29759922 sits 2.144e-03 from the interval: NEAR consigned WITHOUT claim, tribunal reserved (V433/V437 precedent)",
+  "verdict_tree": {
+   "TENSION-LUE-PAR-CLOTURE": "a ratio INSIDE the required interval: no claim possible - tribunal V444 booked in the same fold, before any further measurement (V437 precedent)",
+   "TENSION-NON-LUE-PAR-CLOTURES": "no ratio inside: the 30 % certified not-inscribable at any closure clock; remaining named issue: content/band G3-G4",
+   "MACHINERY-BROKEN": "a booked guard fell"
+  }
+ },
+ "checks": [
+  {
+   "name": "T0-artefacts: required interval read from V436 data/T_ratio_intervalle (2 ordered bounds), fifth leaf from V394 coef_at_fifth_leaf, pi/4 band + rel from the V436 tension string, bare rung-10 leaf from V411",
+   "ok": true,
+   "detail": "interval=[1.29974316 ; 1.305040372] cinquieme=2.088106865906787 band=[2.699 ; 2.710]"
+  },
+  {
+   "name": "T0-ancre-feuille: bare rung-10 at 0.2 reproduces the V394 fifth leaf (1e-12) and ratio(0.2) == 1 (1e-12 per ADDENDA V443, booked 1e-15 a transcription slip - true dev consigned)",
+   "ok": true,
+   "detail": "def10=0.96441320154820239 read10=2.0881068659066275 dev=1.59e-13 ratio-1=-7.64e-14"
+  },
+  {
+   "name": "C-G2 re-anchor: def10 bare at 0.2 replays the V411 rung-10 bare leaf (V439 C-G2 guard, 1e-12)",
+   "ok": true,
+   "detail": "def10=0.96441320154820239 V411 leaf=0.96441320154820243 dev=3.32e-17"
+  },
+  {
+   "name": "T0-ancre-pi4 (AMENDEE ADDENDA V443): the certified V436 pi/4 reading 3 x (deficit_certified_leaf)^10 lands inside the consigned band [2.699 ; 2.710] and reproduces the V436 ratio (1 + rel) to 1e-4; the BARE rung-10 ladder at pi*1/4 diverges - two distinct machineries, consigned",
+   "ok": true,
+   "detail": "cert_read=2.7095259 ratio=1.297599225 V436=1.297587 dev=1.22e-05"
+  },
+  {
+   "name": "T0-union-liste: clock list is the artifact union  (n_census439 28 + n_unnamed439 7 + n_imp438 2 + V440 1 + n_census442 29 + n_unnamed442 7 + 2 anchors = 76 listed, 75 after dedup, 1 collapsed by round(g,11))",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V-scan: every deduped clock got exactly one bare rung-10 reading (75 rows in 563.9s = 7.5s/clock, dps50)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V-auto-pi4 (AMENDEE ADDENDA V443): certified pi/4 ratio 1.297599225 reproduces V436 (1 + rel) to 1e-4; the required interval sits 0.00214394 (1.652e-03 relative) above it - reproduces the consigned 30 % gap; the BARE rung-10 row at pi*1/4 observed at ratio 5.63967e+34 (divergence consigned)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "datum-audit: none of the 8 artifact decimals (interval bounds, cinquieme, band bounds, rel, certified leaf) appears as a literal anywhere in this script's source - every one is loaded from the artifact at run time",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "chance: E_false = 75 x 0.00529721 (hi-lo) / 1.08798e+103 (observed span) = 3.65e-104 <= 1e-1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: TENSION-NON-LUE-PAR-CLOTURES (paper untouched; the 30 % stays a certified internal tension)",
+   "ok": true,
+   "detail": "TENSION-NON-LUE-PAR-CLOTURES"
+  }
+ ],
+ "property": "ratio scan read10(g)/cinquieme over the UNION of every closure clock certified by the programme (V439/V442 census + unnamed clocks, V438 imports, V440 exact certificate), bare rung-10 machinery of V209/V411/V439 replayed at dps50, required interval and leaf READ from the V436/V394 artifacts only, datum anti-smuggling audit, booked chance, GPU untouched"
+}
