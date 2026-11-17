@@ -1,0 +1,30 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/../../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/../../../../.venv
+[    1.1s] OK  freeze: battery self-hash == gel-commit hash (the code cannot have adapted to the content)
+[    1.1s] presentation hashed (sha256 bcd78393ea89c22f...) before interpretation
+[    1.1s] OK  presentation-parsed: schema conformed (generators exact Fraction/float entries, word letters, clock+, ladder_shift-, band-)
+[    1.1s] OK  G0-unitarity: every generator exactly unitary (or mp dps40 <= 1e-30): all pass
+[    1.1s] OK  G1-selftest: exact cyclotomic engine certifies the 2x2 rotation closing at pi*1/2 (expect (2, -1), got (2, -1)) and declines the non-pi-rational clock 0.2 (got 'noexact')
+Traceback (most recent call last):
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/V440_author_presentation_battery.py", line 811, in <module>
+    ex = closure_exact(str(g_txt),
+                       pres.get("clock_product",
+                                {}).get("letters", []), gens)
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/V440_author_presentation_battery.py", line 734, in closure_exact
+    W = _W_cyclotomic(letters, gens, p, m, phi)
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/V440_author_presentation_battery.py", line 717, in _W_cyclotomic
+    W = _matmul_cyc(W, F)
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/V440_author_presentation_battery.py", line 615, in _matmul_cyc
+    return [[_zsum(zmul(A[a][t], B[t][b]) for t in range(d))
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/V440_author_presentation_battery.py", line 610, in _zsum
+    out = next(it)
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/V440_author_presentation_battery.py", line 615, in <genexpr>
+    return [[_zsum(zmul(A[a][t], B[t][b]) for t in range(d))
+                   ~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/V440_author_presentation_battery.py", line 573, in zmul
+    a = cyc_reduce(poly_mul(x.re, y.re), x.phi)
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/V440_author_presentation_battery.py", line 542, in cyc_reduce
+    assert p[i] == 0
+           ^^^^^^^^^
+AssertionError
