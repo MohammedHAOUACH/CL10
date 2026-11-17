@@ -7931,3 +7931,42 @@ par le scan. Desambiguation ID : la coupure matiere1|matiere2
 reservee au pli V449 (« remise a V450 ») est REMISE A V451 par
 la regle d'ordre d'attribution des IDs - consignee ici.
 Pli : ledger 34e + README.
+
+ADDENDA V450-0 (2026-11-17, consomme AVANT implementation -
+smoke DEV + sonde PROBE pool complet consignees, artefact
+v450_superstructure_height4_scan_probe.json, PAS l'artefact du
+scan) : trois corrections de protocole, dites par la mesure,
+AUCUN cadran :
+(1) SOUNDITE. La garde bookee « composantes de paires <= 1e12
+globales » est INSAINTE : la sonde (4 728 427 520 expressions,
+filets 1e-2/1e-3/1e-4/1e-5) mesure M max = 2,592e+45 - les
+composantes intermediaires explosent a hauteur 4 (le pool lui-
+mere contient deja une composante 1,341e+11) et un filet fixe
+pourrait manquer un hit veritable d'une expression mal
+conditionnee. PROTOCOLE FINAL : seuil ADAPTATIF par expression
+max(filet, 16 eps M_i), M_i = max des composantes de paires
+aux etages de l'arbre (rayon d'erreur float64 borne par
+construction) ; garde SONDE-M : M_max <= 1e24 (pas d'overflow
+float64), M_max consigne.
+(2) MULTIPLICITE. Les filets fixes saturent : comptes
+(cibles x signes) 76 016 632 au filet 1e-2 ; 7 899 615 au
+filet 1e-3 ; 3 312 905 au filet 1e-4 ; 2 946 995 au filet
+1e-5 - domines par le cluster du jumeau (le cinquieme exact
+1/5 est a 2,0e-06 de la cible, deja consigne par V420, et sa
+multiplicite a hauteur 4 est enorme). PROTOCOLE FINAL : filet
+officiel 1e-05 (repli 1e-06), cap CAND-CAP = 4 000 000 (le
+protocole bookait une chaine de replis « jusqu'a <= 500 000 »
+: la sonde montre qu'elle ne converge pas sous 1e-05 a cause
+du cluster, et le tier exact sur ~3M arbres Fraction est
+mesure executable) - consigne ici avant implementation, pas
+apres le run.
+(3) CHANCE. Le E_false <= 1e-01 booke se mesurait sur la
+MULTIPLICITE des expressions - insain pour les clusters
+d'expressions degenerantes (type (x*d)/d). PROTOCOLE FINAL :
+densite mesuree sur les VALEURS DISTINCTES exactes de Q(sqrt5)
+du tier exact (dedup par chaine de paire exacte) ;
+E_false = somme_t (#distinct_t / 2 filet) x 2 tolerance_t ;
+garde <= 1e-01 inchangee ; multiplicites toujours consignees.
+Les cinq cibles lues d'artefacts, la tolerance 1e-09, le
+compte booke 62^4 x 5 x 64 = 4 728 427 520, les verdicts,
+l'hygiene GPU 1 et le pli restent INCHANGES.
