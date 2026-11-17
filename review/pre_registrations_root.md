@@ -7277,3 +7277,20 @@ batterie CONSIGNEE au commit AVANT la soumission de la
 presentation — la presentation ne pourra pas avoir ete ecrite
 apres lecture du code) ; audit datum ; 10 checks.
 papier NON touche tant que V441 n'a pas statue.
+
+ADDENDA V439 bis (2026-11-17, consomme AVANT run - reponse a la
+question auteur « faut-il choisir entre les deux horloges ? » : NON,
+les deux sont consignees ; l'honnetete est qu'aucune des deux n'a
+ENCORE de lecture G2) : le bloc C-G2 de V439 est ETENDU, en plus des
+temoins PERIODIC_UNNAMED/TRANSCENDANTALE trouves par son propre scan,
+aux DEUX horloges non censitaires certifiees par V438 (pi*128/429,
+dev_mp 2,43e-59 ; pi*79/186, dev_mp 0,0 EXACT). Leurs 16 temoins
+(8 membres miroirs portant le multiplicateur 2, hors du ray {1,2,3}^6
+bookee) ne sont PAS re-echoes : leurs nombres sont lus depuis
+l'artefact V438 seulement (regle du corpus ; aucune re-evaluation
+G1). La lecture rung-10 bare etant une fonction de l'horloge seule
+(les 45 plans certifies V411 - pas du membre), les 16 temoins se
+reduisent a DEUX lectures ; un hit aux portes a une horloge
+importee declenche la meme branche G2-HIT (tribunal AVANT claim)
+qu'un temoin du scan. 12 checks inchanges (le bloc importe est
+consigne dans C-G2) ; jugement INCHANGE sinon.
