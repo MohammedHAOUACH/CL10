@@ -1,0 +1,206 @@
+{
+ "id": "V450_superstructure_height4_scan",
+ "tier": 1,
+ "suite": 315,
+ "status": "HAUTEUR-4-VIDEE",
+ "pass": true,
+ "paper": false,
+ "verdict": "HAUTEUR-4-VIDEE",
+ "gpu_backend": "prefiltre GPU 1 RTX 3090 en paires Q(sqrt5) float64 (ordre auteur ; GPU 0 du moteur jamais visible) ; tier d'exactitude Fraction+mpmath-50 sur l'hote - tout candidat revrifie exact",
+ "ledger_B": {
+  "provenance": "pool 62 noms + CORE 32 et machinerie exacte (K36, moments, charpoly, feuilles, projecteur, poids de face) repris VERBATIM de V420/V419/V417 ; les cinq cibles OPEN lues des artefacts V308/V414/V325/V209 (sum_factor recalculee au runtime) ; replay garde : compte distinct 20 805 et meilleurs ratages relus de l'artefact V420 ; genealogie : V419 (archeologie des constantes, ZERO hit) puis V420 (derivation hauteur <= 3 fermee, residu nomme du facteur de somme O8)",
+  "witness_semantics": "toute expression de 4 nombres certifies avec 3 operations binaires {+ - * /} sur les paires exactes Q(sqrt5) ; le filet float64 large ne presume rien - il garantit l'absence de missing sous la garde de composantes ; hit = identite exacte verifiee dps50 avec provenance"
+ },
+ "data": {
+  "targets": {
+   "observed_coefficient": "2.076564111173832",
+   "target_insertion": "0.9638787569864106",
+   "sum_factor_2.31_exact": "2.29918173075941548",
+   "mu_req": "0.9737449189568225",
+   "clock_twin": "0.199998"
+  },
+  "hits": [],
+  "best_exact_height4": {
+   "observed_coefficient": {
+    "expr": "(m5/36^2 / (m16/36^8 - 1/phi)) + m7/36^3",
+    "value": "(56040221978917343256631590805375229813/17757002342623763480903948598258659400, -103880756824842286116402153755595729961/44392505856559408702259871495646648500)",
+    "dev_exact": "1.261389981e-7",
+    "source": "tier"
+   },
+   "target_insertion": {
+    "expr": "mult_o2_n6 + ((m10/36^5 + mult_o5_n3) / comb_I_F)",
+    "value": "(16999568821/15746400000, -27159899/524880000)",
+    "dev_exact": "4.413204496e-7",
+    "source": "float-candidat"
+   },
+   "sum_factor_2.31_exact": {
+    "expr": "phi2 - (fnorm_3 * (facesum_5 + m10/36^5))",
+    "value": "(14230791179/12597120000, 219615899/419904000)",
+    "dev_exact": "4.277110796e-7",
+    "source": "float-candidat"
+   },
+   "mu_req": {
+    "expr": "comb_V_F / ((leaf_tr_pinv_K * m12/36^6) - phi)",
+    "value": "(-657885133698806374065000000/986527964982216963598623839, -135390148577227525779000000/986527964982216963598623839)",
+    "dev_exact": "1.176763759e-7",
+    "source": "tier"
+   },
+   "clock_twin": {
+    "expr": "(leaf_det_IpK_pm1 + m3/36^1) / (comb_I_F * leaf_det_IpK_pm1)",
+    "value": "(1446146389364477/479817640181760, -120764111328125/95963528036352)",
+    "dev_exact": "2.105634509e-8",
+    "source": "float-candidat"
+   }
+  },
+  "n_exact_checked": 2946995,
+  "n_floatbest_recheck": 153480,
+  "nets_used": [
+   1e-05,
+   1e-05
+  ],
+  "n_exprs": 4728427520,
+  "n_candidates": 2946995,
+  "maxM": "2.592e+45",
+  "adaptive": "seuil par expression = max(filet, 16 eps M_i) ; M_i = max des composantes de paires aux etages de l'arbre (ADDENDA V450-0)",
+  "replay_height3": {
+   "distinct": 20805,
+   "best": {
+    "observed_coefficient": [
+     "mult_o5_n1 - phi2",
+     "(-4/3, -1/3)",
+     "0.002125"
+    ],
+    "target_insertion": [
+     "(m10/36^5 + comb_E_F) / phi2",
+     "(9084683771/2099520000, -9471239731/6298560000)",
+     "0.000741"
+    ],
+    "sum_factor_2.31_exact": [
+     "phi2 / m4/36^2",
+     "(82710/65789, 30690/65789)",
+     "0.001126"
+    ],
+    "mu_req": [
+     "(m6/36^3 + phi2) / comb_dim_F",
+     "(41869/58320, 617/5400)",
+     "0.0003351"
+    ],
+    "clock_twin": [
+     "comb_F_V * fnorm_4",
+     "(1/5, 0)",
+     "2.0e-6"
+    ]
+   }
+  },
+  "memory": {
+   "rss_peaks_mb": {
+    "exact-machinery": [
+     439,
+     439
+    ],
+    "replay-height3": [
+     445,
+     445
+    ],
+    "passe-gpu": [
+     598,
+     598
+    ],
+    "tier-exact": [
+     623,
+     623
+    ]
+   },
+   "host_note": "scope systemd MemoryMax dur, MemorySwapMax=0, nice 19, BLAS 1 fil ; chunks GPU <= 2 Go VRAM ; GPU 0 du moteur jamais visible"
+  },
+  "verdict_tree": {
+   "SUPER-STRUCTURE-CERTIFIEE": "au moins une expression de hauteur 4 realise EXACTEMENT une cible OPEN (provenance consignee) : le facteur maitre de O8 est FOURNI par la table certifiee - papier NON touche au scan, amendement sous ordre auteur separee (pattern V448-1)",
+   "HAUTEUR-4-VIDEE": "zero hit : le certificat V420 (hauteur <= 3 fermee) est ETENDU a la hauteur 4 - meilleurs ratages par cible consignees avec provenance exacte ; l'objet manquant doit etre plus riche que toute expression de hauteur <= 4 sur la table certifiee",
+   "MACHINERY-BROKEN": "une garde de rejou est tombee"
+  },
+  "next": "le residu nomme O8 se resserre : ni les constantes seules (V419), ni les expressions de hauteur <= 3 (V420), ni celles de hauteur <= 4 (4728427520 valeurs, ce scan) ne fournissent le facteur de somme ; le spectateur le plus proche est consigne ci-dessus avec sa provenance exacte"
+ },
+ "checks": [
+  {
+   "name": "T0-gpu: ordre auteur 2026-11-17 - GPU 1 (RTX 3090) et sa VRAM ; device visible unique, VRAM libre >= 20 Go",
+   "ok": true,
+   "detail": "device visible unique : b'NVIDIA GeForce RTX 3090', VRAM libre 23.3 Go / 23.6 Go ; GPU 0 (moteur d'inference) jamais visible (CUDA_VISIBLE_DEVICES=1 epingle)"
+  },
+  {
+   "name": "T0-i: the 7 V417 exact leaves REPRODUCED pair-by-pair (V420 anchor verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: golden-mode projector rebuilt EXACT (mult 3, Pi^2 = Pi, tr Pi = (3,0)) (V420 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: the 12 face weights are EXACTLY (1/4, 0) (V420 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-pool: 62 booked names present",
+   "ok": true,
+   "detail": "got 62"
+  },
+  {
+   "name": "T0-core: 32 booked names present",
+   "ok": true,
+   "detail": "got 32"
+  },
+  {
+   "name": "T0-replay-distinct: enumeration exacte hote E1/E2/E3 de V420 rejouee : compte distinct == 20 805",
+   "ok": true,
+   "detail": "got 20805"
+  },
+  {
+   "name": "T0-replay-best: les 5 meilleurs ratages height<=3 de V420 sont reproduits (nom + valeur string + 4 chiffres identiques a l'artefact)",
+   "ok": true,
+   "detail": "observed_coefficient: ['mult_o5_n1 - phi2', '(-4/3, -1/3)', '0.002125']; target_insertion: ['(m10/36^5 + comb_E_F) / phi2', '(9084683771/2099520000, -9471239731/6298560000)', '0.000741']; sum_factor_2.31_exact: ['phi2 / m4/36^2', '(82710/65789, 30690/65789)', '0.001126']; mu_req: ['(m6/36^3 + phi2) / comb_dim_F', '(41869/58320, 617/5400)', '0.0003351']; clock_twin: ['comb_F_V * fnorm_4', '(1/5, 0)', '2.0e-6']"
+  },
+  {
+   "name": "T0-composantes-pool: max |composante| du pool (float64) 1.341e+11 <= garde filet 1e+24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-n_exprs: 4728427520 expressions evaluees == P^4 x 5 x 64 (compte booke 4 728 427 520)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SONDE-M: pas d'overflow float64 (M_max fin, <= 1e300 : compte booke atteint, seuils adaptatifs finis partout) ; M_max = 2.592e+45 - SURETE non porteuse : 9.2e+30 >= 1e-05 -> tier exact OBLIGATOIRE et effectif sur TOUTS les 2946995 candidats (ADDENDA V450-1)",
+   "ok": true,
+   "detail": "16epsM=9.2e+30"
+  },
+  {
+   "name": "CAND-CAP: 2946995 candidats au filet 1e-05 (seuils adaptatifs) <= 4000000 (protocole booke)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-inclusion: meilleur ratage height-4 <= meilleur ratage height-3 de V420 pour les 5 cibles (les expressions degenerees de V420 peuplent le top-24 float de chaque bloc : table des ratages correcte et non sous-estimee, ADDENDA V450-2) [height4 <= V420]",
+   "ok": true,
+   "detail": "{'observed_coefficient': ['1.261389981e-7', '0.002125'], 'target_insertion': ['4.413204496e-7', '0.000741'], 'sum_factor_2.31_exact': ['4.277110796e-7', '0.001126'], 'mu_req': ['1.176763759e-7', '0.0003351'], 'clock_twin': ['2.105634509e-8', '2.0e-6']}"
+  },
+  {
+   "name": "chance: E_false = 0.6854 CONSIGNEE (densite sur VALEURS DISTINCTES exactes du tier, multiplicites consignees ; garde <= 1e-1 PORTANT UNIQUEMENT sur un hit eventuel - l'absence est un certificat EXHAUSTIF, elle ne depend pas de E_false, ADDENDA V450-1) [mult, distinct, densite, contrib]",
+   "ok": true,
+   "detail": "{'observed_coefficient': [19074, 39, '1.95e+6', '0.0080986'], 'target_insertion': [21809, 88, '4.4e+6', '0.0088'], 'sum_factor_2.31_exact': [19360, 35, '1.75e+6', '0.00804714'], 'mu_req': [23957, 122, '6.1e+6', '0.0122'], 'clock_twin': [2862795, 6483, '3.2415e+8', '0.6483']} hits=0"
+  },
+  {
+   "name": "datum-audit: 39 codons (>= 9 chiffres) des cinq cibles lues d'artefacts (coefficient V308, target_deficit V414, mu_req V325, feuille V209, sum_factor recalculee) : ZERO litterale dans la source",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "VERDICT: HAUTEUR-4-VIDEE - papier NON touche par le scan",
+   "ok": true,
+   "detail": "HAUTEUR-4-VIDEE"
+  }
+ ],
+ "property": "height-4 exhaustive scan of the certified golden-cell table (62^4 x 5 Catalan x 64 ops = 4728427520 expressions) against the five artifact-read OPEN targets, exact verification tier, GPU 1 prefilter under the component guard; no dial, paper untouched"
+}
