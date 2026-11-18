@@ -8836,3 +8836,48 @@ hwm consigne. Suite 318, tier 1, smoke V453_DEV_SMOKE=1
 Budget : A3 ~4 900 s + A2 ~300 s + A0 ~150 s + B ~300 s ≈
 1,6 h ; le run officiel est unique (A et B dans le meme script,
 meme garde de compte V452).
+
+## ADDENDA V453-0 (consomme AVANT l'officiel ; smoke vert
+2026-11-18, 365 s, pool 10, status TRANSCENDANTAL-CONSIGNE au
+smoke) — implementation et hygiene ; science intouchée :
+(1) Filet : STAGE UNIQUE fixe NET = 1e-09. Le « ladder conservee
+CAND_CAP 150 M » du booking devient une garde de SURETE : si la
+retention du tier depasse le cap (CAND_CAP 150 M hauteur 5,
+CAND-CAP4 20 M hauteur 4), TierCapExceeded enterre le run en
+MACHINERY-BROKEN — a filet fixe la descente de ladder n'a plus
+de sens scientifique et ne serait qu'une reduction silencieuse
+de la science. Fichet GPU max(NET, 16 eps M) RETABLI verbatim
+V450 (l'ADDENDA V452-2 est annule pour ce scan : son fichet
+16 Ev etait MESURE infaisable) ; la classe aveugle {Ev >
+fichet} est calculee et consignee par hauteur (h4 19,66 % / h5
+24,49 % au smoke) et le certificat est formule modulo elle.
+(2) Compte A2 corrige : 32^4 x 5 x 4^3 = 335 544 320 (le
+528 391 680 enonce au booking etait une coquille de
+multiplication ; la garde CALCULE le compte, jamais ne
+l'enonce). A3 : 120 259 084 288 confirme.
+(3) Habitat : t^q borne den <= 2 |num| <= 10 ; profondeur 2 sur
+PAIRES (t1 forme de profondeur 1 hors produits de puissances,
+t2 dans le noyau court atomes + t^q) ; produits de puissances
+pi^a phi^b e^c (den <= 2 |num| <= 8, c entier [-4,4]) comme
+formes seules — aligne sur l'enveloppe RAM ~O(1e6) du booking :
+1 745 494 valeurs distinctes au smoke. Garde T0-habitat =
+emis == compte SYMBOLIQUE FERME du generateur (2 263 098 au
+smoke, calcule de facon fermee a chaque boucle) + >= 1e5
+distincts + NON-VACUITE <= 1e-03 : mesuree 2,707e-06 au smoke
+— l'habitat retenu contient DEJA mieux que le scan de session
+anticipe ((10/7)ln5 a 6,6e-06).
+(4) T0-cibles : les artefacts conservent 18 chiffres ; la garde
+d'addition se joue a 1e-15 (1e-30 serait
+mathematiquement inatteignable avec la precision consignee) ;
+pire ecart smoke 1,95e-18 sur sum_factor.
+(5) Hygiene : scope systemd MemoryMax 3000M (le 1200M de V450
+est depasse par l'habitat : hwm smoke 2 425 Mo) ;
+MemorySwapMax=0, nice 19, BLAS 1 fil conserves. Determinisme
+structurel : echantillon T0 epingle sur la CAPTURE GPU (avant
+rejet de retention — un chunk dont tous les candidats sont
+rejetes ne doit pas vider l'echantillon) ; table transcendantale
+RE-EVALUEE en fin de run (identique a 0,0e+00) ; hash des
+egalites exactes A0 rejouees.
+(6) T0-hits-reproduction : NON portable au smoke pool 10 (les
+expressions de l'artefact V452 ne vivent pas dans le pool) —
+consignee sans effet au smoke, PORTEUSE a l'officiel.
