@@ -1,0 +1,434 @@
+{
+ "id": "V452_superstructure_height5_scan",
+ "tier": 1,
+ "suite": 317,
+ "status": "HAUTEUR-5-HIT-NAPPE",
+ "pass": true,
+ "paper": false,
+ "verdict": "HAUTEUR-5-HIT-NAPPE",
+ "gpu_backend": "prefiltre GPU 1 RTX 3090 en paires Q(sqrt5) float64 (ordre auteur ; GPU 0 du moteur jamais visible) ; tier d'exactitude Fraction+mpmath-50 en STREAMING INTERLEAVE par morceau - tout candidat revrifie exact, rien stocke entre morceaux",
+ "ledger_B": {
+  "provenance": "pool 62 noms + CORE 32 et machinerie exacte (K36, moments, charpoly, feuilles, projecteur, poids de face) repris VERBATIM de V420/V419/V417 ; les cinq cibles OPEN lues des artefacts V308/V414/V325/V209 (sum_factor recalculee au runtime) ; replay garde : compte distinct 20 805 et meilleurs ratages relus de l'artefact V420 ; decision bookee CORE 32 (campagne 62 a hauteur 5 = 3,28e+12 expressions consignee non bookee, plusieurs jours) ; genealogie : V420 (hauteur <= 3 fermee) puis V450 (hauteur 4 fermee, pool 62) puis ce scan (hauteur 5, CORE 32)",
+  "witness_semantics": "toute expression de 5 nombres certifies du CORE 32 avec 4 operations binaires {+ - * /} sur les paires exactes Q(sqrt5) ; le filet float64 large ne presume rien - le seuil adaptatif max(filet,16 eps M) garantit qu'aucun hit exact ne disparait pour les expressions ou la passe float64 est saine au premier ordre (Ev <= fichet applique) ; la classe AVEUGLE {Ev > fichet} est MESUREE (ncond, SONDE-E) et consignee - a profondeur 5 avec divisions, le float64 ne peut pas porter davantage (ADDENDA V452-2) ; hit = identite exacte verifiee dps50 avec provenance"
+ },
+ "data": {
+  "targets": {
+   "observed_coefficient": "2.076564111173832",
+   "target_insertion": "0.9638787569864106",
+   "sum_factor_2.31_exact": "2.29918173075941548",
+   "mu_req": "0.9737449189568225",
+   "clock_twin": "0.199998"
+  },
+  "inclusion_expected": {
+   "observed_coefficient": [
+    "V420",
+    "mult_o5_n1 - phi2",
+    "0.002125"
+   ],
+   "target_insertion": [
+    "V420",
+    "(m10/36^5 + comb_E_F) / phi2",
+    "0.000741"
+   ],
+   "sum_factor_2.31_exact": [
+    "V420",
+    "phi2 / m4/36^2",
+    "0.001126"
+   ],
+   "mu_req": [
+    "V450",
+    "comb_V_F / ((leaf_tr_pinv_K * m12/36^6) - phi)",
+    "1.176763759e-7"
+   ],
+   "clock_twin": null
+  },
+  "hits": [
+   {
+    "expr": "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)))",
+    "value": "(1016664599426316795641856/11712379419066209222349905, 118582070476800000000000/2342475883813241844469981)",
+    "target": "clock_twin",
+    "dev": "6.09e-10"
+   },
+   {
+    "expr": "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)))",
+    "value": "(-1016664599426316795641856/11712379419066209222349905, -118582070476800000000000/2342475883813241844469981)",
+    "target": "clock_twin",
+    "dev": "6.09e-10"
+   },
+   {
+    "expr": "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n1))",
+    "value": "(3660834379356381301294413/5046313862769070813112690, -237164677395402978515625/1009262772553814162622538)",
+    "target": "clock_twin",
+    "dev": "6.26e-10"
+   },
+   {
+    "expr": "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (mult_o5_n1 - leaf_det_IpK_pm1))",
+    "value": "(-3660834379356381301294413/5046313862769070813112690, 237164677395402978515625/1009262772553814162622538)",
+    "target": "clock_twin",
+    "dev": "6.26e-10"
+   },
+   {
+    "expr": "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))",
+    "value": "(808116123787872899568529/8459948089958169429483270, 79054534837265673828125/1691989617991633885896654)",
+    "target": "clock_twin",
+    "dev": "6.12e-10"
+   },
+   {
+    "expr": "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))",
+    "value": "(-808116123787872899568529/8459948089958169429483270, -79054534837265673828125/1691989617991633885896654)",
+    "target": "clock_twin",
+    "dev": "6.12e-10"
+   },
+   {
+    "expr": "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (comb_I_F * leaf_det_IpK_pm1)",
+    "value": "(1015082573650829/959635280363520, -73625439453125/191927056072704)",
+    "target": "clock_twin",
+    "dev": "6.29e-10"
+   },
+   {
+    "expr": "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 + mult_o5_n2)",
+    "value": "(2146756630457563819592519/4104868291384535406556345, -118582368500023876953125/820973658276907081311269)",
+    "target": "clock_twin",
+    "dev": "6.28e-10"
+   },
+   {
+    "expr": "(((mult_o5_n2 - leaf_det_IpK_pm1) / comb_I_F) - comb_V_E) / leaf_det_IpK_pm1",
+    "value": "(-1015082573650829/959635280363520, 73625439453125/191927056072704)",
+    "target": "clock_twin",
+    "dev": "6.29e-10"
+   }
+  ],
+  "best_exact_height5": {
+   "observed_coefficient": {
+    "expr": "comb_E_F + (m4/36^2 * (mult_o5_n1 - (leaf_sum_inv2_K * m10/36^5)))",
+    "value": "(-19431483623550163061/1936152228492000000, 5244032868662429093/968076114246000000)",
+    "dev_exact": "4.448976058e-8",
+    "source": "tier"
+   },
+   "target_insertion": {
+    "expr": "m4/36^2 + (mult_o5_n2 / (m4/36^2 - (mult_o5_n1 / leaf_tr_pinv_K)))",
+    "value": "(6254415186143/4098211048980, -515242963693/2049105524490)",
+    "dev_exact": "7.537965999e-9",
+    "source": "tier"
+   },
+   "sum_factor_2.31_exact": {
+    "expr": "(((leaf_sum_inv2_K / comb_V_E) - m2/36^1) / mult_o5_n6) * m10/36^5",
+    "value": "(-412029293168190689/9561245572800000, 38819243347048037/1912249114560000)",
+    "dev_exact": "5.052192822e-8",
+    "source": "float-candidat"
+   },
+   "mu_req": {
+    "expr": "((m10/36^5 - phi) - m12/36^6) / (phi + m10/36^5)",
+    "value": "(-1372040069898795302333/530835329604501802620, 63738512149628280871/88472554934083633770)",
+    "dev_exact": "2.037156979e-8",
+    "source": "float-candidat"
+   },
+   "clock_twin": {
+    "expr": "(leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - mult_o5_n6) - comb_dim_F)) / m2/36^1",
+    "value": "(1016664599426316795641856/11712379419066209222349905, 118582070476800000000000/2342475883813241844469981)",
+    "dev_exact": "6.091083775e-10",
+    "source": "float-candidat"
+   }
+  },
+  "n_exact_checked": 57937056,
+  "n_floatbest_recheck": 859824,
+  "nets_used": 1e-05,
+  "n_exprs": 120259084288,
+  "n_candidates": 57937056,
+  "maxM": "6.956e+56",
+  "adaptive": "seuil par expression = max(filet, 16 eps M_i) ; M_i = max des composantes de paires aux feuilles et a la racine (ADDENDA V450-0 verbatim, hauteurs 4 et 5 meme convention ; ADDENDA V452-2 : le fichet 16 Ev de V452-1 est MESURE infaisable - 28,75 Md de captures, tier 2,3 annees CPU)",
+  "E_audit": {
+   "note": "ADDENDA V452-2 : la passe suit la borne d'erreur premier-ordre (EA,EB) par recurrence conservatrice (popair5E) ; le certificat rendu est formule modulo la classe AVEUGLE {Ev > fichet applique} - seule cette classe peut echapper a l'audit sans que le float64 le voie ; COMPTE-SONDE consigne dans results/v452_count_E.json (28,75 Md captures au fichet 16 Ev, maxEv 3,016e+74)",
+   "maxEv_stage": "3.016e+74",
+   "n_plafonds_1e299": 0,
+   "n_ev_ge_quart_v": 1970172710,
+   "n_classe_aveugle": 32260492126,
+   "pct_classe_aveugle": "26.826"
+  },
+  "pool_choice": "CORE 32 booke (32^5 x 14 x 4^4) ; campagne 62 noms a hauteur 5 = 3,28e+12 expressions consignee non bookee (plusieurs jours)",
+  "shapes5_preorder": [
+   "101010100",
+   "101011000",
+   "101100100",
+   "101101000",
+   "101110000",
+   "110010100",
+   "110011000",
+   "110100100",
+   "110101000",
+   "110110000",
+   "111000100",
+   "111001000",
+   "111010000",
+   "111100000"
+  ],
+  "replay_height3": {
+   "distinct": 20805,
+   "best": {
+    "observed_coefficient": [
+     "mult_o5_n1 - phi2",
+     "(-4/3, -1/3)",
+     "0.002125"
+    ],
+    "target_insertion": [
+     "(m10/36^5 + comb_E_F) / phi2",
+     "(9084683771/2099520000, -9471239731/6298560000)",
+     "0.000741"
+    ],
+    "sum_factor_2.31_exact": [
+     "phi2 / m4/36^2",
+     "(82710/65789, 30690/65789)",
+     "0.001126"
+    ],
+    "mu_req": [
+     "(m6/36^3 + phi2) / comb_dim_F",
+     "(41869/58320, 617/5400)",
+     "0.0003351"
+    ],
+    "clock_twin": [
+     "comb_F_V * fnorm_4",
+     "(1/5, 0)",
+     "2.0e-6"
+    ]
+   }
+  },
+  "memory": {
+   "rss_peaks_mb": {
+    "exact-machinery": [
+     440,
+     440
+    ],
+    "replay-height3": [
+     446,
+     446
+    ],
+    "gpu-pass-forme0-arbre0": [
+     555,
+     555
+    ],
+    "gpu-pass-forme0-arbre255": [
+     644,
+     644
+    ],
+    "gpu-pass-forme1-arbre0": [
+     644,
+     644
+    ],
+    "gpu-pass-forme1-arbre255": [
+     667,
+     667
+    ],
+    "gpu-pass-forme2-arbre0": [
+     667,
+     667
+    ],
+    "gpu-pass-forme2-arbre255": [
+     694,
+     694
+    ],
+    "gpu-pass-forme3-arbre0": [
+     694,
+     694
+    ],
+    "gpu-pass-forme3-arbre255": [
+     719,
+     719
+    ],
+    "gpu-pass-forme4-arbre0": [
+     719,
+     719
+    ],
+    "gpu-pass-forme4-arbre255": [
+     731,
+     731
+    ],
+    "gpu-pass-forme5-arbre0": [
+     731,
+     731
+    ],
+    "gpu-pass-forme5-arbre255": [
+     780,
+     780
+    ],
+    "gpu-pass-forme6-arbre0": [
+     780,
+     780
+    ],
+    "gpu-pass-forme6-arbre255": [
+     792,
+     792
+    ],
+    "gpu-pass-forme7-arbre0": [
+     792,
+     792
+    ],
+    "gpu-pass-forme7-arbre255": [
+     823,
+     823
+    ],
+    "gpu-pass-forme8-arbre0": [
+     823,
+     823
+    ],
+    "gpu-pass-forme8-arbre255": [
+     870,
+     870
+    ],
+    "gpu-pass-forme9-arbre0": [
+     870,
+     870
+    ],
+    "gpu-pass-forme9-arbre255": [
+     884,
+     884
+    ],
+    "gpu-pass-forme10-arbre0": [
+     884,
+     884
+    ],
+    "gpu-pass-forme10-arbre255": [
+     896,
+     896
+    ],
+    "gpu-pass-forme11-arbre0": [
+     896,
+     896
+    ],
+    "gpu-pass-forme11-arbre255": [
+     907,
+     907
+    ],
+    "gpu-pass-forme12-arbre0": [
+     907,
+     907
+    ],
+    "gpu-pass-forme12-arbre255": [
+     927,
+     927
+    ],
+    "gpu-pass-forme13-arbre0": [
+     927,
+     927
+    ],
+    "gpu-pass-forme13-arbre255": [
+     939,
+     939
+    ],
+    "passe-gpu": [
+     939,
+     939
+    ],
+    "tier-fini": [
+     1053,
+     1053
+    ]
+   },
+   "host_note": "scope systemd MemoryMax 1200M (valeur V450), MemorySwapMax=0, nice 19, BLAS 1 fil ; chunks GPU <= 2 Go VRAM ; tier EXACT streamed interleave : RAM hote = O(chunk), cache pm2mp borne 2000000 ; GPU 0 du moteur jamais visible"
+  },
+  "verdict_tree": {
+   "HAUTEUR-5-VIDEE": "zero hit exact a 1e-09 sur l'habitat CORE32 a hauteur 5 : certificat EXHAUSTIF (independant de la densite) - le facteur maitre n'est pas dans les quintuples CORE32 a 1e-09",
+   "HAUTEUR-5-HIT-NAPPE": ">= 1 hit et E_false > 0.1 : les hits relvent de la DENSITE annoncee, jamais d'un claim d'inscription ; le tribunal V453 \u00ab critere de provenance : hauteur minimale + isolement de la valeur \u00bb est CONSIGNE en reserve (sans booking) par le pli",
+   "HAUTEUR-5-HIT-ISOLE": ">= 1 hit et E_false <= 0.1 : le chemin \u00ab solution \u00bb ; le pli ecrira le booking du tribunal V453 dans le MEME pli (pattern V437)",
+   "MACHINERY-BROKEN": "une garde T0 est tombee"
+  },
+  "next": "statut NAPPE consigne : a cette echelle la distance 1e-09 seule n'est PAS probante ; la question de la provenance (hauteur minimale, isolement) devient l'objet du tribunal V453 reserve par ce pli"
+ },
+ "checks": [
+  {
+   "name": "T0-gpu: ordre auteur 2026-11-17 - GPU 1 (RTX 3090) et sa VRAM ; device visible unique, VRAM libre >= 20 Go",
+   "ok": true,
+   "detail": "device visible unique : b'NVIDIA GeForce RTX 3090', VRAM libre 23.3 Go / 23.6 Go ; GPU 0 (moteur d'inference) jamais visible (CUDA_VISIBLE_DEVICES=1 epingle)"
+  },
+  {
+   "name": "T0-i: the 7 V417 exact leaves REPRODUCED pair-by-pair (V420/V450 anchor verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: golden-mode projector rebuilt EXACT (mult 3, Pi^2 = Pi, tr Pi = (3,0)) (V420/V450 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: the 12 face weights are EXACTLY (1/4, 0) (V420/V450 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-pool: 62 booked names present",
+   "ok": true,
+   "detail": "got 62"
+  },
+  {
+   "name": "T0-core: 32 booked names present",
+   "ok": true,
+   "detail": "got 32"
+  },
+  {
+   "name": "T0-replay-distinct: enumeration exacte hote E1/E2/E3 de V420 rejouee : compte distinct == 20 805",
+   "ok": true,
+   "detail": "got 20805"
+  },
+  {
+   "name": "T0-replay-best: les 5 meilleurs ratages height<=3 de V420 sont reproduits (nom + valeur string + 4 chiffres identiques a l'artefact)",
+   "ok": true,
+   "detail": "observed_coefficient: ['mult_o5_n1 - phi2', '(-4/3, -1/3)', '0.002125']; target_insertion: ['(m10/36^5 + comb_E_F) / phi2', '(9084683771/2099520000, -9471239731/6298560000)', '0.000741']; sum_factor_2.31_exact: ['phi2 / m4/36^2', '(82710/65789, 30690/65789)', '0.001126']; mu_req: ['(m6/36^3 + phi2) / comb_dim_F', '(41869/58320, 617/5400)', '0.0003351']; clock_twin: ['comb_F_V * fnorm_4', '(1/5, 0)', '2.0e-6']"
+  },
+  {
+   "name": "T0-composantes-pool: max |composante| du pool (float64) 1.341e+11 <= garde filet 1e+24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-n_exprs: 120259084288 expressions evaluees == P^5 x 14 x 4^4 (CORE 32 booke)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SONDE-M: pas d'overflow float64 (M_max fin, <= 1e300 : compte booke atteint, seuils adaptatifs finis partout) ; M_max = 6.956e+56 - SURETE non porteuse : tier exact OBLIGATOIRE et effectif sur TOUTS les 57937056 candidats (ADDENDA V450-1 verbatim)",
+   "ok": true,
+   "detail": "16epsM=2.5e+42"
+  },
+  {
+   "name": "SONDE-E (ADDENDA V452-2) : AUDIT consigne, SURETE non porteuse (comme SONDE-M) - fichet = max(NET,16 eps M) et la borne premier-ordre Ev est mesuree partout : maxEv = 3.016e+74 ; 0 expressions au plafond 1e299 ; 1970172710 expressions (1.64 % de l'espace) avec Ev >= 0,25|v_float| (valeur floatee grossiere) ; CLASSE AVEUGLE ncond = 32260492126 (26.83 % de l'espace) : Ev depasse le fichet applique - seule cette classe peut echapper a l'audit sans que le float64 le voie, et le certificat rendu est formule modulo elle (ADDENDA V452-2, COMPTE-SONDE consigne)",
+   "ok": true,
+   "detail": "maxEv=3.016e+74 nclamp=0 nsecond=1970172710 ncond=32260492126 nexprs=120259084288"
+  },
+  {
+   "name": "CAND-CAP: 57937056 candidats au filet 1e-05 (seuils adaptatifs) <= 150000000 (protocole booke, ladder 1e-05 -> 3e-06 -> 1e-06 plancher)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-determinisme: re-evaluation des 56 premiers candidats captures en fin de run -> meilleur ratage et provenance IDENTIQUES a 0.0e+00 (tier streaming stateless)",
+   "ok": true,
+   "detail": "sample=56 ; meilleur=(0, 1, 5378184, 4, 1.0) dev=2.0e-6 identique (bit a bit nstr30 + pair exact) au premier passage"
+  },
+  {
+   "name": "T0-melange-audit (RE-CIBLE V452-1): melanges aux graines 4520-4525 : la passe GPU (paires float64, decode base P, formes/operateurs) et le tier EXACT (Fraction Q(sqrt5)) designent la MEME valeur de paire a l'interieur de x64 la borne d'erreur premier-ordre Ev rejouee par l'hote sur le MEME graphe (plancher absolu 1e-12) - detecteur d'accord des moteurs (un desaccord decode_q / formes Catalan / chiffres d'operateurs tombe a O(|v|)), plus un test de conditionnement ; tries=200 evaluatees=197, pire ecart relatif vs Mh 8.06e-09 (CONSIGNE), pire ratio ecart/Ev 9.61e-02 (attendu <= 64 par construction)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-inclusion: meilleur ratage height-5 CORE32 <= attendu booke (attendus RELUS a runtime des artefacts V420 ET V450 parmi les expressions CORE-incluses ; jumeau : sanity 1e-15, jamais un record) [height5 <= attendu]",
+   "ok": true,
+   "detail": "{'observed_coefficient': ['4.448976058e-8', 'V420:0.002125'], 'target_insertion': ['7.537965999e-9', 'V420:0.000741'], 'sum_factor_2.31_exact': ['5.052192822e-8', 'V420:0.001126'], 'mu_req': ['2.037156979e-8', 'V450:1.176763759e-7'], 'clock_twin': ['6.091083775e-10', 'sanity (aucun record CORE32 atteignable)']}"
+  },
+  {
+   "name": "chance: E_false = 27.86 CONSIGNEE (densite sur VALEURS DISTINCTES exactes du tier via set 128-bits, multiplicites consignees, CAP 500000 par cible = densites MINORANTES ; garde (E_false <= 0.1) or not hits - ne porte PAS le verdict NAPPE qui est un statut booke, voit le tribunal V453 reserve) [mult, distinct, densite, contrib, cap]",
+   "ok": false,
+   "detail": "{'observed_coefficient': [7867379, 939, '4.695e+7', '0.194989', ''], 'target_insertion': [7955167, 1938, '9.69e+7', '0.1938', ''], 'sum_factor_2.31_exact': [7781111, 621, '3.105e+7', '0.142779', ''], 'mu_req': [8234426, 2038, '1.019e+8', '0.2038', ''], 'clock_twin': [26098973, 271279, '1.35639e+10', '27.1279', '']} hits=9"
+  },
+  {
+   "name": "datum-audit: 39 codons (>= 9 chiffres) des cinq cibles lues d'artefacts (coefficient V308, target_deficit V414, mu_req V325, feuille V209, sum_factor recalculee) : ZERO litterale dans la source",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "VERDICT: HAUTEUR-5-HIT-NAPPE - papier NON touche par le scan",
+   "ok": true,
+   "detail": "HAUTEUR-5-HIT-NAPPE"
+  }
+ ],
+ "property": "height-5 exhaustive scan over the booked CORE-32 habitat (P^5 x 14 Catalan x 4^4 ops, count computed not stated) against the five artifact-read OPEN targets, streamed exact tier, GPU 1 prefilter under the adaptive threshold; no dial, paper untouched"
+}

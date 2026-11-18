@@ -1,0 +1,154 @@
+{
+ "id": "V452_superstructure_height5_scan",
+ "tier": 1,
+ "suite": 317,
+ "status": "PROBE-CONSIGNEE",
+ "pass": true,
+ "paper": false,
+ "verdict": "PROBE-CONSIGNEE",
+ "gpu_backend": "prefiltre GPU 1 RTX 3090 en paires Q(sqrt5) float64 (ordre auteur ; GPU 0 du moteur jamais visible) ; tier d'exactitude Fraction+mpmath-50 en STREAMING INTERLEAVE par morceau - tout candidat revrifie exact, rien stocke entre morceaux",
+ "ledger_B": {
+  "provenance": "pool 62 noms + CORE 32 et machinerie exacte (K36, moments, charpoly, feuilles, projecteur, poids de face) repris VERBATIM de V420/V419/V417 ; les cinq cibles OPEN lues des artefacts V308/V414/V325/V209 (sum_factor recalculee au runtime) ; replay garde : compte distinct 20 805 et meilleurs ratages relus de l'artefact V420 ; decision bookee CORE 32 (campagne 62 a hauteur 5 = 3,28e+12 expressions consignee non bookee, plusieurs jours) ; genealogie : V420 (hauteur <= 3 fermee) puis V450 (hauteur 4 fermee, pool 62) puis ce scan (hauteur 5, CORE 32)",
+  "witness_semantics": "toute expression de 5 nombres certifies du CORE 32 avec 4 operations binaires {+ - * /} sur les paires exactes Q(sqrt5) ; le filet float64 large ne presume rien - le seuil adaptatif max(filet,16 eps M) garantit qu'aucun hit exact ne disparait ; hit = identite exacte verifiee dps50 avec provenance"
+ },
+ "data": {
+  "targets": {
+   "observed_coefficient": "2.076564111173832",
+   "target_insertion": "0.9638787569864106",
+   "sum_factor_2.31_exact": "2.29918173075941548",
+   "mu_req": "0.9737449189568225",
+   "clock_twin": "0.199998"
+  },
+  "inclusion_expected": {
+   "observed_coefficient": [
+    "V420",
+    "mult_o5_n1 - phi2",
+    "0.002125"
+   ],
+   "target_insertion": [
+    "V420",
+    "(m10/36^5 + comb_E_F) / phi2",
+    "0.000741"
+   ],
+   "sum_factor_2.31_exact": [
+    "V420",
+    "phi2 / m4/36^2",
+    "0.001126"
+   ],
+   "mu_req": [
+    "V450",
+    "comb_V_F / ((leaf_tr_pinv_K * m12/36^6) - phi)",
+    "1.176763759e-7"
+   ],
+   "clock_twin": null
+  },
+  "probe": {
+   "0.0001": {
+    "counts_by_target_sign": [
+     11226,
+     12699,
+     10609,
+     15397,
+     95595
+    ],
+    "total": 145526,
+    "pred_height5": "5.216e+07",
+    "maxM": "2.592e+45"
+   },
+   "1e-05": {
+    "counts_by_target_sign": [
+     9888,
+     9963,
+     9549,
+     10387,
+     80669
+    ],
+    "total": 120456,
+    "pred_height5": "4.317e+07",
+    "maxM": "2.592e+45"
+   },
+   "3e-06": {
+    "counts_by_target_sign": [
+     9552,
+     9687,
+     9485,
+     10169,
+     79317
+    ],
+    "total": 118210,
+    "pred_height5": "4.237e+07",
+    "maxM": "2.592e+45"
+   }
+  },
+  "probe_ratio_54": 358.4,
+  "shapes5": [
+   "101010100",
+   "101011000",
+   "101100100",
+   "101101000",
+   "101110000",
+   "110010100",
+   "110011000",
+   "110100100",
+   "110101000",
+   "110110000",
+   "111000100",
+   "111001000",
+   "111010000",
+   "111100000"
+  ]
+ },
+ "checks": [
+  {
+   "name": "T0-gpu: ordre auteur 2026-11-17 - GPU 1 (RTX 3090) et sa VRAM ; device visible unique, VRAM libre >= 20 Go",
+   "ok": true,
+   "detail": "device visible unique : b'NVIDIA GeForce RTX 3090', VRAM libre 23.3 Go / 23.6 Go ; GPU 0 (moteur d'inference) jamais visible (CUDA_VISIBLE_DEVICES=1 epingle)"
+  },
+  {
+   "name": "T0-i: the 7 V417 exact leaves REPRODUCED pair-by-pair (V420/V450 anchor verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: golden-mode projector rebuilt EXACT (mult 3, Pi^2 = Pi, tr Pi = (3,0)) (V420/V450 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: the 12 face weights are EXACTLY (1/4, 0) (V420/V450 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-pool: 62 booked names present",
+   "ok": true,
+   "detail": "got 62"
+  },
+  {
+   "name": "T0-core: 32 booked names present",
+   "ok": true,
+   "detail": "got 32"
+  },
+  {
+   "name": "T0-replay-distinct: enumeration exacte hote E1/E2/E3 de V420 rejouee : compte distinct == 20 805",
+   "ok": true,
+   "detail": "got 20805"
+  },
+  {
+   "name": "T0-replay-best: les 5 meilleurs ratages height<=3 de V420 sont reproduits (nom + valeur string + 4 chiffres identiques a l'artefact)",
+   "ok": true,
+   "detail": "observed_coefficient: ['mult_o5_n1 - phi2', '(-4/3, -1/3)', '0.002125']; target_insertion: ['(m10/36^5 + comb_E_F) / phi2', '(9084683771/2099520000, -9471239731/6298560000)', '0.000741']; sum_factor_2.31_exact: ['phi2 / m4/36^2', '(82710/65789, 30690/65789)', '0.001126']; mu_req: ['(m6/36^3 + phi2) / comb_dim_F', '(41869/58320, 617/5400)', '0.0003351']; clock_twin: ['comb_F_V * fnorm_4', '(1/5, 0)', '2.0e-6']"
+  },
+  {
+   "name": "T0-composantes-pool: max |composante| du pool (float64) 1.341e+11 <= garde filet 1e+24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-n_exprs (sonde PROBE height-4 CORE32) : 335544320 expressions == P^4 x 5 x 64, P=32",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "property": "height-5 exhaustive scan over the booked CORE-32 habitat (P^5 x 14 Catalan x 4^4 ops, count computed not stated) against the five artifact-read OPEN targets, streamed exact tier, GPU 1 prefilter under the adaptive threshold; no dial, paper untouched"
+}
