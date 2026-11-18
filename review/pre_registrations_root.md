@@ -8979,3 +8979,81 @@ liste des noms nuls est consignee a l'artefact. Cadres intouches
 (replay 20 805), forme petite + factorisations, datum-audit,
 determinisme, verdicts bookees. Le 1er dump officiel est RECOUVERT
 par le 2e run (rien n'etait plie).
+
+## BOOKING V455_superstructure_pool62_height5_scan (2026-11-18,
+ordre auteur « fait tous » — 2e des quatre decisions reservees
+au pli V453)
+
+Dernier habitat algebrique non ferme pour la maitresse O8 : la
+campagne 62 noms a hauteur 5, consignee NON BOOKEE dans
+V452 (data.pool_choice : « 3,28e+12 expressions ») et dans V453.
+V420 a ferme <=3 (pool 62, 20 805 valeurs exactes), V450 a ferme
+4 (pool 62, 4,73e+9), V452 a ferme 5 sur CORE 32 (1,20e+11,
+statut NAPPE sur le jumeau) ; reste 62^5 = 3,28e+12 (27,3 x V452)
+- le seul niveau ou le 2,31 n'a jamais ete cherche sur les 62
+noms. Le certificat sera rendu, comme a V450/V452, MODULO la
+classe AVEUGLE float64 MESUREE (SONDE-E) — doctrine V452-1/-2.
+
+Machinerie : reprise VERBATIM de V452 (pool 62 + CORE 32
+V420/V419/V417 exact ; formes catalanes C_4 = 14 triees
+pre-ordre ; constructeur programme/template/registres unique ;
+passe GPU 1 float64 paires Q(sqrt5) decode base P=62 cinq
+chiffres ; borne d'erreur premier-ordre (EA,EB) popair5E avec
+audit SONDE-E (classe aveugle consignee) et SONDE-M ; tier
+EXACT Fraction/mpmath-50 STREAMED INTERLEAVE, cache pm2mp borne
+2 M ; T0-melange 200 echantillons GPU-vs-exact graines
+4550-4555 porte ecart <= max(1e-12, 64 Ev) ; T0-determinisme ;
+datum-audit). Fichier NET booke : 1e-05 (retabli par ADDENDA
+V452-2 ; le fichet 16 Ev est MESURE infaisable), seuil par
+expression max(1e-05, 16 eps M_i), M_i max des composantes aux
+feuilles et a la racine (ADDENDA V450-0 verbatim) ; M_max
+consigne <= 1e300 (garde SONDE-M).
+
+Gardes T0 : T0-i/ii/iii (feuilles V417, projecteur exact,
+poids de face) ; T0-pool 62 ; T0-core 32 ; T0-gpu (RTX 3090
+GPU 1, VRAM libre >= 20 Go, GPU 0 du moteur jamais visible) ;
+T0-replay-distinct (V420 rejoue, 20 805) + T0-replay-best (5
+meilleurs ratages height<=3 de V420, 4 chiffres) ;
+SCAN-compte : 62^5 x 14 x 4^4 = 3 283 420 069 888 expressions,
+COMPTE SYMBOLIQUE CALCULE (produit des bornes de boucles),
+jamais enonce ; CAND-CAP 2 000 000 000 (attendu ~1,58e9 :
+densite de capture V452 4,8e-04/exp x 3,28e12) — CAP = arret
+propre du scan avec statut MACHINERY-BROKEN si depassee
+(derive de fichier trop gourmand) ; chance: CONSIGNEE sans
+porter le statut : E_false aux cibles OPEN a ±1e-09 evaluee
+depuis la densite locale du tier (lecon V452 E_false 27,86 — un
+hit pres d'une cible OPEN serait NEAR/tribunal, jamais
+certification) ; T0-INCLUSION (pattern V450-2, garde de la
+table elle-meme) : pour CHAQUE cible OPEN, le meilleur ratage
+exact height-5 pool 62 doit valoir <= best_exact_height4 de
+l'artefact V450 (pool 62 deja plie) — les formes degenerees de
+V450 (x*x/x) peuplent le height-5 : la garde attrape un bug de
+tier ou de decode ; T0-melange 200 (detecteur d'accord des DEUX
+moteurs) ; T0-determinisme (re-evaluation fin de run des
+meilleurs enregistres, 0,0e+00) ; datum-audit (codons >= 9
+chiffres des 5 cibles : ZERO litterale).
+
+Verdicts bookees : HAUTEUR-5-POOL62-VIDEE (zero hit exact a
+1e-09 sur les 5 cibles OPEN — attendu honnete au vu de V450
+(0 hit h4 pool 62) et V452 (aucun hit hors jumeau a h5 CORE32)) ;
+HAUTEUR-5-POOL62-HIT-NAPPE / -HIT-ISOLE (hit exact — le pli
+ouvrira le tribunal de la valeur, pattern V453 ; jamais
+certification directe, doctrine consignee) ; MACHINERY-BROKEN.
+Table des meilleurs ratages exacts PAR CIBLE enregistree par le
+tier (nom + paire exacte + ecart exact, lecon V450-2 : plus de
+minimum-float unique sans revalidation).
+
+Cout consigne AVANT run : GPU ~27,3 x la passe height-5 CORE32
+de V452 (3 470 s) ~ 26 h ; tier ~27,3 x 44,5 M captures ~ 1,3-1,6
+Md captures ~ 16-27 h CPU en streaming interleave ; budget wall
+~2 jours GPU 1, hygiene scope systemd MemoryMax 3000M (valeur
+V452), MemorySwapMax=0, nice 19, BLAS 1 fil, chunks GPU <=
+2,4 Go VRAM ; hwm consigne ; journal d'execution hors-depot ;
+run lance EN ARRIERE-PLAN (service nomme, garde de pret sur le
+log) pour que la session continue (moteur G3-G4 pendant le run).
+Graines 4550-4555. Suite 320, tier 1. Papier NON touche. Smoke
+V455_DEV_SMOKE=1 (pool 10, ~3,6e6 expressions, gardes
+parametrees) avant l'officiel ; dump officiel
+results/v455_superstructure_pool62_height5_scan.json.
+Pliage ensuite : ledger 39e compagnon + README + artefact ; la
+decision de cloture O8 se prendra avec ce certificat EN MAIN.
