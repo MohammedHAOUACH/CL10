@@ -8550,3 +8550,46 @@ CADRAN-HORSE-CONTACT sinon), pliage, hygiene 1800M/1200M.
 Budget ajoute : ~3-5 min GPU pour le spectre (22 vecteurs x 45
 generateurs x 4 GEMM, streaming verbatim V373 un vecteur a la
 fois). Reprise : smoke11 complet avant l'officiel.
+
+ADDENDA V451-5 (2026-11-18, consomme AVANT le run officiel -
+smoke12 rejoue : 23 gardes OK + T0-spectre-deformation tombe a
+dev 2,87e-01 ; le puncheon V451-4 visait une valeur NON
+CERTIFIEE, pas mon noyau) :
+(1) Investigation hors-ligne (rejou numpy du code V373 VERBATIM
+sur les vecteurs U3 de son propre cache _ck, sans re-solve) : le
+spectre de deformation du noyau chain_ell2 sous jl (couplage
+somme_a L(a) o J_r(a)) est CONSTANT par canal : {-96 x 8,
+-64 x 12, 0 x 2} - c'est un THEOREME de l'equation
+d'entrelacement (sur un vecteur Hom, action de fibre sommees =
+-J_r(a), donc jl = -C2 de paire restreint = -cv sur le bloc du
+canal). Le replay reproduit ce theoreme a 1e-13 pres.
+(2) Le repli V373 plie (commit a1eb63c1) a status
+V373-MACHINERY-DRIFT, pass=False, et ses deux gardes
+"kernel-basis deformation" (contact -64 : dev 6,43e+01 ; 2-link
+{-96,-96,-64,-64,0,0} : dev 9,60e+01) sont ROUGES dans son
+propre json - le ledger consigne "4 rouges inchanges
+V369/V373/V374/V381". Ses dk_factored (les petites valeurs
+-0,067..0,287) ne sont reproductibles ni par le code plie
+version actuelle, ni par le theoreme ci-dessus : le pli lui-
+meme declare "no spectral claim is made". V451-4 (moi) avait
+choisi cette valeur comme puncheon - erreur : une valeur
+SCELLÉE dans l'artefact n'est pas une valeur CERTIFIEE quand
+le pli qui l'emmet est rouge sur la garde qui la produit.
+(3) Puncheon FINAL (V451-5), invariant de base, non-vacue
+(une erreur de convention d'indice dans l'action de fibre du
+jl retombe a O(1) - c'est exactement le bug que j'ai eu et que
+cette garde a attrape), construit UNIQUEMENT sur des donnes
+CERTIFIEES lues de l'artefact V373 : par canal, les nautovalor
+du spectre de deformation de MES membres resolus (jl V373
+verbatim, blanchiment Gram verbatim) valent toutes -cv a 1e-06
+pres (cv = autovalor du Casimir de paire du canal, cle LUE de
+pair_census), avec multiplicite n = chain_hom_counts.
+chain_ell2 LUE du json ({0:2, 64:12, 96:8}). Les valeurs
+dk_factored du repli restent CONSIGNES dans le log (comparees,
+jamais portees), avec le statut rouge du pli cite. Le diagnostic
+ambient (recouvrement mien vs npz 0,02..5e-05, residu npz
+1e-01) reste consigne jamais porte (V451-4).
+(4) Garde d'etat : smoke13 complet AVANT l'officiel. Le theoreme
+(1) est consigne ici comme attendu THEORIQUE, pas comme mesure :
+la garde porte la multiplicite lue et la valeur lue, pas une
+prediction inventee.
