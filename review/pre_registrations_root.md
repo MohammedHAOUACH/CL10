@@ -8881,3 +8881,72 @@ egalites exactes A0 rejouees.
 (6) T0-hits-reproduction : NON portable au smoke pool 10 (les
 expressions de l'artefact V452 ne vivent pas dans le pool) —
 consignee sans effet au smoke, PORTEUSE a l'officiel.
+
+## BOOKING V454_twin_hitvalue_identification (2026-11-18, ordre
+auteur « fait tous » — 1re des quatre decisions reservees au pli
+V453 : identification -> pool62 hauteur 5 -> moteur G3-G4 ->
+cloture O8)
+
+Question : les 5 valeurs exactes du nuage jumeau (hitval1..5,
+re-trouvees a EGALITE EXACTE a hauteur 5 par V453) sont-elles
+des QUANTITES NOMMEES de la theorie, ecrites avec d'autres
+briques que la famille (d+leaf+m)/(I·leaf) ? Le doute auteur
+(consigne au ledger du pli V453 sous une forme honnete) meritait
+le test : la famille a des denominateurs suspects (puissances
+de 2 pour hitval4) ; une identite du type hitval = quantite
+certifiee V417/V209/V308/V325/V414 ou (a+b sqrt5)/n petit
+ferait du jumeau-approxime une consequence structurelle, PAS un
+reel du hasard. Le volet A de V453 a deja prouve hitval NOTIN
+{hauteurs <=3 pool 62} : l'identification ne peut donc passer
+que par (a) les quantites nommees HORS enumerations de noms
+(feuiiles exactes V417, cibles OPEN, K36/projecteur, horloges
+V209), (b) la forme a coefficients petits, (c) les produits/
+rapports hitval x quantite. DONNEE de dossier dans les deux cas
+— le statut O8 n'est pas modifie par ce scan ; il alimente la
+decision de cloture.
+
+Objet epingle : les 5 paires exactes LUES de l'artefact plie
+V453 (data.isolement[*].valeur) + les provenances d'expression
+LUES de l'artefact V452 (data.hits) - jamais re-chassees.
+
+Protocole (ZERO float64 sur les decisions ; le float ne sert
+qu'a CONSIGNER des distances dans les details) :
+(0) T0-hits-V453 : 5 groupes parses exacts, paires egales aux
+    hits V452 (relecture croisee des deux artefacts) ;
+    T0-engine : chaque expression provenance V452 est REJOUEE
+    par la machinerie exacte (formes/registres V453, noms du
+    pool) et reproduit la paire de l'artefact a 0,0e+00 (la
+    garde d'exactitude de tout le reste).
+(1) T0-replay-distinct (V420 verbatim, garde 20 805) : ensembles
+    S1/S2/S3 = valeurs exactes hauteur <=1 (<=1), <=2, <=3 du
+    pool 62 ; GARDE : hitval NOTIN S3 pour les 5 groupes
+    (re-confirmation independante du verdict V453 A0).
+(2) Batterie d'identification, par groupe x chaque quantite
+    nommee Q (feuiiles exactes V417 ; cinq cibles OPEN ; noms
+    du pool 62 ; trace/Pi du projecteur du mode d'or V419 ;
+    horloge pi/4 et jumeau V209) : test d'APPARTENANCE EXACTE
+    hitval+/-Q, hitval*Q, hitval/Q dans S2 - une appartenance =
+    identite formule fermee + pool, consignee verbatim.
+(3) Forme petite : hitval ramene a (U+W sqrt5)/N (entiers,
+    gcd=1) ; factorisation de N, U, W (legitime : ce sont des
+    entiers, pas des flottants) ; test (a+b sqrt5)/n avec
+    |a|,|b|,n <= 10^6 ; idem sur 1/hitval. La structure des
+    denominateurs (2^k ? 5^k ? 36^k ? comb_* ?) est CONSIGNEE
+    factorisation par factorisation - c'est DONNEE, jamais garde.
+(4) datum-audit : codons >= 9 chiffres des 5 paires : ZERO
+    litterale dans la source (les valeurs ne vivent que dans
+    les artefacts relus).
+Verdicts bookees : IDENTIFICATION-<groupe>-<relation> (au moins
+une appartenance trouvee - alors le pli nomme la relation et
+relance O8 par la porte structurelle) ; IDENTIFICATION-RIEN
+(attendu honnete au vu du deja-prouve NOTIN S3 - alors la
+decision de cloture O8 est documentee comme meritee) ;
+MACHINERY-BROKEN (garde T0 tombee).
+Graines : AUCUNE (enumeration exacte ; determinisme structurel
+par re-evaluation de la batterie en fin de run, identique a
+0,0e+00). Hygiene : CPU seul (AUCUN GPU - GPU 1 reserve aux
+chasses), scope MemoryMax 1200M, MemorySwapMax=0, nice 19,
+BLAS 1 fil ; S3 = 20 805 paires, rien de gros. Suite 319,
+tier 1. Smoke V454_DEV_SMOKE=1 (S2 seulement + batterie
+rabotee) avant l'officiel ; dump officiel
+results/v454_twin_hitvalue_identification.json.
