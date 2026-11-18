@@ -9205,3 +9205,21 @@ le device visible. Observation : smoke (V456_DEV_SMOKE=1) plus
 long que prevu (~1 h, solver polish sur blocs gants 10 Go
 VRAM) — pas une garde en echec ; si le compte smoke contredit la
 deuxieme voie, recheck booke par le log.
+
+ADDENDA V456-1 (2026-11-18) — SMOKE VERDICT + relance de la
+chaine. Smoke complet (4 404,5 s, 22 gardes OK) : verdict
+CADRE-PLAT (carte du cadran plate en mode dev ; consigne du
+smoke : « la carte est une DONNEE de dossier, pas une porte »).
+Le rc du script encode le verdict (FAIL -> rc!=0) : la chaine a
+donc saute l'officiel — conception de la chaine corrigee ici.
+Officiel relance manuellement (scope v456off2, GPU 0, CVD=0,
+MemoryMax 6G, log v456_officiel.log) : le verdict officiel sur
+l'objet entier est CE QUI PLIE ; s'il est CADRE-PLAT aussi, le
+pli consigne la rigidite propagee hors contact (le moteur de
+l'intuition « ladder » est mort au sens de V383/V384) sans
+toucher aux portes G3-G4 (NOT-EVALUEES). V455 attend derriere
+(garde de residence GPU 0 corrigee : le desktop est un
+compute-app permanent sur GPU 0 — la garde apps==0 du watch
+initial n'aurait jamais passe ; nouvelle garde : V456 absent du
+process-table ET >= 20 000 MiB libres, service transitoire
+v455relance6sys uid 1000).
