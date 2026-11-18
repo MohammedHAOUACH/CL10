@@ -8718,3 +8718,121 @@ porteuse (smoke2 : pire ratio ecart/Ev = 7,55e-02, OK).
 smoke 1e-05 rend la densite mesuree au smoke1 (~70 k
 candidats) sous la CAP smoke 1 M, un seul etage, quelques
 minutes.
+
+## BOOKING V453_twin_tribunal_transcendental_scan (2026-11-18, ordre auteur « fait tous »)
+
+Question maitresse O8 : deux questions nommees restent ouvertes
+apres le pli V452. (A) LE TRIBUNAL DU JUMEAU, reserve par le
+statut NAPPE : les 9 hits exacts de V452 (dev 6,091083775e-10 a
+6,29e-10 sur clock_twin) sont-ils des reecritures d'une MEME
+valeur, a quelle HAUTEUR MINIMALE cette valeur est-elle
+atteinte, et est-elle ISOLEE (combien de valeurs exactes
+distinctes a 1e-09) ? Critere booke au pli V452 : « provenance :
+hauteur minimale + isolement de la valeur ». (B) L'HABITAT
+TRANSCENDANTAL, jamais explore : les chasses V419/V420/V450/
+V452 n'ont teste que l'algébrique dans Q(sqrt5) ; or la
+DEFINITION certifiee du facteur maitresse est deja
+transcendantale par son exposant (facteur = observed/(feuille
+V209)^10, ledger 2701) et l'intuition auteur (2.31 = taux de
+compression, donc log/ratio de rangs, donc HORS Q(sqrt5) par
+nature) designe l'habitat ln/exp/pi comme le seul ou la
+question n'a jamais ete posee. Le scan de session (3 000 formes,
+hors depot) a trouve (10/7)ln5 a 6,6e-06 : dans un tel habitat
+c'est la densite du nuage, pas une preuve - il faut un habitat
+BORNE et un critere d'ISOLEMENT, sinon le tribunal rejoue le
+piege du jumeau.
+
+Objet epingle (A) : les 9 hits LUS de l'artefact plie archive/
+experiments/root_rebuild/V452_superstructure_height5_scan/
+results/v452_superstructure_height5_scan.json (cle data.hits :
+expr, value en paires Fraction exactes, dev) - jamais re-chasses
+: la valeur exacte (paire de Fractions) est la CIBLE, la chasse
+teste l'EGALITE exacte, pas l'approximation.
+(0) T0-hits : 9 hits, valeurs parsees exactes (Fraction), devs
+relus dans [6,0e-10, 6,4e-10], zero echec de parse ; valeurs
+distinctes a ±1 pres consignees.
+(A0) HAUTEUR 1..3 : enumeration EXHAUSTIVE exacte CORE32 -
+le replay distinct E1/E2/E3 de V420 (garde bookee 20 805) est
+REJOUE avec en plus le test d'egalite exacte de chaque valeur
+produite contre chaque valeur-hit. Coute ~2 min CPU, ZERO
+float64, zero angle mort : si une valeur-hit est atteinte a
+hauteur <=3, le tribunal le sait SANS condition.
+(A2) HAUTEUR 4 CORE32 (32^4 x 5 formes x 4^3 = 528 391 680
+expressions) : machinerie GPU du PROBE V452 verbatim, PLUS la
+borne d'erreur E de V452-1 (popairE sur les 5 formes height-4)
+; fichet = max(1e-09, 16 eps M) ; tier EXACT sur les captures :
+egalite exacte + table des distances minimales. La classe
+aveugle {Ev > fichet} est consignoee (SONDE-E) : le verdict de
+non-atteinte height-4 est formule modulo cette classe, comme a
+V452-2.
+(A3) HAUTEUR 5 CORE32 (120 259 084 288 expressions) : passe
+VERBATIM de V452 (14 formes x 4^4, fichet max(1e-09, 16 eps M)
+- le fichier NET passe de 1e-05 a 1e-09, les captures tombent
+sous 57,9 M ; ladder conservee CAND_CAP 150 M) avec les
+valeurs-hits comme CIBLES ; tier exact : egalite exacte +
+distinct a ±1e-09 (set 128 bits, CAP 500 k par valeur, CAP
+consgne = minorant) + mult. C'est l'ISOLEMENT mesure a la
+portee du critere (1e-09).
+Table de provenance PAR valeur-hit distincte : hauteur minimale
+atteinte {1..5} + expressions a la hauteur minimale (CAP 200,
+consgne) + mult et distinct a ±1e-09 a hauteur 5 + nombre de
+reecritures par valeur (familles - commutativite/associativite)
+. JAMAIS garde : DONNEE de dossier. Le papier n'est PAS touche
+par le volet A : un hit jumeau n'est pas une porte OPEN, et le
+statut V452 NAPPE n'est pas rouvert.
+
+Objet epingle (B) : les cinq cibles OPEN lues des artefacts a
+50 chiffres (observed V308, insertion V414, facteur de somme
+RECALCULEE au runtime comme V452, mu_req V325, jumeau V209
+0,1999980). Habitat BORNE, generateur in-script, COMPTE CALCULE
+pas enonce (garde T0-habitat : n_habitat == compte symbolique
+du generateur) :
+- atomes : 1, phi=(1+sqrt5)/2, sqrt5, pi, e, ln2, ln3, ln5,
+  lnPI, lnPHI (tous SYMBOLIQUES mpmath dps-60, zero litterale) ;
+- rationnels q : numerateur [-12,12], denominateur [1..12],
+  reduits ;
+- formes profondeur 1 : q*t sur tous (q,t), et t^q (t>0,
+  denom(q) <= 4, |num| <= 12) ;
+- formes profondeur 2 : t1 op t2 sur les formes profondeur 1
+  (op + - * / avec t2 != 0) ;
+- produits de puissances : PI^a PHI^b E^c (a,b : denom <= 4,
+  |num| <= 8 ; c entier [-4,4]) ;
+- dedup par valeur exacte (mpmath) - la garde de NON-VACUITE
+  exige au moins UNE forme a distance <= 1e-03 du facteur (le
+  scan de session anticipe (10/7)ln5 a 6,6e-06 : l'habitat doit
+  la contenir ; sinon le generateur est casse, garde rouge).
+Porte INSCRIPTION bookee : |forme - cible| <= 1e-12 (absolu,
+cibles ~O(1)) ET ISOLEMENT : la distance de la DEUXIEME forme
+(syntaxiquement distincte) >= 100 x la premiere. Les deux
+conditions ou rien : c'est le critere que la densite du scan de
+session montrait comme manquant. Sinon TRANSCENDANTAL-CONSIGNE :
+table des meilleures distances par cible (forme, distance,
+ratio d'isolement), consignee sans statut.
+
+Verdicts bookees : TRANSCENDANTAL-INSCRIT-<cible> (porte pleine
+atteinte - alors le pli ECRIRA le booking de la suite, pattern
+V437, sans toucher le papier) ; TRANSCENDANTAL-CONSIGNE (zero
+inscription - c'est l'attendu honnete : le facteur ne vient pas
+d'un log/pi/e a petits coefficients) ; MACHINERY-BROKEN (garde
+T0 tombee). Le volet A ne change pas le statut : ses verdicts
+sont des donnees (hauteur minimale + isolement), elles iront au
+ledger et au dossier jumeau pour la decision V454 (ou enterrer).
+
+Gardes T0 : T0-gpu (GPU 1, VRAM >= 20 Go - ordre auteur
+2026-11-17) ; T0-pool 62 + T0-core 32 (V452 verbatim) ;
+T0-replay-distinct 20 805 (V420 verbatim, sert A0) ;
+T0-cibles (5 cibles 50 chiffres lues d'artefacts ; facteur
+recalcule identique au relu V452 a 1e-30) ; T0-hits (9) ;
+T0-habitat (compte + non-vacuite) ; datum-audit (codons des 5
+cibles + des 9 valeurs-hits : ZERO litterale dans la source) ;
+determinisme : table transcendantale re-evaluee en fin de run
+identique a 0,0e+00 ; A0 rejoue identique (hash de la liste des
+egalites) ; SONDE-M/SONDE-E (audit non-porteur) ; CAND-CAP.
+Graines : AUCUNE (enumeration exhaustive ; le determinisme est
+structurel). Hygiene : GPU 1 seul, streaming interleave V452
+(RAM hote = O(chunk)), habitat borne (RAM ~O(1e6) valeurs),
+hwm consigne. Suite 318, tier 1, smoke V453_DEV_SMOKE=1
+(pool 10, habitat rabote, un stage par passe) avant l'officiel.
+Budget : A3 ~4 900 s + A2 ~300 s + A0 ~150 s + B ~300 s ≈
+1,6 h ; le run officiel est unique (A et B dans le meme script,
+meme garde de compte V452).
