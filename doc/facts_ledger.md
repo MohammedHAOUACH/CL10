@@ -4222,5 +4222,70 @@ Artefacts : v452_superstructure_height5_scan.json (tier 1, suite
 317, pass), v452_superstructure_height5_scan_probe.json (V452-0),
 v452_count_E.json (COMPTE-SONDE, diagnostic V452-2).
 
-Le corpus est a 362 experiences (358 publication), 358 PASS
+**V453, trente-septieme compagnon (booking 2026-11-18, commit
+d64ee96a ; ADDENDA V453-0 2b2d5f45 consomme AVANT implementation
+- stage unique fixe NET 1e-09, compte A2 corrige 335 544 320,
+habitat aligne sur l'enveloppe RAM du booking, T0-cibles a
+1e-15, scope 3000M ; implementation e35029b5a3, smoke vert 365 s
+; ordre auteur « fait tous ») — TRANSCENDANTAL-CONSIGNE : les
+DEUX questions nommees par le pli V452 attaquees dans le meme
+run unique (63 min). (A) TRIBUNAL DU JUMEAU : les 9 hits relus
+de l'artefact V452 = 5 VALEURS distinctes au signe pres
+(paires-Fraction exactes, JAMAIS re-chassees) ; test booke =
+EGALITE EXACTE de chaines de paires, zero float64 zero angle
+mort. A0 (replay V420 rejoue, pool 62 exhaustif aux hauteurs
+1..3, garde 20 805) : ZERO egale nulle part, pool 62 comme
+CORE32 ; meilleurs ratages height<=3 : 2,0006e-06 (pool) /
+1,1328e-05 (core) - loin du trou. Hauteur 4 CORE32 (335 544
+320 expressions, machinerie V452 + E-bounds, fichet V450 retabli
+max(1e-09, 16 eps M) - ADDENDA V452-2 annule pour ce scan) :
+58 644 captures GPU, ZERO retention sous 1e-09+marge dps-50,
+ZERO egale, certificat de non-atteinte formule MODULO la classe
+aveugle mesuree 33,75 % de l'espace. Hauteur 5 rejouee (120 259
+084 288 expressions, filet 1e-09 au lieu de 1e-05) : 44 512 991
+captures, retention 872 - et les 872 sont EXACTEMENT les egalites
+aux 5 valeurs (288/120/96/352/16) ; T0-hits-reproduction OK
+(machinerie V452 rejouee retrouve tout). HAUTEUR MINIMALE = 5
+pour les 5 valeurs (modulo classe aveugle height-4/5 mesuree
+41,93 % a height-5) : le nuage n'est PAS un niveau plus bas
+deguise. ISOLEMENT ±1e-09 (booke) : 9 valeurs distinctes par
+valeur-hit (elle-meme + 8 voisines capturees, CAP 500 k
+loin) - la NAPPE est confirmee au critere le plus serre, et la
+MULTIPLICITE (16 a 352 expressions par valeur) est une FAMILLE
+lisible : commutativite du denominateur + substitutions
+mult_o5_n1 <-> n4 sur la MEME expression-portee (comb_dim_F +
+(leaf_det_IpK_pm1 + mult_o5_nX)) / (comb_I_F leaf_det_IpK_pm1).
+DONNEES de dossier : le statut NAPPE de V452 n'est pas rouvert,
+le papier O8 n'est pas touche. (B) HABITAT TRANSCENDANTAL,
+jamais explore (les chasses V419-V452 ne testaient que
+Q(sqrt5)) : generateur in-script dps-60, atomes 1/phi/sqrt5/pi/
+e/ln2/ln3/ln5/lnPI/lnPHI, compte CALCULE : 2 263 098 emis ==
+compte symbolique FERME du generateur (garde), 1 745 494 valeurs
+distinctes (dedup exact dps-60) ; non-vacuite 2,707e-06 du
+facteur - DEJA mieux que le scan de session anticipe ((10/7)ln5
+a 6,6e-06) : l'habitat est plus dense qu'attendu, ce qui rend
+la porte d'ISOLEMENT indispensable. Meilleures distances par
+cible OPEN et ratio d'isolement : jumeau 3,4166e-07 (ratio 1,0 -
+piege consigne : la 2e forme syntaxique est une REECRITURE
+algebrique de la 1re, division par puissance negative),
+target_insertion 1,866e-06 (x2,46), coefficient observe
+2,083e-06 (x5,69), facteur 2.31 2,707e-06 (x1,51), mu_req
+3,907e-06 (x1,51) : NULLE inscription aux portes bookees
+(1e-12 ET isolement x100) - le facteur maitresse ne vient pas
+d'un ln/pi/e a petits rationnels ; TRANSCENDANTAL-CONSIGNE
+(attendu honnete du booking). Determinisme STRUCTUREL (zero
+graine) : table transcendantale re-evaluee en fin de run
+identique a 0,0e+00 ; liste des egalites A0 rejouee hash identique ;
+echantillon T0 epingle sur la CAPTURE GPU avant rejet de
+retention (lecon du smoke). Gardes : T0-cibles (pire ecart
+1,95e-18 vs artefact 18 chiffres), melange 198/200 OK (pire
+ratio ecart/Ev 1,23e-01), SONDE-M/E consignees non-porteuses
+(maxEv 3,016e+74, ZERO plafond), datum-audit 333 codons (cibles
++ paires-exactes des 9 hits) ZERO litterale dans la source.
+Hygiene : GPU 1 seul, scope MemoryMax 3000M, hwm 2425 Mo
+(habitat), wall 3779 s. Artefact :
+v453_twin_tribunal_transcendental_scan.json (tier 1, suite 318,
+pass) + run_v453_officiel.log.
+
+Le corpus est a 363 experiences (359 publication), 359 PASS
 + 4 rouges.
