@@ -4069,9 +4069,6 @@ ou la donnee enchevetree
 certifiee (forme V418/V449) ; la fourniture par recherche n'a
 pas encore epuise son habitat.**
 
-Le corpus est a 360 experiences (356 publication), 356 PASS
-+ 4 rouges.
-
 **V451, trente-cinquieme compagnon (booking 2026-11-18, commit
 cecbda95 ; ADDENDA V451-0 0516e624, V451-1 c29ea7c1, V451-2
 71c5d7aa, V451-3 88ca9d74 - chacun consomme AVANT l'implementa-
