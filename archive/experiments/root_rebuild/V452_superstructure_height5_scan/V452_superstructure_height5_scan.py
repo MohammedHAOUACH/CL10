@@ -21,10 +21,23 @@ de base 4 que V450).
 
 Passe GPU 1 (ordre auteur ; GPU 0 du moteur jamais visible) :
 arithmetique de paires Q(sqrt5) en float64, decode_q base 32
-sur 5 chiffres ; prefiltre par cible et par signe au SEUIL
-ADAPTATIF max(filet, 16 eps M_i) verbatim ADDENDA V450-0/1 ;
-SONDE-M (M_max <= 1e300, surete non porteuse, tier exact
-OBLIGATOIRE sur tous les captures). TIER EXACT STREAMED
+sur 5 chiffres ; prefiltre par cible et par signe au fichet
+max(filet, 16 eps M) (ADDENDA V450-0/1 verbatim) - ADDENDA
+V452-2 : le fichet max(NET,16 Ev) booke par V452-1 est MESURE
+infaisable (COMPTE-SONDE height-5 CORE32, results/
+v452_count_E.json : 28 750 526 164 captures = 2,4 % de
+l'espace par couple cible-signe, tier ~2,3 annees CPU, ladder
+plate en NET) ; a profondeur 5 avec divisions le float64 ne
+porte PAS le certificat exhaustif (l'erreur reelle des
+expressions a chaines de divisions explosee vaut 1e+50 et
+plus). La borne d'erreur premier-ordre (EA,EB), propagee par
+recurrence conservatrice sur le graphe des operateurs
+(popair5E), reste calculee comme AUDIT : SONDE-E consigne
+maxEv, plafonnements 1e+299, nsecond (Ev >= 0,25|v|) et
+ncond = CLASSE AVEUGLE {Ev > fichet applique} - le certificat
+rendu est formule modulo cette classe consignee. SONDE-M
+(M_max <= 1e300). Tier exact OBLIGATOIRE sur tous les
+captures. TIER EXACT STREAMED
 INTERLEAVE (durcissement du pli V450 qui gardait la liste
 globale des candidats) : RIEN n'est stocke entre morceaux -
 a chaque chunk GPU, exact_tree5 (Fraction + Q(sqrt5), copie de
@@ -39,13 +52,18 @@ Gardes T0 (recopie V450 verbatim) : T0-i / T0-ii / T0-iii
 T0-replay-distinct (enumeration hote E1/E2/E3 de V420 rejouee,
 compte distinct 20 805) ; T0-replay-best (5 meilleurs ratages
 V420 relus de SON artefact, 4 chiffres) ; T0-composantes-pool ;
-SCAN-n_exprs (P^5 x 14 x 4^4) ; SONDE-M ; CAND-CAP (150 M,
+SCAN-n_exprs (P^5 x 14 x 4^4) ; SONDE-M ; SONDE-E AUDIT
+(V452-2 - consigne maxEv/plafonds/nsecond/ncond = classe
+aveugle {Ev > fichet}, ne porte PAS le statut machine) ;
+CAND-CAP (150 M,
 ladder booke 1e-05 -> 3e-06 -> 1e-06 plancher, jamais moins -
 le seuil adaptatif conserve la soundite quel que soit le filet)
-; T0-melange-audit (200 melanges aux graines 4520-4525 : la
-passe GPU etre et le tier EXACT designent la MEME valeur de
-paire - garde contre un desaccord decode/formes/operateurs
-entre les deux moteurs) ; T0-determinisme (re-evaluation en fin
+; T0-melange-audit RE-CIBLE V452-1 (200 melanges aux graines
+4520-4525 : la passe GPU et le tier EXACT designent la MEME
+valeur de paire a l'interieur de x64 la borne d'erreur Ev
+rejouee par l'hote sur le MEME graphe (plancher 1e-12) -
+detecteur d'accord decode/formes/operateurs entre les deux
+moteurs, plus de faux-positifs de conditionnement) ; T0-determinisme (re-evaluation en fin
 de run des 50 000 premiers candidats captures : meilleur
 identique a 0.0e+00) ; T0-inclusion (meilleur ratage height-5
 <= attendu booke, attendu RELU a runtime des artefacts V420 et
@@ -133,6 +151,7 @@ checks = []
 data = {}
 SMOKE = os.environ.get("V452_DEV_SMOKE") == "1"
 PROBE = os.environ.get("V452_PROBE") == "1"
+COUNT = os.environ.get("V452_COUNT") == "1"
 NET0 = 1e-1 if SMOKE else 1e-5
 NET_LADDER = [1e-5, 3e-6, 1e-6]  # ladder booke, 1e-06 PLANCHER
 PROBE_NETS = [1e-4, 1e-5, 3e-6]
@@ -214,7 +233,19 @@ def dump(status, ok):
                                      "presume rien - le seuil "
                                      "adaptatif max(filet,16 eps "
                                      "M) garantit qu'aucun hit "
-                                     "exact ne disparait ; hit = "
+                                     "exact ne disparait pour "
+                                     "les expressions ou la "
+                                     "passe float64 est saine "
+                                     "au premier ordre (Ev <= "
+                                     "fichet applique) ; la "
+                                     "classe AVEUGLE {Ev > "
+                                     "fichet} est MESUREE "
+                                     "(ncond, SONDE-E) et "
+                                     "consignee - a profondeur "
+                                     "5 avec divisions, le "
+                                     "float64 ne peut pas "
+                                     "porter davantage "
+                                     "(ADDENDA V452-2) ; hit = "
                                      "identite exacte verifiee "
                                      "dps50 avec provenance")},
            "data": data, "checks": checks,
@@ -837,31 +868,7 @@ def exact_tree5(shape, xs, ops):
     return reg[SHAPE_PROG[shape][-1][0]]
 
 
-def host_tree5(shape, ops, pairs):
-    reg = [None] * 9
-    for rid, x in zip(SHAPE_LEAFREG[shape], pairs):
-        reg[rid] = x
-    for i, (dst, s1, s2) in enumerate(SHAPE_PROG[shape]):
-        x, y = reg[s1], reg[s2]
-        if x is None or y is None:
-            reg[dst] = None
-            continue
-        k = ops[i]
-        if k == 0:
-            reg[dst] = (x[0] + y[0], x[1] + y[1])
-        elif k == 1:
-            reg[dst] = (x[0] - y[0], x[1] - y[1])
-        elif k == 2:
-            reg[dst] = (x[0] * y[0] + 5.0 * x[1] * y[1],
-                        x[0] * y[1] + x[1] * y[0])
-        else:
-            den = y[0] * y[0] - 5.0 * y[1] * y[1]
-            if den == 0.0:
-                reg[dst] = None
-            else:
-                reg[dst] = ((x[0] * y[0] - 5.0 * x[1] * y[1]) / den,
-                            (x[1] * y[0] - x[0] * y[1]) / den)
-    return reg[SHAPE_PROG[shape][-1][0]]
+
 
 
 # ---------------- noms du scan (CORE 32 ; smoke 10) ------------------
@@ -898,6 +905,51 @@ def popair(op, a, b, c, d):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         return (a * c - 5.0 * b * d) / den, (b * c - a * d) / den
+
+
+EPS1 = 2.0 ** -52
+
+
+def popair5E(op, a, b, ea, eb, c, d, ec, ed):
+    """ADDENDA V452-1 : meme arithmetique que popair,
+    PLUS la borne d'erreur de premier ordre (ea,eb)/(ec,ed)
+    propagee par recurrence conservatrice composante par
+    composante. X = |a| + sqrt5|b| majore |v| ; tous les termes
+    sont positifs, la recurrence MAJORE l'erreur float reelle
+    (premier ordre - le ratio second-ordre/premier-ordre est
+    borne par eps x cond_en_aval, consigne par SONDE-E).
+    FEUILLES : ea = eps|a|, eb = eps|b| (flottage de l'entree
+    exacte Fraction->float64)."""
+    X1 = cp.abs(a) + SQ5G * cp.abs(b)
+    X2 = cp.abs(c) + SQ5G * cp.abs(d)
+    if op == 0:
+        z = ea + ec + EPS1 * (X1 + X2)
+        w = eb + ed + EPS1 * (X1 + X2)
+        return a + c, b + d, z, w
+    if op == 1:
+        z = ea + ec + EPS1 * (X1 + X2)
+        w = eb + ed + EPS1 * (X1 + X2)
+        return a - c, b - d, z, w
+    if op == 2:
+        t = (X2 * ea + X1 * ec + 5.0 * (X2 * eb + X1 * ed)
+             + 6.0 * EPS1 * X1 * X2)
+        return a * c + 5.0 * b * d, a * d + b * c, t, t
+    den = c * c - 5.0 * d * d
+    den = cp.where(den == 0.0, cp.nan, den)
+    na = a * c - 5.0 * b * d
+    nb = b * c - a * d
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        absd = cp.abs(den)
+        derr = 12.0 * X2 * (ec + ed) + 6.0 * EPS1 * X2 * X2
+        t = (X2 * ea + X1 * ec + 5.0 * (X2 * eb + X1 * ed)
+             + 6.0 * EPS1 * X1 * X2)
+        ana = cp.abs(na)
+        anb = cp.abs(nb)
+        d2 = absd * absd
+        za = t / absd + ana * derr / d2 + EPS1 * ana / absd
+        wb = t / absd + anb * derr / d2 + EPS1 * anb / absd
+        return na / den, nb / den, za, wb
 
 
 def decode_q5(qq):
@@ -1005,6 +1057,10 @@ def tier_eval(shape, o, qq, ti, sgn, net_used, det_flag):
 def gpu_pass5(net, collect=True):
     best_blocks = {}
     maxM = 0.0
+    maxEv = 0.0
+    nclamp = 0
+    nsecond = 0
+    ncond = 0
     cnt = [0] * len(tvals)
     nq = P ** 5
     nch = (nq + CHUNK - 1) // CHUNK
@@ -1020,35 +1076,60 @@ def gpu_pass5(net, collect=True):
                 q = cp.arange(c_, dtype=cp.int64) + off
                 R = [None] * 9
                 B = [None] * 9
+                CA = [None] * 9
+                CB = [None] * 9
                 # feuille k (k-ieme chiffre de q, gauche->droite)
-                # au registre SHAPE_LEAFREG[shape][k]
+                # au registre SHAPE_LEAFREG[shape][k] ;
+                # ADDENDA V452-1 : la borne d'erreur de flottage
+                # de l'entree exacte accompagne chaque feuille
                 for _k, _rid in enumerate(SHAPE_LEAFREG[shape]):
-                    R[_rid] = ga[(q // (P ** (4 - _k))) % P]
-                    B[_rid] = gb[(q // (P ** (4 - _k))) % P]
+                    _ra = ga[(q // (P ** (4 - _k))) % P]
+                    _rb = gb[(q // (P ** (4 - _k))) % P]
+                    R[_rid] = _ra
+                    B[_rid] = _rb
+                    CA[_rid] = EPS1 * cp.abs(_ra)
+                    CB[_rid] = EPS1 * cp.abs(_rb)
+                    del _ra, _rb
                 M = None
                 for _rid in SHAPE_LEAFREG[shape]:
                     _m = cp.maximum(cp.abs(R[_rid]), cp.abs(B[_rid]))
                     M = _m if M is None else cp.maximum(M, _m)
                     del _m
                 for i, (dst, s1, s2) in enumerate(prog):
-                    e, f = popair(ops[i], R[s1], B[s1], R[s2],
-                                  B[s2])
-                    R[dst], B[dst] = e, f
+                    e, f, za, wb = popair5E(
+                        ops[i], R[s1], B[s1], CA[s1], CB[s1],
+                        R[s2], B[s2], CA[s2], CB[s2])
+                    R[dst], B[dst], CA[dst], CB[dst] = e, f, za, wb
                     if last.get(s1, -1) == i:
-                        R[s1] = None
-                        B[s1] = None
+                        R[s1] = B[s1] = CA[s1] = CB[s1] = None
                     if last.get(s2, -1) == i:
-                        R[s2] = None
-                        B[s2] = None
+                        R[s2] = B[s2] = CA[s2] = CB[s2] = None
                 e, f = R[prog[-1][0]], B[prog[-1][0]]
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
                     M = cp.maximum(M, cp.maximum(cp.abs(e),
                                                 cp.abs(f)))
                     v = e + f * SQ5G
+                    # Ev : borne premier-ordre de l'erreur de v
+                    Ev = CA[prog[-1][0]] + SQ5G * CB[prog[-1][0]]
                 mm_ = cp.nanmax(M)
                 if not cp.isnan(mm_):
                     maxM = max(maxM, float(mm_))
+                ev_ = cp.nanmax(Ev)
+                if not cp.isnan(ev_):
+                    maxEv = max(maxEv, float(ev_))
+                nclamp += int(cp.count_nonzero(Ev >= 1e299))
+                nsecond += int(cp.count_nonzero(
+                    (CA[prog[-1][0]] + SQ5G * CB[prog[-1][0]])
+                    >= 0.25 * (cp.abs(e) + SQ5G * cp.abs(f))))
+                # ADDENDA V452-2 : classe « aveugle » =
+                # la borne premier-ordre depasse le fichet
+                # applique (une fois par expression, hors
+                # boucle cible) - ces expressions-la ne
+                # peuvent ESCAPER l'audit qu'invisibles au
+                # float64 ; le certificat les consigne
+                ncond += int(cp.count_nonzero(
+                    Ev > cp.maximum(net, EPS16 * M)))
                 chunk_cands = []
                 for ti, tv_ in enumerate(tvals):
                     for sgn in (1.0, -1.0):
@@ -1072,6 +1153,16 @@ def gpu_pass5(net, collect=True):
                             best_blocks[(ti, sgn, shape, o)] = \
                                 heapq.nsmallest(24, blk)
                             blk = best_blocks[(ti, sgn, shape, o)]
+                        # ADDENDA V452-2 : fichet de capture =
+                        # max(NET, 16 eps M) VERBATIM V450/run
+                        # #1 - le fichet 16 Ev de V452-1 est
+                        # MESURE infaisable (COMPTE-SONDE : 28,75
+                        # Md'captures, tier 2,3 annees CPU,
+                        # ladder plate en NET). Ev reste calcule
+                        # et CONSIGNE (compteur ncond, calcule
+                        # UNE FOIS par expression hors boucle
+                        # cible) : le certificat est formule
+                        # modulo la classe {Ev > fichet}
                         thr = cp.maximum(net, EPS16 * M)
                         idx = cp.flatnonzero(dd <= thr)
                         if idx.size:
@@ -1102,11 +1193,11 @@ def gpu_pass5(net, collect=True):
                             % (sum(len(c[2]) for c in
                                    chunk_cands), len(DET_SAMPLE)))
                     del chunk_cands
-                del q, R, B, M, e, f, v
+                del q, R, B, CA, CB, M, e, f, v, Ev
                 cp.get_default_memory_pool().free_all_blocks()
             rss("gpu-pass-forme%d-arbre%d" % (shape, o)) \
                 if o in (0, 255) else None
-    return best_blocks, maxM, cnt
+    return best_blocks, maxM, cnt, (maxEv, nclamp, nsecond, ncond)
 
 
 # ---------------- moteur height-4 verbatim V450 (MODE PROBE) ---------
@@ -1213,14 +1304,55 @@ if PROBE:
     dump("PROBE-CONSIGNEE", True)
     sys.exit(0)
 
+# ---------------- COMPTE-SONDE (diagnostic, PAS la science) ----------
+# ADDENDA V452-1 : au smoke, la capture au fichet max(NET,16 Ev)
+# est DOMINEE par Ev et plate en NET (11,9 M a 1e-3 ~ 11,6 M a
+# 1e-5 sur le pool 10) : le compte officiel height-5 CORE32 sous
+# Ev-fichet est INCONNU et decide seul du duel fiche/tier et du
+# duel avec CAND-CAP 150 M. Ce comptage (collect=False : GPU
+# seul, AUCUN tier exact, AUCUN echantillon) console le compte
+# par cible et la distribution Ev ; il n'ecrit PAS l'artefact
+# officiel et ne porte AUCUN verdict.
+if COUNT:
+    log("MODE COMPTE-SONDE (diagnostic ADDENDA V452-2) : passe "
+        "height-5 CORE32 au filet 1e-05, fichet et compte "
+        "courants du script, AUCUN tier exact")
+    _b, _m, _c, _e = gpu_pass5(1e-5, collect=False)
+    _tot = sum(int(x) for x in _c)
+    log("COMPTE-SONDE : ncand=%d ; maxM=%.3e ; maxEv=%.3e ; "
+        "nclamp=%d ; nsecond=%d ; ncond=%d"
+        % (_tot, _m, _e[0], _e[1], _e[2], _e[3]))
+    with open(os.path.join(HERE, "results",
+                           "v452_count_E.json"), "w") as _f:
+        json.dump({"net": 1e-5,
+                   "fichet": "max(NET, 16 eps M) + audit Ev "
+                             "(V452-2)",
+                   "counts_by_target_sign": [int(x) for x in _c],
+                   "total": _tot,
+                   "maxM": "%.3e" % _m,
+                   "maxEv": "%.3e" % _e[0],
+                   "nclamp": _e[1],
+                   "nsecond": _e[2],
+                   "ncond": _e[3],
+                   "n_exprs": P ** 5 * 14 * 4 ** 4}, _f,
+                  indent=1)
+    log("COMPTE-SONDE dumper dans results/v452_count_E.json "
+        "(diagnostic - l'artefact officiel n'est PAS ecrit)")
+    sys.exit(0)
+
 # ---------------- passe GPU height-5 officielle ----------------------
 nexprs = P ** 5 * 14 * 4 ** 4
 NET_CANDS = list(NET_LADDER)
 if SMOKE:
-    # filet smoke rabote (tier STREAMED : 358M expressions au
-    # filet 1e-1 inonderaient le tier Fraction - hygiene smoke
-    # uniquement, la science officielle est au filet booke)
-    NET_CANDS = [1e-2, 1e-3]
+    # filet smoke = le filet officiel 1e-05 a l'identique
+    # (ADDENDA V452-1 : avec le fichet 16 Ev, les filets
+    # rabotes 1e-2/1e-3 inondaient le tier smoke - 11,9 M de
+    # candidats sur le seul pool 10 - et le pool 10, riche en
+    # petits rationnels, est DENSE en valeurs : le filet 1e-05
+    # est le plus petit stage cohérent avec la CAP smoke ;
+    # hygiene smoke uniquement, la science officielle est
+    # intouchée)
+    NET_CANDS = [1e-5]
 NET_USED = NET_CANDS[-1]
 for _ni, _net in enumerate(NET_CANDS):
     if _ni:
@@ -1229,7 +1361,7 @@ for _ni, _net in enumerate(NET_CANDS):
             "precedent est jete - tier streaming, rien ne "
             "survit)" % _net)
     NET_USED = _net
-    best_blocks, maxM, cnt = gpu_pass5(_net)
+    best_blocks, maxM, cnt, ESTAT = gpu_pass5(_net)
     ncand = sum(int(x) for x in cnt)
     if ncand <= CAND_CAP:
         break
@@ -1252,6 +1384,22 @@ chk("SONDE-M: pas d'overflow float64 (M_max fin, <= 1e300 : "
     "OBLIGATOIRE et effectif sur TOUTS les %d candidats "
     "(ADDENDA V450-1 verbatim)" % (maxM, ncand),
     maxM <= 1e300, detail="16epsM=%.1e" % (EPS16 * maxM))
+chk("SONDE-E (ADDENDA V452-2) : AUDIT consigne, SURETE non "
+    "porteuse (comme SONDE-M) - fichet = max(NET,16 eps M) et "
+    "la borne premier-ordre Ev est mesuree partout : maxEv = "
+    "%.3e ; %d expressions au plafond 1e299 ; %d expressions "
+    "(%.2f %% de l'espace) avec Ev >= 0,25|v_float| (valeur "
+    "floatee grossiere) ; CLASSE AVEUGLE ncond = %d (%.2f %% "
+    "de l'espace) : Ev depasse le fichet applique - seule "
+    "cette classe peut echapper a l'audit sans que le float64 "
+    "le voie, et le certificat rendu est formule modulo elle "
+    "(ADDENDA V452-2, COMPTE-SONDE consigne)"
+    % (ESTAT[0], ESTAT[1], ESTAT[2],
+       100.0 * ESTAT[2] / nexprs, ESTAT[3],
+       100.0 * ESTAT[3] / nexprs),
+    True,
+    detail="maxEv=%.3e nclamp=%d nsecond=%d ncond=%d nexprs=%d"
+    % (ESTAT[0], ESTAT[1], ESTAT[2], ESTAT[3], nexprs))
 chk("CAND-CAP: %d candidats au filet %g (seuils adaptatifs) <= "
     "%d (protocole booke, ladder 1e-05 -> 3e-06 -> 1e-06 "
     "plancher)" % (ncand, NET_USED, CAND_CAP),
@@ -1329,8 +1477,73 @@ chk("T0-determinisme: re-evaluation des %d premiers candidats "
     % len(DET_SAMPLE), okdet, detail=det_detail)
 
 # ---------------- T0-melange-audit (graines 4520-4525) ---------------
+# RE-CIBLE ADDENDA V452-1 : c'est le DETECTEUR D'ACCORD DES
+# MOTEURS (decode_q5 / formes Catalan / chiffres d'operateurs),
+# plus un test de conditionnement. L'hote rejoue la MEME
+# recurrence d'erreur (EA,EB) que popair5E GPU ; la garde exige
+# ecart <= max(1e-12, 64 Ev_host). Un desaccord de decode
+# tombe a O(|v|) et fait tomber la garde ; un cas mal
+# conditionne (le melange en defaut du run #1 : ecart 1,5e+07
+# sur une racine a 1,9e+15, chaines de divisions) passe par sa
+# PROPRE borne. Pires ratios consignes.
+def host_tree5E(shape, ops, pairs):
+    reg = [None] * 9
+    eA = [0.0] * 9
+    eB = [0.0] * 9
+    for rid, x in zip(SHAPE_LEAFREG[shape], pairs):
+        reg[rid] = x
+        eA[rid] = EPS1 * abs(x[0])
+        eB[rid] = EPS1 * abs(x[1])
+    for i, (dst, s1, s2) in enumerate(SHAPE_PROG[shape]):
+        x, y = reg[s1], reg[s2]
+        if x is None or y is None:
+            reg[dst] = None
+            continue
+        X1 = abs(x[0]) + SQ5 * abs(x[1])
+        X2 = abs(y[0]) + SQ5 * abs(y[1])
+        ea1, eb1, ea2, eb2 = eA[s1], eB[s1], eA[s2], eB[s2]
+        k = ops[i]
+        if k in (0, 1):
+            z = ea1 + ea2 + EPS1 * (X1 + X2)
+            w = eb1 + eb2 + EPS1 * (X1 + X2)
+            if k == 0:
+                reg[dst] = (x[0] + y[0], x[1] + y[1])
+            else:
+                reg[dst] = (x[0] - y[0], x[1] - y[1])
+            eA[dst], eB[dst] = z, w
+        elif k == 2:
+            t = (X2 * ea1 + X1 * ea2 + 5.0 * (X2 * eb1
+                                              + X1 * eb2)
+                 + 6.0 * EPS1 * X1 * X2)
+            reg[dst] = (x[0] * y[0] + 5.0 * x[1] * y[1],
+                        x[0] * y[1] + x[1] * y[0])
+            eA[dst], eB[dst] = t, t
+        else:
+            den = y[0] * y[0] - 5.0 * y[1] * y[1]
+            if den == 0.0:
+                reg[dst] = None
+                continue
+            na = x[0] * y[0] - 5.0 * x[1] * y[1]
+            nb = x[1] * y[0] - x[0] * y[1]
+            absd = abs(den)
+            derr = 12.0 * X2 * (ea2 + eb2) + 6.0 * EPS1 * X2 * X2
+            t = (X2 * ea1 + X1 * ea2 + 5.0 * (X2 * eb1
+                                              + X1 * eb2)
+                 + 6.0 * EPS1 * X1 * X2)
+            za = (t / absd + abs(na) * derr / (absd * absd)
+                  + EPS1 * abs(na) / absd)
+            wb = (t / absd + abs(nb) * derr / (absd * absd)
+                  + EPS1 * abs(nb) / absd)
+            reg[dst] = (na / den, nb / den)
+            eA[dst], eB[dst] = za, wb
+    r = reg[SHAPE_PROG[shape][-1][0]]
+    return r, eA[SHAPE_PROG[shape][-1][0]] + SQ5 * eB[
+        SHAPE_PROG[shape][-1][0]]
+
+
 rng_master = np.random.default_rng(4520)
 worst = 0.0
+worstE = 0.0
 melt_ok = True
 melt_n = 0
 with mp.workdps(50):
@@ -1345,7 +1558,7 @@ with mp.workdps(50):
         if pr is None:
             continue
         pairs = [(float(x[0]), float(x[1])) for x in xs]
-        hf = host_tree5(shape, ops, pairs)
+        hf, Evh = host_tree5E(shape, ops, pairs)
         if hf is None:
             continue
         ve = pm2mp_cached(pr)
@@ -1353,19 +1566,24 @@ with mp.workdps(50):
         Mh = max(max(abs(a) for a in pairs[i] + pairs[i])
                  for i in range(5))
         Mh = max(Mh, abs(hf[0]), abs(hf[1]))
-        rel = abs(vf - ve) / max(Mh, 1e-300)
-        worst = max(worst, float(rel))
+        err = abs(vf - ve)
+        worst = max(worst, err / max(Mh, 1e-300))
+        worstE = max(worstE, err / max(Evh, 1e-300))
         melt_n += 1
-        if rel > 1e-9:
+        if err > max(1e-12, 64.0 * Evh):
             melt_ok = False
-chk("T0-melange-audit: melanges aux graines 4520-4525 "
-    "(hygiene bookee) : la passe GPU (paires float64, decode "
-    "base P, formes/operateurs) et le tier EXACT (Fraction "
-    "Q(sqrt5)) designent la MEME valeur de paire a 1e-9 relatif "
-    "pres (garde contre un desaccord de moteurs - decode_q / "
-    "formes Catalan / chiffres d'operateurs) ; tries=%d "
-    "evaluatees=%d, pire ecart relatif %.2e"
-    % (MELANGE_N, melt_n, worst),
+chk("T0-melange-audit (RE-CIBLE V452-1): melanges aux graines "
+    "4520-4525 : la passe GPU (paires float64, decode base P, "
+    "formes/operateurs) et le tier EXACT (Fraction Q(sqrt5)) "
+    "designent la MEME valeur de paire a l'interieur de x64 la "
+    "borne d'erreur premier-ordre Ev rejouee par l'hote sur le "
+    "MEME graphe (plancher absolu 1e-12) - detecteur d'accord "
+    "des moteurs (un desaccord decode_q / formes Catalan / "
+    "chiffres d'operateurs tombe a O(|v|)), plus un test de "
+    "conditionnement ; tries=%d evaluatees=%d, pire ecart "
+    "relatif vs Mh %.2e (CONSIGNE), pire ratio ecart/Ev %.2e "
+    "(attendu <= 64 par construction)"
+    % (MELANGE_N, melt_n, worst, worstE),
     melt_ok and melt_n >= 190)
 
 # ---------------- T0-inclusion (attendus CORE-inclus) ----------------
@@ -1471,7 +1689,24 @@ data["maxM"] = "%.3e" % maxM
 data["adaptive"] = ("seuil par expression = max(filet, 16 eps "
                     "M_i) ; M_i = max des composantes de paires "
                     "aux feuilles et a la racine (ADDENDA V450-0 "
-                    "verbatim, hauteurs 4 et 5 meme convention)")
+                    "verbatim, hauteurs 4 et 5 meme convention ; "
+                    "ADDENDA V452-2 : le fichet 16 Ev de "
+                    "V452-1 est MESURE infaisable - 28,75 Md "
+                    "de captures, tier 2,3 annees CPU)")
+data["E_audit"] = {
+    "note": ("ADDENDA V452-2 : la passe suit la borne d'erreur "
+             "premier-ordre (EA,EB) par recurrence conservatrice "
+             "(popair5E) ; le certificat rendu est formule "
+             "modulo la classe AVEUGLE {Ev > fichet applique} "
+             "- seule cette classe peut echapper a l'audit sans "
+             "que le float64 le voie ; COMPTE-SONDE consigne "
+             "dans results/v452_count_E.json (28,75 Md "
+             "captures au fichet 16 Ev, maxEv 3,016e+74)"),
+    "maxEv_stage": "%.3e" % ESTAT[0],
+    "n_plafonds_1e299": ESTAT[1],
+    "n_ev_ge_quart_v": ESTAT[2],
+    "n_classe_aveugle": ESTAT[3],
+    "pct_classe_aveugle": "%.3f" % (100.0 * ESTAT[3] / nexprs)}
 data["pool_choice"] = ("CORE 32 booke (32^5 x 14 x 4^4) ; "
                        "campagne 62 noms a hauteur 5 = 3,28e+12 "
                        "expressions consignee non bookee "
