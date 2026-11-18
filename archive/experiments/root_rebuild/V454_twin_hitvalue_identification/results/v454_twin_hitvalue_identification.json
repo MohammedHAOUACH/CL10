@@ -1,0 +1,502 @@
+{
+ "id": "V454_twin_hitvalue_identification",
+ "tier": 1,
+ "suite": 319,
+ "status": "IDENTIFICATION-RIEN",
+ "pass": true,
+ "paper": false,
+ "verdict": "IDENTIFICATION-RIEN",
+ "gpu_backend": "AUCUN GPU - CPU seul (ordre auteur : GPU reserve aux chasses ; machinerie exacte Fraction+mpmath uniquement, cupy non importe)",
+ "ledger_B": {
+  "provenance": "pool 62 noms + CORE 32 et machinerie exacte (K36, moments, charpoly, feuilles, projecteur, poids de face) repris VERBATIM de V420/V419/V417 via V452/V453 ; les 9 hits LUS de l'artefact plie V452 (data.hits) CROISES avec les 5 valeurs de data.isolement de l'artefact plie V453 - jamais re-chasses ; genealogie : V452 (statut NAPPE, 9 hits jumeau) -> V453 (tribunal : hauteur minimale 5 + isolement 9/1e-09) -> ce scan (identification des VALEURS aux quantites nommees) ; premier habitat transcendantal ferme, question Jamais posee (V419/V420/V450/V452/V453 = Q(sqrt5) et ln/pi/e bornes seulement) : les valeurs-hits sont-elles nommees ?",
+  "witness_semantics": "pour chaque valeur-hit exacte (paire Fraction Q(sqrt5) lue des artefacts) : (a) rejeu EXACT de chaque expression provenance V452 par l'evaluateur d'arbres sur paires (0,0 string a string) ; (b) apartenance exacte de hitval et de hitval op quantite-nommee aux enumerations exhaustives S1/S2/S3 (hauteurs 1-3 du pool 62, replay V420 verbatim garde 20 805, taggees par niveau) - une apartenance = identite formule fermee ; (c) forme canonique (U+W sqrt5)/N factorisee entier par entier + test coefficients <= 1e6, idem 1/hitval ; zero float64 sur les decisions"
+ },
+ "data": {
+  "targets": {
+   "observed_coefficient": "2.076564111173832",
+   "target_insertion": "0.9638787569864106",
+   "sum_factor_2.31_exact": "2.29918173075941548",
+   "mu_req": "0.9737449189568225",
+   "clock_twin": "0.199998"
+  },
+  "hit_groups_read": [
+   {
+    "label": "hitval1",
+    "value": "(-1016664599426316795641856/11712379419066209222349905, -118582070476800000000000/2342475883813241844469981)",
+    "mp": "-0.199997999390891623",
+    "n_expr_v452": 2,
+    "exprs_v452": [
+     "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)))",
+     "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)))"
+    ]
+   },
+   {
+    "label": "hitval2",
+    "value": "(-3660834379356381301294413/5046313862769070813112690, 237164677395402978515625/1009262772553814162622538)",
+    "mp": "-0.199997999373928861",
+    "n_expr_v452": 2,
+    "exprs_v452": [
+     "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n1))",
+     "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (mult_o5_n1 - leaf_det_IpK_pm1))"
+    ]
+   },
+   {
+    "label": "hitval3",
+    "value": "(-808116123787872899568529/8459948089958169429483270, -79054534837265673828125/1691989617991633885896654)",
+    "mp": "-0.199997999387842052",
+    "n_expr_v452": 2,
+    "exprs_v452": [
+     "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))",
+     "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))"
+    ]
+   },
+   {
+    "label": "hitval4",
+    "value": "(-1015082573650829/959635280363520, 73625439453125/191927056072704)",
+    "mp": "-0.199997999370879238",
+    "n_expr_v452": 2,
+    "exprs_v452": [
+     "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (comb_I_F * leaf_det_IpK_pm1)",
+     "(((mult_o5_n2 - leaf_det_IpK_pm1) / comb_I_F) - comb_V_E) / leaf_det_IpK_pm1"
+    ]
+   },
+   {
+    "label": "hitval5",
+    "value": "(-2146756630457563819592519/4104868291384535406556345, 118582368500023876953125/820973658276907081311269)",
+    "mp": "-0.199997999372044091",
+    "n_expr_v452": 1,
+    "exprs_v452": [
+     "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 + mult_o5_n2)"
+    ]
+   }
+  ],
+  "nommes_zero_valus": [
+   "mult_o3_n1",
+   "mult_o3_n2",
+   "mult_o3_n4",
+   "mult_o3_n5",
+   "sqrt5"
+  ],
+  "batterie": {
+   "groupes_testes": [
+    "hitval1",
+    "hitval2",
+    "hitval3",
+    "hitval4",
+    "hitval5"
+   ],
+   "quantites_nommees": 68,
+   "n_relations_testees": 4080,
+   "appartenances": {
+    "hitval1": [],
+    "hitval2": [],
+    "hitval3": [],
+    "hitval4": [],
+    "hitval5": []
+   }
+  },
+  "levels": {
+   "S1_noms_seuls": 42,
+   "S2_distinct": 3671,
+   "S2_plus_S3_total_replay_V420": 20805
+  },
+  "formes_petites": {
+   "hitval1": {
+    "valeur": {
+     "U": "-1016664599426316795641856",
+     "W": "-592910352384000000000000",
+     "N": "11712379419066209222349905",
+     "fact_U": {
+      "2": 29,
+      "3": 1,
+      "13": 1,
+      "23": 1,
+      "7487": 1,
+      "281973017": 1
+     },
+     "fact_W": {
+      "2": 29,
+      "3": 1,
+      "5": 12,
+      "7": 1,
+      "17": 1,
+      "12671": 1
+     },
+     "fact_N": {
+      "5": 1,
+      "2342475883813241844469981": 1
+     },
+     "petit_test_1e6": false
+    },
+    "inverse": {
+     "U": "3156142307527105",
+     "W": "-1840635986328125",
+     "N": "191927056072704",
+     "fact_U": {
+      "5": 1,
+      "13": 1,
+      "23": 1,
+      "7487": 1,
+      "281973017": 1
+     },
+     "fact_W": {
+      "5": 13,
+      "7": 1,
+      "17": 1,
+      "12671": 1
+     },
+     "fact_N": {
+      "2": 31,
+      "3": 1,
+      "31": 3
+     },
+     "petit_test_1e6": false
+    }
+   },
+   "hitval2": {
+    "valeur": {
+     "U": "-3660834379356381301294413",
+     "W": "1185823386977014892578125",
+     "N": "5046313862769070813112690",
+     "fact_U": {
+      "3": 1,
+      "139": 1,
+      "1223": 1,
+      "10321": 1,
+      "10949": 1,
+      "45439": 1,
+      "1397953": 1
+     },
+     "fact_W": {
+      "3": 1,
+      "5": 12,
+      "4481": 1,
+      "361313143871": 1
+     },
+     "fact_N": {
+      "2": 1,
+      "5": 1,
+      "321961": 1,
+      "191762689": 1,
+      "8173477661": 1
+     },
+     "petit_test_1e6": false
+    },
+    "inverse": {
+     "U": "-6101390632260635502157355",
+     "W": "-1976372311628358154296875",
+     "N": "2104117646008366114103346",
+     "fact_U": {
+      "5": 1,
+      "139": 1,
+      "1223": 1,
+      "10321": 1,
+      "10949": 1,
+      "45439": 1,
+      "1397953": 1
+     },
+     "fact_W": {
+      "5": 13,
+      "4481": 1,
+      "361313143871": 1
+     },
+     "fact_N": {
+      "2": 1,
+      "3": 1,
+      "89": 1,
+      "2089": 1,
+      "195541": 1,
+      "9646116209831": 1
+     },
+     "petit_test_1e6": false
+    }
+   },
+   "hitval3": {
+    "valeur": {
+     "U": "-808116123787872899568529",
+     "W": "-395272674186328369140625",
+     "N": "8459948089958169429483270",
+     "fact_U": {
+      "97": 1,
+      "8331094059668792779057": 1
+     },
+     "fact_W": {
+      "5": 12,
+      "53": 1,
+      "512927": 1,
+      "59555971": 1
+     },
+     "fact_N": {
+      "2": 1,
+      "3": 1,
+      "5": 1,
+      "521": 1,
+      "751": 1,
+      "6029": 1,
+      "136421": 1,
+      "876278731": 1
+     },
+     "petit_test_1e6": false
+    },
+    "inverse": {
+     "U": "12121741856818093493527935",
+     "W": "-5929090112794925537109375",
+     "N": "227219063113814162622538",
+     "fact_U": {
+      "3": 1,
+      "5": 1,
+      "97": 1,
+      "8331094059668792779057": 1
+     },
+     "fact_W": {
+      "3": 1,
+      "5": 13,
+      "53": 1,
+      "512927": 1,
+      "59555971": 1
+     },
+     "fact_N": {
+      "2": 1,
+      "187471": 1,
+      "1758851": 1,
+      "344549499289": 1
+     },
+     "petit_test_1e6": false
+    }
+   },
+   "hitval4": {
+    "valeur": {
+     "U": "-1015082573650829",
+     "W": "368127197265625",
+     "N": "959635280363520",
+     "fact_U": {
+      "1549": 1,
+      "655314766721": 1
+     },
+     "fact_W": {
+      "5": 12,
+      "7": 1,
+      "17": 1,
+      "12671": 1
+     },
+     "fact_N": {
+      "2": 31,
+      "3": 1,
+      "5": 1,
+      "31": 3
+     },
+     "petit_test_1e6": false
+    },
+    "inverse": {
+     "U": "-8174524606068416021790720",
+     "W": "-2964551761920000000000000",
+     "N": "2960663157466758155530019",
+     "fact_U": {
+      "2": 29,
+      "3": 1,
+      "5": 1,
+      "1549": 1,
+      "655314766721": 1
+     },
+     "fact_W": {
+      "2": 29,
+      "3": 1,
+      "5": 13,
+      "7": 1,
+      "17": 1,
+      "12671": 1
+     },
+     "fact_N": {
+      "11": 1,
+      "1051": 1,
+      "1471": 1,
+      "2039731": 1,
+      "85350885079": 1
+     },
+     "petit_test_1e6": false
+    }
+   },
+   "hitval5": {
+    "valeur": {
+     "U": "-2146756630457563819592519",
+     "W": "592911842500119384765625",
+     "N": "4104868291384535406556345",
+     "fact_U": {
+      "2146756630457563819592519": 1
+     },
+     "fact_W": {
+      "5": 12,
+      "23": 1,
+      "105589865516543": 1
+     },
+     "fact_N": {
+      "5": 1,
+      "820973658276907081311269": 1
+     },
+     "petit_test_1e6": false
+    },
+    "inverse": {
+     "U": "-10733783152287819097962595",
+     "W": "-2964559212500596923828125",
+     "N": "3472513078571295509045644",
+     "fact_U": {
+      "5": 1,
+      "2146756630457563819592519": 1
+     },
+     "fact_W": {
+      "5": 13,
+      "23": 1,
+      "105589865516543": 1
+     },
+     "fact_N": {
+      "2": 2,
+      "499": 1,
+      "1739736011308264283089": 1
+     },
+     "petit_test_1e6": false
+    }
+   }
+  },
+  "replay_height3": {
+   "distinct": 20805,
+   "best": {
+    "observed_coefficient": [
+     "mult_o5_n1 - phi2",
+     "(-4/3, -1/3)",
+     "0.002125"
+    ],
+    "target_insertion": [
+     "(m10/36^5 + comb_E_F) / phi2",
+     "(9084683771/2099520000, -9471239731/6298560000)",
+     "0.000741"
+    ],
+    "sum_factor_2.31_exact": [
+     "phi2 / m4/36^2",
+     "(82710/65789, 30690/65789)",
+     "0.001126"
+    ],
+    "mu_req": [
+     "(m6/36^3 + phi2) / comb_dim_F",
+     "(41869/58320, 617/5400)",
+     "0.0003351"
+    ],
+    "clock_twin": [
+     "comb_F_V * fnorm_4",
+     "(1/5, 0)",
+     "2.0e-6"
+    ]
+   }
+  },
+  "A0_notin_S123": {
+   "hitval1": true,
+   "hitval2": true,
+   "hitval3": true,
+   "hitval4": true,
+   "hitval5": true
+  },
+  "memoire": {
+   "rss_peaks_mb": {
+    "exact-machinery": [
+     81,
+     81
+    ],
+    "hits-read": [
+     81,
+     81
+    ],
+    "replay-height3": [
+     87,
+     87
+    ],
+    "batterie-A": [
+     87,
+     87
+    ],
+    "formes": [
+     93,
+     95
+    ]
+   },
+   "hote": "CPU seul, aucun cupy importe ; scope systemd MemoryMax 1200M, MemorySwapMax=0, nice 19, BLAS 1 fil ; S3 = 20 805 paires Fraction"
+  },
+  "verdict_tree": {
+   "IDENTIFICATION-<groupe>-<relation>": "au moins une appartenance exacte trouvee dans S2/S3 - la valeur-hit est une QUANTITE NOMMEE ecrite autrement ; le pli nomme la relation et relance O8 par la porte structurelle (pattern V437)",
+   "IDENTIFICATION-RIEN": "aucune apartenance, aucune forme petite : les valeurs du nuage jumeau ne sont pas des quantites nommees aux habitats testes - la decision de cloture O8 est documentee comme meritee ; DONNEES de dossier (formes factorisees consignees), statut O8 non modifie",
+   "MACHINERY-BROKEN": "une garde T0 est tombee"
+  },
+  "next": "les deux questions fermees a V453 ont leurs trois habitats documentes (algcbrique <=3, hauteur 4-5 CORE32, transcendantal borne, nommees ici) : la decision de cloture O8 (enterrement ou habitat nomme par l'auteur) est documentee par ce scan ; le papier n'est pas touche."
+ },
+ "checks": [
+  {
+   "name": "T0-i: the 7 V417 exact leaves REPRODUCED pair-by-pair (V420/V450/V453 anchor verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: golden-mode projector rebuilt EXACT (mult 3, Pi^2 = Pi, tr Pi = (3,0)) (V420/V450/V453 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: the 12 face weights are EXACTLY (1/4, 0) (V420/V450/V453 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-pool: 62 booked names present",
+   "ok": true,
+   "detail": "got 62"
+  },
+  {
+   "name": "T0-core: 32 booked names present",
+   "ok": true,
+   "detail": "got 32"
+  },
+  {
+   "name": "T0-hits-V452+V453: 9 hits clock_twin relus de V452 (parse exact zero echec, devs dans [6,0e-10, 6,4e-10]) ; regroupement au signe pres : 5 groupes == les 5 valeurs data.isolement de l'artefact V453, CLES CANONIQUES CHAINE A CHAINE",
+   "ok": true,
+   "detail": "9 raw, 5 groupes ; {'hitval1': '0.199997999391', 'hitval2': '0.199997999374', 'hitval3': '0.199997999388', 'hitval4': '0.199997999371', 'hitval5': '0.199997999372'}"
+  },
+  {
+   "name": "T0-engine: les 9 expressions provenance de V452 sont rejouees par l'evaluateur d'arbres sur paires exactes (noms du pool uniquement) et reproduisent la valeur de l'artefact STRING A STRING (0,0e+00)",
+   "ok": true,
+   "detail": "9/9 rejouees"
+  },
+  {
+   "name": "T0-replay-distinct: enumeration exacte hote E1/E2/E3 de V420 rejouee : compte distinct == 20 805",
+   "ok": true,
+   "detail": "got 20805"
+  },
+  {
+   "name": "T0-replay-best: les 5 meilleurs ratages height<=3 de V420 sont reproduits (nom + valeur string + 4 chiffres identiques a l'artefact)",
+   "ok": true,
+   "detail": "observed_coefficient: ['mult_o5_n1 - phi2', '(-4/3, -1/3)', '0.002125']; target_insertion: ['(m10/36^5 + comb_E_F) / phi2', '(9084683771/2099520000, -9471239731/6298560000)', '0.000741']; sum_factor_2.31_exact: ['phi2 / m4/36^2', '(82710/65789, 30690/65789)', '0.001126']; mu_req: ['(m6/36^3 + phi2) / comb_dim_F', '(41869/58320, 617/5400)', '0.0003351']; clock_twin: ['comb_F_V * fnorm_4', '(1/5, 0)', '2.0e-6']"
+  },
+  {
+   "name": "T0-notin: pour les 5 groupes, hitval et -hitval sont HORS de S1 (noms seuls), S2 et S3 (re-confirmation independante du verdict A0 de V453)",
+   "ok": true,
+   "detail": "{'hitval1': True, 'hitval2': True, 'hitval3': True, 'hitval4': True, 'hitval5': True}"
+  },
+  {
+   "name": "T0-nommes-zero: inventaire CONSIGNE - quantites nommees de valeur EXACTE (0,0) : 5 (mult_o3_n1, mult_o3_n2, mult_o3_n4, mult_o3_n5, sqrt5). Les traces tr(Pn)/3 d'elements d'ordre 3 sont des zeros LEGITIMES ; le nom sqrt5 est l'alias inerte de zero de la lignee (ligne pool[sqrt5] = (Z[0], ONE[1]) avec ONE=(1,0) => (0,0), verbatim V420/V450/V452/V453 - ADDENDA V454-0 : DONNEE de lignee, les certificats des scans precedents ne sont pas invalides, leur habitat contenait un nom redondant de plus ; le vrai sqrt5 = mp.sqrt(5) agit par er_pair/habitat, chemins intacts). La batterie exclut prod_Q et Q_div_v pour ces noms (pigeoire du zero)",
+   "ok": true,
+   "detail": "officiel attendu 5, smoke 0 (CORE32 sans mult_o3/sqrt5)"
+  },
+  {
+   "name": "T0-determinisme: la batterie rejouee en fin de run est IDENTIQUE a 0,0e+00 (aucune graine, enumeration exacte)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "datum-audit: 333 codons (>= 9 chiffres) des cinq cibles lues d'artefacts ET des 5 paires exactes hitval : ZERO litterale dans la source",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "VERDICT: IDENTIFICATION-RIEN - papier NON touche par le scan",
+   "ok": true,
+   "detail": "IDENTIFICATION-RIEN"
+  }
+ ],
+ "property": "exact identification scan of the five V453/V452 twin hit VALUES: provenance expressions replayed pair-exact, membership of hit-value and hit-value-op-named-quantity in the height-1..3 pool-62 enumerations (V420 replay, 20805 guard), canonical (U+W*sqrt5)/N factorization and small-coefficient test, all decision-critical arithmetic exact (Fraction) - dossier data feeding the O8 closure decision, paper untouched"
+}

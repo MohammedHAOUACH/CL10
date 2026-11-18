@@ -4288,5 +4288,54 @@ v453_twin_tribunal_transcendental_scan.json (tier 1, suite 318,
 pass) ; journal d'exécution run_v453_officiel.log consigne
 hors-depot (*.log ignore par la politique du depot).
 
-Le corpus est a 363 experiences (359 publication), 359 PASS
+**V454, trente-huitieme compagnon (booking 2026-11-18, commit
+0c5bbeff ; ADDENDA V454-0 f3780184 consomme AVANT 2e run officiel ;
+implementation a07d5511 + correctif addenda ; ordre auteur
+« fait tous ») - IDENTIFICATION-RIEN : les 5 valeurs exactes du
+nuage jumeau (hitval1..5) ne sont des QUANTITES NOMMEES dans
+aucun habitat teste - batterie d'appartenance EXACTE (machinerie
+V453/V452 rejouee verbatim, CPU seul clean cut sans cupy) :
+9 hits V452 CROISES avec les 5 valeurs isolement V453 chaine a
+chaine (T0-hits), 9 provenances rejouees string-a-string a
+0,0e+00 par l'evaluateur d'arbres sur paires (T0-engine), replay
+V420 20 805 distincts + 5 meilleurs ratages reproduits
+(T0-replay), hitval +/- hors S1/S2/S3 (T0-notin), puis 5 groupes
+x 2 signes x 68 quantites nommees (62 noms du pool + 5 cibles
+OPEN au rationnel decimal exact + trPi=(3,0)) x 6 relations
+(+-*/ les deux sens) dans S2 (3 671 distincts) / S3 (20 805) :
+4 080 relations bookees, 3 980 testees apres l'exclusion du zero,
+ZERO appartenance ; formes petites (U+W sqrt5)/N factorisees
+entier par entier (division d'essai 2e6 + Pollard-Brent +
+Miller-Rabin, entiers purs) - hitval4 : N=2^31-3-5-31,
+W=5^12-7-17-12671, U=1549-655314766721 (structure de
+denominateurs CONSIGNEE, jamais garde) - test |a|,|b|,n <= 10^6
+FAUX pour les 5 valeurs ET leurs 5 inverses. DONNEE DE LIGNEE
+capitale (ADDENDA V454-0, garde T0-nommes-zero inventoriee) :
+5 noms du pool ont la valeur EXACTE (0,0) - mult_o3_n1/2/4/5
+(traces d'ordre 3, zeros legitimes) et sqrt5 : la ligne lignee
+pool["sqrt5"] = (Z[0], ONE[1]) = (0,0) est reprise VERBATIM de
+V420:332/V450:469/V452:552/V453:580 - dans tout l'habitat
+Q(sqrt5) de la lignee, le NOM sqrt5 etait un alias inerte de
+zero (62 noms -> 42 valeurs distinctes seulement dans S1) ; les
+certificats de non-inscription V420/V450/V452/V453 ne sont PAS
+invalides (leurs enumerations contenaient un nom redondant de
+plus, la valeur 0 restait atteignable via mult_o3) ; le vrai
+sqrt5 = mp.sqrt(5) (er_pair, habitat transcendantal) est intact,
+chemin distinct. Le 1er run officiel (non plie) affichait
+IDENTIFICATION-hitval1-prod_Q - artefact pur de la pigeoire du
+zero (v-0 = (0,0) appartient a S2 pour TOUT v, ex. "1/phi *
+mult_o3_n1") : batterie amendee (prod_Q/Q_div_v exclus pour q
+nul), dump recouvert, 2e run officiel IDENTIFICATION-RIEN, puis
+re-jou avec journal ARTEFACT IDENTIQUE OCTET A OCTET (zero
+graine). Datum-audit 333 codons ZERO litterale. Hygiene : GPU
+touche a aucun moment, scope MemoryMax 1200M, hwm 95 Mo, wall
+11,5 s. Artefact : v454_twin_hitvalue_identification.json (tier
+1, suite 319, pass) ; journal v454_officiel.log consigne
+hors-depot. Le jumeau a maintenant ses QUATRE habitats documentes
+(algebrique <=3, hauteurs 4-5 CORE32, ln/pi/e borne, quantites
+nommees) : la decision de cloture O8 est documentee comme
+meritee ; la suite « fait tous » court (V455 pool 62 hauteur 5,
+moteur G3-G4).
+
+Le corpus est a 364 experiences (360 publication), 360 PASS
 + 4 rouges.
