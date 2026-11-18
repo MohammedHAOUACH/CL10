@@ -1,0 +1,3344 @@
+{
+ "id": "V453_twin_tribunal_transcendental_scan",
+ "tier": 1,
+ "suite": 318,
+ "status": "TRANSCENDANTAL-CONSIGNE",
+ "pass": true,
+ "paper": false,
+ "verdict": "TRANSCENDANTAL-CONSIGNE",
+ "gpu_backend": "prefiltre GPU 1 RTX 3090 en paires Q(sqrt5) float64 (ordre auteur ; GPU 0 du moteur jamais visible) ; tier d'exactitude Fraction+mpmath-50 en STREAMING INTERLEAVE par morceau - tout candidat revrifie exact, rien stocke entre morceaux",
+ "ledger_B": {
+  "provenance": "pool 62 noms + CORE 32 et machinerie exacte (K36, moments, charpoly, feuilles, projecteur, poids de face) repris VERBATIM de V420/V419/V417 ; les 9 valeurs-hits LUES de l'artefact plie V452 (data.hits - paires Fraction exactes, JAMAIS re-chassees) ; les cinq cibles OPEN (volet B) lues des artefacts V308/V414/V325/V209 (sum_factor recalculee au runtime) ; genealogie : V452 (hauteur 5 CORE32, statut NAPPE, 9 hits jumeau) puis ce tribunal (hauteur minimale + isolement de ces valeurs, et premier habitat transcendantal borne)",
+  "witness_semantics": "VOLET A : pour chaque valeur-hit exacte, on cherche l'EGALITE exacte (paire Fraction identique) dans les enumerations exhaustives hauteur 1..3 (A0, sans float64), 4 (A2) et 5 (A3) sur CORE32 - le seuil adaptatif max(1e-09, 16 eps M) garantit qu'aucune EGALITE ne disparait pour les expressions ou la passe float64 est saine au premier ordre (Ev <= fichet) ; la classe AVEUGLE est MESUREE (ncond, SONDE-E) et les non-atteintes sont formulees modulo elle. VOLET B : formes transcendantales symboliques dps-45/60 (phi/pi/e/ln), portes 1e-12 + isolement x100"
+ },
+ "data": {
+  "targets": {
+   "observed_coefficient": "2.076564111173832",
+   "target_insertion": "0.9638787569864106",
+   "sum_factor_2.31_exact": "2.29918173075941548",
+   "mu_req": "0.9737449189568225",
+   "clock_twin": "0.199998"
+  },
+  "hit_groups_read": [
+   {
+    "label": "hitval1",
+    "value": "(-1016664599426316795641856/11712379419066209222349905, -118582070476800000000000/2342475883813241844469981)",
+    "mp": "-0.199997999390891623",
+    "n_expr_v452": 2,
+    "exprs_v452": [
+     "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)))",
+     "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)))"
+    ]
+   },
+   {
+    "label": "hitval2",
+    "value": "(-3660834379356381301294413/5046313862769070813112690, 237164677395402978515625/1009262772553814162622538)",
+    "mp": "-0.199997999373928861",
+    "n_expr_v452": 2,
+    "exprs_v452": [
+     "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n1))",
+     "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (mult_o5_n1 - leaf_det_IpK_pm1))"
+    ]
+   },
+   {
+    "label": "hitval3",
+    "value": "(-808116123787872899568529/8459948089958169429483270, -79054534837265673828125/1691989617991633885896654)",
+    "mp": "-0.199997999387842052",
+    "n_expr_v452": 2,
+    "exprs_v452": [
+     "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))",
+     "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))"
+    ]
+   },
+   {
+    "label": "hitval4",
+    "value": "(-1015082573650829/959635280363520, 73625439453125/191927056072704)",
+    "mp": "-0.199997999370879238",
+    "n_expr_v452": 2,
+    "exprs_v452": [
+     "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (comb_I_F * leaf_det_IpK_pm1)",
+     "(((mult_o5_n2 - leaf_det_IpK_pm1) / comb_I_F) - comb_V_E) / leaf_det_IpK_pm1"
+    ]
+   },
+   {
+    "label": "hitval5",
+    "value": "(-2146756630457563819592519/4104868291384535406556345, 118582368500023876953125/820973658276907081311269)",
+    "mp": "-0.199997999372044091",
+    "n_expr_v452": 1,
+    "exprs_v452": [
+     "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 + mult_o5_n2)"
+    ]
+   }
+  ],
+  "habitat_table": {
+   "observed_coefficient": {
+    "best_form": "(3*ln2)-((lnPHI)^(8))",
+    "best_dist": "2.08308e-6",
+    "second_form": "(4/9*e)+((ln3)^(-3/2))",
+    "second_dist": "1.18468e-5",
+    "isolement": "5.687"
+   },
+   "target_insertion": {
+    "best_form": "(6/7*ln3)+((ln5)^(-8))",
+    "best_dist": "1.866e-6",
+    "second_form": "(9/4*ln2)/(phi)",
+    "second_dist": "4.5942e-6",
+    "isolement": "2.462"
+   },
+   "sum_factor_2.31_exact": {
+    "best_form": "(6/11*e)+((lnPI)^(-3/2))",
+    "best_dist": "2.70736e-6",
+    "second_form": "(4/7*ln5)*((ln2)^(-5/2))",
+    "second_dist": "4.09611e-6",
+    "isolement": "1.513"
+   },
+   "mu_req": {
+    "best_form": "(11/10*lnPHI)+((lnPI)^(-6))",
+    "best_dist": "3.90701e-6",
+    "second_form": "(4/11*sqrt5)+((lnPHI)^(5/2))",
+    "second_dist": "5.91255e-6",
+    "isolement": "1.513"
+   },
+   "clock_twin": {
+    "best_form": "(10/11*lnPI)/((ln2)^(-9/2))",
+    "best_dist": "3.4166e-7",
+    "second_form": "(10/11*lnPI)*((ln2)^(9/2))",
+    "second_dist": "3.4166e-7",
+    "isolement": "1.0"
+   }
+  },
+  "habitat_inscrites": [],
+  "habitat_n": 1745494,
+  "habitat_emis": 2263098,
+  "A0_hauteur13": {
+   "hitval1": {
+    "exactes_pool62": [],
+    "exactes_core": [],
+    "meilleur_ratage_pool62": [
+     "comb_F_V * mult_o2_n1",
+     "2.000609108e-6"
+    ],
+    "meilleur_ratage_core": [
+     "(m8/36^4 + mult_o5_n2) / comb_F_V",
+     "1.132761831e-5"
+    ]
+   },
+   "hitval2": {
+    "exactes_pool62": [],
+    "exactes_core": [],
+    "meilleur_ratage_pool62": [
+     "comb_F_V * mult_o2_n1",
+     "2.000626071e-6"
+    ],
+    "meilleur_ratage_core": [
+     "(m8/36^4 + mult_o5_n2) / comb_F_V",
+     "1.132760135e-5"
+    ]
+   },
+   "hitval3": {
+    "exactes_pool62": [],
+    "exactes_core": [],
+    "meilleur_ratage_pool62": [
+     "comb_F_V * mult_o2_n1",
+     "2.000612158e-6"
+    ],
+    "meilleur_ratage_core": [
+     "(m8/36^4 + mult_o5_n2) / comb_F_V",
+     "1.132761526e-5"
+    ]
+   },
+   "hitval4": {
+    "exactes_pool62": [],
+    "exactes_core": [],
+    "meilleur_ratage_pool62": [
+     "comb_F_V * mult_o2_n1",
+     "2.000629121e-6"
+    ],
+    "meilleur_ratage_core": [
+     "(m8/36^4 + mult_o5_n2) / comb_F_V",
+     "1.13275983e-5"
+    ]
+   },
+   "hitval5": {
+    "exactes_pool62": [],
+    "exactes_core": [],
+    "meilleur_ratage_pool62": [
+     "comb_F_V * mult_o2_n1",
+     "2.000627956e-6"
+    ],
+    "meilleur_ratage_core": [
+     "(m8/36^4 + mult_o5_n2) / comb_F_V",
+     "1.132759946e-5"
+    ]
+   }
+  },
+  "hits_par_hauteur": {
+   "4": [],
+   "5": [
+    {
+     "expr": "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)))",
+     "value": "(1016664599426316795641856/11712379419066209222349905, 118582070476800000000000/2342475883813241844469981)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.09e-10",
+     "exact_dev": "-6.09108377467e-10"
+    },
+    {
+     "expr": "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)))",
+     "value": "(-1016664599426316795641856/11712379419066209222349905, -118582070476800000000000/2342475883813241844469981)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.09e-10",
+     "exact_dev": "-6.09108377467e-10"
+    },
+    {
+     "expr": "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n1))",
+     "value": "(3660834379356381301294413/5046313862769070813112690, -237164677395402978515625/1009262772553814162622538)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.26e-10",
+     "exact_dev": "-6.26071139454e-10"
+    },
+    {
+     "expr": "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (mult_o5_n1 - leaf_det_IpK_pm1))",
+     "value": "(-3660834379356381301294413/5046313862769070813112690, 237164677395402978515625/1009262772553814162622538)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.26e-10",
+     "exact_dev": "-6.26071139454e-10"
+    },
+    {
+     "expr": "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))",
+     "value": "(808116123787872899568529/8459948089958169429483270, 79054534837265673828125/1691989617991633885896654)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.12e-10",
+     "exact_dev": "-6.12157947974e-10"
+    },
+    {
+     "expr": "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))",
+     "value": "(-808116123787872899568529/8459948089958169429483270, -79054534837265673828125/1691989617991633885896654)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.12e-10",
+     "exact_dev": "-6.12157947974e-10"
+    },
+    {
+     "expr": "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (comb_I_F * leaf_det_IpK_pm1)",
+     "value": "(1015082573650829/959635280363520, -73625439453125/191927056072704)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.29e-10",
+     "exact_dev": "-6.29120761674e-10"
+    },
+    {
+     "expr": "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 + mult_o5_n2)",
+     "value": "(2146756630457563819592519/4104868291384535406556345, -118582368500023876953125/820973658276907081311269)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.28e-10",
+     "exact_dev": "-6.27955908542e-10"
+    },
+    {
+     "expr": "(((mult_o5_n2 - leaf_det_IpK_pm1) / comb_I_F) - comb_V_E) / leaf_det_IpK_pm1",
+     "value": "(-1015082573650829/959635280363520, 73625439453125/191927056072704)",
+     "target": "clock_twin",
+     "height": 5,
+     "dev": "6.29e-10",
+     "exact_dev": "-6.29120761674e-10"
+    }
+   ]
+  },
+  "meilleurs_ratages": {
+   "4": {},
+   "5": {
+    "clock_twin": [
+     "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)))",
+     "(1016664599426316795641856/11712379419066209222349905, 118582070476800000000000/2342475883813241844469981)",
+     "6.09108377467e-10"
+    ]
+   }
+  },
+  "n_exact_checked": {
+   "4": 58644,
+   "5": 44512991
+  },
+  "provenances": {
+   "4": {
+    "observed_coefficient": {},
+    "target_insertion": {},
+    "sum_factor_2.31_exact": {},
+    "mu_req": {},
+    "clock_twin": {}
+   },
+   "5": {
+    "observed_coefficient": {},
+    "target_insertion": {},
+    "sum_factor_2.31_exact": {},
+    "mu_req": {},
+    "clock_twin": {
+     "(1016664599426316795641856/11712379419066209222349905, 118582070476800000000000/2342475883813241844469981)": [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)))",
+      "-6.09108377467e-10"
+     ],
+     "(-1016664599426316795641856/11712379419066209222349905, -118582070476800000000000/2342475883813241844469981)": [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)))",
+      "-6.09108377467e-10"
+     ],
+     "(3660834379356381301294413/5046313862769070813112690, -237164677395402978515625/1009262772553814162622538)": [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n1))",
+      "-6.26071139454e-10"
+     ],
+     "(-3660834379356381301294413/5046313862769070813112690, 237164677395402978515625/1009262772553814162622538)": [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (mult_o5_n1 - leaf_det_IpK_pm1))",
+      "-6.26071139454e-10"
+     ],
+     "(808116123787872899568529/8459948089958169429483270, 79054534837265673828125/1691989617991633885896654)": [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))",
+      "-6.12157947974e-10"
+     ],
+     "(-808116123787872899568529/8459948089958169429483270, -79054534837265673828125/1691989617991633885896654)": [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))",
+      "-6.12157947974e-10"
+     ],
+     "(1015082573650829/959635280363520, -73625439453125/191927056072704)": [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (comb_I_F * leaf_det_IpK_pm1)",
+      "-6.29120761674e-10"
+     ],
+     "(2146756630457563819592519/4104868291384535406556345, -118582368500023876953125/820973658276907081311269)": [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 + mult_o5_n2)",
+      "-6.27955908542e-10"
+     ],
+     "(-1015082573650829/959635280363520, 73625439453125/191927056072704)": [
+      5,
+      "(((mult_o5_n2 - leaf_det_IpK_pm1) / comb_I_F) - comb_V_E) / leaf_det_IpK_pm1",
+      "-6.29120761674e-10"
+     ]
+    }
+   }
+  },
+  "isolement": {
+   "hitval1": {
+    "valeur": "(-1016664599426316795641856/11712379419066209222349905, -118582070476800000000000/2342475883813241844469981)",
+    "egales_exactes_h1_h3_A0": [
+     0,
+     0
+    ],
+    "egales_exactes_h4": 0,
+    "egales_exactes_h5": 288,
+    "valeurs_distinctes_+-1e-09": 9,
+    "cap_+-1e-09": false,
+    "formes_consiees": [
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n4)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n6)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (mult_o5_n1 + comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (mult_o5_n4 + comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (leaf_det_IpK_pm1 - (mult_o5_n6 + comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n4)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n6)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (leaf_det_IpK_pm1 - (mult_o5_n1 + comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (leaf_det_IpK_pm1 - (mult_o5_n4 + comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (leaf_det_IpK_pm1 - (mult_o5_n6 + comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F + (mult_o5_n4 - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F + (mult_o5_n6 - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (mult_o5_n1 + (comb_dim_F - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (mult_o5_n4 + (comb_dim_F - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (mult_o5_n6 + (comb_dim_F - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (comb_dim_F + (mult_o5_n4 - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (comb_dim_F + (mult_o5_n6 - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (mult_o5_n1 + (comb_dim_F - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (mult_o5_n4 + (comb_dim_F - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (mult_o5_n6 + (comb_dim_F - leaf_det_IpK_pm1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n4)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n6)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (mult_o5_n1 - (leaf_det_IpK_pm1 - comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (mult_o5_n4 - (leaf_det_IpK_pm1 - comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * (mult_o5_n6 - (leaf_det_IpK_pm1 - comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n1)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n4)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n6)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (mult_o5_n1 - (leaf_det_IpK_pm1 - comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (mult_o5_n4 - (leaf_det_IpK_pm1 - comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * (mult_o5_n6 - (leaf_det_IpK_pm1 - comb_dim_F)))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((comb_dim_F + mult_o5_n1) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((comb_dim_F + mult_o5_n4) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((comb_dim_F + mult_o5_n6) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((mult_o5_n1 + comb_dim_F) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((mult_o5_n4 + comb_dim_F) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((mult_o5_n6 + comb_dim_F) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((comb_dim_F + mult_o5_n1) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((comb_dim_F + mult_o5_n4) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((comb_dim_F + mult_o5_n6) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((mult_o5_n1 + comb_dim_F) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((mult_o5_n4 + comb_dim_F) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((mult_o5_n6 + comb_dim_F) - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n4))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n6))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((mult_o5_n1 - leaf_det_IpK_pm1) + comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((mult_o5_n4 - leaf_det_IpK_pm1) + comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((mult_o5_n6 - leaf_det_IpK_pm1) + comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n4))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n6))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((mult_o5_n1 - leaf_det_IpK_pm1) + comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((mult_o5_n4 - leaf_det_IpK_pm1) + comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((mult_o5_n6 - leaf_det_IpK_pm1) + comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n4))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n6))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((leaf_det_IpK_pm1 - mult_o5_n1) - comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((leaf_det_IpK_pm1 - mult_o5_n4) - comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (comb_I_F * ((leaf_det_IpK_pm1 - mult_o5_n6) - comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n1))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n4))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n6))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((leaf_det_IpK_pm1 - mult_o5_n1) - comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((leaf_det_IpK_pm1 - mult_o5_n4) - comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (m2/36^1 * ((leaf_det_IpK_pm1 - mult_o5_n6) - comb_dim_F))"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n4)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n4)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n6)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n6)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (mult_o5_n1 + comb_dim_F)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (mult_o5_n1 + comb_dim_F)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (mult_o5_n4 + comb_dim_F)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (mult_o5_n4 + comb_dim_F)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (mult_o5_n6 + comb_dim_F)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((leaf_det_IpK_pm1 - (mult_o5_n6 + comb_dim_F)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F + (mult_o5_n4 - leaf_det_IpK_pm1)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F + (mult_o5_n4 - leaf_det_IpK_pm1)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F + (mult_o5_n6 - leaf_det_IpK_pm1)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F + (mult_o5_n6 - leaf_det_IpK_pm1)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n1 + (comb_dim_F - leaf_det_IpK_pm1)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n1 + (comb_dim_F - leaf_det_IpK_pm1)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n4 + (comb_dim_F - leaf_det_IpK_pm1)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n4 + (comb_dim_F - leaf_det_IpK_pm1)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n6 + (comb_dim_F - leaf_det_IpK_pm1)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n6 + (comb_dim_F - leaf_det_IpK_pm1)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n1)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n1)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n4)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n4)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n6)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n6)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n1 - (leaf_det_IpK_pm1 - comb_dim_F)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n1 - (leaf_det_IpK_pm1 - comb_dim_F)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n4 - (leaf_det_IpK_pm1 - comb_dim_F)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n4 - (leaf_det_IpK_pm1 - comb_dim_F)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n6 - (leaf_det_IpK_pm1 - comb_dim_F)) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / ((mult_o5_n6 - (leaf_det_IpK_pm1 - comb_dim_F)) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F + mult_o5_n1) - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F + mult_o5_n1) - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F + mult_o5_n4) - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F + mult_o5_n4) - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F + mult_o5_n6) - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F + mult_o5_n6) - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n1 + comb_dim_F) - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n1 + comb_dim_F) - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n4 + comb_dim_F) - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n4 + comb_dim_F) - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n6 + comb_dim_F) - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n6 + comb_dim_F) - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n1) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n1) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n4) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n4) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n6) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n6) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n1 - leaf_det_IpK_pm1) + comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n1 - leaf_det_IpK_pm1) + comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n4 - leaf_det_IpK_pm1) + comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n4 - leaf_det_IpK_pm1) + comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n6 - leaf_det_IpK_pm1) + comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((mult_o5_n6 - leaf_det_IpK_pm1) + comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n1) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n1) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n4) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n4) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n6) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - comb_dim_F) - mult_o5_n6) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - mult_o5_n1) - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - mult_o5_n1) - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - mult_o5_n4) - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - mult_o5_n4) - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - mult_o5_n6) - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "leaf_det_IpK_pm1 / (((leaf_det_IpK_pm1 - mult_o5_n6) - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n4))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n6))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (leaf_det_IpK_pm1 - (mult_o5_n1 + comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (leaf_det_IpK_pm1 - (mult_o5_n4 + comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (leaf_det_IpK_pm1 - (mult_o5_n6 + comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n4))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (leaf_det_IpK_pm1 - (comb_dim_F + mult_o5_n6))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (leaf_det_IpK_pm1 - (mult_o5_n1 + comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (leaf_det_IpK_pm1 - (mult_o5_n4 + comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (leaf_det_IpK_pm1 - (mult_o5_n6 + comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (comb_dim_F + (mult_o5_n4 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (comb_dim_F + (mult_o5_n6 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (mult_o5_n1 + (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (mult_o5_n4 + (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (mult_o5_n6 + (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (comb_dim_F + (mult_o5_n1 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (comb_dim_F + (mult_o5_n4 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (comb_dim_F + (mult_o5_n6 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (mult_o5_n1 + (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (mult_o5_n4 + (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (mult_o5_n6 + (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n4))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n6))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (mult_o5_n1 - (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (mult_o5_n4 - (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / (mult_o5_n6 - (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n4))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (comb_dim_F - (leaf_det_IpK_pm1 - mult_o5_n6))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (mult_o5_n1 - (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (mult_o5_n4 - (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / (mult_o5_n6 - (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((comb_dim_F + mult_o5_n1) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((comb_dim_F + mult_o5_n4) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((comb_dim_F + mult_o5_n6) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((mult_o5_n1 + comb_dim_F) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((mult_o5_n4 + comb_dim_F) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((mult_o5_n6 + comb_dim_F) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / ((comb_dim_F + mult_o5_n1) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / ((comb_dim_F + mult_o5_n4) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / ((comb_dim_F + mult_o5_n6) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / ((mult_o5_n1 + comb_dim_F) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / ((mult_o5_n4 + comb_dim_F) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / ((mult_o5_n6 + comb_dim_F) - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n4)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n6)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((mult_o5_n1 - leaf_det_IpK_pm1) + comb_dim_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((mult_o5_n4 - leaf_det_IpK_pm1) + comb_dim_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / comb_I_F) / ((mult_o5_n6 - leaf_det_IpK_pm1) + comb_dim_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 / m2/36^1) / ((comb_dim_F - leaf_det_IpK_pm1) + mult_o5_n4)"
+     ]
+    ]
+   },
+   "hitval2": {
+    "valeur": "(-3660834379356381301294413/5046313862769070813112690, 237164677395402978515625/1009262772553814162622538)",
+    "egales_exactes_h1_h3_A0": [
+     0,
+     0
+    ],
+    "egales_exactes_h4": 0,
+    "egales_exactes_h5": 120,
+    "valeurs_distinctes_+-1e-09": 9,
+    "cap_+-1e-09": false,
+    "formes_consiees": [
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n1))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n4))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n6))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (m2/36^1 * (leaf_det_IpK_pm1 - mult_o5_n1))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (m2/36^1 * (leaf_det_IpK_pm1 - mult_o5_n4))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (m2/36^1 * (leaf_det_IpK_pm1 - mult_o5_n6))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (mult_o5_n1 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (mult_o5_n4 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (comb_I_F * (mult_o5_n6 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (m2/36^1 * (mult_o5_n1 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (m2/36^1 * (mult_o5_n4 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / (m2/36^1 * (mult_o5_n6 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n4))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (comb_I_F * (leaf_det_IpK_pm1 - mult_o5_n6))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (m2/36^1 * (leaf_det_IpK_pm1 - mult_o5_n1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (m2/36^1 * (leaf_det_IpK_pm1 - mult_o5_n4))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (m2/36^1 * (leaf_det_IpK_pm1 - mult_o5_n6))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (comb_I_F * (mult_o5_n1 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (comb_I_F * (mult_o5_n4 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (comb_I_F * (mult_o5_n6 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (m2/36^1 * (mult_o5_n1 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (m2/36^1 * (mult_o5_n4 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / (m2/36^1 * (mult_o5_n6 - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - mult_o5_n1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - mult_o5_n1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - mult_o5_n4) * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - mult_o5_n4) * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - mult_o5_n6) * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - mult_o5_n6) * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((mult_o5_n1 - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((mult_o5_n1 - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((mult_o5_n4 - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((mult_o5_n4 - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((mult_o5_n6 - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + leaf_det_IpK_pm1) / ((mult_o5_n6 - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((leaf_det_IpK_pm1 - mult_o5_n1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((leaf_det_IpK_pm1 - mult_o5_n1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((leaf_det_IpK_pm1 - mult_o5_n4) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((leaf_det_IpK_pm1 - mult_o5_n4) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((leaf_det_IpK_pm1 - mult_o5_n6) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((leaf_det_IpK_pm1 - mult_o5_n6) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((mult_o5_n1 - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((mult_o5_n1 - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((mult_o5_n4 - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((mult_o5_n4 - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((mult_o5_n6 - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + comb_dim_F) / ((mult_o5_n6 - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 - mult_o5_n1)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 - mult_o5_n4)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 - mult_o5_n6)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / m2/36^1)) / (leaf_det_IpK_pm1 - mult_o5_n1)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / m2/36^1)) / (leaf_det_IpK_pm1 - mult_o5_n4)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / m2/36^1)) / (leaf_det_IpK_pm1 - mult_o5_n6)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / comb_I_F)) / (mult_o5_n1 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / comb_I_F)) / (mult_o5_n4 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / comb_I_F)) / (mult_o5_n6 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / m2/36^1)) / (mult_o5_n1 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / m2/36^1)) / (mult_o5_n4 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_F_V + (leaf_det_IpK_pm1 / m2/36^1)) / (mult_o5_n6 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / comb_I_F) / (leaf_det_IpK_pm1 - mult_o5_n1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / comb_I_F) / (leaf_det_IpK_pm1 - mult_o5_n4)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / comb_I_F) / (leaf_det_IpK_pm1 - mult_o5_n6)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / m2/36^1) / (leaf_det_IpK_pm1 - mult_o5_n1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / m2/36^1) / (leaf_det_IpK_pm1 - mult_o5_n4)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / m2/36^1) / (leaf_det_IpK_pm1 - mult_o5_n6)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / comb_I_F) / (mult_o5_n1 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / comb_I_F) / (mult_o5_n4 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / comb_I_F) / (mult_o5_n6 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / m2/36^1) / (mult_o5_n1 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / m2/36^1) / (mult_o5_n4 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / m2/36^1) / (mult_o5_n6 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / comb_I_F) / (leaf_det_IpK_pm1 - mult_o5_n1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / comb_I_F) / (leaf_det_IpK_pm1 - mult_o5_n4)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / comb_I_F) / (leaf_det_IpK_pm1 - mult_o5_n6)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / m2/36^1) / (leaf_det_IpK_pm1 - mult_o5_n1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / m2/36^1) / (leaf_det_IpK_pm1 - mult_o5_n4)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / m2/36^1) / (leaf_det_IpK_pm1 - mult_o5_n6)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / comb_I_F) / (mult_o5_n1 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / comb_I_F) / (mult_o5_n4 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / comb_I_F) / (mult_o5_n6 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / m2/36^1) / (mult_o5_n1 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / m2/36^1) / (mult_o5_n4 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / m2/36^1) / (mult_o5_n6 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_F_V) / (leaf_det_IpK_pm1 - mult_o5_n1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_F_V) / (leaf_det_IpK_pm1 - mult_o5_n4)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_F_V) / (leaf_det_IpK_pm1 - mult_o5_n6)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_F_V) / (leaf_det_IpK_pm1 - mult_o5_n1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_F_V) / (leaf_det_IpK_pm1 - mult_o5_n4)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_F_V) / (leaf_det_IpK_pm1 - mult_o5_n6)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_F_V) / (mult_o5_n1 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_F_V) / (mult_o5_n4 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_F_V) / (mult_o5_n6 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_F_V) / (mult_o5_n1 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_F_V) / (mult_o5_n4 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_F_V) / (mult_o5_n6 - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - mult_o5_n1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - mult_o5_n1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - mult_o5_n4)) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - mult_o5_n4)) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - mult_o5_n6)) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - mult_o5_n6)) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (mult_o5_n1 - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (mult_o5_n1 - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (mult_o5_n4 - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (mult_o5_n4 - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (mult_o5_n6 - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) / (mult_o5_n6 - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (leaf_det_IpK_pm1 - mult_o5_n1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (leaf_det_IpK_pm1 - mult_o5_n1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (leaf_det_IpK_pm1 - mult_o5_n4)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (leaf_det_IpK_pm1 - mult_o5_n4)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (leaf_det_IpK_pm1 - mult_o5_n6)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (leaf_det_IpK_pm1 - mult_o5_n6)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (mult_o5_n1 - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (mult_o5_n1 - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (mult_o5_n4 - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (mult_o5_n4 - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (mult_o5_n6 - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) / (mult_o5_n6 - leaf_det_IpK_pm1)) / m2/36^1"
+     ]
+    ]
+   },
+   "hitval3": {
+    "valeur": "(-808116123787872899568529/8459948089958169429483270, -79054534837265673828125/1691989617991633885896654)",
+    "egales_exactes_h1_h3_A0": [
+     0,
+     0
+    ],
+    "egales_exactes_h4": 0,
+    "egales_exactes_h5": 96,
+    "valeurs_distinctes_+-1e-09": 9,
+    "cap_+-1e-09": false,
+    "formes_consiees": [
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / (m2/36^1 * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n4) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n4) / (m2/36^1 * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n6) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n6) / (m2/36^1 * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / (m2/36^1 * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n4) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n4) / (m2/36^1 * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n6) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n6) / (m2/36^1 * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + leaf_det_IpK_pm1) / (m2/36^1 * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + leaf_det_IpK_pm1) / (m2/36^1 * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + leaf_det_IpK_pm1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + leaf_det_IpK_pm1) / (m2/36^1 * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + leaf_det_IpK_pm1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + leaf_det_IpK_pm1) / (m2/36^1 * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + leaf_det_IpK_pm1) / (comb_I_F * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + leaf_det_IpK_pm1) / (m2/36^1 * (leaf_det_IpK_pm1 - comb_dim_F))"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + leaf_det_IpK_pm1) / (comb_I_F * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + leaf_det_IpK_pm1) / (m2/36^1 * (comb_dim_F - leaf_det_IpK_pm1))"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / ((leaf_det_IpK_pm1 - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / ((leaf_det_IpK_pm1 - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n4) / ((leaf_det_IpK_pm1 - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n4) / ((leaf_det_IpK_pm1 - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n6) / ((leaf_det_IpK_pm1 - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n6) / ((leaf_det_IpK_pm1 - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / ((comb_dim_F - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n1) / ((comb_dim_F - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n4) / ((comb_dim_F - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n4) / ((comb_dim_F - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n6) / ((comb_dim_F - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + mult_o5_n6) / ((comb_dim_F - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + leaf_det_IpK_pm1) / ((comb_dim_F - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + leaf_det_IpK_pm1) / ((comb_dim_F - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + leaf_det_IpK_pm1) / ((comb_dim_F - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + leaf_det_IpK_pm1) / ((comb_dim_F - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - comb_dim_F) * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + leaf_det_IpK_pm1) / ((leaf_det_IpK_pm1 - comb_dim_F) * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + leaf_det_IpK_pm1) / ((comb_dim_F - leaf_det_IpK_pm1) * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + leaf_det_IpK_pm1) / ((comb_dim_F - leaf_det_IpK_pm1) * m2/36^1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) / comb_I_F) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) / m2/36^1) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) / comb_I_F) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) / m2/36^1) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) / comb_I_F) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) / m2/36^1) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) / comb_I_F) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) / m2/36^1) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) / comb_I_F) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) / m2/36^1) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) / comb_I_F) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) / m2/36^1) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) / comb_I_F) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) / m2/36^1) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) / comb_I_F) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) / m2/36^1) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) / comb_I_F) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) / m2/36^1) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) / comb_I_F) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) / m2/36^1) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) / comb_I_F) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) / m2/36^1) / (leaf_det_IpK_pm1 - comb_dim_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) / comb_I_F) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) / m2/36^1) / (comb_dim_F - leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) / (leaf_det_IpK_pm1 - comb_dim_F)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) / (leaf_det_IpK_pm1 - comb_dim_F)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) / (leaf_det_IpK_pm1 - comb_dim_F)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) / (leaf_det_IpK_pm1 - comb_dim_F)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) / (leaf_det_IpK_pm1 - comb_dim_F)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) / (leaf_det_IpK_pm1 - comb_dim_F)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) / (comb_dim_F - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) / (comb_dim_F - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) / (comb_dim_F - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) / (comb_dim_F - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) / (comb_dim_F - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) / (comb_dim_F - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - comb_dim_F)) / comb_I_F"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - comb_dim_F)) / m2/36^1"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - comb_dim_F)) / comb_I_F"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - comb_dim_F)) / m2/36^1"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) / (comb_dim_F - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) / (comb_dim_F - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) / (comb_dim_F - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) / (comb_dim_F - leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - comb_dim_F)) / comb_I_F"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 - comb_dim_F)) / m2/36^1"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) / (comb_dim_F - leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) / (comb_dim_F - leaf_det_IpK_pm1)) / m2/36^1"
+     ]
+    ]
+   },
+   "hitval4": {
+    "valeur": "(-1015082573650829/959635280363520, 73625439453125/191927056072704)",
+    "egales_exactes_h1_h3_A0": [
+     0,
+     0
+    ],
+    "egales_exactes_h4": 0,
+    "egales_exactes_h5": 352,
+    "valeurs_distinctes_+-1e-09": 9,
+    "cap_+-1e-09": false,
+    "formes_consiees": [
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n4)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n4)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n4)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n4)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n6)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n6)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n6)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n6)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n1 + leaf_det_IpK_pm1)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n1 + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n1 + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n1 + leaf_det_IpK_pm1)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n4 + leaf_det_IpK_pm1)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n4 + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n4 + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n4 + leaf_det_IpK_pm1)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n6 + leaf_det_IpK_pm1)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n6 + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n6 + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(comb_dim_F + (mult_o5_n6 + leaf_det_IpK_pm1)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n1)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n1)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n1)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n1)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n4)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n4)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n4)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n4)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n6)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n6)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n6)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (comb_dim_F + mult_o5_n6)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n1 + comb_dim_F)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n1 + comb_dim_F)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n1 + comb_dim_F)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n1 + comb_dim_F)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n4 + comb_dim_F)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n4 + comb_dim_F)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n4 + comb_dim_F)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n4 + comb_dim_F)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n6 + comb_dim_F)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n6 + comb_dim_F)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n6 + comb_dim_F)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(leaf_det_IpK_pm1 + (mult_o5_n6 + comb_dim_F)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + (comb_dim_F + leaf_det_IpK_pm1)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + (comb_dim_F + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + (comb_dim_F + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + (comb_dim_F + leaf_det_IpK_pm1)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + (leaf_det_IpK_pm1 + comb_dim_F)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + (leaf_det_IpK_pm1 + comb_dim_F)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + (leaf_det_IpK_pm1 + comb_dim_F)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n1 + (leaf_det_IpK_pm1 + comb_dim_F)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + (comb_dim_F + leaf_det_IpK_pm1)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + (comb_dim_F + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + (comb_dim_F + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + (comb_dim_F + leaf_det_IpK_pm1)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + (leaf_det_IpK_pm1 + comb_dim_F)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + (leaf_det_IpK_pm1 + comb_dim_F)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + (leaf_det_IpK_pm1 + comb_dim_F)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n4 + (leaf_det_IpK_pm1 + comb_dim_F)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + (comb_dim_F + leaf_det_IpK_pm1)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + (comb_dim_F + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + (comb_dim_F + leaf_det_IpK_pm1)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + (comb_dim_F + leaf_det_IpK_pm1)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + (leaf_det_IpK_pm1 + comb_dim_F)) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + (leaf_det_IpK_pm1 + comb_dim_F)) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + (leaf_det_IpK_pm1 + comb_dim_F)) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "(mult_o5_n6 + (leaf_det_IpK_pm1 + comb_dim_F)) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_F_V + ((leaf_det_IpK_pm1 + mult_o5_n1) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((leaf_det_IpK_pm1 + mult_o5_n1) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((leaf_det_IpK_pm1 + mult_o5_n4) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((leaf_det_IpK_pm1 + mult_o5_n4) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((leaf_det_IpK_pm1 + mult_o5_n6) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((leaf_det_IpK_pm1 + mult_o5_n6) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((mult_o5_n1 + leaf_det_IpK_pm1) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((mult_o5_n1 + leaf_det_IpK_pm1) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((mult_o5_n4 + leaf_det_IpK_pm1) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((mult_o5_n4 + leaf_det_IpK_pm1) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((mult_o5_n6 + leaf_det_IpK_pm1) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_F_V + ((mult_o5_n6 + leaf_det_IpK_pm1) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((comb_dim_F + mult_o5_n1) / leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((comb_dim_F + mult_o5_n1) / leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((comb_dim_F + mult_o5_n4) / leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((comb_dim_F + mult_o5_n4) / leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((comb_dim_F + mult_o5_n6) / leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((comb_dim_F + mult_o5_n6) / leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((mult_o5_n1 + comb_dim_F) / leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((mult_o5_n1 + comb_dim_F) / leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((mult_o5_n4 + comb_dim_F) / leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((mult_o5_n4 + comb_dim_F) / leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((mult_o5_n6 + comb_dim_F) / leaf_det_IpK_pm1)) / comb_I_F"
+     ],
+     [
+      5,
+      "(mult_o5_n5 + ((mult_o5_n6 + comb_dim_F) / leaf_det_IpK_pm1)) / m2/36^1"
+     ],
+     [
+      5,
+      "(comb_V_E + ((leaf_det_IpK_pm1 - mult_o5_n2) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_V_E + ((leaf_det_IpK_pm1 - mult_o5_n2) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_V_E + ((leaf_det_IpK_pm1 - mult_o5_n3) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_V_E + ((leaf_det_IpK_pm1 - mult_o5_n3) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_V_E - ((mult_o5_n2 - leaf_det_IpK_pm1) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_V_E - ((mult_o5_n2 - leaf_det_IpK_pm1) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_V_E - ((mult_o5_n3 - leaf_det_IpK_pm1) / comb_I_F)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "(comb_V_E - ((mult_o5_n3 - leaf_det_IpK_pm1) / m2/36^1)) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n1) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n1) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n1) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n1) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n4) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n4) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n4) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n4) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n6) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n6) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n6) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + leaf_det_IpK_pm1) + mult_o5_n6) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n1) + leaf_det_IpK_pm1) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n1) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n1) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n1) + leaf_det_IpK_pm1) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n4) + leaf_det_IpK_pm1) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n4) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n4) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n4) + leaf_det_IpK_pm1) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n6) + leaf_det_IpK_pm1) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n6) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n6) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + mult_o5_n6) + leaf_det_IpK_pm1) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n1) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n1) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n1) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n1) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n4) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n4) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n4) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n4) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n6) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n6) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n6) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + comb_dim_F) + mult_o5_n6) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) + comb_dim_F) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) + comb_dim_F) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) + comb_dim_F) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n1) + comb_dim_F) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) + comb_dim_F) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) + comb_dim_F) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) + comb_dim_F) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n4) + comb_dim_F) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) + comb_dim_F) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) + comb_dim_F) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) + comb_dim_F) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 + mult_o5_n6) + comb_dim_F) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + comb_dim_F) + leaf_det_IpK_pm1) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + comb_dim_F) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + comb_dim_F) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + comb_dim_F) + leaf_det_IpK_pm1) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) + comb_dim_F) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) + comb_dim_F) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) + comb_dim_F) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((mult_o5_n1 + leaf_det_IpK_pm1) + comb_dim_F) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + comb_dim_F) + leaf_det_IpK_pm1) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + comb_dim_F) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + comb_dim_F) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + comb_dim_F) + leaf_det_IpK_pm1) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) + comb_dim_F) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) + comb_dim_F) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) + comb_dim_F) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((mult_o5_n4 + leaf_det_IpK_pm1) + comb_dim_F) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + comb_dim_F) + leaf_det_IpK_pm1) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + comb_dim_F) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + comb_dim_F) + leaf_det_IpK_pm1) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + comb_dim_F) + leaf_det_IpK_pm1) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) + comb_dim_F) / (comb_I_F * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) + comb_dim_F) / (leaf_det_IpK_pm1 * comb_I_F)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) + comb_dim_F) / (leaf_det_IpK_pm1 * m2/36^1)"
+     ],
+     [
+      5,
+      "((mult_o5_n6 + leaf_det_IpK_pm1) + comb_dim_F) / (m2/36^1 * leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / comb_I_F) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / leaf_det_IpK_pm1) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / leaf_det_IpK_pm1) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n1)) / m2/36^1) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n4)) / comb_I_F) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n4)) / leaf_det_IpK_pm1) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n4)) / leaf_det_IpK_pm1) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n4)) / m2/36^1) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n6)) / comb_I_F) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n6)) / leaf_det_IpK_pm1) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n6)) / leaf_det_IpK_pm1) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (leaf_det_IpK_pm1 + mult_o5_n6)) / m2/36^1) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n1 + leaf_det_IpK_pm1)) / comb_I_F) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n1 + leaf_det_IpK_pm1)) / leaf_det_IpK_pm1) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n1 + leaf_det_IpK_pm1)) / leaf_det_IpK_pm1) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n1 + leaf_det_IpK_pm1)) / m2/36^1) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n4 + leaf_det_IpK_pm1)) / comb_I_F) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n4 + leaf_det_IpK_pm1)) / leaf_det_IpK_pm1) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n4 + leaf_det_IpK_pm1)) / leaf_det_IpK_pm1) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n4 + leaf_det_IpK_pm1)) / m2/36^1) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n6 + leaf_det_IpK_pm1)) / comb_I_F) / leaf_det_IpK_pm1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n6 + leaf_det_IpK_pm1)) / leaf_det_IpK_pm1) / comb_I_F"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n6 + leaf_det_IpK_pm1)) / leaf_det_IpK_pm1) / m2/36^1"
+     ],
+     [
+      5,
+      "((comb_dim_F + (mult_o5_n6 + leaf_det_IpK_pm1)) / m2/36^1) / leaf_det_IpK_pm1"
+     ]
+    ]
+   },
+   "hitval5": {
+    "valeur": "(-2146756630457563819592519/4104868291384535406556345, 118582368500023876953125/820973658276907081311269)",
+    "egales_exactes_h1_h3_A0": [
+     0,
+     0
+    ],
+    "egales_exactes_h4": 0,
+    "egales_exactes_h5": 16,
+    "valeurs_distinctes_+-1e-09": 9,
+    "cap_+-1e-09": false,
+    "formes_consiees": [
+     [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 + mult_o5_n2)"
+     ],
+     [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (leaf_det_IpK_pm1 + mult_o5_n3)"
+     ],
+     [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (mult_o5_n2 + leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / comb_I_F)) / (mult_o5_n3 + leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / m2/36^1)) / (leaf_det_IpK_pm1 + mult_o5_n2)"
+     ],
+     [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / m2/36^1)) / (leaf_det_IpK_pm1 + mult_o5_n3)"
+     ],
+     [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / m2/36^1)) / (mult_o5_n2 + leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "(comb_V_E + (leaf_det_IpK_pm1 / m2/36^1)) / (mult_o5_n3 + leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_V_E) / (leaf_det_IpK_pm1 + mult_o5_n2)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_V_E) / (leaf_det_IpK_pm1 + mult_o5_n3)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_V_E) / (mult_o5_n2 + leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / comb_I_F) + comb_V_E) / (mult_o5_n3 + leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_V_E) / (leaf_det_IpK_pm1 + mult_o5_n2)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_V_E) / (leaf_det_IpK_pm1 + mult_o5_n3)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_V_E) / (mult_o5_n2 + leaf_det_IpK_pm1)"
+     ],
+     [
+      5,
+      "((leaf_det_IpK_pm1 / m2/36^1) + comb_V_E) / (mult_o5_n3 + leaf_det_IpK_pm1)"
+     ]
+    ]
+   }
+  },
+  "hauteur_minimale_par_hit": {
+   "hitval1": 5,
+   "hitval2": 5,
+   "hitval3": 5,
+   "hitval4": 5,
+   "hitval5": 5
+  },
+  "nets_used": "filet du TRIBUNAL 1e-09 (tier : ecart exact <= 1e-09 + marge dps-50 ; HIT tol par cible max(1e-9, 1e-9|cible|)) ; fichet GPU max(1e-09, 16 eps M) RETABLI verbatim V450 (ADDENDA V452-2 annule par ADDENDA V453-0)",
+  "n_exprs": {
+   "hauteur_4_CORE32": 335544320,
+   "hauteur_5_CORE32": 120259084288,
+   "total_GPU": 120594628608,
+   "habitat_transcendantal": 1745494,
+   "replay_height3_pool62": 20805
+  },
+  "n_candidates": {
+   "4": 58644,
+   "5": 44512991
+  },
+  "retention_tier": {
+   "4": {
+    "n": 0,
+    "sum": 0.0,
+    "max": 0.0,
+    "min": null
+   },
+   "5": {
+    "n": 872,
+    "sum": 5.408167150965419e-07,
+    "max": 6.291207616744496e-10,
+    "min": 6.091083774670445e-10
+   }
+  },
+  "maxM": {
+   "4": "2.592e+45",
+   "5": "6.956e+56"
+  },
+  "adaptive": "seuil par expression = max(filet, 16 eps M_i) ; M_i = max des composantes de paires aux feuilles et a la racine (ADDENDA V450-0 verbatim ; ADDENDA V453-0 retablit ce fichet apres la mesure d'infaisabilite V452-2 du fichet 16 Ev)",
+  "E_audit": {
+   "note": "la passe suit la borne d'erreur premier-ordre (EA,EB) par recurrence conservatrice (popair5E) ; le certificat du tribunal est formule MODULO la classe AVEUGLE {Ev > fichet applique} - seule cette classe peut echapper a l'audit sans que le float64 le voie",
+   "par_hauteur": {
+    "4": {
+     "maxEv": "8.081e+48",
+     "n_plafonds_1e299": 0,
+     "n_ev_ge_quart_v": 3571163,
+     "n_classe_aveugle": 113239993,
+     "pct_classe_aveugle": "33.7481"
+    },
+    "5": {
+     "maxEv": "3.016e+74",
+     "n_plafonds_1e299": 0,
+     "n_ev_ge_quart_v": 1970172710,
+     "n_classe_aveugle": 50429664878,
+     "pct_classe_aveugle": "41.9342"
+    }
+   }
+  },
+  "pool_choice": "CORE 32 booke (32^4 x 5 x 4^3 + 32^5 x 14 x 4^4) ; campagne 62 noms a hauteur 5 = 3,28e+12 expressions consignee non bookee",
+  "shapes4_preorder": [
+   "1010100",
+   "1011000",
+   "1100100",
+   "1101000",
+   "1110000"
+  ],
+  "shapes5_preorder": [
+   "101010100",
+   "101011000",
+   "101100100",
+   "101101000",
+   "101110000",
+   "110010100",
+   "110011000",
+   "110100100",
+   "110101000",
+   "110110000",
+   "111000100",
+   "111001000",
+   "111010000",
+   "111100000"
+  ],
+  "replay_height3": {
+   "distinct": 20805,
+   "best": {
+    "observed_coefficient": [
+     "mult_o5_n1 - phi2",
+     "(-4/3, -1/3)",
+     "0.002125"
+    ],
+    "target_insertion": [
+     "(m10/36^5 + comb_E_F) / phi2",
+     "(9084683771/2099520000, -9471239731/6298560000)",
+     "0.000741"
+    ],
+    "sum_factor_2.31_exact": [
+     "phi2 / m4/36^2",
+     "(82710/65789, 30690/65789)",
+     "0.001126"
+    ],
+    "mu_req": [
+     "(m6/36^3 + phi2) / comb_dim_F",
+     "(41869/58320, 617/5400)",
+     "0.0003351"
+    ],
+    "clock_twin": [
+     "comb_F_V * fnorm_4",
+     "(1/5, 0)",
+     "2.0e-6"
+    ]
+   }
+  },
+  "memory": {
+   "rss_peaks_mb": {
+    "exact-machinery": [
+     441,
+     441
+    ],
+    "hits-read": [
+     442,
+     442
+    ],
+    "habitat-B": [
+     1567,
+     2425
+    ],
+    "replay-height3": [
+     742,
+     2425
+    ],
+    "gpu-pass-n4-forme0-arbre0": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme0-arbre63": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme1-arbre0": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme1-arbre63": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme2-arbre0": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme2-arbre63": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme3-arbre0": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme3-arbre63": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme4-arbre0": [
+     786,
+     2425
+    ],
+    "gpu-pass-n4-forme4-arbre63": [
+     786,
+     2425
+    ],
+    "passe-gpu-h4": [
+     786,
+     2425
+    ],
+    "gpu-pass-n5-forme0-arbre0": [
+     786,
+     2425
+    ],
+    "gpu-pass-n5-forme0-arbre255": [
+     813,
+     2425
+    ],
+    "gpu-pass-n5-forme1-arbre0": [
+     813,
+     2425
+    ],
+    "gpu-pass-n5-forme1-arbre255": [
+     821,
+     2425
+    ],
+    "gpu-pass-n5-forme2-arbre0": [
+     821,
+     2425
+    ],
+    "gpu-pass-n5-forme2-arbre255": [
+     830,
+     2425
+    ],
+    "gpu-pass-n5-forme3-arbre0": [
+     830,
+     2425
+    ],
+    "gpu-pass-n5-forme3-arbre255": [
+     839,
+     2425
+    ],
+    "gpu-pass-n5-forme4-arbre0": [
+     839,
+     2425
+    ],
+    "gpu-pass-n5-forme4-arbre255": [
+     841,
+     2425
+    ],
+    "gpu-pass-n5-forme5-arbre0": [
+     841,
+     2425
+    ],
+    "gpu-pass-n5-forme5-arbre255": [
+     857,
+     2425
+    ],
+    "gpu-pass-n5-forme6-arbre0": [
+     857,
+     2425
+    ],
+    "gpu-pass-n5-forme6-arbre255": [
+     860,
+     2425
+    ],
+    "gpu-pass-n5-forme7-arbre0": [
+     860,
+     2425
+    ],
+    "gpu-pass-n5-forme7-arbre255": [
+     872,
+     2425
+    ],
+    "gpu-pass-n5-forme8-arbre0": [
+     872,
+     2425
+    ],
+    "gpu-pass-n5-forme8-arbre255": [
+     887,
+     2425
+    ],
+    "gpu-pass-n5-forme9-arbre0": [
+     887,
+     2425
+    ],
+    "gpu-pass-n5-forme9-arbre255": [
+     890,
+     2425
+    ],
+    "gpu-pass-n5-forme10-arbre0": [
+     890,
+     2425
+    ],
+    "gpu-pass-n5-forme10-arbre255": [
+     892,
+     2425
+    ],
+    "gpu-pass-n5-forme11-arbre0": [
+     892,
+     2425
+    ],
+    "gpu-pass-n5-forme11-arbre255": [
+     895,
+     2425
+    ],
+    "gpu-pass-n5-forme12-arbre0": [
+     895,
+     2425
+    ],
+    "gpu-pass-n5-forme12-arbre255": [
+     901,
+     2425
+    ],
+    "gpu-pass-n5-forme13-arbre0": [
+     901,
+     2425
+    ],
+    "gpu-pass-n5-forme13-arbre255": [
+     903,
+     2425
+    ],
+    "passe-gpu-h5": [
+     903,
+     2425
+    ],
+    "tier-fini": [
+     903,
+     2425
+    ]
+   },
+   "host_note": "scope systemd MemoryMax 1200M (valeur V450), MemorySwapMax=0, nice 19, BLAS 1 fil ; chunks GPU <= 2 Go VRAM ; tier EXACT streamed interleave : RAM hote = O(chunk) + habitat transcendantal (libere avant les passes GPU), cache pm2mp borne 2000000 ; GPU 0 du moteur jamais visible"
+  },
+  "verdict_tree": {
+   "TRANSCENDANTAL-INSCRIT-<cible>": "volet B : une forme de l'habitat phi/pi/e/ln egale une cible OPEN a 1e-12 avec un isolement x100 - la porte est posee, le pli ECRIRA le booking de la suite (pattern V437), papier non touche",
+   "TRANSCENDANTAL-CONSIGNE": "zero inscription transcendantale aux portes bookees ; table des meilleures distances par cible consignee ; volet A : les valeurs-hits V452 ont leur hauteur minimale tranchee - DONNEES de dossier, aucun statut de la maitresse O8 n'est modifie",
+   "MACHINERY-BROKEN": "une garde T0 est tombee"
+  },
+  "next": "volet A : hauteurs minimales consignees {'hitval1': 5, 'hitval2': 5, 'hitval3': 5, 'hitval4': 5, 'hitval5': 5} - si toutes valent 5, les hits V452 sont DES formes de hauteur 5 (la nappe n'est pas un niveau plus bas deguise) et l'isolement (valeurs distinctes +-1e-09, formes consiees) porte seul la discussion de provenance ; volet B : zero inscription aux portes 1e-12/x100 - l'habitat transcendantal est consigne comme habitat vide aux portes bookees. Le papier (question maitresse O8) n'est PAS touche par ce scan."
+ },
+ "checks": [
+  {
+   "name": "T0-gpu: ordre auteur 2026-11-17 - GPU 1 (RTX 3090) et sa VRAM ; device visible unique, VRAM libre >= 20 Go",
+   "ok": true,
+   "detail": "device visible unique : b'NVIDIA GeForce RTX 3090', VRAM libre 23.3 Go / 23.6 Go ; GPU 0 (moteur d'inference) jamais visible (CUDA_VISIBLE_DEVICES=1 epingle)"
+  },
+  {
+   "name": "T0-i: the 7 V417 exact leaves REPRODUCED pair-by-pair (V420/V450 anchor verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ii: golden-mode projector rebuilt EXACT (mult 3, Pi^2 = Pi, tr Pi = (3,0)) (V420/V450 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-iii: the 12 face weights are EXACTLY (1/4, 0) (V420/V450 verbatim)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-pool: 62 booked names present",
+   "ok": true,
+   "detail": "got 62"
+  },
+  {
+   "name": "T0-core: 32 booked names present",
+   "ok": true,
+   "detail": "got 32"
+  },
+  {
+   "name": "T0-hits: 9 hits clock_twin relus de l'artefact V452 (parse exact zero echec, devs dans [6,0e-10, 6,4e-10], cible clock_twin partout) ; valeurs distinctes au signe pres : 5 groupe(s)",
+   "ok": true,
+   "detail": "9 raw, 5 groupes ; {'hitval1': '0.199997999391', 'hitval2': '0.199997999374', 'hitval3': '0.199997999388', 'hitval4': '0.199997999371', 'hitval5': '0.199997999372'}"
+  },
+  {
+   "name": "T0-cibles: les cinq cibles OPEN, recalculees au runtime (facteur = observed/(feuille V209)^10, dps-50) et relues des artefacts source, sont IDENTIQUES aux cibles consignees de l'artefact V452 (18 chiffres conserves par l'artefact : tolerance 1e-15, pire ecart 1.950e-18 sur sum_factor_2.31_exact)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-habitat: emits 2263098 == compte SYMBOLIQUE du generateur 2263098 (CALCULE, jamais enonce) ; 1745494 valeurs distinctes (>= 1e5 - enveloppe RAM du booking) ; NON-VACUITE : forme la plus proche du facteur a 2.707e-06 (attendu <= 1e-03 - le scan de session anticipe (10/7)ln5 a 6,6e-06 ; sinon generateur casse)",
+   "ok": true,
+   "detail": "meilleure forme non-vacuite : (6/11*e)+((lnPI)^(-3/2)) a 2.707e-06"
+  },
+  {
+   "name": "T0-replay-distinct: enumeration exacte hote E1/E2/E3 de V420 rejouee : compte distinct == 20 805",
+   "ok": true,
+   "detail": "got 20805"
+  },
+  {
+   "name": "T0-replay-best: les 5 meilleurs ratages height<=3 de V420 sont reproduits (nom + valeur string + 4 chiffres identiques a l'artefact)",
+   "ok": true,
+   "detail": "observed_coefficient: ['mult_o5_n1 - phi2', '(-4/3, -1/3)', '0.002125']; target_insertion: ['(m10/36^5 + comb_E_F) / phi2', '(9084683771/2099520000, -9471239731/6298560000)', '0.000741']; sum_factor_2.31_exact: ['phi2 / m4/36^2', '(82710/65789, 30690/65789)', '0.001126']; mu_req: ['(m6/36^3 + phi2) / comb_dim_F', '(41869/58320, 617/5400)', '0.0003351']; clock_twin: ['comb_F_V * fnorm_4', '(1/5, 0)', '2.0e-6']"
+  },
+  {
+   "name": "T0-composantes-pool: max |composante| du pool (float64) 1.341e+11 <= garde filet 1e+24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-n_exprs: 120594628608 expressions evaluees == (P^4 x 5 x 4^3) + (P^5 x 14 x 4^4), P=32 (CORE 32 booke)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SONDE-M: pas d'overflow float64 (M_max fin, <= 1e300 : seuils adaptatifs finis partout) ; M_max = 2.592e+45 (h4) / 6.956e+56 (h5) - SURETE non porteuse : tier exact OBLIGATOIRE et effectif sur TOUTES les captures (ADDENDA V450-1 verbatim)",
+   "ok": true,
+   "detail": "16epsM=9.2e+30 / 2.5e+42"
+  },
+  {
+   "name": "SONDE-E (ADDENDA V452-2, fiche retabli V453-0) : AUDIT consigne, SURETE non porteuse (comme SONDE-M) - fichet = max(NET,16 eps M) et la borne premier-ordre Ev est mesuree partout : h4 maxEv=8.081e+48, nclamp=0, nsecond=3571163, CLASSE AVEUGLE ncond=113239993 (33.7481 %) ; h5 maxEv=3.016e+74, nclamp=0, nsecond=1970172710, ncond=50429664878 (41.9342 %) - seule la classe aveugle peut echapper a l'audit sans que le float64 le voie, et le certificat du tribunal est formule modulo elle",
+   "ok": true,
+   "detail": "h4=(8.080820549212033e+48, 0, 3571163, 113239993) h5=(3.0156667609582037e+74, 0, 1970172710, 50429664878)"
+  },
+  {
+   "name": "T0-hits-reproduction: toute valeur-hit lue de l'artefact V452 reapparaite a hauteur 5 par EGALITE EXACTE de chaines de paires (machinerie V452 rejouee, pas re-chassee au hasard) : {'hitval1': 288, 'hitval2': 120, 'hitval3': 96, 'hitval4': 352, 'hitval5': 16}",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-determinisme: re-evaluation des 30 premiers candidats captures en fin de run -> meilleur ecart et provenance IDENTIQUES a 0.0e+00 (tier streaming stateless)",
+   "ok": true,
+   "detail": "sample=30 (echantillon : premier chunk non vide de la DERNIERE passe, hauteur 5) ; meilleur=(5, 0, 4, 10358921, 4, -1.0) dev=2.0e-6 identique (bit a bit nstr30 + pair exact) au premier passage"
+  },
+  {
+   "name": "T0-melange-audit (RE-CIBLE V452-1): melanges aux graines 4520-4525 : la passe GPU (paires float64, decode base P, formes/operateurs) et le tier EXACT (Fraction Q(sqrt5)) designent la MEME valeur de paire a l'interieur de x64 la borne d'erreur premier-ordre Ev rejouee par l'hote sur le MEME graphe (plancher absolu 1e-12) - detecteur d'accord des moteurs (un desaccord decode_q / formes Catalan / chiffres d'operateurs tombe a O(|v|)), plus un test de conditionnement ; tries=200 evaluatees=198, pire ecart relatif vs Mh 4.45e-10 (CONSIGNE), pire ratio ecart/Ev 1.23e-01 (attendu <= 64 par construction)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "chance: TABLE D'ISOLEMENT consignee (donnees, ne porte aucun statut) : {'hitval1': [0, 288, 9], 'hitval2': [0, 120, 9], 'hitval3': [0, 96, 9], 'hitval4': [0, 352, 9], 'hitval5': [0, 16, 9]}",
+   "ok": true,
+   "detail": "{'hitval1': [0, 288, 9, ''], 'hitval2': [0, 120, 9, ''], 'hitval3': [0, 96, 9, ''], 'hitval4': [0, 352, 9, ''], 'hitval5': [0, 16, 9, '']}"
+  },
+  {
+   "name": "T0-determinisme-habitat: table transcendantale re-evaluee en fin de run -> emets 2263098/2263098, distincts 1745494/1745494, table et inscrites IDENTIQUES a 0,0e+00 (aucune graine : le determinisme est structurel)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-a0-rejoue: liste des egalites exactes A0 (replay V420 rejoue sur les memes valeurs enumerees) : hash identique a 0,0e+00 (0 / 0 egalites)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "datum-audit: 333 codons (>= 9 chiffres) des cinq cibles lues d'artefacts (coefficient V308, target_deficit V414, mu_req V325, feuille V209, sum_factor recalculee) PLUS les paires-exactes des 9 hits V452 : ZERO litterale dans la source (les valeurs-hits ne sont PAS cablhees dans le script - elles ne vivent que dans l'artefact relu)",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "VERDICT: TRANSCENDANTAL-CONSIGNE - papier NON touche par le scan",
+   "ok": true,
+   "detail": "TRANSCENDANTAL-CONSIGNE"
+  }
+ ],
+ "property": "twin tribunal (exact-equality provenance of the nine V452 clock_twin hit VALUES across heights 1-5 over CORE-32, count computed not stated, exact tier streamed) + first transcendental habitat scan (bounded phi/pi/e/ln generator, inscription gate 1e-12 with x100 complexity isolation) over the five OPEN targets; data-only provenance tables, no dial, paper untouched"
+}
