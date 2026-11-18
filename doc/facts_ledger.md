@@ -4221,3 +4221,6 @@ wall 4925 s. Smoke E3 VERT 18/18 en 98 s avant l'officiel.
 Artefacts : v452_superstructure_height5_scan.json (tier 1, suite
 317, pass), v452_superstructure_height5_scan_probe.json (V452-0),
 v452_count_E.json (COMPTE-SONDE, diagnostic V452-2).
+
+Le corpus est a 362 experiences (358 publication), 358 PASS
++ 4 rouges.
