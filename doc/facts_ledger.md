@@ -4146,3 +4146,81 @@ couplage - et la valeur non certifiee, chacun consigne en
 addenda avant correction). Artefact :
 v451_matiere_cut_entangling_scan.json (tier 1, suite 316,
 pass).
+
+**V452, trente-sixieme compagnon (booking 2026-11-17, commit
+384b339d ; PROBE V452-0 consomme AVANT implementation (filet
+1e-05 conserve, ladder inchangee) ; implementation fc1ebd28 puis
+614a8bc4 ; ADDENDA V452-1 7ed92ab6 puis ADDENDA V452-2 51905378
+consommes AVANT le re-run officiel ; ordre auteur « ok lance la
+recherche utilise gpu 1 » et « trouve la reponce » toujours en
+vigueur) - HAUTEUR-5-HIT-NAPPE : la question maitresse O8 (le
+facteur maitre 2,29918173075941548, « 2.31 ») attaquee a hauteur
+5 : quintuples ordonnes du pool CORE 32 trie (la campagne 62 noms
+a hauteur 5 = 3,28e+12 expressions consignee NON BOOKEE,
+plusieurs jours), 14 formes catalanes C_4 x 4^4 arbres
+d'operateurs = 120 259 084 288 expressions (garde de compte
+bookee OK), paires Q(sqrt5) float64 GPU 1 + tier exact
+Fraction/mpmath-50 STREAMED INTERLEAVE : 57 937 056 candidats
+captures au filet 1e-05 par seuil adaptatif max(filet, 16 eps M)
+(stage unique de la ladder bookee, CAND-CAP 150 M OK, M_max
+6,956e+56 consigne non-porteur). Le run officiel #1 (3959 s)
+etait juge MACHINERY-BROKEN par le T0-melange : sur 1 des 197
+melanges, l'ecart passe-floatee vs tier EXACT valait 8,06e-09
+relatif - anatomie rejouee hors-ligne : chaine de DIVISIONS dont
+l'erreur float reelle depasse de 2,3e6 fois la marge 16 eps M ;
+defaut du PROTOCOLE V450-COPY a profondeur 5, pas un bug de
+decode. V452-1 remplace alors le fichet par une BORNE D'ERREUR
+(EA,EB) de premier ordre propagee par recurrence conservatrice
+popair5E sur le graphe des operateurs (propriete hote : 28 517
+cas adverses, ZERO violation err<=Ev, pire ratio 0,22) et
+re-cible le melange (l'hote rejoue la MEME recurrence ; porte
+ecart <= max(1e-12, 64 Ev_host) - l'expression en defaut du run
+#1 passe par sa PROPRE borne ; ratio officiel consigne 9,61e-02).
+V452-2 en MESURE l'infaisabilite : COMPTE-SONDE height-5 CORE32
+(v452_count_E.json, GPU seul sans tier, 1873 s) = 28 750 526 164
+captures au fichet 16 Ev = 2,4 % de l'espace PAR couple
+(cible, signe), ~500 fois le compte du fichet M, tier ~2,3
+annees CPU, et ladder SANS PRISE (capture plate en NET, dominee
+par Ev) - conclusion anatomique : a profondeur 5 avec divisions,
+le float64 NE PEUT PAS porter un certificat exhaustif ; le
+fichier revient a max(filet, 16 eps M) VERBATIM V450 (captures
+et tier du run #1 reproduits a l'identique) et la machinerie E
+reste comme AUDIT : classe AVEUGLE {Ev > fichet applique} MESUREE
+a l'officiel = 32 260 492 126 expressions = 26,83 % de l'espace
+(maxEv 3,016e+74, ZERO plafond 1e+299, 1,97e9 expressions a
+Ev >= 0,25|v|) ; le certificat rendu est formule modulo cette
+classe : ZERO hit exact a 1e-09 sur les quatre autres cibles
+OPEN pour toute expression height-5 CORE32 ou la passe float64
+est saine au premier ordre ; la classe aveugle echappe a tout
+audit floatable a cette profondeur - le « certificat exhaustif »
+height-4 de V450 portait DEJA ce trou (il ne mesurait pas ses
+Ev) : CONSIGNE, V450 non refute. Le facteur maitre n'est pas
+inscriptible a 1e-09 en CORE32 a hauteur 5 (modulo classe
+aveugle) ; meilleurs ratages height-5 consignes :
+target_insertion 7,537965999e-9, mu_req 2,037156979e-8 (le
+record V450 1,176763759e-7 ameliore x5,8), coefficient observe
+4,448976058e-8, facteur 2.31 5,052192822e-8 ; T0-inclusion OK
+(attendus RELUS a runtime des artefacts V420 et V450 : height-5
+<= height-4 partout ou un record CORE32 est atteignable ;
+jumeau : sanity 1e-15, jamais garde contre un record).
+Mais 9 hits EXACTS sur clock_twin (dev 6,091083775e-10 a
+6,29e-10) : reecritures algebriques (commutativite/associativite
+d'une MEME valeur) de la sanity jumeau de V450 dans le nuage
+dense du jumeau - RE-TOUVES IDENTIQUES au run #1 (invariant exige
+par V452-1 : meme fichet, donc memes captures et meme tier exact
+; determinisme rejoue a 0,0e+00 sur l'echantillon du premier
+chunk non vide, 56 candidats) ; E_false 27,86 CONSIGNE (271 279
+valeurs exactes DISTINCTES pres du jumeau, multiplicite
+26 098 973, CAP 500 k par cible non atteinte) : statut NAPPE
+booke - densite de nuage, tribunal V453 reserve, JAMAIS le chemin
+solution booke qui exige E_false <= 0,1. Le nuage jumeau :
+6 483 valeurs distinctes a hauteur 4 pool 62 (V450, E_false 0,685)
+-> 271 279 a hauteur 5 CORE32 (x42 par hauteur) et il DOMINE tout
+le scan (E_false des quatre autres cibles <= 0,21) - l'objet
+maitresse est la structure du jumeau, pas les hits. Gardes
+18/19 OK (chance enterree COMME CONCU, ne porte pas le statut ;
+SONDE-E AUDIT non-porteur). Hygiene : GPU 1 seul, hwm 1053 Mo,
+wall 4925 s. Smoke E3 VERT 18/18 en 98 s avant l'officiel.
+Artefacts : v452_superstructure_height5_scan.json (tier 1, suite
+317, pass), v452_superstructure_height5_scan_probe.json (V452-0),
+v452_count_E.json (COMPTE-SONDE, diagnostic V452-2).
