@@ -9170,3 +9170,38 @@ amende (resume, 5.2, 5.3, Table 5, tex+md, pdf recompile).
 Aucun run en cours (V455, chaine V456) n'est modifie ni arrete ;
 aucun protocole de scan n'est change ; les theoremes scelles et
 la tension racine/mariage 1,226 restent enonce tels quels.
+
+ADDENDA V455-2 (2026-11-18, INCIDENT GPU) — consume AVANT la
+relance. Constats : (i) le moteur externe « strata » (PID 16656,
+workload d'un autre projet, intouchable) a occupe GPU 1 (23 092
+MiB) a partir de 19:38 — GPU 1, reserve par l'ordre auteur
+2026-11-17 « utilise gpu 1 », n'est plus disponible ; (ii) la
+chaine d'armement V456 a lance son smoke a 20:41 pendant que
+V455 relance4 tournait (course sur le pidwait : le pid surveille
+etait mort avant l'armement) — co-run non voulu ; (iii) V455
+relance4 (14e pass, forme 0 en cours, ZERO hit enregistre, log
+v455_officiel.log termine par la trace) est mort a 21:20 d'un
+cupy OutOfMemoryError (160 Mo refuses, 4,13 Go alloues, GPU 1
+sature par strata). Cadres intouches : pool 62, compte
+3 283 420 069 888, filet 1e-05, tolerance 1e-09, graines,
+verdicts, pliage. SUBSTITUTION consignee : la relance (relance5,
+script results/v455_relance5.sh, service transitoire
+v455relance5sys, uid 1000, CVD=0) tourne sur GPU 0 et ONLY si
+deux gardes passent : pidwait de la chaine V456 (35491) REVI-
+ENNT (fin smoke+officiel V456), puis GPU 0 trouve avec >= 20 000
+MiB libres et zero compute-app (garde de residence rejouee par
+script avant exec). Log de la relance : v455_officiel_relance5.
+log ; watch : v455_relance5_watch.log.
+
+ADDENDA V456-0 (2026-11-18, INCIDENT GPU) — la chaine V456 a
+ete armee avec CUDA_VISIBLE_DEVICES=0 (erreur de script ; GPU 1
+etait deja sature par strata — la substitution GPU 0 se trouve
+etre la seule carte utilisable ; smoke et officiel tournent DONC
+seuls sur GPU 0, 16-19 Go reserves, ce qui est propre). Deviation
+consignee : l'ordre « gpu 1 » est materialiquement impossible
+tant que strata occupe GPU 1 ; les gardes T0-du-script (device
+visible unique, >= 20 Go libres au demarrage) sont passees sur
+le device visible. Observation : smoke (V456_DEV_SMOKE=1) plus
+long que prevu (~1 h, solver polish sur blocs gants 10 Go
+VRAM) — pas une garde en echec ; si le compte smoke contredit la
+deuxieme voie, recheck booke par le log.
