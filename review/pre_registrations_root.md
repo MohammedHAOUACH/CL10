@@ -9223,3 +9223,13 @@ compute-app permanent sur GPU 0 — la garde apps==0 du watch
 initial n'aurait jamais passe ; nouvelle garde : V456 absent du
 process-table ET >= 20 000 MiB libres, service transitoire
 v455relance6sys uid 1000).
+
+RECTIFICATION V456-1 : le scope utilisateur v456off2 a echoue
+(dbus « Connection timed out » — gestionnaire utilisateur
+declare desormais instable pour les scopes transitoires) ;
+l'officiel tourne en service transitoire SYSTEME v456off2sys
+(uid 1000, CVD=0, MemoryMax 6G, nice 19, log v456_officiel.log)
+— guards T0 OK au releve 25 s : base 22 vecteurs lue, Gram
+1,3e-15, prealloc 19,8 Go sur la carte visible. Les deux
+surveillances sont donc en gestionnaire SYSTEME (v456off2sys,
+v455relance6sys) : elles survivent a toute mort de session.
