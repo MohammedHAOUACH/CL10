@@ -4071,3 +4071,78 @@ pas encore epuise son habitat.**
 
 Le corpus est a 360 experiences (356 publication), 356 PASS
 + 4 rouges.
+
+**V451, trente-cinquieme compagnon (booking 2026-11-18, commit
+cecbda95 ; ADDENDA V451-0 0516e624, V451-1 c29ea7c1, V451-2
+71c5d7aa, V451-3 88ca9d74 - chacun consomme AVANT l'implementa-
+tion/le run ; ADDENDA V451-4 a9d03613 et V451-5 1e9b6550 consom-
+mes AVANT le run officiel - chacun ne d'echec de smoke mesuré ;
+ordre auteur « trouve la reponce » + « utilise gpu 1 ») -
+COUPURE-MATIERE-CADRE : la question laissee par le pli V449
+(l'intrication a-t-elle un cadran hors contact ?) tranchee par
+une RE-SOLUTION et non par un replay : le noyau Hom
+chain_ell2_links3 est RE-SOLU in-script (hom_null V373 verbatim,
+18 blocs 6 canaux de paire x 3 canaux ll, graine derivee 4515)
+sur la pile auto-consistante du script ; le repli npz plie V373
+n'est plus que LU en gardes (comptes {0:2,64:12,96:8} == 22,
+Gram par canal 1,3e-15) et en diagnostics consignes jamais
+portés ; les 22 membres resolus sont plonges par l'isometrie
+E_cv certifiee (census propre rejoue, entrelacement
+Jpair_a E = E Jr sur les 45 generateurs a 6,7e-14) et R1[p,q]
+(22x22 matiere 32x32, blocs inter-canaux inclus) est construite
+en streaming par paire - un membre plonge mesure 1,49 Go
+(sonde V451-3, mon estimation « 150 Mo » etait fausse d'un
+facteur 10), aucune plongee n'est residente ; et la purete
+quartique de la coupure MATIERE (traces partielles sur la
+seule troisieme liaison, la matiere etant la paire de liaisons
+plongee) est verifiee identique a la construction directe par
+R1 : tr(rho_m1^2) == quartique purity_at sur 20 melanges a
+1,4e-17 pres, tr rho_m1 = 1 a 1,1e-15. MESURE, seuils bookes
+fixes AVANT le run (1e-09 / 1e-06) : sur la sphere entiere
+CP^21 du noyau (echantillons 20 000 graine epinglee 4512 +
+polish Rayleigh-Krylov 40, ADDENDA V451-2) purete de coupure
+entre 1/32 EXACT (0,03125) et 0,053303866479 ; dans le bloc
+charge C2=64 (CP^11, la matiere chargee) de 1/32 EXACT a
+0,062325430616 - AMPLITUDE 0,0310754 >= 1e-06 : CADRAN. La
+rigidite du contact (purete 1/45 constante sur tout CP^1,
+rejouee in-script par A1a V373 verbatim : 0,022222222222221842
+== 1/45 a 2,7e-16, residu 4,0e-15, autovalor min PT reproduit a
+dev 0,0) ne se propage PAS a la chaine : l'intrication
+matiere1|matiere2 de la chaine certifiee a un cadran - DONNEE
+pour les portes nommees contenu/bande G3-G4, aucun claim,
+papier NON touche, moteur a booker par ordre auteur. Temoins
+par vecteur de base (consignes, jamais portees) : puretes
+0,031254..0,056853, rangs de Schmidt 32 partout, autovalor min
+PT de rho_12 jusqu'a -0,0498 (non-PT - la coupure pair|liaison
+n'hérite pas la positivite partielle du contact V448 :
+consignee, jamais gardee). Gardes : 25/25 vertes a l'officiel,
+dont l'equation d'entrelacement des membres resolus materialisee
+INDEPENDAMMENT du matvec du solveur (residu 3,0e-10 <= 1e-08)
+et le puncheon T0-spectre-deformation de l'ADDENDA V451-5 :
+l'operateur de COUPLAGE jl de V373 VERBATIM (somme sur 45
+generateurs de L(a) o J_r(a), compose - la somme des invariants
+par generateur, elle, annule le noyau) rejoue sur les membres
+resolus avec le blanchiment Gram du decomp V373 verbatim : par
+canal, spectre = -cv (cv LUE de pair_census) a 1e-06 pres avec
+la multiplicite LUE de chain_hom_counts - aprés enterrement de
+DEUX puncheons faux consignes dans la trace : le span-ambient
+mien-vs-npz de V451-3 (recouvrement 0,02..5e-05, residu npz
+sous la pile 1,0e-01 : la base de fibre V373 n'est pas
+reproduite bit a bit, rotation libre dans les eigenspaces
+degeneres _ck_sig - spans ambients sans objet) et la valeur
+dk_factored.chain_ell2 lue du repli V451-4 (le pli emetteur est
+V373-MACHINERY-DRIFT pass=False, rouge sur ses propres gardes
+kernel-basis-deformation : « no spectral claim is made » - une
+valeur SCELLEE n'est pas une valeur CERTIFIEE quand le pli qui
+l'emmet est rouge) ; le theoreme d'entrelacement (spectre = -cv
+constant par canal, {-96x8,-64x12,0x2}) est consigne a V451-5,
+verifie a 1e-13 par replay verbatim du code V373 sur son propre
+cache _ck. Determinisme rejoue dev 0,0e+00 ; chance E_false=0
+temoin de seuils (aucune cible continue reglee) ; hygiene scope
+2400 Mo (V451-3(4)), hwm mesure 1850 Mo, GPU 1 seul, wall
+3450 s. Smoke13 VERT 25/25 avant l'officiel (smokes 10-12 ont
+attrape le span faux, le jl mal transcrit - somme au lieu du
+couplage - et la valeur non certifiee, chacun consigne en
+addenda avant correction). Artefact :
+v451_matiere_cut_entangling_scan.json (tier 1, suite 316,
+pass).
