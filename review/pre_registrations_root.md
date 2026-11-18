@@ -9157,3 +9157,16 @@ pidwait sur la sortie du python V455, puis smoke V456
 log results/v456_smoke.log), officiel enchaine seulement si le
 smoke sort a 0. Ordre consigne « apres V455 » preserve (pas de
 co-run).
+
+DECISION AUTEUR (2026-11-18) — ADOPTION V96. Ordre auteur :
+« ce que tu fais la c'est pas ce que je cherche moi moi je veux
+corriger ma thorie pour quelle explique le reale » ; formulaire
+consomme, option retenue « adopter ». Consequence : pli d'au-
+teur decrit au ledger (entree « PLI D'AUTEUR — ADOPTION DE
+L'EXTENSION V96 ») ; le papier adopte la couche de liaison
+saveur-dependante (V96, six kappa_s) comme correction du
+mariage O4, prix et fournisseurs epuises consignes dans le texte
+amende (resume, 5.2, 5.3, Table 5, tex+md, pdf recompile).
+Aucun run en cours (V455, chaine V456) n'est modifie ni arrete ;
+aucun protocole de scan n'est change ; les theoremes scelles et
+la tension racine/mariage 1,226 restent enonce tels quels.

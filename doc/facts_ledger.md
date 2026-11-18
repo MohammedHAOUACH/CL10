@@ -4337,5 +4337,40 @@ nommees) : la decision de cloture O8 est documentee comme
 meritee ; la suite « fait tous » court (V455 pool 62 hauteur 5,
 moteur G3-G4).
 
+**PLI D'AUTEUR — ADOPTION DE L'EXTENSION V96 (2026-11-18 ;
+decision « adopter » consignee au fichier de reservations ;
+papier amende et recompile)** : ordre auteur « je veux corriger
+ma theorie pour qu'elle explique le reel ». Le papier adopte la
+couche de liaison saveur-dependante (six kappa_s par classe de
+fragment — V96_kappa_s_bond, pass=True, « O4 CLOSES
+CONSTRUCTIVELY WITH A NAMED EXTENSION ») comme CORRECTION d'O4 :
+mariage exact des trois couplages PDG (residus <= 2e-14) a
+M_X = 1,8e16 GeV et alpha_X = 1/25, pour les DIX comptes de
+noeuds n = 3..12, seuils dans le desert 1,4e4 a 1,8e16 GeV,
+theta = 1,73078 (racine selective physique V65 ; V67 :
+SU(3)xSU(2)xU(1)^3 preserve, 8/40 racines de paires de poids),
+tau_p = 1,882e36 ans ; solution n = 3 :
+kappa_s = (-4,53 ; -5,75 ; 9,19 ; 7,66 ; 9,12 ; 5,85). PRIX
+CONSIGNE : les six kappa_s sont des entrees nommees de
+l'automate — fournisseurs epuises par V105 (Cartan), V110
+(hors-diagonale + repulsion de niveaux), V122 (invariants de
+classe), V137 (flux brise), V145 (super-exchange), V146
+(combinaisons fixes) ; la revendication zero-parametre est
+rescopee a l'algebre de site et a la forme de la couche de
+liaison. Le papier comptait deja les kappa_s parmi les entrees
+continues de la construction etendue (5.2 verdict, 13) — le pli
+change leur STATUT : d'extension alternative decrite, ils
+deviennent la correction adoptee du mariage. INCHANGE :
+theoremes d'horloge scellee, tension racine/mariage 1,226,
+certificats G0/G1/G2, O8 (le 2,31 reste hors habitat jusqu'a
+hauteur 4 ; V455 en cours de certification hauteur 5).
+FALSIFIABILITE GAGNEE : un nul Hyper-K confirme au-dela de
+~1e36 ans refute l'extension elle-meme. Amendements du papier :
+resume (addition), 5.2 (paragraphe « Adopted correction : the
+flavour-dependent bond layer »), 5.3 (l'adoption = la voie
+« coefficients » du theoreme de fermeture), Table 5 (lignes
+tau_p et alpha) ; miroirs tex+md ; recompilation pdflatex.
+Les runs en cours (V455, chaine V456) ne sont pas touches.
+
 Le corpus est a 364 experiences (360 publication), 360 PASS
 + 4 rouges.
