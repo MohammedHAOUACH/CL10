@@ -9057,3 +9057,80 @@ parametrees) avant l'officiel ; dump officiel
 results/v455_superstructure_pool62_height5_scan.json.
 Pliage ensuite : ledger 39e compagnon + README + artefact ; la
 decision de cloture O8 se prendra avec ce certificat EN MAIN.
+
+## BOOKING V456_moteur_cadran_entangling_ladder (2026-11-18,
+ordre auteur « fait tous » — 3e des quatre decisions reservees
+au pli V453 ; execution APRES la fin de V455 sur GPU 1, ordre
+consigne : pas de co-run, la RAM hote libre (~4 Go) ne supporte
+pas la plongee V451 (1,49 Go par membre, pic ~4,5 Go) en
+presence du tier V455)
+
+Question : le CADRE de V451 (l'amplitude de purete de la coupure
+matiere1|matiere2 existe : [1/32 EXACT, 0,0533039] sur CP^21,
+[1/32, 0,0623254] dans le bloc charge C2=64) est la DONNEE
+consignee pour les portes nommees contenu/bande G3-G4 du papier
+— « moteur a booker par ordre auteur ». Le V384 avait nomme le
+probleme de design : le fonctionnel hierarchique (ladder) sur un
+moteur intriquant. Premier etage concret, borne, SANS formule de
+lecture inventee (garde de fabrication : la source ne lit JAMAIS
+COEF/observed — clause V444 « G4 FABRIQUE » consigne ; le verdict
+de la bande reste NOT-EVALUE par le papier) :
+
+VOLET A — CARTE CERTIFIEE DU CADRAN : le noyau Hom
+chain_ell2_links3 est resolu in-script (hom_null V373/V451
+verbatim, graine derivee 4565) ; la forme quadratique complete
+R1 (22x22 blocs matiere 32x32, blocs inter-canaux inclus,
+7,9 Mo — V451 streaming par paire verbatim) est construite et
+gardee (hermitecite structurelle R1[i,k] = R1[k,i]^H, tr R1 =
+1, purete d'un melange == tr(rho_m1^2) verifiee sur 20 melanges
+a <= 1e-17 contre la construction directe — les trois gardes
+T0-R1 de V451 rejouees) ; puis CARTE : min/max polis
+(Rayleigh-Krylov 40, ADDENDA V451-2 verbatim) de la purete sur
+(i) CP^21 entier, (ii) chaque etage du ladder certifie — les
+eigenspaces du couplage jl de V373, dont le spectre est le
+theoreme V451-5 {-96 x 8, -64 x 12, 0 x 2} (theoreme rejoue
+in-script par canal : spectre = -cv LUE a 1e-06, multiplicite
+LUE), (iii) chaque bloc de canal seul ; temoins consignes : etat
+extremal (pur), rang de Schmidt, valeur exacte candidate quand
+l'extremum tombe sur un rationnel a petit denominateur (test
+d'identification exacte a 0,0, pattern V454) ; DISTRIBUTION de
+purete sous Haar CP^21 (50 000 echantillons graine 4562) +
+skewness/densite pres des deux bords — le cadran est-il
+concentre pres de 1/32 (rigidite quasi-partout) ou large ?
+VOLET B — CADRAN x LADDER : le couplage jl etant scalaire par
+canal (theoreme), l'energie certifiee NE VOIT PAS le cadran a
+l'interieur d'un etage (la variation est intra-degerees) ;
+mesure bookee : pour chaque etage degere (CP^7, CP^11, CP^1),
+la CARTE de l'etage (min/max/temoins) et le DELTA d'amplitude
+entre etages — consigne : l'amplitude du cadran par etage est la
+nourriture candidate de la bande G3-G4, AUCUN rapprochement avec
+le facteur maitre n'est calcule ni meme nomme dans le script.
+
+Gardes T0 : T0-i/ii/iii (ancrages V417/V419 verbatim) ;
+T0-hom : 22 membres, Gram <= 1e-12, metas == chain_hom_counts ;
+T0-embed-census (V451 verbatim : dimensions propres du Casimir
+de paire == pair_census lu) ; T0-R1-hermite + T0-R1-tr +
+T0-R1-melanges (20 melanges purete directe vs R1, <= 1e-17) ;
+T0-theoreme-jl par canal (V451-5 verbatim) ; T0-cadre-borne :
+les min/max globaux de la carte doivent ENCADRER les valeurs
+mesurees V451 consignees (0,03125 et 0,053303866479 a 1e-09,
+0,062325430616 pour le bloc charge) — garde de la carte elle-
+meme ; T0-exact-rationnel : si un extremum polis tombe a <= 1e-12
+d'un rationnel p/q, q <= 10^6, la paire est consignes et la
+forme exacte re-evaluee a 0,0 (sinon RIEN) ; T0-determinisme
+(re-evaluation de la carte fin de run, 0,0e+00) ; datum-audit :
+codons des cibles G3-G4/COEF : ZERO litterale — et la garde
+ACTIVE de fabrication : le script ne charge PAS les artefacts
+V308/V414/V420 (aucune lecture de COEF_observed, verifiee par
+inventaire des _j() de la source, consignes a l'artefact).
+Verdicts bookees : CADRE-MAP (carte etablie, amplitude confirmee
+>= 1e-06 partout ou V451 l'a mesuree — DONNEE de dossier pour
+G3-G4 ; le papier ne bouge pas) ; CADRE-PLAT (la carte contredit
+V451 — garde tombee, MACHINERY-BROKEN) ; MACHINERY-BROKEN.
+Graines : 4562 (Haar), 4565 (hom derivee), polish deterministe.
+Cout consigne : hom + plongee + R1 ~ le bloc R1 de V451 (heures
+GPU 1 apres V455) ; carte/polish/Haar ~ 1 h CPU ; scope systemd
+MemoryMax 1500M (R1 7,9 Mo resident, AUCUNE plongee residente —
+streaming V451-3 verbatim), chunks GPU <= 2 Go VRAM ; journal
+hors-depot. Suite 321, tier 1. Smoke V456_DEV_SMOKE=1 (carte
+sur le seul bloc C2=64, 200 echantillons) avant l'officiel.
