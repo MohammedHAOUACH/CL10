@@ -46,7 +46,12 @@ qu'a CONSIGNER des distances dans les details) :
     l'artefact ; trPi=(3,0) du projecteur V419) : test
     d'APPARTENANCE EXACTE de hitval+/-Q, Q-hitval, hitval*Q,
     hitval/Q, Q/hitval dans S2 et S3 - une appartenance =
-    identite (formule fermee de <=4 noms) consignee verbatim ;
+    identite (formule fermee de <=4 noms) consignee verbatim.
+    ADDENDA V454-0 (2e run officiel) : prod_Q et Q_div_v exclus
+    quand q = (0,0) (pigeoire du zero : v*0 = 0/v = (0,0) dans S2
+    pour TOUT v) + garde T0-nommes-zero INVENTORIEE (5 noms nuls :
+    mult_o3_n1/2/4/5 legitimes + sqrt5, alias inerte de zero de la
+    lignee V420/V450/V452/V453 - DONNEE consignee) ;
 (4) Forme petite : hitval ramenee a (U+W sqrt5)/N (entiers,
     gcd=1), factorisation COMPLETE de |U|, |W|, |N| (division
     d'essai <= 2e6 puis Pollard-Brent + Miller-Rabin - entiers
@@ -796,6 +801,25 @@ named["trPi_V419"] = trPi_pair
 if SMOKE:
     named = {k: v for k, v in named.items()
              if k in set(core_names) | set(targetsF) | {"trPi_V419"}}
+zero_nommes = sorted(k for k in named if named[k] == Z)
+data["nommes_zero_valus"] = zero_nommes
+if not chk("T0-nommes-zero: inventaire CONSIGNE - quantites nommees "
+           "de valeur EXACTE (0,0) : %d (%s). Les traces tr(Pn)/3 "
+           "d'elements d'ordre 3 sont des zeros LEGITIMES ; le nom "
+           "sqrt5 est l'alias inerte de zero de la lignee (ligne "
+           "pool[sqrt5] = (Z[0], ONE[1]) avec ONE=(1,0) => (0,0), "
+           "verbatim V420/V450/V452/V453 - ADDENDA V454-0 : DONNEE "
+           "de lignee, les certificats des scans precedents ne sont "
+           "pas invalides, leur habitat contenait un nom redondant "
+           "de plus ; le vrai sqrt5 = mp.sqrt(5) agit par er_pair/"
+           "habitat, chemins intacts). La batterie exclut prod_Q et "
+           "Q_div_v pour ces noms (pigeoire du zero)"
+           % (len(zero_nommes), ", ".join(zero_nommes)),
+           len(zero_nommes) == (0 if SMOKE else 5),
+           detail="officiel attendu 5, smoke 0 (CORE32 sans mult_o3/"
+                  "sqrt5)"):
+    dump("MACHINERY-BROKEN", False)
+    sys.exit(1)
 
 
 def batterie(gs):
@@ -807,11 +831,17 @@ def batterie(gs):
             for qname, q in named.items():
                 rels = [("plus_Q", padd(v, q)),
                         ("moins_Q", psub(v, q)),
-                        ("Q_moins_v", psub(q, v)),
-                        ("prod_Q", pmul(v, q))]
+                        ("Q_moins_v", psub(q, v))]
+                # ADDENDA V454-0 : les quantites nommees de valeur
+                # exacte (0,0) sont EXCLUES de prod_Q et Q_div_v -
+                # v*0 = 0/v = (0,0) appartient a S2 pour TOUT v
+                # (pigeoire du zero, jamais une identite) ; les
+                # relations additives avec q nul donnent v lui-
+                # meme, deja couvertes par T0-notin.
                 if q != Z:
+                    rels.append(("prod_Q", pmul(v, q)))
                     rels.append(("div_Q", pdiv(v, q)))
-                if v != Z:
+                if v != Z and q != Z:
                     rels.append(("Q_div_v", pdiv(q, v)))
                 for rel, val in rels:
                     s = pstr(val)
