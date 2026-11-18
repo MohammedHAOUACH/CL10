@@ -8950,3 +8950,32 @@ BLAS 1 fil ; S3 = 20 805 paires, rien de gros. Suite 319,
 tier 1. Smoke V454_DEV_SMOKE=1 (S2 seulement + batterie
 rabotee) avant l'officiel ; dump officiel
 results/v454_twin_hitvalue_identification.json.
+
+## ADDENDA V454-0 (2026-11-18, consomme AVANT le 2e run officiel —
+pattern V450-2/V452-1) : la batterie du 1er run officiel (statut
+IDENTIFICATION-hitval1-prod_Q consigne, artefact NON plie) est
+FAUSSEE par la pigeoire du zero : 5 quantites nommees du pool ont
+la valeur EXACTE (0,0) — mult_o3_n1/n2/n4/n5 (traces d'elements
+d'ordre 3, zeros legitimes) et sqrt5. Le nom sqrt5 du pool vaut
+(0,0) a cause de la ligne lignee pool["sqrt5"] = (Z[0], ONE[1])
+(Z=(0,0), ONE=(1,0) => ONE[1]=0) reprise VERBATIM de
+V420:332/V450:469/V452:552/V453:580 — DONNEE de lignee CONSIGNEE
+par V454 : dans les habitats Q(sqrt5) de V420/V450/V452/V453, le
+NOM sqrt5 etait un alias inerte de zero (toute expression
+l'utilisant equivalait a son pendant sans lui ; les certificats
+de non-inscription ne sont PAS invalides — ils portent sur un
+SUPERSET de valeurs, et la valeur (0,0) reste atteignable via
+mult_o3 ; le VRAI sqrt5 = mp.sqrt(5) agit par er_pair et
+l'habitat transcendantal, chemins intacts). Avec q = (0,0), les
+relations prod_Q et Q_div_v donnent (0,0), qui appartient a S2
+pour TOUT v (ex. "1/phi * mult_o3_n1") : les 20 appartenances
+consignees par groupe sont l'artefact de cette pigeoire, jamais
+des identites. Amendement : la batterie EXCLUT prod_Q et Q_div_v
+quand q == (0,0) (les relations additives avec q nulles donnent
+v lui-meme, deja couvertes par T0-notin) ; une garde T0-nommes-
+zero (compte INVENTORIE = 5, detail nomme) est BOOKEE et la
+liste des noms nuls est consignee a l'artefact. Cadres intouches
+: valeurs-hits lues des artefacts, machinerie verbatim, S1/S2/S3
+(replay 20 805), forme petite + factorisations, datum-audit,
+determinisme, verdicts bookees. Le 1er dump officiel est RECOUVERT
+par le 2e run (rien n'etait plie).
