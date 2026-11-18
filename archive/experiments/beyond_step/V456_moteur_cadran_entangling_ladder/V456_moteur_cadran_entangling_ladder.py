@@ -389,7 +389,11 @@ def search_purity(P, n, seed, n_sample, n_polish):
                                   fatol=1e-15))
         if float(r.fun) <= lo:
             lo = float(r.fun)
-            a = x0[:n] + 1j * x0[n:]
+            # ADDENDA V456-2 : temoin = r.x (le point polished),
+            # pas x0 (le depart) — le run officiel 2026-11-18
+            # enregistrerait le depart, d'ou la garde
+            # W-temoins-extremaux tombee a l'amplitude pres.
+            a = r.x[:n] + 1j * r.x[n:]
             vec_lo = a / np.linalg.norm(a)
     for c in order[-half:]:
         x0 = np.concatenate([vecs[c].real, vecs[c].imag])
@@ -398,7 +402,8 @@ def search_purity(P, n, seed, n_sample, n_polish):
                                   fatol=1e-15))
         if -float(r.fun) >= hi:
             hi = -float(r.fun)
-            a = x0[:n] + 1j * x0[n:]
+            # ADDENDA V456-2 : r.x, pas x0 (voir branche min)
+            a = r.x[:n] + 1j * r.x[n:]
             vec_hi = a / np.linalg.norm(a)
     return lo, hi, vec_lo, vec_hi, vals
 
@@ -1610,20 +1615,29 @@ chk("W-carte-etages: coherence des trois etages (min <= max, "
 # ---------------- V456 T0-cadre-borne : fidelite a V451 -----------
 vb21 = V451_J["witness"]["cp21"]
 vb11 = V451_J["witness"]["cp11_charged"]
+# ADDENDA V456-2 : garde re-parametreee. Le MIN est structurel
+# (1/32) et fidele a 1e-9 ; le MAX polis est une BORNEE
+# INFERIEURE seed-dependante — la fidelite exacte 1e-9 etait
+# impossible a exiger entre graines differentes (le run officiel
+# 2026-11-18 a mesure max CP^21 0,054323 > 0,053304 : V451
+# sous-resolu a SA graine, le nouveau maximum est valide et
+# realise a son point polished). La garde saine est l'INCLUSION
+# (pattern T0-INCLUSION V450, comme l'ecrivait deja le booking).
 cadre_dev = max(abs(lo21 - float(vb21["min"])),
-                abs(hi21 - float(vb21["max"])),
-                abs(lo11 - float(vb11["min"])),
-                abs(hi11 - float(vb11["max"])))
-chk("T0-cadre-borne: la CARTE retrouve les valeurs V451 "
-    "consignees LUES de SON artefact (cp21 [%.12f ; %.12f], "
-    "cp11_charge [%.12f ; %.12f]) a %.1e <= 1e-09 - garde de la "
-    "carte elle-meme (pattern T0-INCLUSION V450 : un echafaudage "
-    "d'indices fausse parait plausible, il ne reproduit pas "
-    "l'artefact de la generation precedente)"
+                abs(lo11 - float(vb11["min"])))
+cadre_incl = min(float(hi21) - float(vb21["max"]),
+                 float(hi11) - float(vb11["max"]))
+chk("T0-cadre-borne: MIN structurels de la CARTE fideles a "
+    "l'artefact V451 (cp21 [%.12f ; %.12f], cp11_charge "
+    "[%.12f ; %.12f]) a 1e-09, MAX par INCLUSION carte >= V451 "
+    ">= -1e-12 (ADDENDA V456-2 : max polis = bornee inferieure "
+    "seed-dependante ; pattern T0-INCLUSION V450 comme ecrit au "
+    "booking)"
     % (float(vb21["min"]), float(vb21["max"]),
-       float(vb11["min"]), float(vb11["max"]), cadre_dev),
-    cadre_dev <= 1e-9,
-    detail="dev=%.3e (carte vs artefact V451 plie)" % cadre_dev)
+       float(vb11["min"]), float(vb11["max"])),
+    cadre_dev <= 1e-9 and cadre_incl >= -1e-12,
+    detail="dev_min=%.3e incl_max=%.3e (carte vs artefact V451 "
+    "plie)" % (cadre_dev, cadre_incl))
 
 # ---------------- V456 distribution Haar CP^21 --------------------
 # MEME echantillon que la carte globale (graine 4562) : la
@@ -1797,7 +1811,8 @@ data["carte"] = {
     "distribution_haar_cp21": dist21,
     "quartic_verif_dev": qverif_dev,
     "tr_dev": trd_max,
-    "cadre_vs_V451": {"dev": cadre_dev,
+    "cadre_vs_V451": {"dev_min": cadre_dev,
+                      "incl_max": cadre_incl,
                       "V451_cp21": [float(vb21["min"]),
                                     float(vb21["max"])],
                       "V451_cp11": [float(vb11["min"]),

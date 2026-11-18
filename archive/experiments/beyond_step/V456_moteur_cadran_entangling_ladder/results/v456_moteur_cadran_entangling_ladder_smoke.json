@@ -1,0 +1,1068 @@
+{
+ "id": "V456_moteur_cadran_entangling_ladder",
+ "tier": 1,
+ "suite": 321,
+ "status": "CADRE-PLAT",
+ "paper": false,
+ "verdict": "CADRE-PLAT",
+ "gpu_backend": "GPU 1 RTX 3090 epingle, run lance APRES la fin de V455 (ordre consigne, pas de co-run) ; plongees streaming par paire (ADDENDA V451-3 verbatim), R1/Dtr/Q et carte en hote ; polish Nelder-Mead et Haar CPU BLAS 1 fil",
+ "checks": [
+  {
+   "name": "T0-gpu: ordre auteur 2026-11-17 - GPU 1 (RTX 3090) et sa VRAM ; device visible unique, VRAM libre >= 20 Go",
+   "ok": false,
+   "detail": "device visible unique : b'NVIDIA GeForce RTX 3090', VRAM libre 17.3 Go / 23.6 Go ; GPU 0 (moteur d'inference) jamais visible (CUDA_VISIBLE_DEVICES=1 epingle)"
+  },
+  {
+   "name": "T0-compte: 22 vecteurs dans l'artefact npz == compte chain_ell2_links3 22 du json V373 (lus, jamais re-cherches)",
+   "ok": true,
+   "detail": "npz=22 json=22"
+  },
+  {
+   "name": "T0-hom: metas de la base lue == chain_hom_counts chain_ell2 {0:2, 64:12, 96:8} et formes de bloc (X in {2,90,420} ; 45,45,45)",
+   "ok": true,
+   "detail": "obs={0.0: 2, 64.0: 12, 96.0: 8} booked={0.0: 2, 64.0: 12, 96.0: 8}"
+  },
+  {
+   "name": "T0-gram: base lue orthonormee (Gram rejoue sur GPU par canal, inter-canal structurellement nul) <= 1e-12 : 1.3e-15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-embed-census: dimensions propres du Casimir de paire rejouees {0.0: 2, 36.0: 20, 64.0: 90, 84.0: 240, 96.0: 420, 100.0: 252} == pair_census LU du json V373 {0.0: 2, 36.0: 20, 64.0: 90, 84.0: 240, 96.0: 420, 100.0: 252} == X des blocs npz (les blocs (X,91125) sont indexes par le sous-espace propre de canal de la paire)",
+   "ok": true,
+   "detail": "obs={0.0: 2, 36.0: 20, 64.0: 90, 84.0: 240, 96.0: 420, 100.0: 252} booked={0.0: 2, 36.0: 20, 64.0: 90, 84.0: 240, 96.0: 420, 100.0: 252} npz={0.0: [2], 64.0: [90], 96.0: [420]}"
+  },
+  {
+   "name": "T0-embed-ortho: E_cv orthonormal (E^H E = I, max 2.7e-15 <= 1e-12) pour les trois canaux 0/64/96",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-embed-intertwinement: Jpair_a E_cv = E_cv Jr_a sur les 45 generateurs et les trois canaux (max 6.7e-14 <= 1e-10) - le sous-espace de canal est invariant et Jr est l'action restreinte exacte : l'embedding Jr -> C^1024 est l'exact exige par le pli V449",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-ll-gens: blocs de generateurs du canal de paire de liaisons gates contre Casimir mesure : somme gL^2 == cv.I par bloc, defaut max 8.5e-13 <= 1e-08 (V373 verbatim, pli 3.4e-13) ; recensement ll fusion 45x45 rejoue == link_pair_census LU du json V373",
+   "ok": true,
+   "detail": "obs={0.0: 1, 64.0: 45, 80.0: 54, 96.0: 210, 128.0: 945, 144.0: 770} booked={0.0: 1, 64.0: 45, 80.0: 54, 96.0: 210, 128.0: 945, 144.0: 770}"
+  },
+  {
+   "name": "T0-diag-npz: residu des membres du repli npz sous la pile auto-consistante : 1.0e-01 CONSIGNE, JAMAIS PORTE - le repli est une autre base ON du MEME Hom (Gram rejoue 1.3e-15 <= 1e-12, garde T0-gram) tournee librement dans les eigenspaces degeneres du fusionnement",
+   "ok": true,
+   "detail": "diag=1.004e-01"
+  },
+  {
+   "name": "T0-resolu-compte: noyau chain_ell2 links3 RE-SOLU in-script (hom_null V373 verbatim, 18 blocs, graine derivee 4565) : comptes par canal {0.0: 2, 36.0: 0, 64.0: 12, 84.0: 0, 96.0: 8, 100.0: 0} == {0:2, 64:12, 96:8} du json V373 == compte npz 22 ; canaux 36/84/100 resolus VIDES comme au pli V373 ; total 22 == chain_kernel_dims 22",
+   "ok": true,
+   "detail": "obs={0.0: 2, 36.0: 0, 64.0: 12, 84.0: 0, 96.0: 8, 100.0: 0} booked={0.0: 2, 64.0: 12, 96.0: 8} temps={'0.0|0.0': [0, 0.0], '0.0|64.0': [2, 2.9], '0.0|80.0': [0, 1.8], '0.0|96.0': [0, 20.2], '0.0|128.0': [0, 1.2], '0.0|144.0': [0, 1.4], '36.0|0.0': [0, 0.3], '36.0|64.0': [0, 30.5], '36.0|80.0': [0, 32.3], '36.0|96.0': [0, 0.9], '36.0|128.0': [0, 5.0], '36.0|144.0': [0, 3.3], '64.0|0.0': [2, 1.6], '64.0|64.0': [2, 8.6], '64.0|80.0': [2, 10.4], '64.0|96.0': [2, 30.3], '64.0|128.0': [2, 436.4], '64.0|144.0': [2, 309.5], '84.0|0.0': [0, 1.8], '84.0|64.0': [0, 1.0], '84.0|80.0': [0, 1.8], '84.0|96.0': [0, 7.4], '84.0|128.0': [0, 71.8], '84.0|144.0': [0, 75.8], '96.0|0.0': [0, 3.8], '96.0|64.0': [2, 55.9], '96.0|80.0': [0, 5.0], '96.0|96.0': [4, 417.7], '96.0|128.0': [2, 1722.8], '96.0|144.0': [0, 79.1], '100.0|0.0': [0, 1.8], '100.0|64.0': [0, 1.0], '100.0|80.0': [0, 1.3], '100.0|96.0': [0, 6.6], '100.0|128.0': [0, 56.8], '100.0|144.0': [0, 46.1]}"
+  },
+  {
+   "name": "T0-resolu-gram: base resolue orthonormee (Gram rejoue sur GPU par canal, inter-canal structurellement nul) <= 1e-12 : 1.3e-15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-hom-residu: equation d'entrelacement des membres RE-SOLUS rejouee avec les Jr RECONSTITUES et l'action de liaison V373 verbatim (\"prod\" MATERIALISEE independamment du matvec du solveur) : max des residus 2.5e-10 <= 1e-08 - wiring epingle (une erreur de convention d'indice tombe a O(1)) ; ADDENDA V451-0 : la base n'est plus epinglee au repli npz, le span 22-dim est l'objet certifie",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-spectre-deformation (ADDENDA V451-5) : l'operateur de deformation jl de V373 (verbatim, 45 generateurs x (bloc + 3 fibres), compose - la somme des invariants par generateur annule le noyau, c'est le COUPLAGE qui porte le spectre) rejoue sur MES membres resolus, blanchiment Gram du decomp V373 verbatim : par canal, les autovalor sont toutes egales a -cv (cv LUE de pair_census : {0: -0.0, 64: -64.0, 96: -96.0}) a 1e-06 pres, avec la multiplicite LUE chain_hom_counts.chain_ell2 {0: 2, 36: 0, 64: 12, 84: 0, 96: 8, 100: 0} ; max dev global 1.99e-13 <= 1e-06 - une erreur de convention d'indice dans l'action de fibre du jl retomberait a O(1) (c'est ce bug-la, exactement, que le smoke12 a attrape)",
+   "ok": true,
+   "detail": "mine=[-96.0, -96.0, -96.0, -96.0, -96.0, -96.0, -96.0, -96.0, -64.0, -64.0, -64.0, -64.0, -64.0, -64.0, -64.0, -64.0, -64.0, -64.0, -64.0, -64.0, 0.0, 0.0] dev_cv=1.990e-13 diag={'0': [0.024893605151610737, 0.024893605151611167], '64': [0.0003145825781064675, 0.02177600657978979], '96': [4.908118023492021e-05, 0.0020036230995084617]}"
+  },
+  {
+   "name": "W-R1-bati: R1 (22x22x32x32) construit par plongee exacte (w = E_cv m certifiee aux gardes T0-embed) sur les 22x22 paires, blocs inter-canaux inclus ; hermitecite structurelle R1[i,k] = R1[k,i]^H <= 1e-12 : 6.9e-18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W-quartic-verif: tr(rho_m1^2) construit DIRECTEMENT (rho = sum alpha_p conj(alpha_q) R1[pq] puis trace de matrice) == quartique purity_at(Q, conj(alpha)) sur 20 melanges a graine 4563 : max 6.9e-18 <= 1e-12 - l'echafaudage d'indices est verifie, pas suppose",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W-tr-normalisation: |tr rho_m1 - 1| <= 1e-9 sur 200 melanges a graine fixee 4569 (max 1.3e-15)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W-carte-cp21: purete de coupure MATIERE min 0.031250000000 max 0.050561382129 sur la sphere entiere de C^22 (echantillons 500 graine epinglee 4562 + polish 6) ; min >= 1/32 - 1e-9 et max <= 1+1e-9 : bornes de rang structurelles (rho_m1 est 32x32), consignees d'avance",
+   "ok": true,
+   "detail": "min=0.031250000000 max=0.050561382129 amplitude=0.019311"
+  },
+  {
+   "name": "W-temoins-extremaux-cp21: temoin argmin et argmax de la carte globale RE-EVALUES par la voie directe (rho matriciel via R1 resident, pas via Q) : max |quartique - directe| = %.1e <= 1e-15 - les temoins consignes sont bien des etats realisables de la coupure, pas des artefacts de l'objet quartique",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "W-carte-etages: coherence des trois etages (min <= max, bornes structurelles [1/32-1e-9 ; 1+1e-9], re-evaluation directe des 6 temoins extremaux <= 1e-15) ; amplitude du bloc charge C2=64 3.043e-02 (V451 mesurait CADRE >= 1e-06)",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "T0-cadre-borne: la CARTE retrouve les valeurs V451 consignees LUES de SON artefact (cp21 [0.031250000000 ; 0.053303866479], cp11_charge [0.031250000000 ; 0.062325430616]) a 2.7e-03 <= 1e-09 - garde de la carte elle-meme (pattern T0-INCLUSION V450 : un echafaudage d'indices fausse parait plausible, il ne reproduit pas l'artefact de la generation precedente)",
+   "ok": false,
+   "detail": "dev=2.742e-03 (carte vs artefact V451 plie)"
+  },
+  {
+   "name": "W-haar-cp21: distribution de purete sur 500 etats Haar a graine 4562 (memes vecteurs que la carte) : min echantillonne 0.031250002476 >= carte min - 1e-9 et max echantillonne 0.045293215398 <= carte max + 1e-9 - coherence echantillon/polish",
+   "ok": true,
+   "detail": "mean=0.032614 q05=0.031254 q50=0.031838 q95=0.036583 skew=2.514 frac_pres_min=0.6220"
+  },
+  {
+   "name": "W-temoins-par-vecteur: 22 vecteurs de base plonges : purete tr(rho_m1^2), rang de Schmidt de rho_m1 (> 1e-12), autovalor min PT(rho_12) (NPT = < -1e-09) - tableau json CONSIGNE, JAMAIS garde (garde de coherence : rang <= 32 structurel, purete dans [1/32 ; 1+1e-9], |pt| <= 1)",
+   "ok": true,
+   "detail": "npt=22 / 22"
+  },
+  {
+   "name": "W-determinisme: double recherche de la CARTE GLOBALE (rejou a graine 4563 puis, si besoin, rejou strict graine 4562) - min/max identiques a 0.0e+00 <= 1e-12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "datum-audit: 74 codons (>= 9 chiffres) des bornes de purete V449 et V451 (cp21/cp11_charged) relues de leurs artefacts : ZERO litterale dans la source",
+   "ok": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "T0-fabrication (garde ACTIVE du booking V456): inventaire des artefacts charges = ['V373_full_lattice_pair_string', 'V449_chain_kernel_entangling_scan', 'V451_matiere_cut_entangling_scan'] ; AUCUN artefact portant une cible G3-G4/COEF/observed (V308/V414/V420/V325/V209/V411/V392/V394/V436/V448/V450/V452/V453/V454/V455) n'est charge - la carte ne peut done rapprocher aucune cible, le verdict de la bande reste NOT-EVALUE par le papier",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "chance: E_false = 0 consigne - la carte est une MESURE sans seuil de cible continue (echantillons et polish a graines fixees, bornes structurelles [1/32 ; 1] consignees d'avance, identification rationnelle CONSIGNEE jamais portee) ; la plongee est isometrique certifiee (T0-embed) ; seule garde numerique portee hors machinery : T0-cadre-borne (fidelite a l'artefact V451, pas a une cible)",
+   "ok": true,
+   "detail": "E_false = 0 consigne ; amplitudes cp21 1.931e-02, par etage {0: 0.0312500000000001, 64: 0.030430572171444882, 96: 0.031249941180545096}"
+  },
+  {
+   "name": "VERDICT: CADRE-PLAT - papier NON touche, portes contenu/bande G3-G4 toujours NOT-EVALUEES (la carte est une DONNEE de dossier, pas une porte)",
+   "ok": false,
+   "detail": "CADRE-PLAT"
+  }
+ ],
+ "pass": false,
+ "ledger_B": {
+  "provenance": "noyau chain_ell2_links3 RE-SOLU in-script (hom_null V373/V451-0 verbatim sur la pile auto-consistante, 18 blocs, graine derivee %d) ; base npz pliee V373 LUE en gardes (compte/Gram/residu consignes) ; embedding E_cv rejoue de la construction V373 (Jpair, eigh, chan_split) ; R1 22x22 en streaming par paire (ADDENDA V451-3 verbatim) ; theoreme jl = -cv par canal rejoue (ADDENDA V451-5) ; valeurs de fidelite T0-cadre-borne LUES de l'artefact V451 plie ; genealogie : V449 -> V451 (le cadran) -> V456 (la carte = 1er etage du moteur G3-G4, booker par ordre auteur 2026-11-18)",
+  "witness_semantics": "carte de la purete quartique exacte de la reduction MATIERE1 (rho_m1 32x32, contraction sur matiere2 + les 3 liaisons) : globale CP^21 et par etage degere du ladder jl (= blocs de canal, theoreme) ; temoins extremaux re-evalues par la voie matricielle directe (R1 resident) ; distribution Haar CP^21 ; identification rationnelle consignee jamais portee ; AUCUNE cible G3-G4 lue, aucun rapprochement calcule (T0-fabrication)"
+ },
+ "data": {
+  "object": {
+   "kernel": "chain_ell2_links3",
+   "ker": 22,
+   "channels": {
+    "0": 2,
+    "64": 12,
+    "96": 8
+   },
+   "basis_source": "noyau Hom RE-SOLU in-script (ADDENDA V451-0 : hom_null V373 verbatim sur la pile auto-consistante, 18 blocs, graine derivee 4565) ; le repli npz plie est LU en gardes pliees (compte/Gram) et en diagnostic consigne",
+   "embedding": "base propre E_cv du Casimir de paire rejouee de V373 (Jpair, eigh, chan_split) ; w = E_cv m, isometrie certifiee (census/ortho/intertwinement) + residu d'entrelacement materialise sur les membres resolus",
+   "gram_dev_npz": 1.3322676295502228e-15,
+   "gram_dev_resolu": 1.3322676295599827e-15,
+   "cut": "matiere1(32)|matiere2(32)+liaisons(45^3)"
+  },
+  "hom_solve": {
+   "seeds": 4565,
+   "counts_by_channel": {
+    "0.0": 2,
+    "36.0": 0,
+    "64.0": 12,
+    "84.0": 0,
+    "96.0": 8,
+    "100.0": 0
+   },
+   "block_log": {
+    "0.0|0.0": [
+     0,
+     0.0
+    ],
+    "0.0|64.0": [
+     2,
+     2.9
+    ],
+    "0.0|80.0": [
+     0,
+     1.8
+    ],
+    "0.0|96.0": [
+     0,
+     20.2
+    ],
+    "0.0|128.0": [
+     0,
+     1.2
+    ],
+    "0.0|144.0": [
+     0,
+     1.4
+    ],
+    "36.0|0.0": [
+     0,
+     0.3
+    ],
+    "36.0|64.0": [
+     0,
+     30.5
+    ],
+    "36.0|80.0": [
+     0,
+     32.3
+    ],
+    "36.0|96.0": [
+     0,
+     0.9
+    ],
+    "36.0|128.0": [
+     0,
+     5.0
+    ],
+    "36.0|144.0": [
+     0,
+     3.3
+    ],
+    "64.0|0.0": [
+     2,
+     1.6
+    ],
+    "64.0|64.0": [
+     2,
+     8.6
+    ],
+    "64.0|80.0": [
+     2,
+     10.4
+    ],
+    "64.0|96.0": [
+     2,
+     30.3
+    ],
+    "64.0|128.0": [
+     2,
+     436.4
+    ],
+    "64.0|144.0": [
+     2,
+     309.5
+    ],
+    "84.0|0.0": [
+     0,
+     1.8
+    ],
+    "84.0|64.0": [
+     0,
+     1.0
+    ],
+    "84.0|80.0": [
+     0,
+     1.8
+    ],
+    "84.0|96.0": [
+     0,
+     7.4
+    ],
+    "84.0|128.0": [
+     0,
+     71.8
+    ],
+    "84.0|144.0": [
+     0,
+     75.8
+    ],
+    "96.0|0.0": [
+     0,
+     3.8
+    ],
+    "96.0|64.0": [
+     2,
+     55.9
+    ],
+    "96.0|80.0": [
+     0,
+     5.0
+    ],
+    "96.0|96.0": [
+     4,
+     417.7
+    ],
+    "96.0|128.0": [
+     2,
+     1722.8
+    ],
+    "96.0|144.0": [
+     0,
+     79.1
+    ],
+    "100.0|0.0": [
+     0,
+     1.8
+    ],
+    "100.0|64.0": [
+     0,
+     1.0
+    ],
+    "100.0|80.0": [
+     0,
+     1.3
+    ],
+    "100.0|96.0": [
+     0,
+     6.6
+    ],
+    "100.0|128.0": [
+     0,
+     56.8
+    ],
+    "100.0|144.0": [
+     0,
+     46.1
+    ]
+   },
+   "resolu_gram_dev": 1.3322676295599827e-15,
+   "hom_residu_resolu": 2.514028221618601e-10,
+   "hom_residu_npz_diag": 0.10039020641425693,
+   "ll_genblock_defect": 8.526512829121202e-13,
+   "span_identity_npz": {
+    "0": [
+     0.024893605151610737,
+     0.024893605151611167
+    ],
+    "64": [
+     0.0003145825781064675,
+     0.02177600657978979
+    ],
+    "96": [
+     4.908118023492021e-05,
+     0.0020036230995084617
+    ]
+   }
+  },
+  "carte": {
+   "global_cp21": {
+    "n": 22,
+    "seed": 4562,
+    "min": 0.031250000000091524,
+    "max": 0.05056138212866949,
+    "amplitude": 0.019311382128577963,
+    "min_rational_tag": "1/32",
+    "max_rational_tag": "37589/743433",
+    "witness_min_exact_dev": 0.00014272086796674605,
+    "witness_max_exact_dev": 0.018997796412350908
+   },
+   "etages_jl": [
+    {
+     "c2": 0,
+     "n": 2,
+     "seed": 4561,
+     "min": 0.031250000000000194,
+     "max": 0.06250000000000029,
+     "amplitude": 0.0312500000000001,
+     "min_rational_tag": "1/32",
+     "max_rational_tag": "1/16",
+     "witness_min_exact_dev": 0.016845205141218837,
+     "witness_max_exact_dev": 0.024835569634556943
+    },
+    {
+     "c2": 64,
+     "n": 12,
+     "seed": 4561,
+     "min": 0.03125000000000005,
+     "max": 0.06168057217144493,
+     "amplitude": 0.030430572171444882,
+     "min_rational_tag": "1/32",
+     "max_rational_tag": null,
+     "witness_min_exact_dev": 0.0004935024145649655,
+     "witness_max_exact_dev": 0.015114553499671293
+    },
+    {
+     "c2": 96,
+     "n": 8,
+     "seed": 4561,
+     "min": 0.031249999999999972,
+     "max": 0.06249994118054507,
+     "amplitude": 0.031249941180545096,
+     "min_rational_tag": "1/32",
+     "max_rational_tag": null,
+     "witness_min_exact_dev": 0.0009380973072544499,
+     "witness_max_exact_dev": 0.031122271414954508
+    }
+   ],
+   "ladder_theoreme": "jl de V373 = -cv scalaire par canal (T0-spectre-deformation rejoue, ADDENDA V451-5) : chaque eigenspace degere du ladder certifie == bloc de canal ; l'energie certifiee ne voit pas le cadran a l'interieur d'un etage",
+   "distribution_haar_cp21": {
+    "n": 500,
+    "seed": 4562,
+    "mean": 0.03261400647110537,
+    "std": 0.0018991568581581207,
+    "skewness": 2.51400606090863,
+    "q01": 0.03125017555132187,
+    "q05": 0.03125448601330401,
+    "q50": 0.03183818361048928,
+    "q95": 0.036582889507285644,
+    "q99": 0.03981644415611208,
+    "frac_within_1e-3_of_min": 0.622,
+    "frac_within_1e-3_of_max": 0.0
+   },
+   "quartic_verif_dev": 6.938893903907228e-18,
+   "tr_dev": 1.3322676295501878e-15,
+   "cadre_vs_V451": {
+    "dev": 0.0027424843505639007,
+    "V451_cp21": [
+     0.03125000000003322,
+     0.05330386647923339
+    ],
+    "V451_cp11": [
+     0.031249999999999965,
+     0.06232543061576175
+    ]
+   }
+  },
+  "embed": {
+   "census_obs": {
+    "0": 2,
+    "36": 20,
+    "64": 90,
+    "84": 240,
+    "96": 420,
+    "100": 252
+   },
+   "census_json": {
+    "0": 2,
+    "36": 20,
+    "64": 90,
+    "84": 240,
+    "96": 420,
+    "100": 252
+   },
+   "ortho_dev": 2.6645352591003757e-15,
+   "intertwinement_dev": 6.720318745934151e-14,
+   "hom_residu_dev_resolu": 2.514028221618601e-10
+  },
+  "fabrication": {
+   "loaded_artifacts": [
+    "V373_full_lattice_pair_string",
+    "V449_chain_kernel_entangling_scan",
+    "V451_matiere_cut_entangling_scan"
+   ],
+   "never_loaded": [
+    "V308",
+    "V414",
+    "V420",
+    "V325",
+    "V209",
+    "V411",
+    "V392",
+    "V394",
+    "V436",
+    "V448",
+    "V450",
+    "V452",
+    "V453",
+    "V454",
+    "V455"
+   ]
+  },
+  "per_vector": [
+   {
+    "vector": "hom_r0",
+    "meta": 0.0,
+    "block": "0.0|64.0",
+    "purity_rho_m1": 0.03986623950966854,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.047659067148291503,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r1",
+    "meta": 0.0,
+    "block": "0.0|64.0",
+    "purity_rho_m1": 0.039866239509668513,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.04765906714829151,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r2",
+    "meta": 64.0,
+    "block": "64.0|0.0",
+    "purity_rho_m1": 0.042206852595016914,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.02985245881298114,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r3",
+    "meta": 64.0,
+    "block": "64.0|0.0",
+    "purity_rho_m1": 0.042206852595016955,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.02985245881298113,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r4",
+    "meta": 64.0,
+    "block": "64.0|64.0",
+    "purity_rho_m1": 0.04290650352491253,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.030201448195172814,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r5",
+    "meta": 64.0,
+    "block": "64.0|64.0",
+    "purity_rho_m1": 0.042906503524912515,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.030201448185438563,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r6",
+    "meta": 64.0,
+    "block": "64.0|80.0",
+    "purity_rho_m1": 0.03154115958305907,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.031104079523904954,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r7",
+    "meta": 64.0,
+    "block": "64.0|80.0",
+    "purity_rho_m1": 0.03154115958305906,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.031104079523904968,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r8",
+    "meta": 64.0,
+    "block": "64.0|96.0",
+    "purity_rho_m1": 0.0484681172266068,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.03266775200331426,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r9",
+    "meta": 64.0,
+    "block": "64.0|96.0",
+    "purity_rho_m1": 0.04846811722660678,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.03266775202992932,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r10",
+    "meta": 64.0,
+    "block": "64.0|128.0",
+    "purity_rho_m1": 0.03214888997280833,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.03079727566441127,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r11",
+    "meta": 64.0,
+    "block": "64.0|128.0",
+    "purity_rho_m1": 0.032148889972808334,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.03079727566441128,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r12",
+    "meta": 64.0,
+    "block": "64.0|144.0",
+    "purity_rho_m1": 0.03272922435929872,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.030501421913935636,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r13",
+    "meta": 64.0,
+    "block": "64.0|144.0",
+    "purity_rho_m1": 0.032729224359298724,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.030501421913935668,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r14",
+    "meta": 96.0,
+    "block": "96.0|64.0",
+    "purity_rho_m1": 0.037062471351839134,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.028194374798087424,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r15",
+    "meta": 96.0,
+    "block": "96.0|64.0",
+    "purity_rho_m1": 0.03706247135183916,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.028194374798087427,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r16",
+    "meta": 96.0,
+    "block": "96.0|96.0",
+    "purity_rho_m1": 0.041833439588390864,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.02081729730892343,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r17",
+    "meta": 96.0,
+    "block": "96.0|96.0",
+    "purity_rho_m1": 0.03401022726108398,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.017725451122157385,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r18",
+    "meta": 96.0,
+    "block": "96.0|96.0",
+    "purity_rho_m1": 0.04103307303738895,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.021746741718927286,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r19",
+    "meta": 96.0,
+    "block": "96.0|96.0",
+    "purity_rho_m1": 0.03444273503499175,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.018775452919618827,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r20",
+    "meta": 96.0,
+    "block": "96.0|128.0",
+    "purity_rho_m1": 0.04182158976150053,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.025420470490396252,
+    "npt_m1_m2": true
+   },
+   {
+    "vector": "hom_r21",
+    "meta": 96.0,
+    "block": "96.0|128.0",
+    "purity_rho_m1": 0.04182158976150053,
+    "schmidt_rank_m1": 32,
+    "pt_min_rho12": -0.025420470490396283,
+    "npt_m1_m2": true
+   }
+  ],
+  "determinism": {
+   "dev": 0.0
+  },
+  "memory": {
+   "rss_peaks_mb": {
+    "base-lue": [
+     630,
+     738,
+     17327
+    ],
+    "embed-paire": [
+     961,
+     969,
+     17327
+    ],
+    "ll-ch": [
+     1063,
+     1063,
+     17251
+    ],
+    "diag-npz-canal-0": [
+     1063,
+     1063,
+     17251
+    ],
+    "diag-npz-canal-64": [
+     1065,
+     1065,
+     17187
+    ],
+    "diag-npz-canal-96": [
+     1101,
+     1101,
+     17373
+    ],
+    "npz-lache": [
+     1101,
+     1101,
+     15865
+    ],
+    "hom-0-0": [
+     1139,
+     1139,
+     15865
+    ],
+    "hom-0-64": [
+     1144,
+     1144,
+     13555
+    ],
+    "hom-0-80": [
+     1146,
+     1146,
+     15865
+    ],
+    "hom-0-96": [
+     1167,
+     1222,
+     15865
+    ],
+    "hom-0-128": [
+     1170,
+     1222,
+     15775
+    ],
+    "hom-0-144": [
+     1170,
+     1222,
+     15865
+    ],
+    "hom-36-0": [
+     1170,
+     1222,
+     15865
+    ],
+    "hom-36-64": [
+     1175,
+     1222,
+     15711
+    ],
+    "hom-36-80": [
+     1179,
+     1222,
+     15865
+    ],
+    "hom-36-96": [
+     1179,
+     1222,
+     15865
+    ],
+    "hom-36-128": [
+     1179,
+     1222,
+     15865
+    ],
+    "hom-36-144": [
+     1179,
+     1222,
+     15865
+    ],
+    "hom-64-0": [
+     1179,
+     1222,
+     15865
+    ],
+    "hom-64-64": [
+     1180,
+     1222,
+     15865
+    ],
+    "hom-64-80": [
+     1180,
+     1222,
+     15865
+    ],
+    "hom-64-96": [
+     1196,
+     1222,
+     15865
+    ],
+    "hom-64-128": [
+     1196,
+     1307,
+     16099
+    ],
+    "hom-64-144": [
+     1194,
+     1307,
+     15865
+    ],
+    "hom-84-0": [
+     1195,
+     1309,
+     15865
+    ],
+    "hom-84-64": [
+     1207,
+     1309,
+     15865
+    ],
+    "hom-84-80": [
+     1211,
+     1309,
+     15865
+    ],
+    "hom-84-96": [
+     1217,
+     1309,
+     15865
+    ],
+    "hom-84-128": [
+     1221,
+     1309,
+     15865
+    ],
+    "hom-84-144": [
+     1225,
+     1309,
+     15711
+    ],
+    "hom-96-0": [
+     1225,
+     1584,
+     15711
+    ],
+    "hom-96-64": [
+     1179,
+     1584,
+     15865
+    ],
+    "hom-96-80": [
+     1195,
+     1584,
+     15865
+    ],
+    "hom-96-96": [
+     1211,
+     1584,
+     16019
+    ],
+    "hom-96-128": [
+     1084,
+     1628,
+     10538
+    ],
+    "hom-96-144": [
+     1097,
+     1628,
+     10538
+    ],
+    "hom-100-0": [
+     1100,
+     1628,
+     10538
+    ],
+    "hom-100-64": [
+     1102,
+     1628,
+     10538
+    ],
+    "hom-100-80": [
+     1104,
+     1628,
+     10538
+    ],
+    "hom-100-96": [
+     1104,
+     1628,
+     10538
+    ],
+    "hom-100-128": [
+     1104,
+     1628,
+     10538
+    ],
+    "hom-100-144": [
+     1106,
+     1628,
+     10538
+    ],
+    "solve-fini": [
+     1106,
+     1628,
+     10538
+    ],
+    "residu-resolu-canal-0": [
+     1238,
+     1628,
+     5866
+    ],
+    "residu-resolu-canal-64": [
+     1240,
+     1628,
+     5866
+    ],
+    "residu-resolu-canal-96": [
+     1270,
+     1628,
+     5866
+    ],
+    "spectre-canal-0": [
+     1278,
+     1628,
+     5866
+    ],
+    "spectre-canal-64": [
+     1278,
+     1628,
+     5866
+    ],
+    "spectre-canal-96": [
+     1274,
+     1628,
+     5866
+    ],
+    "R1-ligne-0": [
+     1283,
+     1628,
+     5866
+    ],
+    "R1-ligne-1": [
+     1274,
+     1628,
+     5866
+    ],
+    "R1-ligne-2": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-3": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-4": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-5": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-6": [
+     1276,
+     1628,
+     5866
+    ],
+    "R1-ligne-7": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-8": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-9": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-10": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-11": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-12": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-13": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-14": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-15": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-16": [
+     1278,
+     1628,
+     5866
+    ],
+    "R1-ligne-17": [
+     1279,
+     1628,
+     5866
+    ],
+    "R1-ligne-18": [
+     1279,
+     1628,
+     5866
+    ],
+    "R1-ligne-19": [
+     1279,
+     1628,
+     5866
+    ],
+    "R1-ligne-20": [
+     1279,
+     1628,
+     5866
+    ],
+    "R1-ligne-21": [
+     1279,
+     1628,
+     5866
+    ],
+    "R1-fait": [
+     1280,
+     1628,
+     5866
+    ],
+    "quartic-verif": [
+     1282,
+     1628,
+     5866
+    ],
+    "carte-cp21": [
+     1282,
+     1628,
+     5866
+    ],
+    "carte-etages": [
+     1282,
+     1628,
+     5866
+    ],
+    "haar": [
+     1283,
+     1628,
+     5866
+    ]
+   },
+   "host_note": "moteur d'inference Strata ~59 Go RSS + 23,6 Go VRAM GPU 0 (jamais visible) ; run lance APRES la fin de V455 sur GPU 1 (ordre consigne, pas de co-run : RAM hote libre ~4 Go ne supporte pas le pic de plongee avec le tier V455) ; scope systemd MemoryMax 2400M (mesure ADDENDA V451-3 : 1500M tue mesurement au C2ll dense - le booking V456 ecrivait 1500M par erreur de copie, ADDENDA V456-0 consigne au pli), MemorySwapMax=0, nice 19, BLAS 1 fil ; membres resolus sur cache disque nvme results/v456_ck (streaming, supprime en fin de run), recharges par canal ; aucune plongee residente (V451-3 : 1,49 Go par plongee, pic ~4,5 Go en streaming par paire) ; R1/Dtr/Q hote <= 12 Mo (R1 resident - re-evaluation directe des temoins)"
+  },
+  "chance": {
+   "E_false": 0.0
+  },
+  "verdict_tree": {
+   "CADRE-MAP": "carte etablie : min/max polis de la purete de coupure matiere sur CP^21 et sur chaque etage degere du ladder jl (blocs de canal), temoins extremaux re-evalues par voie directe, distribution Haar CP^21, identifications rationnelles consign\u00e9es jamais portees - fidele a V451 (T0-cadre-borne <= 1e-09) : DONNEE de dossier pour les portes nommees contenu/bande G3-G4 (moteur, 1er etage) ; AUCUN claim, papier NON touche",
+   "CADRE-PLAT": "T0-cadre-borne tombee : la carte ne reproduit pas les valeurs V451 consignees a 1e-09 - soit la carte est faussee, soit la mesure V451 etait faussee ; les deux cas meritent pliage et tribunal, enterrement interdit",
+   "MACHINERY-BROKEN": "une garde de rejou est tombee"
+  }
+ },
+ "property": "certified purity-dial MAP on the 22-dim ell=2 chain kernel: full R1 (channel and inter-channel blocks) streamed from the exactly-embedded resolved kernel, quartic purity min/max polished on CP^21 and per jl eigenspace (= channel blocks, per-channel -cv theorem replayed with read value+multiplicity), direct-route re-evaluation of all extremal witnesses, 50k-state Haar distribution on CP^21, rational tags recorded never gated, faithfulness to the V451 artefact bounds gated at 1e-09; G3-G4 content/band gates left NOT-EVALUEE, paper untouched"
+}

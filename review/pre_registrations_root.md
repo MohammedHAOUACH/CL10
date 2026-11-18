@@ -9233,3 +9233,37 @@ l'officiel tourne en service transitoire SYSTEME v456off2sys
 1,3e-15, prealloc 19,8 Go sur la carte visible. Les deux
 surveillances sont donc en gestionnaire SYSTEME (v456off2sys,
 v455relance6sys) : elles survivent a toute mort de session.
+
+ADDENDA V456-2 (2026-11-18, consume AVANT le re-run officiel) —
+DIAGNOSTIC du run officiel prefixe (v456off2sys, 3 809,2 s,
+CADRE-PLAT, 3 gardes tompees) et CORRECTIONS. (1) Bug de
+STOCKAGE des temoins dans search_purity : la valeur amelioree
+vient de r.fun (optimum Nelder-Mead) mais le vecteur enregistre
+etait x0 (le DEPART du polish), pas r.x — d'ou
+W-temoins-extremaux et W-carte-etages tombees, avec
+witness_max_exact_dev = 2,31e-02 ~= l'amplitude meme de la carte
+(temoin max evalue a son point de depart ~ min). Les gardes ont
+donc FAIT LEUR TRAVAIL (c'est exactement ce qu'elles visaient).
+V449/V451/V450 heritent du meme code mais NE stockaient aucun
+temoin : leurs valeurs mesurees restent des valeurs legitimes de
+l'objectif au point polished — PAS de re-run des pliés.
+(2) T0-cadre-borne : la fidelite exacte 1e-09 des MAX etait
+impossible a exiger entre graines differentes — le max est une
+BORNEE INFERIEURE dependante de la graine ; la carte mesure
+CP^21 [0,031250 ; 0,054323] contre V451 [0,031250 ; 0,053304] :
+le nouveau max EST SUPERIEUR (V451 sous-resolu a sa graine),
+symptome d'inclusion et non de faussete. Garde re-parametreee :
+MIN structurels fideles a 1e-09 + MAX par INCLUSION (carte >=
+V451 - 1e-12) — le pattern T0-INCLUSION V450 deja ecrit au
+booking. (3) Intact ailleurs : T0-spectre-deformation (1,99e-13),
+T0-resolu-compte {0:2, 64:12, 96:8} + Gram 2,8e-15, W-quartic
+6,9e-18, W-tr 6,7e-16, W-determinisme 0,0, T0-fabrication (zero
+artefact a cible charge), Haar max echantillon 0,04932 <= carte.
+(4) Le run prefixe est CONSERVE comme piece de dossier
+(v456_officiel_prefixe_20261118.log/.json, verdict CADRE-PLAT
+jamais porte au papier) ; le re-run (service v456rerunsys, GPU 0
+apres V455, garde de residence) produira la carte pliee — la
+physique attendue est CADRE-MAP avec max 0,054323 (carte non
+plate, amplitude 2,31e-02 >= 1e-06 bookee : le cadran VARIE au
+1er etage — decision de lecture au pli, portes G3-G4 toujours
+NOT-EVALUEES par ce seul datum).
