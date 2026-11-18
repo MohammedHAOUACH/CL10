@@ -8661,3 +8661,60 @@ candidats va croitre avec Ev - la ladder bookee 1e-05 ->
 Budget : passe GPU x ~2,5 (suivi E), tier 58M+ candidats,
 re-run ~2,5-3 h. Smoke V452 re-joue AVANT le re-run officiel
 (6 min).
+
+ADDENDA V452-2 (2026-11-18, consomme AVANT le re-run officiel -
+amende le FICHET de capture booke par V452-1 ; la machinerie E
+de V452-1 et son T0-melange re-cible RESTENT) :
+(1) COMPTE-SONDE effectue (mode diagnostic V452_COUNT : passe
+height-5 CORE32 complete au filet 1e-05, fichet max(NET,16 Ev),
+collect=False - AUCUN tier, artefact consigne
+results/v452_count_E.json, 1873 s, GPU 1) : ncand =
+28 750 526 164 sommés sur les 10 couples (cible, signe), soit
+2,4 % de l'espace PAR couple et ~500 fois le compte au fichet
+16 eps M de V450 (57 937 056 au run #1) ; maxM = 6,956e+56,
+maxEv = 3,016e+74, PLAFONNEMENTS A 1e+299 : ZERO, nsecond
+(Ev >= 0,25|v_float|) = 1 970 172 710 (1,6 % de l'espace - la
+classe ou la valeur floatee est grossiere). Le tier sur ces
+28,75 Md'expressions (≈70 us chacune mesuree au run #1) coute
+~2,3 annees CPU : HORS BUDGET, et la ladder bookee est SANS
+PRISE - la capture est DOMINEE par Ev et plate en NET (mesure
+au smoke pool 10 : 11 855 204 a 1e-3 vs 11 600 280 a 1e-5).
+(2) Conclusion anatomique, pas circumstantielle : a hauteur 5
+sur CORE32 (feuilles a norme petite type m3/36, produits de 5
+feuilles, profondeur 4 de divisions - les noms du pool sont
+CHOISIS pour leurs normes minimisées), l'erreur float reelle
+des expressions a chaines de divisions courtes-explosees vaut
+eps x X^profondeur x prod(cond) = 1e+50 et plus ; leur distance
+floatee a la cible ne dit RIEN de leur distance exacte. Un
+fichier qui les couvre noie le tier ; un fichier qui ne les
+couvre pas les laisse scaper. Le « certificat exhaustif »
+height-4 de V450 portait DEJA ce trou (rapport 2,3e6 mesure au
+melange par V452-1, jamais consigne par V450 qui ne mesurait
+pas ses Ev) - le trou est CONSIGNE ici ; V450 n'est pas
+refute, sa couverture n'etait pas mesuree.
+(3) DECISION de protocole : le fichet de capture REDEVIENT
+max(NET, 16 eps M) VERBATIM de V450 et du run #1 (58 M
+candidats ≈ 90 min de tier streamed ; ladder et CAND-CAP 150 M
+sans effet attendu au stage 1e-05 ; les 9 hits du run #1 seront
+re-trouves - meme fichet, captures identiques, tier exact
+deterministe, garde T0-determinisme rejouee). La machinerie E
+(EA, EB, popair5E) est CONSERVEE comme AUDIT : SONDE-E consigne
+desormais {maxEv, nb de plafonnements 1e+299, nsecond, ncond =
+nombre d'expressions ou Ev depasse le fichet applique} - ncond
+est la TAILLE MESUREE de la classe ou le float64 est aveugle,
+inauditable par pre-filtre a cette profondeur.
+(4) Le certificat rendu sera formule EXPLICITEMENT modulo
+cette classe : « ZERO hit exact a 1e-09 sur toute expression
+height-5 CORE32 ou la passe float64 est saine au premier ordre
+(Ev <= fichet applique) ; la classe restante, mesuree par
+ncond, est CONSIGNEE - elle echappe a tout audit floatable a
+cette profondeur et hors budget exact (2,3 annees CPU par
+100 % de couverture) ». La garde SONDE-E ne porte PAS le
+statut machine (SURETE non porteuse, comme SONDE-M) ; elle
+enregistre. La garde T0-melange re-ciblee de V452-1 reste
+porteuse (smoke2 : pire ratio ecart/Ev = 7,55e-02, OK).
+(5) Budget : re-run ≈ run #1 (passe GPU ~1250 s + tier 58 M
+≈ 2700 s, ladder un stage). Smoke : fichet 16 eps M ⇒ le filet
+smoke 1e-05 rend la densite mesuree au smoke1 (~70 k
+candidats) sous la CAP smoke 1 M, un seul etage, quelques
+minutes.
