@@ -9134,3 +9134,26 @@ MemoryMax 1500M (R1 7,9 Mo resident, AUCUNE plongee residente —
 streaming V451-3 verbatim), chunks GPU <= 2 Go VRAM ; journal
 hors-depot. Suite 321, tier 1. Smoke V456_DEV_SMOKE=1 (carte
 sur le seul bloc C2=64, 200 echantillons) avant l'officiel.
+
+ADDENDA V455-1 (2026-11-18, NOTE D'INTERRUPTION/RELANCE en cours
+de run officiel, sans toucher au protocole) : le 1er run officiel
+(service v455scan) a ete interrompu a 2 h 02 de passe GPU (forme 0
+terminee, forme 1 demarree, log archive results/
+v455_officiel_interrompu_redemarrage.log) par le redemarrage du
+pc de l'auteur ; pas de reprise possible (capt tier en memoire,
+le protocole V455 ne booke pas de resume) -> relance a ZERO
+(service v455relance4/v455scan3). Permutation d'enumeration GPU
+constatee apres redemarrage : le moteur d'inference (strata-host,
+21,9 Go VRAM) occupe desormais l'INDEX 1 ; la carte libre (ex-
+« GPU 1 » physique, uuid f4b5dc37) est l'INDEX 0 — relance avec
+--setenv CUDA_VISIBLE_DEVICES=0 ; la garde T0-gpu (device visible
+unique, >= 20 Go libres) certifie la carte physique correcte quel
+que soit l'index ; l'ordre auteur « GPU 1 et sa VRAM » designait
+la carte libre, sens preserve. Cadence mesuree du run : 7 307 s
+par forme (4 formes) + tier/replay final, ETA ~8-9 h. Chaine
+armee pour enchainer V456 sans temps mort (service v456chain) :
+pidwait sur la sortie du python V455, puis smoke V456
+(V456_DEV_SMOKE=1, scope 2400M, CUDA_VISIBLE_DEVICES=0, nice 19,
+log results/v456_smoke.log), officiel enchaine seulement si le
+smoke sort a 0. Ordre consigne « apres V455 » preserve (pas de
+co-run).
