@@ -8366,3 +8366,143 @@ d'entrelacement 1e-08 gate, graines 4510-4513 (+derivees), N
 jamais gatees), seuils du verdict CADRE 1e-06 / RIGIDE 1e-09 /
 QUASI consignees, temoins par vecteur consignes, pliage,
 hygiene GPU1/cache v451_ck/lot de polish 2 pour s >= 1,2e7.
+
+BOOKING V452_superstructure_height5_scan (2026-11-18, ordre
+auteur en vigueur - solution, pas exploration ; seconde des deux
+voies nommees par le pli V450, la premiere etant traitee par
+V451) - la question maitresse O8 (le facteur maitre
+2,29918173075941548, « 2.31 ») attaquee a l'habitat suivant :
+hauteurs <= 4 fermees a 1e-09 par V450 (4 728 427 520
+expressions, pool 62) ; ici HAUTEUR 5 (quintuples ordonnes).
+
+DECISION BOOKEE - POOL = CORE 32 de V420, PAS les 62 noms : a
+hauteur 5 le pool 62 couterait 62^5 x C_4 x 4^4 = 3,28e+12
+expressions (~5,6 h GPU + tier ~14 h CPU sur cette machine),
+hors budget temps impose par le moteur d'inference (GPU 0, RAM
+hote ~4 GiB dispo) ; la campagne 62 a hauteur 5 est CONSIGNEE
+comme non bookee (plusieurs jours) par ce pli. Le CORE 32 (les
+32 noms exacts de V420, bloc recopie VERBATIM : 7 leaf_* + 8
+m{k}/36^{k//2} k pair 2..16 + phi, phi2, 1/phi, 1/phi2 + 6
+mult_o5_n1..n6 + 7 comb_*) donne 32^5 x 14 x 4^4 expressions
+(garde de compte ecrite symboliquement P^5 x 14 x 4^4, jamais le
+decimal - protocole V450 ; le compte est calcule, pas enonce).
+
+FORMES : les 14 arbres binaires complets ordonnes a 5 feuilles
+(Catalan C_4) ; generateur recursive shapes5() dans le script -
+AUCUN equivalent dans le corpus (V450 n'avait que ses 5 formes
+height-4 en dur) ; ordre canonical trie par parcours pre-ordre,
+CONSIGNE dans le json. Arbres d'operateurs : 4^4 = 256 (mêmes
+{+,-,*,/} qu'a chaque noeud interne que V450).
+
+Gardes T0 rejouees (recopie V450 verbatim) : T0-pool (les 62
+noms construits par le bloc V420 recopie) ; T0-core (les 32 noms
+CORE presents et inclus dans le pool) ; T0-replay-distinct
+(enumeration hote E1/E2/E3 de V420 rejouee, compte distinct ==
+20 805) ; T0-replay-best (les 5 meilleurs ratages height<=3 de
+V420 reproduits, 4 chiffres, artefact relu) ; T0-composantes
+(max |composante| du pool <= 1e+24) ; T0-gpu (GPU 1, VRAM libre
+>= 20 Go - si le moteur migrait sur GPU 1 la garde enterre le
+run AVANT l'OOM ; pas de changement de GPU sans ordre auteur).
+Cibles : les 5 cibles OPEN LUES des artefacts (coefficient
+observe V308, target_insertion V414, sum_factor 2.31 recalcule,
+mu_req V325, jumeau d'horloge V209 0,199998) - code de lecture
+V450 verbatim, ZERO litterale. Datum-audit : 39 codons >= 9
+chiffres V450 verbatim.
+
+PASSES : gpu_pass de V450 etendu - q parcourt 32^5 (decode_q
+base 32, 5 indices), par q : 14 formes x 256 arbres = 3584
+expressions float64 ; paires Q(sqrt5) (re, im) comme V450 ;
+pre-filtre contre les 5 cibles x 2 signes au SEUIL ADAPTATIF
+max(NET, 16 eps M) verbatim V450 (EPS16 recopie) ; CHUNK
+10 000 000 valeurs par morceau, meme profil VRAM. SONDE-M :
+copie verbatim ADDENDA V450-1 (M_max <= 1e+300 ; depassement =
+garde enterre le run - surete non porteuse ; tier exact
+obligatoire sur TOUS les candidats captures).
+
+TIER EXACT STREAMED INTERLEAVE (durcissement du pli V450 qui
+gardait la liste globale des candidats) : NE RIEN stocker entre
+morceaux - a chaque chunk GPU, evaluer immediatement exact_tree5
+(copie de exact_tree V450 etendue aux 14 formes / 5 feuilles :
+Fraction + Q(sqrt5), recopiee du bloc exact V450/V420) sur ses
+candidats, alimenter hits / meilleurs ratages / distincts, puis
+del. RAM hote = O(chunk). Cache pm2mp borne : dict vide quand
+len > 2 000 000 (gain conserve, RAM bornee - consigne).
+
+distinct_near : valeurs DISTINCTES comptees par cible via set
+d'entiers 128 bits (FNV-1a 64 bits du pstr << 64 | sha1-tronque
+64 bits du pstr) ; CAP booke DISTINCT_CAP = 500 000 par cible -
+au-dela on arrete d'inserer et la garde chance consigne « >= 5
+cap » (les densites sont des MINORANTS ; a hauteur 5 la question
+de la chance ne se prouve pas, elle qualifie un hit eventuel).
+
+FILETS (capture) : NET default booke 1e-05 ; PROBE AVANT run
+officiel (etape implementation, script jetable /tmp important
+les fonctions du script via importlib) : re-scan height-4 CORE32
+(32^4 x 5 x 4^3 = 335 544 320 expressions, ~5 s GPU) aux filets
+1e-04 / 1e-05 / 3e-06 -> prediction height-5 = compte x ratio
+358,4 (= 32 x 14 x 4^4 / (5 x 4^3), consigne) ; NET final choisi
+pour prediction <= CAND_CAP = 150 000 000 candidats (garde,
+seuils adaptatifs inclus). Si NET final != 1e-05 : ADDENDA
+V452-0 consomme AVANT l'officiel (ordre corpus booking <
+implementation < addenda < run ; le probe exige le script, d'ou
+le script committe avant l'addenda). Si prediction > 150 M meme
+a 3e-06 : descendre jusqu'au plancher 1e-06 (jamais moins - le
+seuil adaptatif max(NET, 16 eps M) conserve la soundite
+quel que soit NET : tout hit exact est capture) ; si le tier
+depasse ~1,5 h estimee meme a 1e-06, PAS de tier par
+echantillonnage - on rend la main a l'auteur.
+
+T0-INCLUSION (garde de la table des ratages, pattern ADDENDA
+V450-2) : pour chaque cible, meilleur ratage height-5 CORE32 <=
+attendu x (1+1e-9), attendu RELU a runtime des artefacts V420
+ET V450 parmi les expressions dont TOUS les noms sont dans
+CORE32 (les formes degenerees - feuilles dupliquees + arbres
+annulants - peuplent exactement l'enumeration height-5 : la
+garde attrape un bug de l'enumeration elle-meme) :
+observed_coefficient <= 2,125e-03 (V420 "mult_o5_n1 - phi2") ;
+target_insertion <= 7,41e-04 (V420 "(m10/36^5 + comb_E_F) /
+phi2") ; sum_factor <= 1,126e-03 (V420 "phi2 / m4/36^2") ;
+mu_req <= 1,177e-07 (V450 "comb_V_F / ((leaf_tr_pinv_K *
+m12/36^6) - phi)") ; clock_twin : AUCUN record atteignable par
+CORE32 (les records V420/V450 utilisent fnorm_4 et m3/36^1,
+hors CORE32) - la garde jumeau est bookee contre la sanity 1e-15
+(« meilleur fini et consigne »), JAMAIS contre un record.
+Table des ratages officiels : protocole ADDENDA V450-2 verbatim
+(min-exact du tier + top-24 d'ecarts float par (cible, signe,
+bloc) revalides EXACTEMENT, dedupes par cle (shape, q, o)).
+
+CHANCE : E_false calcule comme V450 (densite des valeurs
+distinctes par cible dans les filets, contrib = densite x
+2 x tolerance 1e-09), CONSIGNE + garde bookee "(E_false <= 0.1)
+or not hits" (semantique V450-1 : ne porte que sur un hit
+eventuel). Attendu raisonnable au vu du pli V450 (E_false 0,685
+a hauteur 4 sur 6 483 valeurs distinctes a +-2e-05) : la
+question de la PROVENANCE d'un hit eventuel devient l'objet du
+tribunal reserve - voir verdicts.
+
+VERDICTS BOOOKES : HAUTEUR-5-VIDEE : zero hit exact a 1e-09 -
+certificat exhaustif sur l'habitat CORE32 a hauteur 5
+(independant de la densite). HAUTEUR-5-HIT-NAPPE : >= 1 hit et
+E_false > 0.1 - hits = densite annoncee, JAMAIS un claim
+d'inscription ; le pli CONSIGNE (sans ecrire le booking) la
+reservation du tribunal V453 « critere de provenance : hauteur
+minimale + isolement de la valeur ». HAUTEUR-5-HIT-ISOLE : >= 1
+hit et E_false <= 0.1 - le chemin « solution » ; alors le pli
+ECRIT le booking du tribunal V453 dans le meme pli (pattern
+V437 : tribunal dans le pli, avant toute mesure supplementaire).
+MACHINERY-BROKEN : une garde T0 tombe.
+
+Graines : AUCUNE graine de chasse (enumeration exhaustive) ;
+4520-4525 bookees pour l'hygiene du melange trd (200 melanges,
+copie V449) et la garde de determinisme : re-evaluer les 50 000
+premiers candidats du premier chunk en fin de run -> meilleur
+identique a 0.0e+00.
+
+Hygiene : scope systemd MemoryMax 1200M (valeur V450 - tier
+streamed, RAM hote = O(chunk)), MemorySwapMax=0, nice -n 19,
+BLAS 1 fil, CUDA_VISIBLE_DEVICES=1 epingle. Budget estime :
+~20-25 min GPU + tier <= ~1 h selon PROBE. SMOKE via
+V452_DEV_SMOKE=1 : NSMOKE_POOL = 10 premiers noms CORE tries,
+dump _smoke.json supprime avant l'officiel. Pli : ledger 36e
+compagnon + ligne README + artefact json (id = nom du dossier,
+tier 1, suite 317). Papier NON touche par le scan.
