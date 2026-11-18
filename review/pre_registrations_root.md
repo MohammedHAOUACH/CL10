@@ -8593,3 +8593,71 @@ ambient (recouvrement mien vs npz 0,02..5e-05, residu npz
 (1) est consigne ici comme attendu THEORIQUE, pas comme mesure :
 la garde porte la multiplicite lue et la valeur lue, pas une
 prediction inventee.
+
+ADDENDA V452-1 (2026-11-18, consomme AVANT le re-run officiel -
+run officiel #1 rejoue 3959 s : 15 gardes OK, 2 FAIL - T0-melange
+(1 melange sur 197 a ecart relatif 8,1e-09) et chance (E_false =
+27,86 - 9 hits EXACTS trouves sur clock_twin a 6,1e-10..6,3e-10,
+tous dans le nuage dense du jumeau : chemin HITS-NON-ISOLES /
+tribunal V453 reserve, PAS le chemin solution booke qui exige
+E_false <= 0,1) ; le VRAI defaut consomme est le melange, et son
+anatomie est un defaut du PROTOCOLE V450-COPY, pas d'un bug de
+decode) :
+(1) Anatomie mesuree (re-joue hors-ligne des deux melanges en
+defaut, graines 4520) : chaine de DIVISIONS - feuilles ~1e8-1e9,
+racine ~1e15, intermediaires sans depassement des feuilles...
+mais le nombre de conditionnement de la chaine amplifie
+l'erreur de floatage : ecart float-vs-exact 1,5e+07 en ABSOLU,
+soit 2,3e6 fois la marge 16 eps M. Le seuil adaptatif
+max(NET, 16 eps M) de V450 n'est PAS soundite garantie a
+profondeur 5 avec divisions : la borne d'erreur float croit
+comme eps x M x (produit des cond de la chaine), pas comme
+eps x M. A V450 (3,33 ops, 200/200 melanges OK) le trou etait
+theorique ; a V452 (5,33 ops, chaines / x / /) il est MESURE.
+(2) Correction bookee (implementation ensuite, re-run complet
+obligatoire) : la passe GPU SUIVIT desormais une BORNE
+D'ERREUR par composante (EA, EB) propagee par recurrence de
+premier ordre sur le MEME graphe d'operateurs que la valeur :
+feuille : EA = eps|a|, EB = eps|b| (flottage de l'entree
+exacte) ; +,- : E = E1 + E2 + eps(X1+X2) ; * : E = X2 E1 +
+X1 E2 + 6 eps X1 X2 ; / : d = a2^2 - 5 b2^2 (float),
+derr = 12 X2 (EA2+EB2) + 6 eps X2^2, E_num = (meme forme que
+*), q = num/d : EA = (X2 EA1 + X1 EA2 + 5 X2 EB1 + 5 X1 EB2
++ 6 eps X1 X2)/|d| + |q| derr/|d|... bornes CONSERVATIVES
+composante par composante (X = |a| + sqrt5|b| est un majorant
+de |v|), tous termes positifs - la recurrence est majoree
+par construction (premier ordre ; le ratio second-ordre/
+premier-ordre est borne par eps x (cond en aval), consigne
+par la garde SONDE-E : max Ev/|v| sur le run). FICHET de
+capture = max(NET, 16 Ev) avec Ev = EA + sqrt5 EB, plafonne
+1e+299 (garde SONDE-E consigne le nombre de plafonnements et
+le max Ev - les expressions dont la propre borne d'erreur
+exige une porte > 1e+299 sont des ordures float64 et le
+consignage le dit). SONDE-M (M_max) et le tier exact sur TOUS
+les candidats restent intacts.
+(3) T0-melange-audit RE-CIBLÉ (c'est le detecteur d'accord des
+moteurs, pas un test de conditionnement) : sur les 200 melanges
+graines 4520-4525, l'ecart GPU-vs-EXACT doit valoir <=
+max(1e-12, 64 Ev_host) (l'hote rejoue la MEME recurrence E) :
+un desaccord de decode/formes/chiffres d'operateurs tombe a
+O(|v|) et tombe la garde ; un cas mal conditionne passe par sa
+PROPRE borne - le pire (worst) des ratios ecart/Ev et des
+ecarts relatifs vs Mh reste CONSIGNE.
+(4) Les 9 hits du run #1 (dev 6,1e-10..6,3e-10, clock_twin,
+re-ecritures algebriques de la sanity jumeau de V450 dans le
+nuage) restent une DONNEE du dossier : le re-run avec fichet
+elargi doit les retrouver (invariants - le tier est exact) et
+consigner leur E propre (attendu minuscule : valeur ~0,2,
+aucune division pathologique dans ces expressions-la).
+(5) Le certificat exhaustif rendu par le re-run sera formule
+ainsi : "tout hit exact a 1e-09 dont la valeur floatee tombe
+dans la porte max(NET, 16 Ev) est capture ; la porte couvre la
+borne d'erreur float premier-ordre x16 ; la classe des
+expressions a cond en aval > 3e+16 (ratio second-ordre > 1)
+est consignee par SONDE-E (attendue VIDE ou quasi)". Le filet
+1e-05 booke est CONSERVE (PROBE consigne ; le nombre de
+candidats va croitre avec Ev - la ladder bookee 1e-05 ->
+3e-06 -> 1e-06 gère, et CAND_CAP 150M entre en garde).
+Budget : passe GPU x ~2,5 (suivi E), tier 58M+ candidats,
+re-run ~2,5-3 h. Smoke V452 re-joue AVANT le re-run officiel
+(6 min).
