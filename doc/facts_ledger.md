@@ -4285,7 +4285,8 @@ ratio ecart/Ev 1,23e-01), SONDE-M/E consignees non-porteuses
 Hygiene : GPU 1 seul, scope MemoryMax 3000M, hwm 2425 Mo
 (habitat), wall 3779 s. Artefact :
 v453_twin_tribunal_transcendental_scan.json (tier 1, suite 318,
-pass) + run_v453_officiel.log.
+pass) ; journal d'exécution run_v453_officiel.log consigne
+hors-depot (*.log ignore par la politique du depot).
 
 Le corpus est a 363 experiences (359 publication), 359 PASS
 + 4 rouges.
