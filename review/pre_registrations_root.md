@@ -8303,3 +8303,66 @@ de chaque sous-lot, MEMES filtres |w.Mw| <= 1e-4 et ||Mw|| <=
 2,3 a 1,15 Go par sous-lot ; telemetrie pool VRAM (utilise/
 reservee) ajoutee a l'entree des blocs geants et a la fin de
 chaque polish (consignee dans le log, jamais portee).
+
+ADDENDA V451-3 (2026-11-18, consomme AVANT le run officiel -
+fait mesure au DEV-SMOKE n°9, SANS toucher aux verdicts ni aux
+seuils du cadran ; refait la garde T0-temoin-V451->V449 et
+corrige un dimensionnement faux d'un facteur 10) :
+
+(1) LE SOLVE EST D'APLOMB (fait consigne, jamais porte) : les 36
+blocs resolus en-script donnent les comptes par canal
+{0:2, 64:12, 96:8} == json V373 == compte npz 22 ; Gram de la
+base resolue rejoue 1,8e-15 ; equation d'entrelacement des
+membres RESOLUS rejouee avec action de liaison materialisee :
+max des residus 3,0e-10 <= 1e-08.
+
+(2) T0-temoin-V449 (reproduction des extrema de recherche de
+V449 a ses graines 4491/4492, 20 000 echantillons + 40 polish) :
+FAIL MESURE a 3,2e-03 au smoke - min CP^21 2,13e-03 vs 2,12e-03,
+max CP^21 0,39042 vs 0,39360, min CP^11 1/90 reproduit EXACTE,
+max CP^11 2,2210e-02 vs 2,2211e-02. Diagnostic : mon noyau est
+une base TOURNEE du span ; le parametrage de la recherche
+(quartique en coordonnees de base) tourne avec la base et le
+polish Nelder-Mead converge vers des maxima locaux differents
+dans le paysage tourne - l'extremum LUI-MEME est un scalaire de
+similitude du SPAN (consigne du pli V449), pas de leur chemin
+de recherche. Ma garde confondait identite de span et
+reproduction de leur recherche ; c'etait une erreur de
+calibrage de la garde, pas un defect du noyau. La garde devient
+une PREUVE D'IDENTITE DE SPAN sans recherche : par canal, les
+valeurs singulieres de la matrice de recouvrement M =
+(miens)^H . (npz plies V373) entre les deux bases ON doivent
+toutes valoir 1 a 1e-08 pres (span egal - dimensions identiques
+22). La base npz V373 est l'objet meme sur lequel le temoin de
+V449 a materialise ses valeurs (artefact plie) ; par
+transitivite mon span EST l'objet V449. Les extrema de V449 ne
+sont plus rejoues ; le min CP^11 (1/90, leur propre valeur de
+garde) reste CONSIGNE dans le log.
+
+(3) Dimensionnement corrige d'un facteur 10 : un membre PLONGE
+(1024 x 91125 fp64) mesure 1,49 Go, non 150 Mo - la sonde
+dediee 2026-11-18 le montre (1,39 Go en pool par cycle matmul).
+Les 22 plongees residentes (32,9 Go) etaient IMPOSSIBLES sur la
+carte 24 Go (le smoke est mort a 24,6 Go au canal 64). La
+plongee passe en STREAMING PAR PAIRE : aucune plongee n'est
+residente ; la boucle i-externe / k-interne RECALCULE les
+plongees a chaque paire (484 GEMM de plongee ~55 s au total,
+484 GEMM de contraction ~5 s, 484 rechargements du cache disque
+~150 s) ; les temoins par vecteur (consignes, jamais portes) se
+calculent pendant que Fi est residente. Pic VRAM consigne :
+2 plongees + 1 transposee ~4,5 Go. La section R-pair/Pfull449
+(512 Mo hote + blocs rapatries) est SUPPRIMEE avec la garde (2).
+
+(4) Plafond hote : le hwm MESURE au smoke etait 2046 Mo (section
+V449-supprimee : Pfull 22^4 + blocs R rapatries) - le scope
+1800 Mo de l'ADDENDA V451-1 l'aurait tue. Apres suppression de
+la section (2), hwm attendu ~1,9 Go ; plafond porte a 2400 Mo
+(RAM hote disponible 4 GiB mesuree le 2026-11-18, marge
+conservee).
+
+Cadres intouches : comptes {0:2,64:12,96:8} gates, residu
+d'entrelacement 1e-08 gate, graines 4510-4513 (+derivees), N
+20 000 + 40 polish pour MES recherches CP^21/CP^11 (consignees,
+jamais gatees), seuils du verdict CADRE 1e-06 / RIGIDE 1e-09 /
+QUASI consignees, temoins par vecteur consignes, pliage,
+hygiene GPU1/cache v451_ck/lot de polish 2 pour s >= 1,2e7.
