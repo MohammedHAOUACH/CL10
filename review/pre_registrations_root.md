@@ -8506,3 +8506,47 @@ V452_DEV_SMOKE=1 : NSMOKE_POOL = 10 premiers noms CORE tries,
 dump _smoke.json supprime avant l'officiel. Pli : ledger 36e
 compagnon + ligne README + artefact json (id = nom du dossier,
 tier 1, suite 317). Papier NON touche par le scan.
+
+ADDENDA V451-4 (2026-11-18, consomme AVANT le run officiel -
+smoke10 rejoue 2026-11-18, status MACHINERY-BROKEN : 23 gardes
+OK, une seule tombe, T0-temoin-V449, et cette garde etait FAUSSE
+dans son enonce, pas le noyau) :
+(1) Fait mesure au smoke10 : le recouvrement ambient des 22
+membres re-solus (ma base, mes coordennees de fibre) contre les
+22 membres npz plies de V373 vaut ~0,02-0,00005 par canal, et le
+residu des membres npz sous MA pile (garde diagnostic T0-diag-
+npz, CONSIGNEE JAMAIS PORTEE des V451-1) vaut 1,0e-01. Lecture
+exacte - c'etait deja consigne dans le texte de V451-3 lui-meme
+et je n'en avais pas tire la consequence : la base de fibre
+choisie par V373 dans les eigenspaces degeneres du fusionnement
+n'est PAS reproduite bit a bit (rotation libre documentee par le
+mecanisme _ck_sig de V373) ; mes membres resolus et les membres
+npz sont deux bases ON de Homs UNITAIREMENT EQUIVALENTS mais
+ecrites dans des bases de fibre DIFFERENTES. Comparer leurs
+spans en coordonnees ambiantes n'a donc AUCUN sens : la garde
+V451-3 etait un puncheon mal pose, pas un defaut du noyau.
+(2) Puncheon de REMPLACEMENT, invariant de base, non-vacue,
+rejouant la logique de certification du pli V373 lui-meme :
+IDENTITE DU SPECTRE DE DEFORMATION. Le_operateur jl_on_factored
+de V373 (verbatim : somme sur les 45 generateurs de J_r(a) sur
+l'axe de bloc + L(a) sur chacun des 3 axes de fibre) applique a
+MES 22 membres re-solus, par canal, avec la blanchiment Gram
+verbatim du decomp V373 (Bm^(1/2), Dg hermitise, eigvalsh) :
+les 22 autovalorisations triees == dk_factored.chain_ell2 LU de
+l'artefact json V373 (22 valeurs triees lues de l'artefact,
+jamais re-cherchees : de -0,067654 a +0,287207, structure
+riche - ce n'est PAS un spectre constant, une pile fausse le
+manquerait surement), tolerance 1e-06 = la tolerance de garde
+du pli V373 lui-meme. Diagnose ambient (recouvrement mien vs
+npz, residu npz sous ma pile) : CONSIGNE, JAMAIS PORTE.
+(3) Le span-egalite booke par V451-3 est ABANDONNE au profit de
+(2) ; tout le reste du cadre V451 est INTACT : comptes {2,12,8}
+et 22, equation d'entrelacement rejouee sur les membres resolus
+(T0-hom-residu, OK au smoke10 avec "prod" materialisee),
+plongee E_cv certifiee aux gardes T0-embed, seuils de purete
+1e-9/1e-6 fixes AVANT le run, temoins par vecteur consignes,
+verdicts (RIGIDITE-PROPAGEE si max-min <= 1e-09 sur CP^21 ;
+CADRAN-HORSE-CONTACT sinon), pliage, hygiene 1800M/1200M.
+Budget ajoute : ~3-5 min GPU pour le spectre (22 vecteurs x 45
+generateurs x 4 GEMM, streaming verbatim V373 un vecteur a la
+fois). Reprise : smoke11 complet avant l'officiel.
