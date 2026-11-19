@@ -1,0 +1,751 @@
+{
+ "id": "V458_chaine_action_totale_census",
+ "tier": 1,
+ "suite": 322,
+ "status": "CHAIN-JAUGE-FAMILLE-FERMEE",
+ "pass": true,
+ "paper": false,
+ "verdict": "CHAIN-JAUGE-FAMILLE-FERMEE",
+ "cpu_backend": "CPU SEUL (ordre auteur : GPU + VRAM a la strata de l'auteur, RAM menagee) ; BLAS 1 fil, garde MemAvailable >= 1536 Mo au depart, fenetre de streaming x <= 96 unites ; scope transitoire v458off, MemoryMax 1500M",
+ "data": {
+  "antihermitian_datum": {
+   "max_anti_dev_135_mono": 8.10865623245548e-19,
+   "max_anti_dev_45_total": 9.792645901790676e-19,
+   "note": "la partie anti-hermitienne des restrictions est un datum consigne, jamais portee (booking) ; HT = (T + T^H)/2 est l'objet du census"
+  },
+  "M1_eigvalsh_T": {
+   "rows": [
+    {
+     "a": 0,
+     "lambda_max_abs": 1.5640477688462535e-16,
+     "min": 4.9290792359402394e-17,
+     "max": 1.5640477688462535e-16
+    },
+    {
+     "a": 1,
+     "lambda_max_abs": 1.7077289976503204e-16,
+     "min": -5.03969821499883e-17,
+     "max": 1.7077289976503204e-16
+    },
+    {
+     "a": 2,
+     "lambda_max_abs": 6.914610992401194e-17,
+     "min": -6.914610992401194e-17,
+     "max": 6.081095835401178e-17
+    },
+    {
+     "a": 3,
+     "lambda_max_abs": 2.0506096751307877e-16,
+     "min": -1.2883217392813425e-18,
+     "max": 2.0506096751307877e-16
+    },
+    {
+     "a": 4,
+     "lambda_max_abs": 2.1177566649397752e-16,
+     "min": -2.1177566649397752e-16,
+     "max": -7.471820239949149e-17
+    },
+    {
+     "a": 5,
+     "lambda_max_abs": 2.1148836768327163e-16,
+     "min": -6.543990175677216e-17,
+     "max": 2.1148836768327163e-16
+    },
+    {
+     "a": 6,
+     "lambda_max_abs": 1.1228243312286034e-16,
+     "min": -1.1228243312286034e-16,
+     "max": 5.266458766453222e-17
+    },
+    {
+     "a": 7,
+     "lambda_max_abs": 8.135480589551061e-17,
+     "min": -8.135480589551061e-17,
+     "max": 5.861249080340183e-17
+    },
+    {
+     "a": 8,
+     "lambda_max_abs": 2.0906312220721129e-16,
+     "min": -3.47384346844122e-17,
+     "max": 2.0906312220721129e-16
+    },
+    {
+     "a": 9,
+     "lambda_max_abs": 1.6656569664147964e-16,
+     "min": -1.6656569664147964e-16,
+     "max": -1.1570480152059253e-17
+    },
+    {
+     "a": 10,
+     "lambda_max_abs": 2.084787818519058e-16,
+     "min": -2.084787818519058e-16,
+     "max": 7.025877078538296e-17
+    },
+    {
+     "a": 11,
+     "lambda_max_abs": 9.050480703317962e-17,
+     "min": -8.112110905400207e-17,
+     "max": 9.050480703317962e-17
+    },
+    {
+     "a": 12,
+     "lambda_max_abs": 5.0388576626990046e-17,
+     "min": -5.0388576626990046e-17,
+     "max": 4.460740715863399e-17
+    },
+    {
+     "a": 13,
+     "lambda_max_abs": 1.0764960385843135e-16,
+     "min": -1.0764960385843135e-16,
+     "max": -8.972168902224263e-18
+    },
+    {
+     "a": 14,
+     "lambda_max_abs": 1.0812330923672266e-16,
+     "min": -1.0812330923672266e-16,
+     "max": -3.002897821294525e-19
+    },
+    {
+     "a": 15,
+     "lambda_max_abs": 2.288434869994904e-16,
+     "min": 4.4788148632229486e-17,
+     "max": 2.288434869994904e-16
+    },
+    {
+     "a": 16,
+     "lambda_max_abs": 4.9112535407755495e-17,
+     "min": -6.218864900021313e-18,
+     "max": 4.9112535407755495e-17
+    },
+    {
+     "a": 17,
+     "lambda_max_abs": 1.5272140124650376e-16,
+     "min": 1.0012663132492758e-17,
+     "max": 1.5272140124650376e-16
+    },
+    {
+     "a": 18,
+     "lambda_max_abs": 1.1052036013301676e-16,
+     "min": -1.1052036013301676e-16,
+     "max": 7.91688349948048e-17
+    },
+    {
+     "a": 19,
+     "lambda_max_abs": 1.3133288371395818e-16,
+     "min": 1.5754903224409637e-17,
+     "max": 1.3133288371395818e-16
+    },
+    {
+     "a": 20,
+     "lambda_max_abs": 1.980845074885443e-16,
+     "min": -5.456709577512344e-17,
+     "max": 1.980845074885443e-16
+    },
+    {
+     "a": 21,
+     "lambda_max_abs": 1.3511870792996716e-16,
+     "min": 5.5418813362478145e-18,
+     "max": 1.3511870792996716e-16
+    },
+    {
+     "a": 22,
+     "lambda_max_abs": 7.007641671201906e-17,
+     "min": -7.007641671201906e-17,
+     "max": 2.773285762606486e-17
+    },
+    {
+     "a": 23,
+     "lambda_max_abs": 1.2064174805475926e-16,
+     "min": 7.344978728559609e-17,
+     "max": 1.2064174805475926e-16
+    },
+    {
+     "a": 24,
+     "lambda_max_abs": 5.87243611657963e-17,
+     "min": -5.87243611657963e-17,
+     "max": 3.707568082209752e-17
+    },
+    {
+     "a": 25,
+     "lambda_max_abs": 1.7653538345967256e-16,
+     "min": -1.7653538345967256e-16,
+     "max": -1.1939989360817044e-17
+    },
+    {
+     "a": 26,
+     "lambda_max_abs": 2.750217124106004e-16,
+     "min": -1.0752048727181457e-16,
+     "max": 2.750217124106004e-16
+    },
+    {
+     "a": 27,
+     "lambda_max_abs": 1.897733420160191e-16,
+     "min": 9.109816360672049e-17,
+     "max": 1.897733420160191e-16
+    },
+    {
+     "a": 28,
+     "lambda_max_abs": 2.566700601993563e-16,
+     "min": -7.012391502964298e-17,
+     "max": 2.566700601993563e-16
+    },
+    {
+     "a": 29,
+     "lambda_max_abs": 7.982783662533615e-17,
+     "min": -7.982783662533615e-17,
+     "max": -9.817262878682393e-18
+    },
+    {
+     "a": 30,
+     "lambda_max_abs": 1.5615330030549687e-16,
+     "min": -2.3300955686319836e-17,
+     "max": 1.5615330030549687e-16
+    },
+    {
+     "a": 31,
+     "lambda_max_abs": 9.584564478268994e-17,
+     "min": -9.584564478268994e-17,
+     "max": 7.984853173893739e-17
+    },
+    {
+     "a": 32,
+     "lambda_max_abs": 2.2118367512695995e-16,
+     "min": -2.2118367512695995e-16,
+     "max": 3.806446655829097e-17
+    },
+    {
+     "a": 33,
+     "lambda_max_abs": 1.8378792636017912e-16,
+     "min": -1.8378792636017912e-16,
+     "max": 1.2751208817679347e-16
+    },
+    {
+     "a": 34,
+     "lambda_max_abs": 1.438785617665316e-16,
+     "min": 3.1851370911069063e-17,
+     "max": 1.438785617665316e-16
+    },
+    {
+     "a": 35,
+     "lambda_max_abs": 1.8021626851738472e-16,
+     "min": -8.114411639307666e-17,
+     "max": 1.8021626851738472e-16
+    },
+    {
+     "a": 36,
+     "lambda_max_abs": 5.934791776231448e-17,
+     "min": -4.0724899950806965e-18,
+     "max": 5.934791776231448e-17
+    },
+    {
+     "a": 37,
+     "lambda_max_abs": 9.805658549426926e-17,
+     "min": -8.316858380595039e-17,
+     "max": 9.805658549426926e-17
+    },
+    {
+     "a": 38,
+     "lambda_max_abs": 1.2052903042203988e-16,
+     "min": -1.2052903042203988e-16,
+     "max": 3.681689866096637e-17
+    },
+    {
+     "a": 39,
+     "lambda_max_abs": 1.3286069030289705e-16,
+     "min": -9.003108649136769e-17,
+     "max": 1.3286069030289705e-16
+    },
+    {
+     "a": 40,
+     "lambda_max_abs": 8.542305539514344e-17,
+     "min": -4.066603285745408e-18,
+     "max": 8.542305539514344e-17
+    },
+    {
+     "a": 41,
+     "lambda_max_abs": 1.30019519533042e-16,
+     "min": -1.30019519533042e-16,
+     "max": -5.852137233002529e-17
+    },
+    {
+     "a": 42,
+     "lambda_max_abs": 1.3332285292393892e-16,
+     "min": -1.3332285292393892e-16,
+     "max": 4.7019513541223523e-17
+    },
+    {
+     "a": 43,
+     "lambda_max_abs": 2.1648838924638337e-16,
+     "min": -9.884120894366488e-18,
+     "max": 2.1648838924638337e-16
+    },
+    {
+     "a": 44,
+     "lambda_max_abs": 1.6935220001868311e-16,
+     "min": -1.5221885694516119e-16,
+     "max": 1.6935220001868311e-16
+    }
+   ],
+   "absmax": 2.750217124106004e-16,
+   "lam_max_HT2_minmax": [
+    2.413127431073399e-33,
+    7.561597486128414e-32
+   ]
+  },
+  "M2": {
+   "seed": 4585,
+   "sample_generators": [
+    15,
+    36
+   ],
+   "rows": [
+    {
+     "a": 15,
+     "p": 0,
+     "meta": 0.0,
+     "norm_T_ap": 1.658429749576433,
+     "norm_in_span": 1.914279296296302e-16,
+     "norm_out_span": 1.658429749576433
+    },
+    {
+     "a": 15,
+     "p": 1,
+     "meta": 0.0,
+     "norm_T_ap": 1.6584297495764295,
+     "norm_in_span": 1.7678547283128868e-16,
+     "norm_out_span": 1.6584297495764295
+    },
+    {
+     "a": 36,
+     "p": 0,
+     "meta": 0.0,
+     "norm_T_ap": 1.733482344003291,
+     "norm_in_span": 4.3348710927522995e-17,
+     "norm_out_span": 1.733482344003291
+    },
+    {
+     "a": 36,
+     "p": 1,
+     "meta": 0.0,
+     "norm_T_ap": 1.7334823440032907,
+     "norm_in_span": 3.333300189512988e-17,
+     "norm_out_span": 1.7334823440032907
+    }
+   ],
+   "worst_out_span": {
+    "value": 1.733482344003291,
+    "at": [
+     36,
+     0
+    ]
+   },
+   "mono_link_sums_all_generators": [
+    {
+     "a": 0,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666664,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 1,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.2666666666666675,
+     "max_ortho_term": 1.422222222222224
+    },
+    {
+     "a": 2,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.2666666666666675,
+     "max_ortho_term": 1.4222222222222238
+    },
+    {
+     "a": 3,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.422222222222224
+    },
+    {
+     "a": 4,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666667,
+     "max_ortho_term": 1.422222222222224
+    },
+    {
+     "a": 5,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222238
+    },
+    {
+     "a": 6,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222238
+    },
+    {
+     "a": 7,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 8,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666664,
+     "max_ortho_term": 1.4222222222222236
+    },
+    {
+     "a": 9,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 10,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 11,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666667,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 12,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 13,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666664,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 14,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.2666666666666675,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 15,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.422222222222224
+    },
+    {
+     "a": 16,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222236
+    },
+    {
+     "a": 17,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 18,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 19,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666667,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 20,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 21,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 22,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666664,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 23,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666667,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 24,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 25,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 26,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666662,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 27,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 28,
+     "sum_link_normsq_max_p": 4.2666666666666675,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 29,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666664,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 30,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 31,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666663,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 32,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 33,
+     "sum_link_normsq_max_p": 4.2666666666666675,
+     "sum_link_normsq_min_p": 4.266666666666664,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 34,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 35,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666664,
+     "max_ortho_term": 1.422222222222223
+    },
+    {
+     "a": 36,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666667,
+     "max_ortho_term": 1.4222222222222236
+    },
+    {
+     "a": 37,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.2666666666666675,
+     "max_ortho_term": 1.4222222222222234
+    },
+    {
+     "a": 38,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 39,
+     "sum_link_normsq_max_p": 4.2666666666666675,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.422222222222223
+    },
+    {
+     "a": 40,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.422222222222224
+    },
+    {
+     "a": 41,
+     "sum_link_normsq_max_p": 4.266666666666669,
+     "sum_link_normsq_min_p": 4.266666666666665,
+     "max_ortho_term": 1.4222222222222236
+    },
+    {
+     "a": 42,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.4222222222222232
+    },
+    {
+     "a": 43,
+     "sum_link_normsq_max_p": 4.2666666666666675,
+     "sum_link_normsq_min_p": 4.266666666666666,
+     "max_ortho_term": 1.422222222222223
+    },
+    {
+     "a": 44,
+     "sum_link_normsq_max_p": 4.266666666666668,
+     "sum_link_normsq_min_p": 4.266666666666664,
+     "max_ortho_term": 1.4222222222222238
+    }
+   ],
+   "scale_booked": "spectre de deformation jl du noyau, CONSTANT par canal {-96 x 8, -64 x 12, 0 x 2} (ADDENDA V451-5) ; Casimir adjoint sum_a L_a^2 = 64.0000 I \u2014 ordre de grandeur attendu des composantes hors noyau : 0,1..100",
+   "note": "M2 est CONSIGNEE, jamais garde (booking) : la prediction de representation ([J_a, L_b] = f L_c) veut le span NON invariant par l'action totale aussi ; la voie directe est independante de la B-contraction"
+  },
+  "band_selftest": {
+   "node": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_search_nodes": 0,
+   "gap": 0.0,
+   "ngapless": 2,
+   "rho_comm": 1.414213562373095,
+   "anisotropy": 5.654319493239787e-16,
+   "v_dirs_max": 25.132740964128878,
+   "v2_axes": [
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446
+   ],
+   "v2": 25.132741228719446,
+   "spin2_channel": 0
+  },
+  "census": {
+   "instances_testees": 8,
+   "rejected_matrices": 2,
+   "rejected_triples": 8,
+   "passing": 0,
+   "chance_booked": "conditions reelles independantes par triplet >= 1518 ; attente uniforme : E_false <= 91125 * (2e-8)^1518 ~ 0 (pattern V436/V437)",
+   "best_triplet": null,
+   "lam_max_HT2_minmax": [
+    2.413127431073399e-33,
+    7.561597486128414e-32
+   ],
+   "generators_non_null": []
+  },
+  "verdict_tree": {
+   "MACHINERY-BROKEN": "une garde T0 (compte/gram/algebre/T0-T0-reel/T0-somme) ou le self-test SU(2) est rouge - enterrement interdit",
+   "CHAIN-JAUGE-FAMILLE-FERMEE": "45/45 lambda_max(HT^2) < 1e-12 ET 0 passeur sur 91125 triplets : la restriction de l'action totale au noyau est NULLE (somme de zeros) - la famille \u00ab moteur G3-G4 = action de jauge \u00bb est FERMEE par donnee ; G3/G4 NOT-EVALUEES faute de bande",
+   "CHAIN-PASSEUR": ">= 1 lambda_max(HT^2) >= 1e-12 : restriction totale NON nulle - presentation au format gel\u00e9 V440 + bande pour les triplets Clifford (machinerie portee par le fork) ; si 0 triplet Clifford, datum consigne : generateurs non nuls sans triplet"
+  },
+  "loaded_artifacts": [
+   "V373_full_lattice_pair_string"
+  ],
+  "smoke": true,
+  "rss_peaks": {
+   "jauge": [
+    46,
+    46
+   ],
+   "stream-canal-0": [
+    61,
+    66
+   ],
+   "M2": [
+    62,
+    66
+   ],
+   "census-fini": [
+    63,
+    66
+   ]
+  },
+  "seed_sample": {
+   "seed": 4585,
+   "generators": [
+    15,
+    36
+   ]
+  },
+  "smoke_note": "census RESTREINT 2x2x2, grille de bande 4x4 (pas 1/4) et UN SEUL canal de flux (canal 0) au smoke ; l'officiel rejoue P=45 (91 125), les trois canaux et le pas 1/32 - le smoke ne porte AUCUN verdict"
+ },
+ "checks": [
+  {
+   "name": "T0-compte: 22 vecteurs dans l'artefact npz == compte chain_ell2_links3 22 du json V373 (lus, jamais re-cherches)",
+   "ok": true,
+   "detail": "npz=22 json=22"
+  },
+  {
+   "name": "T0-hom: metas de la base lue == chain_hom_counts chain_ell2 {0:2, 64:12, 96:8} et formes de bloc (X in {2,90,420} == pair_census [0, 36, 64, 84, 96, 100] ; 45,45,45)",
+   "ok": true,
+   "detail": "obs={0.0: 2, 64.0: 12, 96.0: 8} booked={0.0: 2, 64.0: 12, 96.0: 8}"
+  },
+  {
+   "name": "T0-fabrication: seuls LUS ['V373_full_lattice_pair_string'] (npz + json V373) - aucun artefact porteur de cible (V308/V325/V411/V414/V420/V436/V452/V453/V455 jamais ouverts)",
+   "ok": true,
+   "detail": "loaded=['V373_full_lattice_pair_string']"
+  },
+  {
+   "name": "T0-dirs: DIRS = cl10.altcell.sphere_dirs(6) compte 179 (le glissement \u00ab 13 \u00bb de l'ADDENDA V440 est un glissement de transcription, la semantique est la grille V192)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-algebre-jauge: f antisymetrique a 0.0e+00 <= 1e-10, jacobi 0.0e+00 <= 1e-8, max|L - L^H| 0.0e+00 <= 1e-12 sur les 45 Ls = adjoint_link_operators(structure_constants(Ts)) importes de V79 verbatim ; max|T^2 - I| 0.0e+00 <= 1e-12 sur les 45 T^A = i h_a h_b (Clifford exacte, objet scelle, attendu 0,0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-gram: base lue orthonormee (Gram rejouee CPU par canal, inter-canal structurellement nul - blocs de paire orthogonaux, l'action de liaison ne touche que la fibre) <= 1e-12 : 3.1e-15 - SMOKE : canal 0 seul",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-T0-reel: les restrictions MONO-LIENNES H_a^(j) (135 rejouees sur le canal 0) sont re-evaluees ici : max lambda_max(H^2) = 8.018e-32 <= 1e-10 \u2014 rejoue la mesure V457 (2,7e-16)",
+   "ok": true,
+   "detail": "max lambda_max(H^2)=8.018e-32 a (j,a)=(2, 26)"
+  },
+  {
+   "name": "T0-somme: T_a = sum_j M_a^(j) materialise par la VOIE DIRECTE (application tensorielle + dots par paires de membres) pour l'echantillon graine 4585 = [15, 36] \u2014 max |T_direct - sum_j Mfull| = 6.600e-17 <= 1e-10 (attendu 0,0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "band-engine-selftest: le moteur SU(2) synthetique de V440 rejoue VERBATIM (recopie gelee V457) est VERT aux valeurs analytiques (gap 0.000e+00 < 1e-8, rho 1.414214 vs sqrt2 = 1.414214, v2 25.132741 vs 8pi = 25.132741, aniso 5.654e-16 < 1e-3) - sinon MACHINERY-BROKEN, le census n'est pas autorise",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "census-compte: instances_testees == 8 exactement ; 2 REJETE-NUL ; 0 passeurs ; meilleur triplet moyenne -1.000e+00 en None",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: CHAIN-JAUGE-FAMILLE-FERMEE - papier NON touche ; portes contenu/bande G1/G2 NOT-EVALUEES (pas de clock_product), l'issue nommee est contenu/band UNIQUEMENT",
+   "ok": true,
+   "detail": "CHAIN-JAUGE-FAMILLE-FERMEE"
+  }
+ ],
+ "ledger_B": {
+  "provenance": "base ON du noyau chain_ell2_links3 LUE de l'artefact npz plie V373 (22 vecteurs, metas == chain_hom_counts, Gram rejouee) ; span certifie par V456 (ADDENDA V451-0) ; Ls = adjoint_link_operators de V79 verbatim ; action de liaison \u00ab prod \u00bb materialisee independamment du solveur (motif V456:1274) ; restriction de l'ACTION TOTALE T_a = sum_j M_a^(j) en plus des mono-liens rejoues ; voie DIRECTE (application tensorielle) independante de la B-contraction pour M2/T0-somme ; band_eval/self-test/datum-audit RECOPIES verbatim de V457 (gel V440)",
+  "witness_semantics": "census exhaustif 45^3 = 91 125 triplets de restrictions TOTALES, normalisation Gamma = HT/sqrt(lambda_max (HT^2)), tests Clifford a 1e-8, chance uniforme bookee E_false ~ 0 ; M1 eigvalsh(T_a) a=0..44 ; M2 consignee : ||T_a u_p|| et sa composante hors noyau (5 generateurs, graine 4585), echelle jl {-96,-64,0} ADDENDA V451-5"
+ },
+ "property": "exhaustive 45^3 Clifford-triplet census on the total link-action restrictions T_a = sum_j L_a^(j) of the certified 22-dim chain kernel + replay of the 135 single-link restrictions + independently materialized total-action norms and out-of-kernel components (M2, consigned), frozen V440 band engine self-gated, datum anti-smuggling audit, paper untouched"
+}

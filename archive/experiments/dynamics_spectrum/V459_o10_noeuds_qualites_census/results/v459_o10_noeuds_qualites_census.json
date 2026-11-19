@@ -1,0 +1,1149 @@
+{
+ "id": "V459_o10_noeuds_qualites_census",
+ "tier": 1,
+ "status": "O10-CENSUS-SANS-CHIRALITE",
+ "pass": true,
+ "paper": false,
+ "verdict": "O10-CENSUS-SANS-CHIRALITE",
+ "cpu_backend": "CPU SEUL (BLAS 1 fil, nice 19, scope transitoire v459off) ; GPU 0/1 non touches ; horloge epinglee CL10_ANGLE=0,2 (le membre g=1/5), pattern V102",
+ "data": {
+  "nodes_localisation": {
+   "rows": [
+    {
+     "q_booked": [
+      1.5707963267948966,
+      1.5707963267948966,
+      0.0
+     ],
+     "q_local_min": [
+      1.5715020089947462,
+      1.5715020089947462,
+      0.0
+     ],
+     "gap_local_min": 3.8857805861880566e-15,
+     "gap_at_M": 0.00020028952952953354,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.7071067811865475,
+      0.7071067811865475,
+      0.0
+     ]
+    },
+    {
+     "q_booked": [
+      1.5707963267948966,
+      0.0,
+      1.5707963267948966
+     ],
+     "q_local_min": [
+      1.5715020089947462,
+      0.0,
+      1.5715020089947462
+     ],
+     "gap_local_min": 3.116498962430957e-15,
+     "gap_at_M": 0.00020028952953095146,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.7071067811865475,
+      0.0,
+      0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      0.0,
+      1.5707963267948966,
+      1.5707963267948966
+     ],
+     "q_local_min": [
+      0.0,
+      1.5715020089947462,
+      1.5715020089947462
+     ],
+     "gap_local_min": 2.9711677109775885e-15,
+     "gap_at_M": 0.00020028952953075416,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.0,
+      0.7071067811865475,
+      0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      1.5707963267948966,
+      -1.5707963267948966,
+      0.0
+     ],
+     "q_local_min": [
+      1.5715020089947462,
+      -1.5715020089947462,
+      0.0
+     ],
+     "gap_local_min": 4.888310928691915e-15,
+     "gap_at_M": 0.00020028952953031077,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.7071067811865475,
+      -0.7071067811865475,
+      0.0
+     ]
+    },
+    {
+     "q_booked": [
+      1.5707963267948966,
+      0.0,
+      -1.5707963267948966
+     ],
+     "q_local_min": [
+      1.5715020089947462,
+      0.0,
+      -1.5715020089947462
+     ],
+     "gap_local_min": 3.086413237776533e-15,
+     "gap_at_M": 0.00020028952953090971,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.7071067811865475,
+      0.0,
+      -0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      0.0,
+      1.5707963267948966,
+      -1.5707963267948966
+     ],
+     "q_local_min": [
+      0.0,
+      1.5715020089947462,
+      -1.5715020089947462
+     ],
+     "gap_local_min": 2.396486600744071e-15,
+     "gap_at_M": 0.00020028952953165378,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.0,
+      0.7071067811865475,
+      -0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      -1.5707963267948966,
+      1.5707963267948966,
+      0.0
+     ],
+     "q_local_min": [
+      -1.5715020089947462,
+      1.5715020089947462,
+      0.0
+     ],
+     "gap_local_min": 3.6122634831242665e-15,
+     "gap_at_M": 0.00020028952953101727,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      -0.7071067811865475,
+      0.7071067811865475,
+      0.0
+     ]
+    },
+    {
+     "q_booked": [
+      -1.5707963267948966,
+      0.0,
+      1.5707963267948966
+     ],
+     "q_local_min": [
+      -1.5715020089947462,
+      0.0,
+      1.5715020089947462
+     ],
+     "gap_local_min": 3.885780586188054e-15,
+     "gap_at_M": 0.00020028952953093012,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      -0.7071067811865475,
+      0.0,
+      0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      0.0,
+      -1.5707963267948966,
+      1.5707963267948966
+     ],
+     "q_local_min": [
+      0.0,
+      -1.5715020089947462,
+      1.5715020089947462
+     ],
+     "gap_local_min": 3.817476696354404e-15,
+     "gap_at_M": 0.00020028952953080165,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.0,
+      -0.7071067811865475,
+      0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      -1.5707963267948966,
+      -1.5707963267948966,
+      0.0
+     ],
+     "q_local_min": [
+      -1.5715020089947462,
+      -1.5715020089947462,
+      0.0
+     ],
+     "gap_local_min": 2.452031633293231e-15,
+     "gap_at_M": 0.0002002895295313338,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      -0.7071067811865475,
+      -0.7071067811865475,
+      0.0
+     ]
+    },
+    {
+     "q_booked": [
+      -1.5707963267948966,
+      0.0,
+      -1.5707963267948966
+     ],
+     "q_local_min": [
+      -1.5715020089947151,
+      0.0,
+      -1.5715020089947151
+     ],
+     "gap_local_min": 5.508519526486184e-15,
+     "gap_at_M": 0.00020028952953075438,
+     "offset_from_M": 0.0007056821998185914,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      -0.7071067811865475,
+      0.0,
+      -0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      0.0,
+      -1.5707963267948966,
+      -1.5707963267948966
+     ],
+     "q_local_min": [
+      0.0,
+      -1.5715020089947462,
+      -1.5715020089947462
+     ],
+     "gap_local_min": 2.2470501937925885e-15,
+     "gap_at_M": 0.0002002895295311476,
+     "offset_from_M": 0.0007056821998496776,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.0,
+      -0.7071067811865475,
+      -0.7071067811865475
+     ]
+    }
+   ],
+   "bracket": 0.03,
+   "multi_minima_brackets": []
+  },
+  "ctrl_directions_seed": {
+   "seed": 4592,
+   "n": 8,
+   "n_linear": 8,
+   "n_quadratic": 0,
+   "n_mixed": 0
+  },
+  "census_table": [
+   {
+    "node": [
+     1.5707963267948966,
+     1.5707963267948966,
+     0.0
+    ],
+    "gap": 0.00020028952952953354,
+    "q1_legere": false,
+    "q1_around_min": -5.067739027370642e-06,
+    "q1_around_increments": [
+     0.0010217652102500645,
+     0.0014153927330330628,
+     0.0010217652102508274,
+     0.001415392733030199,
+     -5.067739027370642e-06,
+     -5.067739025886342e-06
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.20000016140090432,
+      0.2004304934528917,
+      0.2835160857794445
+     ],
+     "anisotropy": 0.7545377643015823,
+     "fit_resid": 0.07998658793494536,
+     "exponent_min": -2.3395832954792843,
+     "exponent_max": 0.31680203066718754,
+     "exponent_median": -0.0030311751130708614,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.10217652102500645,
+     0.14153927330330626,
+     0.10217652102508273,
+     0.14153927330301988,
+     -0.0005067739027370642,
+     -0.0005067739025886342
+    ],
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      0.1418874643468875,
+      0.14188746434605823
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.0002002895295288854
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 3.3306690738754696e-16,
+     "phases_min": 0.0002002895295288854
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     1.5707963267948966,
+     0.0,
+     1.5707963267948966
+    ],
+    "gap": 0.00020028952953095146,
+    "q1_legere": false,
+    "q1_around_min": -5.067739029117888e-06,
+    "q1_around_increments": [
+     0.0010217652102491532,
+     0.0014153927330295812,
+     -5.067739028653145e-06,
+     -5.067739029117888e-06,
+     0.0010217652102503777,
+     0.001415392733031094
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.20036160515491003,
+      0.20056344045635363,
+      0.2831240706173469
+     ],
+     "anisotropy": 0.7477955497814336,
+     "fit_resid": 0.08019937313210257,
+     "exponent_min": -2.961612981446137,
+     "exponent_max": 0.3167699677559188,
+     "exponent_median": 0.016033479360118036,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.10217652102491531,
+     0.14153927330295812,
+     -0.0005067739028653145,
+     -0.0005067739029117888,
+     0.10217652102503777,
+     0.1415392733031094
+    ],
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      0.14188746434547478,
+      0.141887464342207
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.0002002895295320193
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 1.6653345369377348e-15,
+     "phases_min": 0.0002002895295320193
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     0.0,
+     1.5707963267948966,
+     1.5707963267948966
+    ],
+    "gap": 0.00020028952953075416,
+    "q1_legere": false,
+    "q1_around_min": -5.067739028933791e-06,
+    "q1_around_increments": [
+     -5.067739027486923e-06,
+     -5.067739028933791e-06,
+     0.0010217652102503527,
+     0.0014153927330307643,
+     0.0010217652102493637,
+     0.0014153927330303917
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.19990685614020115,
+      0.20022566934592634,
+      0.2837863446512684
+     ],
+     "anisotropy": 0.757939555522427,
+     "fit_resid": 0.07990707586601621,
+     "exponent_min": -3.0926385485520447,
+     "exponent_max": 0.31623613993935995,
+     "exponent_median": 0.0080379134864965,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     -0.0005067739027486923,
+     -0.0005067739028933791,
+     0.10217652102503527,
+     0.14153927330307642,
+     0.10217652102493636,
+     0.14153927330303917
+    ],
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      0.14188746433151705,
+      0.14188746433246857
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.0002002895295293037
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 7.771561172376096e-16,
+     "phases_min": 0.0002002895295293037
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     1.5707963267948966,
+     -1.5707963267948966,
+     0.0
+    ],
+    "gap": 0.00020028952953031077,
+    "q1_legere": false,
+    "q1_around_min": -5.067739028847461e-06,
+    "q1_around_increments": [
+     0.0010217652102495708,
+     0.0014153927330311155,
+     0.001415392733031985,
+     0.0010217652102506823,
+     -5.067739028847461e-06,
+     -5.067739025167137e-06
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.19983081773706185,
+      0.20045983533009976,
+      0.2835297194268273
+     ],
+     "anisotropy": 0.7561744630781925,
+     "fit_resid": 0.07975917965576376,
+     "exponent_min": -3.05119131746871,
+     "exponent_max": 0.3155946594110781,
+     "exponent_median": -0.008209655837697272,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.10217652102495707,
+     0.14153927330311156,
+     0.14153927330319852,
+     0.10217652102506823,
+     -0.0005067739028847461,
+     -0.0005067739025167137
+    ],
+    "chirality_V63": {
+     "sign": -1.0,
+     "slopes": [
+      0.14188746434391802,
+      -0.14188746433176627
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.0002002895295311666
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 8.881784197001252e-16,
+     "phases_min": 0.0002002895295311666
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     1.5707963267948966,
+     0.0,
+     -1.5707963267948966
+    ],
+    "gap": 0.00020028952953090971,
+    "q1_legere": false,
+    "q1_around_min": -5.067739029260352e-06,
+    "q1_around_increments": [
+     0.0010217652102490215,
+     0.0014153927330301035,
+     -5.067739029212376e-06,
+     -5.067739029260352e-06,
+     0.0014153927330288305,
+     0.0010217652102500502
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.20008924473136114,
+      0.20038173337983095,
+      0.2834451705923493
+     ],
+     "anisotropy": 0.7532336343208619,
+     "fit_resid": 0.07925630330233038,
+     "exponent_min": -2.525743028188278,
+     "exponent_max": 0.31470239622004,
+     "exponent_median": -0.009133903239676848,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.10217652102490216,
+     0.14153927330301036,
+     -0.0005067739029212376,
+     -0.0005067739029260352,
+     0.14153927330288305,
+     0.10217652102500502
+    ],
+    "chirality_V63": {
+     "sign": -1.0,
+     "slopes": [
+      0.1418874643352162,
+      -0.1418874643345848
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.00020028952952968424
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 7.771561172376096e-16,
+     "phases_min": 0.00020028952952968424
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     0.0,
+     1.5707963267948966,
+     -1.5707963267948966
+    ],
+    "gap": 0.00020028952953165378,
+    "q1_legere": false,
+    "q1_around_min": -5.067739029350748e-06,
+    "q1_around_increments": [
+     -5.067739029350748e-06,
+     -5.067739028273891e-06,
+     0.0010217652102475585,
+     0.0014153927330317246,
+     0.0014153927330297874,
+     0.001021765210249178
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.20010891032301867,
+      0.20047736117852394,
+      0.2834660597669175
+     ],
+     "anisotropy": 0.753035577740926,
+     "fit_resid": 0.07966091300639042,
+     "exponent_min": -3.002744742333958,
+     "exponent_max": 0.31380699121643946,
+     "exponent_median": -0.019500425707775687,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     -0.0005067739029350748,
+     -0.0005067739028273891,
+     0.10217652102475584,
+     0.14153927330317245,
+     0.14153927330297875,
+     0.10217652102491781
+    ],
+    "chirality_V63": {
+     "sign": -1.0,
+     "slopes": [
+      0.14188746433722346,
+      -0.14188746433746918
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.00020028952953094416
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 4.440892098500626e-16,
+     "phases_min": 0.00020028952953094416
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     -1.5707963267948966,
+     1.5707963267948966,
+     0.0
+    ],
+    "gap": 0.00020028952953101727,
+    "q1_legere": false,
+    "q1_around_min": -5.0677390283227885e-06,
+    "q1_around_increments": [
+     0.0014153927330308712,
+     0.0010217652102496072,
+     0.0010217652102499789,
+     0.0014153927330315319,
+     -5.067739028173629e-06,
+     -5.0677390283227885e-06
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.2000449200843031,
+      0.20065050070133356,
+      0.2834485834524426
+     ],
+     "anisotropy": 0.7531696747265572,
+     "fit_resid": 0.07975918001945259,
+     "exponent_min": -2.8441119365736784,
+     "exponent_max": 0.3160821988393021,
+     "exponent_median": 0.00734948248301211,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.1415392733030871,
+     0.10217652102496072,
+     0.10217652102499789,
+     0.1415392733031532,
+     -0.0005067739028173629,
+     -0.0005067739028322788
+    ],
+    "chirality_V63": {
+     "sign": -1.0,
+     "slopes": [
+      -0.1418874643414688,
+      0.1418874643349205
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.00020028952953218872
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 8.881784197001252e-16,
+     "phases_min": 0.00020028952953218872
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     -1.5707963267948966,
+     0.0,
+     1.5707963267948966
+    ],
+    "gap": 0.00020028952953093012,
+    "q1_legere": false,
+    "q1_around_min": -5.067739030190571e-06,
+    "q1_around_increments": [
+     0.0014153927330302018,
+     0.001021765210248915,
+     -5.067739030190571e-06,
+     -5.067739028548384e-06,
+     0.0010217652102486733,
+     0.0014153927330310008
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.20012310124849447,
+      0.20039128818036595,
+      0.28353423487644486
+     ],
+     "anisotropy": 0.7536054732195479,
+     "fit_resid": 0.07925630280240527,
+     "exponent_min": -2.5851568810817738,
+     "exponent_max": 0.3144389679896097,
+     "exponent_median": 0.008482695403962744,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.14153927330302019,
+     0.1021765210248915,
+     -0.0005067739030190571,
+     -0.0005067739028548384,
+     0.10217652102486732,
+     0.14153927330310007
+    ],
+    "chirality_V63": {
+     "sign": -1.0,
+     "slopes": [
+      -0.14188746433994942,
+      0.141887464331637
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.00020028952953108685
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 8.881784197001252e-16,
+     "phases_min": 0.00020028952953108685
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     0.0,
+     -1.5707963267948966,
+     1.5707963267948966
+    ],
+    "gap": 0.00020028952953080165,
+    "q1_legere": false,
+    "q1_around_min": -5.067739029370507e-06,
+    "q1_around_increments": [
+     -5.06773902792223e-06,
+     -5.067739029370507e-06,
+     0.0014153927330318933,
+     0.001021765210249971,
+     0.001021765210250858,
+     0.0014153927330316245
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.20000691067110907,
+      0.20039289781629405,
+      0.2835127207944378
+     ],
+     "anisotropy": 0.7545187628383289,
+     "fit_resid": 0.07966091334950293,
+     "exponent_min": -2.402880770896883,
+     "exponent_max": 0.31598256723378254,
+     "exponent_median": 0.018369764425666138,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     -0.000506773902792223,
+     -0.0005067739029370507,
+     0.14153927330318933,
+     0.10217652102499711,
+     0.10217652102508579,
+     0.14153927330316243
+    ],
+    "chirality_V63": {
+     "sign": -1.0,
+     "slopes": [
+      -0.14188746434308602,
+      0.1418874643253013
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.00020028952952954316
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 2.220446049250313e-16,
+     "phases_min": 0.00020028952952954316
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     -1.5707963267948966,
+     -1.5707963267948966,
+     0.0
+    ],
+    "gap": 0.0002002895295313338,
+    "q1_legere": false,
+    "q1_around_min": -5.0677390290762006e-06,
+    "q1_around_increments": [
+     0.0014153927330310466,
+     0.0010217652102498405,
+     0.0014153927330301731,
+     0.0010217652102502265,
+     -5.067739027384818e-06,
+     -5.0677390290762006e-06
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.20006454195905635,
+      0.20049142549699459,
+      0.28346224657018293
+     ],
+     "anisotropy": 0.7533938633135302,
+     "fit_resid": 0.0799865874816201,
+     "exponent_min": -3.600417184437598,
+     "exponent_max": 0.3134274793486607,
+     "exponent_median": 0.002692160156173745,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.14153927330310465,
+     0.10217652102498405,
+     0.1415392733030173,
+     0.10217652102502264,
+     -0.0005067739027384818,
+     -0.0005067739029076201
+    ],
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      -0.14188746433034868,
+      -0.14188746433466176
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.00020028952953123042
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 2.220446049250313e-16,
+     "phases_min": 0.00020028952953123042
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     -1.5707963267948966,
+     0.0,
+     -1.5707963267948966
+    ],
+    "gap": 0.00020028952953075438,
+    "q1_legere": false,
+    "q1_around_min": -5.067739027891303e-06,
+    "q1_around_increments": [
+     0.001415392733030798,
+     0.0010217652102468904,
+     -5.067739027543979e-06,
+     -5.067739027891303e-06,
+     0.0014153927330311407,
+     0.0010217652102493884
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.19993408738576543,
+      0.20012742929890126,
+      0.28385377037028764
+     ],
+     "anisotropy": 0.758404723288109,
+     "fit_resid": 0.08019937272610635,
+     "exponent_min": -3.5620238157981188,
+     "exponent_max": 0.3158914622494485,
+     "exponent_median": -0.016991869818394734,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.1415392733030798,
+     0.10217652102468903,
+     -0.0005067739027543979,
+     -0.0005067739027891303,
+     0.14153927330311405,
+     0.10217652102493884
+    ],
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      -0.14188746433997246,
+      -0.14188746433814287
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.0002002895295321028
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 1.1102230246251565e-15,
+     "phases_min": 0.0002002895295321028
+    },
+    "cumulatif": false
+   },
+   {
+    "node": [
+     0.0,
+     -1.5707963267948966,
+     -1.5707963267948966
+    ],
+    "gap": 0.0002002895295311476,
+    "q1_legere": false,
+    "q1_around_min": -5.067739028375996e-06,
+    "q1_around_increments": [
+     -5.067739028375996e-06,
+     -5.067739027821047e-06,
+     0.0014153927330300352,
+     0.0010217652102493787,
+     0.0014153927330296115,
+     0.0010217652102482862
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 100,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 100,
+     "v_principal": [
+      0.20026450277790406,
+      0.20058849446401036,
+      0.28319237569100986
+     ],
+     "anisotropy": 0.7491995685428849,
+     "fit_resid": 0.07990707629030691,
+     "exponent_min": -3.1346100394023697,
+     "exponent_max": 0.31616120793320224,
+     "exponent_median": -0.00846839384915138,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     -0.0005067739028375996,
+     -0.0005067739027821047,
+     0.14153927330300353,
+     0.10217652102493786,
+     0.14153927330296115,
+     0.10217652102482862
+    ],
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      -0.1418874643322772,
+      -0.14188746433830618
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.00020028952952970676
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 8.881784197001252e-16,
+     "phases_min": 0.00020028952952970676
+    },
+    "cumulatif": false
+   }
+  ],
+  "counts": {
+   "nodes": 12,
+   "q1": 0,
+   "q2": 12,
+   "q3": 0,
+   "cumulatif": 0,
+   "vector_like": 12
+  },
+  "verdict_tree": {
+   "MACHINERY-BROKEN": "une garde T0 (w2 / moteur / 12noeuds / linearite / aniso) est rouge, ou le compte de noeuds != 12 \u2014 enterrement interdit",
+   "O10-NOEUD-QUALIFIE": ">= 1 noeud cumulatif legere AND dispersive AND chirale -> DOSSIER nouveau, papier NON touche sans re-booking",
+   "O10-CENSUS-SANS-CHIRALITE": "AUCUN noeud cumulatif : le residu O10 est precise PAR DONNEES \u2014 la table 12 x (Q1,Q2,Q3) est consignee, le papier N'EST PAS touche"
+  },
+  "smoke": false,
+  "smoke_note": null
+ },
+ "checks": [
+  {
+   "name": "T0-w2: iw = i.g1..g10 (cl10.cpt.pseudoscalar) : (iw)^2 = I a 0.0e+00 <= 1e-12, hermitecite 0.0e+00 <= 1e-12, |tr(iw)| = 0.0e+00, split total n+ = 16 / n- = 16 (miroir 16/16 consigne V52/V59) ; datum w^2 = -I dev 0.0e+00 ; w de cl10.cpt == w de cl10.clifford a 0.0e+00",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-w2-suite: w de cl10.altcell.pseudoscalar_sig(0) (signature Cl(10,0)) == w de cl10.cpt a 0.0e+00 <= 1e-12 (le meme objet des deux cotes de la bibliotheque)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-moteur: le moteur recopie de V192 (kron(P6, U^6) aux angles (0,2 ; 0,2 ; 0,2)) == le pas publie SC.bloch aux douze M : max dev 1.9e-15 <= 1e-14 ; miroir du module complete : phases(U32^6) == phases(U16^6) U conj a 3.1e-15 <= 1e-12 (le module 256 porte 2x la multiplicite du 128)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-12noeuds-compte: cl10.supercell.M_POINTS (liste certifiee \u00ab star 12, C2v \u00bb) compte 12 noeuds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-12noeuds-orbite: les douze gaps sont EGAUX a 2.1e-15 <= 1e-12 (une seule orbite O_h, un seul noeud physique \u2014 l'ecart mesure est du bruit de virgule flottante au niveau 2e-04, 5 ordres sous la garde ; ADDENDA V459-0) ; gap consigne 2.002895e-04 (attendu 2,003e-04 \u2014 V102/V142)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-12noeuds-localisation: douze embrasures de diagonale de face (+-0,03 autour des M) contenant chacune un seul minimum local ISOLE (12/12), max |q_min - q_M| = 7.057e-04 <= 1e-02 \u2014 ADDENDA V459-0 : l'ecart a 1e-09 n'est pas materialisable (les M ne sont pas des minima du gap : ecart mesure ~4,5e-03, et le gap diminue le long de l'axe plat), les douze M restent les points de MESURE du papier (V102), la minimisation est portee comme DONNEE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-linearite: 12/12 noeuds avec les trois vitesses principales >= 1e-03 (min observ\u00e9e 0.1998, max 0.2839 \u2014 rejoue papier 0,200 ; 0,200 ; 0,284) \u2014 12/12 noeuds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-aniso: A par noeud dans [0.7 ; 0.8] \u2014 observe [0.7478 ; 0.7584] (rejoue papier 0,748-0,758 avec les 100 directions Fibonacci de V102 ; le repli V102 plie consigne 0,747796 a 0,758405)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: O10-CENSUS-SANS-CHIRALITE \u2014 Q1 0/12, Q2 12/12, Q3 0/12, cumulatif 0/12 ; papier NON touche",
+   "ok": true,
+   "detail": "O10-CENSUS-SANS-CHIRALITE"
+  }
+ ],
+ "ledger_B": {
+  "provenance": "moteur V192 recopie VERBATIM (P6 six-stage cl10.supercell.stage_matrix, produit interne 45-plans puissance 6, kron) au membre (a,b,theta) = (0,2;0,2;0,2) = l'horloge implementee ; douze noeuds lus de cl10.supercell.M_POINTS (star 12, C2v) et re-verifies (compte, orbite, localisation de diagonale de face) ; estimateur du tenseur de Fermi recopie de V102 (100 directions Fibonacci, EPS 2e-4/1e-3, meme seuils d'exposant) ; iw = i.g1..g10 de cl10.cpt sur le module complete 32 (256 total), rejeu du miroir 16/16",
+  "witness_semantics": "census des TROIS qualites aux douze noeuds : Q1 legere (|phase| <= 1e-09 au noeud et gap >= 1e-03 a 1e-02 autour), Q2 dispersive (trois vitesses principales dans [0,05 ; 0,5] et 100/100 directions lineaires), Q3 chirale (ng > 0 et min(n+,n-) = 0 dans la decomposition iw du sous-espace sans gap) ; le cumul Q1^Q2^Q3 est le critere du residu nomme O10"
+ },
+ "property": "three-quality census (light / dispersive / chiral) at the twelve certified doubler nodes of the implemented g=1/5 member of the Wilson family: V192 engine verbatim, V102 Fermi-tensor estimator verbatim, iw-spectral split of the gapless multiplicity on the 32-completed module, spectral-mirror replay, paper untouched"
+}

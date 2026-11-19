@@ -4542,3 +4542,125 @@ rien) — ADDENDA V455-6 au fichier de reservations.
 
 Le corpus est a 366 experiences (360 publication), 360 PASS
 + 6 rouges.
+
+**V458, quarante-troisieme compagnon (booking 2026-11-19, ordre
+auteur « trois voies » ; BOOKING au fichier de reservations)** —
+CHAIN-JAUGE-FAMILLE-FERMEE (verdict booke porte par la donnee ;
+papier NON touche) : 2e etage du moteur G3-G4 — le recit laissait
+prevoir que la non-invariance du span par un lien seul (V457)
+pourrait se refermer par l'action de liaison TOTALE. Machinerie :
+les 45 restrictions T_a = sum_j L_a^(j) (j = 3 liens, a = 45
+generateurs adjoints, adjoint_link_operators(structure_constants(Ts)))
+sur la base certifiee du noyau de chaine (22 vecteurs de l'artefact
+plie V373, LUS jamais re-cherches ; metas {0:2, 64:12, 96:8}, formes
+de bloc X in {2,90,420}) sont MATERIALISEES PAR DEUX VOIES
+INDEPENDANTES : M1 = einsum par blocs de canal en streaming
+(fenetre <= 96 unites-x ; 1+12+8 membres, 1+12+35 tranches) et
+M2 = application tensorielle directe sum_j tensordot(L_a, u) puis
+dots par paires de membres (echantillon graine 4585, generateurs
+[0, 14, 34, 39, 43]) ; T0-somme VERTE : max |T_direct - sum_j
+Mfull| = 1,532e-15 <= 1e-10 — les deux voies sont le MEME objet ;
+T0-algebre-jauge VERTE (f antisymetrique 0,0e+00, jacobi 0,0e+00,
+hermiticite des 45 L a 0,0e+00) ; datum Casimir adjoint sum_a L_a^2
+= 64,000000 I (echelle jl consignee {-96x8, -64x12, 0x2}, ADDENDA
+V451-5) ; Gram rejouee CPU 2,5e-14 <= 1e-12.
+DONNEES : les 45 restrictions de l'action TOTALE sont NULLES a la
+precision machine sur le noyau de chaine — lambda_max(HT_a^2) in
+[3,299e-18 ; 3,119e-16] contre le seuil booke LAM_G = 1e-12, et
+max |lambda| par eigvalsh(T_a) = 1,766e-08 ; DONNEE de sortie
+d'espace : ||T_a u_p|| = 1,19..1,71 pendant que la composante DANS
+le span reste <= 4,5e-16 — l'action totale ne preserve toujours pas
+le span, elle l'ANNULE par projection ; T0-T0-reel VERTE : les 135
+restrictions MONO-LIENNES re-evaluees in-script donnent max
+lambda_max(H^2) = 2,700e-16 — REJOUE EXACT de la mesure V457
+(2,7e-16).
+CENSUS booke : 45^3 = 91 125 triplets de T, MEME boucle et MEME
+seuil 1e-08 que V457 (Gamma_a = HT_a / sqrt(lambda_max(HT_a^2)) si
+lambda_max >= 1e-12, test Clifford max|Gamma^2 - I| <= 1e-08,
+hermiticite <= 1e-08, anticommutateurs des trois paires <= 1e-08) —
+instances_testees = 91 125 exactement ; 45/45 matrices REJETEES-NUL
+avant normalisation ; 91 125 triplets exclus pour nullite ; ZERO
+passeur ; chance consignee AVANT le run (inchangee de V457) :
+conditions reelles independantes par triplet >= 1 518, attente
+uniforme E_false <= 91125 x (2e-8)^1518 ~ 0 (pattern V436/V437) ;
+band-engine-selftest V440 rejoue VERBATIM VERT (gap 0,0e+00,
+rho 1,414214 = sqrt2, v2 25,132741 = 8pi, aniso 5,654e-16) — le
+census etait autorise.
+Officiel 1 191,6 s CPU SEUL (BLAS 1 fil, nice 19, scope transitoire
+v458offsys, MemoryMax 1 500 Mo / swap 0 ; hwm RSS 554 Mo — le pic
+du cgroup a 1,4 Go etait le cache de pages du npz V373 de 6,5 Go en
+streaming, datum jamais porte) ; smoke V458_DEV_SMOKE=1 (census
+2x2x2, un seul canal, 8 instances) VERT et AUCUN re-parametrage de
+garde entre smoke et officiel. Piece d'infrastructure consignee :
+la premiere arme du scope a echoue sur « Unknown assignment:
+Nice=19 » (-p Nice n'est pas une propriete de scope ; le nice passe
+apres « -- »).
+Genealogie : V456 (le cadran varie) → V457 (le span ne survit pas a
+un lien seul) → V458 (le span est annule par l'action totale, et le
+census des 91 125 triplets de la voie totale est vide) ; portes
+contenu/bande G1/G2 NOT-EVALUEES (pas de clock_product), l'issue
+nommee est contenu/band UNIQUEMENT. Pieces de dossier :
+results/v458_chaine_action_totale_census.json (officiel) +
+v458_chaine_action_totale_census_smoke.json (+ log officiel hors
+depot, convention *.log).
+
+**V459, quarante-quatrieme compagnon (booking 2026-11-19, ordre
+auteur « trois voies » ; ADDENDA V459-0 consomme AVANT l'officiel)**
+— O10-CENSUS-SANS-CHIRALITE (verdict booke porte par la donnee ;
+papier NON touche) : census des TROIS qualites (legere / dispersive
+/ chirale) aux douze noeuds doubler de la table publiee, contact
+O10 du papier. Moteur V192 recopie VERBATIM (kron(P6 six-stage
+cl10.supercell.stage_matrix, U^6 interne 45 plans, horloge epinglee
+CL10_ANGLE=0,2) : T0-moteur VERTE, max |moteur - pas publie
+SC.bloch| = 1,9e-15 aux douze M ; miroir du module complet :
+phases(U32^6) == phases(U16^6) U conj a 3,1e-15 — le module 256
+porte 2x la multiplicite du 128). CPU SEUL (BLAS 1 fil, nice 19,
+scope transitoire v459offsys, MemoryMax 1 200 Mo / swap 0 ; GPU 0
+et 1 NON touches), officiel 45,8 s.
+Gardes T0 toutes vertes : T0-w2 — w = i.g1..g10 (cl10.cpt),
+(iw)^2 = I a 0,0e+00, hermitecite 0,0e+00, tr(iw) = 0, split total
+n+ = 16 / n- = 16 (miroir 16/16 consigne V52/V59) ; T0-w2-suite —
+le w de cl10.altcell.pseudoscalar_sig(0) (signature Cl(10,0)) est
+LE MEME objet que celui de cl10.cpt a 0,0e+00 ; T0-12noeuds-compte
+— cl10.supercell.M_POINTS (« star 12, C2v ») compte 12 ;
+T0-12noeuds-orbite — les douze gaps egaux a 2,1e-15 (bruit de
+virgule flottante au niveau du gap ; ADDENDA V459-0 (1)) et gap
+consigne 2,002895e-04 = 2,003e-04 de V102/V142 ; T0-linearite —
+12/12 noeuds avec trois vitesses principales >= 1e-03, observe
+[0,1998 ; 0,2839] contre papier (0,200 ; 0,200 ; 0,284) ;
+T0-aniso — A par noeud in [0,7478 ; 0,7584] = REJOUE AU CHIFFRE du
+repli V102 plie (0,747796 a 0,758405) avec ses 100 directions de
+Fibonacci, vitesses principales reproduites (0,200000 ; 0,200430 ;
+0,283516) a M0.
+TABLE 12 x (Q1,Q2,Q3) consignee : Q1 (gap <= 1e-09 AU point de
+mesure ET gap >= 1e-03 a 1e-02 autour) FAUSSE aux douze — gap
+2,0029e-04 partout ; Q2 (dispersion lineaire : trois vitesses
+principales non nulles, 100/100 directions lineaires, zero
+quadratique, zero mixte) VRAIE aux douze ; Q3 (multiplicite sans
+gap CHIRALE au seuil scelle 1e-09 : ng > 0 et min(n+,n-) = 0)
+FAUSSE aux douze — ng = 0 ; FENETRE 1e-03 consignee (ADDENDA
+V459-0 (3)) : ng = 2 avec n+ = n- = 1 aux douze = VECTORIEL, jamais
+chirale ; signe V63 = +/-1 selon le rang du noeud, datum sans
+invariant. CUMULATIF 0/12 → O10-CENSUS-SANS-CHIRALITE : le residu
+O10 est precise PAR DONNEES, le papier n'est pas amende et le
+contact reste ce qu'il est.
+DONNEES consignees (jamais portees) : (i) les douze M certifies ne
+sont PAS les points gapless — en sortant de M le long de la
+diagonale de face, le gap tombe a 3,9e-15 (zero machine) a
+7,06e-04 du M, pour remonter a 2,003e-04 AU M (embrasure ±0,03 :
+exactement UN minimum local isole par embrasure, 12/12) ; (ii) le
+long de l'axe plat le gap DECROIT (-5,07e-06 a 1e-02), coherent
+avec la vitesse nulle de l'axe plat du papier (0 ; 0,14189 ;
+0,14189) ; (iii) a 16 directions le fit du tenseur de Fermi est mal
+conditionne (A = 0,8910 a M0) — la bande papier exige les 100
+directions ; le smoke joue donc une bande elargie [0,6 ; 1,0] avec
+datum consigne.
+Genealogie : V192 (le moteur) → V102/V142 (la table, le contact
+O10) → V459 (le census des trois qualites aux douze). Pieces de
+dossier : results/v459_o10_noeuds_qualites_census.json (officiel) +
+v459_o10_noeuds_qualites_census_smoke.json + trois logs de smoke
+(deux pieces rouges des gardes corrigees par ADDENDA V459-0 (1)(2)
+(4), une verte) + log officiel (hors depot, convention *.log).
+
+Le corpus est a 368 experiences (362 publication), 362 PASS
++ 6 rouges.

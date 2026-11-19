@@ -1,0 +1,412 @@
+{
+ "id": "V459_o10_noeuds_qualites_census",
+ "tier": 1,
+ "status": "O10-CENSUS-SANS-CHIRALITE",
+ "pass": true,
+ "paper": false,
+ "verdict": "O10-CENSUS-SANS-CHIRALITE",
+ "cpu_backend": "CPU SEUL (BLAS 1 fil, nice 19, scope transitoire v459off) ; GPU 0/1 non touches ; horloge epinglee CL10_ANGLE=0,2 (le membre g=1/5), pattern V102",
+ "data": {
+  "nodes_localisation": {
+   "rows": [
+    {
+     "q_booked": [
+      1.5707963267948966,
+      1.5707963267948966,
+      0.0
+     ],
+     "q_local_min": [
+      1.5715020089947345,
+      1.5715020089947345,
+      0.0
+     ],
+     "gap_local_min": 9.405485490526145e-16,
+     "gap_at_M": 0.0002002895295317401,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.7071067811865475,
+      0.7071067811865475,
+      0.0
+     ]
+    },
+    {
+     "q_booked": [
+      1.5707963267948966,
+      0.0,
+      1.5707963267948966
+     ],
+     "q_local_min": [
+      1.5715020089947345,
+      0.0,
+      1.5715020089947345
+     ],
+     "gap_local_min": 2.515294830057746e-15,
+     "gap_at_M": 0.00020028952952940013,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.7071067811865475,
+      0.0,
+      0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      0.0,
+      1.5707963267948966,
+      1.5707963267948966
+     ],
+     "q_local_min": [
+      0.0,
+      1.5715020089947345,
+      1.5715020089947345
+     ],
+     "gap_local_min": 5.551134676924913e-16,
+     "gap_at_M": 0.000200289529531525,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.0,
+      0.7071067811865475,
+      0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      1.5707963267948966,
+      -1.5707963267948966,
+      0.0
+     ],
+     "q_local_min": [
+      1.5715020089947345,
+      -1.5715020089947345,
+      0.0
+     ],
+     "gap_local_min": 5.938973900721794e-16,
+     "gap_at_M": 0.00020028952953231424,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.7071067811865475,
+      -0.7071067811865475,
+      0.0
+     ]
+    },
+    {
+     "q_booked": [
+      1.5707963267948966,
+      0.0,
+      -1.5707963267948966
+     ],
+     "q_local_min": [
+      1.5715020089947345,
+      0.0,
+      -1.5715020089947345
+     ],
+     "gap_local_min": 2.9741055772986813e-16,
+     "gap_at_M": 0.00020028952952960954,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.7071067811865475,
+      0.0,
+      -0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      0.0,
+      1.5707963267948966,
+      -1.5707963267948966
+     ],
+     "q_local_min": [
+      0.0,
+      1.5715020089947345,
+      -1.5715020089947345
+     ],
+     "gap_local_min": 8.971840364335474e-16,
+     "gap_at_M": 0.0002002895295299415,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.0,
+      0.7071067811865475,
+      -0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      -1.5707963267948966,
+      1.5707963267948966,
+      0.0
+     ],
+     "q_local_min": [
+      -1.5715020089947345,
+      1.5715020089947345,
+      0.0
+     ],
+     "gap_local_min": 1.087671619437458e-15,
+     "gap_at_M": 0.00020028952953126677,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      -0.7071067811865475,
+      0.7071067811865475,
+      0.0
+     ]
+    },
+    {
+     "q_booked": [
+      -1.5707963267948966,
+      0.0,
+      1.5707963267948966
+     ],
+     "q_local_min": [
+      -1.5715020089947345,
+      0.0,
+      1.5715020089947345
+     ],
+     "gap_local_min": 1.2429401437376729e-15,
+     "gap_at_M": 0.00020028952953032874,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      -0.7071067811865475,
+      0.0,
+      0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      0.0,
+      -1.5707963267948966,
+      1.5707963267948966
+     ],
+     "q_local_min": [
+      0.0,
+      -1.5715020089947345,
+      1.5715020089947345
+     ],
+     "gap_local_min": 6.591259747467459e-16,
+     "gap_at_M": 0.00020028952952980798,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.0,
+      -0.7071067811865475,
+      0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      -1.5707963267948966,
+      -1.5707963267948966,
+      0.0
+     ],
+     "q_local_min": [
+      -1.5715020089947345,
+      -1.5715020089947345,
+      0.0
+     ],
+     "gap_local_min": 2.776495650554447e-16,
+     "gap_at_M": 0.0002002895295298536,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      -0.7071067811865475,
+      -0.7071067811865475,
+      0.0
+     ]
+    },
+    {
+     "q_booked": [
+      -1.5707963267948966,
+      0.0,
+      -1.5707963267948966
+     ],
+     "q_local_min": [
+      -1.5715020089947345,
+      0.0,
+      -1.5715020089947345
+     ],
+     "gap_local_min": 1.0267309870142982e-17,
+     "gap_at_M": 0.00020028952953213432,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      -0.7071067811865475,
+      0.0,
+      -0.7071067811865475
+     ]
+    },
+    {
+     "q_booked": [
+      0.0,
+      -1.5707963267948966,
+      -1.5707963267948966
+     ],
+     "q_local_min": [
+      0.0,
+      -1.5715020089947345,
+      -1.5715020089947345
+     ],
+     "gap_local_min": 5.336124607972445e-16,
+     "gap_at_M": 0.00020028952953097192,
+     "offset_from_M": 0.0007056821998379093,
+     "strict_local_minima_in_bracket": 1,
+     "line_dir": [
+      0.0,
+      -0.7071067811865475,
+      -0.7071067811865475
+     ]
+    }
+   ],
+   "bracket": 0.03,
+   "multi_minima_brackets": []
+  },
+  "ctrl_directions_seed": {
+   "seed": 4592,
+   "n": 8,
+   "n_linear": 8,
+   "n_quadratic": 0,
+   "n_mixed": 0
+  },
+  "census_table": [
+   {
+    "node": [
+     1.5707963267948966,
+     1.5707963267948966,
+     0.0
+    ],
+    "gap": 0.0002002895295317401,
+    "q1_legere": false,
+    "q1_around_min": -5.067739029799472e-06,
+    "q1_around_increments": [
+     0.0010217652102482745,
+     0.0014153927330313558,
+     0.0010217652102489782,
+     0.0014153927330299268,
+     -5.067739029799472e-06,
+     -5.067739028346397e-06
+    ],
+    "q2_dispersive": true,
+    "fermi": {
+     "n_linear": 16,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 16,
+     "v_principal": [
+      0.19099843859832705,
+      0.19972817909184912,
+      0.29009533766936396
+     ],
+     "anisotropy": 0.8909694696354347,
+     "fit_resid": 0.08339950872469644,
+     "exponent_min": -3.7186624903769894,
+     "exponent_max": 0.294880169648619,
+     "exponent_median": 0.026372586145088573,
+     "kappa_mean": 0.0
+    },
+    "axis_slope_datum": [
+     0.10217652102482745,
+     0.14153927330313557,
+     0.10217652102489781,
+     0.14153927330299268,
+     -0.0005067739029799472,
+     -0.0005067739028346397
+    ],
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      0.1418874643330635,
+      0.14188746433836216
+     ]
+    },
+    "q3_chirale": false,
+    "split_exact": {
+     "ng": 0,
+     "n_plus": 0,
+     "n_minus": 0,
+     "dev": null,
+     "phases_min": 0.00020028952953102253
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 2.220446049250313e-16,
+     "phases_min": 0.00020028952953102253
+    },
+    "cumulatif": false
+   }
+  ],
+  "counts": {
+   "nodes": 1,
+   "q1": 0,
+   "q2": 1,
+   "q3": 0,
+   "cumulatif": 0,
+   "vector_like": 1
+  },
+  "verdict_tree": {
+   "MACHINERY-BROKEN": "une garde T0 (w2 / moteur / 12noeuds / linearite / aniso) est rouge, ou le compte de noeuds != 12 \u2014 enterrement interdit",
+   "O10-NOEUD-QUALIFIE": ">= 1 noeud cumulatif legere AND dispersive AND chirale -> DOSSIER nouveau, papier NON touche sans re-booking",
+   "O10-CENSUS-SANS-CHIRALITE": "AUCUN noeud cumulatif : le residu O10 est precise PAR DONNEES \u2014 la table 12 x (Q1,Q2,Q3) est consignee, le papier N'EST PAS touche"
+  },
+  "smoke": true,
+  "smoke_note": "SMOKE : UN noeud (le premier des douze), 16 directions, grille 4 d'embrasure \u2014 le smoke ne porte AUCUN verdict et ne rejoue pas les bornes 12/12 des gardes de rejeu"
+ },
+ "checks": [
+  {
+   "name": "T0-w2: iw = i.g1..g10 (cl10.cpt.pseudoscalar) : (iw)^2 = I a 0.0e+00 <= 1e-12, hermitecite 0.0e+00 <= 1e-12, |tr(iw)| = 0.0e+00, split total n+ = 16 / n- = 16 (miroir 16/16 consigne V52/V59) ; datum w^2 = -I dev 0.0e+00 ; w de cl10.cpt == w de cl10.clifford a 0.0e+00",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-w2-suite: w de cl10.altcell.pseudoscalar_sig(0) (signature Cl(10,0)) == w de cl10.cpt a 0.0e+00 <= 1e-12 (le meme objet des deux cotes de la bibliotheque)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-moteur: le moteur recopie de V192 (kron(P6, U^6) aux angles (0,2 ; 0,2 ; 0,2)) == le pas publie SC.bloch aux douze M : max dev 1.6e-15 <= 1e-14 ; miroir du module complete : phases(U32^6) == phases(U16^6) U conj a 1.4e-15 <= 1e-12 (le module 256 porte 2x la multiplicite du 128)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-12noeuds-compte: cl10.supercell.M_POINTS (liste certifiee \u00ab star 12, C2v \u00bb) compte 12 noeuds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-12noeuds-orbite: les douze gaps sont EGAUX a 2.9e-15 <= 1e-12 (une seule orbite O_h, un seul noeud physique \u2014 l'ecart mesure est du bruit de virgule flottante au niveau 2e-04, 5 ordres sous la garde ; ADDENDA V459-0) ; gap consigne 2.002895e-04 (attendu 2,003e-04 \u2014 V102/V142)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-12noeuds-localisation: douze embrasures de diagonale de face (+-0,03 autour des M) contenant chacune un seul minimum local ISOLE (12/12), max |q_min - q_M| = 7.057e-04 <= 1e-02 \u2014 ADDENDA V459-0 : l'ecart a 1e-09 n'est pas materialisable (les M ne sont pas des minima du gap : ecart mesure ~4,5e-03, et le gap diminue le long de l'axe plat), les douze M restent les points de MESURE du papier (V102), la minimisation est portee comme DONNEE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-linearite: 12/12 noeuds avec les trois vitesses principales >= 1e-03 (min observ\u00e9e 0.1910, max 0.2901 \u2014 rejoue papier 0,200 ; 0,200 ; 0,284) \u2014 1/1 noeuds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-aniso: A par noeud dans [0.6 ; 1.0] \u2014 observe [0.8910 ; 0.8910] (rejoue papier 0,748-0,758 avec les 100 directions Fibonacci de V102 ; le repli V102 plie consigne 0,747796 a 0,758405) \u2014 SMOKE : 16 directions, ajustement mal conditionne, bande elargie (ADDENDA V459-0 (4)) ; l'officiel rejoue [0,7 ; 0,8]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: O10-CENSUS-SANS-CHIRALITE \u2014 Q1 0/1, Q2 1/1, Q3 0/1, cumulatif 0/1 ; papier NON touche",
+   "ok": true,
+   "detail": "O10-CENSUS-SANS-CHIRALITE"
+  }
+ ],
+ "ledger_B": {
+  "provenance": "moteur V192 recopie VERBATIM (P6 six-stage cl10.supercell.stage_matrix, produit interne 45-plans puissance 6, kron) au membre (a,b,theta) = (0,2;0,2;0,2) = l'horloge implementee ; douze noeuds lus de cl10.supercell.M_POINTS (star 12, C2v) et re-verifies (compte, orbite, localisation de diagonale de face) ; estimateur du tenseur de Fermi recopie de V102 (100 directions Fibonacci, EPS 2e-4/1e-3, meme seuils d'exposant) ; iw = i.g1..g10 de cl10.cpt sur le module complete 32 (256 total), rejeu du miroir 16/16",
+  "witness_semantics": "census des TROIS qualites aux douze noeuds : Q1 legere (|phase| <= 1e-09 au noeud et gap >= 1e-03 a 1e-02 autour), Q2 dispersive (trois vitesses principales dans [0,05 ; 0,5] et 100/100 directions lineaires), Q3 chirale (ng > 0 et min(n+,n-) = 0 dans la decomposition iw du sous-espace sans gap) ; le cumul Q1^Q2^Q3 est le critere du residu nomme O10"
+ },
+ "property": "three-quality census (light / dispersive / chiral) at the twelve certified doubler nodes of the implemented g=1/5 member of the Wilson family: V192 engine verbatim, V102 Fermi-tensor estimator verbatim, iw-spectral split of the gapless multiplicity on the 32-completed module, spectral-mirror replay, paper untouched"
+}
