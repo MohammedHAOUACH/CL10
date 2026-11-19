@@ -9309,3 +9309,15 @@ LA CARTE N'EST PAS PLATE physiquement (amplitude mesuree
 2,31e-02 >> 1e-06 booke) — le verdict CADRE-PLAT/MACHINERY-BROKEN
 des deux premieres tentatives etait un artefact de la garde, pas
 un resultat. Attente re-run 3 : CADRE-MAP, temoins a ~1e-16.
+
+ADDENDA V456-5 (2026-11-19) — le re-run 3 (v456rerun3sys, code
+ADDENDA V456-4 deja en place) est mort a 3 505,8 s (91 %, toutes
+les gardes T0 vertes dont T0-spectre-deformation 1,99e-13) par
+REBOOT de l'hote a 08:13 (journal : operations msictl/udev de
+l'auteur a 08:12, avertissement « memory pressure critical » ;
+uptime le constate) — pas un bug de code, aucune correction
+nouvelle requise ; unite transitoire detruite par le reboot comme
+toutes les unites transitoires. Re-run 4 arme (v456rerun4sys,
+GO 10:21:23, GPU 0 libre 23,4 Go apres reboot, strata de
+l'auteur rejete sur GPU 1). RAM hote disponible ~3 Go : RSS pic
+attendu 1,6 Go, conforme au profile mesure des runs 1-3.
