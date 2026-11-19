@@ -9278,3 +9278,17 @@ relance eventuelle (~26 h GPU mesurees). PLI DE CLOTURE O8
 redige au ledger (verdict : non resolu avec reserve nommee 62^5 ;
 aucune nouvelle machine bookee ; jumeau = artefact de filet
 certifie par V453 ; valeurs du nuage sans nom V454).
+
+ADDENDA V456-3 (2026-11-19, incident de surveillance) — le
+watcher v456rerunsys n'a JAMAIS lance le re-run (7 h de boucle
+vide) : sa garde `pgrep -f V455_superstructure` etait empoisonnee
+en permanence par la ligne de commande de mon propre moniteur
+mon2_v455, qui contient ce chemin. Le gpu etait donc libre et
+inutilise depuis la coupe de V455 jusqu'a la decouverte.
+Corrections : motif de garde EXACT "/bin/python V456_moteur"
+(jamais de motif partage avec les lignes de commande des
+surveillants — lecon consignes pour toute machine future) ;
+watcher corrige relance en service v456rerun2sys. Aucun cadre de
+protocole touche ; le retard est purement operationnel (heures
+de GPU perdues consignees ici). Le run prefixe CADRE-PLAT et sa
+piece restent au dossier (ADDENDA V456-2).
