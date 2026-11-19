@@ -4413,5 +4413,42 @@ de la table ci-dessus inchanges. Le cadran V456 (moteur G3-G4)
 ne se connecte pas a O8 : T0-fabrication consigne zero lecture
 de cible.
 
+**V456, quarantieme compagnon (booking 2026-11-18, ordre auteur
+« trouve la reponce », suite du pli V451 ; infrastructure
+epreuvee — voir ADDENDA V455-2 et V456-0..5 au fichier de
+reservations)** — CADRE-MAP (3 882,7 s officiel certifie ;
+27 gardes OK / 0 FAIL ; E_false = 0 consigne) : la carte du
+cadran du noyau de chaine (ell=2, 3 liaisons) etablie sur 22
+membres RE-SOLUS in-script (comptes par canal {0:2, 64:12, 96:8}
+== V373, Gram 3,1e-15, residu d'entrelacement 2,5e-10, theoreme
+de spectre jl rejoue a 1,99e-13 : chaque eigenspace degrade du
+ladder certifie == bloc de canal). Purete quartique exacte de la
+coupure MATIERE : globale CP^21 [0,031250000000 ; 0,055166975910]
+(amplitude 2,392e-02 ; min = 1/32 exact, max tag 54083/980351
+CONSIGNE jamais porte) ; etages degrades : c2=0
+[1/32 ; 1/16] (max RATIONNEL EXACT), c2=64
+[1/32 ; 0,062346635497] amplitude 3,110e-02, c2=96
+[1/32 ; 0,062499916635] — amplitudes ~3,1e-02 >> 1e-06 booke :
+LE CADRAN VARIE HORS CONTACT au 1er etage du moteur G3-G4 ;
+l'intuition « ladder fonctionnel » (V383/V384) n'est pas tuee
+par cette mesure. Les 6 temoins extremaux sont des etats
+reellement realisables de la coupure : re-evaluation par la voie
+directe R1 a 0,0..1,4e-17 <= 1e-15 (apres correction de la garde
+elle-meme : bug de stockage x0/r.x ADDENDA V456-2, convention de
+conjugaison exact_purity ADDENDA V456-4 — les deux runs prefixes
+CADRE-MAP-manques restent au dossier comme pieces
+v456_*_prefixe*.*) ; fidelite a V451 : min structurels a 3,3e-14,
+max par INCLUSION +2,1e-05 (re-paramettrage V456-2, pattern
+T0-INCLUSION V450). Distribution Haar 50 000 etats CP^21 : 59,6 %
+a moins de 1e-3 de la rigidite 1/32, 0 % a moins de 1e-3 du max —
+le cadran est concentre pres de la rigidite. Determinisme 0,0 ;
+W-quartic 6,9e-18 ; T0-fabrication : zero artefact porteur de
+cible G3-G4 charge — la carte ne peut rapprocher aucune cible ;
+portes contenu/bande G3-G4 : toujours NOT-EVALUEES, papier NON
+touche — la carte est une DONNEE de dossier. Memoire : hwm hote
+[1478, 1741, 3981] Mo, GPU 0 substitue a GPU 1 (ordre impossible
+tant que strata occupe GPU 1 — consigne V456-0). Genealogie :
+V449 -> V451 (le cadran) -> V456 (la carte = 1er etage du moteur).
+
 Le corpus est a 364 experiences (360 publication), 360 PASS
 + 4 rouges.
