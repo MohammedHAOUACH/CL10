@@ -4372,5 +4372,46 @@ flavour-dependent bond layer »), 5.3 (l'adoption = la voie
 tau_p et alpha) ; miroirs tex+md ; recompilation pdflatex.
 Les runs en cours (V455, chaine V456) ne sont pas touches.
 
+**V455, trente-neuvieme compagnon (booking 2026-11-18, protocole
+V452 retabli, pool 62 a hauteur-5) — INTERROMPU SUR ORDRE AUTEUR
+2026-11-19** : 3 283 420 069 888 expressions (62^5 x 14 formes
+x 4^4), filet unique 1e-05 au pre-filtre + seuil adaptatif au
+tier exact ; toutes les gardes T0 vertes (les 7 leaves exactes
+V417 reproduites pair-by-pair, distincts V420 20 805, best-5
+reproduits, pool 62 et CORE 32 presents, compte booke OK) ;
+arrete a 3 formes sur 14 (22 %, 8 h 10 de GPU, rythme mesure
+1 h 51 par forme) : ZERO hit 1e-09 consigne sur la partie
+couverte. L'auteur a ordonne la coupure (« c'est bcp » —
+formulaire consomme, option « couper ») ; service v455relance6sys
+arrete (le run avait deja ete relance une fois apres l'incident
+GPU consigne a l'ADDENDA V455-2). L'exhaustivite 62^5 n'EST PAS
+certifiee — un run a l'arret ne certifie rien ; piece de dossier
+conservee : results/v455_officiel_relance5.log. Relance
+eventuelle : script et protocole plies, reservation conservee,
+cout mesure ~26 h GPU.
+
+**PLI DE CLOTURE O8 (2026-11-19, ordre auteur « couper »)** —
+l'habitat du facteur maitre 2,29918173075941548 (« 2,31 ») est
+cartographie certifie plus loin qu'en 2026-11-11 : hauteur-4
+pool 62 CERTIFIEE VIDE a 1e-09 (V450, 4 728 427 520 expressions,
+certificat exhaustif independant de la densite, table des
+ratages recontruite ADDENDA V450-2) ; hauteur-5 pool CORE 32
+CERTIFIEE : V452 (120 259 084 288 expressions, 9 hits au filet
+1e-05) puis V453 TRIBUNAL — EGALITE EXACTE refusee chaine-a-
+chaine sur les 5 valeurs distinctes du nuage, et la retention
+872 du tier est EXACTEMENT la re-trouve de ces valeurs : le
+jumeau est un ARTEFACT DU FILET, jamais une egalite ; V454
+IDENTIFICATION-RIEN — ces 5 valeurs ne sont nommees dans aucun
+habitat (3 980 nommes x relations testes) ; V455 hauteur-5 pool
+62 interrompu a 22 % (ci-dessus). VERDICT : le 2,31 n'est
+inscrit dans Q(sqrt5) a 1e-09 par AUCUNE expression certifiee
+jusqu'a hauteur 4 (pool 62) et hauteur 5 (pool 32) ; fournisseurs
+de noms epuises ; la reserve nommee restante (62^5 exhaustif,
+~26 h GPU) est la relance eventuelle, aucune nouvelle machine
+n'est bookee. O8 reste NON RESOLU, avec cette reserve et l'etat
+de la table ci-dessus inchanges. Le cadran V456 (moteur G3-G4)
+ne se connecte pas a O8 : T0-fabrication consigne zero lecture
+de cible.
+
 Le corpus est a 364 experiences (360 publication), 360 PASS
 + 4 rouges.

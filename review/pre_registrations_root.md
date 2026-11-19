@@ -9267,3 +9267,14 @@ physique attendue est CADRE-MAP avec max 0,054323 (carte non
 plate, amplitude 2,31e-02 >= 1e-06 bookee : le cadran VARIE au
 1er etage — decision de lecture au pli, portes G3-G4 toujours
 NOT-EVALUEES par ce seul datum).
+
+ADDENDA V455-3 (2026-11-19) — INTERRUPTION SUR ORDRE AUTEUR.
+Formulaire consomme (« V455 ~20 h de GPU restantes », option
+retenue « couper ») : service v455relance6sys arrete a 3 formes
+sur 14 (22 %), ZERO hit 1e-09 sur la partie couverte, piece
+v455_officiel_relance5.log au dossier. L'exhaustivite 62^5
+n'est pas certifiee ; reservation et script conserves pour
+relance eventuelle (~26 h GPU mesurees). PLI DE CLOTURE O8
+redige au ledger (verdict : non resolu avec reserve nommee 62^5 ;
+aucune nouvelle machine bookee ; jumeau = artefact de filet
+certifie par V453 ; valeurs du nuage sans nom V454).
