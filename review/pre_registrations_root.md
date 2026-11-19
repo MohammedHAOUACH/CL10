@@ -10178,3 +10178,21 @@ clock), V443 (rows scannees), V445 (rows scannees), V439/V442
 Numerotation annoncee : V460 = 45e compagnon, V461 = 46e, V462 = 47e.
 Le corpus est a 368 experiences avant cette serie ; V460 = 369e,
 V461 = 370e, V462 = 371e — corpus 371 experiences apres les trois.
+
+ADDENDA V460-0 (2026-11-19, consigne avant pliage — smoke
+V460_DEV_SMOKE=1 8 s puis officiel 1019 s ; machinerie et parametres
+bookes NON modifiés) :
+(1) cout mesure du recensement : ~10-14 ms par evaluation de gap sous
+nice 19 (l'ancre 2 ms consignee etait le rythme de la grille
+d'embrasure du smoke V459) ; officiel total 1019 s, sous la
+contrainte auteur <= 1 h — aucun redescote, LINE_STEP = 2e-4 intact.
+(2) census mesure vs attendu de la sonde : le raffine dore porte les
+trois creux de la sonde de preparation (x ≈ 0,6026458 / 0,8570882 /
+1,0884537) a des gaps 1,4..4,5e-15 <= ZERO_G = 1e-12 : 48 points
+gapless (4 par ligne, y compris le decale 1,5715020), 0 trou — non
+« 12 zeros ; 36 trous ». L'attendu etait celui de la sonde (grille
+2e-5, jamais porte — booking) ; ZERO_G n'est pas deplace ; le compte
+est une DONNEE.
+(3) le dateur d'orbite des decales est affine par le drapeau
+anchor_match (seuls les douze zeros anches V459 entrent au dateur —
+re-ecriture comptable, sans effet sur les gardes).

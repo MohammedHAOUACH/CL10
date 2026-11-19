@@ -1,0 +1,662 @@
+{
+ "id": "V460_noeuds_deplaces_census_lignes",
+ "tier": 1,
+ "status": "O10-NOEUDS-DEPLACES-VECTORIELS",
+ "pass": true,
+ "paper": false,
+ "verdict": "O10-NOEUDS-DEPLACES-VECTORIELS",
+ "cpu_backend": "CPU SEUL (BLAS 1 fil, nice 19 apres le --, scope transitoire v460offsys, MemoryMax 1500M, swap 0) ; GPU 0/1 non touches ; horloge epinglee CL10_ANGLE=0,2 (le membre g=1/5), pattern V459",
+ "data": {
+  "census_lignes": {
+   "rows": [
+    {
+     "line": 0,
+     "node": [
+      1.5707963267948966,
+      1.5707963267948966,
+      0.0
+     ],
+     "line_dir": [
+      0.7071067811865475,
+      0.7071067811865475,
+      0.0
+     ],
+     "components": [
+      0,
+      1
+     ],
+     "signs": [
+      1.0,
+      1.0
+     ],
+     "n_grid_points": 801,
+     "strict_local_minima": 4,
+     "refined_minima": [
+      {
+       "x": 0.6026458487338322,
+       "gap": 3.4468787119860823e-15,
+       "gapless": true
+      },
+      {
+       "x": 0.8570881870894038,
+       "gap": 1.3990887881249266e-15,
+       "gapless": true
+      },
+      {
+       "x": 1.0884537497158089,
+       "gap": 1.4088349686306027e-15,
+       "gapless": true
+      },
+      {
+       "x": 1.5715020089947218,
+       "gap": 4.453466964347116e-15,
+       "gapless": true
+      }
+     ],
+     "zeros": [
+      {
+       "x": 0.6026458487338322,
+       "gap": 3.4468787119860823e-15
+      },
+      {
+       "x": 0.8570881870894038,
+       "gap": 1.3990887881249266e-15
+      },
+      {
+       "x": 1.0884537497158089,
+       "gap": 1.4088349686306027e-15
+      },
+      {
+       "x": 1.5715020089947218,
+       "gap": 4.453466964347116e-15
+      }
+     ],
+     "trous": [],
+     "best_two_candidates": [
+      {
+       "x": 0.8570881870894038,
+       "gap": 1.3990887881249266e-15
+      },
+      {
+       "x": 1.0884537497158089,
+       "gap": 1.4088349686306027e-15
+      }
+     ]
+    }
+   ],
+   "xmax": 1.6007963267948966,
+   "line_step": 0.002,
+   "bracket": 0.03,
+   "zero_g": 1e-12,
+   "total_lines": 1,
+   "total_zeros": 4,
+   "total_trous": 0,
+   "attendu": "12 lignes ; zeros 12 ; trous 36 (sonde de preparation : ~3 trous par ligne a x \u2248 0,6037 / 0,85708 / 1,08846 \u2014 consigne, jamais portee)"
+  },
+  "anchor_v459": [
+   {
+    "node": 0,
+    "q_local_min": [
+     1.5715020089947462,
+     1.5715020089947462,
+     0.0
+    ],
+    "gap_recomputed": 3.37572560524548e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": 1.5715020089947218,
+    "gap_zero_proche": 4.453466964347116e-15,
+    "max_coord_gap": 2.4424906541753444e-14,
+    "ok_gap": true,
+    "ok_near": true,
+    "best_two_candidates": [
+     {
+      "x": 0.8570881870894038,
+      "gap": 1.3990887881249266e-15
+     },
+     {
+      "x": 1.0884537497158089,
+      "gap": 1.4088349686306027e-15
+     }
+    ]
+   },
+   {
+    "node": 1,
+    "q_local_min": [
+     1.5715020089947462,
+     0.0,
+     1.5715020089947462
+    ],
+    "gap_recomputed": 3.356715232889764e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 2,
+    "q_local_min": [
+     0.0,
+     1.5715020089947462,
+     1.5715020089947462
+    ],
+    "gap_recomputed": 3.4397320633995353e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 3,
+    "q_local_min": [
+     1.5715020089947462,
+     -1.5715020089947462,
+     0.0
+    ],
+    "gap_recomputed": 2.3433257475657686e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 4,
+    "q_local_min": [
+     1.5715020089947462,
+     0.0,
+     -1.5715020089947462
+    ],
+    "gap_recomputed": 3.2611587974272932e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 5,
+    "q_local_min": [
+     0.0,
+     1.5715020089947462,
+     -1.5715020089947462
+    ],
+    "gap_recomputed": 9.034689525848468e-16,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 6,
+    "q_local_min": [
+     -1.5715020089947462,
+     1.5715020089947462,
+     0.0
+    ],
+    "gap_recomputed": 2.989973792740959e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 7,
+    "q_local_min": [
+     -1.5715020089947462,
+     0.0,
+     1.5715020089947462
+    ],
+    "gap_recomputed": 2.4523196244952924e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 8,
+    "q_local_min": [
+     0.0,
+     -1.5715020089947462,
+     1.5715020089947462
+    ],
+    "gap_recomputed": 3.561677920298342e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 9,
+    "q_local_min": [
+     -1.5715020089947462,
+     -1.5715020089947462,
+     0.0
+    ],
+    "gap_recomputed": 2.1323975137049935e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 10,
+    "q_local_min": [
+     -1.5715020089947151,
+     0.0,
+     -1.5715020089947151
+    ],
+    "gap_recomputed": 4.9918382105038145e-15,
+    "x_anchor": 1.5715020089947151,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   },
+   {
+    "node": 11,
+    "q_local_min": [
+     0.0,
+     -1.5715020089947462,
+     -1.5715020089947462
+    ],
+    "gap_recomputed": 2.0068582212706727e-15,
+    "x_anchor": 1.5715020089947462,
+    "x_zero_proche": null,
+    "gap_zero_proche": null,
+    "max_coord_gap": null,
+    "ok_gap": true,
+    "ok_near": false,
+    "best_two_candidates": null
+   }
+  ],
+  "dateur_orbite_deplaces": {
+   "gaps": [
+    4.453466964347116e-15
+   ],
+   "spread": 0.0,
+   "garde_datum": 1e-12,
+   "n_deplaces": 1,
+   "note": "datum consigne : les 12 gaps des points decales doivent etre egaux a ORBIT_G = 1e-12 pres (une seule orbite O_h) ; ne porte pas le statut machine"
+  },
+  "t0_aniso_datum": {
+   "band": [
+    0.6,
+    1.0
+   ],
+   "values": [
+    2.9998258574352605,
+    3.0000529342656077,
+    3.0000443838244957,
+    2.9999330131421837
+   ],
+   "in_band": false
+  },
+  "zeros_table": [
+   {
+    "line": 0,
+    "node_booked": [
+     1.5707963267948966,
+     1.5707963267948966,
+     0.0
+    ],
+    "q": [
+     0.6026458487338322,
+     0.6026458487338322,
+     0.0
+    ],
+    "gap": 3.4468787119860823e-15,
+    "anchor_match": false,
+    "q1_legere": false,
+    "q1_around_min": 5.067739029000168e-06,
+    "q1_around_increments": [
+     0.0006053352271530795,
+     0.000595708715015173,
+     0.0006053352271524118,
+     0.0005957087150141669,
+     5.0677390296778345e-06,
+     5.067739029000168e-06
+    ],
+    "q2_dispersive": false,
+    "fermi": {
+     "n_linear": 16,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 16,
+     "v_principal": [
+      0.00014763076680197299,
+      0.0006124414278018491,
+      0.08492475527896076
+     ],
+     "anisotropy": 2.9998258574352605,
+     "fit_resid": 8.494345304065239e-06,
+     "exponent_min": 0.9978914612240425,
+     "exponent_max": 1.0122540923671897,
+     "exponent_median": 0.999982130955128,
+     "kappa_mean": 0.0
+    },
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      -0.06005247432036589,
+      -0.06005247432145105
+     ]
+    },
+    "split_exact": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 3.3306690738754696e-16,
+     "phases_min": 2.629840789580836e-15
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 3.3306690738754696e-16,
+     "phases_min": 2.629840789580836e-15
+    },
+    "q3_chirale_sealed": false,
+    "vectoriel_deux_seuils": true
+   },
+   {
+    "line": 0,
+    "node_booked": [
+     1.5707963267948966,
+     1.5707963267948966,
+     0.0
+    ],
+    "q": [
+     0.8570881870894038,
+     0.8570881870894038,
+     0.0
+    ],
+    "gap": 1.3990887881249266e-15,
+    "anchor_match": false,
+    "q1_legere": false,
+    "q1_around_min": 5.067739023584899e-06,
+    "q1_around_increments": [
+     0.0008439397648713641,
+     0.0008348180771994557,
+     0.000843939764871779,
+     0.0008348180771998091,
+     5.067739023584899e-06,
+     5.067739025413471e-06
+    ],
+    "q2_dispersive": false,
+    "fermi": {
+     "n_linear": 16,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 16,
+     "v_principal": [
+      0.0,
+      0.0004254640154896632,
+      0.11870658119988842
+     ],
+     "anisotropy": 3.0000529342656077,
+     "fit_resid": 1.0700277322688023e-05,
+     "exponent_min": 0.9995103621061598,
+     "exponent_max": 1.0077189214383464,
+     "exponent_median": 1.0001425341074177,
+     "kappa_mean": 0.0
+    },
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      -0.08393827451451014,
+      -0.08393827451400965
+     ]
+    },
+    "split_exact": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 3.3306690738754696e-16,
+     "phases_min": 5.808741337377097e-17
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 3.3306690738754696e-16,
+     "phases_min": 5.808741337377097e-17
+    },
+    "q3_chirale_sealed": false,
+    "vectoriel_deux_seuils": true
+   },
+   {
+    "line": 0,
+    "node_booked": [
+     1.5707963267948966,
+     1.5707963267948966,
+     0.0
+    ],
+    "q": [
+     1.0884537497158089,
+     1.0884537497158089,
+     0.0
+    ],
+    "gap": 1.4088349686306027e-15,
+    "anchor_match": false,
+    "q1_legere": false,
+    "q1_around_min": 5.0677390282585885e-06,
+    "q1_around_increments": [
+     0.0010480719860962407,
+     0.001039542127738694,
+     0.0010480719860955904,
+     0.0010395421277394606,
+     5.067739028301951e-06,
+     5.0677390282585885e-06
+    ],
+    "q2_dispersive": false,
+    "fermi": {
+     "n_linear": 16,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 16,
+     "v_principal": [
+      0.0,
+      0.0004439013233532516,
+      0.14761727889006643
+     ],
+     "anisotropy": 3.0000443838244957,
+     "fit_resid": 1.241997299786246e-05,
+     "exponent_min": 0.9996026850837754,
+     "exponent_max": 1.0058009431039843,
+     "exponent_median": 1.0001045391095724,
+     "kappa_mean": 0.0
+    },
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      -0.10438117421628983,
+      -0.10438117422379155
+     ]
+    },
+    "split_exact": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 0.0,
+     "phases_min": 1.165517335421915e-16
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 0.0,
+     "phases_min": 1.165517335421915e-16
+    },
+    "q3_chirale_sealed": false,
+    "vectoriel_deux_seuils": true
+   },
+   {
+    "line": 0,
+    "node_booked": [
+     1.5707963267948966,
+     1.5707963267948966,
+     0.0
+    ],
+    "q": [
+     1.5715020089947218,
+     1.5715020089947218,
+     0.0
+    ],
+    "gap": 4.453466964347116e-15,
+    "anchor_match": true,
+    "q1_legere": false,
+    "q1_around_min": 5.067739020546534e-06,
+    "q1_around_increments": [
+     0.0014228334335206782,
+     0.0014158844985505937,
+     0.0014228334335205355,
+     0.0014158844985503096,
+     5.067739020546534e-06,
+     5.067739020572953e-06
+    ],
+    "q2_dispersive": false,
+    "fermi": {
+     "n_linear": 16,
+     "n_quadratic": 0,
+     "n_mixed": 0,
+     "n_dirs": 16,
+     "v_principal": [
+      0.00030551661807441726,
+      0.000844391324245686,
+      0.20072659242685442
+     ],
+     "anisotropy": 2.9999330131421837,
+     "fit_resid": 1.462564823467849e-05,
+     "exponent_min": 0.9991378971028413,
+     "exponent_max": 1.003834844338714,
+     "exponent_median": 0.9999908875213819,
+     "kappa_mean": 0.0
+    },
+    "chirality_V63": {
+     "sign": 1.0,
+     "slopes": [
+      0.1419365109930479,
+      0.1419365110128073
+     ]
+    },
+    "split_exact": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 3.3306690738754696e-16,
+     "phases_min": 4.02991891889034e-15
+    },
+    "split_window": {
+     "ng": 2,
+     "n_plus": 1,
+     "n_minus": 1,
+     "dev": 3.3306690738754696e-16,
+     "phases_min": 4.02991891889034e-15
+    },
+    "q3_chirale_sealed": false,
+    "vectoriel_deux_seuils": true
+   }
+  ],
+  "counts": {
+   "lines_scanned": 1,
+   "zeros": 4,
+   "trous": 0,
+   "chiral_sealed": 0,
+   "vectoriel_deux_seuils": 4,
+   "lines_without_zero": 0,
+   "ng0_incoherents": [],
+   "dev_incoherents": []
+  },
+  "verdict_tree": {
+   "MACHINERY-BROKEN": "garde T0 rouge (hors T0-aniso datum), ou douze M sans douze zeros ancres, ou compte de noeuds != 12, ou ng/dev incoherent (dev > 1e-8 ou ng = 0 sur un gap nul)",
+   "O10-NOEUD-CHIRAL-DEPLACE": ">= 1 point gapless avec ng > 0 et min(n+,n-) = 0 au seuil scelle 1e-09 -> dossier nouveau OUVERT ; papier NON amende sans tribunal re-booke (discipline V441)",
+   "O10-NOEUDS-DEPLACES-VECTORIELS": "tout point gapless a ng > 0 et min(n+,n-) > 0 aux deux seuils 1e-09 et 1e-03 : chiralite certifiee absente aux points de mesure ET aux vrais points gapless ; O10 close par donnees"
+  },
+  "smoke": true,
+  "smoke_note": "SMOKE : LINE_STEP = 2e-3, UNE ligne (le noeud 0), 16 directions, bande aniso elargie [0,6 ; 1,0] (fit mal conditionne a 16 directions \u2014 datum) ; le smoke ne porte AUCUN verdict"
+ },
+ "checks": [
+  {
+   "name": "T0-w2: iw = i.g1..g10 (cl10.cpt.pseudoscalar) : (iw)^2 = I a 0.0e+00 <= 1e-12, hermitecite 0.0e+00 <= 1e-12, |tr(iw)| = 0.0e+00, split total n+ = 16 / n- = 16 (miroir 16/16 consigne V52/V59) ; datum w^2 = -I dev 0.0e+00 ; w de cl10.cpt == w de cl10.clifford a 0.0e+00",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-w2-suite: w de cl10.altcell.pseudoscalar_sig(0) (signature Cl(10,0)) == w de cl10.cpt a 0.0e+00 <= 1e-12 (le meme objet des deux cotes de la bibliotheque)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-moteur: le moteur recopie de V192 (kron(P6, U^6) aux angles (0,2 ; 0,2 ; 0,2)) == le pas publie SC.bloch aux douze M : max dev 1.6e-15 <= 1e-14 ; miroir du module complete : phases(U32^6) == phases(U16^6) U conj a 1.4e-15 <= 1e-12 (le module 256 porte 2x la multiplicite du 128)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-12noeuds-compte: cl10.supercell.M_POINTS (liste certifiee \u00ab star 12, C2v \u00bb) compte 12 noeuds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-orbite: les douze gaps des M sont EGAUX a 2.9e-15 <= 1e-12 (une seule orbite O_h \u2014 ADDENDA V459-0 (1)) ; gap consigne 2.002895e-04 (attendu 2,003e-04 \u2014 V102/V142)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-fabrication: seuls LUS ['V459_o10_noeuds_qualites_census'] (ancre V459 + bibliotheque cl10) - aucun artefact porteur de cible (V308/V325/V411/V414/V420/V436/V437/V450/V452/V453/V455 jamais ouverts)",
+   "ok": true,
+   "detail": "loaded=['V459_o10_noeuds_qualites_census']"
+  },
+  {
+   "name": "T0-anchor-V459: l'artefact V459 (seul artefact LU) contient 12 q_local_min ; gap(q_local_min) <= 1e-12 aux douze (mesure max 5.0e-15) et le zero le plus proche trouve sur la ligne est a max-coord <= 1e-05 de l'ancre (max observe 2.4424906541753444e-14) \u2014 si une ligne n'a AUCUN zero, la garde tombe (MACHINERY-BROKEN, les deux abscisses candidates consignees, ZERO_G N'EST PAS DEPLACE)",
+   "ok": true,
+   "detail": "[{\"node\": 0, \"q_local_min\": [1.5715020089947462, 1.5715020089947462, 0.0], \"gap_recomputed\": 3.37572560524548e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": 1.5715020089947218, \"gap_zero_proche\": 4.453466964347116e-15, \"max_coord_gap\": 2.4424906541753444e-14, \"ok_gap\": true, \"ok_near\": true, \"best_two_candidates\": [{\"x\": 0.8570881870894038, \"gap\": 1.3990887881249266e-15}, {\"x\": 1.0884537497158089, \"gap\": 1.4088349686306027e-15}]}, {\"node\": 1, \"q_local_min\": [1.5715020089947462, 0.0, 1.5715020089947462], \"gap_recomputed\": 3.356715232889764e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 2, \"q_local_min\": [0.0, 1.5715020089947462, 1.5715020089947462], \"gap_recomputed\": 3.4397320633995353e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 3, \"q_local_min\": [1.5715020089947462, -1.5715020089947462, 0.0], \"gap_recomputed\": 2.3433257475657686e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 4, \"q_local_min\": [1.5715020089947462, 0.0, -1.5715020089947462], \"gap_recomputed\": 3.2611587974272932e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 5, \"q_local_min\": [0.0, 1.5715020089947462, -1.5715020089947462], \"gap_recomputed\": 9.034689525848468e-16, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 6, \"q_local_min\": [-1.5715020089947462, 1.5715020089947462, 0.0], \"gap_recomputed\": 2.989973792740959e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 7, \"q_local_min\": [-1.5715020089947462, 0.0, 1.5715020089947462], \"gap_recomputed\": 2.4523196244952924e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 8, \"q_local_min\": [0.0, -1.5715020089947462, 1.5715020089947462], \"gap_recomputed\": 3.561677920298342e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 9, \"q_local_min\": [-1.5715020089947462, -1.5715020089947462, 0.0], \"gap_recomputed\": 2.1323975137049935e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 10, \"q_local_min\": [-1.5715020089947151, 0.0, -1.5715020089947151], \"gap_recomputed\": 4.9918382105038145e-15, \"x_anchor\": 1.5715020089947151, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}, {\"node\": 11, \"q_local_min\": [0.0, -1.5715020089947462, -1.5715020089947462], \"gap_recomputed\": 2.0068582212706727e-15, \"x_anchor\": 1.5715020089947462, \"x_zero_proche\": null, \"gap_zero_proche\": null, \"max_coord_gap\": null, \"ok_gap\": true, \"ok_near\": false, \"best_two_candidates\": null}]"
+  },
+  {
+   "name": "T0-aniso (DATUM \u2014 ne porte PAS MACHINERY-BROKEN, phrase du booking : le papier mesure aux M, pas aux deplaces) : A par point decale dans [0.6 ; 1.0] a 16 directions \u2014 observe ['2.9998', '3.0001', '3.0000', '2.9999'] ; le contact papier aux douze M reste rejoue par V459 (bande 0,7478-0,7584 au chiffre)",
+   "ok": true,
+   "detail": "aniso_ok=False anisos=[2.9998258574352605, 3.0000529342656077, 3.0000443838244957, 2.9999330131421837]"
+  },
+  {
+   "name": "chance: E_false <= 12 x 2 x 256 x (1e-09 / pi) = 1.956e-06 <= 2e-06 CONSIGNEE AVANT le run \u2014 la chiralite est une propriete discrete (entiers ng, n_plus, n_minus d'un operateur certifie), le seul passage de seuil est |phase| <= 1e-09 sur les 256 etats du module complet : un point chiral ne peut pas etre un coup de de",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: O10-NOEUDS-DEPLACES-VECTORIELS \u2014 zeros 4 (chiral au seuil scelle 0, vectoriel aux deux seuils 4), trous 0, lignes sans zero 0 ; T0 vertes (hors datum) : True ; papier NON touche",
+   "ok": true,
+   "detail": "O10-NOEUDS-DEPLACES-VECTORIELS"
+  }
+ ],
+ "ledger_B": {
+  "provenance": "fork de V459 \u2014 moteur V192 recopie VERBATIM (P6 six-stage, produit interne 45-plans puissance 6, kron) au membre (a,b,theta) = (0,2;0,2;0,2) ; douze lignes de face parametrees par le scalaire commun x des deux composantes non nulles, grille [0 ; pi/2+0,03] au pas 2e-4, raffine dore tol 1e-13 ; estimateurs V102/q1_light/chiral_split/V63 recopies de V459 ; unique artefact LU : l'ancre V459 (q_local_min des douze, rejoues)",
+  "witness_semantics": "census des lignes de face : gapless = gap <= 1e-12 apres raffine, trou consigne ; aux points gapless, Q1 legere, Q2 dispersive (100 directions), Q3 chirale au seuil scelle 1e-09 et fenetre 1e-03 ; vectoriel = ng > 0 et min(n+,n-) > 0 aux DEUX seuils ; dateur d'orbite et T0-aniso consigns comme datum"
+ },
+ "property": "full face-line census of the g=1/5 Wilson family at the implemented clock: gapless points shifted 7.06e-04 per coordinate from the certified M, three qualities re-tested at the true gapless points, V459 anchors replayed, paper untouched"
+}

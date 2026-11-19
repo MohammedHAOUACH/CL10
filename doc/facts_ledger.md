@@ -4667,5 +4667,67 @@ v459_o10_noeuds_qualites_census_smoke.json + trois logs de smoke
 (deux pieces rouges des gardes corrigees par ADDENDA V459-0 (1)(2)
 (4), une verte) + log officiel (hors depot, convention *.log).
 
-Le corpus est a 368 experiences (362 publication), 362 PASS
+**V460, quarante-cinquieme compagnon (booking 2026-11-19, ordre
+auteur « trouve une solution a la question qui reste et aux fronts
+nommes » ; ADDENDA V460-0 consomme)** — O10-NOEUDS-DEPLACES-
+VECTORIELS (verdict booke porte par la donnee ; papier NON touche) :
+recensement COMPLET des douze lignes de face de la machine
+implementee g = 1/5 (fork V459, moteur V192 verbatim), plus
+d'embrasure : chaque ligne parametree q(x) = (sx·x, sy·x, 0.) et ses
+images signees/permutees, x ∈ [0 ; π/2+0,03], pas 2e-4 (8005
+points/ligne, 96 060 evaluations de gap), raffine dore (tol 1e-13,
+60 iterations) sur TOUT minimum strict ; officiel 1019 s CPU SEUL
+(scope v460offsys 1500 Mo swap 0 ; GPU 0/1 NON touches ; vitesse
+mesuree 10-14 ms/gap — ADDENDA V460-0 (1)).
+CENSUS mesure (jamais porte tel quel) : 48 points gapless —
+4 PAR LIGNE a x ≈ 0,6026458, 0,8570882, 1,0884537, 1,5715020 (gaps
+1,4..5,5e-15) — et ZERO trou : les trois « creux » de la sonde de
+preparation V459 (5e-07..1,3e-06 a 2e-5 de grille) se RAFFINENT en
+zeros a 1,4..4,5e-15 ; l'attendu consigne « 12 zeros ; 36 trous »
+etait celui de la sonde, jamais porte (booking) ; ZERO_G = 1e-12
+n'est pas deplace (separation de 6 ordres) — le compte est une
+donnee. Le set sans gap de la machine a 1/5 n'est donc pas
+l'unique decale de V459 : chaque diagonale de face porte QUATRE
+zeros.
+Gardes T0 toutes vertes : T0-w2/T0-w2-suite (miroir 16/16, iw des
+deux cotes de la bibliotheque a 0,0e+00) ; T0-moteur (max dev
+1,9e-15 vs SC.bloch aux douze M ; miroir module complet 3,1e-15) ;
+T0-12noeuds-compte 12 ; T0-orbite gaps egaux a 2,1e-15, gap M
+2,002895e-04 ; T0-fabrication (seul artefact LU : l'ancre V459 ;
+liste INTERDITS V458 verbatim jamais ouverte) ; T0-anchor-V459 : les
+douze q_local_min de l'artefact V459 recalculés a <= 5,5e-15 et
+confondus avec les zeros trouves sur leur ligne a max-coord
+3,97e-14 (garde 1e-05) — le decale 7,06e-04 est RE-CERTIFIE par le
+recensement complet, plus par une minimisation d'embrasure.
+T0-aniso aux points decales (DATUM porte par la phrase du booking) :
+A = 3,0000 aux 48 points a 100 directions — HORS bande [0,7 ; 0,8]
+sans que cela porte MACHINERY-BROKEN : le papier mesure aux M (V459
+a rejoue la bande au chiffre), pas aux deplaces.
+QUALITES AUX 48 POINTS gapless : Q1 legere FAUSSE partout (clause
+isolation : le gap s'annule AUSSI le long de la ligne, increments
+negatifs a 1e-02 — un point sans gap sur une ligne sans gap n'est
+pas isole) ; Q2 dispersive FAUSSE partout (vitesses principales
+(0 ; 0,0004 ; 0,085) aux zeros internes, (0,0003 ; 0,0008 ; 0,2007)
+aux decales — hors bande [0,05 ; 0,5], mais 100/100 directions
+lineaires) ; Q3 : au seuil scelle 1e-09 ng = 2 avec n+ = n- = 1 et
+dev <= 3,3e-16, MEME split dans la fenetre 1e-03 → VECTORIEL aux
+DEUX seuils 48/48, chiral 0/48 ; signe V63 = +1 partout (datum).
+Dateur d'orbite des douze decales : gaps egaux a 2,3e-15 <=
+ORBIT_G = 1e-12 (datum). Chance consignee AVANT : E_false <=
+12 x 2 x 256 x (1e-09/pi) = 1,96e-06 — un point chiral ne peut pas
+etre un coup de de.
+VERDICT : O10-NOEUDS-DEPLACES-VECTORIELS — la chiralite du residu
+O10 est certifiee absente aux points de mesure (les douze M — V459)
+ET aux vrais points gapless de la machine (les 48 deplaces/
+internes) : O10 close par DONNEES, papier NON touche, aucun dossier
+a re-ouvrir (aucun point chiral au seuil scelle ni dans la
+fenetre).
+Genealogie : V192 (moteur) → V102/V142 (table, contact O10) → V459
+(embrasures + ancre + census aux M) → V460 (lignes completes +
+qualites aux decales). Pieces de dossier :
+results/v460_noeuds_deplaces_census_lignes.json (officiel) +
+v460_noeuds_deplaces_census_lignes_smoke.json + log officiel et log
+de smoke (hors depot, convention *.log).
+
+Le corpus est a 369 experiences (363 publication), 363 PASS
 + 6 rouges.
