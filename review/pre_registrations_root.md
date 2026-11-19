@@ -9748,13 +9748,19 @@ portee).
 materialisable, et ce n'est pas un bug : DONNEE mesuree au smoke —
 l'embrasure +-0,03 de diagonale de face autour de CHACUN des douze M
 contient exactement UN minimum local isole (12/12), mais ce minimum
-s'ecarte du M certifie jusqu'a 7,06e-04 (raffinement doré, tol
-1e-13). Les douze M ne sont pas des minima du gap : le gap DIMINUE
+s'ecarte du M certifie de 7,06e-04 PAR COORDONNEE sur les deux
+composantes non nulles, soit 9,98e-04 de distance euclidienne
+(convention max-sur-coordonnees portee par le champ offset_from_M ;
+raffinement doré, tol 1e-13). Les douze M ne sont pas des minima du
+gap : le gap DIMINUE
 le long de l'axe plat (-5,07e-06 a 1e-02, coherent avec la vitesse
 d'axe plat nulle du papier : (0 ; 0,14189 ; 0,14189)), et chaque
 ligne de face presente des creux plus profonds HORS embrasure
-(minimum global de la ligne a t ~ 0,603, gap 5e-07 — consigné comme
-datum, jamais porte). La garde est donc : exactement un minimum
+(sonde exploratoire de preparation : t ~ 0,603 le long de la ligne
+de face, gap ~5e-07 — REDRESSEMENT consomme au pli : mesure de
+sonde HORS artefact, le json officiel ne scanne que l'embrasure
++-0,03 ; portee comme remarque de filet, pas comme datum consigne).
+La garde est donc : exactement un minimum
 local par embrasure + max |q_min - q_M| <= 1e-02, avec coordonnees,
 gaps et ecarts consignés. Les douze M de cl10.supercell.M_POINTS
 restent les POINTS DE MESURE (V102 y consigne ses vitesses et son

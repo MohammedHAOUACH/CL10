@@ -4646,9 +4646,14 @@ O10 est precise PAR DONNEES, le papier n'est pas amende et le
 contact reste ce qu'il est.
 DONNEES consignees (jamais portees) : (i) les douze M certifies ne
 sont PAS les points gapless — en sortant de M le long de la
-diagonale de face, le gap tombe a 3,9e-15 (zero machine) a
-7,06e-04 du M, pour remonter a 2,003e-04 AU M (embrasure ±0,03 :
-exactement UN minimum local isole par embrasure, 12/12) ; (ii) le
+diagonale de face, le gap tombe a 2,2..5,5e-15 (zero machine) a un
+point decale de 7,06e-04 SUR CHACUNE des deux coordonnees non
+nulles, vers l'exterieur, soit 9,98e-04 de distance euclidienne
+(REDRESSEMENT du pli : la valeur 7,06e-04 consignee d'abord est la
+convention max-sur-coordonnees du champ offset_from_M du script, la
+garde est jouee sur cette convention, <= 1e-02) ; le gap remonte a
+2,003e-04 AU M, et l'embrasure ±0,03 contient exactement UN minimum
+local isole (12/12) ; (ii) le
 long de l'axe plat le gap DECROIT (-5,07e-06 a 1e-02), coherent
 avec la vitesse nulle de l'axe plat du papier (0 ; 0,14189 ;
 0,14189) ; (iii) a 16 directions le fit du tenseur de Fermi est mal
