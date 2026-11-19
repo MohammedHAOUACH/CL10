@@ -9785,3 +9785,396 @@ prealable a l'officiel (100 directions, trois M) : v_principales
 (0,200000 ; 0,200430 ; 0,283516) a M0 — EGALE au repli V102 plie
 (v102 per_node[0] : 0,2 / 0,20043 / 0,283516, A 0,754538), A =
 0,7545 a M0, 0,7530 a M5, 0,7492 a M11 — dans la bande booquee.
+
+## BOOKING V460_noeuds_deplaces_census_lignes (2026-11-19, ordre auteur
+« trouve une solution a la question qui reste et aux fronts nommes » ;
+45e compagnon, 369e experience, dynamics_spectrum, tier 1, CPU SEUL ;
+contrainte auteur <= 1 h, cout officiel attendu ~220 s ; GPU 0/1 NON
+touches)
+
+QUESTION BOOKEE (la question qui reste apres V459) : le pli V459 a
+consigne une DONNEE inexploitee — les douze M certifies
+(cl10.supercell.M_POINTS) ne sont PAS les points gapless de la machine
+implementee g = 1/5 : le long de chaque diagonale de face, le gap
+s'annule (2,2..5,5e-15) en un point decale de 7,0568e-04 sur chacune
+des deux composantes non nulles (9,98e-04 de distance euclidienne).
+La chiralite n'a JAMAIS ete testee en ces points. C'est LA question
+qui reste pour O10.
+
+OBJET / HABITAT : fork de V459 (moteur V192 recopie verbatim,
+CL10_BACKEND=numpy, CL10_ANGLE=0,2, BLAS 1 fil). Recensement des 12
+lignes de face, plus d'embrasure locale. Pour chaque noeud MPTS[i]
+(i = 0..11) : direction dvec = _line_dirs(MPTS[i]), ligne parametree
+par le scalaire commun x des deux composantes non nulles, signees
+comme le noeud : q(x) = (sx*x, sy*x, 0.) etc. Grille :
+x ∈ [0 ; pi/2 + BRACKET] avec BRACKET = 0,03 (valeur V459) et pas
+LINE_STEP = 2e-4 (~7 855 points/ligne, ~94 260 evaluations de gap ;
+mesure d'ancre : 2 ms par gap, 90 points en 0,2 s). Raffinement
+golden_refine (recopie du raffine de localize V459, tol 1e-13,
+60 iterations max) sur TOUT minimum local de la grille. Classement de
+chaque minimum raffine : gap <= ZERO_G = 1e-12 → gapless (les noeuds
+decales mesurent 2,2..5,5e-15 au pli V459, les creux de la ligne
+mesurent 1,3e-06 a 2e-5 de resolution — separation de 6 ordres, le
+seuil ne choisit rien d'ambigu) ; sinon trou consigne (valeur +
+abscisse). ATTENDU consigne (mesures de la sonde de preparation,
+jamais portees) : ~3 trous par ligne aux abscisses x ≈ 0,6037
+(gap >= 1,267e-04), x ≈ 0,85708 (gap ≈ 1,374e-06), x ≈ 1,08846
+(gap ≈ 1,305e-06).
+
+SUR CHAQUE POINT gapless : (a) q1_light (les deux clauses mesurees,
+seuils V459 : Q1_PHASE_G = 1e-09 au point, Q1_AROUND_G = 1e-03 aux
+six demi-axes a 1e-02) ; (b) fermi_tensor(q, DIRS) avec N_DIRS = 100
+(100 directions Fibonacci de V102) → Q2 ; (c) chiral_split(q, NG_G)
+avec NG_G = 1e-09 ET chiral_split(q, NG_WINDOW) avec
+NG_WINDOW = 1e-03 → Q3 ; (d) signe V63 (recopie V459) ; (e) dateur
+d'orbite : les 12 gaps des points decales egaux a ORBIT_G = 1e-12
+(datum consigne).
+
+T0 obligatoires : les cinq T0 du fork (T0-w2, T0-w2-suite, T0-moteur
+vs SC.bloch aux douze M avec ENGINE_G = 1e-14, T0-12noeuds-compte,
+T0-orbite aux M) + T0-anchor-V459 : lire
+../V459_o10_noeuds_qualites_census/results/v459_o10_noeuds_qualites_census.json,
+recharger les douze q_local_min de data.nodes_localisation.rows,
+exiger gap(q_local_min) <= 1e-12 pour les douze ET
+|q_local_min - q_zero| <= 1e-05 pour le zero le plus proche trouve
+sur la ligne. Artefacts LUS : V459 (ancre) et cl10 uniquement ;
+artefacts INTERDITS (liste V458 verbatim) : V308/V325/V411/V414/
+V420/V436/V437/V450/V452/V453/V455 — garde T0-fabrication.
+
+SMOKE : V460_DEV_SMOKE=1 → LINE_STEP = 2e-3, une seule ligne (noeud
+0), N_DIRS = 16, bande d'anisotropie elargie [0,6 ; 1,0] comme au
+smoke V459 (le fit a 16 directions est mal conditionne, datum
+consigne) ; le smoke ne porte AUCUN verdict.
+
+VERDICTS RESERVES (chaines exactes) :
+- O10-NOEUDS-DEPLACES-VECTORIELS : tout point gapless a ng > 0 et
+  min(n_plus, n_minus) > 0 (aux deux seuils 1e-09 et 1e-03) → la
+  chiralite du residu O10 est certifiee absente aux points de mesure
+  ET aux vrais points gapless ; O10 close par donnees ; papier NON
+  touche.
+- O10-NOEUD-CHIRAL-DEPLACE : au moins un point gapless avec ng > 0
+  et min(n_plus, n_minus) = 0 au seuil scelle 1e-09 → dossier nouveau
+  OUVERT ; le papier n'est pas amende sans un tribunal re-booke
+  (discipline V441 : le tribunal doit etre booke avant toute mesure
+  ou claim supplementaire).
+- MACHINERY-BROKEN : toute garde T0 rouge, ou douze M sans douze
+  zeros ancres (T0-anchor-V459), ou compte de noeuds != 12, ou
+  ng/dev incoherent (chiral_split["dev"] > 1e-8).
+Statut du rejeu papier : T0-aniso aux points decales (bande
+[0,7 ; 0,8] a 100 directions) est JOUE et consigne ; s'il tombe hors
+bande, ce n'est PAS un MACHINERY-BROKEN : la garde est datum (le
+papier mesure aux M, pas aux deplaces) — la presente phrase du
+booking le dit explicitement.
+
+CHANCE CONSIGNEE AVANT : la chiralite est une propriete discrete
+(entiers ng, n_plus, n_minus d'un operateur certifie) ; le seul
+passage de seuil est |phase| <= 1e-09 sur les 256 etats du module
+complet. Formule : E_false <= 12 x 2 x 256 x (1e-09 / pi) ≈ 2e-06
+(uniformite des phases, pattern V436/V437) — un point chiral ne peut
+pas etre un coup de de.
+
+HYGIENE : scope transitoire v460offsys (MemoryMax 1500M,
+MemorySwapMax 0), nice -n 19 APRES le -- (lecon consignee au ledger
+V458 : -p Nice=19 n'est pas une propriete de scope), /bin/python3
+(numpy seul, aucun mpmath requis), log /tmp/v460_officiel.log
+hors-depot puis deplace dans results/ ; sudo chown yo:yo du json
+ecrit par le scope. ATTENTE de verification officielle :
+« 12 lignes ; zeros 12 ; trous 36 » — si le compte est autre, c'est
+une donnee, pas une erreur, SAUF si une ligne n'a aucun zero : alors
+la garde T0-anchor tombe (MACHINERY-BROKEN, les deux abscisses
+candidates consignees ; NE PAS deplacer ZERO_G pour faire passer).
+
+## BOOKING V461_superstructure_mitm_height5_pool62 (2026-11-19, ordre
+auteur « trouve une solution a la question qui reste et aux fronts
+nommes » ; 46e compagnon, 370e experience, root_rebuild, tier 1,
+CPU SEUL — GPU 0/1 NON touches (strata occupe GPU 1), cupy jamais
+importe ; budget total < 30 min attendu, contrainte auteur <= 1 h ;
+interprete : le venv du dossier .venv/bin/python, SEUL interprete
+local a porter mpmath 1.3.0 — /bin/python3 n'a que numpy)
+
+QUESTION BOOKEE (O8, le certificat qui manque) : la reserve 62^5 a ete
+epuisee PAR DECISION auteur (commit e22d11e4, ledger CLOTURE-O8), sans
+certificat d'exhaustivite. V461 = certificat meet-in-the-middle EXACT
+de la classe enumeree complete, CPU seul, SANS enumeration complete.
+
+CLASSE ENUMEREE (IDENTIQUE a V455) : 62^5 x 14 x 4^4 =
+3 283 420 069 888 expressions — 5 feuilles puisees dans le pool 62,
+14 arbres binaires complets ordonnes (Catalan C_4), operateurs
+{+ - * /} sur les 4 noeuds.
+
+REPRISES VERBATIM de V455 (ne rien reinventer) : arithmetique exacte
+dans Q(sqrt5) (SQ5, Z, ONE, padd/psub/pneg/pmul/pdiv/pstr — V455
+l. 310-347) ; constitution du pool 62 et du noyau 32 (bloc « booked
+pools » V455 l. 576-655 + gardes T0-pool 62 noms et T0-core 32 noms) ;
+formes gen_shapes(n) (l. 789) et preorder_code (l. 800) ; tier exact
+exact_tree5 (l. 899) ; cibles : les CINQ cibles OPEN lues des artefacts
+(bloc « targets READ from artifacts » V455 l. 663-695 —
+observed_coefficient, target_insertion, sum_factor_2.31_exact =
+obs/leaf**10 en mpmath-50, mu_req, clock_twin = 0.1999980 ; artefacts
+V308/V414/V325/V209/V420) ; tolerance de hit HIT_TOL = 1e-09 en
+valeur absolue (regle V450/V455) ; gardes T0 : T0-i/T0-ii/T0-iii
+(feuilles exactes V417 lues de leur artefact, projecteur Pi^2 = Pi,
+tr Pi = (3,0), 12 poids de face exactement (1/4, 0)),
+T0-replay-distinct (enumeration hote V420 rejouee, compte distinct
+exactement 20 805), T0-replay-best (les 5 meilleurs ratages height<=3
+de V420 : nom + string + 4 chiffres identiques a l'artefact),
+T0-composantes-pool, T0-fabrication (liste des artefacts LUS consignee
+: V308/V414/V325/V209/V420/V450/V417 — cibles et inclusions licites,
+RIEN D'AUTRE) ; formule de chance : bloc E_false de V450 (densite sur
+valeurs DISTINCTES : densv_t = D_t / (2 x 1e-05), contrib_t =
+densv_t x 2 x tol_t, tol_t = max(1e-9, 1e-9 x |t|), CAP consigne
+500 000 par cible — pattern V455), repris avec le nouveau N_testees
+(decomposition MITM ci-dessous) ; garde (E_false <= 0,1) ou pas de
+hit — l'absence de hit est un certificat exhaustif, elle ne depend
+pas de E_false (ADDENDA V450-1 consigne).
+
+ALGORITHME (decisions prises, aucune laisse ouverte) :
+1. Ensembles de sous-expressions, memes operateurs exacts :
+   L2 = toutes les expressions a 2 feuilles (1 forme x 4 operateurs
+   x 62^2 = 15 376 elements) ; L3[s] pour s dans les 2 formes de
+   3 feuilles : 4^2 operateurs x 62^3 = 3 813 248 elements chacune
+   (total 7 626 496). Stockage par element : code int64 empaquette
+   (3 indices de feuille sur 6 bits chacun, 4 chiffres d'operateurs
+   sur 2 bits chacun — MEME semantique de chiffres de base 4 que
+   V450/V455), val float64 (embedding float(a) + float(b)*sqrt(5) de
+   pstr), err float64 = borne conservatrice
+   4*eps*max(|a|, |b*sqrt5|) + eps*|val|. Memoire : 7 626 496 x
+   (8+8+8) = 183 Mo plus les tableaux tries (argsort) — sous le
+   plafond 1 500 Mo ; si RSS depasse 1 200 Mo, construire et vider
+   forme par forme (2 formes : le pic reste < 300 Mo) ; rss consigne
+   par etape (recopie du rss() V455). Elements dits MAL CONDITIONNES
+   si err > 1e-12 x max(1,|val|) : embedding remplace par mpmath
+   mp.dps = 40 puis reconverti en (val, err) ; compteurs n_ill_L2,
+   n_ill_L3 consignes ; AUCUN element n'est jete.
+2. Requete par forme a 5 feuilles, decomposition a la racine :
+   repartitions (2,3) et (3,2) (4 des 14 formes) : pour chacun des 4
+   operateurs racine et pour tout x de L2 (vecteur entier numpy),
+   resoudre y de x op y = t ou y op x = t (t = la cible, en float64
+   avec sa propre borne) puis recherche d'intervalle np.searchsorted
+   dans le tableau trie de la forme L3[s] correspondante, demi-
+   largeur HIT_TOL + err_x + err_y + err_t (err_y majoree par la
+   borne de l'enveloppe de l'intervalle, le tier exact tranche) ;
+   repartitions (1,4) et (4,1) (10 des 14 formes) : recursif — pour
+   chaque feuille a (62) et chaque operateur racine (4), cible
+   residuelle t' ; sous-arbre a 4 feuilles : repartition (2,2) →
+   requete L2 contre L2 ; repartitions (1,3) et (3,1) → pour chaque
+   feuille b et chaque operateur, requete dans L3[s]. Les cinq cibles
+   OPEN sont traitees dans la meme boucle (le cout est dans les
+   ensembles, pas dans les requetes). Le comptage des captures au
+   filet 1e-05 (densite E_false) est CONSIGNE par intervalle arith-
+   metiquement, sans verification additionnelle.
+3. Tier exact sur TOUT coup d'intervalle (fenetre HIT_TOL) :
+   reconstituer la paire exacte de la sous-expression via son code
+   (pmul/padd/… sur les Fractions du pool), composer avec x exact,
+   evaluer a + b*sqrt(5) en mpmath a dps = chiffres(max|a|,|b|) + 40,
+   plafond 20 000 dps (compteur n_dps_capped consigne), decider
+   |valeur - cible| <= 1e-09. Le certificat rendu est donc SANS
+   CLASSE AVEUGLE : tout candidat d'intervalle est verifie exactement
+   et n_verified est consigne. Garde d'explosion :
+   VERIFY_CAP = 20 000 000 coups verifies ; au-dela, statut
+   MACHINERY-BROKEN avec le compte consigne (un depassement signale
+   un bug de bornes, pas un resultat ; jamais d'echantillonnage).
+4. Garde de couverture (la cle du certificat) : compter
+   symboliquement, en entiers exacts, le nombre de couples testes
+   par la decomposition, defini par recursion sur les formes
+   (count(leaf) = 62, count(node) = 4 x count(left) x count(right))
+   et la contrepartie MITM (|L2| = 15 376, |L3[s]| = 3 813 248,
+   produits par feuille/operateur des cas (1,4)) ; la garde ecrit
+   « SCAN-couverture-MITM : le compte de la decomposition par
+   recusion == 62^5 x 14 x 4^4 = 3 283 420 069 888 (le compte booke
+   de V455, calcule jamais enonce) ». ANCRAGE du compte V455 (adapt
+   consignee ici) : l'artefact json de V455 n'a jamais ete commit
+   (run interrompus ; seuls les logs sont sur disque hors-depot) ;
+   l'ancrage est DONC le present littéral booke 3 283 420 069 888,
+   egal au compte enonce par le pli V455 (README + ledger) ; si le
+   fichier results/v455_officiel.log est present sur disque, son
+   compte est relu comme datum supplementaire, jamais comme garde.
+5. Inclusion bookee (attendu relu, pattern V455) : le meilleur
+   ratage height-4 pool 62 de V450 (best_exact_height4 de son
+   artefact) est recharge par cible ; la garde exige
+   meilleur_rattage_height5_MITM <= attendu_V450 par cible (les
+   formes degenerees x*x/x, x+x-x peuplent exactement height-5 : un
+   echec = bug de tier). Contre-epreuve de non-vacuite : les cinq
+   meilleurs ratages height-4 de V450 reproduits a hauteur 5 — cette
+   garde prouve que la requete MITM atteint bien les expressions de
+   la classe.
+
+VERDICTS RESERVES (chaines exactes) :
+- HAUTEUR-5-POOL62-VIDEE-MITM : zero hit a 1e-09 sur les cinq
+  cibles, n_verified consigne, classe aveugle nulle → le certificat
+  d'exhaustivite hauteur-5 pool 62 que la cloture ne pouvait pas
+  produire ; O8 reste nommement ouvert mais l'habitat est ferme par
+  certificat (fermeture de la reserve 62^5 par donnee, non par
+  decision).
+- HAUTEUR-5-POOL62-HIT-MITM : >= 1 hit et E_false <= 0,1 ;
+  l'expression exacte (forme + operateurs + noms du pool) est
+  consignee in-script ; E_false rendu par la formule reprise de
+  V450 ; O8 POTENTIELLEMENT RESOLU — aucune modification du papier,
+  aucun claim : le tribunal (pattern V441/V453) doit etre re-booke
+  avant.
+- HAUTEUR-5-POOL62-HIT-NAPPE : >= 1 hit et E_false > 0,1 (chaines
+  NAPPE/ISOLE de V455 recopiees — ici le nom reserve pour le cas
+  isole est HIT-MITM, NAPPE reste mot pour mot).
+- MACHINERY-BROKEN : toute garde T0 rouge, identite de couverture
+  fausse, depassement de VERIFY_CAP, ou inclusion bookee violee.
+
+SMOKE : V461_DEV_SMOKE=1 → pool restreint aux 32 noms du noyau
+(core_names), hauteur 5 conservee (les ensembles tombent a
+4 x 32^2 = 4 096 et 2 x 16 x 32^3 = 1 048 576) ; toutes les gardes
+jouees sauf T0-core qui devient la garde de restriction ; le smoke
+ne porte aucun verdict ; attendu : T0-replay-distinct == 20 805 et
+les cinq meilleurs ratages V420 reproduits au chiffre pres.
+
+HYGIENE : scope transitoire v461offsys (MemoryMax 1800M,
+MemorySwapMax 0), nice -n 19 apres le --, .venv/bin/python (mpmath),
+cupy NON importe (garde T0-backend, pattern V445), log hors-depot
+puis results/ ; sudo chown yo:yo du json du scope.
+
+## BOOKING V462_ladder_g2_admissible_scan (2026-11-19, ordre auteur
+« trouve une solution a la question qui reste et aux fronts nommes » ;
+47e compagnon, 371e experience, root_rebuild, tier 1, CPU/mpmath seul,
+GPU immotive ; budget : balayage <= 30 min garde WALL_G = 30 x 60 +
+raffinement <= 24 min, total <= 47 min < 1 h auteur)
+
+ETAT REEL DU FRONT (base du booking) : la batterie gelee V440 a DEJA
+une soumission (presentation.json + submission_provenance.md ;
+artefact results/v440_author_presentation_battery.json) : presentation
+« transposition-planaire de la structure certifiee six-etages »,
+72 lettres de rotation dim 8, horloge pi*1/36 ; G1 PASSE avec
+certificat exact dans Z[zeta_72] (k = 1, signe -1, dev 2,5e-57) ;
+G2 MANQUE : def10_bare(pi*1/36) = 49,894170411716914 contre
+REQ_DEF = (COEF/3)^0.1 = 0,9638787569864106, et deficit_full
+(premier franchissement rung-208) = 3,7745e-04. La porte de la
+machine implanteee (horloge 0,2) est l'autre ancre : def10(0,2) =
+0,9644132015482024 (= V411_J["deficit_rung10_bare_mp"], rejouee a
+0,0 dans la batterie), soit read10 = 3*def10^10 = 2,088106865906787,
+rate COEF = 2,076564111173832 a 5,559e-03 relatif — la « lecture
+heritee du cinquieme », explicitement NON-portee par la regle V394
+(ii). La question n'est donc PAS « evaluer G2 pour la chaine-jauge »
+(aucun candidat : V458 a montre 45/45 restrictions nulles sur le
+noyau de chaine, lambda_max(HT_a^2) <= 3,12e-16, 0 passeur dans les
+91 125 triplets) mais : existe-t-il une horloge ADMISE par la
+grammaire de la batterie dont la lecture rung-10 tombe dans la porte
+G2b, et est-elle structurelle ou inversement reglee ?
+
+MACHINERIE : recopie VERBATIM avec reference de lignes de
+mp_ladder_shift (V440:849-912) et du chargement de V209
+(importlib.util.spec_from_file_location sur
+archive/experiments/scales_loopfactor/V209_root_clock_degeneracy/
+V209_root_clock_degeneracy.py, V440:127-132 ; V209.skeleton() →
+(N, BLOCKS, DENS, D, CART, PLANES209, TL), V440:200 ; V209.D_S = 32,
+V209.D_L = 45, V209.EIGS = (-32, -12, 4), V209.LOOP = 1/(16 pi) =
+0,019894367886486918). Constantes lues des artefacts, jamais
+recopiees en decimales : COEF = V411["coef"],
+REQ_DEF = (COEF/3.0)**0.1, DEF_CERT = V392["data"]
+["deficit_certified_leaf"]. Porte G2b : |read10 - COEF|/COEF <= 1e-4
+(equivalente a |def10 - REQ_DEF| <= REQ_DEF x 1e-5 = 9,639e-06) ;
+porte G2a : |dfull - REQ_DEF| <= 1e-9 sur le premier franchissement
+rung-208 (190..215, test 1e-9 < |F| <= LOOP). AUCUN evaluateur rapide
+en float64 : la sonde de preparation a mesure que
+G = prod_j (cos g I + sin g X_j) contracte a |G|max ~ 1,5e-29 a
+g = 0,2 et que X = Mx G ~ G^2 : toute normalisation libre casse le
+rapport F_n = cX_n/cG_n (qui echelle en alpha^n) et float64/float128
+perdent les chiffres. L'evaluation passe par mpmath dps = 56 (la
+batterie appelle mp_ladder_shift(..., 50), soit dps+6 = 56) ; cout
+MESURE 6,9 s par horloge en rung-10 (rung-208 ~ 20x) — la mesure est
+consignee ici avec le budget.
+
+BALAYAGE DE LA LECTURE : grille g dans [0,05 ; 3,05] (le domaine des
+horloges de cloture scannees : fenetres bookees V439 [0,05 ; 1,55] +
+V442 [1,55 ; 3,05], certifie par V443 et relaye par V445), pas
+SWEEP_STEP = 0,015 → 201 points ≈ 23 min (le pas 0,005 = 69 min est
+TROP : consigne ici), consignes par paires (g, def10). Pour chaque
+changement de signe de def10 - REQ_DEF : raffinement bisection
+jusqu'a 1e-12 (37 evaluations ≈ 4 min chacune), plafonne a
+MAX_ROOTS = 6 brackets raffines (les autres brackets consignes non
+raffines, avec compteur). Si le balayage depasse 30 min reels,
+l'experimentation s'arrete d'elle-meme (garde WALL_G = 30 x 60 dans
+le script, statut INTERROMPUE-SUR-BUDGET consigne avec les points
+deja joues ; relance = nouveau booking).
+
+DOMAINE ADMIS par la grammaire de la batterie : horloges
+g = pi*p/q en Fraction, 0 < p <= q <= 256, q <= 256 (la cle exacte de
+G1 : _rational_pi_ratio de V440:619, et le certificat exact
+W(g)^k = +-I, k <= 64), g ∈ [0,05 ; 3,05], exclusions par la cle
+round(g, 11) deja scannee — pool d'exclusion recharge EN LECTURE
+SEULE sur les artefacts V439/V440/V442/V443/V445 (construction
+verbatim V445:129-168 : census V439 + unnamed distincts V439 +
+importees V438 via V439 + horloge G1 de V440 + census/unnamed V442 +
+ancre 0,2 + ancre pi*4 + les cles g_key des rows scannees par V443
+et V445 ; cle round(g,11) exactement comme V445:129 et V445:326 :
+n_new / n_excluded / n_dup consignes). Test sans aucune evaluation
+de ladder : appartenance aux brackets
+|def10 - REQ_DEF| <= REQ_DEF x 1e-5 (evaluation dps 50 de pi*p/q
+comparee aux bornes mp des brackets — les Fractions portent p/q, pi
+est la transcendance, la comparaison est numerique a 50 chiffres,
+11 chiffres de cle : 39 chiffres de marge). Pour chaque admise dans
+un bracket : re-evaluation ladder complete rung-10 + rung-208
+(deux variantes bookees : bare et, seulement si declare,
+ladder_shift — AUCUNE declaration ici, la batterie n'est pas
+touchee) et verdicts G2a_ok / G2b_ok rendus avec les memes formules
+que la batterie (V440:919-994).
+
+OBSTRUCTION G1 consignee pour l'horloge implanteee :
+_rational_pi_ratio("0.2") → None ; la garde ecrit la clause
+Hermite-Lindemann consignee par V440 (certificat de fermeture a une
+horloge non-rationnelle-en-pi force e^{ig} algebrique) et
+l'etiquette PORTEE-G1-SANS-CLOTURE-ADMISE pour l'habitat « machine
+implanteee ». G3/G4 restent NOT-EVALUEES (aucun bloc band soumis) —
+une ligne, pas une experience. La batterie V440 n'est PAS touchee :
+ni V440_author_presentation_battery.py, ni freeze.json, ni
+presentation.json ; une soumission eventuelle (si PORTE-G2-
+ADMISSIBLE) est un ordre auteur separe, pas une etape de ce booking.
+
+VERDICTS RESERVES (chaines exactes) :
+- PORTE-G2-ADMISSIBLE : >= 1 horloge admise (pi-rationnelle,
+  q <= 256, non scannee) dans un bracket G2b, avec G2a_ok ou G2b_ok
+  rendu a l'evaluation ladder : la porte est atteignable par une
+  horloge NOMMEE ; aucune soumission n'est faite ici —
+  presentation.json est le canal de soumission de la batterie et sa
+  modification exige un ordre auteur explicite (le gel
+  freeze.json/sha256 de la batterie ne bouge pas, la batterie ne doit
+  pas etre touchee).
+- PORTE-G2-FERMEE-PAR-DONNEE : aucune horloge admise dans aucun
+  bracket ; la porte G2 est fermee par donnee sur TOUT le domaine de
+  grammaire admis (q <= 256) de l'intervalle consigne ; les brackets
+  (abscisses a 1e-12) sont consignes : la valeur d'horloge qui
+  ouvrirait la porte existe mais n'est pas admise — donc reglee par
+  inversion, non structurelle (amendement consigne ici : « la porte
+  1e-9 est triviale a atteindre pour n'importe quelle cible, ce qui
+  EST la preuve de non-valeur probante » — phrase reprise du pli
+  V444).
+- MACHINERY-BROKEN : ancre de rejouee perdue —
+  |def10(0,2) - 0,9644132015482024| <= 1e-12 (V411 leaf, rejouee par
+  la batterie a abs_diff = 0,0) et |def10(pi*1/36) -
+  49,894170411716914| <= 1e-9 (artefact V440, row def10 du G2 de la
+  soumission) ; ou compte de pool d'exclusion incoherent ; ou
+  MAX_ROOTS depasse sans consignation.
+CAS PARTIEL booke : si MAX_ROOTS = 6 est atteint, les brackets
+restants sont consignés non raffines et le verdict porte la mention
+« brackets plafonnes ».
+
+SMOKE : V462_DEV_SMOKE=1 → SWEEP_STEP = 0,15 (21 points, ~2,5 min),
+MAX_ROOTS = 2, domaine pi-rationnel restreint a q <= 32 ; gardes
+d'ancre jouees entierement ; attendu : les deux ancres (def10(0,2) a
+1e-12 de 0,9644132015482024 ; def10(pi*1/36) a 1e-9 de
+49,894170411716914) — sans elles la batterie a ete mal recopiee ;
+le premier bracket attendu est pres de g ≈ 0,1995 (la sonde a mesure
+def10(0,19) < REQ_DEF < def10(0,2) = 0,9644132015482024,
+REQ_DEF = 0,9638787569864106) — si aucun changement de signe
+n'apparait entre 0,19 et 0,21, la recopie de mp_ladder_shift est
+fautive.
+
+HYGIENE : scope transitoire v462offsys (MemoryMax 1200M,
+MemorySwapMax 0), script -q -e -c pour un log lu en direct (lecon du
+pli V459 : le log d'un scope redirige ne se relit pas pendant le
+run), nice -n 19 apres le --, .venv/bin/python (mpmath + scipy pour
+V209), tr -d '\r' sur le log avant le pliage ; sudo chown yo:yo du
+json du scope. Artefacts LUS (lecture seule) : V440 (G2 rows + G1
+clock), V443 (rows scannees), V445 (rows scannees), V439/V442
+(census + unnamed), V411 (COEF + leaf ancre), V392 (DEF_CERT), V209
+(machinerie + LOOP) ; RIEN D'AUTRE ; garde T0-fabrication.
+
+Numerotation annoncee : V460 = 45e compagnon, V461 = 46e, V462 = 47e.
+Le corpus est a 368 experiences avant cette serie ; V460 = 369e,
+V461 = 370e, V462 = 371e — corpus 371 experiences apres les trois.
