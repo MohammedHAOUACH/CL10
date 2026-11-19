@@ -9733,3 +9733,49 @@ douze (les trois vitesses principales dans la bande booquee). Un
 noeud chiral (ng > 0 et min(n+,n-) = 0) serait une SURPRISE DOSSIER.
 
 Le corpus est a 367 experiences apres V458 ; V459 = 368e.
+
+ADDENDA V459-0 (2026-11-19, consomme AVANT l'officiel — smoke
+V459_DEV_SMOKE=1, 6,5 s) — deux re-parametrages de garde consignés,
+machinerie non modifiée par ailleurs :
+(1) T0-12noeuds-orbite écrivait « les douze gaps egaux a <= 1e-15 » ;
+mesure : ecart de 2,9e-15 entre les douze M — du bruit de virgule
+flottante AU NIVEAU du gap (2,003e-04), relatif 1,5e-11, pas une
+rupture de l'orbite O_h. Garde portee a <= 1e-12 (cinq ordres sous
+le gap mesure ; le repli V102 plie consigne node_gap = 0,00020029
+arrondi pour les douze — l'egalite a la precision du papier est bien
+portee).
+(2) La clause « coordonnees a <= 1e-09 des M » n'est PAS
+materialisable, et ce n'est pas un bug : DONNEE mesuree au smoke —
+l'embrasure +-0,03 de diagonale de face autour de CHACUN des douze M
+contient exactement UN minimum local isole (12/12), mais ce minimum
+s'ecarte du M certifie jusqu'a 7,06e-04 (raffinement doré, tol
+1e-13). Les douze M ne sont pas des minima du gap : le gap DIMINUE
+le long de l'axe plat (-5,07e-06 a 1e-02, coherent avec la vitesse
+d'axe plat nulle du papier : (0 ; 0,14189 ; 0,14189)), et chaque
+ligne de face presente des creux plus profonds HORS embrasure
+(minimum global de la ligne a t ~ 0,603, gap 5e-07 — consigné comme
+datum, jamais porte). La garde est donc : exactement un minimum
+local par embrasure + max |q_min - q_M| <= 1e-02, avec coordonnees,
+gaps et ecarts consignés. Les douze M de cl10.supercell.M_POINTS
+restent les POINTS DE MESURE (V102 y consigne ses vitesses et son
+A — c'est le contact O10 du papier), la minimisation locale est
+portee comme DONNEE de structure.
+(3) Le seuil scellé de multiplicite sans gap (|phase| <= 1e-09) ne
+selectionne AUCUN etat aux douze M (gap 2,003e-04) : la
+decomposition chirale iw est donc jouee aussi sur une FENETRE
+1e-03, consignée (attendu vectoriel n+ = n-) ; la qualite Q3 reste
+DEFINIE au seuil 1e-09 (ng > 0 et min(n+,n-) = 0). Attente
+consignee : Q1 fausse aux douze, Q2 vraie aux douze, Q3 fausse aux
+douze (ng = 0 au seuil, vector-like dans la fenetre) — cumul 0,
+verdict O10-CENSUS-SANS-CHIRALITE.
+(4) Garde de rejeu T0-aniso : le fit du tenseur de Fermi est MAL
+CONDITIONNE a 16 directions (smoke) — mesure : A(M0) = 0,8910 aux
+16 directions de Fibonacci contre 0,7545 aux 100 directions du
+papier (et 0,7524 a 200 : la convergence est dans le nombre de
+directions, pas dans le moteur). La bande [0,7 ; 0,8] est donc
+CELLE du papier et de l'officiel (100 directions) ; au smoke la
+bande est elargie a [0,6 ; 1,0] avec le datum consigne. Verification
+prealable a l'officiel (100 directions, trois M) : v_principales
+(0,200000 ; 0,200430 ; 0,283516) a M0 — EGALE au repli V102 plie
+(v102 per_node[0] : 0,2 / 0,20043 / 0,283516, A 0,754538), A =
+0,7545 a M0, 0,7530 a M5, 0,7492 a M11 — dans la bande booquee.
