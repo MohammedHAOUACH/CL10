@@ -4511,5 +4511,34 @@ PAS certifiee — DEUXIEME coupure sur ordre de la meme reserve
 results/v455_officiel_reserve1.log (+ watch log marque ARRET-
 SUR-ORDRE-AUTEUR). Aucune relance bookee sans nouvel ordre.
 
+**CLOTURE-O8 (decision auteur 2026-11-19 — ordre « trois voies »)
+— PROCEDURE-O8-EPUISEE** : la reserve 62^5 x hauteur-5 du PLI DE
+CLOTURE O8 est epuisee PAR DECISION, PAS par echec, PAS par
+certificat. Couverture certifiee de la partie jouee : 3 formes sur
+14 (22 % ; ~7,04e+11 expressions sur 3 283 420 069 888 = 62^5 x 14
+formes x 4^4), ZERO hit 1e-09 consigne sur cette partie ; les
+gardes T0 etaient VERTES a la coupure (les 7 leaves exactes V417
+reproduites pair-by-pair, distincts V420 20 805, best-5 reproduits,
+compte booke enonce). Seconde tranche rejouee a protocole INTACT
+(V455-bis) : forme 0 completee + forme 1 a ~80 % en 3 h 58 de GPU,
+ZERO hit egalement — cout cumule 12 h 08 de GPU pour les deux
+tranches. L'exhaustivite 62^5 n'est PAS certifiee et ne le sera
+pas. Protocole et script conserves INTACTS
+(archive/experiments/root_rebuild/V455_superstructure_pool62_
+height5_scan/ ; piece de surveillance conservee du meme pli,
+archive/experiments/root_rebuild/V455_superstructure_pool62_
+height5_scan/results/v455_reserve_watch.sh) ; TOUTE relance =
+nouveau booking.
+O8 reste NON RESOLU et NOMMEMENT OUVERT : le facteur maitre
+2,29918173075941548 n'est inscrit dans Q(sqrt5) a 1e-09 par aucune
+expression certifiee jusqu'a hauteur 4 (pool 62, V450) et hauteur 5
+(pool 32, V452/V453 tribunal), les cinq valeurs du nuage hauteur-5
+pool 62 ne sont nommees nulle part (V454), fournisseurs de noms
+epuises ; la forme residuelle de V394 reste LA question ouverte
+maitresse du canal, sans canal de fourniture booke. Zero run pour
+cette cloture (la relance mesuree ~26 h contredit la contrainte
+d'auteur <= 1 h par experience ; une portion < 1 h ne certifie
+rien) — ADDENDA V455-6 au fichier de reservations.
+
 Le corpus est a 366 experiences (360 publication), 360 PASS
 + 6 rouges.
