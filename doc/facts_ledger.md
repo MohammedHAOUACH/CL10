@@ -4407,9 +4407,12 @@ habitat (3 980 nommes x relations testes) ; V455 hauteur-5 pool
 inscrit dans Q(sqrt5) a 1e-09 par AUCUNE expression certifiee
 jusqu'a hauteur 4 (pool 62) et hauteur 5 (pool 32) ; fournisseurs
 de noms epuises ; la reserve nommee restante (62^5 exhaustif,
-~26 h GPU) est la relance eventuelle, aucune nouvelle machine
-n'est bookee. O8 reste NON RESOLU, avec cette reserve et l'etat
-de la table ci-dessus inchanges. Le cadran V456 (moteur G3-G4)
+~26 h GPU) a ete TENTEE deux fois sur ordre auteur le 19/11 et
+COUPEE deux fois (V455 a 22 %, V455-bis a ~13 % — ADDENDA
+V455-3/V455-5), zero hit sur les parties couvertes, cout cumule
+12 h 08 de GPU ; aucune relance n'est bookee sans nouvel ordre.
+O8 reste NON RESOLU, avec cette reserve et l'etat de la table
+ci-dessus inchanges. Le cadran V456 (moteur G3-G4)
 ne se connecte pas a O8 : T0-fabrication consigne zero lecture
 de cible.
 
@@ -4488,5 +4491,25 @@ mesure reste l'U(q) bookee). Genealogie : V456 (le cadran
 varie) -> V457 (le moteur par liens n'existe pas dans cet
 habitat ; reste l'echelle totale, non bookee).
 
-Le corpus est a 365 experiences (360 publication), 360 PASS
-+ 5 rouges.
+**V455-bis, quarante-deuxieme compagnon (booking 2026-11-19,
+ordre auteur « fait les » — ADDENDA V455-4 ; coupe sur second
+ordre — ADDENDA V455-5)** — INTERROMPU SUR SECOND ORDRE AUTEUR :
+la reserve 62^5 du PLI DE CLOTURE O8 a ete relancee avec le
+protocole plie INTACT (3 283 420 069 888 expressions ; gardes
+T0 toutes vertes jusqu'a l'arret : compte distinct 20 805
+rejoue, best-5 V420 reproduits, compte total enonce) ; GPU 0
+substitue (strata de l'auteur sur GPU 1), unite v455reserve1sys,
+MemoryMax 2 500 Mo / swap 0 / nice 19 / BLAS 1 fil — RAM menagee
+sur ordre auteur (co-run strata ; hwm mesure 902 Mo, VRAM 4-7
+Go) ; arrete a 3 h 58 de GPU : forme 0 sur 14 COMPLETEE (7 854 s
+mesures par forme sous co-run) + forme 1 a ~80 % (~13 % du
+scan), ZERO hit 1e-09 consigne sur la partie courente (grep HIT
+sur le log officiel : 0). L'exhaustivite 62^5 n'est toujours
+PAS certifiee — DEUXIEME coupure sur ordre de la meme reserve
+(V455 22 % le matin, V455-bis 13 % l'apres-midi), cout cumule
+12 h 08 de GPU. Piece de dossier :
+results/v455_officiel_reserve1.log (+ watch log marque ARRET-
+SUR-ORDRE-AUTEUR). Aucune relance bookee sans nouvel ordre.
+
+Le corpus est a 366 experiences (360 publication), 360 PASS
++ 6 rouges.

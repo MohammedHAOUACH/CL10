@@ -9482,3 +9482,22 @@ V373), pas par l'action d'un seul lien :
 [L_b^(j), L_a^TOT] = f_{ab}^c L_c^(j) ≠ 0 ; l'objet « moteur
 par triple de liens » n'existe pas dans cet habitat — reste
 l'echelle totale si l'auteur la booke un jour.
+
+ADDENDA V455-5 (2026-11-19, INTERRUPTION SUR SECOND ORDRE AUTEUR)
+— « plus que 3h que sa tourne bcp de temp », formulaire consomme,
+option « couper » : V455-bis arrete a 16:23:59 (unite
+v455reserve1sys stoppee; l'unite ETANT --collect, pas de RC
+script — marque ARRET-SUR-ORDRE-AUTEUR au watch log, piece
+conservee). Partie courente : forme 0 sur 14 COMPLETEE (7 854 s,
+rythme mesure sous co-run strata — vs 6 650 s en run seul) +
+forme 1 a ~80 % (~13 % du scan ; ~3 h 58 de GPU 0). ZERO hit
+1e-09 sur la partie courente (grep HIT sur le log officiel : 0).
+Gardes T0 toutes vertes jusqu'a l'arret (compte distinct
+20 805, best-5 reproduits, compte total enonce). LA CONSO-
+MATION DE LA RESERVE 62^5 BOOKEE A L'ADDENDA V455-4 EST RAPPOR-
+TEE PAR L'ORDRE AUTEUR POSTERIEUR : l'exhaustivite 62^5 n'est
+toujours pas certifiee — DEUXIEME coupure sur ordre de la meme
+reserve (V455 22 % le 19/11 matin, V455-bis 13 % le 19/11
+apres-midi). Ce pli constate ; la reserve reste nommement
+ouverte et le cout mesure se cumule (8 h 10 + 3 h 58 de GPU).
+Aucune relance n'est bookee sans nouvel ordre.
