@@ -9292,3 +9292,20 @@ watcher corrige relance en service v456rerun2sys. Aucun cadre de
 protocole touche ; le retard est purement operationnel (heures
 de GPU perdues consignees ici). Le run prefixe CADRE-PLAT et sa
 piece restent au dossier (ADDENDA V456-2).
+
+ADDENDA V456-4 (2026-11-19, consume AVANT re-run 3) — seconde
+garde de temoin tombee AUSSI (re-run v456rerun2sys, 3 793,7 s,
+MACHINERY-BROKEN, 24 OK / 2 FAIL ; T0-cadre-borne re-parametreee
+desormais VERTE : dev_min 3,3e-14, incl_max +1,1e-4). Diagnostic
+definitif : CONVENTION DE CONJUGAISON de la re-evaluation.
+L'echafaudage est verifie par W-quartic-verif : direct(alpha) ==
+purity_at(Q, conj(alpha)). Or search_purity consigne des valeurs
+purity_at(Q, v) et exact_purity(v) calculait direct(v) — la garde
+mesurait done |P(v) - P(conj(v))| (1e-6..2e-2), pas l'etat
+consigne. Fix : exact_purity conjugue le vecteur avant la voie
+matricielle. LES TEMOINS ETAIENT INNOCENTS ; les deux runs
+prefixes restent au dossier (pieces v456_*_prefixe2_20261119.*).
+LA CARTE N'EST PAS PLATE physiquement (amplitude mesuree
+2,31e-02 >> 1e-06 booke) — le verdict CADRE-PLAT/MACHINERY-BROKEN
+des deux premieres tentatives etait un artefact de la garde, pas
+un resultat. Attente re-run 3 : CADRE-MAP, temoins a ~1e-16.

@@ -1535,9 +1535,17 @@ rss("carte-cp21")
 def exact_purity(alpha_sub, idx):
     """re-evaluation DIRECTE de la purete d'un melange consigne
     en coordonnees restreintes : rho = sum alpha conj(alpha) R1
-    (voie matricielle, independante de la quartique Q)."""
+    (voie matricielle, independante de la quartique Q).
+    ADDENDA V456-4 : par la convention verifiee par
+    W-quartic-verif (direct(alpha) == purity_at(Q, conj(alpha))),
+    le temoin consigne par search_purity (valeur = purity_at(Q,v))
+    doit etre re-evalue comme direct(conj(v)). Le run re-run
+    2026-11-19 (fix r.x deja en place) mesurait |P(v) - P(vbar)|
+    par cette inversion : les temoins etaient innocents, la garde
+    mesurait l'ecart conjugue."""
     a = np.zeros(n22, dtype=np.complex128)
     a[list(idx)] = alpha_sub
+    a = a.conj()
     rho = np.einsum("p,q,pqad->ad", a, a.conj(), R1, optimize=True)
     rho = (rho + rho.conj().T) / 2.0
     return float(np.real(np.trace(rho @ rho)))
