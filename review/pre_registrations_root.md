@@ -9501,3 +9501,235 @@ reserve (V455 22 % le 19/11 matin, V455-bis 13 % le 19/11
 apres-midi). Ce pli constate ; la reserve reste nommement
 ouverte et le cout mesure se cumule (8 h 10 + 3 h 58 de GPU).
 Aucune relance n'est bookee sans nouvel ordre.
+
+ADDENDA V455-6 (2026-11-19, arbitrage auteur des « trois voies » —
+consigne AVANT toute experience nouvelle) — trois consignations.
+(1) Le jalon de benchmark CPU-32-vs-GPU consigne a l'ADDENDA V455-4
+est RATOPPE par l'ordre auteur « ne fais pas de benchmark utilise le
+gpu » : AUCUNE machine CPU de debit n'est construite, jamais ; le
+chemin GPU est deja celui porte par V455-bis. La reserve nommee 62^5
+du PLI DE CLOTURE O8 est DESORMAIS CLOSEE PAR DECISION (pli
+CLOTURE-O8 au ledger) : ni epuisee par un run, ni certifiee, ni
+abandonnee en silence — l'exhaustivite 62^5 n'est pas certifiee et ne
+le sera pas. (2) RECTIFICATION DE CONSIGNE : la phrase « V455-bis
+n'a jamais ete lance » ne peut pas etre ecrite — V455-bis A ete
+lance (3 h 58 de GPU 0, forme 0 completee + forme 1 a ~80 %, gardes
+T0 vertes jusqu'a l'arret) puis COUPE sur second ordre auteur
+(ADDENDA V455-5 ; ledger, 42e compagnon). Ce qui est sans run, c'est
+la CLOTURE, pas la relance. (3) Protocole et script de la reserve
+conserves INTACTS (archive/experiments/root_rebuild/
+V455_superstructure_pool62_height5_scan/) ; toute relance = nouveau
+booking.
+
+## BOOKING V458_chaine_action_totale_census (2026-11-19, ordre auteur
+« trois voies » — Voie A ; 367e experience, suite 322, beyond_step,
+tier 1, CPU SEUL ; contrainte d'execution imposee par l'auteur :
+<= 1 h par experience, marge visee <= 15 min ; GPU 0/1 NON touches,
+la strata de l'auteur occupe GPU 1)
+
+QUESTION BOOKEE : une action de jauge — mono-lien OU totale —
+restreint-elle NON trivialement le noyau Hom de la chaine ? La
+famille d'objets « moteur G3-G4 = action de jauge sur le noyau »
+est-elle FERMEE ? V457 a certifie, garde tombee a 1,1926 (donnee
+consignee), que l'action MONO-LIENNE n'existe pas sur le span : les
+135 restrictions sont nulles a la precision machine (2,7e-16) alors
+que ||L_a^(j) u_p|| = 1,1926 — le mono-lien envoie hors du span.
+L'objet de l'equation d'entrelacement V373, lu et jamais mesure, est
+l'action TOTALE T_a = sum_j L_a^(j) : sa RESTRICTION au span n'a
+jamais ete jouee.
+
+OBJET : identique a V457 — base ON du noyau chain_ell2_links3 LUE de
+l'artefact npz plie V373 (22 vecteurs, metas == chain_hom_counts
+{0:2, 64:12, 96:8}, Gram rejouee <= 1e-12 ; le span est l'objet
+certifie par V456, ADDENDA V451-0) ; Ls = adjoint_link_operators(
+structure_constants(Ts)) importes de V79 verbatim ; materialisation
+« prod » sur les blocs (X_r,45,45,45) par la B-contraction, streaming
+en fenetre <= 96 unites-x (hygiene RAM). CHANGEMENT UNIQUE : la
+matrice testee est T_a = sum_j M_a^(j) (45 matrices 22x22 — l'action
+totale par generator) et sa partie hermitienne HT = (T + T^H)/2 (la
+partie anti-hermitienne est CONSIGNEE comme datum, jamais portee).
+
+MESURE M1 : eigvalsh(T_a) -> lambda_max CONSIGNE pour a = 0..44.
+
+CENSUS (l'experience) : 45^3 = 91 125 TRIPLETS de T — (a,b,c) avec
+a,b,c in {0..44}, MEME seuil 1e-08 et MEME boucle que V457 : Gamma =
+HT / sqrt(lambda_max(HT^2)) si lambda_max(HT^2) >= 1e-12 (sinon
+REJETE-NUL consigne par compte), test Clifford max|Gamma^2 - I| <=
+1e-08, max|Gamma - Gamma^H| <= 1e-08, anticommutateurs des trois
+paires <= 1e-08 ; compte consigne instances_testees == 91 125
+exactement. CHANCE consignee AVANT (formule au booking, inchangee de
+V457) : conditions reelles independantes par triple >= 1 518 ;
+attente uniforme (pattern V436/V437) E_false <= 91125 * (2e-8)^1518
+~ 0 — un triplet passant ne peut pas etre un coup de de.
+
+MESURE M2 (CONSIGNEE, JAMAIS GARDE) : la prediction de representation
+([J_a, L_b] = f_ab^c L_c) veut le span NON invariant par T_a
+aussi ; pour 5 generateurs tires (graine 4585) et chaque membre p
+(22) : ||T_a u_p|| materialise par APPLICATION TENSORIELLE DIRECTE
+de T_a a u_p (les trois liens — voie INDEPENDANTE de la
+B-contraction), et sa composante HORS noyau par le projecteur de Gram
+des 22 (residu = normsq - m^H G^{-1} m) ; plus, pour les 45 a, la
+somme mono-lienne sum_j ||L_a^(j) u_p||^2 (voie B, deja calculee).
+ECHELLE ATTENDUE CONSIGNEE AVANT : le spectre de deformation jl du
+noyau est CONSTANT par canal {-96 x 8, -64 x 12, 0 x 2} (ADDENDA
+V451-5, theoreme de l'entrelacement rejoue a 1e-13) et le Casimir
+adjoint sum_a L_a^2 = 64 I (datum de cablage) — les composantes
+attendues sont d'ordre 0,1..100, pas 1e-16.
+
+GARDES T0 (toutes rejouees) :
+- T0-compte : 22 vecteurs npz == compte chain_ell2_links3 du json
+  V373 == chain_kernel_dims ; metas {0:2, 64:12, 96:8} ==
+  chain_hom_counts ; formes de bloc X in {2,90,420} == pair_census.
+- T0-gram : Gram rejouee CPU par canal <= 1e-12.
+- T0-algebre : f antisymetrique, jacobi, max|L - L^H| sur les 45 Ls
+  (V457 verbatim) ET max|T^2 - I| sur les 45 T^A = i h_a h_b
+  (Clifford exacte — objet scelle, attendu 0,0).
+- T0-T0-reel : les 135 restrictions MONO-LIENNES H_a^(j) sont
+  RE-EVALUEES dans le script et max lambda_max(H^2) <= 1e-10 —
+  rejoue la mesure V457 (2,7e-16).
+- T0-somme : pour les 5 generateurs de l'echantillon (graine 4585),
+  T_a materialise par la voie directe (application tensorielle, dots
+  par paires de membres) contre sum_j Mfull[a,j] (voie B) : max dev
+  <= 1e-10, attendu 0,0.
+
+SELF-TEST OBLIGATOIRE AVANT LE CENSUS : le moteur de bande SU(2)
+synthetique de V440 rejoue VERBATIM (gap 0 au noeud declare, rho =
+sqrt2, v2 = 8 pi, anisotropie 0) — s'il n'est pas VERT,
+MACHINERY-BROKEN.
+
+VERDICTS BOOKEES (precedence) : MACHINERY-BROKEN (une garde T0 ou le
+self-test rouge — enterrement interdit) / CHAIN-PASSEUR (>= 1
+lambda_max(T) >= 1e-12 : presentation de bande au format gelé V440 —
+machinerie DEJA ecrite dans le fork V457 : U(q) = prod_j (cos q_j I +
+i sin q_j Gamma_j), huit termes de chemin, band_eval V440 verbatim,
+canal spin-2 par la regle gelee c2 = 96, G3 = |v2 - 1| <= 5e-4,
+G4 = gap < 1e-8 AND rho_comm > 0,5 AND anisotropie < 0,1, datum-audit
+V440 des six decimales) / CHAIN-JAUGE-FAMILLE-FERMEE (45/45
+lambda_max(T) < 1e-12 ET 0 passeur sur 91 125 : la restriction totale
+est nulle — somme de zeros — la famille « moteur G3-G4 = action de
+jauge » est FERMEE par donnee, papier NON touche).
+
+HYGIENE : scope systemd TRANSITOIRE v458off (MemoryMax 1500M, CPU
+seul — aucun GPU), log officiel /tmp/v458_officiel.log HORS DEPOT,
+BLAS 1 fil, nice 19, garde MemAvailable >= 1536 Mo au depart,
+fenetre de streaming <= 96 unites-x. SMOKE OBLIGATOIRE AVANT
+l'officiel : V458_DEV_SMOKE=1 = moteur de bande en grille 4x4 (pas
+1/4), census RESTREINT 2x2x2, UN SEUL canal de flux — le smoke ne
+porte AUCUN verdict ; pieces prefixees v458_* conservees.
+
+ATTENTE CONSIGNEE AVANT RUN : les T_a sont tous nuls AU SENS DE LA
+RESTRICTION (somme de trois zeros, ~1e-16) -> CHAIN-JAUGE-FAMILLE-
+FERMEE ; et M2 NON nulle — le span n'est pas invariant par l'action
+totale non plus (fait de representation, MESURE, pas invente : la
+donnee V457 1,1926 est celle du mono-lien, celle du total reste a
+etablir). Un T_a non nul au sens de la restriction serait une
+surprise de representation -> CHAIN-PASSEUR, machinerie de bande deja
+ecrite, aucun dev supplementaire.
+
+Le corpus est a 366 experiences ; V458 = 367e.
+
+## BOOKING V459_o10_noeuds_qualites_census (2026-11-19, ordre auteur
+« trois voies » — Voie C ; 368e experience, dynamics_spectrum, tier
+1, CPU SEUL ; contrainte auteur <= 1 h, marge visee <= 15 min ; GPU
+0/1 NON touches)
+
+QUESTION BOOKEE (residu NOMME O10, ledger:2812-2817 : « laquelle des
+parties sans gap est legere, dispersive et chirale — la cinematique
+du sous-ensemble sans gap n'est pas fixee par la construction ») :
+recensement des TROIS qualites aux DOUZE noeuds de la famille de
+Wilson g = 1/5 (papier final_publication.md:555-568 : douze noeuds,
+dispersion LINEAIRE en 1200/1200 directions, vitesses principales
+(0,200 ; 0,200 ; 0,284) par unite de moment de bloc, anisotropie
+0,748-0,758 au MEME niveau a chaque noeud de l'orbite O_h, A >= 0,997
+sur les 2726 points sans gap du filet et JAMAIS < 1e-06).
+
+OBJET : le moteur de la famille (a, b, theta) est la machinerie de
+V192 RECOPIEE VERBATIM — P6(q,a,b) (les six stages, angle a sur les
+trois intra-block, b sur les trois inter-block ;
+cl10.supercell.stage_matrix), internal_phases(theta) (le produit
+45-plans a la puissance ns, JAMAIS lu d'un generateur — lecon V192
+(iii)), step(a,b,theta,q) = kron(P6, U^ns) (le 128 du module
+physique). LE MEMBRE g = 1/5 est (a,b,theta) = (0,2 ; 0,2 ; 0,2) :
+l'horloge IMPLEMENTEE, parametres ancres aux plis V102/V191-V203 et
+RELEVES A L'IMPLEMENTATION (le pli V102 epingle CL10_ANGLE = 0,2 pour
+cette raison : « at the engine clock (pi/4) the node spectra are
+pinned to {0, pi} (Proposition 2) and the cone geometry measured
+there is not the one the paper quotes »). L'horloge fermee (pi/4,
+default_branch de la config) est CONSIGNEE comme contre-temoin, pas
+comme objet.
+
+LES DOUZE NOEUDS SONT RECALCULES IN-SCRIPT, PAS RECOPIES :
+minimisation locale du gap (cl10.altcell.gap_at) le long des SIX
+lignes diagonales de face (t,t,0) et de ses images signees/permutees
+— la geometrie sans gap CERTIFIEE a l'horloge fermee est « Gamma plus
+les six lignes diagonales de face » (V132, ledger:565-572) et a 1/5
+les minima ISODES de ces lignes sont les douze M. Garde T0-12noeuds :
+exactement 12 minima isoles, coordonnees consignees et a <= 1e-09 des
+douze M lus de cl10.supercell.M_POINTS (la liste certifiee « star 12,
+C2v ») ; le gap de chaque noeud est CONSIGNE (attendu 2,003e-04 —
+V102/V142), les minima ne sont PAS exige nuls.
+
+PAR NOEUD, LES TROIS QUALITES (table 12 x 3 consignee) :
+- Q1 LEGERE : |phase| <= 1e-09 AU noeud ET gap >= 1e-03 a 1e-02
+  autour (les six demi-axes signes) — un noeud leger est sans gap ET
+  isole.
+- Q2 DISPERSIVE : les trois vitesses principales du tenseur de Fermi
+  (estimateur V102 VERBATIM : 100 directions Fibonacci, EPS1 = 2e-4,
+  EPS2 = 1e-3, ajustement de v^2 sur les six composantes,
+  A = (ev_max - ev_min)/moyenne) toutes non nulles et dans
+  [0,05 ; 0,5] (papier : 0,200 ; 0,200 ; 0,284) ; exposant local
+  p = 1 par direction (pattern V102/V192 : log(w2/w1)/log(EPS2/EPS1),
+  100/100 lineaires attendues) ; signe du produit des pentes d'axes =
+  chiralite-de-noeud V63 (cl10.altcell.chirality_at:638) CONSIGNE par
+  noeud.
+- Q3 CHIRALE : decomposition du sous-espace SANS GAP selon iw = i.w,
+  w = g1 g2 ... g10 (cl10.cpt.pseudoscalar / cl10.clifford.generators :
+  w anti-hermitien, w^2 = -I, done (iw)^2 = +I, iw hermitien,
+  tr(iw) = 0, split total n+ = n- = 16 — le miroir spectral 16/16
+  consigne V52/V59). Le module interne physique est le Weyl 16 (un
+  seul secteur) : la question de chiralite n'a de sens que sur le
+  module COMPLETE a 32 — le pas devient kron(P6, U32^6) (8 x 32 =
+  256), MEME seuil 1e-09 pour la multiplicite ng ; chiral si ng > 0
+  ET min(n+, n-) = 0. Le rejeu du miroir est CONSIGNE : le module 256
+  porte 2x la multiplicite du module 128 a la meme position, phases
+  egales a <= 1e-12.
+
+GARDES T0 : T0-w2 — (iw)^2 = I a <= 1e-12, hermitecite <= 1e-12,
+tr(iw) = 0, split total n+ = n- = 16 ; T0-12noeuds — compte 12 et
+coordonnees <= 1e-09 des M lus ; T0-linearite — 12/12 noeuds avec les
+trois vitesses principales >= 1e-03 (rejoue le papier) ; T0-aniso —
+A par noeud dans [0,7 ; 0,8] (rejoue papier 0,748-0,758 ; le repli
+V102 consigne 0,747796 a 0,758405 par noeud).
+
+VERDICTS BOOKEES : O10-CENSUS-SANS-CHIRALITE (table 12 x (Q1,Q2,Q3)
+consignee ; AUCUN noeud cumulatif Q1^Q2^Q3 — papier NON touche, le
+residu O10 est precise PAR DONNEES) / O10-NOEUD-QUALIFIE (>= 1 noeud
+cumulatif -> DOSSIER nouveau ; le papier n'est PAS touche sans un
+re-booking de tribunal, consigne ici) / MACHINERY-BROKEN (garde T0
+rouge ; un compte de noeuds != 12 est MACHINERY-BROKEN consigne au
+pli — le papier n'est jamais touche).
+
+GRAINE : 4592 — pilote le tirage de controle des directions
+supplementaires ; les 1200 (12 noeuds x 100 Fibonacci) RESTENT
+deterministes et la graine ne touche PAS l'estimation booquee. Le
+moteur est FIXE : (a,b,theta) = (0,2 ; 0,2 ; 0,2) LU, jamais cherche
+— aucun dial.
+
+HYGIENE : scope transitoire v459off (MemoryMax 1500M, CPU seul), log
+/tmp/v459_officiel.log hors-depot, BLAS 1 fil, nice 19 ; SMOKE
+V459_DEV_SMOKE=1 <= 120 s : UN noeud (le premier des douze), grille
+4x4 pour la minimisation locale, 16 directions — les gardes T0 sont
+toutes jouees au smoke (32x32 et 128/256 dims, peu couteuses) ;
+pieces prefixees v459_*.
+
+ATTENTE CONSIGNEE AVANT RUN : les douze noeuds sont VECTOR-LIKE
+(n+ = n- sur la multiplicite sans gap du module complete) ->
+SANS-CHIRALITE, coherent avec le theoreme de parite du papier (un
+seul secteur Weyl par module et le miroir spectral) ; Q1 attendue
+FAUSSE aux douze (le gap de noeud 2,003e-04 a 1/5 n'est pas <= 1e-09
+— les doubler de l'horloge implementee ne sont pas legers, c'est le
+mecanisme de Wilson du papier qui les leve) ; Q2 attendue VRAIE aux
+douze (les trois vitesses principales dans la bande booquee). Un
+noeud chiral (ng > 0 et min(n+,n-) = 0) serait une SURPRISE DOSSIER.
+
+Le corpus est a 367 experiences apres V458 ; V459 = 368e.
