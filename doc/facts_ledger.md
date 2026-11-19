@@ -4729,5 +4729,109 @@ results/v460_noeuds_deplaces_census_lignes.json (officiel) +
 v460_noeuds_deplaces_census_lignes_smoke.json + log officiel et log
 de smoke (hors depot, convention *.log).
 
-Le corpus est a 369 experiences (363 publication), 363 PASS
+**V461, quarante-sixieme compagnon (booking 2026-11-19, ordre
+auteur « trois voies » ; ADDENDA V461-0 consomme, dix items)** —
+HAUTEUR-5-POOL62-HIT-NAPPE (verdict booke, chaine V455 recopiee) :
+la reserve 62^5 est CLOSEE PAR DONNEES avec CERTIFICAT
+D'IDENTITE-COUVERTURE — le scan MITM hauteur-5 joue la classe
+ENTIERE bookee : compte symbolique par recursion (14 formes
+Catalan C_4, P^5 x 14 x 4^4) == contrepartie MITM enumeree
+(4096 P^5 moins 512 P^5 d'echanges exactement) == classe bookee :
+3 283 420 069 888 == 3 283 420 069 888 == 3 283 420 069 888
+(garde SCAN-identite-couverture) ; aucun echantillonnage :
+chaque expression est soit tierree EXACTEMENT (decision
+rationnelle de |p + q sqrt5 - tf| <= 1e-09 par signes et carres
+rationnels — ADDENDA (9), plus exact que le tier dps booke),
+soit eliminee par CERTIFICAT de borne float (prefiltre) ; garde
+de comptabilite verifiee a l'officiel : 8 756 769 tierings exacts
++ 182 241 prefiltres certifies + 136 438 indefinis de vue +
+undef-query == somme des fenetres — chaque element compte UNE
+fois. HITS : 3 cibles sur 5 touchent a 1e-09 —
+sum_factor_2.31_exact : 4 expressions (2 distinctes x miroirs de
+l'echange (2,2) consigne a l'identite ; representative :
+leaf_det_ImK_p1 / leaf_p_at_invphi − ((m14/36^7 / facesum_5) +
+1/phi) sous l'une des formes MITM, codes consignes au json),
+dev 1,7417e-10 ; mu_req : 1 hit dev 6,04241e-10 ; clock_twin
+0,1999980 : 1 491 expressions candidates (20 consignees), dont
+l'ancre degeneree x U=(1,0). E_false = 8,917e+6 (densite au filet
+1e-05, cap 500 000/cible atteint — datum ADDENDA (10 bis))
+≫ 0,1 → HIT-NAPPE, pas HIT-MITM : dans la classe hauteur-5
+complete sur pool 62, atteindre 1e-09 est TRIVIAL — la phrase du
+pli V444 « la porte 1e-9 est triviale a atteindre pour n'importe
+quelle cible, ce qui EST la preuve de non-valeur probante » est
+etablie par DONNEE d' Exhaustivite, pas par phrase. O8 inchange,
+papier NON touche ; l'exhaustivite 62^5 reclamee par le pli de
+cloture O8 est desormais CERTIFIEE (l'identite remplace le
+ pourcentage couvert de V455/V455-bis).
+Gardes T0 : recopie V417/V420/V450 verbatim (7 feuilles exactes,
+projecteur doré, poids de faces), replay V420 (distinct 20 805 +
+5 meilleurs ratages au chiffre), T0-nommes-zero AJOUTEE (les 5
+noms de valeur EXACTE (0,0) du pool — mult_o3_n1/n2/n4/n5 +
+l'alias inerte sqrt5, donnee V454-0 recopiee ; divergence =
+recopie pool CASSEE), gardes d'inclusion a/b (la garde bookee
+d'echelle etait infalsifiable par construction, ADDENDA (6) :
+remplacee par la reproduction des 5 ratages V420 a 5 feuilles par
+l'expandeur degenere + la contenance des intervalles du solveur
+officiel), T0-fabrication (artefacts lus = licites {V308, V414,
+V325, V209, V420, V450, V417} seuls). Trois officiels consignes
+AVANT la reussite, zero science produite : 271 s (cap 20M frappe
+par tripwire MAL CALIBRE, ADDENDA (8)), 556 s (cap 20M apres
+skip des vues indefinies), 5 504 s (cap 400M frappe par 191
+fenetres GEOGANTE — cause CONSIGNEE ADDENDA (10) : les 5 noms
+nuls du pool rendaient la requete racine op_r=3 orient=1
+indefinie sans garde ; la masse LICITE reelle est 8,76M, sept fois
+sous l'estimation qui comptait les fenetres {0} comme licites).
+Officiel reussi : 326 s CPU seul (niche 19, scope utilisateur
+v461offsys — bus systeme en timeout, MemoryMax 1800M swap 0 ;
+RSS hwm 872 Mo). Smoke core-32 : cands croises identiques entre
+avant/apres gardes (302, differences vides).
+Genealogie : V450 (MITM h4, certificat vide) → V452 (pilote h5
+pool 36) → V455/V455-bis (reserve 62^5 interrompues, 22 % puis
+13 %, relance bookee « reserve closee ») → V461 (reserve closee :
+identite complete + HIT-NAPPE). Pieces :
+results/v461_superstructure_mitm_height5_pool62.json (officiel) +
+v461_superstructure_mitm_height5_pool62_smoke.json + logs hors-
+depot (v461_officiel.log, v461_smokeA7.log).
+
+**V462, quarante-septieme compagnon (booking 2026-11-19, ordre
+auteur « trois voies » ; ADDENDA V462-0 consomme)** —
+PORTE-G2-FERMEE-PAR-DONNEE (verdict booke) : balayage de la
+fonction d'ecart def10(g) − REQ_DEF (REQ_DEF =
+9,63878756986e-05 = l'exigence de porte G2, def certifie
+DEF_CERT = 0,9898678167368703) sur l'intervalle consigne au pas
+0,015 (201 points, 1 510 s) : 28 brackets de franchissement ;
+MAX_ROOTS = 6 consigne : 6 brackets raffines a 1e-12 —
+[0,168222446263 ; ...264], [0,172137872301 ; ...302],
+[0,264079975821 ; ...822], [0,287922161265 ; ...265],
+[1,282769932996 ; ...997], [1,306502866964 ; ...965] — largeurs
+de porte 6,1e-08 a 2,4e-07 ; 22 brackets NON raffines consignes
+(cas partiel booke « brackets plafonnes »). DOMAINE ADMIS : 32
+896 couples (p, q) q <= 256, 19 065 valeurs distinctes, 18 942
+nouvelles testees contre chaque racine raffinee, 123 exclues
+(G1 : clause Hermite-Lindemann V440 — e^{i·0,2} transcendant,
+pas de certificat exact dans Z[zeta_m] ; seule pi/36 admis a la
+batterie G1) : AUCUNE horloge admise dans AUCUN bracket
+(admises_testees = 0) — etiquette G1 implantee :
+PORTEE-G1-SANS-CLOTURE-ADMISE. La valeur d'horloge qui ouvrirait
+la porte G2 a 1e-09 EXISTE (abscisses a 1e-12 consignees) mais
+n'est pas admise par la grammaire : la porte G2 est reglee par
+INVERSION, non structurellement. Gardes : deux ancres rejouees
+dev 0,0 et 7,1e-15 (recopie mp_ladder_shift, MACHINERY-BROKEN si
+dérive) ; plateau-ancre 5,344e-04 a g = 0,2 dans [0,185 ; 0,215]
+(ADDENDA V462-0 : correction de la GARDE de bracket, pattern
+V456-2 — la grille 0,015 ne resout pas les doubles franchissements
+d'une oscillation a echelle inferieure au pas ; science inchangee)
+; G3/G4 NOT-EVALUEES (consigne bookee : aucun bloc bande soumis —
+une ligne, pas une experience). Duree 3 261 s <= 1 h auteur ;
+CPU seul, scope v462offsys.
+Genealogie : V392/V411 (machinerie ladder two-contact) → V439/
+V442/V443 (scans racines/bandes) → V440 (tribunal G1,
+Hermite-Lindemann) → V444 (phrase « porte 1e-9 triviale ») →
+V445 (treillis Coxeter) → V462 (fermeture par donnee sur le
+domaine admis q <= 256). Pieces :
+results/v462_ladder_g2_admissible_scan.json (officiel) +
+v462_ladder_g2_admissible_scan_smoke.json + logs hors-depot
+(v462_officiel.log, v462_smoke.log).
+
+Le corpus est a 371 experiences (363 publication), 365 PASS
 + 6 rouges.

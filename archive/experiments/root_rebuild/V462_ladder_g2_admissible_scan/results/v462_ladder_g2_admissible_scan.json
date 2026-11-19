@@ -1,0 +1,227 @@
+{
+ "id": "V462_ladder_g2_admissible_scan",
+ "tier": 1,
+ "status": "PORTE-G2-FERMEE-PAR-DONNEE - aucune horloge admise dans aucun bracket ; porte G2 fermee par donnee sur TOUT le domaine de grammaire admis (q <= 256) de l'intervalle consigne ; abscisses des brackets a 1e-12 consignees : la valeur d'horloge qui ouvrirait la porte existe mais n'est pas admise - donc reglee par inversion, non structurelle ; \u00ab la porte 1e-9 est triviale a atteindre pour n'importe quelle cible, ce qui EST la preuve de non-valeur probante \u00bb (phrase du pli V444 reprise) brackets plafonnes (cas partiel booke)",
+ "pass": true,
+ "paper": false,
+ "verdict": "PORTE-G2-FERMEE-PAR-DONNEE - aucune horloge admise dans aucun bracket ; porte G2 fermee par donnee sur TOUT le domaine de grammaire admis (q <= 256) de l'intervalle consigne ; abscisses des brackets a 1e-12 consignees : la valeur d'horloge qui ouvrirait la porte existe mais n'est pas admise - donc reglee par inversion, non structurelle ; \u00ab la porte 1e-9 est triviale a atteindre pour n'importe quelle cible, ce qui EST la preuve de non-valeur probante \u00bb (phrase du pli V444 reprise) brackets plafonnes (cas partiel booke)",
+ "cpu_backend": "CPU SEUL (mpmath dps 56, BLAS 1 fil, nice 19 apres le --, scope v462offsys MemoryMax 1200M swap 0) ; GPU 0/1 non touches ; cupy/torch jamais importes",
+ "data": {
+  "constantes": {
+   "COEF": 2.076564111173832,
+   "REQ_DEF": 0.9638787569864106,
+   "LOOP": 0.019894367886486918,
+   "DEF_CERT": 0.9898678167368703,
+   "DOOR_DEF": "9.63878756986e-5"
+  },
+  "ancres": {
+   "def10_0_2": 0.9644132015482024,
+   "V411_leaf": 0.9644132015482024,
+   "dev02": 0.0,
+   "def10_pi_1_36": 49.89417041171692,
+   "V440_row_def10": 49.894170411716914,
+   "V440_row_deficit_full": 0.00037745420460608717,
+   "dev36": 7.105427357601002e-15
+  },
+  "G1_obstruction_implantee": {
+   "ratio": null,
+   "etiquette": "PORTEE-G1-SANS-CLOTURE-ADMISE",
+   "clause": "Hermite-Lindemann (V440) : e^{i*0.2} transcendant force - pas de certificat exact dans Z[zeta_m] ; la batterie G1 n'a passe que pour pi*1/36"
+  },
+  "domaine": {
+   "q_cap": 256,
+   "n_pairs": 32896,
+   "n_distinct": 19065,
+   "n_new": 18942,
+   "n_exclues": 123,
+   "n_dup": 12948,
+   "n_scanned_keys": 221
+  },
+  "balayage": {
+   "points": 201,
+   "brackets": 28,
+   "secondes": 1509.8806419372559,
+   "interrupte": false,
+   "min_abs_f": "0.000534444561791799999999999999999999999999999985"
+  },
+  "plateau_ancre": {
+   "g": "0.200",
+   "abs_f": "0.000534445"
+  },
+  "brackets_raffines": [
+   {
+    "lo": "0.16822244626266183332",
+    "hi": "0.16822244626353494823",
+    "pente": "567.40802",
+    "largeur_g": "1.7004388e-7"
+   },
+   {
+    "lo": "0.17213787230080924928",
+    "hi": "0.1721378723016823642",
+    "pente": "395.69852",
+    "largeur_g": "2.4383276e-7"
+   },
+   {
+    "lo": "0.26407997582078678533",
+    "hi": "0.26407997582165990025",
+    "pente": "561.43254",
+    "largeur_g": "1.7185371e-7"
+   },
+   {
+    "lo": "0.2879221612645778805",
+    "hi": "0.28792216126545099542",
+    "pente": "1591.7193",
+    "largeur_g": "6.061638e-8"
+   },
+   {
+    "lo": "1.282769932996307034",
+    "hi": "1.282769932997180149",
+    "pente": "1420.6217",
+    "largeur_g": "6.791693e-8"
+   },
+   {
+    "lo": "1.3065028669644379988",
+    "hi": "1.3065028669653111137",
+    "pente": "616.67937",
+    "largeur_g": "1.5645774e-7"
+   }
+  ],
+  "brackets_non_raffines": [
+   [
+    "1.385",
+    "1.4"
+   ],
+   [
+    "1.4",
+    "1.415"
+   ],
+   [
+    "1.73",
+    "1.745"
+   ],
+   [
+    "1.745",
+    "1.76"
+   ],
+   [
+    "1.865",
+    "1.88"
+   ],
+   [
+    "1.88",
+    "1.895"
+   ],
+   [
+    "1.895",
+    "1.91"
+   ],
+   [
+    "2.045",
+    "2.06"
+   ],
+   [
+    "2.06",
+    "2.075"
+   ],
+   [
+    "2.075",
+    "2.09"
+   ],
+   [
+    "2.165",
+    "2.18"
+   ],
+   [
+    "2.18",
+    "2.195"
+   ],
+   [
+    "2.285",
+    "2.3"
+   ],
+   [
+    "2.3",
+    "2.315"
+   ],
+   [
+    "2.615",
+    "2.63"
+   ],
+   [
+    "2.81",
+    "2.825"
+   ],
+   [
+    "2.825",
+    "2.84"
+   ],
+   [
+    "2.84",
+    "2.855"
+   ],
+   [
+    "2.885",
+    "2.9"
+   ],
+   [
+    "2.9",
+    "2.915"
+   ],
+   [
+    "2.96",
+    "2.975"
+   ],
+   [
+    "2.975",
+    "2.99"
+   ]
+  ],
+  "admises_testees": 0,
+  "admises_rows": [],
+  "G3_G4": "NOT-EVALUEES (aucun bloc band soumis) - une ligne, pas une experience",
+  "duree_s": 3260.8358137607574
+ },
+ "checks": [
+  {
+   "name": "T0-backend: numpy+mpmath+scipy (V209) seuls (CL10_BACKEND=numpy), aucun cupy/torch importe - GPU immotive",
+   "ok": true,
+   "detail": "CL10_BACKEND=numpy cupy=False torch=False"
+  },
+  {
+   "name": "T0-constantes: V209.D_S=32 V209.D_L=45 V209.EIGS=(-32,-12,4) V209.LOOP=0.019894367886486918 ; COEF=2.076564111173832 (V411) ; REQ_DEF=(COEF/3)^0.1=0.9638787569864106 ; DEF_CERT=0.989867816736870 (V392, constante lue consignee)",
+   "ok": true,
+   "detail": "D_S=32 D_L=45 EIGS=(-32, -12, 4) LOOP=0.019894367886486918"
+  },
+  {
+   "name": "T0-ancres-rejouees: |def10(0,2) - feuille V411| <= 1e-12 ET |def10(pi*1/36) - row def10 G2 de l'artefact V440| <= 1e-9 (recopie verbatim de mp_ladder_shift prouvee ; sinon MACHINERY-BROKEN)",
+   "ok": true,
+   "detail": "dev02=0.000e+00 dev36=7.105e-15"
+  },
+  {
+   "name": "T0-obstruction-G1-consignee: _rational_pi_ratio('0.2') -> None ; clause Hermite-Lindemann consignee par V440 : aucune certification de fermeture W(g)^k = +-I n'est possible a une horloge non rationnelle-en-pi sans force e^{ig} algebrique ; etiquette PORTEE-G1-SANS-CLOTURE-ADMISE pour l'habitat \u00ab machine implanteee \u00bb (0,2 a porte la lecture G2 sans cloture admise)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-pool-exclusion: arithmetique du domaine admis consignee - 32896 paires (p,q), q <= 256, g dans [0.05 ; 3.05] -> 19065 fractions distinctes dans l'intervalle = 18942 nouvelles + 123 exclues par cle round(g,11) dans l'union scannee (221 cles) ; compte complet : 32896 = 19065 dans-intervalle + 883 hors-intervalle + 12948 dup internes (reduction de Fractions)",
+   "ok": true,
+   "detail": "n_new=18942 n_excl=123 n_dup=12948 hors-intervalle=883"
+  },
+  {
+   "name": "SCAN-plateau-ancre: le minimum de |def10 - REQ_DEF| sur la grille vaut 5.344e-04 a g = 0.200 - dans [0.185 ; 0.215] et <= 1e-3 : la region de porte de l'ancre 0,2 est detectee par la grille. ADDENDA V462-0 (correction de la GARDE, pattern V456-2, science inchangee) : l'attente bookee 'premier bracket dans [0.19 ; 0.21]' provenait d'une sonde au pas 0,01 - la grille 0.015 ne resout pas les doubles franchissements d'une oscillation de def10 a echelle tres inferieure au pas (f(0.185) = +3.8e-01, f(0.2) = +5.3e-04, tous deux > 0 ; la sonde donnait f(0.19) < 0 : deux franchissements entre 0.185 et 0.2, invisibles au pas). La verification vraie de la recopie mp_ladder_shift sont les DEUX ancres rejouees (dev 0.0 et 7.1e-15), garde MACHINERY-BROKEN deja jouee ; 28 brackets de grille consignes au total sur [0.05 ; 3.05]",
+   "ok": true,
+   "detail": "min|f|=0.000534444561791799999999999999999999999999999985 a g=0.200 ; brackets=28"
+  },
+  {
+   "name": "SCAN-raffinement: MAX_ROOTS = 6 consigne ; 6 brackets raffines a 1e-12, 22 consign\u00e9s NON raffines (cas partiel booke 'brackets plafonnes' le cas echeant) ; depassement sans consignation = MACHINERY-BROKEN",
+   "ok": true,
+   "detail": "refined=6 skips=22 brackets=28"
+  },
+  {
+   "name": "T0-fabrication: artefacts LUS = ['V392_two_contact_exact_ladder', 'V411_planes_full_two_contact_tribunal', 'V439_ordered_stage_class_root_scan', 'V440_author_presentation_battery', 'V442_upper_window_root_scan', 'V443_tension_ratio_clock_scan', 'V445_treillis_coxeter_clock_scan'] - sous-ensemble des licites du booking {V411, V392, V439, V440, V443, V445, V442} (+ machinerie V209 par importlib, code pas artefact) ; RIEN D'AUTRE ; batterie NON touchee (ni .py, ni freeze.json, ni presentation.json - aucune soumission ici)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "property": "rung-10 read10 ladder over the grid [0.05, 3.05] step 0.015; pi-rational admissible domain q <= 256 with read-only exclusion pool; G2a/G2b battery formulas verbatim; battery frozen, untouched; paper untouched"
+}

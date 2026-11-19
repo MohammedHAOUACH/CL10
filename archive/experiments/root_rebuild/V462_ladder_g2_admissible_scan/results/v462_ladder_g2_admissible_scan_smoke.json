@@ -1,0 +1,139 @@
+{
+ "id": "V462_ladder_g2_admissible_scan",
+ "tier": 1,
+ "status": "SMOKE-COMPLETE (verdicts non rendus) : 8 checks, 0 rouges : aucune",
+ "pass": true,
+ "paper": false,
+ "verdict": "SMOKE-COMPLETE (verdicts non rendus) : 8 checks, 0 rouges : aucune",
+ "cpu_backend": "CPU SEUL (mpmath dps 56, BLAS 1 fil, nice 19 apres le --, scope v462offsys MemoryMax 1200M swap 0) ; GPU 0/1 non touches ; cupy/torch jamais importes",
+ "data": {
+  "constantes": {
+   "COEF": 2.076564111173832,
+   "REQ_DEF": 0.9638787569864106,
+   "LOOP": 0.019894367886486918,
+   "DEF_CERT": 0.9898678167368703,
+   "DOOR_DEF": "9.63878756986e-5"
+  },
+  "ancres": {
+   "def10_0_2": 0.9644132015482024,
+   "V411_leaf": 0.9644132015482024,
+   "dev02": 0.0,
+   "def10_pi_1_36": 49.89417041171692,
+   "V440_row_def10": 49.894170411716914,
+   "V440_row_deficit_full": 0.00037745420460608717,
+   "dev36": 7.105427357601002e-15
+  },
+  "G1_obstruction_implantee": {
+   "ratio": null,
+   "etiquette": "PORTEE-G1-SANS-CLOTURE-ADMISE",
+   "clause": "Hermite-Lindemann (V440) : e^{i*0.2} transcendant force - pas de certificat exact dans Z[zeta_m] ; la batterie G1 n'a passe que pour pi*1/36"
+  },
+  "domaine": {
+   "q_cap": 32,
+   "n_pairs": 528,
+   "n_distinct": 323,
+   "n_new": 202,
+   "n_exclues": 121,
+   "n_dup": 204,
+   "n_scanned_keys": 221
+  },
+  "balayage": {
+   "points": 21,
+   "brackets": 8,
+   "secondes": 159.5333218574524,
+   "interrupte": false,
+   "min_abs_f": "0.000534444561791799999999999999999999999999999985"
+  },
+  "plateau_ancre": {
+   "g": "0.200",
+   "abs_f": "0.000534445"
+  },
+  "brackets_raffines": [
+   {
+    "lo": "1.3752226784388767555",
+    "hi": "1.3752226784399681492",
+    "pente": "403.92327",
+    "largeur_g": "2.388678e-7"
+   },
+   {
+    "lo": "1.4018973038651893148",
+    "hi": "1.4018973038662807085",
+    "pente": "897.49573",
+    "largeur_g": "1.0750387e-7"
+   }
+  ],
+  "brackets_non_raffines": [
+   [
+    "1.85",
+    "2.0"
+   ],
+   [
+    "2.0",
+    "2.15"
+   ],
+   [
+    "2.15",
+    "2.3"
+   ],
+   [
+    "2.3",
+    "2.45"
+   ],
+   [
+    "2.6",
+    "2.75"
+   ],
+   [
+    "2.9",
+    "3.05"
+   ]
+  ],
+  "admises_testees": 0,
+  "admises_rows": [],
+  "G3_G4": "NOT-EVALUEES (aucun bloc band soumis) - une ligne, pas une experience",
+  "duree_s": 745.2053062915802
+ },
+ "checks": [
+  {
+   "name": "T0-backend: numpy+mpmath+scipy (V209) seuls (CL10_BACKEND=numpy), aucun cupy/torch importe - GPU immotive",
+   "ok": true,
+   "detail": "CL10_BACKEND=numpy cupy=False torch=False"
+  },
+  {
+   "name": "T0-constantes: V209.D_S=32 V209.D_L=45 V209.EIGS=(-32,-12,4) V209.LOOP=0.019894367886486918 ; COEF=2.076564111173832 (V411) ; REQ_DEF=(COEF/3)^0.1=0.9638787569864106 ; DEF_CERT=0.989867816736870 (V392, constante lue consignee)",
+   "ok": true,
+   "detail": "D_S=32 D_L=45 EIGS=(-32, -12, 4) LOOP=0.019894367886486918"
+  },
+  {
+   "name": "T0-ancres-rejouees: |def10(0,2) - feuille V411| <= 1e-12 ET |def10(pi*1/36) - row def10 G2 de l'artefact V440| <= 1e-9 (recopie verbatim de mp_ladder_shift prouvee ; sinon MACHINERY-BROKEN)",
+   "ok": true,
+   "detail": "dev02=0.000e+00 dev36=7.105e-15"
+  },
+  {
+   "name": "T0-obstruction-G1-consignee: _rational_pi_ratio('0.2') -> None ; clause Hermite-Lindemann consignee par V440 : aucune certification de fermeture W(g)^k = +-I n'est possible a une horloge non rationnelle-en-pi sans force e^{ig} algebrique ; etiquette PORTEE-G1-SANS-CLOTURE-ADMISE pour l'habitat \u00ab machine implanteee \u00bb (0,2 a porte la lecture G2 sans cloture admise)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-pool-exclusion: arithmetique du domaine admis consignee - 528 paires (p,q), q <= 32, g dans [0.05 ; 3.05] -> 323 fractions distinctes dans l'intervalle = 202 nouvelles + 121 exclues par cle round(g,11) dans l'union scannee (221 cles) ; compte complet : 528 = 323 dans-intervalle + 1 hors-intervalle + 204 dup internes (reduction de Fractions)",
+   "ok": true,
+   "detail": "n_new=202 n_excl=121 n_dup=204 hors-intervalle=1"
+  },
+  {
+   "name": "SCAN-plateau-ancre: le minimum de |def10 - REQ_DEF| sur la grille vaut 5.344e-04 a g = 0.200 - dans [0.185 ; 0.215] et <= 1e-3 : la region de porte de l'ancre 0,2 est detectee par la grille. ADDENDA V462-0 (correction de la GARDE, pattern V456-2, science inchangee) : l'attente bookee 'premier bracket dans [0.19 ; 0.21]' provenait d'une sonde au pas 0,01 - la grille 0.015 ne resout pas les doubles franchissements d'une oscillation de def10 a echelle tres inferieure au pas (f(0.185) = +3.8e-01, f(0.2) = +5.3e-04, tous deux > 0 ; la sonde donnait f(0.19) < 0 : deux franchissements entre 0.185 et 0.2, invisibles au pas). La verification vraie de la recopie mp_ladder_shift sont les DEUX ancres rejouees (dev 0.0 et 7.1e-15), garde MACHINERY-BROKEN deja jouee ; 8 brackets de grille consignes au total sur [0.05 ; 3.05]",
+   "ok": true,
+   "detail": "min|f|=0.000534444561791799999999999999999999999999999985 a g=0.200 ; brackets=8"
+  },
+  {
+   "name": "SCAN-raffinement: MAX_ROOTS = 2 consigne ; 2 brackets raffines a 1e-12, 6 consign\u00e9s NON raffines (cas partiel booke 'brackets plafonnes' le cas echeant) ; depassement sans consignation = MACHINERY-BROKEN",
+   "ok": true,
+   "detail": "refined=2 skips=6 brackets=8"
+  },
+  {
+   "name": "T0-fabrication: artefacts LUS = ['V392_two_contact_exact_ladder', 'V411_planes_full_two_contact_tribunal', 'V439_ordered_stage_class_root_scan', 'V440_author_presentation_battery', 'V442_upper_window_root_scan', 'V443_tension_ratio_clock_scan', 'V445_treillis_coxeter_clock_scan'] - sous-ensemble des licites du booking {V411, V392, V439, V440, V443, V445, V442} (+ machinerie V209 par importlib, code pas artefact) ; RIEN D'AUTRE ; batterie NON touchee (ni .py, ni freeze.json, ni presentation.json - aucune soumission ici)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "property": "rung-10 read10 ladder over the grid [0.05, 3.05] step 0.015; pi-rational admissible domain q <= 256 with read-only exclusion pool; G2a/G2b battery formulas verbatim; battery frozen, untouched; paper untouched"
+}

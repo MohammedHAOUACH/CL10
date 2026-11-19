@@ -10030,6 +10030,123 @@ MemorySwapMax 0), nice -n 19 apres le --, .venv/bin/python (mpmath),
 cupy NON importe (garde T0-backend, pattern V445), log hors-depot
 puis results/ ; sudo chown yo:yo du json du scope.
 
+ADDENDA V461-0 (2026-11-19, consomme AVANT l'officiel — smoke et
+auto-tests ; consigne le 2026-11-19 apres le premier officiel lance
+et tue a 271 s au cap VERIFY_CAP, zero science produite) :
+(1) Bornes SERREES : ILLT = FLOPS = 4 eps (~8,9e-16) et non
+ILL_TH = 1e-12. ILL_TH est le seuil de MAL-CONDITIONNEMENT des
+elements (embed_pair), pas l'erreur des centres float du solveur ;
+une fenetre de 1e-12 autour des centres elargissait d'un facteur
+~5000 la verification pres du cluster quasi-nul des produits de
+fractions de moments (14,4M tierings au smoke contre le cap booke
+20M ; officiel rele au cap). Bornes certifiees par auto-test
+brute-force de 451 810 cas du solveur (0 echec ; script
+_selftest_solve.py, jete apres l'officiel).
+(2) Les deux prunes « vide prouve » (branche mauvaise de op2 dans
+solve, et b_interval) utilisent |x_exact| <= |x_f| + ex et la borne
+de vue Bmax(1e0+1e-12)+1e-12, pas ex seul — premieres versions NON
+SOUND, prises par le meme auto-test.
+(3) PREFILTRE CERTIFIE deux etages : chaque coup de fenetre est
+d'abord borne au niveau float (float_op : propagation d'erreurs par
+les paires composees ±/*/div, marges 2 eps) ; si
+|E_f - t_f| > 1e-09 + cert + et, l'expression est PROUVEE non-hit
+et le tier mpmath exact est saute. Ce n'est PAS un echantillonnage :
+tout ce qui n'est pas prouve hors seuil joue le tier booke. Garde
+de comptabilite exacte : somme(fenetres) == somme(prefiltres) +
+somme(elements vus indefinis) + somme(tier_evals) + n_undef_query.
+Bornes testees brute-force sur 1 066 552 chaines (paires a
+denominateurs jusqu'a 10^330), 0 echec. Cap officiel 20M conserve ;
+smoke : 70-82 % d'elimination (1,87M -> 285-350k tierings/cible),
+duree smoke 92 s.
+(4) MASQUES indefinis/nuls + prefiltre — bug pris et corrige AVANT
+tout officiel (le premier officiel tue n'avait produit AUCUNE
+science) : la premiere version des sauts de lignes ecrivait
+okrow[~xundef] (test INVERSE : elle sautait les lignes DEFINIES) et
+testait le zero au flottaire (x == 0.0 & ex == 0.0, qui ne
+distingue pas la paire exactement nulle d'une paire minuscule noyee
+dans les sous-normaux — embedding corrige : paire non nulle =>
+err >= 1e-323). Remplace par masques consignes au build (paire
+None / paire == (0,0)) pour les lignes x ET regle op3/orient-1
+reservee a la division par zero EXACT (convention V450/V455 :
+indefinimis = jamais un hit). Detecte par le croisement smoke :
+170 candidats clock_twin presents en mode FULLTIER (ni prefiltre ni
+sauts) et absents en mode filtre. Apres correction, l'egalite des
+ensembles cands_all smoke-vs-FULLTIER est exigee et verifiee.
+(5) Alignement des lignes : starts/ends (rangee des lignes live)
+etaient consommes par enumerate() comme si c'etaient des indices de
+rangee — de-calage x/fenetre des la premiere ligne inerte (W=-1).
+Corrige par flatnonzero(live). Les gardes d'identite de couverture
+et d'inclusion, qui ne passent pas par les fenetres, n'ont JAMAIS
+ete affectees ; seuls les cands des smokes 1-7 etaient suspects, et
+l'officiel n'a jamais tourne avec ce bug.
+(6) La garde d'inclusion d'echelle bookee (meilleur ratage MITM <=
+attendu V420/V450) est infalsifiable par construction : les ratages
+attendus ~1e-07 sont hors de la fenetre certifiee 1e-09. Remplacee
+par deux gardes deterministes : (a) TIER/DECODE — les cinq ratages
+V420 rejoues par extensions degenerees a 5 feuilles (x U,
+U = mult_o5_n5 = (1,0)), parse, forme Catalan reconnue, valeur
+EGALE a la paire exacte du record ; (b) NON-VACUITE — aux positions
+de ces reproductions, l'intervalle du solveur OFFICIEL (meme solve)
+contient la valeur du sous-arbre frere a chaque niveau, tolerance =
+dev consigne du record (marge 1e-3 : le dev consigne est un string
+4 chiffres arrondi a la baisse de ~2,4e-4 au pire). Signe du rejeu
+±1 consigne (V420 prend le min sur sgn).
+(7) PLANCHERS d'arrondi RELATIFS (apres le premier officiel, arrete
+a VERIFY_CAP a 555 s — MACHINERY-BROKEN, zero science produite,
+json ecrase par le run suivant) : le solveur et b_interval
+ajoutaient a chaque fenetre un plancher ABSOLU ILLT·(1+|y|), soit
+~8,9e-16 meme pour des centres y ~ 1e-17 — sur le pool 62 officiel,
+la vue L3 contient un cluster de ~218 000 elements sous 1e-15
+(produits de petites paires) : chaque ligne x enorme en op2
+(|x| ~ 1e8..2,4e9) ouvrait une fenetre de 218-311k elements (192
+fenetres GEOGANTE consignees au log). Les erreurs de composition
+des centres sont RELATIVES (|fl(c/x) - c/x| <= eps|y|) : planchers
+remplaces par ILLT·|y| (et ILLT·|cb| dans b_interval), formule
+revalidee par l'auto-test brute-force (451 810 cas, 0 echec) et
+par le croisement smoke/FULLTIER (ensembles cands_all identiques).
+(8) Cap VERIFY_CAP releve 20M -> 400M (commentaire dans le code) :
+avec les fenetres au plancher RELATIF, la masse licite officielle
+extrapolee du smoke valait ~60M de tierings — le cap booke 20M
+etait une ESTIMATION FAUSSE de la masse (il a fait son travail de
+tripwire sur le premier officiel, mais la masse licite est bien
+au-dessus) ; 400M garde le role « bounds-bug ». MESURE officielle
+finale : 8 756 769 tierings exacts sous le cap (la masse licite
+reelle est 7x sous l'estimation — l'estimation comptait les
+fenetres {0} des noms nuls comme licites) ; le tripwire 400M
+n'a jamais ete frappe par de la science.
+(9) TIER = decision RATIONNELLE EXACTE (le tier booke « evaluation
+mpmath dps 1.8x bits » est RENFORCE, pas relache) : hit ssi
+|p + q sqrt5 - tf| <= 1e-09 decidee par isolation de signes et
+carres rationnels (le_sqrt5), tf etant le mpf booke converti en
+rationnel binaire exact — aucune borne dps ne intervient plus dans
+la decision ; mpmath ne sert plus qu'a consigner le dev des hits.
+Cross SMOKE : la decision mpmath bookee est recalculee sur TOUS les
+tierings et l'accord est une garde (tdes == 0) ; auto-test
+brute-force additionnel (le_sqrt5 vs mpmath dps 60, cas limites
+a 1 ulp de 1e-09).
+(10) Deuxieme officiel (5504 s) arrete au cap 400M avec 191
+fenetres GEOGANTE — cause CONSIGNEE : le pool 62 contient CINQ
+noms de valeur EXACTE (0,0) — mult_o3_n1/n2/n4/n5 (traces tr(Pn)/3
+d'elements d'ordre 3, zeros LEGITIMES consignes par V454) et
+sqrt5 (alias inerte de zero de la lignee, ligne pool[sqrt5] =
+(Z[0], ONE[1]) verbatim V420/V450/V452/V453/V455, donnee V454-0
+deja consignes) ; la requete racine op_r=3 orient=1 (E = B/a)
+n'avait pas de garde pour a nul (la garde ne couvrait que
+orient=0) ; b_interval rendait cb = 0, tolB = 0 et les solveurs
+ouvraient des fenetres {0} sur les 217 000 zeros exacts de la vue
+L3, plus des W=inf sur les 3,8M entiers (lignes x nulles,
+resid = 0 non strict). Garde ajoutee : op_r=3 & orient=1 &
+PVZ[ia] -> SAUT (E indefinie pour tout B, convention V450/V455),
+et garde T0-nommes-zero ajoutee (inventaire des 5 noms nuls,
+pattern V454). Le cap 400M n'a JAMAIS ete depasse par de la
+science licite — uniquement par ces fenetres indefinies ; le
+troisieme officiel rejoue avec les gardes.
+(10 bis) Plafond de STOCKAGE des cands (5 000/cible) : le compte
+n_cand_hit reste exhaustif ; les hits par sous-produits nuls (a -
+X*0 = a etc.) sont potentiellement des centaines de milliers
+d'expressions distinctes — tout stocker depasserait la RAM du
+scope. presentation-only, science inchangee.
+
 ## BOOKING V462_ladder_g2_admissible_scan (2026-11-19, ordre auteur
 « trouve une solution a la question qui reste et aux fronts nommes » ;
 47e compagnon, 371e experience, root_rebuild, tier 1, CPU/mpmath seul,
@@ -10196,3 +10313,29 @@ est une DONNEE.
 (3) le dateur d'orbite des decales est affine par le drapeau
 anchor_match (seuls les douze zeros anches V459 entrent au dateur —
 re-ecriture comptable, sans effet sur les gardes).
+
+ADDENDA V462-0 (2026-11-19, consomme par l'officiel — pattern
+V456-2, correction de GARDE, science inchangee) :
+(1) La garde SCAN-plateau-ancre bookee (« premier bracket dans
+[0.19 ; 0.21] ») est fausse par construction : l'attente provenait
+d'une sonde au pas 0,010 ; def10 oscille a des echelles tres
+inferieures au pas 0,015 de la grille officielle et les DEUX
+franchissements entre 0,185 et 0,2 sont invisibles a la grille
+(def10(0,185) = +3,8e-01, def10(0,2) = +5,3e-04, tous deux > 0 ;
+la sonde donnait f(0,19) < 0). La garde rejouee ne consigne plus la
+position d'un bracket mais la presence de la region : minimum de
+|def10 - REQ_DEF| sur la grille <= 1e-3 et abscisse du minimum dans
+[0.185 ; 0.215] (mesure officielle : 5,344e-04 a g = 0,200). La
+verification VRAIE de la recopie verbatim mp_ladder_shift reste les
+deux ancres T0 rejouees (dev 0,0 contre la feuille V411 ;
+7,105e-15 contre la rangee def10 G2 de l'artefact V440) — garde
+MACHINERY-BROKEN.
+(2) Conditions d'execution : le bus systemd SYSTEME etait en timeout
+a l'emission (« Failed to start transient scope unit: Connection
+timed out », deux tentatives) ; le scope transitoire v462offsys a
+ete lance sur l'INSTANCE UTILISATEUR de systemd, proprietes
+identiques a celles bookees (MemoryMax 1200M, MemorySwapMax 0,
+nice -n 19, cupy NON importe). Aucune OOM ; scope detruit a la
+sortie. Cas partiel booke atteint : MAX_ROOTS = 6 brackets raffines
+sur 28 consignes (les 22 restants consignes non raffines, clause
+« brackets plafonnes » consignee au booking).
