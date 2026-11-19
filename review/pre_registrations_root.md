@@ -9321,3 +9321,123 @@ toutes les unites transitoires. Re-run 4 arme (v456rerun4sys,
 GO 10:21:23, GPU 0 libre 23,4 Go apres reboot, strata de
 l'auteur rejete sur GPU 1). RAM hote disponible ~3 Go : RSS pic
 attendu 1,6 Go, conforme au profile mesure des runs 1-3.
+
+ADDENDA V455-4 (2026-11-19, ordre auteur « fait les » — la
+reserve nommee 62^5 du PLI DE CLOTURE O8 est CONSOMMEE) — run
+complet V455-bis avec le script plie et son protocole INTACTS :
+pool 62 a hauteur 5, compte booke 3 283 420 069 888 expressions,
+filet unique 1e-05 au pre-filtre, seuil adaptatif max(1e-05,
+16 eps M) au tier exact, graines et gardes T0-replay (compte
+distinct 20 805, best-5 V420 reproduits, garde de compte total)
+et verdicts bookes inchanges — aucune retouche de protocole.
+GPU substitue 0 (motif V455-2 inchangé : strata de l'auteur
+occupe GPU 1 en permanence). Ordre auteur initial « utilise le
+cpu a 32 threads si il est plus rapide que le gpu » PREVOYAIT un
+jalon de benchmark CPU-32-vs-GPU consigné avant lancement (debit
+GPU deja mesure par les logs du run interrompu : 1 forme =
+11 726 chunks de 20 M expressions en 6 649 s = 3,51e9 expr/h-GPU,
+1,766 s/chunk). ORDRE AUTEUR FINAL en session : « ne fait pas de
+benchmark utilise le gpu » — le benchmark est ANNULE, chemin GPU
+retenu sans mesure CPU comparative, aucune machine CPU n'est
+construite ; deviation d'ordre consignée ici. Lancement en unite
+transitoire SYSTEME v455reserve1sys (pattern V456-0..5 :
+gestionnaire utilisateur ecarte pour les scopes), garde de
+residence au motif EXACT "/bin/python V455_" (lecon V456-3 : le
+surveillant ne porte jamais ce motif) ET GPU 0 >= 20 000 MiB
+libres ; watch script commite results/v455_reserve_watch.sh.
+Cout attendu ~26-30 h GPU.
+
+## BOOKING V457_chaine_engine_portes_G3G4 (2026-11-19, ordre auteur
+« fait les » ; suite directe du pli V456 — le cadran varie
+(amplitudes ~3,1e-02), reste la question du MOTEUR : les données
+certifiées du noyau de chaîne portent-elles la structure de
+bande exigée par les deux portes physiques restantes G3 (vitesse
+du canal spin-2 |v2-1| <= 5e-4) et G4 (cône nul : gap < 1e-8,
+rho_comm > 0,5, anisotropie < 0,1) ? — définitions et formules
+LUES de la machinerie gelée V440 (band block, formules V192
+cone_at verbatim ; self-test SU(2) synthétique aux valeurs
+analytiques).
+
+Objet : base ON du noyau chain_ell2_links3 LUE de l'artefact npz
+plié V373 (archive/experiments/beyond_step/
+V373_full_lattice_pair_string/results/v373_channels_ell3.npz,
+22 vecteurs, metas == chain_hom_counts {0:2, 64:12, 96:8},
+Gram <= 1e-12) — la certification V456 (T0-resolu-compte/gram)
+a établi que le span 22-dim du repli npz == span des membres
+re-solus (le span est l'objet certifie, ADDENDA V451-0) ; le
+re-solu in-script n'est PAS rejoué ici (CPU seul, pas de co-run
+GPU avec V455-bis).
+
+Action de liaison : generateurs Ls = adjoint_link_operators
+(structure_constants(Ts)) importés de V79_gauged_bond_layer
+(verbatim V456:134/423) ; materialisation « prod » de l'action
+de liaison V373 sur les blocs (X_r, 45,45,45) rejouée
+indépendamment du matvec du solveur (section T0-hom-residu de
+V456, motif ("prod", gens) ~V456:1274). Pour chaque lien
+j in {1,2,3} et chaque generateur a in {0..44} : matrice de
+restriction M_a^(j)[p,q] = <u_p, O_(a,j) u_q> (22x22 ; O_(a,j)
+= L_a sur le lien j, identité ailleurs) ; partie hermitienne
+H_a^(j) = (M + M^H)/2 (la partie anti-hermitienne est CONSIGNEE
+comme datum, jamais portée).
+
+GARDES T0 : T0-compte (22 npz == json V373 == chain_kernel_dims
+22) ; T0-gram (Gram rejouée <= 1e-12) ; T0-invariance-du-span :
+pour chaque O_(a,j), max_pq ||O u_p - P(O u_p)|| <= 1e-10 avec P
+= projection de Gram sur le span des 22 (si la garde tombe :
+MACHINERY-BROKEN, le span n'est pas invariant par la liaison —
+verdict booké, enterrement interdit).
+
+CENSUS EXHAUSTIF (l'experience) : 45^3 = 91 125 triples
+(a, b, c) avec j=1,2,3. Pour chaque H : normalisation
+Gamma = H / sqrt(lambda_max(H^2)) si lambda_max(H^2) >= 1e-12
+(sinon REJETE-NUL consigné par compte) ; test Clifford :
+max|Gamma^2 - I| <= 1e-8, max|Gamma - Gamma^H| <= 1e-8, et
+anticommutateurs {Gamma_i, Gamma_j} <= 1e-8 pour les 3 paires.
+Compte consigne : instances testees == 91 125 exactement.
+CHANCE consignée AVANT (formule au booking) : conditions
+reelles indépendantes par triple >= 1 518 ; attente uniforme
+(pattern V436/V437) : E_false <= 91125 * (2e-8)^1518 ~ 0 — un
+triple passant ne peut être un coup de dé.
+
+SI ZERO triple : verdict CHAIN-NO-CLIFFORD-TRIPLE — census
+exhaustif 91 125 instances, ZERO passeur, meilleur triple
+(moyenne des résidus minimale) CONSIGNE avec ses valeurs ;
+G3/G4 NOT-EVALUEES faute de bande (donnée de dossier) ; papier
+NON touche ; portes contenu/bande restent NOT-EVALUEES.
+
+SI >= 1 triple passant (plafond 64 triples évalues en bande,
+consigné si depasse) : pour chacun, presentation au format gelé
+V440 (generators = les 3 Gamma ; pas de clock_product → G1/G2 =
+NOT-EVALUEES consignes, l'issue nommee est contenu/band UNIQUE-
+ment) + BANDE : U(q) = prod_j (cos q_j I + i sin q_j Gamma_j) ;
+expansion exacte (cos q + i sin q Gamma) = [e^{+iq}(I+iGamma) +
+e^{-iq}(I-iGamma)]/2 → termes de bande = 8 coins paths
+(p1,p2,p3) in {+-1}^3, M_p = prod_j (I + i p_j Gamma_j)/2 ;
+band_eval RECOPIEE verbatim de V440:1089-1170 (T(k), gap, QR,
+tangentes S_a, rho_comm, anisotropie sur les DIRS = sphere_dirs(6)
+importe de cl10.altcell comme V440, v2 par les 6 axes signés à
+k0=1e-4). Self-test OBLIGATOIRE AVANT toute mesure : le moteur
+SU(2) synthétique de V440 (gap 0 au noeud déclaré, v2 = 8 pi,
+anisotropie 0) rejoué verbatim — s'il n'est pas VERT,
+MACHINERY-BROKEN.
+Noeud : declare si gap < 1e-8 sinon recherche grille [0,1/2]^3
+pas 1/32 (27k noeuds) comme V440. Canal spin-2 DECLARE (règle
+gelée) : parmi les ng branches gapless (base Q), celle qui
+maximise le recouvrement (projection de Gram) avec le sous-espace
+des membres de base etiquetes c2 in {96} (etiquettes chansN de
+la construction V456/npz) ; index consigne. G4 = (gap<1e-8 AND
+rho_comm>0,5 AND anisotropie<0,1) ; G3 = |v2-1| <= 5e-4.
+DATUM AUDIT : les six decimales bookees de V440 (["0.2",
+"0.1999980", "2.076564111173832", "0.9638787569864106",
+"0.9737449189568225", "0.9898678167368703"]) ne doivent
+apparaître dans AUCUNE constante de la presentation (egalite
+numerique recursive + occurrences texte brut) ; sinon G4 =
+PORTEE-FERTEE-DATUM.
+
+Verdicts bookes (precedence) : MACHINERY-BROKEN (garde T0 ou
+self-test rouge) / CHAIN-NO-CLIFFORD-TRIPLE / CHAIN-REJETEE-G4
+(valeurs gap/rho/anis consignees) / CHAIN-REJETEE-G3 (v2 consigne)
+/ CHAIN-PORTEES-G3-G4 : alors — et seulement alors — un TRIBUNAL
+(pattern V441) DOIT etre booké dans la foulée AVANT toute mesure
+ou claim additionnels ; le V457 lui-meme ne touche PAS le papier.
+Le corpus est a 364 experiences ; V457 = 365e.
