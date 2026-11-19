@@ -1,0 +1,154 @@
+{
+ "id": "V457_chaine_engine_portes_G3G4",
+ "tier": 1,
+ "suite": 322,
+ "status": "MACHINERY-BROKEN",
+ "pass": false,
+ "paper": false,
+ "verdict": "MACHINERY-BROKEN",
+ "cpu_backend": "CPU SEUL (pas de co-run GPU avec V455-bis, ordre auteur : GPU + VRAM pour la reserve O8, RAM menagee pour strata) ; BLAS 1 fil, garde MemAvailable >= 1536 Mo au depart, fenetre de streaming x <= 96 unites",
+ "data": {
+  "antihermitian_datum": {
+   "max_anti_dev_135": 2.6647704983999775e-18,
+   "note": "la partie anti-hermitienne des restrictions est un datum consigne, jamais portee (booking) ; H = (M + M^H)/2 est l'objet du census"
+  },
+  "t0_span": {
+   "worst": 1.192569589588016,
+   "at": [
+    22,
+    2,
+    6
+   ]
+  },
+  "census": {
+   "instances_testees": 91125,
+   "rejected_matrices": 135,
+   "rejected_triples": 91125,
+   "passing": 0,
+   "chance_booked": "conditions reelles independantes par triple >= 1518 ; attente uniforme : E_false <= 91125 * (2e-8)^1518 ~ 0 (pattern V436/V437)",
+   "best_triple": null,
+   "lam_max_H2_minmax": [
+    3.573168897599755e-18,
+    2.6995490230204564e-16
+   ]
+  },
+  "band_selftest": {
+   "node": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_search_nodes": 0,
+   "gap": 0.0,
+   "ngapless": 2,
+   "rho_comm": 1.414213562373095,
+   "anisotropy": 5.654319493239787e-16,
+   "v_dirs_max": 25.132740964128878,
+   "v2_axes": [
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446
+   ],
+   "v2": 25.132741228719446,
+   "spin2_channel": 0
+  },
+  "verdict_tree": {
+   "MACHINERY-BROKEN": "une garde T0 (compte/gram/span) ou le self-test SU(2) est rouge - enterrement interdit",
+   "CHAIN-NO-CLIFFORD-TRIPLE": "census exhaustif 91125 instances, ZERO passeur, meilleur triple consigne ; G3/G4 NOT-EVALUEES faute de bande",
+   "CHAIN-REJETEE-G4": ">=1 triple Clifford mais le cone nul tombe (gap/rho/anis consignees)",
+   "CHAIN-REJETEE-G3": "cone G4 vert mais |v2-1| > 5e-4 (v2 consignee)",
+   "CHAIN-PORTEES-G3-G4": "les deux portes au MEME triple - un TRIBUNAL (pattern V441) devra etre booke dans la foulee AVANT toute mesure ou claim ; V457 ne touche PAS le papier"
+  },
+  "loaded_artifacts": [
+   "V373_full_lattice_pair_string"
+  ],
+  "smoke": false,
+  "rss_peaks": {
+   "jauge": [
+    94,
+    94
+   ],
+   "stream-canal-0": [
+    109,
+    112
+   ],
+   "stream-canal-64": [
+    174,
+    536
+   ],
+   "stream-canal-96": [
+    455,
+    559
+   ],
+   "restrictions": [
+    456,
+    559
+   ],
+   "census-fini": [
+    457,
+    559
+   ]
+  },
+  "smoke_note": null
+ },
+ "checks": [
+  {
+   "name": "T0-compte: 22 vecteurs dans l'artefact npz == compte chain_ell2_links3 22 du json V373 (lus, jamais re-cherches)",
+   "ok": true,
+   "detail": "npz=22 json=22"
+  },
+  {
+   "name": "T0-hom: metas de la base lue == chain_hom_counts chain_ell2 {0:2, 64:12, 96:8} et formes de bloc (X in {2,90,420} == pair_census ; 45,45,45)",
+   "ok": true,
+   "detail": "obs={0.0: 2, 64.0: 12, 96.0: 8} booked={0.0: 2, 64.0: 12, 96.0: 8}"
+  },
+  {
+   "name": "T0-fabrication: seuls LUS ['V373_full_lattice_pair_string'] (npz + json V373) - aucun artefact porteur de cible (V308/V325/V411/V414/V420/V436/V452/V453/V455 jamais ouverts)",
+   "ok": true,
+   "detail": "loaded=['V373_full_lattice_pair_string']"
+  },
+  {
+   "name": "T0-dirs: DIRS = cl10.altcell.sphere_dirs(6) compte 179 (le glissement \u00ab 13 \u00bb de l'ADDENDA V440 est un glissement de transcription, la semantique est la grille V192)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-algebre-jauge: f antisymetrique a 0.0e+00 <= 1e-10, jacobi 0.0e+00 <= 1e-8, max|L - L^H| 0.0e+00 <= 1e-12 sur les 45 Ls = adjoint_link_operators(structure_constants(Ts)) importes de V79 verbatim",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-gram: base lue orthonormee (Gram rejouee CPU par canal, inter-canal structurellement nul - blocs de paire orthogonaux, l'action de liaison ne touche que la fibre) <= 1e-12 : 3.1e-15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-invariance-du-span: pour chaque O_(a,j) (135) et chaque membre p, max_pq ||O u_p - P(O u_p)|| <= 1e-10 avec P = projection de Gram sur le span des 22 (normsq par L^H L et B_pp, coefficients par M - voie materielle distincte du matvec du solveur) : max 1.2e+00 a (a,j,p)=(22, 2, 6)",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "census-compte: instances_testees == 91125 exactement ; 135 REJETE-NUL ; 0 passeurs ; meilleur triple moyenne -1.000e+00 en None",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "band-engine-selftest: le moteur SU(2) synthetique de V440 rejoue VERBATIM (recopie gelee) est VERT aux valeurs analytiques (gap 0.000e+00 < 1e-8, rho 1.414214 vs sqrt2 = 1.414214, v2 25.132741 vs 8pi = 25.132741, aniso 5.654e-16 < 1e-3) - sinon MACHINERY-BROKEN, aucune mesure n'est autorisee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: MACHINERY-BROKEN - papier NON touche ; portes contenu/bande G1/G2 NOT-EVALUEES (pas de clock_product), l'issue nommee est contenu/band UNIQUEMENT",
+   "ok": false,
+   "detail": "MACHINERY-BROKEN"
+  }
+ ],
+ "ledger_B": {
+  "provenance": "base ON du noyau chain_ell2_links3 LUE de l'artefact npz plie V373 (22 vecteurs, metas == chain_hom_counts, Gram rejouee) ; span certifie par V456 (ADDENDA V451-0) ; Ls = adjoint_link_operators de V79 verbatim ; action de liaison \u00ab prod \u00bb materialisee independamment du solveur (motif V456:1274) ; band_eval/self-test/datum-audit RECOPIES verbatim de V440 (gel, import impossible)",
+  "witness_semantics": "census exhaustif 45^3 = 91 125 triples de generateurs de liaison (un par lien), normalisation Gamma = H/sqrt(lambda_max H^2), tests Clifford a 1e-8, chance uniforme bookee E_false ~ 0 ; si passeur : presentation gel\u00e9e V440 + bande U(q) = prod(cos + i sin Gamma), G3/G4 mesur\u00e9es aux formules V192 verbatim"
+ },
+ "property": "exhaustive 45^3 Clifford-triple census on the certified 22-dim chain kernel's link-generator restrictions + G3/G4 band gates via the frozen V440 band engine (verbatim selftest-gated), spin-2 channel declared by the c2=96 Gram-overlap rule, datum anti-smuggling audit, paper untouched"
+}

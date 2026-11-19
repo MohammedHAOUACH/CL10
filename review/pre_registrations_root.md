@@ -9441,3 +9441,44 @@ self-test rouge) / CHAIN-NO-CLIFFORD-TRIPLE / CHAIN-REJETEE-G4
 (pattern V441) DOIT etre booké dans la foulée AVANT toute mesure
 ou claim additionnels ; le V457 lui-meme ne touche PAS le papier.
 Le corpus est a 364 experiences ; V457 = 365e.
+
+ADDENDA V457-0 (2026-11-19, consomme AVANT l'officiel) —
+historique de pliage. (1) Smoke 1 : T0-gram rouge a l'ecart
+EXACTEMENT 1,0 — bug de cablage DE LA GARDE : Gram initialisee
+a eye(22) puis accumulee (+=) par tranches, diagonale devenue 2.
+Corrige (init zero), piece v457_smoke1_gramwiring conservee.
+(2) Smoke 2 : T0-span rouge a 1,2e+00 — second bug de cablage
+de garde : ||O u_p||^2 contractait L^H L contre B_pp TRANSPOSEE
+(trace(L2.B)) au lieu du Hadamard sum(L2.B_pp) ; re-derivation
+et correction, piece v457_smoke2_normsqwiring conservee.
+(3) Le span restant rouge a corrige, DIAGNOSTIC DIRECT
+consigne (results/v457_diag_span.py, voie tensordot explicite
+independante de la voie B/einsum) : <u_q, L_a^(j) u_p> vaut
+1e-18..1e-9 pour tous les (a,j) sondes quand ||L_a^(j) u_p|| =
+1,1926 — la garde ne ment pas, le span n'est pas invariant par
+l'action mono-lien. (4) NOTE DE TRANSCRIPTION d'expansion : le
+booking ecrivait (cos q + i sin q Gamma) =
+[e^{+iq}(I+iGamma) + e^{-iq}(I-iGamma)]/2 — FAUX en tant
+qu'identite (les projecteurs de Gamma sont (I + p Gamma)/2 ;
+cousin du glissement « 13 vs 179 DIRS » de V440). L'objet
+mesure reste l'U(q) = prod_j(cos q_j I + i sin q_j Gamma_j)
+BOOKE, sans ambiguite ; la garde W-bande-identite (max|T(k) -
+U(q)| <= 1e-10) est ecrite dans le script et ne sera portee que
+s'il existe un passeur. (5) Decision d'officiel : lance
+INCONDITIONNELLEMENT apres smoke complet (booking) — le verdict
+MACHINERY-BROKEN est le verdict BOOKED de la chute de garde,
+enterrement interdit, pas un re-run silencieux ; le census
+complet et la chute sont CERTIFIES a l'officiel (138,1 s CPU
+seul, unite v457offsys) : instances_testees=91125 exactement,
+135/135 restrictions REJETEES-NUL avec lambda_max(H^2) <=
+2,7e-16 (eps machine) et partie anti-hermitienne <= 2,7e-18,
+span max 1,1926 en (a,j,p)=(22,2,6) ; self-test SU(2) V440
+rejoue VERT (gap 0,0 ; rho 1,414214 = sqrt2 ; v2 25,132741 =
+8 pi ; aniso 5,7e-16) — le moteur de bande est operationnel,
+faute de bande a lui presenter. Lecture consignee jamais portee
+: le noyau est invariant par l'action de liaison TOTALE
+(equation d'entrelacement V373 — le solveur de V456/la pile de
+V373), pas par l'action d'un seul lien :
+[L_b^(j), L_a^TOT] = f_{ab}^c L_c^(j) ≠ 0 ; l'objet « moteur
+par triple de liens » n'existe pas dans cet habitat — reste
+l'echelle totale si l'auteur la booke un jour.

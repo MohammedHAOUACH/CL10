@@ -4450,5 +4450,43 @@ touche — la carte est une DONNEE de dossier. Memoire : hwm hote
 tant que strata occupe GPU 1 — consigne V456-0). Genealogie :
 V449 -> V451 (le cadran) -> V456 (la carte = 1er etage du moteur).
 
-Le corpus est a 364 experiences (360 publication), 360 PASS
-+ 4 rouges.
+**V457, quarante-et-unieme compagnon (booking 2026-11-19, ordre
+auteur « fait les » ; suite du pli V456 — 2e etage du moteur
+G3-G4 ; ADDENDA V457-0 au fichier de reservations)** —
+MACHINERY-BROKEN, VERDICT BOOKE PAR LA GARDE (officiel 138,1 s
+CPU seul, unite v457offsys, rc=1 par verdict) : le recensement
+exhaustif des 45^3 = 91 125 triples (a,b,c) de generateurs de
+liaison — un par lien — sur les restrictions 22x22 du noyau de
+chaine certifie a bien ete JOUE (instances_testees=91125
+exactement) et il ne donne AUCUN candidat Clifford : 135/135
+matrices REJETEES-NUL, les restrictions etant nulles a la
+precision machine (max lambda_max(H^2) = 2,7e-16 ; max partie
+anti-hermitienne = 2,7e-18 — datum consigne). La garde
+T0-invariance-du-span tombe a 1,1926 ((a,j,p)=(22,2,6)) : DONNEE
+CERTIFIEE, la garde ne ment pas — diagnostic direct par voie
+independante (tensordot explicite, results/v457_diag_span.py) :
+<u_q, L_a^(j) u_p> ~ 1e-18..1e-9 quand ||L_a^(j) u_p|| = 1,1926.
+Le span 22-dim du noyau n'est pas invariant par l'action de
+liaison mono-lienne : le noyau est invariant par l'action
+TOTALE (equation d'entrelacement V373, pile de V456), car
+[L_b^(j), L_a^TOT] = f_{ab}^c L_c^(j) ≠ 0 — lecture consignee
+jamais portee. Toutes les autres gardes vertes : T0-compte 22,
+T0-hom {0:2, 64:12, 96:8}, T0-gram 3,1e-15, T0-algebre-jauge
+0,0/0,0/0,0, DIRS 179, T0-fabrication (seul V373 lu, npz+json) ;
+le self-test SU(2) synthetique de V440 rejoue verbatim est VERT
+(gap 0,0 ; rho_comm 1,414214 = sqrt2 ; v2 25,132741 = 8 pi ;
+anisotropie 5,7e-16) — le moteur de bande est operationnel mais
+aucune bande ne se forme faute de passeur. Portes contenu/bande
+G3/G4 NOT-EVALUEES ; G1/G2 NOT-EVALUEES (pas de clock_product) ;
+papier NON touche. Pliage : deux bugs de cablage de garde
+trouves et corriges AU SMOKE seulement (Gram init eye ->
+diagonale 2, ecart exactement 1,0 ; normsq contraction transposee
+au lieu du Hadamard), pieces v457_smoke{1,2}_* conservees ;
+glissement de transcription de l'expansion de bande consigne
+(ADDENDA V457-0 : les projecteurs sont (I + p Gamma)/2, l'objet
+mesure reste l'U(q) bookee). Genealogie : V456 (le cadran
+varie) -> V457 (le moteur par liens n'existe pas dans cet
+habitat ; reste l'echelle totale, non bookee).
+
+Le corpus est a 365 experiences (360 publication), 360 PASS
++ 5 rouges.
