@@ -5153,5 +5153,60 @@ seul (scope systemd-run 2500M). Pieces :
 results/v468_horloge_fenetre.json (+ _smoke, log hors-depot
 /tmp/v468_officiel.log).
 
-Le corpus est a 377 experiences (363 publication), 371 PASS
+**V469, cinquante-quatrieme compagnon (booking 2026-11-20, ordre
+auteur « fait la derivation complete comme un grand physicien tu as
+tout ; l'horloge pese et la theorie elue »)** - C-PREDIT-DRESSING-
+SPECTRAL (verdict booke) : la DERIVATION, pas le census. L'horloge
+1/5 (O4, alpha_10 = 1/25) recoit une reaction gravitaire d'echelle
+M_X de module 5x^2 (les cinq horloges ; ADDENDA T0 : la cle config
+physics.n_gen vaut 10 = generateurs du lien - le 5 booke est
+physics.n_qubits = 5, lu en config), habillee du dressing de boucle
+u = pi*(S3/S2)*x sur la matrice ENTIERE T.L du lien trace
+(V209.skeleton). Garde spectrale AVANT le tribunal : TL est
+complex128 a partie imaginale ENTIERE (12288 entrees, max 2) - la
+pair d'entiers de Gaussiens (rint(.real), rint(.imag)) en csr int64
+donne Tr(TL) = 0 exact, Tr(TL^2) = 92 160, Tr(TL^3) = -1 474 560,
+S3/S2 = **-16 EXACT**, multiplicites {4:1120, -12:288, -32:32}
+rechargees par Cramer exact sur les moments (somme 1440, det
+-11520) ; la partie reelle seule DONNE 43008/-7 (faux spectre,
+conserve). Le coefficient 16pi n'est pas un choix : c'est le
+rapport Casimir du spectre fois la mesure d'integrale pi.
+ELU : eps_derive = 5x^2*(1 + pi*(S3/S2)*x) = 1,00628781659e-05 vs
+eps_obs V467 1,00582124417e-05 -> ecart 4,666e-09 = 0,053
+sigma_eps ; lecture machine V206 : dev = 5,34e-06 (SURVIT, n* =
+10) ; c_pred = 1 - 16*pi*x = **0,925891875252** vs c =
+0,92546257898452342 +- 0,008038381098 -> 4,29e-04 = **0,053
+sigma**. TRIBUNAL des 12 derivations bookees (dev machine, sigma_c
+sur c_pred) : D0 x^2 MEURT 90,2 ; D1 5x^2 MEURT 9,3 ; D2
+x^2/(4pi*LOOP) MEURT 15,6 ; D3 dressing lineaire SURVIT 0,053 ;
+D4 signe retourne MEURT 18,5 ; D5 1/(1+u) SURVIT 0,69 ; D6 e^-u
+SURVIT 0,39 ; D7 bulle phasees (C_eff = S2phase/S2 = 0,549) MEURT
+114 ; D8 courant du desert MEURT 711 ; D9 sans pi (ancre 16) MEURT
+6,3 - le pi est REQUIS ; D10 ancre 4pi MEURT 7,0 ; D11 ancre 32pi
+MEURT 9,2. FENETRE-K : K_obs = (1-c)/x = 50,56 = 16,09pi ; bande
+3 sigma [34,20 ; 66,91] ; seule l'ancre **16pi = 1/LOOP** survit -
+2pi, 4pi, 8pi, 32pi, 16, e meurent. PORTEE a pi/4 : ATTENDU
+INVERSE consigne - le booking attendait un shift sous bande (pente
+-secante 1,06) ; la pente LOCALE de la lecture certifiee a pi/4
+(feuille 208) est -2078 (+-1e-05) et 7393 (+-1e-04, saut de rung
+204 - recouvrement de feuilles) : shift pi/4*eps_derive =
+1,64e-02 = 2,04 sigma_c (fin) / 5,84e-02 (grossier) - la portee
+est DISCRIMINABLE a pi/4, la secante V466 est morte AUSSI a pi/4.
+LEÇONS : les trois resommations du dressing (1-u, 1/(1+u), e^-u)
+tombent dans la bande (0,053/0,69/0,39 sigma_c) - la fenetre ne
+les distingue PAS (limitation consignee) ; le signe du dressing
+(D4) et le pi (D9) sont fixes par la donnee, pas par le gout ;
+sqrt n'etait pas dans la liste bookee. D0 rejoue la ligne V467
+« redshift plein x^2 » a 2,3e-14 pres (dernier chiffre : ordre
+des threads BLAS). Gardes 12/12 vertes (c a 3,81e-19, fenetre
+V467 recalculee a 3,1e-15, fifth a 0,00e+00, identites spectrales
+exactes, ancre K unique). Ordre auteur en cours de route :
+utiliser les 32 threads du CPU - pin leve, scope CPUQuota=3200 %,
+duree 17,5 s (vs 32,0 s monothread). Genealogie : V466 (c pince)
+-> V467 (pente locale, fenetre) -> V468 (nommage mort, critere)
+-> V469 (la theorie elue DERIVE c : c = 1 - 16pi*x, le 16 est le
+spectre). Pieces : results/v469_theorie_eleue.json (+ _smoke, log
+hors-depot /tmp/v469_officiel.log).
+
+Le corpus est a 378 experiences (363 publication), 372 PASS
 + 6 rouges.

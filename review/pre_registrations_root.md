@@ -10918,3 +10918,92 @@ V467 (0 ; 0,1 ; 0,2 ; 2,6988 ; 135,654) sont HORS fenetre 3 sigma
 a <= 1e-09 avant tout usage (garde de certification du moteur).
 
 Duree attendue <= 2 min ; scope v468fenetre.
+
+## BOOKING V469_theorie_eleue (2026-11-20, ordre auteur
+« fait la derivation complete comme un grand physicien tu as tout ;
+l'horloge pese et la theorie elue » ; 54e experience, root_rebuild,
+tier 1, CPU SEUL ; <= 10 min ; GPU 0/1 NON touches)
+
+OBJET : la DERIVATION, pas le census. V468 a tue le nommage
+formulaire ; le critere d'acceptation est consigne (bande 3e-04
+sur la lecture, zero cadran, pas de COEF/v/loop^10 comme donnees).
+V469 derive l'ingredient par la THEORIE ELEUE : l'horloge 1/5
+(O4, alpha_10 = 1/25) recoit une reaction gravitaire d'echelle
+M_X ; module n_gen*x^2 (les cinq horloges des familles, n_gen =
+config physics.n_gen), dressing de boucle u = pi*(S3/S2)*x avec
+S2 = Tr(TL^2), S3 = Tr(TL^3) sur la matrice ENTIERE T.L du lien
+trace (V209 skeleton) - le coefficient 16 est DONNE par le
+spectre (S3/S2 = -16 exact attendus), pas choisi. eps_derive =
+n_gen*x^2*(1 + pi*(S3/S2)*x), c_derive = 1 + pi*(S3/S2)*x.
+INTERPRETATION DU CRITERE V468 consignee : COEF, v et loop^10
+en entree libre interdits ; x = M_X/M_P (adoption V96, M_P
+face-value config - convention V466) et 16*pi = 1/LOOP
+(constante structurelle du facteur de boucle de l'echelle) sont
+autorises - l'ingredient est defini par M_P.
+
+DERRIVATIONS BOOKÉES (12, zero cadran chacune ; eps ci-dessous,
+g_pred = 0,2*(1-eps), lecture machine V206 importee, verdicts
+V467 : SURVIT si dev <= 1e-04, GRIS <= 3e-04, sinon MEURT ;
+c_pred = 0,2*eps*(M_P/M_X)^2 confronte a la fenetre V467) :
+D0 redshift plein nu : eps = x^2 (controle : reproduit la ligne
+V467 redshift plein a <= 1e-12 sur dev et c_pred) ;
+D1 x^2 x n_gen : eps = 5x^2 ;
+D2 x^2 sur boucle : eps = x^2/(4*pi*LOOP) ;
+D3 ELU (dressing lineaire) : eps = 5x^2*(1 + pi*(S3/S2)*x) ;
+D4 retourne de signe : eps = 5x^2*(1 - pi*(S3/S2)*x) ;
+D5 geometrique : eps = 5x^2/(1 - pi*(S3/S2)*x) ;
+D6 exponentielle : eps = 5x^2*exp(pi*(S3/S2)*x) ;
+D7 bulle rung-10 phasees : eps = (S2phase/S2)*x^2/(4*pi) avec
+S2phase = sum dens_e*e^2*cos(e) (phase du rung 10 a l'horloge
+structurelle g = 1/5, e^{i(5*g*e)} -> cos(e)) ;
+D8 courant gravitationnel du desert : eps = (S2/sumdens)*x^2*
+ln(1/x)/(4*pi) ;
+D9 habillage sans pi (ancre 16) : eps = 5x^2*(1 + (S3/S2)*x) ;
+D10 ancre 4pi : eps = 5x^2*(1 - 4*pi*x) ;
+D11 ancre 32pi : eps = 5x^2*(1 - 32*pi*x).
+FENETRE-K consigne : K_obs := (1 - c)/x avec sa bande 3 sigma ;
+table des ancres {2pi, 4pi, 8pi, 16pi, 32pi, 16, e} - attendu :
+seule 16pi = 1/LOOP tombe dans la bande.
+PORTEE : pente locale de la lecture a pi/4 (difference centrale
++-1e-04) ; le shift prevu pi/4*eps_derive est consigne et compare
+a la bande - non discriminant attendu (sous bande), limitation
+consignee, PAS un cadran.
+E_false : 12 derivations nommees + 7 ancres ; si la famille
+dressing (coefficient donne par le spectre) est la seule a
+survivre, le hit est NON TRIVIAL au sens V438/V465 (le spectre
+ne proposait qu'une valeur pour le coefficient).
+
+BRANCHES/STATUTS BOOKES : si au moins une des D3/D5/D6 est
+SURVIT => C-PREDIT-DRESSING-SPECTRAL ; sinon si au moins une
+derivation est GRIS => C-GRIS-DRESSING-SPECTRAL ; sinon =>
+DERIVATION-ELEUECHEE. Aucun ajustement apres run.
+
+GARDES T0 : (1) c V466 rejoue : (0,2 - g_obs)*(M_P/M_X)^2 =
+0,92546257898452342 a <= 1e-12 ; (2) fenetre/sigma V467 recalculs
+depuis le json V467 (pente_locale, sigma_c, fenetre_c_3sigma) a
+<= 1e-12 ; (3) machine V206 rejoue fifth = 2,088106865906787 a
+<= 1e-09 avant usage ; (4) identites spectrales EXACTES sur la
+matrice entiere TL (V209.skeleton, scipy csr int64) : Tr(TL) = 0
+exact, Tr(TL^2) = 92160, Tr(TL^3) = -1474560, S3/S2 = -16 exact,
+et multiplicites {4:1120, -12:288, -32:32} coherentes (Somme =
+1440) - le coefficient du dressing est verifie AVANT le tribunal ;
+(5) n_gen lu dans config (= 5), LOOP lu dans config, jamais en
+dur.
+
+ADDENDA T0 (consigne AVANT tout run, sonde config faite 2026-11-20) :
+la cle citee physics.n_gen vaut 10 dans config (= le nombre de
+generateurs du lien, le range(10) de V209) - ce n'est PAS le 5
+booke des cinq horloges. Le 5 des formules bookees (5x^2, D1..D11)
+est physics.n_qubits = 5 (bit_length(32)-1, cl10/config.py:202 -
+la source de g_10 = 1/5 et alpha_10 = 1/25). Le script lit ce 5
+dans config (chk n_qubits == 5), jamais en dur ; les formules
+bookees et les verdicts sont inchanges. TL (V209.skeleton) est
+complex128 avec partie imaginale ENTIERE non nulle (12288
+entrees, max |imag| = 2) - la garde (4) se joue sur la PAIRE
+d'entiers de Gaussiens (rint(.real), rint(.imag)) en csr int64
+exacte, comme le font deja les blocs de Lagrange de V209 ; la
+partie reelle seule DONNE S2 = 43008, S3/S2 = -7 (faux spectre) -
+conserve, la garde porte sur le spectre certifie {4, -12, -32} de
+la matrice complete.
+
+Duree attendue <= 3 min ; scope v469eleue.

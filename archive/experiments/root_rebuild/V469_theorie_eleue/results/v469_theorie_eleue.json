@@ -1,0 +1,302 @@
+{
+ "status": "C-PREDIT-DRESSING-SPECTRAL",
+ "verdict": "C-PREDIT-DRESSING-SPECTRAL",
+ "data": {
+  "c_valeur_rejouee": "0.92546257898452342",
+  "x_MX_sur_MP": "0.00147433429711",
+  "M_P_M_X_2": "460053.207438",
+  "sigma_c_V467": "0.00803838109809",
+  "fenetre_c_3sigma_V467": [
+   "0.90134743569025",
+   "0.9495777222788"
+  ],
+  "n_star_0sur2": 10,
+  "coef_float64_0sur2": "2.0881068659066884",
+  "spectrale": {
+   "S1": 0,
+   "S2": 92160,
+   "S3": -1474560,
+   "S3_sur_S2": -16,
+   "dim": 1440,
+   "multiplicites": {
+    "4": 1120,
+    "-12": 288,
+    "-32": 32
+   }
+  },
+  "S2phase": "50618.8487678",
+  "C_eff_D7": "0.5492496611",
+  "derivations": [
+   {
+    "nom": "D0 redshift plein nu",
+    "construction": "eps = x^2",
+    "eps": "2.17366161964e-6",
+    "g_pred": "0.19999956526767607",
+    "n_star": 10,
+    "coef": "2.0856073355907254",
+    "dev": "0.00904322441689",
+    "c_pred": "0.2",
+    "ecart_c_sigma": "90.2498",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D1 x^2 x n_gen",
+    "construction": "eps = 5*x^2",
+    "eps": "1.08683080982e-5",
+    "g_pred": "0.19999782633838036",
+    "n_star": 10,
+    "coef": "2.075637038589904",
+    "dev": "0.000927072583928",
+    "c_pred": "1.0",
+    "ecart_c_sigma": "9.27269",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D2 x^2 sur boucle",
+    "construction": "eps = x^2/(4*pi*LOOP)",
+    "eps": "8.69464647855e-6",
+    "g_pred": "0.19999826107070429",
+    "n_star": 10,
+    "coef": "2.07812544499134",
+    "dev": "0.00156133381751",
+    "c_pred": "0.8",
+    "ecart_c_sigma": "15.6079",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D3 ELU (dressing lineaire)",
+    "construction": "eps = 5*x^2*(1 + pi*(S3/S2)*x)",
+    "eps": "1.00628781659e-5",
+    "g_pred": "0.19999798742436683",
+    "n_star": 10,
+    "coef": "2.076558770621165",
+    "dev": "5.340552667e-6",
+    "c_pred": "0.925891875252",
+    "ecart_c_sigma": "0.0534058",
+    "verdict": "SURVIT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D4 retourne de signe",
+    "construction": "eps = 5*x^2*(1 - pi*(S3/S2)*x)",
+    "eps": "1.16737380305e-5",
+    "g_pred": "0.19999766525239389",
+    "n_star": 10,
+    "coef": "2.0747156873959676",
+    "dev": "0.00184842377786",
+    "c_pred": "1.07410812475",
+    "ecart_c_sigma": "18.492",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D5 geometrique",
+    "construction": "eps = 5*x^2/(1 - pi*(S3/S2)*x)",
+    "eps": "1.011844883e-5",
+    "g_pred": "0.19999797631023399",
+    "n_star": 10,
+    "coef": "2.0764951634550597",
+    "dev": "6.89477187723e-5",
+    "c_pred": "0.931004967712",
+    "ecart_c_sigma": "0.689491",
+    "verdict": "SURVIT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D6 exponentielle",
+    "construction": "eps = 5*x^2*exp(pi*(S3/S2)*x)",
+    "eps": "1.00919988369e-5",
+    "g_pred": "0.19999798160023262",
+    "n_star": 10,
+    "coef": "2.0765254383594276",
+    "dev": "3.86728144044e-5",
+    "c_pred": "0.928571286877",
+    "ecart_c_sigma": "0.386733",
+    "verdict": "SURVIT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D7 bulle rung-10 phasees",
+    "construction": "eps = (S2phase/S2)*x^2/(4*pi), S2phase = sum dens_e*e^2*cos(e)",
+    "eps": "9.50061831366e-8",
+    "g_pred": "0.19999998099876337",
+    "n_star": 10,
+    "coef": "2.08799755843832",
+    "dev": "0.0114334472645",
+    "c_pred": "0.0087415798557",
+    "ecart_c_sigma": "114.043",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D8 courant gravitationnel du desert",
+    "construction": "eps = (S2/sumdens)*x^2*ln(1/x)/(4*pi)",
+    "eps": "7.21738016702e-5",
+    "g_pred": "0.19998556523966597",
+    "n_star": 10,
+    "coef": "2.0065861490509422",
+    "dev": "0.0699779621229",
+    "c_pred": "6.64075779027",
+    "ecart_c_sigma": "711.001",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D9 habillage sans pi (ancre 16)",
+    "construction": "eps = 5*x^2*(1 + (S3/S2)*x)",
+    "eps": "1.06119317881e-5",
+    "g_pred": "0.19999787761364238",
+    "n_star": 10,
+    "coef": "2.0759303936828792",
+    "dev": "0.000633717490953",
+    "c_pred": "0.976410651246",
+    "ecart_c_sigma": "6.3381",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D10 ancre 4pi",
+    "construction": "eps = 5*x^2*(1 - 4*pi*x)",
+    "eps": "1.06669506151e-5",
+    "g_pred": "0.19999786660987698",
+    "n_star": 10,
+    "coef": "2.0758674358889233",
+    "dev": "0.000696675284909",
+    "c_pred": "0.981472968813",
+    "ecart_c_sigma": "6.96787",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "D11 ancre 32pi",
+    "construction": "eps = 5*x^2*(1 - 32*pi*x)",
+    "eps": "9.25744823351e-6",
+    "g_pred": "0.1999981485103533",
+    "n_star": 10,
+    "coef": "2.077480883635509",
+    "dev": "0.000916772461677",
+    "c_pred": "0.851783750504",
+    "ecart_c_sigma": "9.16588",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   }
+  ],
+  "K_obs": "50.55666219",
+  "K_obs_sur_pi": "16.092685",
+  "fenetre_K_3sigma": [
+   "34.20003036",
+   "66.91329402"
+  ],
+  "ancres_K": [
+   {
+    "ancre": "2pi",
+    "valeur": "6.283185307",
+    "dans_bande": false
+   },
+   {
+    "ancre": "4pi",
+    "valeur": "12.56637061",
+    "dans_bande": false
+   },
+   {
+    "ancre": "8pi",
+    "valeur": "25.13274123",
+    "dans_bande": false
+   },
+   {
+    "ancre": "16pi",
+    "valeur": "50.26548246",
+    "dans_bande": true
+   },
+   {
+    "ancre": "32pi",
+    "valeur": "100.5309649",
+    "dans_bande": false
+   },
+   {
+    "ancre": "16",
+    "valeur": "16.0",
+    "dans_bande": false
+   },
+   {
+    "ancre": "e",
+    "valeur": "2.718281828",
+    "dans_bande": false
+   }
+  ],
+  "portee_pi4": {
+   "pente_pi4_pm1e-4": "7393.405308",
+   "shift_pi4": "0.058432788",
+   "pente_pi4_pm1e-5": "-2077.988199",
+   "shift_pi4_fine": "0.016423101"
+  },
+  "branche": "D3/D5/D6 SURVIT",
+  "duree_s": 17.5,
+  "checks": [
+   {
+    "name": "T0-1 c V466 : (0,2 - g_obs)*(M_P/M_X)^2 = 0.92546257898452342 rejoue a 3.81e-19 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 fenetre V467 : sigma_c recalculee = SIG*(M_P/M_X)^2/pente_locale(json) = 0.00803838109809 vs json 0.00803838109809 (|d| = 3.11e-15 <= 1e-12) ; fenetre c +- 3 sigma_rec rejouee a 6.58e-15 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 machine V206 : fifth = 2,088106865906787 rejoue a 9.86e-14 <= 1e-09 avant usage (n* = 10)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-4a TL = paire d'entiers de Gaussiens EXACTE (V209.skeleton, dim 1440, nnz R/I = 10752/12288, max|imag| = 2, rint exact = True)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-4b Tr(TL) = 0 exact (re 0, im 0) ; Tr(TL^2) = 92160 (im 0) attendu 92160 ; Tr(TL^3) = -1474560 (im 0) attendu -1474560 ; S3/S2 = -16 ; S3 = -16*S2 : True ; S2//1440 = 64 attendu 64",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-4c multiplicites par les moments (Cramer exact, det = -11520) : {4: 1120, -12: 288, -32: 32}, somme = 1440 (attendu 1440) ; 3e moment 64a - 1728b - 32768c = -1474560 = Tr(TL^3) : True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-5 config lues : physics.n_qubits = 5 (le 5 des cinq horloges, source de g_10 = 1/5 et alpha_10 = 1/25 - ADDENDA booking ; physics.n_gen = 10 = generateurs du lien, consigne) ; LOOP = 0.019894367886486918 ; 16*pi*LOOP - 1 = 5.17e-17 (16pi = 1/LOOP structurelle)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-D0 : eps = x^2 rejoue la ligne V467 \u00ab redshift plein x^2 \u00bb : dev = 0.00904322441689 vs json V467 0.00904322441712 (|d| = 2.30e-13 <= 1e-12) ; verdict MEURT = MEURT",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-K : K_obs = (1 - c)/x = 50.55666219 = 16.092685*pi ; bande K 3sigma = [34.20003, 66.913294] ; ancres dans la bande = ['16pi'] - exactement une, 16pi = 1/LOOP : True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-portee (informatif, attendu INVERSE consigne) : pente locale de la lecture a pi/4 = 7393.405308 (+-1e-04, saut de rung 204 inclus) / -2077.988199 (+-1e-05, feuille 208) ; shift prevu pi/4*eps_derive = 0.058432788 (grossier) / 0.016423101 (fin) vs bande 1e-04 : AU-DESSUS (= 2.04309 sigma_c) - NON discriminant ATTENDU, DISCRIMINANT MESURE (le\u00e7on : secante V466 morte aussi a pi/4)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES-D3 (elu) : eps_derive = 1.00628781659e-5 vs eps_obs V467 1.00582124417e-5 ; ecart = 4.666e-9 = 0.05341 sigma_eps ; c_pred = 1 + pi*(S3/S2)*x = 0.92589187525216 ; ecart a c = 0.000429296 = 0.05341 sigma_c ; dev machine = 5.340552667e-6 -> SURVIT",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : tribunal des 12 derivations bookees - 3 SURVIT (D3, D5, D6), 0 GRIS, 9 MEURT ; K_obs = 50.55666219 = 16.092685*pi ; ancre unique dans la bande = 16pi = 1/LOOP ; portee pi/4 AU-DESSUS bande (attendu inverse consigne) ; branche D3/D5/D6 SURVIT -> C-PREDIT-DRESSING-SPECTRAL ; duree 17.5s ; scope v469eleue",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "C-PREDIT-DRESSING-SPECTRAL"
+ }
+}
