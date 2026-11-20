@@ -1,0 +1,131 @@
+{
+ "id": "V463_monopole_weyl_48_touches",
+ "tier": 1,
+ "status": "SMOKE-COMPLETE (verdicts non rendus) : 15 checks, 0 rouges : aucune",
+ "pass": true,
+ "paper": false,
+ "verdict": "SMOKE-COMPLETE (verdicts non rendus) : 15 checks, 0 rouges : aucune",
+ "cpu_backend": "CPU SEUL (BLAS 1 fil, nice 19 apres le --, scope v463offsys MemoryMax 2000M swap 0) ; GPU 0/1 non touches ; cupy/torch jamais importes",
+ "artefacts_lus": [
+  "V460"
+ ],
+ "data": {
+  "orbites": [
+   {
+    "x0": 1.571502,
+    "n": 1,
+    "charges": [
+     0
+    ],
+    "somme": 0
+   }
+  ],
+  "rows": [
+   {
+    "line": 0,
+    "x0": 1.571502008994755,
+    "q": [
+     1.571502008994755,
+     1.571502008994755,
+     0.0
+    ],
+    "charges": {
+     "0.001": {
+      "chern": -2.7464305854534323e-32,
+      "int": 0,
+      "iso_min": 0.014070829347566762,
+      "selmarg": 0.014067335341581383,
+      "isole": true
+     }
+    },
+    "rayons_passants": [
+     0.001
+    ]
+   }
+  ],
+  "counts": {
+   "touches": 1,
+   "non_zero": 0,
+   "total_charge": 0
+  },
+  "duree_s": 2.238830804824829
+ },
+ "checks": [
+  {
+   "name": "T0-backend: numpy seul (CL10_BACKEND=numpy), aucun cupy/torch importe - GPU immotive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-w2: iw = i.g1..g10 (cl10.cpt.pseudoscalar) : (iw)^2 = I a 0.0e+00 <= 1e-12, hermitecite 0.0e+00 <= 1e-12, |tr(iw)| = 0.0e+00, split total n+ = 16 / n- = 16 (miroir 16/16 consigne V52/V59) ; datum w^2 = -I dev 0.0e+00 ; w de cl10.cpt == w de cl10.clifford a 0.0e+00",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-w2-suite: w de cl10.altcell.pseudoscalar_sig(0) (signature Cl(10,0)) == w de cl10.cpt a 0.0e+00 <= 1e-12 (le meme objet des deux cotes de la bibliotheque)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-moteur: le moteur recopie de V192 (kron(P6, U^6) aux angles (0,2 ; 0,2 ; 0,2)) == le pas publie SC.bloch aux douze M : max dev 1.5e-15 <= 1e-14 ; miroir du module complete : phases(U32^6) == phases(U16^6) U conj a 2.7e-15 <= 1e-12 (le module 256 porte 2x la multiplicite du 128)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-12noeuds-compte: cl10.supercell.M_POINTS (liste certifiee \u00ab star 12, C2v \u00bb) compte 12 noeuds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-orbite: les douze gaps des M sont EGAUX a 2.0e-15 <= 1e-12 (une seule orbite O_h \u2014 ADDENDA V459-0 (1)) ; gap consigne 2.002895e-04 (attendu 2,003e-04 \u2014 V102/V142)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-fabrication: artefacts LUS = ['V460'] \u2014 sous-ensemble des licites {V460} ; RIEN D'AUTRE (liste interdite verbatim V458/V460 : ['V308', 'V325', 'V411', 'V414', 'V420', 'V436', 'V437', 'V450', 'V452', 'V453', 'V455']) ; batterie et scanning homes jamais touches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-anchor-V460: les 48 touches de V460 (data.zeros_table) sont re-certifiees gap_of(step(q_zero)) <= 1e-12 avec le MEME moteur recopie ; max observe 7.1e-15 ; toute perte = recopie moteur CASSEE (pattern T0-anchor-V459 du pli V460)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-rep: le representant booke (ligne 0, x = 1,5715020) est present dans zeros_table",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T0-kron (ADDENDA V463-0 (1)+(8)) : reconstruction par facteurs (eig P6 8x8 x eig U32 constant) vs eig COMPLET du step32 256 : phases tri\u00e9es \u00e9gales a 1e-10 et projecteur du fibre retenu \u00e9gal a 4.7e-12 <= 1e-10 sur 12 M + 8 points de filet autour du representant \u2014 la route factorisee est la MEME machinerie",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-entiers: tout Chern rendu satisfait |Chern - arrondi| <= 1e-06 (Fukui-Hosotani : la somme des arg de plaquettes est 2pi x entier PAR construction ; un echec = filet mord l'isolement) \u2014 0 contre-exemples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-isolation (ADDENDA V463-0 (5)+(8) : gap absolu fibre/non-fibre >= 1e-09 ET coherence \u2014 ecart de la paire consecutive minimale <= 0,5 x le deuxieme plus petit ecart circulaire, en chaque point du filet) : chaque touche a AU MOINS UN rayon booke passant \u2014 0 touches sans passant ; zero passant = MACHINERY-BROKEN comme booke",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-stabilite-rayon: le Chern est le MEME entier sur tous les rayons passants (1e-02 representants en datum) \u2014 0 divergences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-orbite-O_h (ADDENDA V463-0 (3) \u2014 garde CORrigee : les impropres retournent le SIGNE ; la garde est |charge| egale sur les 12 points de chaque orbite) \u2014 0 orbites incoherentes ; signes et sommes par orbite CONSIGNES (datum)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SCAN-somme-NN: somme des charges des 48 touches = 0 \u2014 le theoreme Nielsen\u2013Ninomiya impose 0 sur la BZ entiere ; un calcul qui la viole EST casse (garde, pas theoreme en accusation)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "property": "Berry-monopole charge (Fukui-Hosotani, integer invariant) of each of the 48 gapless touches certified by V460, at three book radii with an isolation guard ; N-N total-sum guard ; orbit |charge| guard ; paper untouched"
+}

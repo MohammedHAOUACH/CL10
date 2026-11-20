@@ -4833,5 +4833,51 @@ results/v462_ladder_g2_admissible_scan.json (officiel) +
 v462_ladder_g2_admissible_scan_smoke.json + logs hors-depot
 (v462_officiel.log, v462_smoke.log).
 
-Le corpus est a 371 experiences (363 publication), 365 PASS
+**V463, quarante-huitieme compagnon (booking 2026-11-20, ordre
+auteur « corrige, trouve des solutions comme un grand physicien
+pour resoudre le resultat negatif » ; ADDENDA V463-0 consomme)** —
+O10-TOUCHE-TRIVIALES (verdict booke) : charge topologique des 48
+touches gapless de V460 — Chern de Fukui–Hosotani du fibre sur
+spheres isolantes ({3e-04, 1e-03, 3e-03} aux 48 + 1e-02 aux 4
+representants, filet 33x64, orientation sortante). PREMIER
+officiel MACHINERY-BROKEN consigne (93 s, 36/48 touches sans rayon
+passant — les gardes ONT FAIT LEUR TRAVAIL, zero science portee) ;
+la relance exigeait une RELECTURE DE LA SEMANTIQUE A LA SOURCE :
+cl10/altcell.py:618 — gap_at = MIN |PHASE| des autovaleurs, JAMAIS
+un ecart de phases consecutives. Le sans-gap de la lignee est donc
+une BANDE QUI TRAVERSE la phase 0 ; donnee sonde CONSIGNEE : au
+module 128 (kron(P6, U16)) il n'y a qu'UNE seule bande a
+|phase| ~ 0 par zero — le 128 ne porte pas le fibre a deux bandes,
+et son spectre kron contient des coincidences de phase EXACTES
+permanentes (p. ex. −2,41137712 deux fois a q_zero) sans rapport
+avec gap_at. L'objet CORRECT (ADDENDA (8)) : le module 256 =
+kron(P6, U32) — celui ou V459/V460 comptent ng = 2, n+ = n- = 1 —
+fibre = couple bande+miroir (les 2 plus petites |phase|), garde
+d'isolation (5) rejouee (gap absolu >= 1e-09 ET marge s2/s3 <=
+0,5 en chaque point). Second officiel : 197 s <= 1 h, 15/15 gardes
+vertes (T0-anchor-V460 : 48/48 re-certifiees <= 1e-12, max
+7,1e-15 ; T0-kron step32 : phases et projecteur egaux a 4,7e-12 —
+route factorisee == eig complet) ; 144 Chern (48 x 3 rayons) TOUS
+entierement NULS (max |Chern − arrondi| 2,83e-15) ; 1e-02 aux 4
+representants : 0 (iso >= 1,0e-02, selmarg <= 3,5e-02) ;
+datum-garde route eig-complet 2112 points sur le representant :
+5,10e-16 ; garde orbitale O_h : 4 orbites x 12 charges toutes 0 ;
+somme Nielsen–Ninomiya = 0 (garde, pas theoreme en accusation).
+Verdict : les touches ne sont PAS des monopoles de Weyl charges —
+aucun reinterpretage ne sauve la claim chirale du residu O10 ;
+O10 ferme STRUCTURELLEMENT (chaine : V459 recense, V460 deplace
+et certifie les 48 zeros vectoriels, V463 pese la charge = 0).
+Chern = entier topologique : E_false inapplicable (discretion
+consignee AVANT au booking, pattern V436/V437). Garde orbitale
+bookee corrigee en (3) (les impropres O_h retournent le SIGNE ;
+garde = |charge| egale, somme par orbite consignee), pattern
+V456-2/V462-0. CPU seul, GPU 0/1 NON touches, RAM 90 Mo hwm.
+Genealogie : V192 (moteur) → V459 (census sans chiralite) → V460
+(48 zeros deplaces) → V463 (charge nulle, fermoir de la chaine).
+Pieces : results/v463_monopole_weyl_48_touches.json (officiel) +
+v463_monopole_weyl_48_touches_smoke.json + logs hors-depot
+(v463_officiel_attempt1.log — MACHINERY-BROKEN consigne,
+v463_officiel_attempt2.log, smoke foreground).
+
+Le corpus est a 372 experiences (363 publication), 366 PASS
 + 6 rouges.

@@ -10436,3 +10436,114 @@ FABRICATION : artefacts LUS : V460 (officiel, points) et V459
 (chaine d'ancrage) — RIEN D'AUTRE (liste interdite V458/V460
 verbatim : V308/V325/V411/V414/V420/V436/V437/V450/V452/V453/V455)
 ; garde T0-fabrication.
+
+ADDENDA V463-0 (2026-11-20, consomme AVANT l'officiel — mesures de
+préparation + correction de GARDE, pattern V456-2/V462-0, science
+inchangee) :
+(1) COUT/STRUCTURE : la mesure donne step(q) = 128 x 128 =
+kron(P6 8x8 , U16 16x16) (le module 256 de V460 = 2x ce module 128
+par le miroir consigne) ; eig(128) complet = 2,5e-02 s — le filet
+booke (48 x 2 rayons x 2112 + 4 x 2112 ~ 2,1e+05 evals) couterait
+~88 min : DEPASSEMENT de la contrainte auteur 1 h. Route retenue :
+diagonalisation par les facteurs (eig P6 ~ 3e-05 s, eig U16 ~
+1e-04 s), bandes = paires (m, n) a phase = angle(P6_m) + angle
+(U16_n) mod 2pi, vecteurs = kron(vP6_m, vU16_n), overlaps factorises
+(V = VM x VU elementaire) ; GARDE T0-kron : reconstruction par
+facteurs vs eig complet du meme step sur 12 M + 12 points de filet
+: phase et projecteur du fibre retenus egaux a 1e-10 (recopie
+d'equivalence prouvee, pas supposee) ; DATUM : UN representant (
+ligne 0, zero x = 1,5715020) est calcule AUSSI par la route eig
+complet (2112 evals ~ 53 s) — charge identique exiger.
+(2) RAYONS : garde d'isolation risque de mordre a r = 1e-03 (trous
+de ligne a ~1e-06 de gap consignes V460) ; ensemble de rayons
+PORTÉ à {3e-04, 1e-03, 3e-03} pour les 48 points + 1e-02 pour les
+4 representants ; le rayon retenu est celui du PLUS PETIT qui
+passe l'isolation ; stabilite exigeée sur AU MOINS DEUX rayons
+passants ; un seul passant = datum consigne, zero passant =
+MACHINERY-BROKEN (comme booke).
+(3) CORRECTION DE GARDE ORBITALE : la garde bookee « les 12 points
+d'une meme orbite O_h portent la MEME charge » est FAUSSE par
+construction — O_h contient des impropres (inversion) qui
+RETournent le signe de la charge de monopole ; la garde devient :
+|charge| egale sur les 12 points de chaque orbite (garde
+MACHINERY) + somme par orbite et signe par point CONSIGNES comme
+datum (la somme globale 48 = 0 reste garde N–N comme bookee).
+(4) FICHIER : le script V463 recopie le bloc moteur de V460
+(verbatim) ; SMOKE = 1 point x rayon 1e-03 x filet 16 x 32 plus
+T0-kron et T0-anchor complets.
+(5) CORRECTION DE LA GARDE D'ISOLATION (smoke V463 consomme AVANT
+l'officiel — la garde bookee etait FAUSSE par construction, pattern
+V456-2/V462-0, science inchangee) : le critere booke « iso >= 4 x
+max|phase| du fibre » comparait des ECHELLES sans rapport (l'ecart
+fibre/non-fibre et l'etalement des phases du fibre sur la sphere
+— ce dernier croit comme v x r et n'a rien a voir avec la sante du
+fibre). Le critere CORRECT est en deux clauses, toutes deux
+mesurees au smoke : (i) COHERENCE DE SELECTION : en CHAQUE point
+du filet, les deux bandes retenues sont bien les deux plus petites
+|phase| avec marge — 2eme plus petite |phase| <= 0,5 x 3eme plus
+petite (un glissement d'une bande tierce dans le fibre = sphere
+trop grosse pour le cone d'isolation du contact) ; (ii) GAP
+ABSOLU : ecart de phase minimal fibre/non-fibre >= 1e-09 (bruit
+float64 des eig a 1e-14, marge 5 ordres). Le minimum de l'ecart
+et la marge de selection sont CONSIGNES par (point, rayon) en
+datum ; rayon retenu = plus petit des rayons bookees passant (i)
+ET (ii) ; stabilite sur >= 2 rayons passants comme booke.
+(6) GARDE ORBITALE : groupe sans rayon passant = NON evalue
+(vide — deja couvert par SCAN-isolation), pas une divergence.
+(7) SELECTION DU FIBRE CORRIGEE (PREMIER officiel V463 consomme —
+rendu MACHINERY-BROKEN a 93 s : 36 touches/48 sans rayon passant ;
+les gardes ONT FAIT LEUR TRAVAIL, zero science portee) : la
+sonde exacte sur les q_zero de V460 montre que la touche n'est
+PAS la paire aux deux plus petites |phase| : UNE seule bande
+passe par la phase 0 (d'ou le ng = 2 compte par V460 dans le
+module 256 = bande 128 + son miroir — donnee V460 intacte,
+jamais reinterpretee ici), et la PAIRE QUI SE TOUCHE (gap_of =
+1e-14 a q_zero) est degeneree a une phase fixe +0,073191240...
+(0,0732 = 2 x 0,03669 visibles aux deux zeros — valeur constatee,
+pas expliquee). Le premier officiel a donc calcule le Chern du
+fibre « deux plus petites |phase| » = OBJET NON BOOKE, et la
+garde de coherence de selection l'a DENONCE (selmarg 0,5-0,86 aux
+36 touches ; seule l'orbite x = 1,5715 passait 0,28 — ses Chern 0
+ne decident rien non plus, meme objet faux). fibre CORRECT =
+paire de phases CONSECUTIVES (ordre circulaire) de plus petit
+ecart — la paire dont l'ecart s'annule a q_zero, ou que ce soit
+de la phase ; coherence : ecart de la fibre <= 0,5 x le deuxieme
+plus petit ecart circulaire ; isolation : distance de phase
+fibre/non-fibre >= 1e-09 (inchangee). Le log du premier officiel
+est CONSERVE hors-depot (v463_officiel_attempt1.log) ; relance
+sous les criteres (i)-(ii) de (5) + cette selection, MEMES
+verdicts bookees — la donnee portee sera le Chern de la vraie
+paire. Le theoreme N–N garde son sens : somme des charges des
+vraies paires sur la BZ = 0.
+(8) LE FIBRE EST AU MODULE 256, PAS 128 (sonde consomme AVANT le
+second officiel — RELECTURE DE LA SEMANTIQUE A LA SOURCE, pattern
+des ancres de lignes : cl10/altcell.py:618 gap_at = MIN |PHASE|
+des autovaleurs — jamais l'ecart de phases consecutives) : le
+sans-gap de la lignee (papier, V102, V459, V460 : gap 1e-15 aux
+48 zeros, gaps 2,003e-04 aux M, vitesses fermi = pente de
+|phase|) est une BANDE QUI TRAVERSE LA PHASE 0. Donne CONSIGNEE
+par la sonde : au module 128 (step = kron(P6, U16)), IL N'Y A
+QU'UNE SEULE bande a |phase| ~ 1e-15 a chacun des 48 zeros —
+le 128 ne porte donc PAS le fibre a deux bandes de la touche ;
+et le spectre 128 contient des coincidences de phase EXACTES
+permanentes dues a la structure kron (p. ex. -2,41137712 deux
+fois a q_zero : paires (m,n) de sommes d'angles identiques) —
+des croissements accidentels sans rapport avec gap_at, etranglers
+a la phase 0. La (7) (« paire consecutive minimale ») etait donc
+AUSSE un objet FAUX — corrige ici. L'objet correct : le module
+256 = step32 = kron(P6, U32) (U32 CONSTANT — le MEME module ou
+V460/V459 comptent ng = 2 et n+ = n- = 1 a 1e-09 ; ligne verbatim
+V459 « le module 256 porte 2x la multiplicite du 128 ») : a
+q_zero, exactement DEUX bandes a |phase| <= 1e-09 (la bande et
+son miroir — donnee V460 ng = 2, jamais reinterpretee) ; le fibre
+de la touche = ces DEUX bandes (traversee de 0 par le couple
+bande+miroir), c'est-a-dire la selection « deux plus petites
+|phase| » — celle de l'attempt 1 — appliquee AU 256 avec les
+criteres (5) (marge s2/s3 <= 0,5 ; gap absolu >= 1e-09). Gardes
+: T0-kron rejouee sur step32 (facteurs P6 x eig(U32 constant) vs
+eig complet 256 : phases et projecteur <= 1e-10) ; route eig
+complet en datum-garde sur le representant. Couts : eig(32) une
+fois (U32 constant), eig(P6) par point — MEME vitesse ; filet
+256 x 2 = 17 Mo. Verdicts inchangees. Le premier officiel
+(MACHINERY-BROKEN) et le smoke (7) restent consignes ; la
+selection (7) est retiree comme objet faux, la (5) revient.
