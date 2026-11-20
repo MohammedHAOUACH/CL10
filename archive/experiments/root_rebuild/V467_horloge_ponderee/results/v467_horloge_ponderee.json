@@ -1,0 +1,171 @@
+{
+ "status": "C-PINCE-RESOLU-GRAVITE-NOMMEE-MORTE",
+ "verdict": "C-PINCE-RESOLU-GRAVITE-NOMMEE-MORTE",
+ "data": {
+  "sigma_coef_consignee": "0.0001",
+  "n_star_0sur2": 10,
+  "coef_float64_0sur2": "2.088106865906787",
+  "g_root_bissection": "0.19999798835751166071",
+  "c_valeur_rejouee": "0.92546257898452342",
+  "M_P_M_X_2": "460053.207438",
+  "recoupement": {
+   "n_star_mp": {
+    "0.2": 10,
+    "g_root": 10
+   },
+   "n_star_float64": {
+    "0.2": 10,
+    "g_root": 10
+   },
+   "def_mp": {
+    "0.2": "0.96441320154820239",
+    "g_root": "0.96387875698642231",
+    "ecarts": [
+     "7.36808e-15",
+     "1.17382e-14"
+    ]
+   }
+  },
+  "pente_locale": "5723.20722076",
+  "pente_secante_V466": "1.06153217251",
+  "ratio_pentes": "5391.459033",
+  "x_MX_sur_MP": "0.00147433429711",
+  "modeles": [
+   {
+    "nom": "lapse-1 (module, g00=-1)",
+    "eps": "0.0",
+    "g_pred": "0.2",
+    "n_star": 10,
+    "coef": "2.088106865906787",
+    "dev": "0.011542754733",
+    "c_pred": "0.0",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "redshift patch stationnaire x^2/2",
+    "eps": "1.08683080982e-6",
+    "g_pred": "0.19999978263383804",
+    "n_star": 10,
+    "coef": "2.0868567524016948",
+    "dev": "0.0102926412279",
+    "c_pred": "0.1",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "redshift plein x^2",
+    "eps": "2.17366161964e-6",
+    "g_pred": "0.19999956526767607",
+    "n_star": 10,
+    "coef": "2.085607335590956",
+    "dev": "0.00904322441712",
+    "c_pred": "0.2",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "lineaire boucle LOOP*x",
+    "eps": "2.93309488944e-5",
+    "g_pred": "0.19999413381022112",
+    "n_star": 10,
+    "coef": "2.0546125645805082",
+    "dev": "0.0219515465933",
+    "c_pred": "2.69875942321",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   },
+   {
+    "nom": "e-fold un pas x",
+    "eps": "0.00147433429711",
+    "g_pred": "0.19970513314057778",
+    "n_star": 10,
+    "coef": "0.9043560846161971",
+    "dev": "1.17220802656",
+    "c_pred": "135.654444444",
+    "verdict": "MEURT",
+    "croisement": "OK"
+   }
+  ],
+  "eps_obs": "1.00582124417e-5",
+  "sigma_g_obs_corrige": "1.74727204769e-8",
+  "sigma_eps": "8.73636023847e-8",
+  "sigma_c": "0.00803838109809",
+  "fenetre_eps_3sigma": [
+   "9.79612163454e-6",
+   "1.03203032489e-5"
+  ],
+  "fenetre_c_3sigma": [
+   "0.90134743569025",
+   "0.9495777222788"
+  ],
+  "c_resolu_pm_sigma": "0.92546257898452342 +- 0.008038381098",
+  "sigma_g_obs_V466_secante": "9.42034566545e-5",
+  "branche": "A (raide)",
+  "addenda_v466_0_requis": true,
+  "duree_s": 245.8,
+  "checks": [
+   {
+    "name": "T0-config: v_over_mplanck_observed / loop^10 = COEF rejouee a 0.0e+00 (chemin float64 identique a config)",
+    "pass": true,
+    "detail": "COEF = 2.076564111173832"
+   },
+   {
+    "name": "T0-V233a: la MACHINE V206 rejoue fifth = 2.088106865906787 a 0.00e+00 <= 1e-09 (n* = 10)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-V233b: controle du tribunal - dev(0,2) = |coef - COEF| = le datum V233 score_hierarchy 1/5 : |1.15e-02 - 0.01154275473295474| = 2.60e-16 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-bissection: crochet [0.19999, 0.20013] en signe (f(lo) = -0.04525334744 < 0 < f(hi) = 0.8979960247)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-V233c: racine bissee = readings.g_obs V233 : |0.19999798835751166 - 0.19999798835751165| = 1.07e-17 <= 1e-09",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-f_10: |F_10(g_obs)| vs physics.f_10_measured 0.019186 : ecart 1.02e-05 <= 2e-05",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-c: (0,2 - g_obs)*(M_P/M_X)^2 = 0.92546257898452342 rejoue a 3.81e-19 <= 1e-12 (V466 face-value)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-ancre-V209: le ladder certifie nu rejoue a pi/4+1e-8 (dps 50) : first_crossing_n = 208 (feuille 208), deficit 0.9898678167368704 vs feuille 0.9898678167368703 (|d| = 1.11e-16 <= 1e-9)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-recoupement: les DEUX moteurs lisent la meme partition au rung 10 (n* mp = 10/10 vs float64 10/10) : def_mp(0,2) = 0.9644132015482024 vs (fifth/3)^0.1 (|d| = 7.37e-15 <= 1e-06) ; def_mp(g_obs) = 0.9638787569864223 vs (COEF/3)^0.1 (|d| = 1.17e-14 <= 1e-06)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES-pente: pente locale 5723.2 (difference centrale +-2e-06) vs secante V466 1.0615 - critere consigne (>= 100) : BRANCHE A (raide)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-tribunal-controle: le modele lapse-1 (eps=0) rejoue le datum V233 : dev = 0.011542754733 = 0,01154275473295474 -> MEURT (115 sigma)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : tribunal des 5 couplages nommes - 0 SURVIT, 0 GRIS ; pente locale 5723.2072 (secante V466 1.0615322) ; sigma(g_obs) = 1.74727e-8 (vs 9,42e-05 propage par la secante) ; c = 0.92546257898452342 +- 0.008038381098 ; fenetre c 3sigma = [0.90134743569025, 0.9495777222788] ; fenetre eps 3sigma = [9.79612163454e-6, 1.03203032489e-5] ; BRANCHE A (raide) -> C-PINCE-RESOLU-GRAVITE-NOMMEE-MORTE",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "C-PINCE-RESOLU-GRAVITE-NOMMEE-MORTE"
+ }
+}

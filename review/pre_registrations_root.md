@@ -10815,3 +10815,55 @@ n'est plus une conjecture, c'est une EQUATION A RESOUDRE
 qui ferait c = 1 (M_X = 1,8e16*sqrt(c)) - si un mecanisme
 naturel c = 1 survient, c'est l'ECHELLE du mariage qui bougerait
 (re-adoption = decision auteur, pas un dial).
+
+## BOOKING V467_horloge_ponderee (2026-11-20, ordre auteur
+« fait le fait tous » ; 52e experience, root_rebuild, tier 1,
+CPU SEUL ; <= 10 min ; GPU 0/1 NON touches)
+
+OBJET : tester l'ingredient « l'horloge pese » COMME MECANISME.
+(1) Garde d'arithmetique : la pente locale de la lecture certifiee
+a la racine g_obs, mesuree par difference centrale a +-2e-06
+(machines V206 float64, importees sans recopie) ; la pente secante
+{1/5, pi/4} de V466 (1,0615) est consignee comme SUSPECTE :
+V233 donne 0,01154275473295474 / 2,0116e-06 ~ 5,7e+03.
+(2) Tribunal des couplages NOMMES a zero cadran, x := M_X/M_P =
+1,8e16/1,22089e19 : MODELES {lapse-1 (module, g00=-1) : eps=0 ;
+redshift patch stationnaire : eps=x^2/2 ; redshift plein :
+eps=x^2 ; lineaire boucle : eps=LOOP*x ; e-fold un pas : eps=x},
+horloge predite g_pred = 0,2*(1-eps), lecture V206 a g_pred,
+dev = |coef(g_pred) - COEF| : SURVIT <= 1e-04 ; GRIS <= 3e-04 ;
+MEURT > 3e-04 ; pas de croisement a nmax=120 => PAS-CROISE =
+MEURT consigne. E_false : 5 modeles nommes, aucun dial - negligeable.
+(3) BRANCHES (critere consigne : pente locale >= 100) :
+  BRANCHE A (raide) : sigma(g_obs) = 1e-04/pente ; c_resolu =
+  c_V466 +- sigma_c ; ADDENDA V466-0 consigne la correction (la
+  secante de V466 etait FAUSSE, sigma(g_obs) = ... pas 9,42e-05) ;
+  statut final : si tous modeles >= GRIS =>
+  C-PINCE-RESOLU-GRAVITE-NOMMEE-MORTE + fenetre c (3 sigma)
+  consignee ; si un modele SURVIT => GRAVITE-NOMMEE-SURVITANTE.
+  BRANCHE B (douce, pente < 100) : V466 reste vrai ; fenetre eps
+  (3 sigma) consignee ; statut GRAVITE-BORNEE-FENETRE-EP.
+GARDES T0 : (1) identite config v_over_mplanck/loop^10 = COEF a
+0,0e+00 (chemin float64 de config) ; (2) V233 rejoue par la
+MACHINE V206 : coef(0,2) = 2,088106865906787 a <= 1e-09 et racine
+par bissection = 0,19999798835751165 a <= 1e-09 (V233
+readings.g_obs) ; (3) f_10 : |F_10(g_obs)| vs
+physics.f_10_measured 0,019186 a <= 2e-05 ; (4) c V466 rejoue :
+(0,2 - g_obs)*(M_P/M_X)^2 = 0,92546257898452342 a <= 1e-12 ;
+(5) recoupement deux moteurs : ladder mp certifie V209
+(mp_ladder_shift, nmax=40, dps 50) a 0,2 et g_obs contre la
+lecture float64 V206 : ecart <= 1e-06 (les deux moteurs doivent
+lire la meme partition).
+Duree attendue <= 4 min ; scope v467offsys.
+
+ADDENDA V466-0 (2026-11-20, consigne APRES le officiel V467 -
+correction d'enonce, le json V466 reste tel quel) : la propagation
+d'incertitude de V466 utilisait la pente SECANTE {1/5, pi/4} =
+1,0615 de la lecture ; la pente LOCALE a la racine, mesuree par
+V467 (difference centrale +-2e-06, machine float64 V206), est
+5 723,207221 : sigma(g_obs) = 1,74727e-08 et non 9,42e-05 - c =
+0,92546257898452342 +- 0,008038381098, RESOLU et non insoluble. Le
+verdict C-PINCE-INSOLUBLE-AUX-PRECISIONS-ADOPTEES est amendé :
+C-PINCE-RESOLU. (La secante etait douce parce que la lecture est
+plate entre les feuilles ; pres de la racine n*=10 croise LOOP a
+g_cross = 0,20013 (V206) et la pente explose en e*ev.)

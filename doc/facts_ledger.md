@@ -5061,5 +5061,58 @@ V309/V326 (non-derivabilite = theoreme) -> parameter_audit
 Duree 0,0 s ; CPU seul. Pieces :
 results/v466_tribunal_c_horloge.json.
 
-Le corpus est a 375 experiences (363 publication), 369 PASS
+**V467, cinquante-deuxieme compagnon (booking 2026-11-20, ordre
+auteur « fait le fait tous »)** - C-PINCE-RESOLU-GRAVITE-NOMMEE-MORTE
+(verdict booke, BRANCHE A raide) : la pente LOCALE de la lecture
+certifiee a la racine, mesuree par difference centrale +-2e-06 sur
+la MACHINE V206 importee (float64 ; lecon V463/V464 : import, pas
+de recopie), vaut **5 723,207221** - pas 1,0615. La secante
+{1/5, pi/4} par laquelle V466 propageait sigma_coef = 1e-04 etait
+douce parce que la lecture est plate entre les feuilles (F_n
+ondule : a 0,2, F_9 = 3,48e-02, F_10 = 1,9186e-02, F_11 = 4,74 ;
+le rung 10 croise LOOP a g_cross = 0,20013) et pres de la racine
+la pente explose - ratio 5 391. sigma(g_obs) = 1e-04/pente =
+**1,74727e-08** et non 9,42e-05 : **c = 0,92546257898452342 +-
+0,008038381098** (0,87 %) - RESOLU, non plus insoluble. ADDENDA
+V466-0 consigne au registre des bookings (le json V466 reste tel
+quel) : C-PINCE-INSOLUBLE-AUX-PRECISIONS-ADOPTEES amendé en
+C-PINCE-RESOLU. Tribunal des 5 couplages NOMMES a zero cadran
+(x := M_X/M_P = 1,4743e-03 ; g_pred = 0,2*(1-eps) ; lecture n* =
+10 partout ; SURVIT <= 1e-04, GRIS <= 3e-04) :
+
+| modele | eps | g_pred | n* | dev | c_pred | verdict |
+|---|---|---|---|---|---|---|
+| lapse-1 (module, g00=-1) | 0 | 0,2 | 10 | 0,011542754733 (115 sigma) | 0 | MEURT |
+| redshift patch stationnaire | x^2/2 = 1,0868e-06 | 0,1999997826 | 10 | 0,010292641228 (103 sigma) | 0,1 | MEURT |
+| redshift plein | x^2 = 2,1737e-06 | 0,1999995653 | 10 | 0,009043224417 (90 sigma) | 0,2 | MEURT |
+| lineaire boucle | LOOP*x = 2,9331e-05 | 0,1999941338 | 10 | 0,021951546593 (220 sigma) | 2,6988 | MEURT |
+| e-fold un pas | x = 1,4743e-03 | 0,1997051331 | 10 | 1,172208026560 (11 722 sigma) | 135,654 | MEURT |
+
+0 SURVIT, 0 GRIS : la gravite NOMMEE avec cadran est MORTE - les
+cinq formules standards manquent la donnee de 90 a 11 700 sigma
+et leurs c_pred (0 ; 0,1 ; 0,2 ; 2,6988 ; 135,654) sont hors de
+la fenetre c 3 sigma = [0,9013474357, 0,9495777223], soit eps 3
+sigma = [9,79612e-06, 1,03203e-05] autour de eps_obs =
+1,00582e-05. L'ingredient survit COMME MECANISME NON NOMME a zero
+cadran, avec desormais une FENETRE a reproduire : c = 0,92546 +-
+0,00804. Le tribunal-controle fonctionne : lapse-1 (eps = 0)
+rejoue exactement le datum V233 0,01154275473295474 (115 sigma).
+Gardes : 12/12 vertes du premier coup - fifth rejoue a 0,00e+00
+(la machine V206 EST le moteur qui a certifié fifth a 1/5),
+racine bissee = readings.g_obs a 1,07e-17, f_10 a 1,02e-05, c
+V466 rejoue a 3,81e-19, ancre V209 rejouee (feuille 208, deficit
+a 1,11e-16) et recoupement DEUX MOTEURS : ladder mp dps 50 contre
+float64 lisent la MEME partition au rung 10 (deficits 0,964413201548
+et 0,963878756986, ecarts 7,4e-15 et 1,2e-14, n* = 10 des deux
+cotes). Lecon : la correction porte sur l'arithmetique de
+propagation de V466 (mauvaise pente), pas sur ses machines - les
+imports certifies ont tenu sans recopie. Genealogie : V233
+(racine, circularite) -> V466 (c pince, insoluble - secante
+1,0615) -> V467 (pente locale 5 723 : c RESOLU, gravite nommee
+morte, fenetre consignee). Duree 245,8 s ; CPU seul (scope
+systemd-run 2500M, GPU 0/1 non touches). Pieces :
+results/v467_horloge_ponderee.json (+ _smoke, log hors-depot
+/tmp/v467_officiel.log).
+
+Le corpus est a 376 experiences (363 publication), 370 PASS
 + 6 rouges.
