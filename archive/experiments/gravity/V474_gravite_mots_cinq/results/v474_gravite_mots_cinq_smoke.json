@@ -1,0 +1,81 @@
+{
+ "status": "MOTS-CINQ-CLOTURE-LIBRE-BANDE-ABSENTE",
+ "verdict": "MOTS-CINQ-CLOTURE-LIBRE-BANDE-ABSENTE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "mots": {
+   "grille": "longueur <= 3 sur les 10 generateurs nommes (10 + 100 + 1000)",
+   "n_mots": 1110,
+   "backend": "cupy-complex128",
+   "G0_unite_defaut_max": 5.552783986720007e-16,
+   "n_clos_G1": 1110,
+   "m_star_histogramme": {
+    "10": 1090,
+    "5": 20
+   },
+   "defaut_cloture_max": 3.490064530884983e-15
+  },
+  "rung10": {
+   "mu10_porte_EXACT": 1110,
+   "mu5_census": {
+    "0 (traceless)": 1090,
+    "+1*zeta5^0": 20
+   },
+   "defaut_def10_consigne": "0.0 (mu = 1 EXACT)",
+   "distance_porte": "0.9638787569864106",
+   "G2": "NOT-EVALUEE (aucun module de translation : pas de lecture V206 ; porte jaugee par mu(10) protocole V418)",
+   "door_hits": 0
+  },
+  "band": "NOT-EVALUEE : le module 160 de la presentation A(5) ne porte AUCUN module de translation nomme (la presentation ne contient que plans certifies, horloges et tamis) ; sans deplacement q, pas de bande ni de cone \u2014 bloc band non soumissible, precedent consigne V439/V442/V462",
+  "E_false": 5,
+  "duree_s": 2.4,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 Cartan certifie : C_k^2 = I (defaut max 0.00e+00 <= 1e-12) et spectres {+-1} sur 32 (temoin G4 V403 rejoue ; json : C_0: |eig| = 1.0000, types pm1)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 Weyl rejoue : X_k Z_k X_k^-1 Z_k^-1 = ['zeta5^1*+1', 'zeta5^1*+1', 'zeta5^1*+1', 'zeta5^1*+1', 'zeta5^1*+1'] (defaut max 1.24e-16 <= 1e-12) vs json V403 ['zeta5^1*+1', 'zeta5^1*+1', 'zeta5^1*+1', 'zeta5^1*+1', 'zeta5^1*+1'] ; Burnside du systeme de Weyl = 25 attendu 25",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 porte rung-10 rejouee : (coef/3)^0.1 = 0.9638787569864106 (json V464) == 0.9638787569864106 (json V418 anchors_read) ; V418 door_readings : mu=1 EXACT donne defaut 0.0 et gap_to_door 0.9638787569864106 door=False ; registre V394 : 7 rangees, G3 vraies 0",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D1 G0+G1 : 1110 mots (backend cupy-complex128) \u2014 unitarite max 5.55e-16 <= 1e-12 ; cloture W^m = I <= 1e-12 pour m <= 32 : 1110/1110 clos, histogramme m* = {10: 1090, 5: 20} (regularization jamais appliquee)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D2 rung-10 : 1110/1110 mots portent mu(10) = 1 EXACT (<=1e-09) \u2014 defaut 0.0, distance a la porte = 0.9638787569864106 (le dixieme requis lui-m\u00eame) ; census mu(5) = {'0 (traceless)': 1090, '+1*zeta5^0': 20} ; door_hits = 0",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D3 G3/G4 : NOT-EVALUEE : le module 160 de la presentation A(5) ne porte AUCUN module de translation nomme (la presentation ne contient que plans certifies, horloges et tamis) ; sans deplacement q, pas de bande ni de cone \u2014 bloc band non soumissible, precedent consigne V439/V442/V462",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : G0 5.6e-16 ; G1 1110/1110 clos (m* [5, 10]) ; mu(10)=1 EXACT partout, porte a 0.963878757 ; band NOT-EVALUEE ; E_false 5 -> MOTS-CINQ-CLOTURE-LIBRE-BANDE-ABSENTE ; duree 2.4s ; scope v474gravite",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "MOTS-CINQ-CLOTURE-LIBRE-BANDE-ABSENTE"
+ }
+}

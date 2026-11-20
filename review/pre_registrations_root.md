@@ -11094,3 +11094,31 @@ Gardes T0 : ln 45 rejoue depuis V289 (<= 1e-12) ; 4 ln 45 = facteur de gap
 nomme au papier (15,2) rejoue ; G_cell et 16 pi G_cell rejoues depuis §9.3.
 E_false : 4 cibles + 1 rapport de gap = 5.
 Duree attendue <= 3 min ; scope v473gravite.
+
+## V474 — gravite : la batterie des mots-cinq (booking 2026-11-20)
+
+Ordre auteur : « trouve la solution ». La route ouverte nommee par le pli
+V471-V473 est l'algebre hors classe : la presentation de mots sur
+Qbar(e^{i/5}). V403 a CONSTRUIT cette presentation (module 160 = 5 x 32,
+55 generateurs nommes, X_k Z_k = zeta5 Z_k X_k dans la table meme). Le
+test machine existe depuis V394 : un candidat doit passer G0-G4.
+Question fermee : sur les dix generateurs nommes qui portent le cinquieme
+(5 horloges Z_k = Z (x) C_k et 5 tamis X_k = S (x) C_k, C_k Cartan certifie
+V209), QUELQUE mot de longueur <= 3 (1 110 mots, grille fermee) passe-t-il
+(a) G0 unitarite <= 1e-12 ; (b) G1 cloture W^m = I a son horloge propre
+<= 1e-12 pour un m <= 32, regularization interdite ; (c) G2 : lecture
+rung-10 — l'ecran mu(10) = tr(W^10)/160 (protocole V418) tombe sur la
+porte (def10 = dixieme requis 0,9638787569864106 lu du json V464, porte
+1e-04) ; (d) G3/G4 band block soumis — le module 160 porte-t-il un module
+de translation pour definir bande/cone (sinon NOT-EVALUEE, precedent
+V439/V442/V462) ?
+Regle : un mot avec (a)&(b) ET (c) porte ET (d) evaluable ->
+MOTS-CINQ-PORTE-CINQ ; sinon MOTS-CINQ-CLOTURE-LIBRE-BANDE-ABSENTE si
+(a)&(b) partout avec (c) faux, sinon MOTS-CINQ-VIDE.
+Gardes T0 : T0-gpu (device visible unique = 0, RTX 3090) ; C_k^2 = I exact
+et spectres {+-1} (temoin G4 de V403 rejoue) ; les cinq commutateurs de
+Weyl = zeta5 exactement (vs json V403 weyl_commutators) + Burnside 25 ;
+porte 0,9638787569864106 rejouee des json V464/V418 ; registre V394
+(acceptance_rows, G3 vraies = 0) rejoue.
+E_false : G0 + G1 + porte rung-10 + band absent + registre = 5.
+Duree attendue <= 3 min ; scope v474gravite.

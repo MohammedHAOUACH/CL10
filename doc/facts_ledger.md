@@ -5287,5 +5287,29 @@ bornes + PSLQ degre 4 sur 210 monomes — meilleur ecart global 7,206e-08) ;
 logs hors-depot /tmp/v47{1,2,3}_officiel.log. Les trois runs epinglent GPU 0
 (RTX 3090, device visible unique) et 32 threads, ordre auteur 2026-11-20.
 
-Le corpus est a 382 experiences (367 publication), 376 PASS
+**V474, cinquante-neuvieme compagnon (booking 2026-11-20, ordre « trouve la
+solution », exécution 32 threads + GPU 0)** — MOTS-CINQ-CLOTURE-LIBRE-
+BANDE-ABSENTE : la route ouverte par V471-V473 (l'algebre de mots sur
+Qbar(e^{i/5})) recoit sa PREMIERE batterie machine. Les 1 110 mots de
+longueur <= 3 sur les dix generateurs nommes de la presentation A(5) de
+V403 (5 horloges Z_k = Z (x) C_k, 5 tamis X_k = S (x) C_k, Cartan certifie
+V209, zeta5 dans la table de multiplication) sont soumis aux gates de
+V394 : G0 unitarite 5,55e-16 partout ; G1 cloture W^m = I <= 1e-12 —
+1 110/1 110 CLOS, m* ∈ {5,10} (1 090 a m*=10, 20 a m*=5), regularization
+jamais appliquee : l'horloge est NEE LIBRE dans l'algebre du cinquieme,
+comme sur le 2I de V378. Ecran rung-10 (protocole V418) : mu(10) =
+tr(W^10)/160 = 1 EXACT pour les 1 110 mots (defaut 0.0) — distance a la
+porte = 0,9638787569864106, le dixieme requis lui-meme ; door_hits = 0.
+G2/G3/G4 : NOT-EVALUEES — la presentation A(5) ne porte AUCUN module de
+translation, donc aucune bande ni lecture V206 soumissible (precedent
+V439/V442/V462). Datum nomme : la cloture n'est pas la ressource rare —
+le presentoir fermant gratuitement a son horloge ne sait pas LIRE ; la
+presentation cherchee doit porter son propre module de deplacement.
+Gardes T0 vertes (Cartan C_k^2 = I exact spectres {+-1}, commutateurs de
+Weyl = zeta5 a 1,24e-16 rejoues vs json V403, Burnside 25, porte rejouee
+des json V464/V418, registre V394 G3 = 0). E_false 5/5. Piece :
+results/v474_gravite_mots_cinq.json (+ _smoke, 2,3 s, scope v474gravite,
+batch cupy complex128 sur GPU 0, log hors-depot /tmp/v474_officiel.log).
+
+Le corpus est a 383 experiences (368 publication), 377 PASS
 + 6 rouges.
