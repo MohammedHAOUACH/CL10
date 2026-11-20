@@ -1,0 +1,188 @@
+{
+ "status": "PORTEUR-CINQ-SANS-GAIN",
+ "verdict": "PORTEUR-CINQ-SANS-GAIN",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "algebre_twist": {
+   "grille": "15 625 affectations (Z/5)^6, degre total (0,0) seul retenu",
+   "n_degre_total_nul": 625,
+   "classes_flux_c_ij": {
+    "(0, 0, 0)": 145,
+    "(1, 1, 1)": 120,
+    "(2, 2, 2)": 120,
+    "(3, 3, 3)": 120,
+    "(4, 4, 4)": 120
+   },
+   "mult_eigval_1_du_mot": {
+    "5": 145,
+    "0": 480
+   },
+   "n_M0_egal_I": 145
+  },
+  "gamma_analyses": {
+   "gap_sur_625": {
+    "gapless": 145,
+    "gappes": 480,
+    "gap_minimum_des_gappes": 1.2566370614359164
+   },
+   "spectre_mot_simple": [
+    0.0,
+    2.5132741228718345,
+    2.5132741228718354
+   ],
+   "enonciel": "sur la grille fermee (degre total nul) le mot W1W2W3 est toujours SCALAIRE zeta5^phi I : le gap a Gamma vaut 0 (phase triviale, cone entier 1280) ou exactement 2pi/5 ou 4pi/5 (phase zeta5^phi) \u2014 la torsion ferme le cone par paliers de 2pi/5, jamais de deplacement progressif"
+  },
+  "representants": [
+   {
+    "flux_c": [
+     0,
+     0,
+     0
+    ],
+    "degres": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mult1_mot": 5,
+    "v2": 1.000192376030551,
+    "gapless_grille": 9,
+    "gap_floor_grille": 0.0,
+    "cloture_m": 1
+   },
+   {
+    "flux_c": [
+     1,
+     1,
+     1
+    ],
+    "degres": [
+     0,
+     1,
+     4,
+     0,
+     1,
+     4
+    ],
+    "mult1_mot": 5,
+    "v2": 1.000192376030551,
+    "gapless_grille": 9,
+    "gap_floor_grille": 0.0,
+    "cloture_m": 1
+   },
+   {
+    "flux_c": [
+     2,
+     2,
+     2
+    ],
+    "degres": [
+     0,
+     1,
+     3,
+     0,
+     2,
+     4
+    ],
+    "mult1_mot": 5,
+    "v2": 1.000192376030551,
+    "gapless_grille": 9,
+    "gap_floor_grille": 0.0,
+    "cloture_m": 1
+   },
+   {
+    "flux_c": [
+     3,
+     3,
+     3
+    ],
+    "degres": [
+     0,
+     1,
+     2,
+     0,
+     3,
+     4
+    ],
+    "mult1_mot": 5,
+    "v2": 1.000192376030551,
+    "gapless_grille": 9,
+    "gap_floor_grille": 0.0,
+    "cloture_m": 1
+   },
+   {
+    "flux_c": [
+     4,
+     4,
+     4
+    ],
+    "degres": [
+     0,
+     1,
+     1,
+     0,
+     4,
+     4
+    ],
+    "mult1_mot": 5,
+    "v2": 1.000192376030551,
+    "gapless_grille": 9,
+    "gap_floor_grille": 0.0,
+    "cloture_m": 1
+   }
+  ],
+  "E_false": 5,
+  "duree_s": 2.3,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 gamma re-certifies (motif V383 T0/T1) : gamma^2 = I (0.0e+00), anticommutateurs 0 (0.0e+00), Hermiticite (0.0e+00) <= 1e-12 ; Pauli/triple certifies : True ; ancrage json V383 : 8 coins a 0,125, 9 sites gapless",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 Weyl V403 : Z5 S5 = zeta5^-1 S5 Z5 (defaut 1.57e-16 <= 1e-12), Burnside 25 (obtenu 25) ; miss ladder cubond V384 rejoue : 0.033912693870500",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D0 algebre du twist : 625 affectations a degre total nul ; 480 avec flux central non trivial (T_i T_j = +-zeta5^c T_j T_i, c != 0) ; multiplicite de l'eigen-valeur 1 du mot W1W2W3 : {5: 145, 0: 480} ; 145 affectations avec M(0) = I EXACT",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D1 Gamma : sur les 625 affectations, 145 gapless (M(0) = I) et 480 gappes a gap minimum 1.256637 (>= 2pi/5 - 1e-09 : True) \u2014 torsion a paliers 2pi/5, pas de deplacement continu",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D2/D3/D4 : twist trivial rejoue V383 \u2014 pente v2 = 1.000192 (|v2-1| <= 5e-04 : True), gapless grille = 9 ; 5 representants de classes de flux, cloture Kronecker m <= 20 partout ou M(0)=I ; gain doubler strict : 0",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "rung-10 : tr(W^10)/5 = 1 EXACT pour les 25 mots (defaut max %.2e \u2014 zeta5^10 = 1) : la lecture de ladder V384 (miss -0,033912693870499666) est inchangee par le twist ; G2 inchang\u00e9",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : flux central zeta5^c non trivial sur 480/625 ; gap a Gamma a paliers 2pi/5 (min des gappes 1.2566) mais 4 classes de flux non trivial gardent M(0) = I ; composite = Kronecker separe (M(q) = A(q) (x) W1W2W3, theoreme V118/V185 realise pour le cinquieme) \u2014 trivial rejoue (v2 1.000192, gapless 9), aucun gain de doubler ; rung-10 invariant \u2014 twist = flux central plat invisible aux bandes d'un pas ; E_false 5 -> PORTEUR-CINQ-SANS-GAIN ; duree 2.3s ; scope v475gravite",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "PORTEUR-CINQ-SANS-GAIN"
+ }
+}
