@@ -5257,5 +5257,35 @@ retourne a la liste des problemes ouverts, sans discriminant. Pieces :
 results/v470_poignee_pi4.json (+ _smoke, log hors-depot
 /tmp/v470_officiel.log, duree 20,1 s, scope v470poignee).
 
-Le corpus est a 379 experiences (364 publication), 373 PASS
+**V471-V473, cinquante-sixieme a cinquante-huitieme compagnons (booking
+2026-11-20, ordre « trouve tous les solution pour qur la gravity de la
+theorie devien solide et correcte », ordre d'execution « 32 threads et
+GPU 0 »)** — VITES-GRAVITE-VIDE / PORTEUR-GRAVITE-INTROUVABLE /
+NEWTON-CONDITIONNEL-CONSIGNE : la carte des solutions survivees du secteur
+gravite est fermee machine par machine. (1) equation de vitesse front = 1
+classe par classe (cone module pente 1 mais hors-pas ; bilineaire 2g ;
+axes d'etoile 2g|d| avec |d| = 1,902113 ; couche cubond 2g ; onde de saut
+c = 1 par convention G = 1) : les horloges solutionnees (1/2 ; 1/(2|d|) =
+0,262866…) sont toutes soit morte pour l'echelle (V313 intact_clocks),
+soit hors classe de cloture — aucun porteur nomme ne roule a c = 1 ;
+(2) census du contenu quintet E_g + T_2g sur tout module certifie du depot
+(bilineaire 36, cubond 256/1152, etoile, echafaudage A(5) module 160,
+moteur 2I) : le quintet existe (V208/V385) mais ZERO instance G3 (cloture
+a l'horloge propre) sur tout le registre des tribunaux G0-G4 — le porteur
+a quintet clos reste introuvable ; (3) ln 45, 4 ln 45, G_cell, 16 pi G_cell
+et le rapport de gap 2,30706 ne sont nommes par la classe dictionnaire
+bornee a la porte 1e-12 : G reste une convention conditionnee a
+l'identification liaison = aire. E_false 5/5 + 5/5 + 5/5. Le secteur
+gravite est desormais BORNE, pas seulement declare : la balle est dans
+l'algebre hors classe (presentation de mots sur Qbar(e^{i/5})), input
+nomme depuis V394. Pieces : results/v471_gravite_vites.json (+ _smoke,
+duree 8,6 s, scope v471gravite), results/v472_gravite_contenu_porteur.json
+(+ _smoke, 0,3 s, scope v472gravite),
+results/v473_gravite_newton_dictionnaire.json (+ _smoke, 17,3 s, scope
+v473gravite ; 649 600 formes 2 termes en 16pi,1/pi + 250 025 000 rationnels
+bornes + PSLQ degre 4 sur 210 monomes — meilleur ecart global 7,206e-08) ;
+logs hors-depot /tmp/v47{1,2,3}_officiel.log. Les trois runs epinglent GPU 0
+(RTX 3090, device visible unique) et 32 threads, ordre auteur 2026-11-20.
+
+Le corpus est a 382 experiences (367 publication), 376 PASS
 + 6 rouges.

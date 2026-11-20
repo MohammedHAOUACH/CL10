@@ -11041,3 +11041,56 @@ rejoue <=1e-12 (json V467) ; eps(D3) rejoue <=1e-12 (formule du bloc
 derivations de V469 vs json V469) ; determinisme cf(g_D3) deux runs egaux.
 E_false : 3 familles + 1 regle de classe = 4.
 Duree attendue <= 3 min ; scope v470poignee.
+
+## V471 — gravite : l'equation de vitesse des porteurs nommes (booking 2026-11-20)
+
+Ordre auteur : « trouve tous les solution pour qur la gravity de la theorie
+devien solide et correcte » + « utilise les 32 thread et le gpu 0 ».
+Question fermee : pour CHAQUE classe de porteur gravite nommee par le papier
+(cone module V208, bilineaire implemente 2g, axes d'etoile 2g|d|, couche
+cubond g x {0,1,2}, onde de saut §8 c = 1 par construction), l'equation de
+vitesse front(g, classe) = 1 a-t-elle une solution g* qui soit (a) intacte
+pour l'echelle (liste V313 intact_clocks), (b) fermee sur la classe de
+cloture (rationnel q <= 12 ou {pi/2, pi/4}), (c) en contact F8 (bande
+|c_gw/c - 1| <= 1e-15) ?
+Regle : une classe avec solution (a)&(b)&(c) -> VITES-GRAVITE-LIVE ;
+sinon VITES-GRAVITE-VIDE.
+Gardes T0 : ancres V208 (cone_generator.json, defaut 1,4e-13), V285 (profil
+0.91086 / 0.10705 / 0.034139 / 0.0054357 / 7.8786e-4 / 7.1579e-5 tol 1e-09 ;
+hop 0.0028977782769928693 ; dressing 0.0092074659831694 ; rank 107, nullite
+53), V313 (intact_clocks rejouees), T0-gpu (device visible unique = GPU 0).
+E_false : 4 classes d'equation de vitesse + 1 contact F8 = 5.
+Duree attendue <= 3 min ; scope v471gravite.
+
+## V472 — gravite : contenu quintet et instance de cloture des porteurs certifies (booking 2026-11-20)
+
+Question fermee : le census des modules certifies du dépôt (liste V377 +
+cubond 256/1152 (V383/V385) + etoile (V351) + échafaudage A(5) module 160
+(V403) + moteur 2I (V378)) : pour chacun, le secteur bilineaire porte-t-il le
+quintet E_g + T_2g (caracteres O_h, motif V208 T1) et existe-t-il AU moins une
+instance G3 (cloture a l'horloge propre, <= 1e-12, regularization interdite)
+? Registre attendu : « AUCUNE instance G3 rencontree » (consigne V394,
+l.1814 du ledger) rejouee par recensement des json de tribunaux G0-G4.
+Regle : quintet ET instance G3 ET cone pente 1 -> PORTEUR-GRAVITE-TROUVE ;
+sinon PORTEUR-GRAVITE-INTROUVABLE (carte consignee module par module).
+Gardes T0 : contenu A1g+Eg+T1u d'une seule amplitude de liaison rejoue a
+l'exact (V208 T1, caracteres entiers) ; quintet cubond A1g+Eg+T2g rejoue depuis
+V385 ; contenu_note V403 rejoue.
+E_false : 5 axes (contenu / cloture / vitesse / echelle intacte / suite G0-G4).
+Duree attendue <= 3 min ; scope v472gravite.
+
+## V473 — gravite : Newton dans la classe dictionnaire (booking 2026-11-20)
+
+Question fermee : ln 45 = 3,8066624897703196, 4 ln 45 = 15,226649959081278,
+G_cell = 1/(4 ln 45) = 6,5674e-02, 16 pi G_cell = 3,3012 et le rapport de gap
+de Bekenstein 15,2266 / 6,6 = 2,30706 sont-ils NOMMES par la classe bornee du
+papier (O7, Table 7 l.1245) : polynomes entiers en 16 pi et 1/pi, degres
+<= 6, hauteurs <= 20 ; rationnels bornes max(p,q) <= 5000 ; dictionnaire de
+phases a puissances entieres (formes reelles seulement) ? Porte 1e-12 (mpmath
+dps 60 + mp.identify/pslq + grille explicite).
+Regle : un contact |valeur - cible| <= 1e-12 -> NEWTON-NOMME ; sinon
+NEWTON-CONDITIONNEL-CONSIGNE.
+Gardes T0 : ln 45 rejoue depuis V289 (<= 1e-12) ; 4 ln 45 = facteur de gap
+nomme au papier (15,2) rejoue ; G_cell et 16 pi G_cell rejoues depuis §9.3.
+E_false : 4 cibles + 1 rapport de gap = 5.
+Duree attendue <= 3 min ; scope v473gravite.
