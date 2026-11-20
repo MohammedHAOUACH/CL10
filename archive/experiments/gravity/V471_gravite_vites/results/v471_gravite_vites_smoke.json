@@ -1,0 +1,165 @@
+{
+ "status": "VITES-GRAVITE-VIDE",
+ "verdict": "VITES-GRAVITE-VIDE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1,
+   "free_mib": 23882
+  },
+  "garde": {
+   "clifford_defaut": 1.404214328156794e-13,
+   "profil_defaut_vs_json": 6.110064667990494e-14,
+   "hop": 0.0028977782769928693,
+   "hop_ancre": 0.0028977782769928693,
+   "dressing": 0.0092074659831694,
+   "dressing_ancre": 0.0092074659831694,
+   "rank": 107,
+   "nullite": 53,
+   "intact_clocks": [
+    0.2,
+    0.7853981633974483,
+    1.5707963267948966
+   ]
+  },
+  "abs_d": {
+   "valeur": 1.902113032590307,
+   "source": "V214_star_module_step json (lr_radius / generator_norms) \u2014 adaptation consignee : le json V351 ne porte pas la norme ; papier l.624 = 1,902113",
+   "g_obs": 0.19999798835751165,
+   "implemented_cone_radius_2g": 1.5707963267948966,
+   "implemented_cone_speed_from_V141": 1.5707963244218102
+  },
+  "prescan_gpu": {
+   "bilineaire-implemente": {
+    "backend": "cupy-float64",
+    "g_argmin": 0.4999950000499995,
+    "ecart_argmin": 9.999900000945416e-06
+   },
+   "axes-etoile": {
+    "backend": "cupy-float64",
+    "g_argmin": 0.26286737132628674,
+    "ecart_argmin": 6.905684971192372e-06
+   },
+   "couche-cubond": {
+    "backend": "cupy-float64",
+    "g_argmin": 0.4999950000499995,
+    "ecart_argmin": 9.999900000945416e-06
+   }
+  },
+  "classes": [
+   {
+    "classe": "cone-module",
+    "formule": "pente 1 exacte (V208), n'est pas une etape du pas",
+    "statut": "HORS-PAS",
+    "note": "vitesse 1 par construction de la famille ; le module ne definit pas d'etape du pas, aucune horloge g a resoudre"
+   },
+   {
+    "classe": "bilineaire-implemente",
+    "formule": "2*g",
+    "g_star": "0.5",
+    "test_a_intacte_echelle": false,
+    "test_b_cloture": {
+     "rationnel_q_le_12": true,
+     "meilleur_fraction_q12": "1/2",
+     "ecart_fraction": "0.0",
+     "dans_pi2_pi4": false
+    },
+    "test_c_f8": {
+     "front_a_g_obs": "0.399995976715",
+     "ecart": "0.600004023285",
+     "bande": "1e-15",
+     "contact": false
+    },
+    "statut": "SOLUTION-HORLOGE-MORTE"
+   },
+   {
+    "classe": "axes-etoile",
+    "formule": "2*g*abs_d",
+    "g_star": "0.26286555606",
+    "test_a_intacte_echelle": false,
+    "test_b_cloture": {
+     "rationnel_q_le_12": false,
+     "meilleur_fraction_q12": "3/11",
+     "ecart_fraction": "0.00986172",
+     "dans_pi2_pi4": false
+    },
+    "test_c_f8": {
+     "front_a_g_obs": "0.760837560293",
+     "ecart": "0.239162439707",
+     "bande": "1e-15",
+     "contact": false
+    },
+    "statut": "AUCUNE-SOLUTION"
+   },
+   {
+    "classe": "couche-cubond",
+    "formule": "2*g (borne haute de g x {0,1,2}, papier \u00a78.1 ; engine V383 normalise a vitesse 1)",
+    "g_star": "0.5",
+    "test_a_intacte_echelle": false,
+    "test_b_cloture": {
+     "rationnel_q_le_12": true,
+     "meilleur_fraction_q12": "1/2",
+     "ecart_fraction": "0.0",
+     "dans_pi2_pi4": false
+    },
+    "test_c_f8": {
+     "front_a_g_obs": "0.399995976715",
+     "ecart": "0.600004023285",
+     "bande": "1e-15",
+     "contact": false
+    },
+    "statut": "SOLUTION-HORLOGE-MORTE"
+   },
+   {
+    "classe": "onde-saut-\u00a78",
+    "formule": "1 par construction, G=1 convention",
+    "statut": "CONVENTION",
+    "note": "c = 1 par construction de l'equation d'onde \u00a78 (dt = 1/2, G = 1) ; ce n'est pas une equation de vitesse en g"
+   }
+  ],
+  "f8_contact": {
+   "valeur": "0.600004023285",
+   "bande": "1e-15",
+   "tire": true,
+   "c_gw_c_V141": 1.5707963244218102,
+   "g_obs": 0.19999798835751165
+  },
+  "E_false": 5,
+  "duree_s": 8.2,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1, VRAM libre 23882 MiB",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 V208 : defaut de Clifford du generateur engage = 1.404e-13 vs ancre 1.404e-13 (<= 2e-12), pente de cone json = 1.0, contenu E+T1+T2",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 V285 : profil (0.91086, 0.10705, 0.034139, 0.0054357, 7.8785707e-04, 7.1579451e-05) rejoue tol 1e-09 relatif (defaut vs json 6.11e-14) ; hop 0.0028977782769929 vs 0.0028977782769929 ; dressing 0.0092074659831694 vs 0.0092074659831694 ; rank 107 / nullite 53 vs 107/53",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 V313 : intact_clocks = [0.2, 0.7853981633974483, 1.5707963267948966] rejouees (0.125 intact False, 0.5 intact False deficit 0.001440, pi/4 intact True, pi/2 intact True)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D3 F8 rejoue : |2*g_obs - 1| = 0.600004023285 vs bande 1e-15 (vitesse construite 2g = 0.399995976715 a g_obs = 0.199997988358, c_gw/c V141 = 1.57079632442) \u2014 deja tire, consigne",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : statuts {'cone-module': 'HORS-PAS', 'bilineaire-implemente': 'SOLUTION-HORLOGE-MORTE', 'axes-etoile': 'AUCUNE-SOLUTION', 'couche-cubond': 'SOLUTION-HORLOGE-MORTE', 'onde-saut-\u00a78': 'CONVENTION'} ; F8 = 0.600004 vs 1e-15 ; E_false 5 -> VITES-GRAVITE-VIDE ; duree 8.2s ; scope v471gravite",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "VITES-GRAVITE-VIDE"
+ }
+}

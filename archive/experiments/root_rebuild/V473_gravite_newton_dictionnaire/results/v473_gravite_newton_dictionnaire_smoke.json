@@ -1,0 +1,180 @@
+{
+ "status": "NEWTON-CONDITIONNEL-CONSIGNE",
+ "verdict": "NEWTON-CONDITIONNEL-CONSIGNE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "polynomes_16pi": {
+   "monomes": [
+    "(16pi)^0*(1/pi)^0",
+    "(16pi)^0*(1/pi)^1",
+    "(16pi)^0*(1/pi)^2",
+    "(16pi)^0*(1/pi)^3",
+    "(16pi)^0*(1/pi)^4",
+    "(16pi)^0*(1/pi)^5",
+    "(16pi)^0*(1/pi)^6",
+    "(16pi)^1*(1/pi)^0",
+    "(16pi)^1*(1/pi)^1",
+    "(16pi)^1*(1/pi)^2",
+    "(16pi)^1*(1/pi)^3",
+    "(16pi)^1*(1/pi)^4",
+    "(16pi)^1*(1/pi)^5",
+    "(16pi)^2*(1/pi)^0",
+    "(16pi)^2*(1/pi)^1",
+    "(16pi)^2*(1/pi)^2",
+    "(16pi)^2*(1/pi)^3",
+    "(16pi)^2*(1/pi)^4",
+    "(16pi)^3*(1/pi)^0",
+    "(16pi)^3*(1/pi)^1",
+    "(16pi)^3*(1/pi)^2",
+    "(16pi)^3*(1/pi)^3",
+    "(16pi)^4*(1/pi)^0",
+    "(16pi)^4*(1/pi)^1",
+    "(16pi)^4*(1/pi)^2",
+    "(16pi)^5*(1/pi)^0",
+    "(16pi)^5*(1/pi)^1",
+    "(16pi)^6*(1/pi)^0"
+   ],
+   "formes_testees": 649600,
+   "backend": "cupy-float64",
+   "meilleur_ecart": {
+    "ln45": "1.49101e-5",
+    "4ln45": "5.96405e-5",
+    "G_cell": "1.52895e-5",
+    "16piG_cell": "5.41475e-5",
+    "rapport_gap": "0.00020702"
+   },
+   "forme_minimale": {
+    "ln45": "+12*(16pi)^0*(1/pi)^1 -4*(16pi)^0*(1/pi)^5",
+    "4ln45": "-16*(16pi)^0*(1/pi)^5 +3*(16pi)^1*(1/pi)^2",
+    "G_cell": "+15*(16pi)^0*(1/pi)^5 +16*(16pi)^0*(1/pi)^6",
+    "16piG_cell": "+18*(16pi)^0*(1/pi)^5 +2*(16pi)^1*(1/pi)^3",
+    "rapport_gap": "+7*(16pi)^0*(1/pi)^6 +14*(16pi)^1*(1/pi)^5"
+   },
+   "contacts_1e-12": []
+  },
+  "rationnels": {
+   "borne": 5000,
+   "formes_testees": 250025000,
+   "backend": "cupy-float64",
+   "meilleur_ecart": {
+    "ln45": "1.23875e-6",
+    "4ln45": "1.67076e-5",
+    "G_cell": "7.20617e-8",
+    "16piG_cell": "3.08125e-7",
+    "rapport_gap": "1.90546e-7"
+   },
+   "forme_minimale": {
+    "ln45": "4686/1231",
+    "4ln45": "1142/75",
+    "G_cell": "75/1142",
+    "16piG_cell": "3727/1129",
+    "rapport_gap": "1991/863"
+   },
+   "contacts_1e-12": []
+  },
+  "pslq": {
+   "base": [
+    "1",
+    "L45",
+    "pi",
+    "invpi",
+    "ln2",
+    "ln3",
+    "ln5"
+   ],
+   "degre": 4,
+   "monomes": 210,
+   "coeffs_max": 20,
+   "resultats": {
+    "ln45": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "4ln45": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "G_cell": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "16piG_cell": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "rapport_gap": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    }
+   },
+   "contacts": []
+  },
+  "cibles": [
+   {
+    "cible": "ln45",
+    "valeur": "3.8066624897703198",
+    "meilleur_ecart": "1.2387549e-6",
+    "forme_minimale": "4686/1231",
+    "contact_1e-12": false
+   },
+   {
+    "cible": "4ln45",
+    "valeur": "15.226649959081279",
+    "meilleur_ecart": "1.6707585e-5",
+    "forme_minimale": "1142/75",
+    "contact_1e-12": false
+   },
+   {
+    "cible": "G_cell",
+    "valeur": "0.065674327753465765",
+    "meilleur_ecart": "7.2061697e-8",
+    "forme_minimale": "75/1142",
+    "contact_1e-12": false
+   },
+   {
+    "cible": "16piG_cell",
+    "valeur": "3.3011517695957811",
+    "meilleur_ecart": "3.0812545e-7",
+    "forme_minimale": "3727/1129",
+    "contact_1e-12": false
+   },
+   {
+    "cible": "rapport_gap",
+    "valeur": "2.3070681756183756",
+    "meilleur_ecart": "1.9054617e-7",
+    "forme_minimale": "1991/863",
+    "contact_1e-12": false
+   }
+  ],
+  "E_false": 5,
+  "duree_s": 17.4,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0 ln 45 = 3.8066624897703198 rejoue vs json V208 (ancre \u00a79.3 ; le json V289 ne porte pas ln 45 \u2014 l'artefact V208 newton/bond_entropy_ln45_from_V129 porte 3,8066624897703196, adaptation consignee) ; |d| = 1.57e-16 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0 4 ln 45 = 15.2266499591 rejoue vs papier 15,2266 / json 15.2266499591 (|d| = 1.03e-15 <= 1e-12) ; G_cell = 0.06567432775 vs json 0.06567432775 (|d| = 4.89e-18) ; 16 pi G = 3.30115177 vs json 3.30115177 (|d| = 7.83e-17)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : 649600 formes polynomiales + 250025000 rationnels + 5 PSLQ ; meilleur ecart global 7.206e-8 vs porte 1e-12 ; E_false 5 -> NEWTON-CONDITIONNEL-CONSIGNE ; duree 17.4s ; scope v473gravite",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "NEWTON-CONDITIONNEL-CONSIGNE"
+ }
+}
