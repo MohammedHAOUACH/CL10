@@ -5208,5 +5208,36 @@ duree 17,5 s (vs 32,0 s monothread). Genealogie : V466 (c pince)
 spectre). Pieces : results/v469_theorie_eleue.json (+ _smoke, log
 hors-depot /tmp/v469_officiel.log).
 
+**PAPIER-V469, pli de decision (2026-11-20, ordre auteur « alors met
+completement a jour la publication pour que ce soit la theorie de la
+publication »)** - ZERO run, amendement du papier : la theorie de la
+publication DEVIENT l'horloge ponderee (V466-V469). final_publication.md
+amende de bout en bout : (§10.5, rebaptisee « The completion at the
+fifth: the elected theory — the clock weighs ») CINQ nouveaux blocs —
+l'horloge ponderee (pente locale 5 723,2 ; c = 0,92546257898452342 +-
+0,008038381098, 0,87 % ; les 5 couplages nommes tues 115 sigma a
+10^4 sigma), la fenetre innommable (964 hits/727 875, critere consigne),
+L'ELECTION SANS CADRAN (module 5x^2 des cinq horloges, dressing
+u = pi*(S3/S2)*x, traces exactes de Gaussien Tr(T.L) = 0, 92 160,
+-1 474 560, S3/S2 = -16 EXACT sur le spectre DEJA certifie du papier
+(32 (+) 288 (+) 1120, §10.1) ; c = 1 - 16pi*x = 0,925892 a 0,053
+sigma ; 16pi = 1/loop, la boucle de l'etape elle-meme), le tribunal
+des 12 (les trois resommations survivent seules ; K_obs = 16,09pi,
+ancre unique 16pi), ce qui tient et ce qui reste ouvert (dial retire,
+famille non coudee, manche pi/4 a 2,04 sigma_c, theoreme de transcendance
+intact) ; le cadran beta = -0,15557 reste au record comme PREMIERE
+completion, supersedee. Abstract (fin de boucle = l'horloge pese ;
+11 fitted / 2 conditional), §1.2 critere parametres, §1.3, §4.2
+(horloge de lecture ponderee), §5.2 verdict, §10.1 (sans-nom tombe),
+§10.6 Net, Table 5 (v/M_P ponderee), Table 6 (g_obs et beta quittent
+fitted 13 -> 11 ; entre conditional 1 -> 2), §13 statut de l'angle,
+Table 7 O8 (cote lecture du residu CLOSE, garde-ouverts consignes),
+F2 (prediction bidirectionnelle, falsification liee a V96/F5), §16
+conclusion (« One dial » -> cadran retire, completion publiee =
+horloge ponderee). PDF journal reconstruit : publication/publication.pdf,
+69 -> 72 p (REVTeX 4.2, build.sh ; 30 occurrences weighs/weighed
+verifiees dans le texte rendu). Corpus inchange (ZERO run) :
+378 experiences, 372 PASS + 6 rouges.
+
 Le corpus est a 378 experiences (363 publication), 372 PASS
 + 6 rouges.
