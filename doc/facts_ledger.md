@@ -5009,5 +5009,57 @@ deux etats. Duree 295 s <= 1 h auteur ; CPU seul, scope v465offsys,
 RAM 207 Mo hwm. Pieces : results/v465_frontiere_flow_clock.json
 (officiel) + _smoke.json + log hors-depot v465_officiel.log.
 
-Le corpus est a 374 experiences (363 publication), 368 PASS
+**V466, cinquante-et-unieme compagnon (booking 2026-11-20, ordre
+auteur « l'horloge pese c'est excellent - pourquoi tu gardes les
+autres »)** - C-PINCE-INSOLUBLE-AUX-PRECISIONS-ADOPTEES (verdict
+booke) : premier tribunal de l'ingredient GRAVITE, arithmetique
+exacte sur inputs adoptes, zero run (0,0 s). La these « l'horloge
+pese » enonce que l'ecart 1/5 - g_obs est une reaction gravitaire
+de module (M_X/M_P)^2 ; le nombre de la these :
+c := (1/5 - g_obs)*(M_P/M_X)^2, avec g_obs = 0,19999798835751165
+(V233, racine-machine de l'equation de lecture - circularite
+consignee au json V233), M_X = 1,8e16 (V96, exact par adoption :
+les six kappa_s ont resolu le mariage A cette echelle),
+M_P = 1,22089e19 (config, face-value) : **c = 0,92546257898452342**
+pince. Nommage (discipline V438) : cf [0;1,12,2,2,2,11,...],
+meilleurs rationnels 25/27 (dev 4,6e-04) et 12/13 (dev 2,4e-03),
+convergent profond 1701/1838 a 1,2e-07 (denom 1838 = bruit de
+nommage), 1/(1-c) = 13,416 non entier : C PAS NOMME. MAIS la
+propagation des incertitudes consignees tue la coincidence avant
+les autres : V233 a consigne obs_uncertainty = 1e-04 sur la
+lecture du coefficient et g_obs en est la RACINE (definition
+circulaire) - pente certifiee de la secante {1/5, pi/4} = 1,0615
+=> sigma(g_obs) = 9,42e-05, soit **47 fois delta = 2,0116e-06** :
+signification de l'ecart = 0,021 sigma ; sigma(c) = 43. Le 0,92
+cite la veille est une coincidence face-value que le tribunal a
+disqualiee lui-meme - exactement le service rendu par V438 aux
+coincidences precedentes. Ce qui SURVIT, consigne a 115 sigma :
+l'horloge n'est PAS le quart (le 1/5 exact lit le coefficient a
+0,01154 pres, bande 1e-04) - la deviation reelle est une
+grandeur dont l'existence est mesuree et la taille non resolue.
+L'ingredient est donc transforme par son propre tribunal : il ne
+peut plus etre un NOMBRE (c est insoluble aux precisions
+adoptees - il faudrait sigma_COEF <= 2,1e-07, soit 1e-07 relatif,
+facteur 470 sous la bande V233, hors de portee PDG ~1,5e-04) ;
+il doit etre un MECANISME qui PREDIT g_obs, la racine de
+l'equation de lecture - alors c serait un sous-produit, pas un
+ajustement. Engagement de convention consigne : c ne tient qu'au
+M_P NON reduit (reduit : 0,0368, facteur 1/8pi). Note d'atelier :
+deux bugs cosmetiques pincés a 0,0 s (litteral %.1e non formate
+dans un chk ; convergents avec conditions initiales fausses ->
+liste 1/1 bidon) + piege evite : bool(abs(dev)) passait sur une
+valeur NON NULLE (truthiness) - la garde config rejoue le chemin
+float64 identique et fait 0,0e+00 exact. Lecon de la journee :
+les gardes ont pincé la recopie V463, la recopie V464, et
+aujourd'hui mes propres chk - les trois fois AVANT tout verdict.
+Consequence programme : les « autres » (cartes (a)-(e), banc
+O1-O10) ne sont pas des rivaux de l'ingredient - ce sont les
+murs et le banc d'acceptation qui viennent de lui apprendre sa
+premiere lecon. Genealogie : V233 (arbitrage, circularite) ->
+V309/V326 (non-derivabilite = theoreme) -> parameter_audit
+(g_obs = fitted) -> V466 (c pince, insoluble, mechanisme exigé).
+Duree 0,0 s ; CPU seul. Pieces :
+results/v466_tribunal_c_horloge.json.
+
+Le corpus est a 375 experiences (363 publication), 369 PASS
 + 6 rouges.

@@ -10774,3 +10774,44 @@ FERMEE-PAR-DONNEE (O8 reste nommement ouvert ; la carte des cinq
 routes est complete) ; un hit => HIT-NOMME-A-NOMMER (alors
 tribunal de nommage + tribunal de bande AVANT toute claim).
 Duree attendue <= 4 min ; scope v465offsys.
+
+## BOOKING V466_tribunal_c_horloge_pondere (2026-11-20, ordre auteur
+« l'horloge pese c'est excellent - pourquoi tu gardes les autres » ;
+51e experience, root_rebuild, tier 1, CPU SEUL ; minutes ; GPU 0/1
+NON touches)
+
+OBJET (Premier tribunal de l'ingredient GRAVITE) : la These
+« l'horloge pese » enonce que l'ecart certifie de l'horloge-loop au
+quart exact, 1/5 - g_obs = 2,01164248835e-06 (V233 :
+g_obs = 0,19999798835751165, ajuste a l'equation de lecture ;
+audit parameter_audit : fitted depuis V233, non-derivabilite =
+theoreme V309/V326), est une reaction gravitaire Planck-supprimee
+de module (M_X/M_P)^2, M_X = 1,8e16 (adoption V96 exacte au
+face-value - les six kappa_s ont résolu le mariage A CETTE
+echelle) et M_P = 1,22089e19 (config, face-value exact par
+convention du corpus). Le nombre de l'ingredient :
+c := (1/5 - g_obs) * (M_P/M_X)^2 . SI un mecanisme calcule c,
+l'ingredient vit ; si c doit etre ajuste, c'est un cadran - mort
+par les propres cartes du corpus (a)-(e). Ce tribunal PINCE c et
+statue sur son nommage (discipline V438 : fractions continues +
+convergents ; aucune liste de candidats etendue - E_false negligeable,
+arithmetique exacte sur inputs adoptes, zero run).
+
+GARDES T0 : (1) identite config rejouee : v_over_mplanck_observed /
+loop^10 = hierarchy_coefficient_observed = 2,076564111173832 a
+0,0e+00 (float exact) ; (2) V233 rejoue sur le json : ratio
+g_obs/(1/5) recalcule = ratio consigne 0,999979883676284 a 1e-15 ;
+(3) convention consignee : (M_X/reduit-Planck sqrt(8pi)M_P)^2 =
+5,47e-05 -> la these ne tient qu'avec le M_P NON reduit -
+consigne comme engageance de convention de l'ingredient.
+
+VERDICTS BOOKES : c tombe a 1 a la precision des face-values =>
+C-EGAL-1 - l'ingredient est en coherence avec l'adoption ; sinon
+c est un NOMBRE PINCE (valeur + cf + convergents consignes) ;
+il est PAS NOMME sauf rationnel petit a <=1e-06 ou entiers
+1 - 1/n (n entier) => INGREDIENT-C-PINCE-PAS-NOMME : la these
+n'est plus une conjecture, c'est une EQUATION A RESOUDRE
+(mecanisme => 0,925... a certifier) ; consigner aussi le M_X
+qui ferait c = 1 (M_X = 1,8e16*sqrt(c)) - si un mecanisme
+naturel c = 1 survient, c'est l'ECHELLE du mariage qui bougerait
+(re-adoption = decision auteur, pas un dial).

@@ -1,0 +1,185 @@
+{
+ "status": "C-PINCE-INSOLUBLE-AUX-PRECISIONS-ADOPTEES",
+ "verdict": "C-PINCE-INSOLUBLE-AUX-PRECISIONS-ADOPTEES",
+ "data": {
+  "g_obs": "0.19999798835751165",
+  "delta_1sur5_moins_gobs": "2.01164248835e-6",
+  "c_valeur": "0.92546257898452342",
+  "M_P_M_X_2": "460053.207438",
+  "slope_secante": "1.06153217251",
+  "sigma_g_obs": "9.42034566545e-5",
+  "sigma_c": "43.3386023857",
+  "signif_delta": "0.0213542",
+  "dev_fifth_absolu": "0.011542754733",
+  "signif_horloge_pas_un_cinquieme": "115.42755",
+  "cf_c": [
+   0,
+   1,
+   12,
+   2,
+   2,
+   2,
+   11,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   4,
+   1,
+   2,
+   5,
+   2,
+   4,
+   6,
+   1,
+   12,
+   1,
+   1,
+   1,
+   572,
+   1,
+   1,
+   220,
+   1,
+   1,
+   2,
+   1,
+   3,
+   3,
+   1,
+   3,
+   3,
+   2,
+   13
+  ],
+  "convergents_c": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    25,
+    27
+   ],
+   [
+    62,
+    67
+   ],
+   [
+    149,
+    161
+   ],
+   [
+    1701,
+    1838
+   ],
+   [
+    3551,
+    3837
+   ],
+   [
+    8803,
+    9512
+   ],
+   [
+    12354,
+    13349
+   ],
+   [
+    21157,
+    22861
+   ],
+   [
+    33511,
+    36210
+   ],
+   [
+    54668,
+    59071
+   ],
+   [
+    252183,
+    272494
+   ],
+   [
+    306851,
+    331565
+   ],
+   [
+    865885,
+    935624
+   ]
+  ],
+  "best_rationnels": [
+   [
+    "0.00046334694",
+    25,
+    27
+   ],
+   [
+    "0.0023856559",
+    12,
+    13
+   ],
+   [
+    "0.074537421",
+    1,
+    1
+   ],
+   [
+    "0.92546258",
+    0,
+    1
+   ],
+   [
+    "1.1978975e-7",
+    1701,
+    1838
+   ]
+  ],
+  "un_sur_un_moins_c": "13.4160799552",
+  "n_entier_proche": 13,
+  "ecart_n": "0.41607996",
+  "c_avec_planck_reduit": "0.03682298602",
+  "sigma_coef_requise_pour_resoudre_c": "2.135423221e-7",
+  "duree_s": 0.0,
+  "checks": [
+   {
+    "name": "T0-config: v_over_mplanck_observed / loop^10 = COEF rejouee a 0.0e+00 (chemin float64 identique a config)",
+    "pass": true,
+    "detail": "COEF = 2.076564111173832"
+   },
+   {
+    "name": "T0-V233: ratio alpha10 rejoue a 7.78e-62 <= 1e-15 (a = 0,04 adapte, ratio consigne 0.999979883676284)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-pi4: 3*DEF_CERT^10 = pi4_certifie V233 rejoue a 9.18e-17 <= 1e-12 (2,7095258500787756)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-conventions : c ne tient qu'au M_P NON reduit - le M_P reduit donne 0.036823 (x 1/8pi hors bande) - engageance consignee",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : c = 0.92546258 face-value, c != 1 (ecart 7,45e-02 en face-value exact) ; mais sigma(c) = 43.3386 (bande V233 propagee) : la signification de c est NULLE aux precisions adoptees ; signif(delta) = 0.02135 sigma ; horloge != 1/5 : 115.428 sigma",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "C-PINCE-INSOLUBLE-AUX-PRECISIONS-ADOPTEES"
+ }
+}
