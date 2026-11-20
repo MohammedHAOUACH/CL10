@@ -5114,5 +5114,44 @@ systemd-run 2500M, GPU 0/1 non touches). Pieces :
 results/v467_horloge_ponderee.json (+ _smoke, log hors-depot
 /tmp/v467_officiel.log).
 
-Le corpus est a 376 experiences (363 publication), 370 PASS
+**V468, cinquante-troisieme compagnon (booking 2026-11-20, ordre
+auteur « alors fait le »)** - NOMMAGE-INUTILISABLE-DENSITE-DE-BRUIT
+(verdict booke) : la fenetre de V467 (c = 0,92546257898452342 +-
+0,008038381098) est-elle NOMMABLE sans mecanisme ? Census consigne
+AVANT run sur une grammaire bornee : c_formula = 0,2*LOOP^a*x^b*
+pi^c*e^d*(p/q)*(M_P/M_X)^2, a,b in 0..4, c in -4..4, d in -2..2,
+p,q in 1..32 premiers entre eux - |G| = 727 875 expressions ;
+**964 hits dans la fenetre 3 sigma** (densite 1,32e-03, ~1 hit
+tous les 750), 323 dans 1 sigma. Les illustrations bookees
+tombent toutes dedans : (4/pi)LOOP^3 a 0,376 sigma, (15/32)pi^2*x^2
+a 0,023 sigma, le convergent 25/27 de V466 a 0,058 sigma - donc
+AUCUN hit formulaire ne NOMME c : a 0,87 % de resolution, toucher
+la fenetre est l'etat par defaut de la grammaire, pas une
+decouverte. La fenetre est trop etroite pour la coïncidence
+face-value (lecon V438/25-27) ET trop large pour l'identification
+: le nommage arithmetique est mort comme porte. CENSUS-HIERARCHIE :
+le prefacteur PUR ENTIER de loop^10 (COEF = q) meurt partout -
+le meilleur q = 2 est a 0,0766 = **766 sigma** de la bande lue.
+EQUIVALENCE PINCEE par la machine V206 (importee, fifth rejoue a
+0,00e+00) : hit c (|c_form - c| <= 3 sigma_c) <=> lecture a
+g_pred = 0,2*(1-eps_formula) dans la bande GRIS de V467
+(dev <= 3e-04) : 20/20 hits verifies dans la bande (max dev
+4,24e-06, n* = 10 partout) - les deux criteres sont la MEME
+porte. CRITERE D'ACCEPTATION consigne pour le mecanisme : g_pred
+construit SANS cadran ni donnee du coefficient (COEF/v/M_P/loop
+en entree libre interdits) avec |coef(g_pred) - COEF| <= 3e-04,
+i.e. |g_pred - g_obs| <= 5,24182e-08 (3 sigma, pente V467).
+Le mecanisme est la SEULE porte restante, et elle est desormais
+un test a deux issues, pas une hope : soit la bande 3e-04 est
+touchee par une construction sans donnee, soit l'ingredient meurt
+par defaut. Gardes 8/8 vertes (c rejoue a 3,81e-19, fenetre V467
+recalculee a 3e-15, 5 c_pred tues hors fenetre, fifth a 0,00e+00).
+Genealogie : V466 (c pince, insoluble) -> V467 (pente locale :
+c RESOLU, gravite nommee morte) -> V468 (fenetre saturee par la
+grammaire : nommage mort, critere consigne). Duree 38,9 s ; CPU
+seul (scope systemd-run 2500M). Pieces :
+results/v468_horloge_fenetre.json (+ _smoke, log hors-depot
+/tmp/v468_officiel.log).
+
+Le corpus est a 377 experiences (363 publication), 371 PASS
 + 6 rouges.

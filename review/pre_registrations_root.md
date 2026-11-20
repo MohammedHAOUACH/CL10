@@ -10867,3 +10867,54 @@ verdict C-PINCE-INSOLUBLE-AUX-PRECISIONS-ADOPTEES est amendé :
 C-PINCE-RESOLU. (La secante etait douce parce que la lecture est
 plate entre les feuilles ; pres de la racine n*=10 croise LOOP a
 g_cross = 0,20013 (V206) et la pente explose en e*ev.)
+
+## BOOKING V468_horloge_fenetre (2026-11-20, ordre auteur
+« alors fait le » ; 53e experience, root_rebuild, tier 1,
+CPU SEUL ; <= 10 min ; GPU 0/1 NON touches)
+
+OBJET : V467 a resolu c = 0,92546257898452342 +- 0,008038381098
+et tue les 5 couplages nommes. La question suivante : la FENETRE
+est-elle NOMMABLE sans mecanisme (un c_formula exact tombe-t-il
+dans la fenetre 3 sigma avec E_false negligeable), et quel est le
+CRITERE D'ACCEPTATION du mecanisme qui restera ? V468 ferme cette
+porte arithmetique et consigne le critere.
+
+(1) CENSUS-HIERARCHIE : le prefacteur pur entier q de loop^10
+(COEF = q, q entier 1..10) : pred COEF = q vs COEF observe ;
+tous doivent mourir - le plus proche est q=2.
+(2) CENSUS-GRAMMAIRE (E_false consigne AVANT run) : la famille
+des c_formula = 0,2*eps*(M_P/M_X)^2 avec eps = LOOP^a * x^b *
+pi^c * e^d * (p/q), a in 0..4, b in 0..4, c in -4..4, d in -2..2,
+p,q in 1..32 premiers entre eux (ordres distincts comptes),
+x = M_X/M_P adoption V96 ; |G| = 5*5*9*5*N_R compte au run ;
+hits = c_formula dans la fenetre V467 3 sigma
+[0,90134743569025, 0,9495777222788]. Illustrations NOMMEES
+consignees d'avance : (4/pi)*LOOP^3 ; (15/32)*pi^2*x^2 ;
+convergent 25/27 de V466 (dev 4,6e-04 = 0,057 sigma).
+(3) EQUIVALENCE CONSIGNEE : hit c (= |c_formula - c| <= 3*sigma_c)
+<=> la lecture V206 a g_pred = 0,2*(1-eps_formula) a
+dev = |coef - COEF| <= 3e-04 (la bande GRIS de V467) - verifiee
+par la machine V206 (importee, pas recopiee) sur les 20 hits les
+plus proches ; la pendante est consignee.
+(4) CRITERE D'ACCEPTATION consigne (verdict quel qu'il soit) : un
+mecanisme est ACCEPTE s'il construit g_pred SANS cadran ni donnee
+du coefficient (pas de COEF/v/M_P/loop comme entree libre) avec
+|coef(g_pred) - COEF| <= 3e-04, i.e. |g_pred - g_obs| <=
+5,24182e-08 (3 sigma de la racine, pente V467).
+
+BRANCHES : hits >= 20 => NOMMAGE-INUTILISABLE-DENSITE-DE-BRUIT
+(la fenetre 0,87 % est trop etroite pour la coincidence face-value
+de V466 ET trop large pour identifier - le mecanisme est la SEULE
+porte, avec critere) ; hits < 20 => FENETRE-TESTABLE : les hits
+survivants sont consignes comme candidats nommes a tester au
+sens V467 (lecture a g_pred).
+
+GARDES T0 : (1) c V466 rejoue a <= 1e-12 ; (2) sigma_c et la
+fenetre V467 recalculs depuis le json V467 (pente_locale,
+eps_obs, obs_uncertainty V233) a <= 1e-12 - la fenetre testee est
+Celle du verdict V467, pas une nouvelle ; (3) les 5 c_pred de
+V467 (0 ; 0,1 ; 0,2 ; 2,6988 ; 135,654) sont HORS fenetre 3 sigma
+(rejouement) ; (4) machine V206 rejoue fifth = 2,088106865906787
+a <= 1e-09 avant tout usage (garde de certification du moteur).
+
+Duree attendue <= 2 min ; scope v468fenetre.

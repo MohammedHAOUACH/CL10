@@ -1,0 +1,175 @@
+{
+ "status": "NOMMAGE-INUTILISABLE-DENSITE-DE-BRUIT",
+ "verdict": "NOMMAGE-INUTILISABLE-DENSITE-DE-BRUIT",
+ "data": {
+  "census_hierarchie": {
+   "devs": [
+    [
+     "1.07656",
+     1
+    ],
+    [
+     "0.0765641",
+     2
+    ],
+    [
+     "0.923436",
+     3
+    ],
+    [
+     "1.92344",
+     4
+    ],
+    [
+     "2.92344",
+     5
+    ],
+    [
+     "3.92344",
+     6
+    ],
+    [
+     "4.92344",
+     7
+    ],
+    [
+     "5.92344",
+     8
+    ],
+    [
+     "6.92344",
+     9
+    ],
+    [
+     "7.92344",
+     10
+    ]
+   ],
+   "min": [
+    "0.0765641",
+    2
+   ]
+  },
+  "grammar": {
+   "a": "0..4",
+   "b": "0..4",
+   "c": "-4..4",
+   "d": "-2..2",
+   "R": "p/q, 1..32 coprimes",
+   "N_R": 647,
+   "N_P": 1125,
+   "N_total": 727875,
+   "hits_3sigma": 964,
+   "hits_1sigma": 323,
+   "densite_hits": "0.0013244032285763352"
+  },
+  "illustrations_nommees": {
+   "(4/pi)*LOOP^3": {
+    "c_formula": "0.92244102808",
+    "dans_fenetre": true,
+    "ecart_sigma": "0.37589"
+   },
+   "(15/32)*pi^2*x^2": {
+    "c_formula": "0.925275412602",
+    "dans_fenetre": true,
+    "ecart_sigma": "0.0232841"
+   }
+  },
+  "convergent_25_27": {
+   "valeur": "0.925925925926",
+   "dev": "0.000463347",
+   "sigma": "0.0576418"
+  },
+  "equivalence_verifiee": [
+   {
+    "eps": "1.00579973885e-5",
+    "g_pred": "0.19999798840052231",
+    "n_star": 10,
+    "c_formula": "0.925442791795",
+    "dev_coef": "2.461588473e-7",
+    "bande_3e-04": true
+   },
+   {
+    "eps": "1.00585328878e-5",
+    "g_pred": "0.19999798829342245",
+    "n_star": 10,
+    "c_formula": "0.925492063429",
+    "dev_coef": "3.667941513e-7",
+    "bande_3e-04": true
+   },
+   {
+    "eps": "1.00572082338e-5",
+    "g_pred": "0.19999798855835324",
+    "n_star": 10,
+    "c_formula": "0.925370181168",
+    "dev_coef": "1.1494530805e-6",
+    "bande_3e-04": true
+   },
+   {
+    "eps": "1.00592445526e-5",
+    "g_pred": "0.19999798815108949",
+    "n_star": 10,
+    "c_formula": "0.925557544161",
+    "dev_coef": "1.1813909653e-6",
+    "bande_3e-04": true
+   },
+   {
+    "eps": "1.00592445526e-5",
+    "g_pred": "0.19999798815108949",
+    "n_star": 10,
+    "c_formula": "0.925557544161",
+    "dev_coef": "1.1813909653e-6",
+    "bande_3e-04": true
+   }
+  ],
+  "critere_acceptation": {
+   "nonces": "g_pred construit SANS cadran ni donnee du coefficient (COEF/v/M_P/loop en entree libre interdits)",
+   "test": "|coef(g_pred) - COEF| <= 3e-04",
+   "eq": "|g_pred - g_obs| <= 5.2418161e-8 (3 sigma, pente V467)"
+  },
+  "duree_s": 13.3,
+  "checks": [
+   {
+    "name": "T0-c: c V466 rejoue = 0.92546257898452342 a 3.81e-19 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-fenetre: sigma_c et fenetre V467 recalculs (pente_locale + obs_uncertainty V233) : |d sigma_c| = 3.11e-15 et bornes [0.90134743569025, 0.9495777222788] a 5.90e-15/2.74e-15 <= 1e-12 - la fenetre testee est CELLE du verdict V467",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-V467: les 5 c_pred des couplages tues (0 ; 0,1 ; 0,2 ; 2,6988 ; 135,654) sont HORS fenetre 3 sigma",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-V206: la machine rejoue fifth = 2.088106865906787 a 0.00e+00 <= 1e-09 avant usage (n* = 10)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "CENSUS-HIERARCHIE : tout prefacteur PUR ENTIER q de loop^10 meurt : le meilleur est q = 2, dev = 0.0765641 = 765.641 sigma de la bande lue 1e-04 - hierarchie-entiers-MORTE",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "CENSUS-GRAMMAIRE : |G| = 727875 expressions nommees ; 964 hits dans la fenetre 3 sigma (1.32e-03 de densite), 323 dans 1 sigma ; illustrations bookees : (4/pi)LOOP^3 = 0.92244102808 (fenetre: True, 0.37589 sigma), (15/32)pi^2 x^2 = 0.925275412602 (fenetre: True), convergent V466 25/27 a 0.0576418 sigma",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "EQUIVALENCE PINCEE : hit c (|c_form - c| <= 3 sigma_c) <=> lecture V206 a g_pred dans la bande GRIS de V467 (dev <= 3e-04) : 5/5 hits verifies dans la bande, max dev = 1.181391e-6",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : fenetre V467 [0.9013474357, 0.9495777223] (c = 0.925462579 +- 0.00803838) ; grammaire consignee |G| = 727875 -> 964 hits 3sigma (1.32e-03) : un hit formulaire est du BRUIT au niveau 0,87 % - ni 25/27 ni (4/pi)LOOP^3 ni rien d'autre ne NOMME c ; la hierarchie entiere (q*loop^10) meurt a 765.641 sigma ; le mecanisme est la SEULE porte, critere consigne (bande 3e-04 <=> g a |g_pred - g_obs| <= 5.2418161e-8 (3 sigma, pente V467))",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "NOMMAGE-INUTILISABLE-DENSITE-DE-BRUIT"
+ }
+}
