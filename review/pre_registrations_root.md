@@ -10339,3 +10339,100 @@ nice -n 19, cupy NON importe). Aucune OOM ; scope detruit a la
 sortie. Cas partiel booke atteint : MAX_ROOTS = 6 brackets raffines
 sur 28 consignes (les 22 restants consignes non raffines, clause
 « brackets plafonnes » consignee au booking).
+
+## BOOKING V463_monopole_weyl_48_touches (2026-11-20, ordre auteur
+« corrige, trouve des solutions comme un grand physicien pour
+resoudre le resultat negatif » ; 48e compagnon, 372e experience,
+dynamics_spectrum, tier 1, CPU SEUL ; contrainte auteur <= 1 h ;
+GPU 0/1 NON touches)
+
+SONDE DE PREPARATION CONSIGNEE (avant booking, jamais portee) :
+19 variantes d'angles du moteur V192/V460 (horloge unique
+A=B=TH in {0,2 ; pi/36…pi/3} + serie « terme de Wilson » B seul in
+{pi/12…pi/2}, A=TH=0,2 ; grille de ligne 2,5e-3 + raffine dore
+1e-8 + chiral_split 1e-09 aux zeros) : AUCUN point chiral ;
+somme(n+ - n-) = 0 pour CHAQUE variante ; le nombre de zeros varie
+(0 pour pi/36 et pi/24 — machine gapee ; 2147 a pi/8 et 2115 a
+pi/4 avec ng = 4 a 64 = degenerescences accidentelles des petits
+q). Donc la
+fuite hors du resultat negatif de V460 par choix d'angle est FERMEE
+par donnee (sonde), et le split au point (mesure V460) n'est PAS
+l'observable qui survit au quadratique : aux 48 touches, le gap
+tombe en kappa(x-x0)^2 le long de la ligne (vitesse nulle
+consignee V460) — un point quadratique porte une charge de
+monopole de Berry ENTIERE (Weyl simple +-1, double Weyl +-2,
+touchement trivial 0) que le split local ne voit pas.
+
+QUESTION BOOKEE (residu NOMME O10, reprise structurelle du pli
+V460) : quelle est la CHARGE DE MONOPOLE (flux de Berry du fibre
+des deux bandes qui se touchent, a travers une sphere isolante
+autour du point) de CHACUNE des 48 touches certifiees de V460 ?
+Nielsen–Ninomiya : la SOMME des charges sur la BZ est nulle ; la
+question est la charge PAR POINT — elle decide si le contenu basse
+energie de la machine est (a) des fermions de Weyl doubles (charges
+non nulles, somme nulle — O10 a un contenu reel, la porte est la
+levée du doublage, pas la reinterpretation), (b) des touchements
+triviaux (toutes charges 0 — O10 ferme STRUCTURELLEMENT : aucun
+reinterpretage ne sauvera la claim chirale), ou (c) machinery
+cassee.
+
+OBJET : moteur V460 recopie VERBATIM (fork du fichier plie ;
+T0-w2, T0-moteur vs SC.bloch, T0-12noeuds, T0-orbite, gardez les
+seuils) ; les 48 points q_zero reCHARGES du json officiel V460
+(results/v460_noeuds_deplaces_census_lignes.json, data.line_rows)
+et re-certifies : gap_of(step(q_zero)) <= 1e-12 pour les 48
+(garde T0-anchor-V460, pattern T0-anchor-V459 du pli V460).
+Charge : methode de Fukui–Hosotani sur sphere (reperes polaires
+Ntheta = 32 x Nphi = 64, variables de lien det(V1^H V2) du fibre
+des DEUX bandes de plus petit |phase| au centre ; Chern =
+(1/2 pi i) somme log des plaquettes — ENTIER par construction).
+Rayons bookees : r1 = 1e-03 et r2 = 3e-03 pour les 48 ; r3 = 1e-02
+pour 4 representants (une par classe d'abscisse x0 — datum de
+stabilite du rayon ; un Chern qui change avec le rayon = isolation
+mordue = MACHINERY-BROKEN). GARDE D'ISOLATION a chaque point de
+filet : ecart de phase minimum entre une bande retenue et une bande
+non retenue >= 4 x (max |phase| des bandes retenues) ; consigner
+le min sur le filet par (point, rayon) ; echec a r1 ET r2 =
+MACHINERY-BROKEN avec details (pas de radius-hopping silencieur :
+la succession des rayons est consignee AVANT).
+SIGNES : orientation sortante conventionnee ; la charge est l'entier
+rendu, signe inclus ; datum consigne : les 12 points d'une meme
+orbite O_h doivent porter la meme charge (verifiee, pas supposee —
+divergence = MACHINERY-BROKEN).
+
+CHANCE (consignee AVANT) : le Chern est un ENTIER topologique —
+aucun franchissement de seuil, E_false inapplicable ; la discretion
+remplace la chance, pattern V436/V437 (objets discrets certifies).
+L'unicite risque : maillage trop fin sur un fibre non isole —
+couvert par la garde d'isolation et la stabilite a trois rayons.
+
+VERDICTS BOOKEES (chaines exactes) :
+- O10-TOUCHE-WEYL-DOUBLEES : >= 1 point a |charge| >= 1 (et somme
+  totale = 0) — le contenu basse energie de la machine EST de la
+  matiere de Weyl (doublee, certifiee) ; datum positif SUR LE
+  CONTENU de O10 ; la claim « fermion chiral » reste INTERDITE sans
+  tribunal re-booke (discipline V441) : le doublage est ferme par
+  V460+sonde, la porte est sa LEVEE, pas son camouflage.
+- O10-TOUCHE-TRIVIALES : les 48 charges = 0 — les touchements ne
+  sont pas des points de Weyl : O10 est ferme STRUCTURELLEMENT (la
+  donnee V460 n'etait pas un artefact de l'observable) ; papier NON
+  touche, dossier O10 clos sans re-ouverture possible par
+  reinterpretation.
+- MACHINERY-BROKEN : tout Chern non entier (|arrondi - valeur| >
+  1e-06), garde d'isolation en echec aux deux rayons bookees,
+  Chern dependant du rayon, somme des 48 charges != 0 (theoreme N–N
+  viole = calcul casse, pas theoreme faux), divergence orbitale
+  O_h, ou une des 48 ancres V460 perdue.
+
+EXECUTION : scope utilisateur v463offsys (bus systeme en timeout
+constate au pli V462 — MEME condition, proprietes identiques au
+booking : MemoryMax 2000M, MemorySwapMax 0, nice -n 19 apres le --)
+; log hors-depot /tmp/v463_officiel.log ; cout consigne : éval de
+256 etats ~ 3e-02 s ; 48 points x 2 rayons x 2048 points de filet
++ 4 representants x 1 rayon ~ 2,2e+05 evals ~ 25-40 min CPU — sous
+la contrainte auteur 1 h ; SMOKE V463_DEV_SMOKE=1 : 1 point (ligne
+0, premier zero), filet 16 x 32, rayon r2 seul, verdicts NON rendus.
+FABRICATION : artefacts LUS : V460 (officiel, points) et V459
+(chaine d'ancrage) — RIEN D'AUTRE (liste interdite V458/V460
+verbatim : V308/V325/V411/V414/V420/V436/V437/V450/V452/V453/V455)
+; garde T0-fabrication.
