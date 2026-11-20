@@ -10547,3 +10547,56 @@ fois (U32 constant), eig(P6) par point — MEME vitesse ; filet
 256 x 2 = 17 Mo. Verdicts inchangees. Le premier officiel
 (MACHINERY-BROKEN) et le smoke (7) restent consignes ; la
 selection (7) est retiree comme objet faux, la (5) revient.
+
+## BOOKING CLOTURE-O10 (2026-11-20, ordre auteur « je signe » —
+signature de la cloture negative proposee au pli V463 ; ZERO RUN :
+aucune experience, pli de decision + amendement du papier ;
+GPU 0/1 NON touches)
+
+PORTEE : le residu NOMME d'O10 (table de cloture V419,
+ledger:2812 : « laquelle des parties sans gap est legere,
+dispersive et chirale ») est REPONDU NEGATIVEMENT PAR DONNEES —
+chaine V459 (recensement des trois qualites aux douze noeuds
+publies, sans chiralite) → V460 (le locus sans-gap reel du pas
+publie : 48 zeros deplaces, quatre par ligne de face, gaps
+<= 5,5e-15, vitesse de ligne 0,085) → V463 (charge topologique
+des 48 : ZERO aux 144 mesures, toute orbite O_h somme 0, N–N 0).
+Les portes de sortie etaient deja fermees par donnees : fuite par
+angles (sonde V463 : 19 variantes, aucun point chiral),
+reinterpretage des zeros (V463), porte 1e-9 (V461 NAPPE), porte
+G2 (V462). Ce pli ne rouvre RIEN et n'enleve RIEN au papier : il
+consigne la reponse.
+
+LIVRABLES BOOKES (tels quels, wording VERBATIM ci-dessous) :
+(1) papier doc/final_publication.md, tableau 7 (Section 14) :
+cellule « the gap » de la ligne O10 — APPEND d'une phrase, le
+reste de la cellule INTACT : « The named residue is closed by
+measurement: the gapless locus of the published step is 48
+shifted zeros on the twelve face lines (four each, x in {0.602646,
+0.857088, 1.088454, 1.571502}, gaps <= 5.5e-15, line-direction
+speed 0.085), and all 48 carry zero touching-pair charge — 144
+sphere measurements, every Chern number 0 to 2.8e-15 — so the
+clock's mirror pairs every zero with its opposite, no light,
+dispersing, chiral mode exists in the set, and the doubling is
+displayed, not hidden (V459/V460/V463). »
+(2) papier, Section 14, APRES le paragraphe « The O8 escape route
+…» : PARAGRAPHE NOUVEAU VERBATIM : « The O10 named residue is
+closed by measurement (no chiral candidate). » + texte consigne
+dans le pli (donnees V459/V460/V463 enoncees aux chiffres officiels
++ enonce de falsification : un fermion chiral confirme SANS
+partenaire miroir a une echelle nommee refute le secteur sans gap
+de cette construction).
+(3) table de cloture V419 : NON REECRITE (historique consigne au
+pli V419, convention du pli CLOTURE-O8) ; le pli consigne un bloc
+CLOTURE-O10 dans le ledger apres l'entree V463.
+(4) recompilation : review/tools/build_pdfs.sh -> doc/
+final_publication.pdf ; publication/build.sh NON lance (seuil :
+V96 n'avait recompile que le pdf doc).
+(5) README archive/experiments : ligne CLOTURE-O10 (pattern ligne
+CLOTURE-O8) ; corpus INCHANGE (372 experiences — ce pli n'est pas
+un run).
+GARDER INCHANGE : resume du papier (deja non-enonce : « no level
+… is light, dispersing and chiral at either clock — the question
+is O10 »), ligne F9, Section 6 (les douze noeuds publies gardent
+leur gap publie 2,003e-04 — V459 l'a rejoue au chiffre, V460
+deplace le locus sans-gap sans contredire la mesure publiee).

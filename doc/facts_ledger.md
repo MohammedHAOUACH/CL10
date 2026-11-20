@@ -4879,5 +4879,38 @@ v463_monopole_weyl_48_touches_smoke.json + logs hors-depot
 (v463_officiel_attempt1.log — MACHINERY-BROKEN consigne,
 v463_officiel_attempt2.log, smoke foreground).
 
+**CLOTURE-O10 (decision auteur 2026-11-20 — ordre « je signe »,
+signature de la cloture proposee au pli V463) — RESIDU-NOMME-CLOS-
+PAR-DONNEES** : le residu NOMME d'O10 (table de cloture V419,
+ledger:2812 — « laquelle des parties sans gap est legere,
+dispersive et chirale ») est REPONDU NEGATIVEMENT ET FERMEE par la
+chaine V459 (census des trois qualites aux douze noeuds publies :
+vector-like, sans chiralite ; gap publie 2,003e-04 rejoue au
+chiffre) → V460 (locus sans-gap reel du pas publie : 48 zeros
+deplaces, 4 par ligne de face, gaps <= 5,5e-15, vitesse de ligne
+0,085) → V463 (charge de touche nulle aux 48 : 144 mesures, tout
+Chern 0 a 2,8e-15 ; 4 orbites O_h somme 0 ; N–N 0). Portes de
+sortie deja fermees par donnees : fuite par angles (sonde V463 :
+19 variantes, zero point chiral), reinterpretage des zeros (V463),
+porte 1e-9 (V461 NAPPE), porte G2 (V462 fermee par inversion).
+AUCUN RUN dans ce pli — pli de decision + amendement du papier
+(booked, wording VERBATIM consigne au booking) : tableau 7 ligne
+O10 (cellule « the gap » appendue, reste INTACT) + paragraphe
+nouveau Section 14 apres le paragraphe O8 (« The O10 named residue
+is closed by measurement (no chiral candidate) ») avec enonce de
+FALSIFICATION gagne : un fermion chiral confirme SANS partenaire
+miroir a une echelle nommee refute le secteur sans gap de la
+construction. Table de cloture V419 NON reecrite (historique,
+convention CLOTURE-O8) ; resume INCHANGE (deja non-enonce) ;
+ligne F9 INCHANGEe (protection negative, coherente avec la
+cloture) ; Section 6 INCHANGEE (les douze noeuds gardent leur gap
+publie 2,003e-04 — V460 deplace le locus sans-gap sans contredire
+la mesure publiee). Ce qui reste sous O10 : la CONSEQUENCE (les
+bornes d'anisotropie 6.1 restent sans contrainte tant qu'aucun
+candidat electron n'est nomme ailleurs), plus le residu.
+Corpus INCHANGE (372 experiences — pas un run). O8 reste
+nommement ouvert ; O10 est la premiere porte dont le residu nomme
+ferme par reponse, non par epuisement.
+
 Le corpus est a 372 experiences (363 publication), 366 PASS
 + 6 rouges.
