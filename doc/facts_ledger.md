@@ -5344,5 +5344,43 @@ Burnside 25, miss V384 rejoue). E_false 5/5. Piece :
 results/v475_gravite_cubond_cinquieme.json (+ _smoke, 1,9 s, scope
 v475gravite, log hors-depot /tmp/v475_officiel.log).
 
-Le corpus est a 384 experiences (369 publication), 378 PASS
+**V476, soixante-et-unieme compagnon (booking 2026-11-20, ordre « trouve
+la solution », candidat choisi par l'auteur : cubond x Wilson, execution
+32 threads + GPU 0)** — WILSON-CUBOND-CLOTURE-TRANSSCENDANTE : la
+question fermee etait la G1 jamais certifiee du seul objet du registre a
+passer G4 (ligne V394 : composite Wilson-cubond w = 1, gap_Gamma
+3,33e-16, slope_dev 1,78e-15). Reseau de cloture mesure, sans parametre
+neuf (construction V393 telle quelle, theta = 1,7308, w = 1,0) : 1 102
+horloges pi*p/q (q <= 60, irreductibles) + 46 rationnelles (q <= 12) ;
+G0 unitarite partout (pire 5,77e-15) ; critere M^m = I par le spectre
+(min sur m <= 64 de max |lambda^m - 1|, equivalent pour M unitaire).
+(1) Moteur nu : 4 clotures sur tout le reseau — pi, pi/2, pi/4, 3pi/4
+(devis <= 5,9e-14) : l'horloge du moteur cubond est DYADIQUE. (2)
+Composite w = 1 : ZERO cloture sur les 1 148 horloges ; sur les 4
+horloges closes du moteur, le meilleur devaut du composite est
+5,710e-01 — l'obstruction est IMPUTABLE a l'etage Wilson, pas au
+moteur. (3) Temoin d'irrationnalite : aux 6 horloges echantillonnees,
+la meilleure approximation p/q (q <= 2000) de (arg lambda)/pi reste a
+>= 1,45e-09 de toute racine de l'unite — le theoreme V394(i) RETOURNE :
+l'exposant de Wl est 3w(1-cos g) x charge de Cartan (algebrique, sans
+facteur pi), donc exp(exposant) n'est JAMAIS racine de l'unite
+(Lindemann-Weierstrass) : la cloture du composite Wilson-cubond est
+INTERDITE a toute horloge, pas seulement non trouvee. Datum nomme :
+trois formes du missing shift sont maintenant exclues par theoreme ou
+par mesure — mot de la presentation (V474, cloture libre sans bande),
+twist interne au porteur (V475, bande inchangee par Kronecker), etage
+Wilson (V476, bande et contenu OK mais cloture transcendante) ; le
+registre des porteurs a la fois clos ET lisants reste vide, et
+l'obstruction change de nature a chaque forme : il faut un deplacement
+dont la PHASE soit rationnelle-de-pi aux horloges dyadiques du moteur
+tout en portant le cinquieme — un objet qui plie la bande sans exposer
+un algebrique nu dans l'exponentielle.
+Gardes T0 vertes (contenu V385 weights32 a 0.0 exact + d32_min 0,005216 ;
+ligne V394 rejouee G4 true/G1 false ; identite w = 0 bit a bit ; moteur
+clos a pi/2 m <= 4 a 7,8e-15). E_false 5/5. Piece :
+results/v476_gravite_wilson_cubond_cloture.json (+ _smoke 11,8 s ;
+officiel 139,1 s, scope v476gravite, log hors-depot
+/tmp/v476_officiel.log).
+
+Le corpus est a 385 experiences (370 publication), 379 PASS
 + 6 rouges.

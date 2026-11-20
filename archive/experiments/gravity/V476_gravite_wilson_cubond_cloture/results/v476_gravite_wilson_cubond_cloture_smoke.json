@@ -1,0 +1,134 @@
+{
+ "status": "WILSON-CUBOND-CLOTURE-TRANSSCENDANTE",
+ "verdict": "WILSON-CUBOND-CLOTURE-TRANSSCENDANTE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "reseaux": {
+   "pi_p_q_qmax12": 46,
+   "rationnel_qmax4": 6
+  },
+  "clotures_moteur_nu": {
+   "n": 4,
+   "exemple": [
+    [
+     3.141592653589793,
+     5.330980252955436e-15
+    ],
+    [
+     1.5707963267948966,
+     7.77156814224408e-15
+    ],
+    [
+     0.7853981633974483,
+     4.837733772062951e-14
+    ],
+    [
+     2.356194490192345,
+     5.900687614554899e-14
+    ]
+   ]
+  },
+  "clotures_composite": {
+   "n": 0,
+   "points": []
+  },
+  "composite_sur_le_reseau_du_moteur": {
+   "n": 4,
+   "devaut_min_du_composite_sur_ces_horloges": 0.5709901288413034
+  },
+  "G0_pire_devaut": 5.440093112636268e-15,
+  "temoin_irrationnalite": {
+   "g=1.570796": {
+    "p": -1429,
+    "q": 1747,
+    "err": 5.47244860538143e-09
+   },
+   "g=1.047198": {
+    "p": 936,
+    "q": 1541,
+    "err": 1.3693901235178885e-08
+   },
+   "g=0.785398": {
+    "p": -474,
+    "q": 1885,
+    "err": 2.4221026184712002e-08
+   },
+   "g=0.200000": {
+    "p": -50,
+    "q": 499,
+    "err": 1.45251188854445e-09
+   },
+   "g=1.000000": {
+    "p": -990,
+    "q": 1531,
+    "err": 3.010781146617347e-08
+   },
+   "g=1.308997": {
+    "p": 166,
+    "q": 1321,
+    "err": 3.4496751871726516e-08
+   }
+  },
+  "lecture_aux_points_clos": "NOT-EVALUEE \u2014 aucun point clos w = 1 (precedent V439/V442/V462/V474)",
+  "E_false": 5,
+  "duree_s": 11.8,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 contenu V385/V387 rejoue (motif T3 V393) : multiset weights32 a 0.0e+00 (<= 1e-09), d32_min_abs_nonzero = 0.005216 vs la feuille 0,005216 (|d| = 5.0e-08 <= 1e-05)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 ligne V394 rejouee : composite Wilson-cubond (w=1) \u2014 G4_cone true, G1_own_clock_closure false (\u00ab NO-EVIDENCE -> NOT-MET \u00bb)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 identite w = 0 : G_w(g, 0) == G_gamma(g) bit a bit sur 3 angles (pi/4, 1, 0,2)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-4 ancre V383 : moteur nu G_gamma(pi/2) clot a m <= 4 (devaut min %.2e <= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D0 G0 : unitarite du composite partout sur le reseau (pire 5.44e-15 <= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D1 attribution : moteur nu : 4 horloges closes (m <= 64) sur le reseau, dont pi/2 (ancre T0-4 rejouee) ; composite w = 1 : 0 clotures ; sur les horloges closes du moteur, le meilleur devaut du composite est 5.710e-01",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D2 temoin : aux 6 horloges echantillonnees, la meilleure approximation p/q (q <= 2000) de (arg lambda)/pi reste a 1.453e-09 au plus pres d'une racine de l'unite \u2014 l'exposant de Wl (3w(1-cos g) x charge algebrique, sans facteur pi) n'atteint AUCUNE racine de l'unite (face Lindemann-Weierstrass du theoreme V394(i))",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D3 lecture NOT-EVALUEE faute de point clos",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : reseau pi*p/q (q <= 12) = 46 horloges + rationnel (q <= 4) = 6 ; moteur nu clot 4 fois, composite w = 1 clot 0 fois (meilleur devaut 4.713e-01) \u2014 obstruction imputable a l'etage Wilson (exposant algebrique sans pi, temoin 1.45e-09) ; le theoreme V394(i) retourne : le seul porteur G4 du registre a sa cloture INTERDITE a toute horloge du reseau ; registre des porteurs clos toujours vide ; E_false 5 -> WILSON-CUBOND-CLOTURE-TRANSSCENDANTE ; duree 11.8s ; scope v476gravite",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "WILSON-CUBOND-CLOTURE-TRANSSCENDANTE"
+ }
+}

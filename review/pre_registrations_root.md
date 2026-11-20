@@ -11161,3 +11161,51 @@ json V384.
 E_false : algebre du twist + torsion a Gamma + pente recopyee du trivial
 + doublers recopies + invariance rung-10 = 5.
 Duree attendue <= 3 min ; scope v475gravite.
+
+## V476 - gravite : le reseau de cloture du composite Wilson-cubond (booking 2026-11-20)
+
+Suite de l'ordre « trouve la solution », candidat choisi par l'auteur :
+cubond x Wilson. Ligne V394 lue de son artefact : le composite
+Wilson-cubond (w = 1) est le SEUL objet du registre a passer G4 (contenu
++ cone : gap_Gamma 3,33e-16, slope_dev 1,78e-15, batterie V393) ; sa
+cloture G1 n'y est jamais certifiee (« NO-EVIDENCE -> NOT-MET »). La
+question fermee est donc la CLOTURE, mesuree, sans parametre neuf :
+M_w(g) = kron(I8, Wl(g)) (x) produit de l'etage (la construction de V393
+tel quel : Wl(g) = V diag exp(-i 3w(1-cos g) d32) V-dagger, d32 des
+charges de Cartan V385/V387, theta = 1,7308, w = 1,0 certifies).
+
+D0 reseau : horloges pi*p/q (q <= 60, p/q irreductible, 0 < p <= q) ;
+pour chaque horloge : G0 unitarite de M_w (<= 1e-12) puis min sur
+m <= 64 de max |lambda^m - 1| sur le spectre 256 (criterie equivalent
+pour M unitaire, M^m = I) ; reseau rationnel du cinquieme (p/q radians,
+q <= 12, sans pi) en second registre. D1 attribution : le moteur nu
+G_gamma(g) rejoue sur le MEME reseau (comptage de ses clotures m <= 64,
+ancre T0 : le moteur clot a pi/2 a m <= 4, motif V383) — toute horloge
+ou le moteur clot et le composite pas est imputable a l'etage Wilson.
+D2 temoin d'irrationnalite : aux points de non-cloture echantillonnes,
+min sur q <= 2000 de |q*(arg lambda)/pi - p| — si l'exposant de Wl est
+algebrique non nul (theoreme de V394(i), face Lindemann-Weierstrass :
+exp(algebrique non algebrique-rationnel-de-pi) n'est JAMAIS racine de
+l'unite) la cloture est PROUVEE impossible ; le temoin chiffre la
+distance machine a cette impossibilite. D3 lecture : si UNE cloture
+(w = 1) existe, lecture de ladder V384 au point (chaine numpy du module,
+protocole V393) ; sinon NOT-EVALUEE faute de point (precedent
+V439/V442/V462/V474).
+
+Regle : cloture trouvee + lecture dans 1e-03 de COEF ->
+WILSON-CUBOND-CLOTURE-CONTACT ; cloture trouvee + lecture a cote ->
+WILSON-CUBOND-CLOTURE-SANS-LECTURE ; zero cloture (w = 1) sur tout le
+reseau + moteur nu clot>=1 (ancre pi/2 rejouee) + temoin propre ->
+WILSON-CUBOND-CLOTURE-TRANSSCENDANTE (le theoreme de V394(i) retourne :
+la face Wilson de l'etage a exposant algebrique interdit la cloture a
+toute horloge ; le registre des porteurs clos reste vide) ; sinon
+WILSON-CUBOND-CLOTURE-INDECISE.
+Gardes T0 : T0-gpu (device visible unique = 0, RTX 3090) ; teneur
+rejouee du json V394 (ligne Wilson-cubond : G4 true, G1 false) ; contenu
+V385/V387 rejoue (multiset weights32 <= 1e-09, d32_min 0,005216 <=
+1e-05, motif T3 de V393) ; identite w = 0 : G_w(g, 0) = G_gamma(g) bit a
+bit (motif T0 de V393) ; moteur nu clot a pi/2 m <= 4 <= 1e-12 (ancre
+V383).
+E_false : reseau rejoue du moteur nu + ancre pi/2 + contenu V385 +
+ligne V394 + temoin d'irrationnalite = 5.
+Duree attendue <= 3 min ; scope v476gravite.
