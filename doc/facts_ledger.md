@@ -5311,5 +5311,38 @@ des json V464/V418, registre V394 G3 = 0). E_false 5/5. Piece :
 results/v474_gravite_mots_cinq.json (+ _smoke, 2,3 s, scope v474gravite,
 batch cupy complex128 sur GPU 0, log hors-depot /tmp/v474_officiel.log).
 
-Le corpus est a 383 experiences (368 publication), 377 PASS
+**V475, soixantieme compagnon (booking 2026-11-20, ordre « trouve la
+solution », candidat choisi par l'auteur : cubond x cinquieme, execution
+32 threads + GPU 0)** — PORTEUR-CINQ-SANS-GAIN : le composite du seul
+porteur du registre a passer G4 (moteur Clifford V383, gamma_j = P_j (x)
+R_j sur 256, pente 1, 16 doublers) avec le systeme de Weyl canonique V403
+(Z5, S5, XZ = zeta5 ZX) sous forme de TRANSLATIONS MAGNETIQUES T_j(q) =
+(cos q I256 + i sin q gamma_j) (x) W_j, W_j = Z5^{a_j} S5^{b_j} — 15 625
+affectations, grille fermee aux 625 a degre total nul. (1) Algebre du
+twist : T_i T_j = +-zeta5^{c_ij} T_j T_i avec flux central non trivial
+sur 480/625 — zone de Brillouin non commutative REALISEE sur objet
+certifie. (2) Torsion a Gamma : le mot W1W2W3 est toujours SCALAIRE
+zeta5^phi ; le gap vaut 0 (145 affectations, M(0) = I EXACT) ou
+exactement 2pi/5 / 4pi/5 (480 gappes, min 1,256637) — la torsion ferme
+le cone par PALIERS de 2pi/5, jamais par deplacement progressif ; mais
+4 classes de flux non trivial gardent M(0) = I, donc aucune torsion
+n'exclut le cone. (3) Le pas compose est un KRONECKER SEPARE,
+M(q) = A(q) (x) W1W2W3 : le theoreme de produit tensoriel V118/V185
+s'applique au cinquieme — le twist est un FLUX CENTRAL PLAT, invisible
+aux bandes d'un pas : le trivial rejoue V383 (v2 = 1,000192 a = 1e-03,
+gapless = 9 sur la grille, critere T7 distance aux ±1), les non triviaux
+aussi (5 representants de classes de flux, cloture Kronecker m <= 20
+partout), AUCUN gain de doubler. (4) rung-10 : tr(W^10)/5 = 1 EXACT sur
+les 25 mots (defaut 2,5e-15, zeta5^10 = 1) — la lecture de ladder V384
+(miss 0,033912693870499666) est inchangee par le twist ; G2 inchange.
+Datum nomme : le missing shift n'est ni un mot de la presentation (V474)
+ni un twist de translation interne au porteur (V475) — entre pas
+distincts (plaquettes) le flux zeta5 existe mais ne plie pas la bande.
+Gardes T0 vertes (gamma re-certifies defauts 0.0 exacts, ancrage json
+V383 8 coins a 0,125 + 9 sites, Weyl commutateur zeta5^-1 a 1,6e-16,
+Burnside 25, miss V384 rejoue). E_false 5/5. Piece :
+results/v475_gravite_cubond_cinquieme.json (+ _smoke, 1,9 s, scope
+v475gravite, log hors-depot /tmp/v475_officiel.log).
+
+Le corpus est a 384 experiences (369 publication), 378 PASS
 + 6 rouges.

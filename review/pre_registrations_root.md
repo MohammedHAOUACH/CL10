@@ -11122,3 +11122,42 @@ porte 0,9638787569864106 rejouee des json V464/V418 ; registre V394
 (acceptance_rows, G3 vraies = 0) rejoue.
 E_false : G0 + G1 + porte rung-10 + band absent + registre = 5.
 Duree attendue <= 3 min ; scope v474gravite.
+
+## V475 — gravite : le composite cubond x cinquieme (booking 2026-11-20)
+
+Suite de l'ordre « trouve la solution », candidat choisi par l'auteur :
+cubond x cinquieme. Objets certifies sans cadran : le moteur Clifford
+V383 (gamma_j = P_j (x) R_j sur 256, triple certifie supercell_2i,
+U(q) = prod (cos q_j + i sin q_j gamma_j), Fourier 8 coins, vitesse de
+tete 1 exacte, 16 sites gapless — seul porteur du registre a passer G4)
+x le systeme de Weyl canonique de V403 (Z5 = 5-cycle, S5 = diag(zeta5^m),
+XZ = zeta5 ZX). Construction nommee : TRANSLATIONS MAGNETIQUES du
+cinquieme — T_j(q) = (cos q I256 + i sin q gamma_j) (x) W_j,
+W_j = Z5^{a_j} S5^{b_j}, degres (a_j,b_j) dans (Z/5)^2 — grille fermee :
+les 15 625 affectations, reduites aux 625 a degre total (Sigma a,
+Sigma b) = (0,0) ; classes de commutation T_i T_j =
+zeta5^{a_i b_j - a_j b_i} T_j T_i (zone de Brillouin non commutative —
+structure nommee, realisation par objets certifies seulement).
+
+Question fermee : QUELQUE affectation donne-t-elle (a) M(0) = I exact
+(cône gapless à Gamma), (b) branches de tete a pente 1 +- 5e-04 sur 6
+directions a = 1e-03 (gate G3 de V440), (c) recensement gapless sur la
+grille {0,pi}^3 + 6 centres de face + (pi/2,pi/2,pi/2) STRICTEMENT sous
+le baseline cubond (9 trouves / 16 par symetrie, V383 T7 rejoue), (d)
+cloture M^m = I <= 1e-12 a m <= 20 sur la grille (regularization
+interdite) ? Et le contact rung-10 : le twist laisse-t-il la lecture
+inchangee (zeta5^10 = 1 — miss -0,0339 de V384 rejoue du json) ?
+
+Regle : (a)&(b)&(c)&(d) -> PORTEUR-CINQ-VIF ; sinon si tout twist non
+trivial ouvre le gap a Gamma a >= 2pi/5 - 1e-09 (torsion) tandis que le
+twist trivial rejoue pente 1 et 16 doublers -> PORTEUR-CINQ-TORSION-GAP ;
+sinon PORTEUR-CINQ-SANS-GAIN.
+Gardes T0 : T0-gpu (device visible unique = 0, RTX 3090) ; gamma
+re-certifies (gamma^2 = I, anticommutateurs 0, Pauli commutent, motif
+V383 T0/T1 sur le supercell_2i de la bibliotheque) + ancrage json V383
+(8 coins a 0,125 ; 9 sites gapless listes) ; Weyl Z5/S5 = zeta5 exact et
+Burnside 25 (motif V403) ; miss cubond -0,033912693870499666 rejoue du
+json V384.
+E_false : algebre du twist + torsion a Gamma + pente recopyee du trivial
++ doublers recopies + invariance rung-10 = 5.
+Duree attendue <= 3 min ; scope v475gravite.
