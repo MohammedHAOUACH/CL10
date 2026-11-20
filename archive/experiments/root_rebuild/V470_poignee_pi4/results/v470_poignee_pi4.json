@@ -1,0 +1,184 @@
+{
+ "status": "MANCHE-P14-INQUERYABLE-FAMILLE-INDEPARTAGEABLE",
+ "verdict": "MANCHE-P14-INQUERYABLE-FAMILLE-INDEPARTAGEABLE",
+ "data": {
+  "garde": {
+   "spectrale": {
+    "Tr_TL": 0,
+    "S2": 92160,
+    "S3": -1474560,
+    "S3_sur_S2": -16
+   },
+   "fifth_ecart": "9.86e-14",
+   "sigma_c_ecart": "3.106e-15",
+   "eps_D3_ecart": "4.788e-17"
+  },
+  "pi4_exact": {
+   "coef_in": [
+    "2.7211796434859177",
+    "2.7211796434859177"
+   ],
+   "n_star_in": [
+    208,
+    208
+   ],
+   "coef_proc1": "2.7211796434859177",
+   "gap_process": "0.0",
+   "gap_cert_in": "0.0116538",
+   "gap_cert_proc": "0.0116538",
+   "bracket": [
+    {
+     "off": "1e-05",
+     "n_star": 208,
+     "coef": "2.666949390690597"
+    },
+    {
+     "off": "1e-06",
+     "n_star": 208,
+     "coef": "2.707233082522696"
+    },
+    {
+     "off": "-1e-06",
+     "n_star": 208,
+     "coef": "2.711422538906618"
+    },
+    {
+     "off": "-1e-05",
+     "n_star": 208,
+     "coef": "2.708509154673938"
+    }
+   ],
+   "notes": "pi/4 exact = egalite 4k : lecture float64 non determinee entre process (sondes de session 2026-11-20 : 2,7002 / 2,7212 ; V233 pi4_float64 = 2,7002077805447326) ; seule ancre : cote haut pi/4+1e-08 (V209/V233 : 2.7095258500787756)"
+  },
+  "familles": [
+   {
+    "nom": "D3 ELU (dressing lineaire)",
+    "eps": "1.00628781659e-5",
+    "g_f": "0.7853902600314183",
+    "nstar": 208,
+    "coef": "2.7123722885903394",
+    "delta_cert": "0.00284644",
+    "delta_sigma_c": "0.3541",
+    "delta_bande": "28.46"
+   },
+   {
+    "nom": "D5 geometrique",
+    "eps": "1.011844883e-5",
+    "g_f": "0.7853902163863208",
+    "nstar": 208,
+    "coef": "2.7123115478851973",
+    "delta_cert": "0.0027857",
+    "delta_sigma_c": "0.3465",
+    "delta_bande": "27.86"
+   },
+   {
+    "nom": "D6 exponentielle",
+    "eps": "1.00919988369e-5",
+    "g_f": "0.7853902371600968",
+    "nstar": 208,
+    "coef": "2.712340563116567",
+    "delta_cert": "0.00281471",
+    "delta_sigma_c": "0.3502",
+    "delta_bande": "28.15"
+   }
+  ],
+  "spread": "6.07407e-5",
+  "bracket_D3": [
+   {
+    "off": "-2e-06",
+    "n_star": 208,
+    "coef": "2.708729598230296"
+   },
+   {
+    "off": "-1e-06",
+    "n_star": 208,
+    "coef": "2.710770440680622"
+   },
+   {
+    "off": "0",
+    "n_star": 208,
+    "coef": "2.7123722885903394"
+   },
+   {
+    "off": "1e-06",
+    "n_star": 208,
+    "coef": "2.7135344427841295"
+   },
+   {
+    "off": "2e-06",
+    "n_star": 208,
+    "coef": "2.7142564085242027"
+   }
+  ],
+  "osc_1e6": "0.002764",
+  "contact_F2": {
+   "pct": "30.6183",
+   "deficits": {
+    "habille": "0.9899717562055872",
+    "ancre_cert_pi4": "0.9898678167368703",
+    "requis_COEF": "0.9638787569864106"
+   }
+  },
+  "prediction_accordee": {
+   "pente_json_V469": "-2077.988199",
+   "shift_accorde": "0.016423101"
+  },
+  "famille": "FAMILLE-INDEPARTAGEABLE",
+  "classe": "CANAL-P14-INQUERYABLE",
+  "E_false": 4,
+  "duree_s": 20.1,
+  "checks": [
+   {
+    "name": "T0-1a TL = paire d'entiers de Gaussiens EXACTE (V209.skeleton, dim 1440, rint exact = True)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1b Tr(TL) = 0 exact (re 0, im 0) ; Tr(TL^2) = 92160 (im 0) attendu 92160 ; Tr(TL^3) = -1474560 (im 0) attendu -1474560",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 machine V206 : fifth = 2,088106865906787 rejoue a 9.86e-14 <= 1e-09 avant usage (n* = 10)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 sigma_c : SIG*(M_P/M_X)^2/pente_locale(json V467) = 0.00803838109809 vs json 0.00803838109809 (|d| = 3.11e-15 <= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-4 eps(D3) : 5*x^2*(1 + pi*(S3/S2)*x) = 1.00628781659e-5 rejoue vs json V469 1.00628781659e-5 (|d| = 4.79e-17 <= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D1 determinisme intra-process cf(pi/4) : deux appels egaux au bit",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D1 ecart inter-process cf(pi/4) : 2.7211796434859177 vs 2.7211796434859177 -> |d| = 0.0 (MEME chemin BLAS : valeur identique entre process sur CETTE machine ; la degenerescence est consignee par les sondes de session 2,7002/2,7212 et V233 pi4_float64 = 2,7002077805447326 - PAS un echec)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-5 determinisme cf(g_D3) : deux runs egaux au bit (2.7123722885903394)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "PAPIER : prediction accordee 0.016423101 (pente json -2078 x (pi/4)*eps) vs mesure delta(D3) = 0.00284644 : la feuille DEPASSE la prediction (delta < 0.5 x accorde attendu)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : spread = 6.07407e-5 vs bande 0.0001 -> FAMILLE-INDEPARTAGEABLE ; |delta(D3)| = 0.00284644 vs 2 x osc(+-1e-06) = 0.005528 -> CANAL-P14-INQUERYABLE ; contact F2 habille = 30.6183 % ; E_false 4 -> MANCHE-P14-INQUERYABLE-FAMILLE-INDEPARTAGEABLE ; duree 20.1s ; scope v470poignee",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "MANCHE-P14-INQUERYABLE-FAMILLE-INDEPARTAGEABLE"
+ }
+}

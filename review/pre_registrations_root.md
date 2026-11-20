@@ -11007,3 +11007,37 @@ conserve, la garde porte sur le spectre certifie {4, -12, -32} de
 la matrice complete.
 
 Duree attendue <= 3 min ; scope v469eleue.
+
+## V470 — poignee pi/4 : l'horloge habillee a la branche fermee (booking 2026-11-20)
+
+Ordre auteur : « fait tous le prochain run et tous ce qui reste ». Run consigne
+par V469/PAPIER-V469 : la famille de resommations n'est pas cousue ; le papier
+consigne la separation attendue a 2,04 sigma_c sur la lecture certifiee pi/4
+(pente accordee -2078 x shift (pi/4)*eps).
+Hypotheses fermees :
+(1) a pi/4 exact la lecture float64 est degeneree (egalite 4k ; deux process,
+    deux valeurs 2,7002 / 2,7212) ; la seule ancre certifiee est cote haut
+    (pi/4+1e-08, 50 chiffres, V233 : 2,7095258500787756) ;
+(2) les trois familles survivantes de V469 (1+t, (1-t)^-1, e^t, t = pi*(S3/S2)*x)
+    deplacent l'horloge fermee a g_f = (pi/4)(1-eps_f) ; deplacement attendu
+    1,6e-02 en accorde, ~2,8e-03 reels (sonde) ;
+(3) l'eventail inter-familles ~6,1e-05 est sous la bande 1e-04.
+Mesures :
+(1) statut de la feuille : cf(pi/4 exact) x2 dans le process + relance
+    subprocess OMP_NUM_THREADS=1 ; ecart inter-process consigne ; bracket
+    cf(pi/4 +-{1e-06, 1e-05}) ; ecart a l'ancre certifiee consigne ;
+(2) tableau des trois familles : coef(g_f), n*, delta vs ancre,
+    delta/sigma_c, delta/bande(1e-04) ; spread inter-familles ;
+(3) geometrie de feuille : coef(g_D3 +-{1e-06, 2e-06}) ; oscillation sur
+    +-1e-06 consignee ;
+(4) contact F2 : coef habille vs COEF (ecart en % ; attendu +30,62 %).
+Regle de verdict (consignee, fermee) :
+- spread > 1e-04 -> FAMILLE-DIPARTAGEABLE ; sinon FAMILLE-INDEPARTAGEABLE ;
+- |delta(D3)| >= 2 x oscillation(g_D3+-1e-06) -> SEPARATION-CLASSE-MESURABLE ;
+  sinon CANAL-P14-INQUERYABLE.
+Gardes T0 (rejoue exacte, echec = arret) : identite spectrale Tr(T.L)=0,
+S2=92160, S3=-1474560 rejouee ; cinquieme g_obs rejouee <=1e-09 ; sigma_c
+rejoue <=1e-12 (json V467) ; eps(D3) rejoue <=1e-12 (formule du bloc
+derivations de V469 vs json V469) ; determinisme cf(g_D3) deux runs egaux.
+E_false : 3 familles + 1 regle de classe = 4.
+Duree attendue <= 3 min ; scope v470poignee.

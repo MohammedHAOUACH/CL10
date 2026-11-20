@@ -5239,5 +5239,23 @@ horloge ponderee). PDF journal reconstruit : publication/publication.pdf,
 verifiees dans le texte rendu). Corpus inchange (ZERO run) :
 378 experiences, 372 PASS + 6 rouges.
 
-Le corpus est a 378 experiences (363 publication), 372 PASS
+**V470, cinquante-cinquieme compagnon (booking 2026-11-20, ordre « fait tous
+le prochain run et tous ce qui reste », 55e experience)** —
+MANCHE-P14-INQUERYABLE-FAMILLE-INDEPARTAGEABLE : la poignee pi/4 consensee
+par V469/PAPIER-V469 (« discriminable a 2,04 sigma_c ») est executee et se
+referme sur elle-meme. (1) pi/4 exact est DEGENERE (egalite 4k) : la lecture
+float64 depend du process (2,7002 / 2,7212 ; ecart a l'ancre certifiee
+2,7095258500787756 : 1,165e-02 = 1,45 sigma_c) — non interrogeable ; (2) les
+horloges habillees g_f = (pi/4)(1-eps_f) sont deterministes (n*=208) et
+lisent 2,71237 / 2,71231 / 2,71234 : deplacement reel 2,8e-03 = 0,35 sigma_c
+(28,5 unites de bande), PAS 2,04 sigma_c — la prediction accordee (pente de
+corde -2078 x shift) est depassee par la feuille elle-meme, qui oscille de
+2,76e-03 sur +-1e-06 d'horloge ; (3) eventail familles 6,074e-05 <= bande
+1e-04 : ind departageables ; (4) contact F2 habille +30,62 % : F2 tire, la
+branche fermee reste non elue. E_false 4/4. La famille de resommations
+retourne a la liste des problemes ouverts, sans discriminant. Pieces :
+results/v470_poignee_pi4.json (+ _smoke, log hors-depot
+/tmp/v470_officiel.log, duree 20,1 s, scope v470poignee).
+
+Le corpus est a 379 experiences (364 publication), 373 PASS
 + 6 rouges.
