@@ -1,0 +1,793 @@
+{
+ "status": "SMOKE-complet: 17 paires, 13 no-root, DPS=30",
+ "verdict": "SMOKE-complet: 17 paires, 13 no-root, DPS=30",
+ "data": {
+  "coef": 2.076564111173832,
+  "loop": 0.019894367886486918,
+  "deficit_certified_leaf": 0.9898678167368703,
+  "required_deficit_both_contacts": 0.9638787569864106,
+  "map_monitoring": {
+   "B": {
+    "crossings_at_0p9": 1,
+    "turns": 1
+   },
+   "F": {
+    "crossings_at_0p9": 0,
+    "turns": 0
+   },
+   "L": {
+    "crossings_at_0p9": 1,
+    "turns": 1
+   },
+   "T": {
+    "crossings_at_0p9": 0,
+    "turns": 0
+   },
+   "S": {
+    "crossings_at_0p9": 0,
+    "turns": 0
+   },
+   "E": {
+    "crossings_at_0p9": 1,
+    "turns": 1
+   },
+   "A": {
+    "crossings_at_0p9": 1,
+    "turns": 1
+   },
+   "P": {
+    "crossings_at_0p9": 1,
+    "turns": 1
+   },
+   "R": {
+    "crossings_at_0p9": 1,
+    "turns": 1
+   },
+   "G": {
+    "crossings_at_0p9": 2,
+    "turns": 1
+   }
+  },
+  "pairs": [
+   {
+    "map": "B",
+    "formula": "g/(e^g-1) (Bose)",
+    "leaf": "pi/4",
+    "g_star": "0.465132336352679376246857490201",
+    "leaf_val": "0.785398163397448279",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "7.19519322123e+23",
+    "F_habille": {
+     "1": {
+      "absF": "5.4158625576078e-37",
+      "deficit": "2.7223094438132e-35"
+     },
+     "2": {
+      "absF": "1.1883860565889e+22",
+      "deficit": "5.9734798480132e+23"
+     },
+     "3": {
+      "absF": "1.1805587664091e-36",
+      "deficit": "5.934135596291e-35"
+     },
+     "4": {
+      "absF": "1.0559113019043",
+      "deficit": "53.07589102248"
+     },
+     "5": {
+      "absF": "1.4296676210346e-36",
+      "deficit": "7.186293272508e-35"
+     },
+     "6": {
+      "absF": "6.2741513408886e+21",
+      "deficit": "3.1537324416074e+23"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "L",
+    "formula": "g*coth(g)-1 (Langevin)",
+    "leaf": "pi/4",
+    "g_star": "1.66106357098800665989821507124",
+    "leaf_val": "0.785398163397448279",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "7.19519322123e+23",
+    "F_habille": {
+     "1": {
+      "absF": "5.4158625576078e-37",
+      "deficit": "2.7223094438132e-35"
+     },
+     "2": {
+      "absF": "1.1883860565889e+22",
+      "deficit": "5.9734798480132e+23"
+     },
+     "3": {
+      "absF": "1.1805587664091e-36",
+      "deficit": "5.934135596291e-35"
+     },
+     "4": {
+      "absF": "1.0559113019043",
+      "deficit": "53.07589102248"
+     },
+     "5": {
+      "absF": "1.4296676210346e-36",
+      "deficit": "7.186293272508e-35"
+     },
+     "6": {
+      "absF": "6.2741513408886e+21",
+      "deficit": "3.1537324416074e+23"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "L",
+    "formula": "g*coth(g)-1 (Langevin)",
+    "leaf": "pi/2",
+    "g_star": "2.5389471957417503959414843324",
+    "leaf_val": "1.570796326794896558",
+    "residu_racine": 3.111507638930571e-61,
+    "deficit_nu_n6": "76.5306676022",
+    "F_habille": {
+     "1": {
+      "absF": "5.4366863288497e+37",
+      "deficit": "2.7327766128938e+39"
+     },
+     "2": {
+      "absF": "1.7614214490748",
+      "deficit": "88.538698948622"
+     },
+     "3": {
+      "absF": "9.7522388748735e+37",
+      "deficit": "4.9020099208569e+39"
+     },
+     "4": {
+      "absF": "1.5513027606304",
+      "deficit": "77.976981700639"
+     },
+     "5": {
+      "absF": "9.049950451452e+37",
+      "deficit": "4.5490012565813e+39"
+     },
+     "6": {
+      "absF": "1.3662489782916",
+      "deficit": "68.675164050809"
+     }
+    },
+    "dev_def": 67.71128529382287,
+    "dev_read": 7.000326722126989e+18,
+    "hit": false
+   },
+   {
+    "map": "L",
+    "formula": "g*coth(g)-1 (Langevin)",
+    "leaf": "3pi/4",
+    "g_star": "3.34790772708767873372228676114",
+    "leaf_val": "2.356194490192344837",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "6.34067058256e+24",
+    "F_habille": {
+     "1": {
+      "absF": "3.5342327525549e-37",
+      "deficit": "1.7764991442405e-35"
+     },
+     "2": {
+      "absF": "1.3853220724516e+23",
+      "deficit": "6.9633882330717e+24"
+     },
+     "3": {
+      "absF": "1.0190971802542e-36",
+      "deficit": "5.1225411436488e-35"
+     },
+     "4": {
+      "absF": "1.8476869504809",
+      "deficit": "92.874875996234"
+     },
+     "5": {
+      "absF": "1.6325389342145e-36",
+      "deficit": "8.2060357158841e-35"
+     },
+     "6": {
+      "absF": "1.279820757741e+23",
+      "deficit": "6.4330807846896e+24"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "T",
+    "formula": "g*coth(g) (Langevin nu)",
+    "leaf": "pi/2",
+    "g_star": "1.38583791735555297074002159399",
+    "leaf_val": "1.570796326794896558",
+    "residu_racine": 1.5557538194652854e-61,
+    "deficit_nu_n6": "76.5306676022",
+    "F_habille": {
+     "1": {
+      "absF": "5.4366863288497e+37",
+      "deficit": "2.7327766128938e+39"
+     },
+     "2": {
+      "absF": "1.7614214490748",
+      "deficit": "88.538698948622"
+     },
+     "3": {
+      "absF": "9.7522388748735e+37",
+      "deficit": "4.9020099208569e+39"
+     },
+     "4": {
+      "absF": "1.5513027606304",
+      "deficit": "77.976981700639"
+     },
+     "5": {
+      "absF": "9.049950451452e+37",
+      "deficit": "4.5490012565813e+39"
+     },
+     "6": {
+      "absF": "1.3662489782916",
+      "deficit": "68.675164050809"
+     }
+    },
+    "dev_def": 67.71128529382287,
+    "dev_read": 7.000326722126989e+18,
+    "hit": false
+   },
+   {
+    "map": "T",
+    "formula": "g*coth(g) (Langevin nu)",
+    "leaf": "3pi/4",
+    "g_star": "2.31023904862450371273537647032",
+    "leaf_val": "2.356194490192344837",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "6.34067058256e+24",
+    "F_habille": {
+     "1": {
+      "absF": "3.5342327525549e-37",
+      "deficit": "1.7764991442405e-35"
+     },
+     "2": {
+      "absF": "1.3853220724516e+23",
+      "deficit": "6.9633882330717e+24"
+     },
+     "3": {
+      "absF": "1.0190971802542e-36",
+      "deficit": "5.1225411436488e-35"
+     },
+     "4": {
+      "absF": "1.8476869504809",
+      "deficit": "92.874875996234"
+     },
+     "5": {
+      "absF": "1.6325389342145e-36",
+      "deficit": "8.2060357158841e-35"
+     },
+     "6": {
+      "absF": "1.279820757741e+23",
+      "deficit": "6.4330807846896e+24"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "S",
+    "formula": "sinh(g)/g (RG hyperbolique)",
+    "leaf": "pi/2",
+    "g_star": "1.71926605405375032385201354565",
+    "leaf_val": "1.570796326794896558",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "76.5306676022",
+    "F_habille": {
+     "1": {
+      "absF": "5.4366863288497e+37",
+      "deficit": "2.7327766128938e+39"
+     },
+     "2": {
+      "absF": "1.7614214490748",
+      "deficit": "88.538698948622"
+     },
+     "3": {
+      "absF": "9.7522388748735e+37",
+      "deficit": "4.9020099208569e+39"
+     },
+     "4": {
+      "absF": "1.5513027606304",
+      "deficit": "77.976981700639"
+     },
+     "5": {
+      "absF": "9.049950451452e+37",
+      "deficit": "4.5490012565813e+39"
+     },
+     "6": {
+      "absF": "1.3662489782916",
+      "deficit": "68.675164050809"
+     }
+    },
+    "dev_def": 67.71128529382287,
+    "dev_read": 7.000326722126989e+18,
+    "hit": false
+   },
+   {
+    "map": "S",
+    "formula": "sinh(g)/g (RG hyperbolique)",
+    "leaf": "3pi/4",
+    "g_star": "2.45618754244681484346009476496",
+    "leaf_val": "2.356194490192344837",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "6.34067058256e+24",
+    "F_habille": {
+     "1": {
+      "absF": "3.5342327525549e-37",
+      "deficit": "1.7764991442405e-35"
+     },
+     "2": {
+      "absF": "1.3853220724516e+23",
+      "deficit": "6.9633882330717e+24"
+     },
+     "3": {
+      "absF": "1.0190971802542e-36",
+      "deficit": "5.1225411436488e-35"
+     },
+     "4": {
+      "absF": "1.8476869504809",
+      "deficit": "92.874875996234"
+     },
+     "5": {
+      "absF": "1.6325389342145e-36",
+      "deficit": "8.2060357158841e-35"
+     },
+     "6": {
+      "absF": "1.279820757741e+23",
+      "deficit": "6.4330807846896e+24"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "E",
+    "formula": "1-e^-g (Boltzmann)",
+    "leaf": "pi/4",
+    "g_star": "1.53897089056236698421578801647",
+    "leaf_val": "0.785398163397448279",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "7.19519322123e+23",
+    "F_habille": {
+     "1": {
+      "absF": "5.4158625576078e-37",
+      "deficit": "2.7223094438132e-35"
+     },
+     "2": {
+      "absF": "1.1883860565889e+22",
+      "deficit": "5.9734798480132e+23"
+     },
+     "3": {
+      "absF": "1.1805587664091e-36",
+      "deficit": "5.934135596291e-35"
+     },
+     "4": {
+      "absF": "1.0559113019043",
+      "deficit": "53.07589102248"
+     },
+     "5": {
+      "absF": "1.4296676210346e-36",
+      "deficit": "7.186293272508e-35"
+     },
+     "6": {
+      "absF": "6.2741513408886e+21",
+      "deficit": "3.1537324416074e+23"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "A",
+    "formula": "ln(1+g) (arc RG)",
+    "leaf": "pi/4",
+    "g_star": "1.19328005073801538940993481503",
+    "leaf_val": "0.785398163397448279",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "7.19519322123e+23",
+    "F_habille": {
+     "1": {
+      "absF": "5.4158625576078e-37",
+      "deficit": "2.7223094438132e-35"
+     },
+     "2": {
+      "absF": "1.1883860565889e+22",
+      "deficit": "5.9734798480132e+23"
+     },
+     "3": {
+      "absF": "1.1805587664091e-36",
+      "deficit": "5.934135596291e-35"
+     },
+     "4": {
+      "absF": "1.0559113019043",
+      "deficit": "53.07589102248"
+     },
+     "5": {
+      "absF": "1.4296676210346e-36",
+      "deficit": "7.186293272508e-35"
+     },
+     "6": {
+      "absF": "6.2741513408886e+21",
+      "deficit": "3.1537324416074e+23"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "A",
+    "formula": "ln(1+g) (arc RG)",
+    "leaf": "pi/2",
+    "g_star": "3.81047738096535136091624931821",
+    "leaf_val": "1.570796326794896558",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "76.5306676022",
+    "F_habille": {
+     "1": {
+      "absF": "5.4366863288497e+37",
+      "deficit": "2.7327766128938e+39"
+     },
+     "2": {
+      "absF": "1.7614214490748",
+      "deficit": "88.538698948622"
+     },
+     "3": {
+      "absF": "9.7522388748735e+37",
+      "deficit": "4.9020099208569e+39"
+     },
+     "4": {
+      "absF": "1.5513027606304",
+      "deficit": "77.976981700639"
+     },
+     "5": {
+      "absF": "9.049950451452e+37",
+      "deficit": "4.5490012565813e+39"
+     },
+     "6": {
+      "absF": "1.3662489782916",
+      "deficit": "68.675164050809"
+     }
+    },
+    "dev_def": 67.71128529382287,
+    "dev_read": 7.000326722126989e+18,
+    "hit": false
+   },
+   {
+    "map": "A",
+    "formula": "ln(1+g) (arc RG)",
+    "leaf": "3pi/4",
+    "g_star": "9.55072407419776121869878648595",
+    "leaf_val": "2.356194490192344837",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "6.34067058256e+24",
+    "F_habille": {
+     "1": {
+      "absF": "3.5342327525549e-37",
+      "deficit": "1.7764991442405e-35"
+     },
+     "2": {
+      "absF": "1.3853220724516e+23",
+      "deficit": "6.9633882330717e+24"
+     },
+     "3": {
+      "absF": "1.0190971802542e-36",
+      "deficit": "5.1225411436488e-35"
+     },
+     "4": {
+      "absF": "1.8476869504809",
+      "deficit": "92.874875996234"
+     },
+     "5": {
+      "absF": "1.6325389342145e-36",
+      "deficit": "8.2060357158841e-35"
+     },
+     "6": {
+      "absF": "1.279820757741e+23",
+      "deficit": "6.4330807846896e+24"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "P",
+    "formula": "g/(1+g) (Pade de Boltzmann)",
+    "leaf": "pi/4",
+    "g_star": "3.6597923663254870296894519144",
+    "leaf_val": "0.785398163397448279",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "7.19519322123e+23",
+    "F_habille": {
+     "1": {
+      "absF": "5.4158625576078e-37",
+      "deficit": "2.7223094438132e-35"
+     },
+     "2": {
+      "absF": "1.1883860565889e+22",
+      "deficit": "5.9734798480132e+23"
+     },
+     "3": {
+      "absF": "1.1805587664091e-36",
+      "deficit": "5.934135596291e-35"
+     },
+     "4": {
+      "absF": "1.0559113019043",
+      "deficit": "53.07589102248"
+     },
+     "5": {
+      "absF": "1.4296676210346e-36",
+      "deficit": "7.186293272508e-35"
+     },
+     "6": {
+      "absF": "6.2741513408886e+21",
+      "deficit": "3.1537324416074e+23"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "R",
+    "formula": "1/(1+g) (Pade nu)",
+    "leaf": "pi/4",
+    "g_star": "0.273239544735162735784135400344",
+    "leaf_val": "0.785398163397448279",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "7.19519322123e+23",
+    "F_habille": {
+     "1": {
+      "absF": "5.4158625576078e-37",
+      "deficit": "2.7223094438132e-35"
+     },
+     "2": {
+      "absF": "1.1883860565889e+22",
+      "deficit": "5.9734798480132e+23"
+     },
+     "3": {
+      "absF": "1.1805587664091e-36",
+      "deficit": "5.934135596291e-35"
+     },
+     "4": {
+      "absF": "1.0559113019043",
+      "deficit": "53.07589102248"
+     },
+     "5": {
+      "absF": "1.4296676210346e-36",
+      "deficit": "7.186293272508e-35"
+     },
+     "6": {
+      "absF": "6.2741513408886e+21",
+      "deficit": "3.1537324416074e+23"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "G",
+    "formula": "g/(1-g) (geometrique)",
+    "leaf": "pi/4",
+    "g_star": "0.439900846488442614484890183343",
+    "leaf_val": "0.785398163397448279",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "7.19519322123e+23",
+    "F_habille": {
+     "1": {
+      "absF": "5.4158625576078e-37",
+      "deficit": "2.7223094438132e-35"
+     },
+     "2": {
+      "absF": "1.1883860565889e+22",
+      "deficit": "5.9734798480132e+23"
+     },
+     "3": {
+      "absF": "1.1805587664091e-36",
+      "deficit": "5.934135596291e-35"
+     },
+     "4": {
+      "absF": "1.0559113019043",
+      "deficit": "53.07589102248"
+     },
+     "5": {
+      "absF": "1.4296676210346e-36",
+      "deficit": "7.186293272508e-35"
+     },
+     "6": {
+      "absF": "6.2741513408886e+21",
+      "deficit": "3.1537324416074e+23"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   },
+   {
+    "map": "G",
+    "formula": "g/(1-g) (geometrique)",
+    "leaf": "pi/2",
+    "g_star": "0.611015470351657280115593446988",
+    "leaf_val": "1.570796326794896558",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "76.5306676022",
+    "F_habille": {
+     "1": {
+      "absF": "5.4366863288497e+37",
+      "deficit": "2.7327766128938e+39"
+     },
+     "2": {
+      "absF": "1.7614214490748",
+      "deficit": "88.538698948622"
+     },
+     "3": {
+      "absF": "9.7522388748735e+37",
+      "deficit": "4.9020099208569e+39"
+     },
+     "4": {
+      "absF": "1.5513027606304",
+      "deficit": "77.976981700639"
+     },
+     "5": {
+      "absF": "9.049950451452e+37",
+      "deficit": "4.5490012565813e+39"
+     },
+     "6": {
+      "absF": "1.3662489782916",
+      "deficit": "68.675164050809"
+     }
+    },
+    "dev_def": 67.71128529382287,
+    "dev_read": 7.000326722126989e+18,
+    "hit": false
+   },
+   {
+    "map": "G",
+    "formula": "g/(1-g) (geometrique)",
+    "leaf": "3pi/4",
+    "g_star": "0.702043489159446893827139267439",
+    "leaf_val": "2.356194490192344837",
+    "residu_racine": 0.0,
+    "deficit_nu_n6": "6.34067058256e+24",
+    "F_habille": {
+     "1": {
+      "absF": "3.5342327525549e-37",
+      "deficit": "1.7764991442405e-35"
+     },
+     "2": {
+      "absF": "1.3853220724516e+23",
+      "deficit": "6.9633882330717e+24"
+     },
+     "3": {
+      "absF": "1.0190971802542e-36",
+      "deficit": "5.1225411436488e-35"
+     },
+     "4": {
+      "absF": "1.8476869504809",
+      "deficit": "92.874875996234"
+     },
+     "5": {
+      "absF": "1.6325389342145e-36",
+      "deficit": "8.2060357158841e-35"
+     },
+     "6": {
+      "absF": "1.279820757741e+23",
+      "deficit": "6.4330807846896e+24"
+     }
+    },
+    "dev_def": 0.9638787569864106,
+    "dev_read": 2.076564111173832,
+    "hit": false
+   }
+  ],
+  "no_root": [
+   {
+    "map": "B",
+    "leaf": "pi/2",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "B",
+    "leaf": "3pi/4",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "F",
+    "leaf": "pi/4",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "F",
+    "leaf": "pi/2",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "F",
+    "leaf": "3pi/4",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "T",
+    "leaf": "pi/4",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "S",
+    "leaf": "pi/4",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "E",
+    "leaf": "pi/2",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "E",
+    "leaf": "3pi/4",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "P",
+    "leaf": "pi/2",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "P",
+    "leaf": "3pi/4",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "R",
+    "leaf": "pi/2",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   },
+   {
+    "map": "R",
+    "leaf": "3pi/4",
+    "reason": "aucun changement de signe de phi-leaf sur (0,20) (feuille hors portee de la map sur g>0)"
+   }
+  ],
+  "n_pairs": 17,
+  "n_no_root": 13,
+  "duree_s": 218.8,
+  "checks": [
+   {
+    "name": "T0-backend: numpy+mpmath seuls (CL10_BACKEND=numpy), aucun cupy/torch importe - GPU immotive",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-ancre-V209: ladder nu rejoue (SMOKE nmax=30, F fini sur tous les etages, F_30 = 175523770963704069770958803566592.000000 - crossover non attendu)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-maps: les 10 maps evaluees finies dps 60 a g=0,2 ; croisements du niveau intermediaire 0,9 et retournements consignes (monotonie verifiee numeriquement)",
+    "pass": true,
+    "detail": "{\"B\": {\"crossings_at_0p9\": 1, \"turns\": 1}, \"F\": {\"crossings_at_0p9\": 0, \"turns\": 0}, \"L\": {\"crossings_at_0p9\": 1, \"turns\": 1}, \"T\": {\"crossings_at_0p9\": 0, \"turns\": 0}, \"S\": {\"crossings_at_0p9\": 0, \"turns\": 0}, \"E\": {\"crossings_at_0p9\": 1, \"turns\": 1}, \"A\": {\"crossings_at_0p9\": 1, \"turns\": 1}, \"P\": {\"crossings_at_0p9\": 1, \"turns\": 1}, \"R\": {\"crossings_at_0p9\": 1, \"turns\": 1}, \"G\": {\"crossings_at_0p9\": 2, \"turns\": 1}}"
+   },
+   {
+    "name": "T0-racines : toute racine enregistree verifiee |phi(g*) - feuille| <= 1e-40 dps 60",
+    "pass": true,
+    "detail": "max residu 3.1e-61 sur 17 paires"
+   }
+  ],
+  "status": "SMOKE-complet: 17 paires, 13 no-root, DPS=30"
+ }
+}

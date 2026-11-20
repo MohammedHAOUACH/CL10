@@ -10708,3 +10708,69 @@ consigne : le transfert V350-produit-de-45-facteurs n'est PAS
 reproduit, c'est l'objet UN-parametre qui est booke, ecart a
 l'analogie consigné AVANT).
 RAM : <= 1 Go ; duree attendue <= 10 min ; scope v464offsys.
+
+## BOOKING V465_frontiere_flow_clock (2026-11-20, ordre auteur
+« fait ce qu'il faut faire - pas la publication, la theorie sera
+refusee » ; 50e experience, root_rebuild, tier 1, CPU SEUL ;
+<= 1 h ; GPU 0/1 NON touches)
+
+ENJEU (frontiere NOMMEE du theoreme 5.3, closee ici par DONNEE) :
+le theoreme (Hermite-Lindemann, pattern V440/V462/V464) frappe
+toute horloge dont la dependance en g est de type ALGEBRIQUE en
+e^{ig} (Laurent + radicaux - l'extension radicaux-consignee du pli
+V464 : degager un radical laisse la condition de cloture dans le
+theoreme). Les routes fermees par donnees : (a) closure algebrique
+sans donnee = THEOREME ; (b) constantes porteuses = tribunaux de
+nommage (V438 : 365 racines nommees, aucune ne porte le
+polynome) ; (c) clotures identiques = PAS d'horloge (le read ne
+depend que d'un angle sans cadran) ; (d) algèbres candidates
+explicites = V464 (REJETEE-G1 / REJETEE-G2-NON-CROSSANT). Reste :
+(e) horloges dont la dependance en g est TRANSCENDANTE nommee
+(flux a zero parametre) : le theoreme ne s'y applique PAS (une
+relation P(e^{i phi(g*)}) = 0 n'implique pas P = 0 quand phi est
+transcendante en g). Cette experience ferme (e) ou l'ouvre par
+un HIT nomme.
+
+CANDIDATS (MAPS NOMMEES A ZERO PARAMETRE - aucun dial, aucun
+parametre libre : E_false = ~10^-8 x 26 paires = NEGLIGEABLE,
+discretion consignee : ici un hit 1e-09 SERAIT NON TRIVIAL,
+contrairement a la NAPPE V461 a 3,2e+12 expressions ; tout hit
+passe la discipline de nommage V438 AVANT verdict) :
+phi_B(g) = g/(e^g - 1) (Bose), phi_F(g) = g/(e^g + 1) (Fermi),
+phi_L(g) = g*coth(g) - 1 (Langevin), phi_T(g) = g*coth(g)
+(Langevin nu), phi_S(g) = sinh(g)/g (deformation RG hyperbolique),
+phi_C(g) = g/tanh^2... NON - cartes FIXEES ici : B, F, L, T, S,
+et phi_E(g) = 1 - e^{-g} (Boltzmann), phi_A(g) = ln(1+g)
+(arc RG), phi_P(g) = g/(1+g) (Padé de Boltzmann), phi_R(g) =
+1/(1+g) (Padé nu), phi_G(g) = g/(1-g) (geometrique) : 10 maps.
+FEUILLES : phi(g*) ∈ {pi/2, pi/4, 3pi/4} (les feuilles de cloture
+certifiees de la classe, V333/V394) : racine g* Cherchee unique
+par monotonie (consigner NO-ROOT quand phi ne peut pas atteindre
+la feuille - c'est DEJA une donnee : p. ex. Fermi max 0,617 <
+pi/4 : le flux Fermi ne peut pas fermer la classe).
+LECTURE G2 (variant ladder booke, PAS une recopie - variante
+declaree) : mp_ladder_flow(angle_expr, nmax=10, dps 40, plans,
+blocks, dens, cart, EIGS exprimes en g) : MEME corps que
+V209.mp_ladder mais les pc/ps des canaux utilisent
+cos(EIGS_expr(g*)/2 · phi... ) NON - definition FIDELE bookee :
+la variante habille l'angle SEUL (g -> phi(g)) dans les plans ET
+dans les canaux via EIGS(g) = EIGS_fixes * phi(g)/phi(g*) =
+EIGS_fixes (car phi(g*) = feuille : le ratio vaut 1 a g*)...
+CONSIGNATION HONNETE AVANT RUN : pour tout habillage ou le seul
+angle coule, la lecture a g* EST la feuille certifiee (deficit
+0,9898678167368703) - donc la variante bookee habille AUSSI les
+canaux par le MEME flux : pc,ps = cos(phi(g)/2 · EIGS · phi(g)),
+i.e. e_j remplace par e_j*phi(g) - habillage unique, zero
+parametre, consigne ici verbatim ; si un HIT 1e-09 tombe, le
+pslq/fractions-continues sur g* statue avant tout verdict.
+GARDES : T0-ancre-V209 (le ladder nu rejoue : crossing 208,
+deficit 0,9898678167368703 a 1e-9) ; T0-maps (les 10 maps evaluees
+dps 60 aux feuilles : coherence des enonces de max atteignables,
+consignee) ; T0-racines (racines g* verifiees |phi(g*) - feuille|
+<= 1e-40 dps 60, monotonie consignee).
+VERDICTS : aucun deficit a 1e-09 et aucune lecture 3·def^10 a
+1e-04·COEF sur les <= 30 paires (map x feuille) => FRONTIERE-E-
+FERMEE-PAR-DONNEE (O8 reste nommement ouvert ; la carte des cinq
+routes est complete) ; un hit => HIT-NOMME-A-NOMMER (alors
+tribunal de nommage + tribunal de bande AVANT toute claim).
+Duree attendue <= 4 min ; scope v465offsys.

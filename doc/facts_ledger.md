@@ -4960,5 +4960,54 @@ explicites). Pieces : results/v464_tribunal_candidats_G0G4.json
 (officiel) + v464_tribunal_candidats_G0G4_smoke.json + log
 hors-depot v464_officiel.log.
 
-Le corpus est a 373 experiences (363 publication), 367 PASS
+**V465, cinquantieme compagnon (booking 2026-11-20, ordre auteur
+« fait ce qu'il faut faire - pas la publication, la theorie sera
+refusee »)** - FRONTIERE-E-FERMEE-PAR-DONNEE (verdict booke) : la
+carte des routes vers O8 est desormais COMPLETE et chaque route est
+fermee par donnee. Le theoreme 5.3 (Hermite-Lindemann) ne frappe
+que les horloges de dependance ALGEBRIQUE en e^{ig} (l'extension
+radicaux-consignee du pli V464 : degager un radical laisse la
+condition dans le theoreme). La frontiere (e) - horloges de
+dependance TRANSCENDANTE, flux nommes a ZERO parametre - etait la
+seconde partie jamais jouee : 10 maps nommees (Bose g/(e^g-1),
+Fermi, Langevin x2, sinh(g)/g, Boltzmann, arc RG ln(1+g), Pade x2,
+geometrique) x feuilles de cloture certifiees {pi/2, pi/4, 3pi/4} :
+17 paires admissibles, racines g* verifiees a 3,1e-61 (T0-racines),
+13 no-root structurels consignees (Fermi max 0,617 < pi/4 : le flux
+Fermi NE PEUT PAS fermer la classe ; maps bornees <1 incapables
+d'atteindre pi/2 et 3pi/4 ; T et S >= 1 incapables d'atteindre
+pi/4). Le theoreme est bien evade - la cloture existe hors
+theoreme (ex. Bose g* = 0,465132336352679..., arc g* = e^{pi/2}-1 =
+3,81047738096535, sans donnee dans les constantes) - MAIS la
+lecture ne suit jamais : dispositif habille booke (ladder certifie
+avec canaux e_j -> e_j*phi(g), UNE ligne de difference, T0-ancre-
+V209 nu rejoue : crossing 208, deficit 0,9898678167368703 a
+1,1e-16) donne sur les 17 paires un deficit soit ~0 (feuille pi/4,
+dev = OBS_DEF = 0,9639 exactement le signe d'une lecture eteinte)
+soit ~68,7 (feuille pi/2, divergence) - JAMAIS le coefficient ;
+best dev_def = 9,64e-01, best dev_read = 2,08e+00 : pas a un ordre
+de grandeur, a des ORDRES. E_false = 17 x 2e-09 NEGLIGEABLE
+(discretion AVANT run : ici un hit 1e-09 aurait ete NON TRIVIAL -
+experimente ou le vide EST un resultat). Carte complete : (a)
+cloture algebrique sans donnee = THEOREME ; (b) constantes
+porteuses = tribunal de nommage V438 (365 racines, aucune ne porte
+le polynome) ; (c) clotures identiques = pas d'horloge ; (d)
+algèbres candidates explicites = V464 (REJETEE-G1/G2) ; (e) flux
+nommes a zero cadran = V465. Ce que la carte impose pour O8 :
+l'objet cherche doit avoir a la fois horloge NON algebrique ET
+combinatoire de lecture non certifiee, sans aucun cadran libre -
+aucun candidat nomme de cette forme n'existe dans le corpus ;
+c'est la porte laissee a l'intervention physique de l'auteur, pas
+un deficit d'execution. Genealogie : V394 (enonce machine + toy) ->
+V438 (nommage) -> V440/V462 (grammaire) -> V464 (algèbres) -> V465
+(horloges transcendantes). Note d'atelier : le scanner de branches
+a d'abord ecarte la carte G (changement de signe AU-DESSUS du pole
+en g=1 non distingue d'une racine) ; reparation par RACINES
+VERIFIEES (residu <= 1e-40) au lieu du comptage de branches -
+3 paires recouvrees, zero dial ; T0-maps+T0-racines consignent les
+deux etats. Duree 295 s <= 1 h auteur ; CPU seul, scope v465offsys,
+RAM 207 Mo hwm. Pieces : results/v465_frontiere_flow_clock.json
+(officiel) + _smoke.json + log hors-depot v465_officiel.log.
+
+Le corpus est a 374 experiences (363 publication), 368 PASS
 + 6 rouges.
