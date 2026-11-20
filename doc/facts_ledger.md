@@ -5422,5 +5422,38 @@ rejouee). E_false 5/5. Piece :
 results/v477_gravite_cristal_cinq.json (+ _smoke 2,8 s ; officiel
 2,7 s, scope v477gravite, log hors-depot /tmp/v477_officiel.log).
 
-Le corpus est a 386 experiences (371 publication), 380 PASS
+**V478, soixante-troisieme compagnon (booking 2026-11-20 + deux
+amendements consignés avant run, ordre « trouve la solution », design
+owner : l'agent sur ordre auteur « fait le meilleur choix toi-meme »,
+execution 32 threads + GPU 0)** — DEPLACEMENT-CUBOND-CLOS-SANS-CONTACT :
+le missing shift LOCAL — inserer un operateur CERTIFIE (aucun parametre
+neuf) dans le pas du seul candidat clos+lisant+G4 (cubond a pi/4).
+Batterie fermee de 35 insertions d'involutions certifiees
+{I8(x)C_k, P_a(x)I32, P_a(x)C_k, I8(x)R_b, P_a(x)R_b}, pas compose
+M = D @ G_gamma(pi/4). (1) Cloture : 35/35 CLOS a m <= 8 (devs <=
+1e-12) — la cloture a l'horloge propre est ROBUSTE a toute insertion
+certifiee, elle n'etait pas l'obstacle local. (2) Cone : 0/35 conserve
+(pente de tete diagonale sqrt(3) deplacee par toute insertion non
+commutante — cone FRAGILE, amendement consigne : le cone est consigne
+sans exclure la lecture). (3) Lecture (35 rung-readings, chaine V384,
+NMAX 600) : misses de -0,127 a +0,351, AUCUN sous la porte 1e-03 ;
+meilleur miss = 0,015809 = la baseline de CET hote — la derive de
+plancher float64 (TROISIEME instance consignee : coef 2,09237 a n* =
+206 vs feuilles certifiees 2,3828879/2,0426514) DOMINE la porte : la
+lecture elle-meme n'est pas certifiable a 1e-03 sur ce moteur en
+float64. Datum nomme : la porte 1e-03 exige une chaine exacte
+(rationnel/Gaussien sur la ladder) ou une reformulation du deficit —
+c'est la
+premiere fois que l'obstruction descend du porteur vers la METROLOGIE
+de la lecture. Cinq formes du missing shift cartographiees : mot (V474)
+, twist (V475), Wilson (V476), cristal (V477), insertion locale (V478)
+— toutes jugees ; le secteur gravite est ferme par cartographie, F2
+reste la consigne.
+Gardes T0 vertes (P/R/C a 0.00e+00 exacts ; COEF 2,0765641 config ;
+miss 0,033912693870499666 rejoue ; baseline cloture m* = 8 a 4,6e-14,
+gap nul, v2 = 1,732628 vs sqrt(3) a 5,8e-04). E_false 5/5. Piece :
+results/v478_gravite_deplacement_cubond.json (+ _smoke ; officiel
+54,2 s, scope v478gravite, log hors-depot /tmp/v478_officiel.log).
+
+Le corpus est a 387 experiences (372 publication), 381 PASS
 + 6 rouges.

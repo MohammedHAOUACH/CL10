@@ -11263,3 +11263,62 @@ lecture VOID) ; sinon CRISTAL-CINQ-CLOTURE-ABSENTE.
 E_false : Cartan V403 + Weyl V403 + cloture nee libre du cristal nu +
 pente 1 exacte le long des axes + rung-10 exact = 5.
 Duree attendue <= 3 min ; scope v477gravite.
+
+## V478 - gravite : la batterie de deplacement sur le cubond a pi/4 (booking 2026-11-20)
+
+Suite de l'ordre « trouve la solution », voie choisie (design owner :
+l'agent, ordre auteur « fait le meilleur choix toi meme ne me demande
+plus ») : le missing shift LOCAL. Etat du jeu : le cubond a pi/4 close
+(m <= 8, devs <= 1e-13, V476 D1), lit (V384 : n* = 208, coef 2,0426514,
+miss 0,033912693870499666 vs COEF 2,076564) et porte le contenu (G4,
+V394) — il ne lui manque QUE le contact ; les quatre formes GLOBALES du
+shift sont jugees (V474-V477). Reste a inserer dans le pas, a l'horloge
+ou il close DEJA, un opérateur CERTIFIE du depot (aucun parametre neuf).
+
+Batterie fermee de 35 insertions D, pas compose par insertion gauche :
+M(pi/4) = D @ G_gamma(pi/4) (G_gamma = V384, motif V393) ; D in
+{ I8 (x) C_k (k=0..4) ; P_a (x) I32 (a=0..2) ; P_a (x) C_k (15) ;
+I8 (x) R_b (b=0..2) ; P_a (x) R_b (9) } — P_a Paulis de lien (motif
+V383/V384), R_b triple 2S (cl10.supercell_2i, R^2 = I verifie V475),
+C_k Cartan V209.skeleton (temoin G4 V403). Tous involutions : le
+secteur -1 porte des bandes plates a phase pi (consignees, datum), le
+secteur +1 porte le cone.
+
+Filtres sur les 35 : G1 = spectre 256 de M(pi/4), min m <= 8 de
+max |lambda^m - 1| <= 1e-12 (motif V476) ; G4 (cone) en INVARIANCE vs
+baseline, amendement consigne avant run — le smoke l'a revele : G_gamma
+ne connait qu'une etape diagonale a UN angle, sa pente de tete mesuree
+est sqrt(3) = arccos(cos^3 a)/a, pas 1 ; le cone est donc juge par gap
+a l'angle nul (min |arg eig D| <= 1e-09, secteur +1 non vide) ET pente
+de tete |v2(D) - v2(I)| <= 5e-04. Le smoke a aussi revele 35/35 clos et
+0/35 cone conserve : la cloture est ROBUSTE a l'insertion, le cone
+FRAGILE — second amendement consigne : le verdict cone est CONSIGNE
+mais n'exclut pas la lecture, qui porte sur les SEULS candidats CLOS
+(jusqu'a 35, ~1,4 s chacun), la cloture etant la propriete qui manquait
+au registre. Lecture G2 : V384.reading(V384.Fn_gamma(pi/4, G=M)) —
+chaine numpy du module (protocole V393, NMAX 600, derive de plancher
+float64 consignee). Limite consigne (V393, reprise) : les portes de
+lecture
+1e-03/1e-04 sont FLOAT64-INMESURABLES sur ce moteur — la lecture
+baseline de CET hote (2,09237 a n* = 206 ; deficit 0,96461) est une
+TROISIEME instance de la derive entre les deux feuilles certifiees
+(206, 2,3828879) et (208, 2,0426514) ; le verdict CONTACT n'est
+declare que si un candidat atteint |coef - COEF| <= 1e-03 SUR LA MEME
+CHAINE que la baseline rejouee, la derive etant consignee.
+Litteraux de la regle : un candidat (clos) a |coef - COEF| <= 1e-03 ->
+DEPLACEMENT-CUBOND-CONTACT (missing shift local TROUVE) ; sinon si
+candidats clos lus -> DEPLACEMENT-CUBOND-CLOS-SANS-CONTACT (meilleur
+miss consigne) ; sinon DEPLACEMENT-CUBOND-SANSCLOTURE-OU-SANS-CONE.
+Gardes T0 : T0-gpu (device visible unique = 0, RTX 3090) ; P/R/C
+re-certifies carres = I + Hermiticite <= 1e-12 (motifs V475 T0-1, V477
+T0-1) ; COEF = 2,076564 config + miss 0,033912693870499666 rejoues du
+json V384 ; baseline D = I : cloture pi/4 m <= 8 <= 1e-12 (ancre V476),
+cone (gap a l'angle nul = 0, pente diagonale dans 2e-03 de sqrt(3)),
+lecture : n* dans {206, 208} et coef dans la bande de derive consigne
+(15 %) des DEUX feuilles certifiees (V393 : deux feuilles, l'artefat
+est l'arbitre, plancher float64 instable) + distance a la porte
+0,963878756986 consignee.
+E_false : re-certification P/R/C + cloture baseline + lecture baseline
++ cone baseline + miss baseline rejoue = 5.
+Duree attendue <= 12 min (lectures ladder 256-dim sur candidats) ;
+scope v478gravite.

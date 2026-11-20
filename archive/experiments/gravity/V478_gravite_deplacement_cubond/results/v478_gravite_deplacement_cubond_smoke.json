@@ -1,0 +1,492 @@
+{
+ "status": "DEPLACEMENT-CUBOND-SANSCLOTURE-OU-SANS-CONE",
+ "verdict": "DEPLACEMENT-CUBOND-SANSCLOTURE-OU-SANS-CONE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "batterie": {
+   "n": 35,
+   "nommes": [
+    "I8_kron_C0",
+    "I8_kron_C1",
+    "I8_kron_C2",
+    "I8_kron_C3",
+    "I8_kron_C4",
+    "P0_kron_I32",
+    "P1_kron_I32",
+    "P2_kron_I32",
+    "P0_kron_C0",
+    "P0_kron_C1",
+    "P0_kron_C2",
+    "P0_kron_C3",
+    "P0_kron_C4",
+    "P1_kron_C0",
+    "P1_kron_C1",
+    "P1_kron_C2",
+    "P1_kron_C3",
+    "P1_kron_C4",
+    "P2_kron_C0",
+    "P2_kron_C1",
+    "P2_kron_C2",
+    "P2_kron_C3",
+    "P2_kron_C4",
+    "I8_kron_R0",
+    "I8_kron_R1",
+    "I8_kron_R2",
+    "P0_kron_R0",
+    "P0_kron_R1",
+    "P0_kron_R2",
+    "P1_kron_R0",
+    "P1_kron_R1",
+    "P1_kron_R2",
+    "P2_kron_R0",
+    "P2_kron_R1",
+    "P2_kron_R2"
+   ]
+  },
+  "baseline_leafue": {
+   "n_star": 206,
+   "deficit": 0.9646100433588787,
+   "coef": 2.0923727185359837,
+   "miss": 0.015808607362151506,
+   "feuilles_certifiees": [
+    [
+     206,
+     2.3828879
+    ],
+    [
+     208,
+     2.0426514
+    ]
+   ],
+   "derives_plancher": "TROISIEME instance de derive (motif V393) : bande 15 % acceptee, porte 1e-04 float64-inmesurable"
+  },
+  "batterie_g1g4": [
+   {
+    "D": "I8_kron_C0",
+    "cloture_dev": 2.7539554557819134e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.59365458946,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "I8_kron_C1",
+    "cloture_dev": 3.526142972235423e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "I8_kron_C2",
+    "cloture_dev": 4.087412692100549e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175224,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "I8_kron_C3",
+    "cloture_dev": 4.4409334860479344e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.861180517523,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "I8_kron_C4",
+    "cloture_dev": 4.989610340844467e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175233,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_I32",
+    "cloture_dev": 3.99681830838505e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.861180517523,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_I32",
+    "cloture_dev": 3.6466769929859583e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175224,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_I32",
+    "cloture_dev": 4.181782283921364e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175224,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_C0",
+    "cloture_dev": 4.3533353439083906e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_C1",
+    "cloture_dev": 4.385574729539656e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894597,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_C2",
+    "cloture_dev": 3.5089645772008337e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175233,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_C3",
+    "cloture_dev": 4.158482334230049e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175233,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_C4",
+    "cloture_dev": 3.562691674142752e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.861180517523,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_C0",
+    "cloture_dev": 4.973936012684985e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894597,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_C1",
+    "cloture_dev": 4.679219560383286e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894597,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_C2",
+    "cloture_dev": 3.499897153818006e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175224,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_C3",
+    "cloture_dev": 3.757708757923709e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.861180517523,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_C4",
+    "cloture_dev": 4.092587624712679e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.861180517523,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_C0",
+    "cloture_dev": 3.930774854873982e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_C1",
+    "cloture_dev": 4.091831485327724e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_C2",
+    "cloture_dev": 4.114720789835682e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175224,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_C3",
+    "cloture_dev": 4.4409334860479344e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.861180517523,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_C4",
+    "cloture_dev": 5.329810615491759e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3139.8611805175224,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "I8_kron_R0",
+    "cloture_dev": 3.526142972235423e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "I8_kron_R1",
+    "cloture_dev": 5.872444252430741e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.59365458946,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "I8_kron_R2",
+    "cloture_dev": 3.970158272766236e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_R0",
+    "cloture_dev": 4.385574729539656e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894597,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_R1",
+    "cloture_dev": 3.7311588125412525e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P0_kron_R2",
+    "cloture_dev": 5.5140502720421924e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_R0",
+    "cloture_dev": 4.679219560383286e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894597,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_R1",
+    "cloture_dev": 3.5089645772008337e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894597,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P1_kron_R2",
+    "cloture_dev": 4.6185292758076806e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894597,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_R0",
+    "cloture_dev": 4.091831485327724e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894606,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_R1",
+    "cloture_dev": 5.872444252430741e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.59365458946,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   },
+   {
+    "D": "P2_kron_R2",
+    "cloture_dev": 4.346615895420685e-14,
+    "m": 8,
+    "close": true,
+    "gap0": 0.0,
+    "v2": 3140.5936545894597,
+    "cone_ok": false,
+    "secteur_plus": 128,
+    "bandes_plates_pi": 128
+   }
+  ],
+  "lectures": [],
+  "E_false": 5,
+  "duree_s": 4.1,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 P_a / R_b / C_k re-certifies (motif V475 T0-1 + V477 T0-1) : carres = I (defaut max 0.00e+00 <= 1e-12), Hermiticite (0.00e+00 <= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 ancre V384 rejouee : miss cubond pi/4 = 0.033912693870500 <= 1e-12 vs 0,033912693870499666 ; COEF = 2.0765641 lu de la config (2,076564)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3a baseline D = I : cloture a pi/4 (m* = 8 <= 8, devaut 4.64e-14 <= 1e-12, ancre V476 D1) ; cone : gap a l'angle nul 0.00e+00 <= 1e-09, pente diagonale v2 = 1.732628 dans 2e-03 de sqrt(3) = 1.732051 (amendement consigne : G_gamma ne connait que la diagonale)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3b baseline lecture (chaine V384, 1.4s) : n* = 206, deficit = 0.964610043, coef = 2.0923727, miss = 0.015809 \u2014 n* dans {206, 208} et coef dans la bande de derive 15 % des feuilles certifiees [(206, 2.3828879), (208, 2.0426514)] : True ; distance a la porte (0,963878756986) = 0.000731",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : 35 insertions certifiees (involutions, bandes plates consignees) ; baseline close et lit (miss 0,0339 rejoue) ; 35/35 clos a pi/4 (m <= 8), 0 candidats cone conforme, meilleur miss sans objet vs porte 1e-03 \u2014 le missing shift LOCAL (operateur certifie insere a l'horloge propre) est ABSENT de la batterie fermee ; E_false 5 -> DEPLACEMENT-CUBOND-SANSCLOTURE-OU-SANS-CONE ; duree 4.1s ; scope v478gravite",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "DEPLACEMENT-CUBOND-SANSCLOTURE-OU-SANS-CONE"
+ }
+}
