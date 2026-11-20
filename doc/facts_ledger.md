@@ -5382,5 +5382,45 @@ results/v476_gravite_wilson_cubond_cloture.json (+ _smoke 11,8 s ;
 officiel 139,1 s, scope v476gravite, log hors-depot
 /tmp/v476_officiel.log).
 
-Le corpus est a 385 experiences (370 publication), 379 PASS
+**V477, soixante-deuxieme compagnon (booking 2026-11-20, ordre « trouve
+la solution », candidat choisi par l'auteur : cristallin A(5) x shift,
+execution 32 threads + GPU 0)** — CRISTAL-CINQ-CLOS-ANISOTROPE : le
+lemme V377 (« aucun membre PRE-CONSTRUIT ne porte a la fois
+l'arithmetique du cinquieme et la cloture sans cadran ») est DEPLACE par
+CONSTRUCTION : cristal Z2^3 (shift cubique minimal, involution, horloge
+nee libre m = 2) x plans de Cartan certifies de la presentation V403
+(levees I5 (x) C_k sur 160) — GAMMA_j = S_j (x) I5 (x) C_j sur
+8 x 160 = 1 280, carres = I et commutateurs = 0 a 0.00e+00 EXACTES,
+spectre joint 8x160. D1 : cloture CERTIFIEE sur le reseau propre —
+grille 15 points a m <= 8, dyadiques diagonales pi*p/2^k (k <= 3) a
+m <= 16 (ordre propre 2^{k+1}), registre pi*p/q (q <= 12) clos 78/78 a
+m <= 32 ; tous devs <= 1e-12. D2 : bandes ±q_j EXACTES (theoreme :
+GAMMA involutifs commutants) — gapless a Gamma, pente 1,000000000000
+EXACTE le long des axes, mais tete sqrt(3) = 1,732051, anisotropie
+0,732051 >> 0,01 : la tete du cristal n'est pas le cone. D3 : doublers
+8/15 (le cristal ote le coin (pi/2,pi/2,pi/2) que le cubond gardait).
+D4 : tr(U^10)/1280 = 1 EXACT aux 8 coins (U = +-I) ; mu(10) = 0 au
+pi/4 diagonal consigne (protocole V418). D5 : lecture NOT-EVALUEE —
+regle V356/V357 REJOUEE des artefacts (PENTAGON-CLOSURE-CLOCK-FREE,
+PENTAGON-LADDER-VOID) : le ladder est VOID exactement ou la cloture est
+sans cadran ; le cristal, clos sans cadran par construction, ne sait
+pas LIRE — la conjonction (clos + contenu + lisant) n'est atteinte par
+AUCUN des quatre membres cartographies : mot (V474, clos sans bande),
+twist (V475, bande sans gain), Wilson (V476, bande sans cloture),
+cristal (V477, clos sans isotropie NI lecture). Datum nomme :
+l'obstruction n'est plus l'existence d'un porteur clos — elle est la
+jonction des TROIS proprietes sur UN seul objet ; la paire
+(cloture sans cadran, contenu du cinquieme) est realisee, la troisieme
+(lecture non-VOID du ladder) est prouvee incompatible avec la premiere
+par la regle V356/V357 : la solution, si elle existe, doit fermer son
+cadran SANS cadran libre — c'est-a-dire porter le cinquieme comme
+phase de deplacement rationnelle-de-pi, ni mot pur, ni phase interne,
+ni etage algebrique nu.
+Gardes T0 vertes (Cartan C_k^2 = I a 0.0 + cle FORCED rejouee, Weyl
+zeta5 a 1,6e-16 vs json V403, ligne V394 six-stage G1 true/G4 false
+rejouee). E_false 5/5. Piece :
+results/v477_gravite_cristal_cinq.json (+ _smoke 2,8 s ; officiel
+2,7 s, scope v477gravite, log hors-depot /tmp/v477_officiel.log).
+
+Le corpus est a 386 experiences (371 publication), 380 PASS
 + 6 rouges.

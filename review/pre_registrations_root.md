@@ -11209,3 +11209,57 @@ V383).
 E_false : reseau rejoue du moteur nu + ancre pi/2 + contenu V385 +
 ligne V394 + temoin d'irrationnalite = 5.
 Duree attendue <= 3 min ; scope v476gravite.
+
+## V477 - gravite : le cristal des involutions du cinquieme (booking 2026-11-20)
+
+Suite de l'ordre « trouve la solution », candidat choisi par l'auteur :
+cristallin A(5) x shift. Construction nommee — PREMIER membre de la
+famille cristalline porte a la fois l'arithmetique du cinquieme et une
+cloture sans cadran (lemme V377 : aucun membre PRE-CONSTRUIT ne porte
+les deux ; ici le membre est CONSTRUIT) : cristal Z2^3 (deplacement
+cubique minimal ou le shift est involution, S_j^2 = I, S commutants —
+l'horloge du shift est NEE LIBRE, m = 2), involutions certifiees du
+cinquieme = les plans de Cartan C_k de V209.skeleton (C_k^2 = I exact,
+spectres {+-1}, temoin G4 de V403) ; vitesses
+GAMMA_j = S_j (x) C_{k(j)} (k = 0,1,2 distincts) sur 8 x 160 = 1 280 ;
+etape U(q) = prod_j (cos q_j I + i sin q_j GAMMA_j).
+
+Mesures : D0 certification des GAMMA (GAMMA^2 = I <= 1e-12,
+[GAMMA_i, GAMMA_j] = 0 MESURE et non suppose — si la mesure trouvait un
+crochet non nul l'etape ne serait plus cristalline) ; D1 cloture sans
+cadran : regle sur le reseau PROPRE du cristal — {0,pi}^3 + 6 centres
+de face + (pi/2,pi/2,pi/2) a m <= 8, et les horloges dyadiques diagonales
+pi*p/2^k (k <= 3) a m <= 16 (theoreme structurel : ordre propre
+m* = 2^{k+1} sur la diagonale) : min sur m de max |lambda^m - 1| (le
+spectre est porte par le spectre joint 8-uplets des GAMMA : les 8
+multiplicites t_epsilon sont calculees par projecteurs, le spectre
+entier de U(q) en decoule) ; en REGISTRE (non booke a la regle) : ordre
+de cloture m* sur les horloges pi*p/q (q <= 12) ;
+D2 gapless a Gamma + pentes 6 directions a = 1e-03 : v_max, v_min,
+anisotropie (prediction structurelle : G commutants et involutifs =>
+bandes ±q_j exactes, tete anisotrope 1 a sqrt(3)) ; D3 recensement des
+doublers sur le MEME reseau de 15 points (critere V383 T7, distance aux
++-1) ; D4 rung-10 : tr(U^10)/1280 = 1 EXACT aux 8 coins {0,pi}^3 (la ou
+U = +-I) + mu(10) consigne au pi/4 diagonal (protocole V418) ; D5
+lecture : NOT-EVALUEE — la REGLE V356/V357 consignee (statuts rejoues
+des json : PENTAGON-CLOSURE-CLOCK-FREE, PENTAGON-LADDER-VOID) — le
+ladder est VOID exactement ou la cloture est sans cadran ; le cristal,
+clos sans cadran par construction, ne sait pas LIRE, comme A(5) (V474)
+et le 2I (V378).
+
+Gardes T0 : T0-gpu (device visible unique = 0, RTX 3090) ; Cartan rejoue
+(C_k^2 = I <= 1e-12, spectres {+-1} sur 32, json V403 cartan_spectra_32
+avec FORCED — motif T0-1 de V474) ; commutateurs de Weyl Z_k X_k =
++-zeta5^q X_k Z_k rejoues vs json V403 ; ligne V394 rejouee (2I :
+l'horloge nee libre, precedent nomme).
+Regle : cloture partout sur le reseau propre (grille 15 points a
+m <= 8, dyadiques diagonales a m <= 16, devs <= 1e-12) + gapless +
+|v2 - 1| <= 5e-04 et anisotropie <= 0,01 -> CRISTAL-CINQ-CLOS-VIF ;
+cloture partout + gapless mais anisotropie > 0,01 ->
+CRISTAL-CINQ-CLOS-ANISOTROPE (les
+deux proprietes incompatibles des membres pre-construits sont REALISEES
+sur un objet construit — l'obstruction se deplace sur l'isotropie et la
+lecture VOID) ; sinon CRISTAL-CINQ-CLOTURE-ABSENTE.
+E_false : Cartan V403 + Weyl V403 + cloture nee libre du cristal nu +
+pente 1 exacte le long des axes + rung-10 exact = 5.
+Duree attendue <= 3 min ; scope v477gravite.

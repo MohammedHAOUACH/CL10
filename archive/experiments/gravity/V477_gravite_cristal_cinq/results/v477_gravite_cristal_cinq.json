@@ -1,0 +1,377 @@
+{
+ "status": "CRISTAL-CINQ-CLOS-ANISOTROPE",
+ "verdict": "CRISTAL-CINQ-CLOS-ANISOTROPE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "multiplicites_jointes": {
+   "(1, 1, 1)": 160,
+   "(1, 1, -1)": 160,
+   "(1, -1, 1)": 160,
+   "(1, -1, -1)": 160,
+   "(-1, 1, 1)": 160,
+   "(-1, 1, -1)": 160,
+   "(-1, -1, 1)": 160,
+   "(-1, -1, -1)": 160
+  },
+  "cloture_grille": {
+   "ok": true,
+   "ordres": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1
+    ],
+    [
+     0.0,
+     0.0,
+     3.141592653589793,
+     2.4492935982947064e-16,
+     2
+    ],
+    [
+     0.0,
+     3.141592653589793,
+     0.0,
+     2.4492935982947064e-16,
+     2
+    ],
+    [
+     0.0,
+     3.141592653589793,
+     3.141592653589793,
+     2.4492935982947064e-16,
+     1
+    ],
+    [
+     3.141592653589793,
+     0.0,
+     0.0,
+     2.4492935982947064e-16,
+     2
+    ],
+    [
+     3.141592653589793,
+     0.0,
+     3.141592653589793,
+     2.4492935982947064e-16,
+     1
+    ],
+    [
+     3.141592653589793,
+     3.141592653589793,
+     0.0,
+     2.4492935982947064e-16,
+     1
+    ],
+    [
+     3.141592653589793,
+     3.141592653589793,
+     3.141592653589793,
+     7.347880794884119e-16,
+     2
+    ],
+    [
+     1.5707963267948966,
+     0.0,
+     0.0,
+     2.4492935982947064e-16,
+     4
+    ],
+    [
+     0.0,
+     1.5707963267948966,
+     0.0,
+     2.4492935982947064e-16,
+     4
+    ],
+    [
+     0.0,
+     0.0,
+     1.5707963267948966,
+     2.4492935982947064e-16,
+     4
+    ],
+    [
+     3.141592653589793,
+     1.5707963267948966,
+     0.0,
+     7.347880794884119e-16,
+     4
+    ],
+    [
+     1.5707963267948966,
+     3.141592653589793,
+     0.0,
+     7.347880794884119e-16,
+     4
+    ],
+    [
+     0.0,
+     3.141592653589793,
+     1.5707963267948966,
+     7.347880794884119e-16,
+     4
+    ],
+    [
+     1.5707963267948966,
+     1.5707963267948966,
+     1.5707963267948966,
+     7.347880794884119e-16,
+     4
+    ]
+   ]
+  },
+  "cloture_dyadique": {
+   "ok": true,
+   "ordres": [
+    [
+     1.5707963267948966,
+     7.347880794884119e-16,
+     4
+    ],
+    [
+     3.141592653589793,
+     7.347880794884119e-16,
+     2
+    ],
+    [
+     0.7853981633974483,
+     7.347880794884119e-16,
+     8
+    ],
+    [
+     1.5707963267948966,
+     7.347880794884119e-16,
+     4
+    ],
+    [
+     2.356194490192345,
+     2.204364238465236e-15,
+     8
+    ],
+    [
+     3.141592653589793,
+     7.347880794884119e-16,
+     2
+    ],
+    [
+     0.39269908169872414,
+     7.347880794884119e-16,
+     16
+    ],
+    [
+     0.7853981633974483,
+     7.347880794884119e-16,
+     8
+    ],
+    [
+     1.1780972450961724,
+     2.204364238465236e-15,
+     16
+    ],
+    [
+     1.5707963267948966,
+     7.347880794884119e-16,
+     4
+    ],
+    [
+     1.9634954084936207,
+     1.0779367755043061e-14,
+     16
+    ],
+    [
+     2.356194490192345,
+     2.204364238465236e-15,
+     8
+    ],
+    [
+     2.748893571891069,
+     1.9619108011821185e-15,
+     16
+    ],
+    [
+     3.141592653589793,
+     7.347880794884119e-16,
+     2
+    ]
+   ]
+  },
+  "registre_pi_p_q_q12": {
+   "n": 78,
+   "clos_m_le_32": 78,
+   "exemple": [
+    [
+     1,
+     1,
+     7.347880794884119e-16,
+     2
+    ],
+    [
+     1,
+     2,
+     7.347880794884119e-16,
+     4
+    ],
+    [
+     2,
+     2,
+     7.347880794884119e-16,
+     2
+    ],
+    [
+     1,
+     3,
+     7.347880794884119e-16,
+     6
+    ],
+    [
+     2,
+     3,
+     7.347880794884119e-16,
+     3
+    ],
+    [
+     3,
+     3,
+     7.347880794884119e-16,
+     2
+    ],
+    [
+     1,
+     4,
+     7.347880794884119e-16,
+     8
+    ],
+    [
+     2,
+     4,
+     7.347880794884119e-16,
+     4
+    ],
+    [
+     3,
+     4,
+     2.204364238465236e-15,
+     8
+    ],
+    [
+     4,
+     4,
+     7.347880794884119e-16,
+     2
+    ],
+    [
+     1,
+     5,
+     7.347880794884119e-16,
+     10
+    ],
+    [
+     2,
+     5,
+     7.347880794884119e-16,
+     5
+    ]
+   ]
+  },
+  "bandes": {
+   "gap_Gamma": 0.0,
+   "pentes": {
+    "(1, 0, 0)": 1.0,
+    "(0, 1, 0)": 1.0,
+    "(0, 0, 1)": 1.0,
+    "(1, 1, 0)": 1.414213562373095,
+    "(1, 0, 1)": 1.414213562373095,
+    "(1, 1, 1)": 1.7320508075688774
+   },
+   "v2": 1.7320508075688774,
+   "v_min": 1.0,
+   "anisotropie": 0.7320508075688774,
+   "theoreme": "GAMMA involutifs commutants => bandes exactes sum eps_j q_j : tete = max |eps.n| sur 6 directions, de 1 (axes) a sqrt(3) (diagonale)"
+  },
+  "doublers_grille": {
+   "gapless": 8,
+   "total": 15
+  },
+  "rung10": {
+   "devaux_aux_8_coins": 0.0,
+   "mu10_pi4_diagonal": [
+    -4.440892098500626e-16,
+    0.0
+   ]
+  },
+  "lecture": "NOT-EVALUEE \u2014 regle V356/V357 rejouee des artefacts (PENTAGON-CLOSURE-CLOCK-FREE / PENTAGON-LADDER-VOID) : le ladder est VOID exactement ou la cloture est sans cadran ; le cristal est clos sans cadran par construction (D1) \u2014 il ne sait pas LIRE, comme A(5) (V474) et le 2I (V378)",
+  "E_false": 5,
+  "duree_s": 2.7,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 Cartan rejoue (motif T0-1 V474) : C_k^2 = I (defaut max 0.00e+00 <= 1e-12), spectres {+-1} sur 32, json V403 5 entries avec cle FORCED : C_0: |eig| = 1.0000, types pm1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 commutateurs de Weyl rejoues vs json V403 : X_k Z_k = zeta5 Z_k X_k (defaut max 1.64e-16 <= 1e-12) ; json : [0, 'zeta5^1*+1']",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 ligne V394 rejouee : le registre connait deja une horloge nee libre (six-stage a pi/4 : G1_own_clock_closure true, closes k=2) mais sans cone (G4 false) \u2014 le cristal doit porter les deux",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D0 GAMMA certifies : GAMMA_j^2 = I (defaut max 0.00e+00 <= 1e-12), S_j^2 = I (0.00e+00), commutateurs [GAMMA_i, GAMMA_j] MESURES = 0 (defaut max 0.00e+00 <= 1e-12) \u2014 l'etape est cristalline",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D0 spectre joint des GAMMA : 8 multiplicites t_eps ({(1, 1, 1): 160, (1, 1, -1): 160, (1, -1, 1): 160, (1, -1, -1): 160, (-1, 1, 1): 160, (-1, 1, -1): 160, (-1, -1, 1): 160, (-1, -1, -1): 160}), somme 1280 == 1280",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D1 cloture sans cadran sur le reseau PROPRE : grille 15 points close (m <= 8) et dyadiques pi*p/2^k (k <= 3) closes (m <= 16), toutes devs <= 1e-12 \u2014 la premiere cloture CERTIFIEE d'un porteur du contenu du cinquieme (les plans de Cartan de la presentation V403, levees I5 (x) C_k, sont dans les GAMMA)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D2 bandes : gapless a Gamma (gap 0.00e+00 <= 1e-12) ; pente le long des axes = 1.000000000000 (EXACTE, E_false) ; tete v2 = 1.732051, anisotropie = 0.732051 (>= 0,01 : True) \u2014 theoreme des bandes \u00b1q_j exactes",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D3 doublers : 8/15 points de la grille gapless (critere V383 T7 distance aux +-1) \u2014 vs 9/15 cubond V383 : le cristal OTE le coin (pi/2,pi/2,pi/2) (phase 3pi/2), garde les 8 coins",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D4 rung-10 : tr(U^10)/1280 = 1 EXACT aux 8 coins {0,pi}^3 (defaut max 0.00e+00 \u2014 U = +-I, horloge nee libre) ; mu(10) au pi/4 diagonal = -0.000000+0.000000j consigne (protocole V418)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "D5 lecture NOT-EVALUEE, regle V356/V357 rejouee des json (statuts PENTAGON-CLOSURE-CLOCK-FREE / PENTAGON-LADDER-VOID)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : premier membre CONSTRUIT portant a la fois l'arithmetique du cinquieme (GAMMA = S_j (x) I5 (x) C_k, Cartan certifie de la presentation V403) et la cloture sans cadran (grille m <= 8, dyadiques m <= 16, devs <= 1e-12) \u2014 le lemme V377 est DEPLACE par construction ; l'obstruction se deplace : bandes \u00b1q_j exactes => tete 1.7321 anisotrope de 0.7321, et lecture VOID (regle V356/V357) ; 4 formes du missing shift maintenant cartographiees (mot V474, twist V475, Wilson V476, cristal V477) ; E_false 5 -> CRISTAL-CINQ-CLOS-ANISOTROPE ; duree 2.7s ; scope v477gravite",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "CRISTAL-CINQ-CLOS-ANISOTROPE"
+ }
+}
