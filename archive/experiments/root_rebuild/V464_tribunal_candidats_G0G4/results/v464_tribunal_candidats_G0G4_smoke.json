@@ -1,0 +1,235 @@
+{
+ "status": "O8-CANDIDATS-REJETES-par-donnees",
+ "verdict": "O8-CANDIDATS-REJETES-par-donnees",
+ "data": {
+  "coef": 2.076564111173832,
+  "loop": 0.019894367886486918,
+  "deficit_certified_leaf": 0.9898678167368703,
+  "required_deficit_both_contacts": 0.9638787569864106,
+  "cmm10_calibration_s": 1.3383722305297852,
+  "icos_a": {
+   "ratios_rationnels": false,
+   "fermetures": [],
+   "cos_theta": 0.4472135954999579,
+   "cos_theta_theory_1_over_sqrt5": 0.4472135954999579,
+   "lambda_positive": [
+    0.116274508666,
+    0.360288660215,
+    0.507210694034,
+    0.92378541305,
+    1.196136529793,
+    1.290371267258,
+    1.372107009849,
+    1.61228785506,
+    1.917637830754,
+    1.939027524977,
+    2.154944204077,
+    2.257623537612,
+    2.377365250333,
+    2.49409164095,
+    2.940133770678,
+    3.333667471564,
+    3.988343210119
+   ],
+   "ratios_to_max": [
+    [
+     0.116274508666,
+     269.0,
+     9227.0,
+     1.5432943947096822e-08
+    ],
+    [
+     0.360288660215,
+     272.0,
+     3011.0,
+     1.6424899856870567e-08
+    ],
+    [
+     0.507210694034,
+     651.0,
+     5119.0,
+     5.533442259952892e-09
+    ],
+    [
+     0.92378541305,
+     230.0,
+     993.0,
+     5.8500592980959e-09
+    ],
+    [
+     1.196136529793,
+     2285.0,
+     7619.0,
+     4.814215692761081e-10
+    ],
+    [
+     1.290371267258,
+     3049.0,
+     9424.0,
+     9.976722725735243e-09
+    ],
+    [
+     1.372107009849,
+     1501.0,
+     4363.0,
+     1.5770082295585297e-08
+    ],
+    [
+     1.61228785506,
+     3253.0,
+     8047.0,
+     2.8930240980606925e-09
+    ],
+    [
+     1.917637830754,
+     3796.0,
+     7895.0,
+     4.821171240010358e-09
+    ],
+    [
+     1.939027524977,
+     4747.0,
+     9764.0,
+     1.1929466414706269e-08
+    ],
+    [
+     2.154944204077,
+     4001.0,
+     7405.0,
+     2.1924258408745345e-08
+    ],
+    [
+     2.257623537612,
+     1204.0,
+     2127.0,
+     4.658315289063353e-09
+    ],
+    [
+     2.377365250333,
+     152.0,
+     255.0,
+     2.8615914970941958e-08
+    ],
+    [
+     2.49409164095,
+     1811.0,
+     2896.0,
+     1.3968045831092013e-08
+    ],
+    [
+     2.940133770678,
+     6283.0,
+     8523.0,
+     7.698402137990001e-09
+    ],
+    [
+     3.333667471564,
+     4313.0,
+     5160.0,
+     5.440904615738873e-09
+    ],
+    [
+     3.988343210119,
+     1.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "grid_best_dev": 0.33236193417658333,
+   "grid_best_k": 1,
+   "n_channels": 9,
+   "channel_eigs": [
+    -2.999999999999998,
+    -2.7417833848464532,
+    -2.236067977499791,
+    -2.1708203932499384,
+    -0.7748988144600659,
+    -0.38196601125010643,
+    1.3416407864998732,
+    3.22932220509664,
+    3.392932803209956
+   ],
+   "channel_mult": [
+    1,
+    3,
+    4,
+    5,
+    5,
+    3,
+    7,
+    3,
+    5
+   ],
+   "G1": "NON-FERMEE",
+   "F10_over_LOOP": 3070390.916154554,
+   "n_star": null,
+   "deficit": null,
+   "read_3def10": null
+  },
+  "verlinde_b": {
+   "F2": 1.042191055921614,
+   "odd_max_n29": 0.0,
+   "min_positive_abs_F": 1.042191055921614,
+   "n_star": null,
+   "loop": 0.019894367886486918
+  },
+  "checks": [
+   {
+    "name": "T0-backend: numpy+mpmath seuls (CL10_BACKEND=numpy), aucun cupy/torch importe - GPU immotive",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-ancre-K36: moments rejoues sur le hop certifie - |tr K| = 0.00e+00 <= 1e-12 (exact (0,0) V417), |tr K^2 - 180| = 0.00e+00 <= 5e-12 (exact (180,0) V417), distance de PENTGAP -(3-sqrt5)/2 = 1.67e-16 <= 1e-12 (multiplicite attendue 3)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-ancre-V432: dims quantiques SU(2)_10 rejouees dps 60 - sum_j d_j^2 = 6/sin^2(pi/12) a 9.96e-60 pres <= 1e-40 (feuille artefact booked_6_over_sin2 = (0,0,24,0), soit 89.5692193817 = 48+24sqrt3 = 89.5692193817) ; S_00 = sqrt(1/6) sin(pi/12) = 0.105662432703 ; conformales h_a = a(a+2)/24 exactes (24h_a - a(a+2) = 0.00e+00 <= 1e-40)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-ancre-V209: le ladder certifie nu rejoue a pi/4+1e-8 (dps 50) : first_crossing_n = 208 (feuille 208), deficit 0.9898678167368703 vs feuille 0.9898678167368703 (|d| = 0.00e+00 <= 1e-09) - la machinerie de transfert est jouee SUR la classe certifiee",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-antisym: L\u0302 + L\u0302^T = 0 a 0.00e+00 <= 1e-12 (horloge a un parametre => G_A(g) = exp(-g L\u0302) reel orthogonal, G0 suit) ; cos Theta commun aux 30 aretes = 0.447213595500 (theorique 1/sqrt5 = 0.447213595500, ecart 0.00e+00 ; 2cos = 2/sqrt5 non entier algebrique => Theta/pi irrationnel, attente NO-CLOSURE)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-projecteurs-K36: 9 amas spectraux (tol 1e-9), idempotence 2.50e-16 <= 1e-12, somme = I a 8.88e-16, orthogonalite 9.50e-17 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "G0-CAND-A: |G_A^T G_A - I| max-diag sur 3 horloges = 1.34e-51 <= 1e-12 (one-parameter antisymetrique)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "G1-CAND-A: NO-CLOSURE-consignee - aucun des 142 points (pi*p/q q<=12 et q<=12, k<=8) ne ferme, et les rapports spectraux ne sont PAS tous rationnels (max dev d'appel rationnel 2.86e-08) ; datum : l'horloge a un parametre du cellier dore ne ferme pas (attendu : cos Theta = 1/phi non entier algebrique)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "G2-CAND-A (horloge utilisee g = 0.200000, statut G1 NON-FERMEE) : traversee de 1/(16 pi) : n* = None ; deficit = AUCUNE ; lecture 3.def^10 = AUCUNE ; requis : deficit = 0.9638787569864106 a 1e-09 OU lecture = 2.0765641112 a 1e-04 (verdict REJETEE-G1 - les valeurs sont consignees)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "G0-CAND-B: T(1) diagonal unitaire a 0.00e+00 <= 1e-12 ; G1-CAND-B: torsion certifiee T(1)^24 = I a 5.28e-59 <= 1e-40 (horloge alg\u00e9brique g = 1 = 1/1 de la grille q<=12, k = 24 ; constantes = racines d'unite de niveau 10, aucune ne porte 0.1999980)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "G2-CAND-B: F_odd = 0 EXACT (bipartition A_10 - consigne : max|F_odd| n<=29 = 0.00e+00), F_2 = 1.042191 > LOOP = 0.019894 et |F_n| croit (Perron 2cos(pi/12)) ; traversee 1e-09 < |F_n| <= LOOP : n* = None, min |F_n| positif = 1.042191 - la combinatoire de fusion DEPASSE la boucle au rung 2 : elle ne peut pas loger l'arithmetique du rung-208 (verdict REJETEE-G2-NON-CROSSANT)",
+    "pass": true,
+    "detail": "consignation datale, pas un echec de machinerie"
+   }
+  ],
+  "status": "O8-CANDIDATS-REJETES-par-donnees"
+ }
+}

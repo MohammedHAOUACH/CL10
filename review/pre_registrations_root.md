@@ -10600,3 +10600,111 @@ GARDER INCHANGE : resume du papier (deja non-enonce : « no level
 is O10 »), ligne F9, Section 6 (les douze noeuds publies gardent
 leur gap publie 2,003e-04 — V459 l'a rejoue au chiffre, V460
 deplace le locus sans-gap sans contredire la mesure publiee).
+
+## BOOKING V464_tribunal_candidats_G0G4 (2026-11-20, ordre auteur
+« candidat » — le tribunal G0-G4 est booke SURDEUX candidats
+CONÇUS PAR L'ASSISTANT, chaque definition VERBATIM ci-dessous ;
+49e experience, root_rebuild, tier 1, CPU SEUL ; contrainte
+auteur <= 1 h ; GPU 0/1 NON touches)
+
+QUESTION (formulee au pli V394, reprise au papier Section 14 —
+« exhibit an algebra with a word-ladder functional passing G0–G4,
+with its closure outside the reach of the census and its constants
+not carrying the datum ») : deux candidats EXPLICITES sont
+construits et passes au crible G0-G4. Les deux attaquent une
+clause nommee de l'enonce : CAND-A la closure hors portee du
+recensement (horloge a 1 parametre du cellier dore, NON periodique),
+CAND-B la donnee portee par la combinatoire plutot que par
+l'horloge (torsion exacte SU(2)_10, theoreme Kac-Peterson —
+donnees modulaires certifiees V432, jamais jouees comme
+fonctionnelle d'echelle). AUCUN scan de recherche : DEUX objets
+nommes —
+E_false inapplicable (discretion consignee AVANT, pattern
+V436/V437/V463) ; les lectures dans la bande 1e-4 seraient
+nommees (pslq/fractions continues, discipline V438) AVANT tout
+verdict HIT.
+
+CAND-A « ICOSA » — algebre du cellier dore, horloge continue :
+- module = 36 (faces x frames, l'objet certifie K36 de
+  cl10.pentengine : twisted_hop face (x) frame ; T0-ancre :
+  valeurs certifiees LUES des artefacts V417/V419 (tr K = 0,
+  tr K^2 = 180, spectre partant de 5 - sqrt5) rejouees a 1e-12 —
+  derive = MACHINERY-BROKEN) ;
+- generateur d'horloge : L̂ = somme sur les 30 aretes (u,v) de la
+  geometrie dodecaedrique certifiee (face_geometry) de
+  L_uv = bloc {u,v} : (L_uv x)_u = [â_uv]x·Θ_uv·x_v,
+  (L_uv x)_v = -â^T... transposee, â_uv = (n_u x n_v)/|n_u x n_v|,
+  Θ_uv = angle(n_u, n_v) (meme arithmetique mp dps 60 que les
+  artefacts dorés) ; G_A(g) = exp(-g L̂) : reel antisymetrique =>
+  orthogonal, G0 = |G^T G - I| <= 1e-12 ;
+- G1-CLOSURE : spectre de L̂ (±i lambda_j, dps 60) : les rapports
+  lambda_j/lambda_1 sont testés rationnels (fractions continues,
+  tolerance 1e-24) ; horizon : grille pi*p/q q <= 60 ET grille
+  rationnelle q <= 12, k <= 64 (pattern V394) : |G_A(g)^k - I| <=
+  1e-12 ; CLOC_A = premiere horloge passante, sinon
+  NO-CLOSURE-CONSIGNEE (datum : rapports non rationnels — le
+  theoreme Niven/entier-algebrique dit cos Θ = 1/sqrt5 non entier
+  algebrique => Θ non multiple rationnel de pi : attente
+  NO-CLOSURE, la DONNEE porte) ;
+- canaux M : decomposition spectrale de K36 (projecteurs P_j par
+  amas a 1e-9, pattern eig_normal V463) ; M_A = K36 (le hop
+  certifie, constant) ; X = M_A · G_A(g_A) si closure, sinon
+  X = M_A · G_A(0.2) (le cinquieme, pattern ANG_FIFTH) ;
+- fonctionnelle fidele (transfert DECLARE des definitions de
+  V209, consigne ici) : contenu de Cartan c(Y) = somme_j
+  |tr(P_j Y)| ; F_n = c(X^n)/c(G_A(g)^n) pour n = 1..216, dps 50 ;
+- G2 : def_A = |F_10|/LOOP - OBS_DEF avec LOOP = float(cl10.
+  u10pred.LOOP) et OBS_DEF = (COEF/3)^0.1 (COEF lu de
+  cl10.config CFG.physics.hierarchy_coefficient_observed — memes
+  sources que V392) ; premiere traversee de LOOP (plancher
+  1e-9 < |F_n| <= LOOP, n <= 215) = n*_A ; PASSAGE si |deficit -
+  0.9638787569864106| <= 1e-09 OU |3·deficit^10 - COEF| <=
+  1e-04·COEF ; sinon REJETEE-G2 avec (n*, deficit, F_10) consignes.
+
+CAND-B « VERLINDE-TORSION » — horloge de torsion exacte :
+- module = 11 canaux SU(2)_10 ; T(g) = diag(e^{2 pi i g h_a}),
+  h_a = a(a+2)/24 (donnees modulaires certifiees V432 : T0 rejoue
+  S_jk = sqrt(1/6) sin(pi(j+1)(k+1)/12) en Fractions exactes et
+  les dimensions quantiques LUES de l'artefact V432 — derive =
+  MACHINERY-BROKEN) ;
+- G0 : T(g) diagonal unitaire, verifie 1e-12 ; G1 : T(1)^24 = I
+  exact (racines d'unite — certification dps 60 a 1e-40, puis
+  1e-12), CLOC_B = 1 avec k = 24 : torsion NON porteuse de la
+  donnee (constantes = racines d'unite de niveau 10, aucune ne
+  porte 0.1999980) ;
+- X = T(1)·N_1, N_1 = graphe de fusion A_10 (entiers exacts) ;
+  c(Y) = somme_a |diag_a(Y)| (Cartan = diagonal canaux) ;
+  F_n = c(X^n)/c(T(1)^n), n = 1..216 ;
+- G2 : memes formules (LOOP, OBS_DEF) ; croissance attendue de
+  |F_n| (nombre de Perron 2cos(pi/12)) => traversee probable-
+  ment ABSENTE : si aucune traversee 1e-9 < |F_n| <= LOOP sur
+  1..215 : REJETEE-G2-NON-CROSSANT avec min |F_n| consigne ;
+  sinon nommage discipline-V438 avant tout HIT ;
+- G3/G4 : NON EVALUEES pour les deux candidats (aucun bloc bande
+  sur reseau booke — consigne a la V462 : « une ligne, pas une
+  experience ») ; si un candidat PASSAIT G1+G2, un tribunal de
+  bande serait booké AVANT toute claim.
+
+VERDICTS BOOQUES (par candidat) : PORTEE-G1-G2 (alors tribunal
+bande obligatoire) / REJETEE-G1 (valeurs spectrales consignees) /
+REJETEE-G2 (n*, deficit, F_10 consignés) / MACHINERY-BROKEN.
+Global : les deux PORTEE => « TRIBUNAL-BANDE-A-BOOKER » ; au
+moins une REJETEE => O8-CANDIDATS-REJETES-par-donnees (le
+corpus aura alors FRAPPÉ les deux clauses de l'énoncé O8 par
+construction explicite, pas par énumération).
+
+GARDES T0 : T0-backend (numpy+mpmath seuls, GPU immotive) ;
+T0-ancre-K36 (valeurs V417/V419 lues rejouees <= 1e-12) ;
+T0-ancre-V432 (S^2, S symetrique, dims quantiques lues rejouees) ;
+T0-ancre-V209 (LOOP et DEF_CERT lues des artefacts, deficit
+certifie 0,9898678167368703 rejoue avec le VRAI ladder V209 a
+l'angle pi/4 + 1e-8 en dps 40 — la machinerie de transfert est
+donc jouee sur la classe certifiee AVANT d'etre jouee sur les
+candidats ; derive <= 1e-09 = MACHINERY-BROKEN) ;
+T0-antisym (L̂ + L̂^T = 0 a 1e-30 ; G_A(g)^T G_A(g) = I a 1e-12
+pour 3 horloges) ; T0-clifford (H non requis pour CAND-A —
+l'horloge est le generateur d'aretes, PAS un produit de Clifford ;
+consigne : le transfert V350-produit-de-45-facteurs n'est PAS
+reproduit, c'est l'objet UN-parametre qui est booke, ecart a
+l'analogie consigné AVANT).
+RAM : <= 1 Go ; duree attendue <= 10 min ; scope v464offsys.

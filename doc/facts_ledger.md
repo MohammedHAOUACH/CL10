@@ -4912,5 +4912,53 @@ Corpus INCHANGE (372 experiences — pas un run). O8 reste
 nommement ouvert ; O10 est la premiere porte dont le residu nomme
 ferme par reponse, non par epuisement.
 
-Le corpus est a 372 experiences (363 publication), 366 PASS
+**V464, quarante-neuvieme compagnon (booking 2026-11-20, ordre
+auteur « candidat »)** — O8-CANDIDATS-REJETES-par-donnees
+(verdict booke) : tribunal G0–G4 sur DEUX candidats O8 CONÇUS ET
+CONSIGNES VERBATIM AU BOOKING — première fois que le corpus frappe
+les deux clauses de l'énoncé O8 (« closure outside the reach of
+the census / constants not carrying the datum ») par CONSTRUCTION
+EXPLICITE, pas par énumération. CAND-A « ICOSA » : horloge a un
+parametre du cellier dore — module 36 certifie (K36), generateur
+L̂ = somme des 30 generateurs de rotor sur les aretes dodecaedriques
+certifiees (cos Theta = 1/sqrt5 uniforme a 0,0e+00 ; 2cos Theta non
+entier algebrique => Theta/pi irrationnel, Niven) ; G0 vert
+(unitarite exacte, 1,3e-51) ; G1 = NON-FERMEE : grille 2362 points
+(pi*p/q q<=60 + q<=12, k<=64) ZERO cloture, meilleurs rapports
+spectraux non rationnels (dev d'appel rationnel >= 2,9e-08) ;
+G2 en secours au cinquieme : F_10/LOOP = 3,07e6 — le ladder de
+mots dore DEBORDE la boucle de cinq ordres, aucune traversee.
+CAND-B « VERLINDE-TORSION » : horloge de torsion exacte SU(2)_10
+(donnees modulaires Kac-Peterson rejouees a 1e-40) ; G0 vert ;
+G1 PASSEE — T(1)^24 = I a 5,3e-59 (horloge 1/1 de la grille,
+constantes = racines d'unite de niveau 10, aucune ne porte
+0,1999980) ; G2 : F_impair identiquement nul (bipartition A_10,
+0 exact), plus petit |F_n| positif = 1,0422 AU RUNG 2 contre
+LOOP = 0,019894 — la combinatoire de fusion depasse la boucle des
+le rung 2 : elle ne peut pas loger l'arithmetique du rung-208.
+Verdict : REJETEE-G1 pour A, REJETEE-G2-NON-CROSSANT pour B —
+« closure is not the coefficient » (lecon du toy V394) devient
+DONNEE sur des algebres neuves : la torsion ferme exactement et
+ne lit rien ; la cloture hors recensement n'existe pas sur
+l'horloge doree. O8 reste nommement ouvert, deux couches
+supplementaires fermees par ce pli. T0 : 5 ancres vertes — dont
+T0-ancre-V209, qui A ATTRAPE une recopie cassee (la ligne
+d'accumulation Mx += Ma manquait dans la copie verbatim du
+mp_ladder de V392 : crossing introuvable, F identiquement nul ;
+sonde standalone + diff contre V392 ont pince la divergence ;
+apres reparation, feuille 208 et deficit 0,9898678167368703
+reproduits a |d| = 0,00e+00 — pattern : garde T0 de recopie,
+deuxieme fois dans la journee apres V463). E_false inapplicable
+(DEUX objets nommes, aucun scan — discretion consignee AVANT,
+pattern V436/V437/V463) ; G3/G4 NON EVALUEES (consigne bookee :
+aucun bloc bande — pattern V462 ; si un candidat passait G1+G2,
+tribunal de bande a booker AVANT toute claim). Duree 99 s <= 1 h
+auteur ; CPU seul, scope v464offsys, RAM 210 Mo hwm. Genealogie :
+V394 (enonce machine du target + toy) → V438 (365 racines nommees)
+→ V440/V462 (grammaire G1, portes G2) → V464 (algebres candidates
+explicites). Pieces : results/v464_tribunal_candidats_G0G4.json
+(officiel) + v464_tribunal_candidats_G0G4_smoke.json + log
+hors-depot v464_officiel.log.
+
+Le corpus est a 373 experiences (363 publication), 367 PASS
 + 6 rouges.
