@@ -11445,3 +11445,138 @@ G^4 ; MG^1, MG^2) croisee avec la mesure : deja etabli au smoke
 (v) devient donc un diagnostic enregistre (les 5 autres restent des
 gates). L'experience ne peut pas echouer sur une prediction nee d'un
 bug d'outil corrige.
+
+## V480 - gravite : le shift cyclotomique du cinquieme (booking 2026-11-21)
+
+Ordre auteur « oui book le et met a jour la publication » — la derniere
+exigence nommee du secteur (datum V476/V477, consignee au pli V479) :
+la presentation/le objet manquant doit porter le cinquieme COMME PHASE
+DE DEPLACEMENT RATIONNELLE-DE-PI, sans exposer d'algebrique nu dans
+l'exponentielle (V476 : l'etage Wilson est INTERDIT, ses exposants sont
+algebriques sans facteur pi). Le deplacement cyclotomique est la forme
+exacte de cette exigence : le shift sur un sous-reseau cyclic-5 a pour
+spectre propre lambda_k^5 = e^{iq}, c'est-a-dire lambda_k =
+e^{i(q + 2 pi k)/5} — le cinquieme apparait comme phases 2 pi k/5 DU
+DEPLACEMENT lui-meme, rationnelles de pi, jamais dans une
+exponentielle d'algebrique nu.
+
+Classe fermee bookee, ingredients certifies uniquement (recette V403
+via V209.skeleton, aucun parametre neuf) : module 160 = 5 (coordonnee
+cyclique) (x) 32 ; T(q) = (Z5 . diag(e^{iq},1,1,1,1)) (x) I32 (cycle
++ boundary condition tordue) ; etape M(q) = T(q) . (W (x) D) avec
+W in {I5, S5 = diag(zeta5^m) (ingredient Weyl certifie V403,
+X Z = zeta5 Z X), Z5} (3 cablages) x D in {I32, C_0..C_4 (involutions
+de Cartan certifiees V209/V403, C_k^2 = I exact, spectres {+-1})}
+(6) = 18 candidats, liste closee.
+
+Mesures par candidat : (1) bande : ensemble gapless de |lambda(q)|=1
+sur q in [0,2pi) grille 720 + Q/site = q/5 (la maille physique fait 5
+sites — pente physique 1 attendue par saut de sous-reseau) ; pente de
+chaque branche gapless par differences finies h = 1e-05 ; DOUBLERS :
+nombre de points gapless distincts modulo 2pi (critere V383 T7 — le
+shift 5-sous-reseau predit 5 copies du cone le long de l'axe ; la
+question physique : les habillages certifies S5/C_k GAPENT-ILS les
+4 doublures en laissant une branche survivante pente 1 ?) ;
+(2) cloture : M(q)^m = +-I, m <= 64, sur registre q = pi*p/q_q
+(q_q <= 12) — et diagnostic CADRAN : si la cloture tient sur TOUT
+q (fermeture sans cadran, fini par construction de la maille 5), la
+regle V356/V357 s'applique : ladder VOID (statuts PENTAGON-CLOSURE-
+CLOCK-FREE / PENTAGON-LADDER-VOID rejoues comme precedent nomme) ;
+(3) rung-10 : tr(M^10)/160 aux points clos (ecran V474, valeur cible
+1 EXACT) ; (4) rationalite : 5-ieme puissance du spectre = {e^{iq}} x
+{1} verifiee a 1e-12 (le cinquieme EST le deplacement — temoin de la
+forme exigee).
+
+Regle (litteraux bookees) : un candidat gapless avec exactement 1
+branche gapless (pente 1 a 5e-04 pres) ET cloture AVEC cadran (q non
+trivial ou l'etape ne clot pas) ET rung-10 = 1 a 1e-12 ->
+QUINT-SHIFT-VIF (le secteur est rouvert — l'exigence nommee est
+realisee) ; sinon si tous les gapless clos sont sans cadran ->
+QUINT-SHIFT-CYCLO-SANSCAD-VOID (la derniere forme nommee du missing
+shift est jugee par la regle — le cycle des six formes est ferme) ;
+si les doublures gapent partout sauf une mais sans cadran ->
+QUINT-SHIFT-DOUBLURES-GAPEES (donnee intermediaire consignee + VOID) ;
+si aucun gapless -> QUINT-SHIFT-GAPPE.
+
+E_false : (i) Cartan V403 rejoue (C_k^2 = I <= 1e-12, json cle FORCED,
+motif T0-1 V474) ; (ii) Weyl rejoue X_k Z_k = zeta5 Z_k X_k <= 1e-12 ;
+(iii) identite cyclotomique : spec T(0) = {zeta5^k} a 1e-12 et
+somme = 0 ; (iv) ancre V477 rejouee : GAMMA_j^2 = I <= 1e-12 + ligne
+json V477 (tete sqrt(3) consignee) ; (v) identite de cloture triviale :
+M(0)^10 = I <= 1e-12 (ordre de W(x)D divise 10 : S5^5 = Z5^5 = I,
+C_k^2 = I) = 5. Duree attendue <= 3 min (160x160, 18 candidats x 720
+q-points, GPU 0 optionnel) ; scope v480gravite.
+
+### ANNEXE AU BOOKING (2026-11-21, AVANT run — lacune de regle trouvee a la conception)
+
+Les trois litteraux bookees laissent sans sortie le cas que la
+construction rend plausible a priori (theoreme elementaire du cycle :
+T(q)(W(x)D)^5 a pour valeurs propres e^{iq}(x)(D)^5 — les 5 branches
+cyclotomiques sont PRESERVEES par tout cablage W in {I5,S5,Z5} et tout
+D a spectre {+-1}, car (Dq Z)^5 = e^{iq} I et (Dq Z S5)^5 = e^{iq}
+zeta5^{10} = e^{iq}) : bandes gapless en 5 points de Q (4 doublures),
+cloture AVEC cadran (m* = f(q_q) fini, q irrationnels non clos),
+doublures NON gapees (au moins les composantes D = +1, multiplicite
+>= 16, repondent a la condition de gapless partout ou 2(k*+k) = 0 mod 5
+n'a pas de solution impaire — le gapage total exigerait D = -I partout,
+impossible pour les involutions certifiees a spectre mixte). Litteral
+supplementaire booke : QUINT-SHIFT-CADRANEE-DOUBLURES — gapless partout
+(5 points), cadran present (des q non clos existent), doublures
+survivent partout : la forme exigee (cinquieme = phase du deplacement)
+est REALISEE avec cloture cadranee, mais le cone porte 4 copies par
+axe et l'ecran rung-10 est VACUOUS (tr(M^10)/160 = 1 EXACT puisque
+M^10 = I aux points clos — l'ecran ne separe aucun candidat). Lecture
+NOT-EVALUEE : aucun fonctionnel de ladder certifie n'existe sur ce
+moteur (la regle V356/V357 ne s'applique pas — le cadran est present —
+mais le ladder, lui, manque : consigne nommee). La porte VIF exige
+exactement UNE branche gapless : les 18 candidats certifies de la liste
+closee ne peuvent pas la donner (theoreme du cycle ci-dessus) — si la
+mesure confirme, la forme nommee est jugee : realisablee comme
+deplacement, incapable de produire le cone unique sans ingredient hors
+liste closee.
+
+### ANNEXE bis AU BOOKING V480 (2026-11-21, AVANT run officiel — smoke seul precedent)
+
+Le smoke (343 s CPU) a revele trois defauts d'outil corrigés avant le
+run officiel, plus une donnee inattendue a consigner :
+
+(1) FENETRE : le maillage q in [0,2pi) (maille de 5 sites) replie les
+doublures HORS de la fenetre — les 5 points gapless de Q = q/5
+correspondent a q = 0, 2pi, 4pi, 6pi, 8pi, congrus a 0 modulo la maille
+mais distincts dans la BZ physique SITE. Le scan officiel couvre
+q in [0,10pi) (1 800 points, 360 par periode) et compte les Q distincts
+mod 2pi ; doublures attendues = 4, plus eventuellement une surplus a
+Q = pi quand le cablage D porte -1 (masse nulle du signe d'habillage,
+consignee).
+
+(2) PENTE : derivee physique d(arg)/dQ avec Q = q/5 — le smoke divisait
+par 5 au lieu de multiplier (pente erronee 0,04 ; la forme cyclotomique
+predit 1,000000).
+
+(3) CADRAN : logique inversee au smoke (cadran=False declenche par
+l'ABSENCE de cloture irrationnelle — le bon cas) ; corrige : le cadran
+est ABSENT seulement si un echantillon irrationnel clot. Le statut
+SANSCAD-VOID du smoke etait un artefact de ce bug, pas une mesure.
+
+(4) DONNEE legitime deja visible au smoke : l'ecran rung-10 vaut +1 a
+q = pi (m* = 5) mais -1 a q = pi/2 (m* = 10) — VACUOUS confirme (il
+distingue des horloges, pas des contenus) ; m* = 5 q_q sur tout le
+registre (aucun None, max 60). Ecran et m_stars enregistres tels quels.
+
+Run officiel : D1 sur GPU 0 (cupy eigvals ; fallback CPU si cupy
+absent) ; E_false inchange (5).
+
+### ANNEXE ter AU BOOKING V480 (2026-11-21, AVANT run officiel)
+
+Le smoke GPU a revele cuSOLVER zgeev ~0,4 s par matrice 160 (21 600
+appels = hors budget). Simplification d'OUTIL par structure exacte,
+mesure inchangee : M(q) = T(q).(W(x)D) = (Dq Z5 W) (x) D est un produit
+tensoriel 5x5 (x) 32x32 — donc spec M(q) = {mu_i(q) d_j} produits deux
+a deux des spectres des facteurs. D1/D2/D3 sont executes sur les
+facteurs (eig 5x5 par q ; cloture : A(q)^m scalaire +- et D^m scalaire
++- avec produit +-) — le spectre et les criteres sont IDENTIQUES par
+l'identite tensorielle, le GPU n'est plus necessaire (il etait « utile »
+au booking, il ne l'est pas a la mesure : cuSOLVER general 160 est plus
+lent que LAPACK pile). Le smoke precedent (CPU, 343 s, D1 non batche)
+reste la seule mesure passee de D1 ; le run officiel est la mesure
+officielle.

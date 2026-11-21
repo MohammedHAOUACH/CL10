@@ -5490,5 +5490,40 @@ vertes (rung 1, deux chaines). Piece :
 results/v479_rung208_metrologie.json (+ _smoke ; officiel 37,9 s,
 scope v479gravite).
 
-Le corpus est a 388 experiences (373 publication), 382 PASS
+**V480, soixante-cinquieme compagnon (booking 2026-11-21 + annexe,
+annexe bis et annexe ter consignees avant run, ordre « oui book le et
+met a jour la publication »)** — QUINT-SHIFT-CADRANEE-DOUBLURES : la
+forme qui manque a la presentation V474 — le deplacement — est FOURNIE
+et JUGEE. Le pas quint-cyclotomique M(q) = (Dq Z5 W) (x) D sur
+160 = 5 x 32 (cablages Weyl certifies W in {I5, S5, Z5} x involutions
+de Cartan certifiees D in {I32, C_0..C_4}, liste closee de 18) realise
+l'arithmetique du cinquieme comme phase rationnelle de la translation,
+EXACTEMENT : theoreme du cycle mesure sur les 18 (lambda^5 = +-e^{iq}
+<= 9,6e-15), les 5 branches cyclotomiques survivent a tout cablage.
+Pente EXACTEMENT 1,000000 sur toute branche gapless (mesuree par
+differences finies, BZ SITE complete q in [0,10pi) — les doublures
+repliees hors de la maille de 5 sites sont denoncees par l'annexe bis).
+Cloture reglementaire cadranee : m* = 5 q_q sur tout le registre pour
+D = I32 (46/46, max 60) ; sous-registre 24/46 pour D = C_k (le signe
+d'habillage impose m pair — les 22 restants exigeraient m > 64) ;
+AUCUN q irrationnel echantillonne ne clot (m <= 64) — le cadran est
+present, la lecture possible. Mais le cone porte 4 doublures (5 points
+gapless, Q = 2pi j/5) pour D = I32, 9 doublures (10 points) pour
+D = C_k — les signes -1 de l'habillage ajoutent leurs propres branches
+sans masse aux angles impairs du cinquieme (Q = pi(2j+1)/5) ; l'ecran
+rung-10 est VACUOUS (mu(10) = +1 a q = pi, -1 a q = pi/2 : +-I aux
+points clos — il separe des horloges, pas des contenus) et la lecture
+du ladder est NOT-EVALUEE sur ce moteur (aucun fonctionnel certifie —
+consigne V479 reprise). La porte VIF (UNE branche gapless) est
+demontree hors de portee de la liste closee : aucun ingredient certifie
+du repository ne deplie les 5 branches en une seule. E_false 5/5 vertes
+(T0 Cartan/Weyl/identite/ancre V477/cloture triviale + 2 cyclotemoins).
+Outil : identite de factorisation (Dq Z5 W) (x) D verifiee numeriquement
+contre le spectre 160 complet (<= 3,5e-15) — D1 factorise 150x plus
+rapide, mesure identique (annexe ter) ; GPU cuSOLVER general 160 refuse
+(0,4 s/matrice), LAPACK factorise : 2,2 s total. Piece :
+results/v480_quint_shift_cyclo.json (+ _smoke ; officiel 2,2 s,
+scope v480gravite).
+
+Le corpus est a 389 experiences (373 publication), 383 PASS
 + 6 rouges.
