@@ -1,0 +1,504 @@
+{
+ "status": "SOUMISSIONS-ZOO-CLOSEES",
+ "verdict": "SOUMISSIONS-ZOO-CLOSEES",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "gel": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "freeze_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "rejouee_soumission_1": {
+   "sha256_presentation": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+   "status": "CANDIDAT-G2-MANQUE",
+   "exact_certificate": [
+    1,
+    -1
+   ],
+   "deficit_full": 0.00037745420460608717,
+   "read10": 2.8682652741482394e+17,
+   "rel_vs_enregistre_deficit": 0.0,
+   "rel_vs_enregistre_read10": 0.0,
+   "litteraux_ledger": {
+    "deficit": "3,77e-4",
+    "read10": "2,87e17",
+    "certificat": "(1,-1)"
+   }
+  },
+  "branche_v493": "G2-PREIMAGE-CARTOGRAPHIEE",
+  "regles_candidats": {
+   "consigne": "6 candidats, 2 par classe de denominateurs {q<=32, 32<q<=96, 96<q<=256}, horloges pi*p/q (q<=256) hors censitaires non scannees les plus proches de la preimage G2b mesuree par V493, cloture grammaticale exigee (k<=64)",
+   "n_candidats_lu": 6
+  },
+  "datum_le_plus_proche": {
+   "min_abs_deficit_full_minus_REQ_DEF": null,
+   "min_read10_vs_COEF_rel": 0.034892742386775435,
+   "note": "lecture la plus proche de la porte G2 jamais certifiee par la batterie gelee, sur le zoo V494"
+  },
+  "candidats": [
+   {
+    "clock": "pi*2/27",
+    "sha256": "f057b46e47db4d69fa22bc20b256c90af2513038b4e5b12313a81f520c106703",
+    "status_batterie": "CANDIDAT-G2-MANQUE",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*2/27",
+      "def10": 0.9888810396043779,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.6826360385555,
+      "read10_vs_COEF_rel": 0.29186285370167064,
+      "G2b_ok": false
+     }
+    ],
+    "closure_f64": {
+     "k": 3,
+     "signe": 1,
+     "dev": 1.5543122344752192e-15,
+     "fermee": true
+    },
+    "origine": "plus proche de la preimage G2b mesuree (classe q<=32)",
+    "dist_consquee": 6.083228830391918e-05,
+    "datum_audit": {
+     "booked_decimals": [
+      "0.2",
+      "0.1999980",
+      "2.076564111173832",
+      "0.9638787569864106",
+      "0.9737449189568225",
+      "0.9898678167368703"
+     ],
+     "audit": {
+      "0.2": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.1999980": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "2.076564111173832": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9638787569864106": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9737449189568225": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9898678167368703": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      }
+     },
+     "note": "the datum inside the presentation is the fault V394 named; the Hermite-Lindemann clause (closure at a clock that is not pi-rational forces e^{ig} algebraic) is the only clean exit; audit semantics V438 numeric equality + raw-text occurrence"
+    }
+   },
+   {
+    "clock": "pi*11/25",
+    "sha256": "3e7f5140b2b4728b71c00375a5f5a6391e272d5093b57fa33e546451746d22d7",
+    "status_batterie": "CANDIDAT-G2-MANQUE",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*11/25",
+      "def10": 0.9936035326256646,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.8135363070040866,
+      "read10_vs_COEF_rel": 0.3548998038946467,
+      "G2b_ok": false
+     }
+    ],
+    "closure_f64": {
+     "k": null,
+     "fermee": false,
+     "dev": null,
+     "signe": null
+    },
+    "origine": "plus proche de la preimage G2b mesuree (classe q<=32)",
+    "dist_consquee": 9.01575159686363e-05,
+    "datum_audit": {
+     "booked_decimals": [
+      "0.2",
+      "0.1999980",
+      "2.076564111173832",
+      "0.9638787569864106",
+      "0.9737449189568225",
+      "0.9898678167368703"
+     ],
+     "audit": {
+      "0.2": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.1999980": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "2.076564111173832": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9638787569864106": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9737449189568225": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9898678167368703": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      }
+     },
+     "note": "the datum inside the presentation is the fault V394 named; the Hermite-Lindemann clause (closure at a clock that is not pi-rational forces e^{ig} algebraic) is the only clean exit; audit semantics V438 numeric equality + raw-text occurrence"
+    }
+   },
+   {
+    "clock": "pi*3/56",
+    "sha256": "bcdfb84a14ae4400e73e6d2885506840d7ebd35d83d9e6c1ec98f685d9a76f8d",
+    "status_batterie": "CANDIDAT-G2-MANQUE",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*3/56",
+      "def10": 0.9201706361044445,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 1.3055844142760211,
+      "read10_vs_COEF_rel": 0.3712766163824312,
+      "G2b_ok": false
+     }
+    ],
+    "closure_f64": {
+     "k": 14,
+     "signe": -1,
+     "dev": 1.1102230246251565e-15,
+     "fermee": true
+    },
+    "origine": "plus proche de la preimage G2b mesuree (classe 32<q<=96)",
+    "dist_consquee": 7.714319145551984e-05,
+    "datum_audit": {
+     "booked_decimals": [
+      "0.2",
+      "0.1999980",
+      "2.076564111173832",
+      "0.9638787569864106",
+      "0.9737449189568225",
+      "0.9898678167368703"
+     ],
+     "audit": {
+      "0.2": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.1999980": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "2.076564111173832": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9638787569864106": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9737449189568225": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9898678167368703": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      }
+     },
+     "note": "the datum inside the presentation is the fault V394 named; the Hermite-Lindemann clause (closure at a clock that is not pi-rational forces e^{ig} algebraic) is the only clean exit; audit semantics V438 numeric equality + raw-text occurrence"
+    }
+   },
+   {
+    "clock": "pi*5/68",
+    "sha256": "3e223f03bb745ad4285190767de6ec3c44a109d4eb094d69bad28391b8c0235f",
+    "status_batterie": "CANDIDAT-G2-MANQUE",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*5/68",
+      "def10": 0.9325129474069649,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 1.4916603959982722,
+      "read10_vs_COEF_rel": 0.2816689896681918,
+      "G2b_ok": false
+     }
+    ],
+    "closure_f64": {
+     "k": 17,
+     "signe": -1,
+     "dev": 7.672823666323869e-15,
+     "fermee": true
+    },
+    "origine": "plus proche de la preimage G2b mesuree (classe 32<q<=96)",
+    "dist_consquee": 9.502001341699096e-05,
+    "datum_audit": {
+     "booked_decimals": [
+      "0.2",
+      "0.1999980",
+      "2.076564111173832",
+      "0.9638787569864106",
+      "0.9737449189568225",
+      "0.9898678167368703"
+     ],
+     "audit": {
+      "0.2": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.1999980": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "2.076564111173832": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9638787569864106": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9737449189568225": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9898678167368703": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      }
+     },
+     "note": "the datum inside the presentation is the fault V394 named; the Hermite-Lindemann clause (closure at a clock that is not pi-rational forces e^{ig} algebraic) is the only clean exit; audit semantics V438 numeric equality + raw-text occurrence"
+    }
+   },
+   {
+    "clock": "pi*83/186",
+    "sha256": "468d0e2c2d8cba2f94b49be89e824a9399b42b849a9043123ffc918512fe772c",
+    "status_batterie": "CANDIDAT-G2-MANQUE",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*83/186",
+      "def10": 0.9604615136587858,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.0041070945930204,
+      "read10_vs_COEF_rel": 0.034892742386775435,
+      "G2b_ok": false
+     }
+    ],
+    "closure_f64": {
+     "k": null,
+     "fermee": false,
+     "dev": null,
+     "signe": null
+    },
+    "origine": "plus proche de la preimage G2b mesuree (classe 96<q<=256)",
+    "dist_consquee": 3.797169273012102e-06,
+    "datum_audit": {
+     "booked_decimals": [
+      "0.2",
+      "0.1999980",
+      "2.076564111173832",
+      "0.9638787569864106",
+      "0.9737449189568225",
+      "0.9898678167368703"
+     ],
+     "audit": {
+      "0.2": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.1999980": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "2.076564111173832": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9638787569864106": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9737449189568225": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9898678167368703": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      }
+     },
+     "note": "the datum inside the presentation is the fault V394 named; the Hermite-Lindemann clause (closure at a clock that is not pi-rational forces e^{ig} algebraic) is the only clean exit; audit semantics V438 numeric equality + raw-text occurrence"
+    }
+   },
+   {
+    "clock": "pi*49/120",
+    "sha256": "e0c136876d0740e0fd35bf0d9a21d8806347079ecef72ea39513c33e27685cc3",
+    "status_batterie": "CANDIDAT-G2-MANQUE",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*49/120",
+      "def10": 0.8978496933088599,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 1.0213101336788344,
+      "read10_vs_COEF_rel": 0.5081730787008969,
+      "G2b_ok": false
+     }
+    ],
+    "closure_f64": {
+     "k": null,
+     "fermee": false,
+     "dev": null,
+     "signe": null
+    },
+    "origine": "plus proche de la preimage G2b mesuree (classe 96<q<=256)",
+    "dist_consquee": 4.706043428481799e-05,
+    "datum_audit": {
+     "booked_decimals": [
+      "0.2",
+      "0.1999980",
+      "2.076564111173832",
+      "0.9638787569864106",
+      "0.9737449189568225",
+      "0.9898678167368703"
+     ],
+     "audit": {
+      "0.2": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.1999980": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "2.076564111173832": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9638787569864106": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9737449189568225": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      },
+      "0.9898678167368703": {
+       "numeric_hits": [],
+       "raw_text_hit": false
+      }
+     },
+     "note": "the datum inside the presentation is the fault V394 named; the Hermite-Lindemann clause (closure at a clock that is not pi-rational forces e^{ig} algebraic) is the only clean exit; audit semantics V438 numeric equality + raw-text occurrence"
+    }
+   }
+  ],
+  "duree_s": 589.4850206375122,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : gel intact \u2014 git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : soumission 1 rejouee aux litteraux \u2014 certificat [1, -1], deficit 3.774542e-04 (rel 0.0e+00 <= 1e-5), read10 2.868265e+17 (rel 0.0e+00 <= 1e-6), status CANDIDAT-G2-MANQUE",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : pre-parse de schema vert sur chaque presentation (hors batterie, dimensions uniques, grammaire rotation gel\u00e9e)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : audit anti-datum vert \u2014 AUCUNE des 5 chaines bookees dans le texte des presentations",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : compte de candidats 6 == consigne 6 + T0 verts",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : SOUMISSIONS-ZOO-CLOSEES \u2014 6 candidats jug\u00e9s (CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE) ; datum porte : min |deficit_full-REQ_DEF| = None, min rel read10 = 0.034892742386775435",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SOUMISSIONS-ZOO-CLOSEES"
+ }
+}

@@ -1,0 +1,657 @@
+{
+ "name": "zoo-v494-568 : transposition-planaire de la structure certifiee six-etages (6 etages x multiplicateurs {1,2,3} x 4 plans, 72 lettres) dans la grammaire de rotation geldee V440 ; horloge pi*5/68 = horloge a cloture exacte la plus proche de la preimage G2b MESUREE par V493 dans sa classe de denominateurs - construction deleguee par l'auteur le 2026-11-21, voir submission_provenance.md",
+ "generators": [],
+ "clock_product": {
+  "letters": [
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     0,
+     1
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     2,
+     3
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     4,
+     5
+    ],
+    "mult": 3
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 1
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 2
+   },
+   {
+    "kind": "rotation",
+    "dim": 8,
+    "plane": [
+     6,
+     7
+    ],
+    "mult": 3
+   }
+  ]
+ },
+ "clock": "pi*5/68"
+}

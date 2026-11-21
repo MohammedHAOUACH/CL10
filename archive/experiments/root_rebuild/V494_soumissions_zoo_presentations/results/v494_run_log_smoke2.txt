@@ -1,0 +1,8 @@
+[    0.3s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    0.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.3s] OK   E_false-1 : gel intact — git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json
+[   99.2s] batterie rejouee-soumission-1 : status CANDIDAT-G2-MANQUE (rc 0, 99 s)
+[   99.2s] OK   E_false-2 : soumission 1 rejouee aux litteraux — certificat [1, -1], deficit 3.774542e-04 (rel 0.0e+00 <= 1e-5), read10 2.868265e+17 (rel 0.0e+00 <= 1e-6), status CANDIDAT-G2-MANQUE
+[   99.2s] OK   SMOKE : garde (1) + soumission 1 rejouee seule — candidats non soumis en smoke (consigne 0)
+[   99.2s] OK   E_false-6 (amendement du pli) : dossier batterie retabli a l'etat gele — 3 fichiers (presentation, provenance, dump results/) sha256 == snapshot
+[   99.2s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V494_soumissions_zoo_presentations/results/v494_soumissions_zoo_presentations_smoke.json

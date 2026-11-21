@@ -1,0 +1,357 @@
+{
+ "status": "ALG-NOUVELLE-SANS-PASSEUR-CARTES",
+ "verdict": "ALG-NOUVELLE-SANS-PASSEUR-CARTES",
+ "data": {
+  "tableau_portiques": [
+   {
+    "soumission": "rejouee-soumission-1",
+    "sha256_presentation": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+    "sha256_presentation_consigne": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+    "status": "CANDIDAT-G2-MANQUE",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "G1_exact_certificate": [
+     1,
+     -1
+    ],
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*1/36",
+      "def10": 49.894170411716914,
+      "deficit_full": 0.00037745420460608717,
+      "G2a_ok": false,
+      "read10": 2.8682652741482394e+17,
+      "read10_vs_COEF_rel": 1.3812553432443158e+17,
+      "G2b_ok": false
+     }
+    ]
+   }
+  ],
+  "preimage_V493": {
+   "status": "G2-PREIMAGE-CARTOGRAPHIEE",
+   "racines_G2a": [
+    {
+     "g": "0.19999798835751165",
+     "resid": 8.86027e-15,
+     "class": "NON-NOMMEE",
+     "cf_cap1e6": [
+      0,
+      5,
+      19884,
+      20,
+      2,
+      3,
+      2,
+      4,
+      11,
+      1,
+      6,
+      2,
+      1,
+      1,
+      1,
+      3,
+      3,
+      2,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "pslq_g_over_pi": {}
+    },
+    {
+     "g": "0.23090441052389943",
+     "resid": 1.70338e-14,
+     "class": "NON-NOMMEE",
+     "cf_cap1e6": [
+      0,
+      4,
+      3,
+      43,
+      2,
+      6,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      23,
+      1,
+      1,
+      1,
+      1,
+      2,
+      8,
+      54,
+      2,
+      4,
+      5
+     ],
+     "pslq_g_over_pi": {}
+    },
+    {
+     "g": "0.17213787230135974",
+     "resid": 1.96252e-14,
+     "class": "NON-NOMMEE",
+     "cf_cap1e6": [
+      0,
+      5,
+      1,
+      4,
+      4,
+      9,
+      1,
+      3,
+      19,
+      2,
+      6,
+      1,
+      3,
+      2,
+      5,
+      4,
+      1,
+      1,
+      16,
+      3,
+      2,
+      5,
+      153,
+      1
+     ],
+     "pslq_g_over_pi": {}
+    },
+    {
+     "g": "0.18666394110730733",
+     "resid": 2.1218e-14,
+     "class": "NON-NOMMEE",
+     "cf_cap1e6": [
+      0,
+      5,
+      2,
+      1,
+      3,
+      1,
+      64,
+      2,
+      3,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      6,
+      1,
+      8,
+      1,
+      6,
+      2,
+      12,
+      4,
+      1
+     ],
+     "pslq_g_over_pi": {}
+    },
+    {
+     "g": "0.1682224462626833",
+     "resid": 3.69137e-14,
+     "class": "NON-NOMMEE",
+     "cf_cap1e6": [
+      0,
+      5,
+      1,
+      17,
+      47,
+      11,
+      1,
+      2,
+      2,
+      2,
+      1,
+      9,
+      1,
+      28,
+      7,
+      6,
+      14,
+      1,
+      3,
+      67,
+      3,
+      1,
+      32
+     ],
+     "pslq_g_over_pi": {}
+    },
+    {
+     "g": "0.23264970030658877",
+     "resid": 1.26669e-14,
+     "class": "NON-NOMMEE",
+     "cf_cap1e6": [
+      0,
+      4,
+      3,
+      2,
+      1,
+      5,
+      4,
+      1,
+      3,
+      1,
+      1,
+      2,
+      1,
+      6,
+      2,
+      2,
+      59,
+      1,
+      4,
+      1,
+      1,
+      2,
+      1,
+      2
+     ],
+     "pslq_g_over_pi": {}
+    }
+   ],
+   "intervalles_G2b": [
+    {
+     "g_moins": "0.1999979520724499",
+     "g_plus": "0.19999802463919591",
+     "largeur": 7.256674600109037e-08,
+     "resid_centre": 4.65422e-09,
+     "class": "NON-NOMMEE"
+    },
+    {
+     "g_moins": "0.23090438124102536",
+     "g_plus": "0.23090443980936193",
+     "largeur": 5.8568336569475576e-08,
+     "resid_centre": 4.41966e-09,
+     "class": "NON-NOMMEE"
+    },
+    {
+     "g_moins": "0.18666389822986845",
+     "g_plus": "0.18666398398866935",
+     "largeur": 8.575880089400911e-08,
+     "resid_centre": 4.5744e-09,
+     "class": "NON-NOMMEE"
+    },
+    {
+     "g_moins": "0.16822242927605285",
+     "g_plus": "0.16822246325085483",
+     "largeur": 3.397480197175895e-08,
+     "resid_centre": 4.53633e-09,
+     "class": "NON-NOMMEE"
+    },
+    {
+     "g_moins": "0.23264966596586933",
+     "g_plus": "0.23264973464427335",
+     "largeur": 6.86784040193622e-08,
+     "resid_centre": 4.41907e-09,
+     "class": "NON-NOMMEE"
+    },
+    {
+     "g_moins": "0.1721378479413893",
+     "g_plus": "0.17213789665922447",
+     "largeur": 4.871783515492112e-08,
+     "resid_centre": 4.3224e-09,
+     "class": "NON-NOMMEE"
+    }
+   ],
+   "datum_preimage": {
+    "n_composantes_connexes_G2b_f64": 6,
+    "n_composantes_jugees_mp": 6,
+    "n_racines_G2a": 6,
+    "distance_min_preimage_grille_pi_rationnelle_q256_hors_censitaire": 4.16655117516096e-06,
+    "distance_min_preimage_horloge_0.1999980": 1.164248836227344e-08,
+    "ancre_def10_0.2": "0.9644132015482024256058935",
+    "ancre_def10_pi/4": "2879.9736943625111962",
+    "largeurs_G2b": [
+     7.256674600109037e-08,
+     5.8568336569475576e-08,
+     8.575880089400911e-08,
+     3.397480197175895e-08,
+     6.86784040193622e-08,
+     4.871783515492112e-08
+    ],
+    "n_intervalles_largeur_gt_1e-6": 0
+   },
+   "datum_classification": {
+    "n_rationnelle_pi": 0,
+    "n_censitaire": 0,
+    "n_non_nommee": 12
+   },
+   "n_composantes_f64": 6,
+   "datum_largeurs": {
+    "n_intervalles": 6,
+    "n_largeur_gt_1e-6": 0,
+    "largeur_max": 8.575880089400911e-08,
+    "note": "largeurs mesurees en g ; l'attendu booke > 1e-6 est un datum, consigne quel que soit son signe"
+   }
+  },
+  "nature_racines": {
+   "degres_min_pslq_g_sur_pi": "AUCUN (deg <= 4, coeffs <= 1e6, garde constante non nulle)",
+   "cf_cap1e6_note": "fractions continuees consignees par racine au json V493"
+  },
+  "datum_final": {
+   "X_a_G2a_abs": null,
+   "X_b_G2b_rel": null,
+   "k_soumissions_zoo": 0,
+   "N_points_nommables_dans_preimage": 0,
+   "conclusion_mesuree": "la porte d'acceptation G2 ne lit aucune horloge nommable a cloture exacte sous q <= 256 : la preimage rung-10 sur [0.05, 1.55] ne contient aucun point pi-rationnel q <= 256 hors censitaire, et la plus proche horloge a certificat exact du zoo soumis a la batterie gelee manque G2a de X_a = None (porte 1e-9) et G2b de X_b = None (porte 1e-4 relative)"
+  },
+  "rejouement_preimage": {
+   "n": 4,
+   "devs": [
+    "8.86027e-15",
+    "1.70338e-14",
+    "1.96252e-14",
+    "2.1218e-14"
+   ],
+   "porte": "1e-12 sur |def10-REQ_DEF|"
+  },
+  "duree_s": 28.64107394218445,
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "branche lue : V493 = G2-PREIMAGE-CARTOGRAPHIEE, V494 = SMOKE-GARDES-VERTES (branche B bookee)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : recopie fidele des jsons juges \u2014 1 sha256 verifies + litteraux (statuses, G2 rows, certificats) egaux aux consignations V494",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : preimage V493 reproduite en sous-echantillon \u2014 4 racines G2a rejouees en mp dps 50, |def10 - REQ_DEF| <= 1e-12 (max 8.86027e-15)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : ALG-NOUVELLE-SANS-PASSEUR-CARTES \u2014 suite d'acceptation sans objet connu ; cote horloge FERME par mesure (6 racines G2a + 6 composantes G2b cartographiees, 0 nommable q <= 256 hors censitaire ; 0 soumissions zoo, toutes CANDIDAT-G2-MANQUE/REJETEE)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "ALG-NOUVELLE-SANS-PASSEUR-CARTES"
+ }
+}

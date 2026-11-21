@@ -1,0 +1,7 @@
+[    0.8s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.8s] OK   branche lue : V493 = G2-PREIMAGE-CARTOGRAPHIEE, V494 = SOUMISSIONS-ZOO-CLOSEES (branche B bookee)
+[    0.9s] OK   E_false-1 : recopie fidele des jsons juges — 7 sha256 verifies + litteraux (statuses, G2 rows, certificats) egaux aux consignations V494
+[    0.9s] datum final : X_a(r10) = 0.0034172433276247194, X_a(pleine) = None, X_b = 0.034892742386775435, k = 6, N = 0
+[  133.2s] OK   E_false-2 : preimage V493 reproduite en sous-echantillon — 20 racines G2a rejouees en mp dps 50, |def10 - REQ_DEF| <= 1e-12 (max 9.72911e-14)
+[  133.2s] OK   VERDICT : ALG-NOUVELLE-SANS-PASSEUR-CARTES — suite d'acceptation sans objet connu ; cote horloge FERME par mesure (24 racines G2a + 24 composantes G2b cartographiees, 0 nommable q <= 256 hors censitaire ; 6 soumissions zoo, toutes CANDIDAT-G2-MANQUE/REJETEE)
+[  133.2s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V495_algebre_nouvelle_carte_porte/results/v495_algebre_nouvelle_carte_porte.json

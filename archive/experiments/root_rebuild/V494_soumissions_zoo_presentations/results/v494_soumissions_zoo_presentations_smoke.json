@@ -1,0 +1,79 @@
+{
+ "status": "SMOKE-GARDES-VERTES",
+ "verdict": "SMOKE-GARDES-VERTES",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "gel": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "freeze_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "rejouee_soumission_1": {
+   "sha256_presentation": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+   "status": "CANDIDAT-G2-MANQUE",
+   "exact_certificate": [
+    1,
+    -1
+   ],
+   "deficit_full": 0.00037745420460608717,
+   "read10": 2.8682652741482394e+17,
+   "rel_vs_enregistre_deficit": 0.0,
+   "rel_vs_enregistre_read10": 0.0,
+   "litteraux_ledger": {
+    "deficit": "3,77e-4",
+    "read10": "2,87e17",
+    "certificat": "(1,-1)"
+   }
+  },
+  "compte_candidats": {
+   "consigne": 0,
+   "reel": 0
+  },
+  "dossier_batterie_retabli": {
+   "sha256_retablis": {
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/presentation.json": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/results/v440_author_presentation_battery.json": "34d9ed61750b3cf2384989f4457d1b9976c3296a87e65874496159b9f4198c13",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/submission_provenance.md": "836bd916b2b41596320e788cc7df430308a298f22cffd470ffe117618fed35e4"
+   },
+   "ok": true
+  },
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : gel intact \u2014 git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : soumission 1 rejouee aux litteraux \u2014 certificat [1, -1], deficit 3.774542e-04 (rel 0.0e+00 <= 1e-5), read10 2.868265e+17 (rel 0.0e+00 <= 1e-6), status CANDIDAT-G2-MANQUE",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "SMOKE : garde (1) + soumission 1 rejouee seule \u2014 candidats non soumis en smoke (consigne 0)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-6 (amendement du pli) : dossier batterie retabli a l'etat gele \u2014 3 fichiers (presentation, provenance, dump results/) sha256 == snapshot",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-GARDES-VERTES"
+ }
+}

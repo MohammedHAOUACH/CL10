@@ -1,0 +1,20 @@
+[    2.3s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    2.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle AVANT import cl10
+[   16.7s] OK   E_false-1 : def10_bare mp a 0.2 rejoue = 0.9644132015482024 vs feuille V411 0.9644132015482024 (|d| <= 1e-12)
+[  114.2s] OK   E_false-2 : feuille V209 0.9898678167368703 a l'angle mp.pi/4+1e-8, first_crossing_n = 208, |d| <= 1e-9
+[  120.9s] feuille def10 rung-10 a pi/4 = 2879.9736943625111962 (ancre consignee)
+[  127.6s] prescan f64 : 150001 points, backend cupy-GPU0, 6.7 s
+[  127.6s] prescan : def10 min 4.262e-03 a g=0.266430 ; regime <=5 max 5.000e+00 ; 119006 points degenérés (>5)
+[  141.1s] OK   E_false-3 : miroir f64 vs mp dps50 a 20 points tires (seed 4930515, regime non degenere) : max |dev| = 3.69e-13 <= 1e-9 — miroir CERTIFIE pour le polissage
+/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V493_preimage_porte_G2/V493_preimage_porte_G2.py:698: RuntimeWarning: overflow encountered in multiply
+  eP = np.flatnonzero(fP[:-1] * fP[1:] < 0)
+/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V493_preimage_porte_G2/V493_preimage_porte_G2.py:699: RuntimeWarning: overflow encountered in multiply
+  eM = np.flatnonzero(fM[:-1] * fM[1:] < 0)
+[  141.1s] brackets : G2a 24 traversées signe + 0 runs masque (24 polies/jugées), G2b 48 bordures de bande (runs masque 1e-3 : 4)
+[  156.2s] G2a : 24/24 brackets polis donnent une racine mp <= 1e-9
+[  198.8s] G2b : 24 composantes f64, 24 jugées mp (24 <= 1e-4), 0 de largeur > 1e-6, largeur max 3.0061654099355906e-07
+[  199.2s] OK   E_false-4 : chaque racine polie enregistree passe sa propre porte en mp (24 racines G2a <= 1e-9, 24 centres G2b <= 1e-4) — zero racine fausse
+[  199.2s] OK   Garde de sens anti-tautologique : preimage G2b composee d'intervalles de largeur finie (min 5.00e-09, max 3.0061654099355906e-07 — attendu booke >1e-6 RECTIFIE par la pente mesuree, datum consigne) et frontieres mp-fideles (vertes)
+[  199.2s] OK   VERDICT : G2-PREIMAGE-CARTOGRAPHIEE — preimage cartographiee : 24 racines G2a, 24 intervalles G2b, 0 points RATIONNELLE-PI hors censitaire, 0 CENSITAIRES (datum)
+[  199.2s] duree totale 199.2 s
+[  199.2s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V493_preimage_porte_G2/results/v493_preimage_porte_G2.json

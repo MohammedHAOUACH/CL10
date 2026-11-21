@@ -1,0 +1,30 @@
+[    0.3s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    0.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.3s] OK   E_false-1 : gel intact — git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json
+[   83.3s] batterie rejouee-soumission-1 : status CANDIDAT-G2-MANQUE (rc 0, 83 s)
+[   83.3s] OK   E_false-2 : soumission 1 rejouee aux litteraux — certificat [1, -1], deficit 3.774542e-04 (rel 0.0e+00 <= 1e-5), read10 2.868265e+17 (rel 0.0e+00 <= 1e-6), status CANDIDAT-G2-MANQUE
+[   83.3s] branche G2-PREIMAGE-CARTOGRAPHIEE : 6 candidats (consigne 6)
+[   83.3s] candidat 1 pi*2/27 : schema True, audit-datum True, cloture f64 k=3 sign=1 dev=1.5543122344752192e-15
+[   83.3s] candidat 2 pi*11/25 : schema True, audit-datum True, cloture f64 k=None sign=None dev=None
+[   83.3s] candidat 3 pi*3/56 : schema True, audit-datum True, cloture f64 k=14 sign=-1 dev=1.1102230246251565e-15
+[   83.3s] candidat 4 pi*5/68 : schema True, audit-datum True, cloture f64 k=17 sign=-1 dev=7.672823666323869e-15
+[   83.3s] candidat 5 pi*83/186 : schema True, audit-datum True, cloture f64 k=None sign=None dev=None
+[   83.3s] candidat 6 pi*49/120 : schema True, audit-datum True, cloture f64 k=None sign=None dev=None
+[   83.3s] OK   E_false-3 : pre-parse de schema vert sur chaque presentation (hors batterie, dimensions uniques, grammaire rotation gelée)
+[   83.3s] OK   E_false-4 : audit anti-datum vert — AUCUNE des 5 chaines bookees dans le texte des presentations
+[   83.3s] OK   E_false-5 : compte de candidats 6 == consigne 6 + T0 verts
+[   83.3s] provenance consignee (6 candidats) — sha256 avant run
+[  161.8s] batterie candidat-1-pi*2/27 : status CANDIDAT-G2-MANQUE (rc 0, 162 s)
+[  161.8s] candidat 1 pi*2/27 juge : CANDIDAT-G2-MANQUE
+[  241.1s] batterie candidat-2-pi*11/25 : status CANDIDAT-G2-MANQUE (rc 0, 241 s)
+[  241.1s] candidat 2 pi*11/25 juge : CANDIDAT-G2-MANQUE
+[  323.3s] batterie candidat-3-pi*3/56 : status CANDIDAT-G2-MANQUE (rc 0, 323 s)
+[  323.3s] candidat 3 pi*3/56 juge : CANDIDAT-G2-MANQUE
+[  407.6s] batterie candidat-4-pi*5/68 : status CANDIDAT-G2-MANQUE (rc 0, 408 s)
+[  407.6s] candidat 4 pi*5/68 juge : CANDIDAT-G2-MANQUE
+[  505.5s] batterie candidat-5-pi*83/186 : status CANDIDAT-G2-MANQUE (rc 0, 505 s)
+[  505.5s] candidat 5 pi*83/186 juge : CANDIDAT-G2-MANQUE
+[  589.5s] batterie candidat-6-pi*49/120 : status CANDIDAT-G2-MANQUE (rc 0, 589 s)
+[  589.5s] candidat 6 pi*49/120 juge : CANDIDAT-G2-MANQUE
+[  589.5s] OK   VERDICT : SOUMISSIONS-ZOO-CLOSEES — 6 candidats jugés (CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE) ; datum porte : min |deficit_full-REQ_DEF| = None, min rel read10 = 0.034892742386775435
+[  589.5s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V494_soumissions_zoo_presentations/results/v494_soumissions_zoo_presentations.json
