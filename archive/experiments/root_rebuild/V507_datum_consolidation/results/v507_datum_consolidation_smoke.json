@@ -1,0 +1,510 @@
+{
+ "status": "DATUM-CLOSE-BOXES-COMPLETEES",
+ "verdict": "DATUM-CLOSE-BOXES-COMPLETEES",
+ "data": {
+  "sha256_amont": {
+   "V493_preimage_porte_G2": {
+    "path": "archive/experiments/root_rebuild/V493_preimage_porte_G2/results/v493_preimage_porte_G2.json",
+    "sha256": "be79ed8d65bee0b175d687c7379c8b3d866a60d549ba74e4d05b51346ff994a4",
+    "bytes": 51992
+   },
+   "V499_bande_cone_g3g4": {
+    "path": "archive/experiments/root_rebuild/V499_bande_cone_g3g4/results/v499_bande_cone_g3g4.json",
+    "sha256": "e0bbcdd87ae39c07909c0f6303ba5698bc2ceeec6ba0cc12d7291cad03b17d70",
+    "bytes": 12516
+   },
+   "V500_shift_carte_complete": {
+    "path": "archive/experiments/root_rebuild/V500_shift_carte_complete/results/v500_shift_carte_complete.json",
+    "sha256": "d869aac8ed5241019f41020b5e3478f5d6cd8854ce3b49465b256ca92dfdd68f",
+    "bytes": 491701
+   },
+   "V501_G2a_shift_preimage": {
+    "path": "archive/experiments/root_rebuild/V501_G2a_shift_preimage/results/v501_g2a_shift_preimage.json",
+    "sha256": "8f516941a06d2a8673faa5f6cc301dcfcb76c16e0985330233bfb7833c580263",
+    "bytes": 8988
+   },
+   "V502_zoo3_construction": {
+    "path": "archive/experiments/root_rebuild/V502_zoo3_construction/results/v502_zoo3_construction.json",
+    "sha256": "095d7ca74d8e6848f0b91a4ace00ae4208be64b44bbe223e49af61587f957dd8",
+    "bytes": 16974
+   },
+   "V503_zoo3_batterie": {
+    "path": "archive/experiments/root_rebuild/V503_zoo3_batterie/results/v503_zoo3_batterie.json",
+    "sha256": "348dd2ac3f0a014cfd3b8c240913c3400a8130419e955bf6b2fb336395fc1eca",
+    "bytes": 11167
+   },
+   "V504_zoo3_consolidation": {
+    "path": "archive/experiments/root_rebuild/V504_zoo3_consolidation/results/v504_zoo3_consolidation.json",
+    "sha256": "b94a3d5be7c28ff1d339bb13b64ecbe26a8e8694ff943af98f2283b906fd54c8",
+    "bytes": 9461
+   },
+   "V505_preimage_periode": {
+    "path": "archive/experiments/root_rebuild/V505_preimage_periode/results/v505_preimage_periode.json",
+    "sha256": "51ee145713bb8fa8815230e2cb9939bac80c764a678ccae5598f533b996739d7",
+    "bytes": 255507
+   },
+   "V506_forme_lecture_origine": {
+    "path": "archive/experiments/root_rebuild/V506_forme_lecture_origine/results/v506_forme_lecture_origine.json",
+    "sha256": "11069a88c783c2628c627523ab6f892a9f5ed1baed4cc252741b02606f51044f",
+    "bytes": 11275
+   }
+  },
+  "relecture_amont": {
+   "V493_preimage_porte_G2": {
+    "statut": "G2-PREIMAGE-CARTOGRAPHIEE",
+    "statut_booke": "G2-PREIMAGE-CARTOGRAPHIEE",
+    "statut_conforme": true,
+    "checks_total": 8,
+    "checks_verts": 8,
+    "duree_s": 199.1891965866089
+   },
+   "V499_bande_cone_g3g4": {
+    "statut": "BANDE-CONE-INPRESENTABLE",
+    "statut_booke": "BANDE-CONE-INPRESENTABLE",
+    "statut_conforme": true,
+    "checks_total": 8,
+    "checks_verts": 8,
+    "duree_s": 17.932538986206055
+   },
+   "V500_shift_carte_complete": {
+    "statut": "SHIFT-CARTE-COMPLETE-AVEC-TANGENTES-NOMMEES",
+    "statut_booke": "SHIFT-CARTE-COMPLETE-AVEC-TANGENTES-NOMMEES",
+    "statut_conforme": true,
+    "checks_total": 9,
+    "checks_verts": 9,
+    "duree_s": 308.2602643966675
+   },
+   "V501_G2a_shift_preimage": {
+    "statut": "G2A-SHIFT-SANS-PREIMAGE",
+    "statut_booke": "G2A-SHIFT-SANS-PREIMAGE",
+    "statut_conforme": true,
+    "checks_total": 7,
+    "checks_verts": 7,
+    "duree_s": 127.48558020591736
+   },
+   "V502_zoo3_construction": {
+    "statut": "PASSEUR-PARTIEL-CONSTRUIT",
+    "statut_booke": "PASSEUR-PARTIEL-CONSTRUIT",
+    "statut_conforme": true,
+    "checks_total": 11,
+    "checks_verts": 11,
+    "duree_s": 22.469664335250854
+   },
+   "V503_zoo3_batterie": {
+    "statut": "PASSEUR-PARTIEL-CERTIFIE-G3",
+    "statut_booke": "PASSEUR-PARTIEL-CERTIFIE-G3",
+    "statut_conforme": true,
+    "checks_total": 8,
+    "checks_verts": 8,
+    "duree_s": 690.440988779068
+   },
+   "V504_zoo3_consolidation": {
+    "statut": "ALG-LIENS-CLOTURE-G3-SEULE",
+    "statut_booke": "ALG-LIENS-CLOTURE-G3-SEULE",
+    "statut_conforme": true,
+    "checks_total": 6,
+    "checks_verts": 6,
+    "duree_s": 6.83831000328064
+   },
+   "V505_preimage_periode": {
+    "statut": "PREIMAGE-PERIODE-COMPLETEE",
+    "statut_booke": "PREIMAGE-PERIODE-COMPLETEE",
+    "statut_conforme": true,
+    "checks_total": 11,
+    "checks_verts": 11,
+    "duree_s": 320.523428440094
+   },
+   "V506_forme_lecture_origine": {
+    "statut": "ORIGINE-COEFF-SANS-REGLE",
+    "statut_booke": "ORIGINE-COEFF-SANS-REGLE",
+    "statut_conforme": true,
+    "checks_total": 7,
+    "checks_verts": 7,
+    "duree_s": 133.04574990272522
+   }
+  },
+  "tribunal_dps80": {
+   "porte": 1e-13,
+   "racines": 1,
+   "formes": 1,
+   "rows": [
+    {
+     "g": "0.19999798835751165",
+     "def10_dps80_independant": "0.9638787569864184501255977",
+     "resid_vs_REQ_DEF_dps80": "7.9e-15",
+     "resid_consigne_V505": 8.86027e-15,
+     "def10_gele_dps50": "0.963878756986419470011823269616",
+     "dev_dps80_vs_gele": "9.99201e-16",
+     "vs_V502": 8.881784197001252e-16
+    },
+    {
+     "clock": "pi*103/221",
+     "n": 53,
+     "b": 4,
+     "a": 1,
+     "kind": "NOMMEE",
+     "def_n_dps80_independant": "1.2004285275713091",
+     "resid_mp_dps80": "5.4160919e-7",
+     "resid_mp_consigne_V506": 5.4160919e-07,
+     "dev_dps80_vs_gele": "1.02585e-15",
+     "accord_residus_chaines": "7.09828e-15",
+     "porte_1e-9_franchie": false
+    }
+   ]
+  },
+  "coherence_croisee": [
+   {
+    "id": "L1",
+    "enonce": "les 24 racines V493 sont reproduites par V505 (compte egal, match 1e-12)",
+    "ok": true,
+    "datum": {
+     "n493": 24,
+     "n505_fenetre": 24,
+     "max_dev": 0.0
+    }
+   },
+   {
+    "id": "L2",
+    "enonce": "la preimage def10 de la periode complete est entierement NON-NOMMEE (0 RATIONNELLE-PI, 0 NOMMEE-DATUM, 0 CENSITAIRE)",
+    "ok": true,
+    "datum": {
+     "grille_points": 628319,
+     "brackets_avant_cap": 300,
+     "brackets_polis_juges": 300,
+     "racines_mp_jugees": 300,
+     "rejets_mp": 0,
+     "racines_dans_la_fenetre_V493": 24,
+     "racines_hors_fenetre": 276,
+     "classe_CENSITAIRE": 0,
+     "classe_RATIONNELLE_PI": 0,
+     "classe_NOMMEE_DATUM": 0,
+     "classe_NON_NOMMEE": 300,
+     "racines_hors_fenetre_non_nommees": 276
+    }
+   },
+   {
+    "id": "L3",
+    "enonce": "periodicite 2\u03c0 du ladder certifie confirmee en mp dps60 (repli [0 ; 4pi) NON declenche)",
+    "ok": true,
+    "datum": {
+     "pas_f64_max": 7.993605777301127e-12,
+     "devs_mp": [
+      {
+       "g": "5.210660000000001",
+       "dev_mp": "0.0"
+      },
+      {
+       "g": "1.9467800000000002",
+       "dev_mp": "0.0"
+      }
+     ]
+    }
+   },
+   {
+    "id": "L4",
+    "enonce": "les 6 horloges zoo3 de V502 == les 6 racines V505 les plus proches du cinquieme (<= 1e-12)",
+    "ok": true,
+    "datum": {
+     "max_dev": 0.0
+    }
+   },
+   {
+    "id": "L5",
+    "enonce": "les horloges des tangences nommees V500 (lecture AVEC shift declare) ne sont PAS dans la preimage def10 nue (residus >> 1e-9)",
+    "ok": true,
+    "datum": [
+     {
+      "clock": "pi*101/255",
+      "def10_dps80": "1.0416342601391530565",
+      "resid_vs_REQ_DEF": "0.0777555"
+     },
+     {
+      "clock": "pi*12/163",
+      "def10_dps80": "0.83806994185837446754",
+      "resid_vs_REQ_DEF": "0.125809"
+     },
+     {
+      "clock": "pi*13/144",
+      "def10_dps80": "0.91304617981483904288",
+      "resid_vs_REQ_DEF": "0.0508326"
+     },
+     {
+      "clock": "pi*3/56",
+      "def10_dps80": "0.92017063610444460586",
+      "resid_vs_REQ_DEF": "0.0437081"
+     },
+     {
+      "clock": "pi*7/132",
+      "def10_dps80": "1.9058416631565120447",
+      "resid_vs_REQ_DEF": "0.941963"
+     },
+     {
+      "clock": "pi*8/111",
+      "def10_dps80": "2.6250840069648453401",
+      "resid_vs_REQ_DEF": "1.66121"
+     }
+    ]
+   },
+   {
+    "id": "L6",
+    "enonce": "a la colonne datum, le contact le plus profond sur TOUTE la famille (n,b,a) est la forme declaree (a,b,n) = (3,10,10)",
+    "ok": true,
+    "datum": {
+     "0.2": {
+      "resid_f64": 0.011542754732882354,
+      "n": 10,
+      "b": 10,
+      "a": 3
+     },
+     "0.1999980": {
+      "resid_f64": 6.663309560828168e-05,
+      "n": 10,
+      "b": 10,
+      "a": 3
+     }
+    }
+   },
+   {
+    "id": "L7",
+    "enonce": "V506 : aucun residu mp <= 1e-09 sur les horlogres nommees ni la colonne datum (3 verifiees, plus profond 0.011542755)",
+    "ok": true,
+    "datum": {
+     "n_comb": 156036132,
+     "chance": 0.00312072528796744,
+     "compte_horlogres": 20349
+    }
+   }
+  ],
+  "datum_closes": [
+   {
+    "classe": "horloge dans la fenetre [0.05 ; 1.55]",
+    "dossier": "V493",
+    "statut": "G2-PREIMAGE-CARTOGRAPHIEE",
+    "litteraux": {
+     "n_racines": 24,
+     "nommees": 0
+    }
+   },
+   {
+    "classe": "horloge sur la periode complete [0 ; 2pi)",
+    "dossier": "V505",
+    "statut": "PREIMAGE-PERIODE-COMPLETEE",
+    "litteraux": {
+     "grille": 628319,
+     "racines": 300,
+     "hors_fenetre": 276,
+     "nommees_toutes_classes": 0,
+     "extension_nommage": "{mu, LOOP, COEF, REQ_DEF, DEF_CERT} deg<=4 hauteur 20",
+     "periodicite_mp": [
+      {
+       "g": "5.210660000000001",
+       "dev_mp": "0.0"
+      },
+      {
+       "g": "1.9467800000000002",
+       "dev_mp": "0.0"
+      }
+     ]
+    }
+   },
+   {
+    "classe": "shift declare (canal e, alpha)",
+    "dossier": "V500 + V501",
+    "statut": "SHIFT-CARTE-COMPLETE-AVEC-TANGENTES-NOMMEES / G2A-SHIFT-SANS-PREIMAGE",
+    "litteraux": {
+     "tangences_nommees": 7,
+     "residus_rel_mp": [
+      7.86976463657449e-09,
+      8.149270332314482e-08,
+      3.410984435252359e-09,
+      1.1171126046192432e-09,
+      5.128000374657224e-09,
+      4.598913449418698e-06,
+      1.0265169256321886e-13
+     ],
+     "preimage_G2a_shift": "vide (V501)",
+     "absentes_de_la_preimage_def10_nue": [
+      {
+       "clock": "pi*101/255",
+       "def10_dps80": "1.0416342601391530565",
+       "resid_vs_REQ_DEF": "0.0777555"
+      },
+      {
+       "clock": "pi*12/163",
+       "def10_dps80": "0.83806994185837446754",
+       "resid_vs_REQ_DEF": "0.125809"
+      },
+      {
+       "clock": "pi*13/144",
+       "def10_dps80": "0.91304617981483904288",
+       "resid_vs_REQ_DEF": "0.0508326"
+      },
+      {
+       "clock": "pi*3/56",
+       "def10_dps80": "0.92017063610444460586",
+       "resid_vs_REQ_DEF": "0.0437081"
+      },
+      {
+       "clock": "pi*7/132",
+       "def10_dps80": "1.9058416631565120447",
+       "resid_vs_REQ_DEF": "0.941963"
+      },
+      {
+       "clock": "pi*8/111",
+       "def10_dps80": "2.6250840069648453401",
+       "resid_vs_REQ_DEF": "1.66121"
+      }
+     ]
+    }
+   },
+   {
+    "classe": "forme de lecture a*(def_n)^b (rung, exposant, coefficient)",
+    "dossier": "V506",
+    "statut": "ORIGINE-COEFF-SANS-REGLE",
+    "litteraux": {
+     "rungs": [
+      3,
+      215
+     ],
+     "exposants": [
+      1,
+      12
+     ],
+     "a": [
+      1,
+      2,
+      3
+     ],
+     "horlogres": 20349,
+     "n_combinations": 156036132,
+     "contacts_le_1e-6": 2,
+     "verifiees_mp": [
+      {
+       "clock": "0.2",
+       "n": 10,
+       "b": 10,
+       "a": 3,
+       "resid_mp": 0.011542755
+      },
+      {
+       "clock": "0.1999980",
+       "n": 10,
+       "b": 10,
+       "a": 3,
+       "resid_mp": 6.6633096e-05
+      },
+      {
+       "clock": "pi*103/221",
+       "n": 53,
+       "b": 4,
+       "a": 1,
+       "resid_mp": 5.4160919e-07
+      }
+     ],
+     "colonne_datum": {
+      "0.2": {
+       "resid_f64": 0.011542754732882354,
+       "n": 10,
+       "b": 10,
+       "a": 3
+      },
+      "0.1999980": {
+       "resid_f64": 6.663309560828168e-05,
+       "n": 10,
+       "b": 10,
+       "a": 3
+      }
+     }
+    }
+   },
+   {
+    "classe": "algebre de mots (mots constants, fermetures exactes)",
+    "dossier": "V502 + V503 + V504",
+    "statut": "PASSEUR-PARTIEL-CONSTRUIT / PASSEUR-PARTIEL-CERTIFIE-G3 / ALG-LIENS-CLOTURE-G3-SEULE",
+    "litteraux": {
+     "read10_rel_des_6_retir\u00e9es": [
+      9.08895194570167e-14,
+      2.198457082395604e-13,
+      2.0402023896939748e-13,
+      1.7621873890019237e-13,
+      3.825914124908303e-13,
+      1.3130862340378412e-13
+     ],
+     "soumissions": 8,
+     "tombees": "G3 (bande absente)"
+    }
+   },
+   {
+    "classe": "bande physique (G3/G4)",
+    "dossier": "V499",
+    "statut": "BANDE-CONE-INPRESENTABLE",
+    "litteraux": {
+     "cone": "noyau M(q) non recuperable en fractions (2 035 080/8 748 000 entrees), gap declare -5,13e-05 a la troncature 7"
+    }
+   }
+  ],
+  "preflight_pli": {
+   "pli_deja_applique": true,
+   "ancres_avant_pli": {
+    "O8 ligne \u2014 liste \u00ab Open remain: the ladder base origin, the rung convention, the closed-clock $+30\\%$ deficit \u00bb": 1,
+    "O8 (cont.) \u2014 fin de cellule \u00ab and it is sealed (V502-V504) | \u00bb": 0
+   },
+   "ancres_apres_pli": {
+    "clause V505 dans le papier (\u00ab the preimage map now covers ... full $2\\pi$ period \u00bb)": 1,
+    "clause V506 dans le papier (\u00ab the reading form itself is swept \u00bb)": 1,
+    "clause de cloture O8 (\u00ab the datum has no name in any box the root generates \u00bb)": 1
+   },
+   "ledger_total_avant": 0,
+   "ledger_total_apres": 1,
+   "ledger_cloture_V502_V504": 1,
+   "ledger_cloture_V505_V507": 1,
+   "attendu": "avant le pli : les deux ancres d'append a 1 occurrence ; apres le pli : les trois clauses a 1 occurrence + ligne de total du ledger a 1 (l'un des deux etats) ; les greps post-build de la publication sont executes a l'etape de pli (build.sh + pdftotext)"
+  },
+  "verdict_tree": {
+   "attendu_booked": "DATUM-CLOSE-BOXES-COMPLETEES",
+   "hit_amont_consigne": false,
+   "boites_bornees_fermees": [
+    "horloge dans la fenetre [0.05 ; 1.55]",
+    "horloge sur la periode complete [0 ; 2pi)",
+    "shift declare (canal e, alpha)",
+    "forme de lecture a*(def_n)^b (rung, exposant, coefficient)",
+    "algebre de mots (mots constants, fermetures exactes)",
+    "bande physique (G3/G4)"
+   ],
+   "conclusion": "le datum (0.1999980, mu = 0,9737449189568225) n'a de nom dans aucune boite bornee que la racine genere : ni horloge (fenetre ni periode complete, y compris contre le dictionnaire datum), ni shift, ni forme de lecture (rung, exposant, coefficient), ni mots constants, ni bande \u2014 la convention declaree (3,10) est mesuree optimale dans sa propre famille"
+  },
+  "duree_s": 39.077948570251465,
+  "parallelisme": {
+   "pool_mp_processes": 2,
+   "ladder_dps80_independant": "motif V498 (mp.mpc explicites)"
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle ; CPU only (aucun re-run GPU)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : ladder dps80 INDEPENDANT (motif V498) \u2014 1 racines (residus vs REQ_DEF <= 1e-13) + 1 contacts de forme (accord <= 1e-13 avec la chaine gelee, porte 1e-09 NON franchie)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : coherence croisee L1..L7 consignee ligne par ligne (7 lignes vertes sur 7) + sha256/statuts amont conformes aux litteraux bookees",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : ancres du pli papier trouvees exactement une fois chacune (pli deja applique : True ; avant [1, 0] ; apres [1, 1, 1] ; ledger total 0/1, clotures 1/1) + T0 threads",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : DATUM-CLOSE-BOXES-COMPLETEES \u2014 6 boites bornees fermees, tribunal dps80 vert, coherence L1..L7 verte, pli pr\u00e9flight\u00e9",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "DATUM-CLOSE-BOXES-COMPLETEES"
+ }
+}

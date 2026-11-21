@@ -1,0 +1,394 @@
+{
+ "status": "ORIGINE-COEFF-SANS-REGLE",
+ "verdict": "ORIGINE-COEFF-SANS-REGLE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "parametres": {
+   "rungs": [
+    3,
+    215
+   ],
+   "exposants": [
+    1,
+    12
+   ],
+   "coefficients": [
+    1,
+    2,
+    3
+   ],
+   "seuil_contact_f64": 1e-06,
+   "porte_mp": 1e-09,
+   "porte_exactitude": 1e-12,
+   "cap_verifications_mp": 1,
+   "chunk_gpu": 20000,
+   "qmax_nomme": 8,
+   "qmax_image": 8,
+   "smoke": true,
+   "grille_nommees": "pi*p/q (q <= 8) \u222a 2pi - celles-ci \u222a 2pi*p/q (q <= 8) \u222a datum \u222a REF V493",
+   "chance_bookee": "N_comb * 2e-09 / etendue mesuree (span de a*def_n^b sur |valeur| <= 100)",
+   "note_ref": "les 24 racines V493 sont dans la grille comme REFERENCE (elles rejouent V493/V502 a 1e-13) ; elles ne sont PAS eligibles au verdict LUE, qui porte sur les horloges NOMMEES et la colonne datum"
+  },
+  "horlogres": {
+   "compte_total": 28,
+   "par_kind": {
+    "NOMMEE": 26,
+    "DATUM": 2
+   },
+   "farey_q256_direct": 10,
+   "farey_q256_marche": 10,
+   "farey_q128_direct": 10,
+   "farey_q128_marche": 10,
+   "multiples_pi_exact_set": 26,
+   "recompte_exact_independant": 26,
+   "horlogres_non_multiples_de_pi": 2,
+   "grille_seconds": 0.0004734992980957031
+  },
+  "chaine": {
+   "horlogres": 28,
+   "rungs": 215,
+   "seconds": 0.9707908630371094,
+   "regime_par_rung": {
+    "10": {
+     "n_regime_le5": 12,
+     "max": 14610812.49748564,
+     "min": 0.02664900560306083
+    },
+    "64": {
+     "n_regime_le5": 24,
+     "max": 24.257544256761967,
+     "min": 2.2786314338754258e-15
+    },
+    "208": {
+     "n_regime_le5": 28,
+     "max": 0.9898685828607843,
+     "min": 3.649359192412754e-52
+    }
+   }
+  },
+  "balayage": {
+   "n_formes": 7668,
+   "n_combinations": 214704,
+   "n_contacts_le_seuil": 0,
+   "contacts_top20": [],
+   "etendue_span": 99.9871063575053,
+   "span_min": 0.0,
+   "span_max": 99.9871063575053,
+   "chance_bookee_attendue_contact_2e-9": 4.294633734720212e-06,
+   "seconds": 4.385697364807129
+  },
+  "colonne_datum": {
+   "0.2": [
+    {
+     "resid_f64": 0.011542754732884575,
+     "n": 10,
+     "b": 10,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.04170846973693898,
+     "n": 16,
+     "b": 1,
+     "a": 2
+    },
+    {
+     "resid_f64": 0.0627662834499434,
+     "n": 10,
+     "b": 11,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.08395464789632312,
+     "n": 16,
+     "b": 12,
+     "a": 1
+    },
+    {
+     "resid_f64": 0.08859379267340417,
+     "n": 10,
+     "b": 9,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.09620996808803906,
+     "n": 20,
+     "b": 1,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.13443090086781306,
+     "n": 10,
+     "b": 12,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.14773770807741915,
+     "n": 10,
+     "b": 1,
+     "a": 2
+    }
+   ],
+   "0.1999980": [
+    {
+     "resid_f64": 6.663309561094621e-05,
+     "n": 10,
+     "b": 10,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.04168634857426534,
+     "n": 16,
+     "b": 1,
+     "a": 2
+    },
+    {
+     "resid_f64": 0.07493742793175118,
+     "n": 10,
+     "b": 11,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.07788121279645743,
+     "n": 10,
+     "b": 9,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.08420433987739417,
+     "n": 16,
+     "b": 12,
+     "a": 1
+    },
+    {
+     "resid_f64": 0.09691975137436426,
+     "n": 20,
+     "b": 1,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.147232481021077,
+     "n": 10,
+     "b": 12,
+     "a": 3
+    },
+    {
+     "resid_f64": 0.14880041147357415,
+     "n": 10,
+     "b": 1,
+     "a": 2
+    }
+   ]
+  },
+  "verifications_mp": [
+   {
+    "clock": "0.2",
+    "n": 10,
+    "b": 10,
+    "a": 3,
+    "resid_f64": 0.011542754732884575,
+    "kind": "DATUM",
+    "why": "contact le plus profond de la colonne datum (mesure neuve bookee, toujours verifiee)",
+    "def_n_mp": "0.964413201548202402154123102352",
+    "resid_mp": 0.011542755,
+    "resid_rel_mp": 0.0055585834
+   }
+  ],
+  "mp_cap": {
+   "consigne": 1,
+   "verifiees": 1,
+   "contacts_eligibles": 0,
+   "regle": "TOUJOURS : le contact le plus profond de chaque horloge datum (mesure neuve bookee, meme au-dessus du seuil 1e-06) ; puis les contacts elegibles (horlogres NOMMEES ou datum) les plus profonds sous le seuil 1e-06, dedupes par (horloge, rung), cap total 1 ; les 24 racines REF (V493) ne sont pas eligibles au verdict \u2014 elles rejouent V493/V502 (E_false-1)"
+  },
+  "consistance_zoo3": {
+   "forme": "n=10, b=10, a=3",
+   "attendu": "residu relatif mp <= 1e-11",
+   "rows": [
+    {
+     "clock": "0.19999798835751165",
+     "def10_mp": "0.963878756986419470011823269616",
+     "read10_mp": "2.0765641111740238013",
+     "resid_rel_mp": 9.236472245661298e-14
+    },
+    {
+     "clock": "0.18666394110730733",
+     "def10_mp": "0.963878756986431827771792948726",
+     "read10_mp": "2.0765641111742900348",
+     "resid_rel_mp": 2.2057337816262391e-13
+    },
+    {
+     "clock": "0.17213787230135974",
+     "def10_mp": "0.963878756986390984586023236014",
+     "read10_mp": "2.0765641111734101161",
+     "resid_rel_mp": 2.0316441534794378e-13
+    },
+    {
+     "clock": "0.23090441052389943",
+     "def10_mp": "0.963878756986393575937825568347",
+     "read10_mp": "2.0765641111734659437",
+     "resid_rel_mp": 1.7627979128553773e-13
+    },
+    {
+     "clock": "0.1682224462626833",
+     "def10_mp": "0.96387875698637369606020267901",
+     "read10_mp": "2.076564111173037655",
+     "resid_rel_mp": 3.82528528264027e-13
+    },
+    {
+     "clock": "0.23264970030658877",
+     "def10_mp": "0.963878756986397942858670663938",
+     "read10_mp": "2.0765641111735600239",
+     "resid_rel_mp": 1.3097408438575848e-13
+    }
+   ]
+  },
+  "miroir_f64_mp": {
+   "seed": 5060514,
+   "regle": "tirages d'horlogres NOMMEES en regime def_n_f64 <= 5, n \u2208 {10, 64, 208}",
+   "rows": [
+    {
+     "clock": "2*pi - pi*1/8",
+     "g": 5.890486225480862,
+     "n": 10,
+     "def_f64": 0.12701996910397548,
+     "def_mp": "0.127019969104065011603208287401",
+     "dev": 8.953948693601887e-14
+    },
+    {
+     "clock": "2*pi*3/7",
+     "g": 2.6927937030769655,
+     "n": 10,
+     "def_f64": 0.02664900560306083,
+     "def_mp": "0.0266490056030572787092265144201",
+     "dev": 3.552713678800501e-15
+    },
+    {
+     "clock": "2*pi*2/5",
+     "g": 2.5132741228718345,
+     "n": 10,
+     "def_f64": 1.6729082153784098,
+     "def_mp": "1.67290821537845569698200939108",
+     "dev": 4.596323321948148e-14
+    },
+    {
+     "clock": "pi*1/5",
+     "g": 0.6283185307179586,
+     "n": 64,
+     "def_f64": 0.007606825292293051,
+     "def_mp": "0.00760682529229231897497865219595",
+     "dev": 7.320533068622126e-16
+    },
+    {
+     "clock": "2*pi*3/7",
+     "g": 2.6927937030769655,
+     "n": 64,
+     "def_f64": 4.69743397600276e-13,
+     "def_mp": "4.69743397600339113652243517212e-13",
+     "dev": 6.310887241768094e-26
+    },
+    {
+     "clock": "pi*2/5",
+     "g": 1.2566370614359172,
+     "n": 64,
+     "def_f64": 1.1827046263148203e-13,
+     "def_mp": "1.18270462631495594661943449144e-13",
+     "dev": 1.3555785795317867e-26
+    },
+    {
+     "clock": "2*pi - pi*1/5",
+     "g": 5.654866776461628,
+     "n": 208,
+     "def_f64": 4.28658915129345e-12,
+     "def_mp": "4.28658915128424421319567944497e-12",
+     "dev": 9.205615488920218e-24
+    },
+    {
+     "clock": "2*pi*3/7",
+     "g": 2.6927937030769655,
+     "n": 208,
+     "def_f64": 1.1901285123973941e-46,
+     "def_mp": "1.19012851240002027893956302023e-46",
+     "dev": 2.6261124472574018e-58
+    }
+   ],
+   "max_dev": 8.953948693601887e-14
+  },
+  "ancre_datum": {
+   "def10_datum_mp": "0.963881849850136191854420250698",
+   "consigne_V502": 0.9638818498501363,
+   "abs_diff": "1.081e-16",
+   "read10_0.2_mp": "2.0881068659066276805",
+   "feuille_V394_coef_at_fifth_leaf": 2.088106865906787,
+   "rel_diff": "7.63e-14"
+  },
+  "verdict_tree": {
+   "attendu_booked": "ORIGINE-COEFF-SANS-REGLE",
+   "porte_mp": 1e-09,
+   "hits": [],
+   "n_verifiees": 1,
+   "contact_datum_le_plus_profond": {
+    "0.2": {
+     "resid_f64": 0.011542754732884575,
+     "n": 10,
+     "b": 10,
+     "a": 3
+    },
+    "0.1999980": {
+     "resid_f64": 6.663309561094621e-05,
+     "n": 10,
+     "b": 10,
+     "a": 3
+    }
+   },
+   "branche_hit_reservee": "tribunal dps80 independent (motif V498) AVANT toute claim papier ; clause C du pli : \u00ab the coefficient is read by a named rung-form at <clock> \u00bb"
+  },
+  "duree_s": 114.11396980285645,
+  "parallelisme": {
+   "gpu_chunks": 20000,
+   "pool_mp_processes": 1,
+   "ladder_mp_dps50_s_par_appel": "\u22486.6 par rung (consigne V493), chaine n = 215 \u2248 140 s"
+  },
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle AVANT import cl10",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : compte d'horlogres nommees == recompte independant (marche de Farey 10/10 + arithmetique exacte des fractions 26) ; total 28",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : consistance \u2014 la forme (10,10,3) rejoue COEF aux 6 racines zoo3 de V502 a max rel = 3.83e-13 <= 1e-11",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : miroir f64 vs mp dps50 sur 8 tirages (graine 5060514, n \u2208 {10,64,208}) : max |dev| = 8.953948693601887e-14 <= 1e-09",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : colonne datum rejoue def10(0.1999980) == consigne V502 (|d| = 1.081e-16 <= 1e-12) et 3*def10(0.2)^10 == feuille V394 coef_at_fifth_leaf (rel = 7.63e-14 <= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : ORIGINE-COEFF-SANS-REGLE \u2014 aucune forme a*(def_n)^b (n \u2208 [3 ; 215], b <= 12, a \u2208 {1,2,3}) ne contacte COEF a <= 1e-09 en mp sur les 26 horlogres nommees ni a la colonne datum (1 verifiees, plus profond mp 1.154e-02)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "ORIGINE-COEFF-SANS-REGLE"
+ }
+}

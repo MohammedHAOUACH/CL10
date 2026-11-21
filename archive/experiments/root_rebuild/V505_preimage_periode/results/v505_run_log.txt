@@ -1,0 +1,17 @@
+[    2.2s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    2.2s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle AVANT import cl10
+[    2.2s] OK   T0-constantes : litteraux datum mu = 0.9737449189568225 et COEF = 2.076564111173832 egaux aux scelles charges (mu = REQ_DEF/DEF_CERT) mu mesure 0.9737449189568225
+[   29.3s] OK   E_false-1 : def10(0.2) mp = 0.9644132015482024 vs feuille V411 0.9644132015482024 (<=1e-12) ET def10(0.1999980) mp = 0.9638818498501363 vs consigne V502 0.9638818498501363 (<=1e-12)
+[   57.4s] prescan f64 : 628319 points, backend cupy-GPU0, chunk 20000, 28.0 s
+[   57.4s] prescan : def10 min 2.759e-04 a g=1.901320 ; regime <=5 max 5.000e+00 ; 413685 points degenérés (>5)
+[   57.4s] OK   E_false-5b : compte de grille attendu 628319 (pas 1e-05, portee half-open [0 ; 2pi) — smoke 101 ferme) grille 628319 points
+[   75.4s] OK   E_false-4 : periodicite 2π du ladder certifie — 2 paires mp dps60 <= 1e-12 (max 0.0) ; miroir f64 10 points max |dev| = 7.99e-12 <= 1e-10 (datum de conditionnement)
+[   95.6s] OK   E_false-2 : miroir f64 vs mp dps50 a 20 points tires (seed 5050515, regime non degenere) : max |dev| = 1.00e-12 <= 1e-9 — miroir CERTIFIE pour le polissage
+[   95.6s] brackets : 300 traversées signe + 0 runs masque — strate fenetre V493 24 (tous), hors fenetre 276 (276 jugés)
+[  317.8s] G2a : 300/300 brackets polis donnent une racine mp <= 1e-9 (0 brackets en raffinement mp, 0 coupees par le cap 128)
+[  320.5s] OK   E_false-3 : 24 racines V493 de la grille reproduites a max |dev| = 0.0 <= 1e-12 ; compte V505 dans [0.05 ; 1.55] = 24 == 24
+[  320.5s] OK   E_false-4b : chaque racine enregistree passe sa porte en mp (300 racines <= 1e-9) — zero racine fausse
+[  320.5s] OK   E_false-5 : compte grille == 628319 (attendu booke 628 319 sur [0 ; 2pi) pas 1e-05 ; smoke 101)
+[  320.5s] OK   VERDICT : PREIMAGE-PERIODE-COMPLETEE — 300 racines sur la portee, 276 hors fenetre, 0 RATIONNELLE-PI, 0 NOMMEE-DATUM, 0 CENSITAIRES, 300 NON-NOMMEE
+[  320.5s] duree totale 320.5 s
+[  320.5s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V505_preimage_periode/results/v505_preimage_periode.json

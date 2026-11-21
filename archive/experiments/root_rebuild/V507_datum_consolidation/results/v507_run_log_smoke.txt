@@ -1,0 +1,9 @@
+[    0.8s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle ; CPU only (aucun re-run GPU)
+[    0.8s] sha256 consignes : 9 jsons amont ; relecture : {'V493_preimage_porte_G2': 'G2-PREIMAGE-CARTOGRAPHIEE', 'V499_bande_cone_g3g4': 'BANDE-CONE-INPRESENTABLE', 'V500_shift_carte_complete': 'SHIFT-CARTE-COMPLETE-AVEC-TANGENTES-NOMMEES', 'V501_G2a_shift_preimage': 'G2A-SHIFT-SANS-PREIMAGE', 'V502_zoo3_construction': 'PASSEUR-PARTIEL-CONSTRUIT', 'V503_zoo3_batterie': 'PASSEUR-PARTIEL-CERTIFIE-G3', 'V504_zoo3_consolidation': 'ALG-LIENS-CLOTURE-G3-SEULE', 'V505_preimage_periode': 'PREIMAGE-PERIODE-COMPLETEE', 'V506_forme_lecture_origine': 'ORIGINE-COEFF-SANS-REGLE'}
+[   34.3s] tribunal dps80 : 2 rows ; max dev vs gele = 1.02585e-15
+[   34.3s] OK   E_false-1 : ladder dps80 INDEPENDANT (motif V498) — 1 racines (residus vs REQ_DEF <= 1e-13) + 1 contacts de forme (accord <= 1e-13 avec la chaine gelee, porte 1e-09 NON franchie)
+[   39.1s] OK   E_false-2 : coherence croisee L1..L7 consignee ligne par ligne (7 lignes vertes sur 7) + sha256/statuts amont conformes aux litteraux bookees
+[   39.1s] OK   E_false-3 : ancres du pli papier trouvees exactement une fois chacune (pli deja applique : True ; avant [1, 0] ; apres [1, 1, 1] ; ledger total 0/1, clotures 1/1) + T0 threads
+[   39.1s] OK   VERDICT : DATUM-CLOSE-BOXES-COMPLETEES — 6 boites bornees fermees, tribunal dps80 vert, coherence L1..L7 verte, pli préflighté
+[   39.1s] duree totale 39.1 s
+[   39.1s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V507_datum_consolidation/results/v507_datum_consolidation_smoke.json

@@ -1,0 +1,541 @@
+{
+ "status": "PREIMAGE-PERIODE-COMPLETEE",
+ "verdict": "PREIMAGE-PERIODE-COMPLETEE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "parametres": {
+   "grille": [
+    0.15,
+    0.25,
+    0.001
+   ],
+   "portee": "smoke [0.15 ; 0.25]",
+   "gate_G2a": 1e-09,
+   "mask_a": 1e-07,
+   "cap_brackets": 8,
+   "refine_cap_mp": 128,
+   "bisection_iterations": 60,
+   "seed": 5050515,
+   "smoke": true,
+   "chunk_gpu": 2048,
+   "convention_G2a": "racines de def10(g) = REQ_DEF en rung-10 (projection rung-10 de la porte gel\u00e9e n208 ; precedent V445/V493 proxy rung-10)",
+   "polissage": "bisection 60 iterations (golden 60 sans changement de signe) CONDUITE SUR LE MIROIR F64 CERTIFIE par E_false-2 AVANT usage ; CHAQUE racine ensuite verifiee en mp dps 50 (juge), raffinee <= 8 iter mp si residu en (porte, 100x porte], cap 128 raffinement par residu croissant (garde de duree bookee)",
+   "nommage": "batterie gelee V493 (censitaire, RATIONNELLE-PI q <= 256, CF cap 1e6, PSLQ {pi,1/pi,16pi} maxcoeff 1e6, degre 4 en g/pi) + EXTENSION datum reservee {mu, LOOP, COEF, REQ_DEF, DEF_CERT} deg <= 4 hauteur 20, relations re-evaluees dps80"
+  },
+  "ancre_def10_0.2": {
+   "mp": "0.9644132015482024256058935",
+   "feuille_V411": 0.9644132015482024,
+   "abs_diff": "0.0"
+  },
+  "ancre_def10_datum": {
+   "mp": "0.9638818498501362519448321",
+   "consigne_V502": 0.9638818498501363,
+   "abs_diff": "0.0"
+  },
+  "prescan": {
+   "n": 101,
+   "pas": 0.001,
+   "scan_seconds": 0.07165193557739258,
+   "def10_min": 0.1494848017764005,
+   "def10_min_g": 0.192,
+   "def10_max_regime": 4.6527416113432745,
+   "n_degenere_def10_gt5": 21
+  },
+  "periodicite": {
+   "attendu": "def10(g + 2pi) == def10(g) : mp dps60 <= 1e-12 (juge), miroir f64 <= 1e-10 (conditionnement du decalage)",
+   "regle": "points de la grille en regime def10_f64 <= 5, repartis sur la portee ; mp : les 2 plus petites lectures, textes d'angle a 40 chiffres",
+   "n_f64": 10,
+   "pas_f64_max": 6.634692795159935e-13,
+   "devs_f64": [
+    6.634692795159935e-13,
+    2.9620750296999176e-13,
+    4.884981308350689e-15,
+    1.27675647831893e-13,
+    2.7644553313166398e-14,
+    9.414691248821327e-14,
+    2.5002222514558525e-13,
+    9.14823772291129e-14,
+    1.3944401189291966e-13,
+    5.715428130770306e-13
+   ],
+   "g_f64": [
+    0.159,
+    0.16699999999999998,
+    0.176,
+    0.185,
+    0.194,
+    0.202,
+    0.22,
+    0.22899999999999998,
+    0.238,
+    0.247
+   ],
+   "devs_mp": [
+    {
+     "g": "0.194",
+     "dev_mp": "0.0"
+    },
+    {
+     "g": "0.185",
+     "dev_mp": "0.0"
+    }
+   ],
+   "n_mp_sautes": 0,
+   "repli_0_4pi_declenche": false
+  },
+  "e_false_f64_vs_mp": {
+   "seed": 5050515,
+   "regle": "points de la grille a def10_f64 <= 5 (regime non degenere, precedent V392/V493)",
+   "n": 20,
+   "max_dev": 1.2612133559741778e-13,
+   "n_mp_sautes": 0,
+   "devs": [
+    5.3734794391857577e-14,
+    1.7763568394002505e-14,
+    4.707345624410664e-14,
+    8.604228440844963e-15,
+    1.865174681370263e-14,
+    2.4868995751603507e-14,
+    1.0835776720341528e-13,
+    2.0872192862952943e-14,
+    5.062616992290714e-14,
+    1.6542323066914832e-14,
+    5.81756864903582e-14,
+    7.105427357601002e-15,
+    1.3211653993039363e-14,
+    5.10702591327572e-14,
+    1.1879386363489175e-14,
+    3.552713678800501e-15,
+    4.440892098500626e-15,
+    1.2612133559741778e-13,
+    9.769962616701378e-15,
+    1.659783421814609e-14
+   ]
+  },
+  "brackets": {
+   "n_traversees_G2a_signe": 6,
+   "n_runs_masque_G2a": 0,
+   "n_brackets_total_avant_cap": 6,
+   "n_brackets_fenetre_V493": 6,
+   "n_brackets_hors_fenetre": 0,
+   "cap_polissage_hors_fenetre": 8,
+   "cap_atteint": false,
+   "n_polis_juges": 6
+  },
+  "racines": [
+   {
+    "gL": 0.199,
+    "gR": 0.2,
+    "gm": 0.2,
+    "resid_f64": 0.0005344445617961879,
+    "mode_bracket": "signe",
+    "run_len_pts": 1,
+    "g": "0.19999798835751165",
+    "resid": 8.86027e-15,
+    "mode": "f64-bisect60+mp-juge",
+    "resid_f64_bracket": 0.0005344445617961879,
+    "classification": {
+     "g": "0.19999798835751165",
+     "cf_cap1e6": [
+      0,
+      5,
+      19884,
+      20,
+      2,
+      3,
+      2,
+      4,
+      11,
+      1,
+      6,
+      2,
+      1,
+      1,
+      1,
+      3,
+      3,
+      2,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "pslq_dict_pi_1_over_pi_16pi": {},
+     "pslq_g_over_pi_deg4": {},
+     "class": "NON-NOMMEE",
+     "datum_extension": {},
+     "class_datum": "SANS-NOM-DATUM",
+     "class_finale": "NON-NOMMEE"
+    }
+   },
+   {
+    "gL": 0.186,
+    "gR": 0.187,
+    "gm": 0.187,
+    "resid_f64": 0.07503665319650588,
+    "mode_bracket": "signe",
+    "run_len_pts": 1,
+    "g": "0.18666394110730733",
+    "resid": 2.1218e-14,
+    "mode": "f64-bisect60+mp-juge",
+    "resid_f64_bracket": 0.07503665319650588,
+    "classification": {
+     "g": "0.18666394110730733",
+     "cf_cap1e6": [
+      0,
+      5,
+      2,
+      1,
+      3,
+      1,
+      64,
+      2,
+      3,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      6,
+      1,
+      8,
+      1,
+      6,
+      2,
+      12,
+      4,
+      1
+     ],
+     "pslq_dict_pi_1_over_pi_16pi": {},
+     "pslq_g_over_pi_deg4": {},
+     "class": "NON-NOMMEE",
+     "datum_extension": {},
+     "class_datum": "SANS-NOM-DATUM",
+     "class_finale": "NON-NOMMEE"
+    }
+   },
+   {
+    "gL": 0.172,
+    "gR": 0.173,
+    "gm": 0.172,
+    "resid_f64": 0.05510233468377357,
+    "mode_bracket": "signe",
+    "run_len_pts": 1,
+    "g": "0.17213787230135974",
+    "resid": 1.96252e-14,
+    "mode": "f64-bisect60+mp-juge",
+    "resid_f64_bracket": 0.05510233468377357,
+    "classification": {
+     "g": "0.17213787230135974",
+     "cf_cap1e6": [
+      0,
+      5,
+      1,
+      4,
+      4,
+      9,
+      1,
+      3,
+      19,
+      2,
+      6,
+      1,
+      3,
+      2,
+      5,
+      4,
+      1,
+      1,
+      16,
+      3,
+      2,
+      5,
+      153,
+      1
+     ],
+     "pslq_dict_pi_1_over_pi_16pi": {},
+     "pslq_g_over_pi_deg4": {},
+     "class": "NON-NOMMEE",
+     "datum_extension": {},
+     "class_datum": "SANS-NOM-DATUM",
+     "class_finale": "NON-NOMMEE"
+    }
+   },
+   {
+    "gL": 0.22999999999999998,
+    "gR": 0.23099999999999998,
+    "gm": 0.23099999999999998,
+    "resid_f64": 0.03154452070264513,
+    "mode_bracket": "signe",
+    "run_len_pts": 1,
+    "g": "0.23090441052389943",
+    "resid": 1.70338e-14,
+    "mode": "f64-bisect60+mp-juge",
+    "resid_f64_bracket": 0.03154452070264513,
+    "classification": {
+     "g": "0.23090441052389943",
+     "cf_cap1e6": [
+      0,
+      4,
+      3,
+      43,
+      2,
+      6,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      23,
+      1,
+      1,
+      1,
+      1,
+      2,
+      8,
+      54,
+      2,
+      4,
+      5
+     ],
+     "pslq_dict_pi_1_over_pi_16pi": {},
+     "pslq_g_over_pi_deg4": {},
+     "class": "NON-NOMMEE",
+     "datum_extension": {},
+     "class_datum": "SANS-NOM-DATUM",
+     "class_finale": "NON-NOMMEE"
+    }
+   },
+   {
+    "gL": 0.16799999999999998,
+    "gR": 0.16899999999999998,
+    "gm": 0.16799999999999998,
+    "resid_f64": 0.12679220486571052,
+    "mode_bracket": "signe",
+    "run_len_pts": 1,
+    "g": "0.1682224462626833",
+    "resid": 3.69137e-14,
+    "mode": "f64-bisect60+mp-juge",
+    "resid_f64_bracket": 0.12679220486571052,
+    "classification": {
+     "g": "0.1682224462626833",
+     "cf_cap1e6": [
+      0,
+      5,
+      1,
+      17,
+      47,
+      11,
+      1,
+      2,
+      2,
+      2,
+      1,
+      9,
+      1,
+      28,
+      7,
+      6,
+      14,
+      1,
+      3,
+      67,
+      3,
+      1,
+      32
+     ],
+     "pslq_dict_pi_1_over_pi_16pi": {},
+     "pslq_g_over_pi_deg4": {},
+     "class": "NON-NOMMEE",
+     "datum_extension": {},
+     "class_datum": "SANS-NOM-DATUM",
+     "class_finale": "NON-NOMMEE"
+    }
+   },
+   {
+    "gL": 0.23199999999999998,
+    "gR": 0.23299999999999998,
+    "gm": 0.23199999999999998,
+    "resid_f64": 0.18480287381759264,
+    "mode_bracket": "signe",
+    "run_len_pts": 1,
+    "g": "0.23264970030658877",
+    "resid": 1.26669e-14,
+    "mode": "f64-bisect60+mp-juge",
+    "resid_f64_bracket": 0.18480287381759264,
+    "classification": {
+     "g": "0.23264970030658877",
+     "cf_cap1e6": [
+      0,
+      4,
+      3,
+      2,
+      1,
+      5,
+      4,
+      1,
+      3,
+      1,
+      1,
+      2,
+      1,
+      6,
+      2,
+      2,
+      59,
+      1,
+      4,
+      1,
+      1,
+      2,
+      1,
+      2
+     ],
+     "pslq_dict_pi_1_over_pi_16pi": {},
+     "pslq_g_over_pi_deg4": {},
+     "class": "NON-NOMMEE",
+     "datum_extension": {},
+     "class_datum": "SANS-NOM-DATUM",
+     "class_finale": "NON-NOMMEE"
+    }
+   }
+  ],
+  "rejets": {
+   "G2a": []
+  },
+  "comptes": {
+   "grille_points": 101,
+   "brackets_avant_cap": 6,
+   "brackets_polis_juges": 6,
+   "racines_mp_jugees": 6,
+   "rejets_mp": 0,
+   "racines_dans_la_fenetre_V493": 6,
+   "racines_hors_fenetre": 0,
+   "classe_CENSITAIRE": 0,
+   "classe_RATIONNELLE_PI": 0,
+   "classe_NOMMEE_DATUM": 0,
+   "classe_NON_NOMMEE": 6,
+   "racines_hors_fenetre_non_nommees": 0
+  },
+  "reproduction_V493": {
+   "attendu": "les 24 racines V493 reproduites a <= 1e-12 et compte fenetre egal",
+   "n_V493_dans_grille": 6,
+   "n_V505_dans_fenetre": 6,
+   "max_dev": 0.0,
+   "match": [
+    {
+     "g493": 0.1682224462626833,
+     "g505": 0.1682224462626833,
+     "dev": 0.0
+    },
+    {
+     "g493": 0.17213787230135974,
+     "g505": 0.17213787230135974,
+     "dev": 0.0
+    },
+    {
+     "g493": 0.18666394110730733,
+     "g505": 0.18666394110730733,
+     "dev": 0.0
+    },
+    {
+     "g493": 0.19999798835751165,
+     "g505": 0.19999798835751165,
+     "dev": 0.0
+    },
+    {
+     "g493": 0.23090441052389943,
+     "g505": 0.23090441052389943,
+     "dev": 0.0
+    },
+    {
+     "g493": 0.23264970030658877,
+     "g505": 0.23264970030658877,
+     "dev": 0.0
+    }
+   ]
+  },
+  "verdict_tree": {
+   "attendu_booked": "PREIMAGE-PERIODE-COMPLETEE",
+   "racines_nommees": [],
+   "n_rationnelle_pi": 0,
+   "n_nommee_datum": 0,
+   "n_censitaire": 0,
+   "n_non_nommee": 6
+  },
+  "duree_s": 43.13481044769287,
+  "parallelisme": {
+   "gpu_chunks": 2048,
+   "pool_mp_processes": 32,
+   "ladder_mp_rung10_dps50_s_par_appel": "\u22486.6 (consigne V493)"
+  },
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle AVANT import cl10",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-constantes : litteraux datum mu = 0.9737449189568225 et COEF = 2.076564111173832 egaux aux scelles charges (mu = REQ_DEF/DEF_CERT)",
+    "pass": true,
+    "detail": "mu mesure 0.9737449189568225"
+   },
+   {
+    "name": "E_false-1 : def10(0.2) mp = 0.9644132015482024 vs feuille V411 0.9644132015482024 (<=1e-12) ET def10(0.1999980) mp = 0.9638818498501363 vs consigne V502 0.9638818498501363 (<=1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5b : compte de grille attendu 101 (pas 1e-05, portee half-open [0 ; 2pi) \u2014 smoke 101 ferme)",
+    "pass": true,
+    "detail": "grille 101 points"
+   },
+   {
+    "name": "E_false-4 : periodicite 2\u03c0 du ladder certifie \u2014 2 paires mp dps60 <= 1e-12 (max 0.0) ; miroir f64 10 points max |dev| = 6.63e-13 <= 1e-10 (datum de conditionnement)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : miroir f64 vs mp dps50 a 20 points tires (seed 5050515, regime non degenere) : max |dev| = 1.26e-13 <= 1e-9 \u2014 miroir CERTIFIE pour le polissage",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : 6 racines V493 de la grille reproduites a max |dev| = 0.0 <= 1e-12 ; compte V505 dans [0.05 ; 1.55] = 6 == 6",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4b : chaque racine enregistree passe sa porte en mp (6 racines <= 1e-9) \u2014 zero racine fausse",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : compte grille == 101 (attendu booke 628 319 sur [0 ; 2pi) pas 1e-05 ; smoke 101)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : PREIMAGE-PERIODE-COMPLETEE \u2014 6 racines sur la portee, 0 hors fenetre, 0 RATIONNELLE-PI, 0 NOMMEE-DATUM, 0 CENSITAIRES, 6 NON-NOMMEE",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "PREIMAGE-PERIODE-COMPLETEE"
+ }
+}

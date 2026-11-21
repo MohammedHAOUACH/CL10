@@ -1,0 +1,17 @@
+[    1.1s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    1.1s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle AVANT import cl10
+[    1.1s] OK   T0-constantes : litteraux datum mu = 0.9737449189568225 et COEF = 2.076564111173832 egaux aux scelles charges (mu = REQ_DEF/DEF_CERT) mu mesure 0.9737449189568225
+[   14.0s] OK   E_false-1 : def10(0.2) mp = 0.9644132015482024 vs feuille V411 0.9644132015482024 (<=1e-12) ET def10(0.1999980) mp = 0.9638818498501363 vs consigne V502 0.9638818498501363 (<=1e-12)
+[   14.1s] prescan f64 : 101 points, backend cupy-GPU0, chunk 2048, 0.1 s
+[   14.1s] prescan : def10 min 1.495e-01 a g=0.192000 ; regime <=5 max 4.653e+00 ; 21 points degenérés (>5)
+[   14.1s] OK   E_false-5b : compte de grille attendu 101 (pas 1e-05, portee half-open [0 ; 2pi) — smoke 101 ferme) grille 101 points
+[   22.3s] OK   E_false-4 : periodicite 2π du ladder certifie — 2 paires mp dps60 <= 1e-12 (max 0.0) ; miroir f64 10 points max |dev| = 6.63e-13 <= 1e-10 (datum de conditionnement)
+[   34.2s] OK   E_false-2 : miroir f64 vs mp dps50 a 20 points tires (seed 5050515, regime non degenere) : max |dev| = 1.26e-13 <= 1e-9 — miroir CERTIFIE pour le polissage
+[   34.2s] brackets : 6 traversées signe + 0 runs masque — strate fenetre V493 6 (tous), hors fenetre 0 (0 jugés)
+[   42.8s] G2a : 6/6 brackets polis donnent une racine mp <= 1e-9 (0 brackets en raffinement mp, 0 coupees par le cap 128)
+[   43.1s] OK   E_false-3 : 6 racines V493 de la grille reproduites a max |dev| = 0.0 <= 1e-12 ; compte V505 dans [0.05 ; 1.55] = 6 == 6
+[   43.1s] OK   E_false-4b : chaque racine enregistree passe sa porte en mp (6 racines <= 1e-9) — zero racine fausse
+[   43.1s] OK   E_false-5 : compte grille == 101 (attendu booke 628 319 sur [0 ; 2pi) pas 1e-05 ; smoke 101)
+[   43.1s] OK   VERDICT : PREIMAGE-PERIODE-COMPLETEE — 6 racines sur la portee, 0 hors fenetre, 0 RATIONNELLE-PI, 0 NOMMEE-DATUM, 0 CENSITAIRES, 6 NON-NOMMEE
+[   43.1s] duree totale 43.1 s
+[   43.1s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V505_preimage_periode/results/v505_preimage_periode_smoke.json

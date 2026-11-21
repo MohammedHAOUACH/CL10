@@ -1,0 +1,16 @@
+[    2.1s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    2.1s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle AVANT import cl10
+[    2.3s] horlogres nommees : 20349 (NOMMEE 20323, DATUM 2, REF 24) — recompte exact 20323 + 26 = 20349
+[    2.3s] OK   E_false-4 : compte d'horlogres nommees == recompte independant (marche de Farey 9540/2417 + arithmetique exacte des fractions 20323) ; total 20349
+[   11.7s] chaine f64 : chunks 20000/20349 horlogres, 9.4 s
+[   12.3s] chaine f64 : chunks 20349/20349 horlogres, 10.0 s
+[   16.7s] balayage : 7668 formes x 20349 horlogres = 156036132 combinaisons, 2 contacts <= 1e-06, etendue 1.000e+02, chance bookee 3.121e-03, 4.4 s
+[   16.7s] colonne datum 0.2 : contact le plus profond n=10 b=10 a=3 residu f64 1.154e-02 (rel 5.559e-03)
+[   16.7s] colonne datum 0.1999980 : contact le plus profond n=10 b=10 a=3 residu f64 6.663e-05 (rel 3.209e-05)
+[   43.6s] verifications mp : 3 (cap 5)
+[   50.8s] OK   E_false-1 : consistance — la forme (10,10,3) rejoue COEF aux 6 racines zoo3 de V502 a max rel = 3.83e-13 <= 1e-11
+[  120.0s] OK   E_false-2 : miroir f64 vs mp dps50 sur 8 tirages (graine 5060514, n ∈ {10,64,208}) : max |dev| = 1.176836406102666e-13 <= 1e-09
+[  133.0s] OK   E_false-3 : colonne datum rejoue def10(0.1999980) == consigne V502 (|d| = 1.081e-16 <= 1e-12) et 3*def10(0.2)^10 == feuille V394 coef_at_fifth_leaf (rel = 7.63e-14 <= 1e-12)
+[  133.0s] OK   VERDICT : ORIGINE-COEFF-SANS-REGLE — aucune forme a*(def_n)^b (n ∈ [3 ; 215], b <= 12, a ∈ {1,2,3}) ne contacte COEF a <= 1e-09 en mp sur les 20323 horlogres nommees ni a la colonne datum (3 verifiees, plus profond mp 5.416e-07)
+[  133.0s] duree totale 133.0 s
+[  133.0s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V506_forme_lecture_origine/results/v506_forme_lecture_origine.json
