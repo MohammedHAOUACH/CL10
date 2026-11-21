@@ -1,0 +1,107 @@
+{
+ "status": "G2-SHIFT-CARTOGRAPHIEE",
+ "verdict": "G2-SHIFT-CARTOGRAPHIEE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "ancre_def10_0.2": {
+   "mp": 0.9644132015482024,
+   "feuille_V411": 0.9644132015482024,
+   "abs_diff": 0.0
+  },
+  "ancre_read10_0.2": {
+   "mp": 2.088106865906628,
+   "INHERIT_FIFTH": 2.088106865906787,
+   "abs_diff": 1.5898393712632242e-13
+  },
+  "balayage": {
+   "n_points_alpha": 41,
+   "alpha_domain": [
+    -1.0,
+    1.0
+   ],
+   "pas": 0.05,
+   "duree_scan_s": 0.1030263900756836,
+   "couples": [
+    {
+     "clock": "pi*1/36",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.45330733108853366,
+     "bands": []
+    }
+   ]
+  },
+  "datum_X_c": null,
+  "hits": [],
+  "identite_alpha0": {
+   "max_dev": 0.0,
+   "horloges": 3
+  },
+  "e_false_f64_vs_mp": {
+   "devs": [
+    4.618527782440651e-14,
+    8.185452315956354e-12,
+    2.7284841053187847e-11,
+    5.9117155615240335e-12,
+    1.734723475976807e-18,
+    1.2434497875801753e-14,
+    7.73070496506989e-12,
+    1.1823431123048067e-11,
+    9.75781955236954e-19,
+    1.887379141862766e-15
+   ],
+   "max": 2.7284841053187847e-11,
+   "seed": 4960521,
+   "note": "garde en def10 comme la feuille V493 (rectification consignee au header)"
+  },
+  "duree_s": 43.238574743270874,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : compte d'horloges 1 (union de la regle fermee, cap 1 consigne \u2014 RECTIFICATION : le cap n'est pas le compte exact, datum consigne) + |EIGS| == 3",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : def10_bare mp a 0.2 rejoue = 0.9644132015482024 vs feuille V411 0.9644132015482024 (<= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : read10_bare mp a 0.2 = 2.088106865907 vs INHERIT_FIFTH 2.088106865907 (<= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : 0 centres polis passent tous la porte mp <= 1e-4 (zero faux positif) + identite read10(alpha=0) == bare a max 0.00e+00 <= 1e-12 (f64, 3 horloges)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : miroir f64 vs mp sur 10 points tires : max |def10_f64 - def10_mp| = 2.73e-11 <= 1e-9",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : G2-SHIFT-CARTOGRAPHIEE \u2014 1 couples (horloge,e) scannes, 0 bandes polies sur 0 brackets, X_c = aucune, 0 HIT(s) de regle",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "G2-SHIFT-CARTOGRAPHIEE"
+ }
+}

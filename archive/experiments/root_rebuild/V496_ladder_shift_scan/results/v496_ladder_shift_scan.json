@@ -1,0 +1,353 @@
+{
+ "status": "G2-SHIFT-CARTOGRAPHIEE",
+ "verdict": "G2-SHIFT-CARTOGRAPHIEE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "ancre_def10_0.2": {
+   "mp": 0.9644132015482024,
+   "feuille_V411": 0.9644132015482024,
+   "abs_diff": 0.0
+  },
+  "ancre_read10_0.2": {
+   "mp": 2.088106865906628,
+   "INHERIT_FIFTH": 2.088106865906787,
+   "abs_diff": 1.5898393712632242e-13
+  },
+  "balayage": {
+   "n_points_alpha": 4001,
+   "alpha_domain": [
+    -16.0,
+    16.0
+   ],
+   "pas": 0.008,
+   "duree_scan_s": 7.346341848373413,
+   "couples": [
+    {
+     "clock": "pi*18/173",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 0.007784927353723387,
+     "bands": []
+    },
+    {
+     "clock": "pi*18/173",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.01615757449619681,
+     "bands": []
+    },
+    {
+     "clock": "pi*18/173",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.01615757449619681,
+     "bands": []
+    },
+    {
+     "clock": "pi*83/186",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 0.0034090300055280103,
+     "bands": []
+    },
+    {
+     "clock": "pi*83/186",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.0348927423860635,
+     "bands": []
+    },
+    {
+     "clock": "pi*83/186",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.0348927423860635,
+     "bands": []
+    },
+    {
+     "clock": "pi*49/120",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 0.0008732732480043835,
+     "bands": []
+    },
+    {
+     "clock": "pi*49/120",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.0036453248133065516,
+     "bands": []
+    },
+    {
+     "clock": "pi*49/120",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.22554000718350867,
+     "bands": []
+    },
+    {
+     "clock": "pi*2/27",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 0.003925445809377303,
+     "bands": []
+    },
+    {
+     "clock": "pi*2/27",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.12536316373861617,
+     "bands": []
+    },
+    {
+     "clock": "pi*2/27",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.29186285370140225,
+     "bands": []
+    },
+    {
+     "clock": "pi*3/56",
+     "e": -32,
+     "n_brackets": 1,
+     "read_min_gap": 0.0003175498149895153,
+     "bands": [
+      {
+       "lo_f64": null,
+       "hi_f64": -0.18391364611467403,
+       "width_f64": null,
+       "center": -0.18399999999999928,
+       "tangence": true,
+       "read10_mp_center": 2.077223523722951,
+       "resid_mp_center_rel": 0.0003175498148939209,
+       "mp_gate_ok": false
+      }
+     ]
+    },
+    {
+     "clock": "pi*3/56",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.02456074618742693,
+     "bands": []
+    },
+    {
+     "clock": "pi*3/56",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.12254892520263262,
+     "bands": []
+    },
+    {
+     "clock": "pi*11/25",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 0.006080134708135233,
+     "bands": []
+    },
+    {
+     "clock": "pi*11/25",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.01585265796708363,
+     "bands": []
+    },
+    {
+     "clock": "pi*11/25",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.32056214179684345,
+     "bands": []
+    },
+    {
+     "clock": "pi*5/68",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 0.001975210875470571,
+     "bands": []
+    },
+    {
+     "clock": "pi*5/68",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.004850567698092817,
+     "bands": []
+    },
+    {
+     "clock": "pi*5/68",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.0391199715863486,
+     "bands": []
+    },
+    {
+     "clock": "pi*5/48",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 0.009391719951037525,
+     "bands": []
+    },
+    {
+     "clock": "pi*5/48",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.02650554082764692,
+     "bands": []
+    },
+    {
+     "clock": "pi*5/48",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.34410519205627293,
+     "bands": []
+    },
+    {
+     "clock": "pi*1/17",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 0.010950285524508262,
+     "bands": []
+    },
+    {
+     "clock": "pi*1/17",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.013877741736514508,
+     "bands": []
+    },
+    {
+     "clock": "pi*1/17",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.1353957820343176,
+     "bands": []
+    },
+    {
+     "clock": "pi*1/36",
+     "e": -32,
+     "n_brackets": 0,
+     "read_min_gap": 3.784754010655058e+16,
+     "bands": []
+    },
+    {
+     "clock": "pi*1/36",
+     "e": -12,
+     "n_brackets": 0,
+     "read_min_gap": 0.009912119318718764,
+     "bands": []
+    },
+    {
+     "clock": "pi*1/36",
+     "e": 4,
+     "n_brackets": 0,
+     "read_min_gap": 0.15110225435062732,
+     "bands": []
+    }
+   ]
+  },
+  "datum_approche_min": {
+   "clock": "pi*3/56",
+   "e": -32,
+   "alpha_f64_grid": -0.18399999999999928,
+   "alpha_mp_refine": "-0.1838721201552138973",
+   "resid_rel_mp": 4.598913449418698e-06,
+   "classes_alpha_tangentiel": {
+    "A": {
+     "v": -0.18387212015491708,
+     "p": -123011,
+     "q": 669003,
+     "dist": 2.968181256335356e-13,
+     "classe": "DENSITE"
+    },
+    "B": null,
+    "C": {
+     "v": -0.183772233983162,
+     "r": -5,
+     "s": 1,
+     "q": 10,
+     "t": 10,
+     "dist": 9.988617205189398e-05,
+     "classe": "REGLE"
+    }
+   }
+  },
+  "datum_X_c": null,
+  "hits": [],
+  "rejets": [
+   {
+    "clock": "pi*3/56",
+    "e": -32,
+    "center": -0.18399999999999928,
+    "resid_mp_rel": 0.0003175498148939209,
+    "tangence": true
+   }
+  ],
+  "identite_alpha0": {
+   "max_dev": 0.0,
+   "horloges": 3
+  },
+  "e_false_f64_vs_mp": {
+   "devs": [
+    1.907363156306019e-13,
+    1.0680345496894006e-13,
+    1.2101430968414206e-13,
+    1.942890293094024e-14,
+    9.9253938401489e-14,
+    1.1723955140041653e-13
+   ],
+   "max": 1.907363156306019e-13,
+   "seed": 4960521,
+   "tirees": 80,
+   "note": "garde en def10 comme la feuille V493 (rectification consignee au header) ; regime degenere exclu : def10_f64 dans [0,5 ; 2]"
+  },
+  "duree_s": 146.0875141620636,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : compte d'horloges 10 (union de la regle fermee, cap 16 consigne \u2014 RECTIFICATION : le cap n'est pas le compte exact, datum consigne) + |EIGS| == 3",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : def10_bare mp a 0.2 rejoue = 0.9644132015482024 vs feuille V411 0.9644132015482024 (<= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : read10_bare mp a 0.2 = 2.088106865907 vs INHERIT_FIFTH 2.088106865907 (<= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : 0 bandes polies acceptees passent toutes la porte mp <= 1e-4 (zero faux positif ; 1 brackets REJETES par verif mp consignes, precedent V493) + identite read10(alpha=0) == bare a max 0.00e+00 <= 1e-12 (f64, 3 horloges)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : miroir f64 vs mp sur 6 points tires : max |def10_f64 - def10_mp| = 1.91e-13 <= 1e-9",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : G2-SHIFT-CARTOGRAPHIEE \u2014 30 couples (horloge,e) scannes, 1 bandes (0 acceptees mp, 1 rejets consignes) sur 1 brackets, X_c = aucune, approche min resid 4.599e-06, 0 HIT(s) de regle",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "G2-SHIFT-CARTOGRAPHIEE"
+ }
+}

@@ -1,0 +1,30 @@
+[    0.3s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    0.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.3s] OK   E_false-1 : gel intact — git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json
+[   82.8s] batterie rejouee-soumission-1 : status CANDIDAT-G2-MANQUE (rc 0, 83 s)
+[   82.8s] OK   E_false-2 : soumission 1 rejouee aux litteraux — certificat [1, -1], deficit rel 0.0e+00 <= 1e-5, read10 rel 0.0e+00 <= 1e-6, status CANDIDAT-G2-MANQUE
+[   82.8s] candidat 1 alpha=-41/223 (A) : schema True, audit-datum True
+[   82.8s] candidat 2 alpha=-16/87 (A) : schema True, audit-datum True
+[   82.8s] candidat 3 alpha=-25/136 (A) : schema True, audit-datum True
+[   82.8s] candidat 4 alpha=-34/185 (A) : schema True, audit-datum True
+[   82.8s] candidat 5 alpha=-39/212 (A) : schema True, audit-datum True
+[   82.8s] candidat 6 alpha=(-5+1*sqrt(10))/10 (C) : schema True, audit-datum True
+[   82.8s] OK   E_false-3 : pre-parse schema + ladder_shift (eig ∈ EIGS, alpha evaluable, domaine) vert sur chaque presentation
+[   82.8s] OK   E_false-4 : audit anti-datum vert — AUCUNE des 5 chaines bookees dans le texte integral des presentations (alpha inclus)
+[   82.8s] OK   E_false-5 : compte de candidats 6 == consigne 6 + T0 verts
+[   82.8s] provenance consignee (6 candidats) — sha256 avant run
+[  236.9s] batterie candidat-1--41/223 : status REJETEE-AU-G3 (NOT-EVALUE: band absent) (rc 0, 237 s)
+[  236.9s] candidat 1 alpha=-41/223 juge : REJETEE-AU-G3 (NOT-EVALUE: band absent) (rows [('bare', 0.3712766163824312), ('declared-shift', 4.3935757478955935e-05)])
+[  386.7s] batterie candidat-2--16/87 : status REJETEE-AU-G3 (NOT-EVALUE: band absent) (rc 0, 387 s)
+[  386.7s] candidat 2 alpha=-16/87 juge : REJETEE-AU-G3 (NOT-EVALUE: band absent) (rows [('bare', 0.3712766163824312), ('declared-shift', 8.589329181566496e-05)])
+[  536.0s] batterie candidat-3--25/136 : status CANDIDAT-G2-MANQUE (rc 0, 536 s)
+[  536.0s] candidat 3 alpha=-25/136 juge : CANDIDAT-G2-MANQUE (rows [('bare', 0.3712766163824312), ('declared-shift', 0.00012697940090578317)])
+[  683.0s] batterie candidat-4--34/185 : status CANDIDAT-G2-MANQUE (rc 0, 683 s)
+[  683.0s] candidat 4 alpha=-34/185 juge : CANDIDAT-G2-MANQUE (rows [('bare', 0.3712766163824312), ('declared-shift', 0.00022707156997031795)])
+[  840.6s] batterie candidat-5--39/212 : status CANDIDAT-G2-MANQUE (rc 0, 841 s)
+[  840.6s] candidat 5 alpha=-39/212 juge : CANDIDAT-G2-MANQUE (rows [('bare', 0.3712766163824312), ('declared-shift', 0.00022247678770511851)])
+[ 1004.0s] batterie candidat-6-(-5+1*sqrt(10))/10 : status CANDIDAT-G2-MANQUE (rc 0, 1004 s)
+[ 1004.0s] candidat 6 alpha=(-5+1*sqrt(10))/10 juge : CANDIDAT-G2-MANQUE (rows [('bare', 0.3712766163824312), ('declared-shift', 0.0002561557893376777)])
+[ 1004.0s] OK   VERDICT : SOUMISSIONS-ZOO2-CLOSEES — 6 candidats juges (REJETEE-AU-G3 (NOT-EVALUE: band absent) REJETEE-AU-G3 (NOT-EVALUE: band absent) CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE CANDIDAT-G2-MANQUE) ; datum shift : min rel read10 = 4.3935757478955935e-05
+[ 1004.0s] OK   E_false-6 (amendement du pli V494) : dossier batterie retabli a l'etat gele — 3 fichiers sha256 == snapshot
+[ 1004.0s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V497_soumissions_zoo2_shift/results/v497_soumissions_zoo2_shift.json

@@ -1,0 +1,6 @@
+[    0.8s] OK   T0 : 32 threads + CL10_ANGLE epingle + numpy backend
+[    0.8s] OK   selftests G1 exact : pi*1/12->(1, -1) pi*3/56->(14, -1) pi*1/36->(1, -1)
+[    0.8s] OK   E_false-1 : sha256 de chaque archive == consigne du json de run (14 presentations)
+[    5.2s] OK   E_false-2 : reproduction dps80 du minimum tangentiel : read10 2.07655456 resid rel 4.599e-06 (attendu 4,60e-06 a 1e-12 pres en absolu de la lecture V496)
+[    5.2s] OK   VERDICT : ALG-NOUVELLE-SANS-PASSEUR-CARTES-2 — 14 presentations tableaunees, preimage shift reproduite en dps80, datum X_c/densite consignes
+[    5.2s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V498_tribunal_algebre_shift/results/v498_tribunal_algebre_shift.json
