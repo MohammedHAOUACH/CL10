@@ -1,0 +1,12158 @@
+{
+ "status": "FLUX-NONABELIEN-SANS-GAIN",
+ "verdict": "FLUX-NONABELIEN-SANS-GAIN",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "lectures": [
+   {
+    "D": "C0C0C0",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C0C1",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C0C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C0C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C0C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C1C0",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C1C1",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C1C2",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C1C3",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C1C4",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C2C0",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C2C1",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C2C2",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C2C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C0C2C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C0C3C0",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C3C1",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C3C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C0C3C3",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C3C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C0C4C0",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C4C1",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C0C4C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C0C4C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C0C4C4",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C0C0",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C0C1",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C0C2",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C0C3",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C0C4",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C1C0",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C1C1",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C1C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C1C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C1C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C2C0",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C2C1",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C2C2",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C2C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C1C2C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C1C3C0",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C3C1",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C3C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C1C3C3",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C3C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C1C4C0",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C4C1",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C1C4C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C1C4C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C1C4C4",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C0C0",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C0C1",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C0C2",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C0C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C0C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C1C0",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C1C1",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C1C2",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C1C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C1C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C2C0",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C2C1",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C2C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C2C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C2C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C3C0",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C3C1",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C3C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C3C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C3C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C4C0",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C4C1",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C4C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C2C4C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C2C4C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C0C0",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C0C1",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C0C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C0C3",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C0C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C1C0",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C1C1",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C1C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C1C3",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C1C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C2C0",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C2C1",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C2C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C2C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C2C4",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C3C0",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C3C1",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C3C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C3C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C3C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C4C0",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C4C1",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C4C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C3C4C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C3C4C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C0C0",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C0C1",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C0C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C0C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C0C4",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C1C0",
+    "n_star": 204,
+    "deficit": 0.9667866501563788,
+    "coef": 2.140068640248832,
+    "miss": 0.06350452907499982,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C1C1",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C1C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C1C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C1C4",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C2C0",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C2C1",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C2C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C2C3",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C2C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C3C0",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C3C1",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C3C2",
+    "n_star": null,
+    "deficit": null,
+    "coef": null,
+    "miss": null,
+    "contact": false,
+    "vacuous": "0/0 : contenu cartan exactement nul au rung 1 (precedent V479)"
+   },
+   {
+    "D": "C4C3C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C3C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C4C0",
+    "n_star": 214,
+    "deficit": 0.9714789814609979,
+    "coef": 2.2462357906280994,
+    "miss": 0.1696716794542672,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C4C1",
+    "n_star": 206,
+    "deficit": 0.9657543494838191,
+    "coef": 2.117327227589168,
+    "miss": 0.0407631164153357,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C4C2",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C4C3",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "C4C4C4",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   },
+   {
+    "D": "TRIV",
+    "n_star": 206,
+    "deficit": 0.9646100433588787,
+    "coef": 2.0923727185359837,
+    "miss": 0.015808607362151506,
+    "contact": false,
+    "vacuous": null
+   }
+  ],
+  "n_noncentral": 125,
+  "n_central": 1,
+  "n_vif": 0,
+  "vif": [],
+  "gamma_gappe_tous": false,
+  "candidats": [
+   {
+    "D": "C0C0C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C0C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C0C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C0C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C0C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C1C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C1C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C1C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C1C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C1C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C2C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C2C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C2C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C2C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C2C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C3C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C3C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C3C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C3C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C3C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C4C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C4C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C4C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C4C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C0C4C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C0C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C0C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C0C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C0C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C0C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C1C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C1C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C1C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C1C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C1C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C2C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C2C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C2C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C2C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C2C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C3C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C3C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C3C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C3C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C3C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C4C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C4C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C4C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C4C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C1C4C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C0C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C0C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C0C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C0C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C0C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C1C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C1C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C1C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C1C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C1C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C2C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C2C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C2C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C2C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C2C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C3C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C3C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C3C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C3C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C3C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C4C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C4C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C4C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C4C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C2C4C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C0C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C0C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C0C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C0C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C0C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C1C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C1C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C1C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C1C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C1C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C2C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C2C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C2C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C2C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C2C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C3C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C3C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C3C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C3C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C3C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C4C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C4C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C4C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C4C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C3C4C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C0C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C0C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C0C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C0C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C0C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C1C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C1C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C1C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C1C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C1C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C2C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C2C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C2C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C2C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C2C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C3C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C3C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C3C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C3C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C3C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C4C0",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C4C1",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000000000000224,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C4C2",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C4C3",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "C4C4C4",
+    "central_def": 16.0,
+    "central": false,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   },
+   {
+    "D": "TRIV",
+    "central_def": 0.0,
+    "central": true,
+    "gapless_grille": 15,
+    "gap_floor_grille": 0.0,
+    "gap0_Gamma": 0.0,
+    "v2": 2.000769207995301,
+    "G3": false,
+    "cloture_m": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clos": true,
+    "mu10_closed": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "rung10_vacuous": true
+   }
+  ],
+  "baseline_hote": {
+   "n_star": 206,
+   "deficit": 0.9646100433588787,
+   "coef": 2.0923727185359837,
+   "miss": 0.015808607362151506
+  },
+  "E_false": 5,
+  "duree_s": 143.7,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 gamma re-certifies (motif V383 T0/T1) : gamma^2 = I (0.0e+00), anticommutateurs 0 (0.0e+00), Hermiticite (0.0e+00) <= 1e-12 ; Pauli/triple/C_k certifies : True ; ancrage json V383 : 8 coins a 0,125, 9 sites gapless",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 Weyl V403 rejoue : X_k Z_k = zeta5 Z_k X_k (defaut 1.64e-16 <= 1e-12), les 5 paires",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 miss V384 de l'hote rejoue (chaine V384, 1.4s, input G_gamma(pi/4)) : artefact |residual| = 0.033912693870500 == 0,033912693870499666 (<= 1e-12) ; lecture vecue n* = 206 coef = 2.0923727 miss = +0.015809 \u2014 feuille certifiee ou bande de derive 15 % (derive plancher float64 consignee V393/V478, l'artefat est l'arbitre)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-4 cloture triviale de l'hote nu aux 15 points de grille : m <= 4 partout (max m* = 4)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false non-centralite mesuree : 125 candidats NON centraux sur 126 (le reclassement avec R_j est mesure, pas suppose)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "FLUX-NONABELIEN-SANS-GAIN"
+ }
+}

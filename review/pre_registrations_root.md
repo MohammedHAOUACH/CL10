@@ -11580,3 +11580,108 @@ au booking, il ne l'est pas a la mesure : cuSOLVER general 160 est plus
 lent que LAPACK pile). Le smoke precedent (CPU, 343 s, D1 non batche)
 reste la seule mesure passee de D1 ; le run officiel est la mesure
 officielle.
+
+## V481 — gravite : le groupe de Weyl complet sur le shift cyclotomique (booking 2026-11-21)
+
+Ordre auteur « cherche l'ingredient manquant ». L'annexe V480 ne prouve
+le theoreme du cycle que pour les cablages diagonaux {I5, S5, Z5}. Liste
+closee : W = Z5^a S5^b pour (a,b) in (Z/5)^2 — 25 monomiales du groupe
+de Weyl-Heisenberg H_5 (inclut les 3 de V480 : (0,0),(0,1),(1,0)) —
+croise avec D in {I32, C_0..C_4} : **150 candidats**, module 160.
+M(q) = (Dq Z5 W) (x) D (factorisation annexe ter V480, verifiee
+in-script <= 3,5e-15). Mesures : D0 certification (Z5^5 = S5^5 = I
+exacts, XZ = zeta5 ZX rejoue) ; D1 bandes (grille q in [0,10pi) NQ=1800,
+gapless critere min|lambda-1| <= 1e-6, Q=q/5 mod 2pi dedup 0.02, pentes
+h=1e-5, doublures = n-1) ; D2 theoreme : temoin (Dq Z5 W)^5 = +-e^{iq} I
+a 1e-9 sur les 25 monomiales aux 5 q echantillonnes (0.7,1.9,3.3,4.7,
+6.0) ; D3 cloture registre pi*p/qq qq<=12 + 8 irrationnels (liste `irr`
+de V480) m<=64 (CADRAN) ; D4 rung-10 tr(M^10)/160 aux points clos.
+Regle litteraux : si un candidat a n_gapless = 1 avec pente 1 a 5e-04
+pres, cadran, rung-10 = 1 a 1e-12 -> **HW5-CYCLE-BROCHE** (le secteur
+est rouvert) ; sinon si les temoins D2 passent partout et n_gapless in
+{5 (D=I), 10 (D=C_k)} pour les 150 -> **HW5-CYCLE-EXTENDS** (le theoreme
+est consigne pour le groupe entier : ni le groupe de Weyl complet ne
+deplie les branches) ; sinon **HW5-INDECIS** (consigne). E_false 5 :
+T0-1 Cartan V403 rejoue (C_k^2 = I <= 1e-12, json FORCED) ; T0-2 Weyl
+X_k Z_k = zeta5 Z_k X_k <= 1e-12 ; T0-3 identite cyclotomique spec T(0)
+= {zeta5^k} a 1e-12 ; T0-4 ancre V480 rejouee : les 3 cablages (0,0),
+(0,1),(1,0) reproduisent les nombres du json V480 (n_gapless 5 pour
+D=I32, 10 pour D=C_k, cyclo_def <= 9,6e-15) ; T0-5 cloture triviale
+M(0)^10 = I sur les 150 <= 1e-12. Duree attendue <= 4 min CPU (5x5
+factorise, motif V480 : 1800x150 eig 5x5 + 32 eig 32x32 precalculs) ;
+GPU 0 optionnel (batch cupy 150x1800 x 5x5). Scope v481gravite.
+
+## V482 — gravite : flux internes non centraux sur le porteur cubond (booking 2026-11-21)
+
+V475 n'a juge que les flux CENTRAUX (twists zeta5 commutatifs, theoreme
+de Kronecker). Ingredient hors liste : holonomies internes certifiees
+NON commutantes avec le moteur. Host : moteur Clifford V383 (gamma_j =
+P_j (x) R_j sur 256 via `cl10.supercell_2i`, construction reprise
+verbatim de V475 lignes ~74-140). Construction nommee : M(q_vec) =
+prod_{j=1..6} (cos q_j I256 + i sin q_j gamma_j)(I8 (x) U_j) avec
+U_j = C_{k(j)}, k constant par paire de liens opposes : (k_+,k_-)
+identiques par axe, (k1,k2,k3) in {0..4}^3 = 125 + l'assignation
+triviale (tous I32) = **126 candidats**. Mesures : D0 temoin de
+non-centralite : pour chaque candidat, max sur paires (i,j) de min sur
+phases zeta de ||U_i gamma_j - zeta gamma_j U_i|| ; reclassement
+central/non-central MESURE (la commutation avec R_j est mesuree, pas
+supposee) ; D1 recensement gapless a Gamma (critere V383 T7 min|phase|
+<= 1e-9, grille {0,pi}^3 + 6 centres de face + (pi/2,pi/2,pi/2),
+15 points) ; D2 pentes de tete 6 directions a = 1e-03, gate G3
+|v2-1| <= 5e-04 ; D3 cloture aux points de grille M^m = I m <= 20
+(A^4 = I (x) U^2 = I => m | 4 attendu) ; D4 rung-10 tr(M^10)/256 aux
+points clos + lecture V384 rejouee sur les candidats clos
+(V384.reading(V384.Fn_gamma(g)), g = pi/4, motif V478 l.216/265/314).
+Regle litteraux : si un candidat non central a exactement UNE branche
+gapless pente 1 (gate G3), cloture cadranee, et rung-10/lecture non
+vacuous -> **FLUX-NONABELIEN-VIF** (secteur rouvert) ; sinon si les 126
+sont tous centraux ou gapent toute branche a Gamma ->
+**FLUX-NONABELIEN-CONE-GAPPE** ; sinon **FLUX-NONABELIEN-SANS-GAIN**
+(cone mince mais jamais unique — consigne comme la torsion V475).
+E_false 5 : gamma re-certifies (gamma_j^2 = I <= 1e-12, hermiticite,
+anticomuteurs) ; json V383 rejoue (quatre coefficients 8 coins a 0,125 ;
+9 sites gapless) ; miss V384 de l'hote rejoue : -0.033912693870499666
+(<= 1e-9) ; Weyl V403 rejoue (X_k Z_k = zeta5 Z_k X_k <= 1e-12) ;
+cloture triviale de l'hote nu aux points de grille m <= 4. Duree
+attendue <= 8 min CPU (126 candidats x ~(15 points + 18 diagonales +
+8 points de cloture + lecture V384) eig 256) ; GPU 0 utile (batch cupy
+256x256). Scope v482gravite.
+
+## V483 — gravite : le defaut nomme — deplacements de feuillets et flux spectral (booking 2026-11-21)
+
+Les six formes sont des operateurs sur un fond periodique ; la seule
+esquive connue de Nielsen-Ninomiya est le FOND lui-meme (jamais juge :
+grep ledger — aucun defaut/dislocation/flux spectral en gravite). Objet
+nomme sans parametre neuf : la maille cyclotomique de V480 (module 5,
+T(q) = Z5 diag(e^{iq},1,1,1,1)) avec un defaut de deplacement : P en =
+transposition de deux feuillets (liste closee des **10 transpositions**
+(i j), 0 <= i < j < 5), objet M_def(q) = T(q) P. Mesures : D0 propre :
+P = I rejoue V480 (5 points gapless Q = 2pi j/5, pentes 1) ; D1 nombre
+de points gapless mod 2pi de spec(M_def(q)) sur la grille NQ=1800 pour
+les 10 transpositions (produit Z5.(ij) : type de cycle dans S5 —
+mesurer, pas supposer) ; D2 modes coignes : sur le produit a deux
+mailles M2(q) = T(q) (x) T(0) et sa version soudee par le defaut
+M_soud(q) = [[T(q) blocs]] P croise entre mailles (module 10), recenser
+les niveaux dont la phase reste a distance >= 0.05 des 5 branches
+propres quand q balaie la grille — modes pieges par le defaut ; D3 flux
+spectral : phase aux bords psi in [0,2pi) grille 720 sur M_soud(q,psi)
+(le diag porte e^{i(q+psi)} sur la deuxieme maille) : compter les
+traversee d'une branche a l'autre par les modes pieges (continuite par
+tri d'arguments, h = 2pi/720). Regle litteraux : si une transposition
+donne exactement UN point gapless (module 5) avec pente 1 a 5e-04 pres
+-> **DEFAUT-VIF** (le fond fournit la branche unique — secteur rouvert,
+le theoreme du cycle est une propriete du fond, pas de l'operateur) ;
+sinon si des modes pieges traversent (flux spectral non nul) sans
+branche unique -> **DEFAUT-FLUX-CONSIGNE** (donnee intermediaire : le
+defaut porte des modes, la porte VIF n'est pas atteinte) ; sinon
+**DEFAUT-SANS-VIF**. E_false 5 : T0-1 propre rejoue V480 (5 gapless,
+pentes 1, cyclo_def <= 9,6e-15 depuis l'artefact json V480) ; T0-2
+unitarite : ||M_def M_def^dag - I|| <= 1e-14 partout ; T0-3 identite de
+cycle : le type de cycle dans S5 du produit Z5.(ij) est RECENSE pour les
+10 transpositions (argument de parite : tout produit est impair — type
+(2,1,1,1) ou (2,3) — mesurer et consigner le compte des deux types,
+aucune hypothese) ; T0-4 soudure triviale : P_def = I dans M_soud
+reproduit spec(T(q)) (x) spec(T(0)) <= 1e-12 ; T0-5 Cartan V403 rejoue
+(C_0^2 = I). Duree attendue <= 90 s CPU (5x5 et 10x10 partout) ; GPU
+inutile (consigner « GPU 0 non requis, consigne » dans la ledger).
+Scope v483gravite.

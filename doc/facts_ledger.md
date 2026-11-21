@@ -5525,5 +5525,110 @@ rapide, mesure identique (annexe ter) ; GPU cuSOLVER general 160 refuse
 results/v480_quint_shift_cyclo.json (+ _smoke ; officiel 2,2 s,
 scope v480gravite).
 
-Le corpus est a 389 experiences (373 publication), 383 PASS
+**V481, soixante-sixieme compagnon (booking 2026-11-21, ordre
+« cherche l'ingredient manquant (32 threads, GPU 0 si utile) »)** —
+HW5-INDECIS : le GROUPE DE WEYL COMPLET de degre 5 est juge sur le
+shift cyclotomique — l'annexe V480 ne couvrait que les 3 cablages
+diagonaux. Liste closee : W = Z5^a S5^b, (a,b) in (Z/5)^2 — 25
+monomiales de H_5 certifiees (Z5^5 = S5^5 = I exacts, XZ = zeta5 ZX a
+1,6e-16) — croisees avec D in {I32, C_0..C_4} : 150 candidats, module
+160. LE THEOREME DU CYCLE S'ETEND A TOUT CE QUI EST DEPLACEMENT :
+sur les 120 candidats a != 4, temoin lambda^5 = +-e^{iq} exact a
+1,78e-14, 1100/1100 pentes egales a 1,000000, structure gapless
+{5 (D=I), 10 (D=C_k)} conservee (4 doublures ; 9 sous habillage),
+cloture reglementaire identique a V480 (46/46 registre pour D=I,
+max 60 ; sous-registre 24/46 pour C_k), CADRAN conserve (les 8
+irrationnels de V480 ne clotent pas, m <= 64), ecran rung-10
+toujours VACUOUS (mu(10) in {+1,-1}). DONNEE NOUVELLE, mesuree sans
+hypothese : les 5 monomiales Z^4 S^b NE SONT PAS des deplacements —
+Z5 Z^4 = I annule la translation : bandes plates (Z4 S0 : lambda = 1
+constant, 300 points Q gapless), ou dispersion de holonomie pure
+(pente 5,0 — 5x la branche attendue) ; leur temoin cyclotomique est
+ecarte de 1,41. Aucun des 150 n'a UNE branche gapless (min n_gapless
+= 5) : la porte VIF reste fermee et la regle bookee (temoins partout
++ {5,10} partout) bute sur les 30 non-deplacements — HW5-INDECIS
+consigne, secteur NON rouvert. L'ancre V480 est rejouee a l'entiere
+exactitude : les 18 entrrees {I5,S5,Z5}x{I,C_0..C_4} reproduisent
+n_gapless, pentes et cyclo_def du json V480 (max enregistre
+9,639e-15 — le « 9,6e-15 » de la ledger est le max tronque, consigne
+in-script). E_false 5/5 vertes + temoin de factorisation annexe ter
+rejoue au niveau matriciel (1,11e-16 — l'appariement d'eigenvalues
+160 est conditionne par les degenerescences x32, l'identite
+matricielle non plus : outil consigne). GPU 0 libre au depart (1
+MiB) mais non requis : LAPACK factorise 5x5 (precedent annexe ter
+V480). Outil : cloture par recurrence 5x5 x 150 candidats (46 points
+x 64 puissances), 11,6 s total. Piece :
+results/v481_gravite_weyl_cyclotropee.json (+ _smoke ; officiel
+11,6 s, scope v481gravite).
+
+**V482, soixante-septieme compagnon (booking 2026-11-21, ordre
+« cherche l'ingredient manquant (32 threads, GPU 0 si utile) »)** —
+FLUX-NONABELIEN-SANS-GAIN : les holonomies internes certifiees NON
+commutantes avec le moteur sont jugees sur le seul porteur qui clot
+et lit (moteur Clifford V383 sur 256, gamma_j = P_j (x) R_j
+re-certifies a 0.00e+00). M(q_vec) = prod des 6 liens (cos q_j + i
+sin q_j gamma_j)(I8 (x) U_j), U_j = C_{k(j)} par paire de liens
+opposes : 125 affectations + triviale = 126 candidats. D0 MESURE :
+125/126 NON centraux (aucune phase zeta ne fait commuter C_k avec
+gamma_j — seuil 1e-12 ; contrairement aux twists V475 le flux est
+reellement non abelien sur le porteur). Resultat : le flux non
+central NE GAPPE RIEN A GAMMA (M(0) = I exact, 15/15 points de la
+grille gapless pour les 126 — la porte CONE-GAPPE du booking ne
+s'ouvre pas) mais ne deplie JAMAIS la branche unique : la pente de
+tete du composite a deux liens par axe est 2,0008 PARTOUT (le double
+liens double la vitesse — donnee du modele nomme), gate G3 jamais
+satisfait (0/126) ; cloture CONSERVEE partout (m* in {1,2} aux 1890
+points-grille — la cloture du registre survit a l'insertion non
+centrale, donnee V478 etendue) ; rung-10 = +1 EXACT en tout point
+clos (ecran VACUOUS, quatrieme occurrence du datum V474/V480) ;
+lecture V384 sur les 126 clos : 84 non vacuous (miss +0,0158 a
++0,1697, zero contact sous la porte 1e-03) et 42 lectures 0/0 —
+contenu cartan EXACTEMENT nul d'un rung de l'insertion, la famille
+du 0/0 mathematique de V479 s'etend a 42 candidats. Miss de l'hote
+rejoue : artefact |residual| = 0,033912693870499666 a 1e-12 ;
+lecture vecue = 2,0923727 (n* = 206) — TROISIEME feuille de derive
+plancher float64 deja consignee a V478 (« 2,09237 a n*=20 ») ;
+l'artefat reste l'arbitre, garde consignee en deux parties. OUTIL
+consigne (mesure inchangee) : chaine ladder paresseuse — meme
+boucle, meme ordre de produits, arret au premier rung dans la bande
+(Fn_gamma calculait les 600 rung systematiquement). GPU 0 libre au
+depart (1 MiB), batch cupy eigvals 256×256 ; E_false 5/5 vertes.
+143,7 s (<= 8 min bookees). Piece :
+results/v482_gravite_flux_non_abelien.json (+ _smoke ; officiel
+143,7 s, scope v482gravite).
+
+**V483, soixante-huitieme compagnon (booking 2026-11-21, ordre
+« cherche l'ingredient manquant (32 threads, GPU 0 si utile) »)** —
+DEFAUT-FLUX-CONSIGNE : le FOND est juge pour la premiere fois — la
+maille cyclotomique de V480 (module 5) avec un defaut de deplacement,
+liste closee des 10 transpositions de feuillets (i j), objet
+M_def(q) = T(q) P. Parite RECENSEE sans hypothese : tout produit
+Z5.(ij) est IMPAIR ; census des types dans S5 : (4,1) x5 + (3,2) x5
+— les types conjectures au booking ((2,1,1,1)/(2,3)) sont RECTIFIES
+par la mesure. Chaque defaut EPINGLE un niveau plat lambda = 1
+partout (n_gapless = 300 points Q, pente 0) : le defaut ne deplie
+aucune branche, il épingle des niveaux — la porte DEFAUT-VIF
+(UN point gapless pente 1) n'est atteinte par AUCUNE transposition
+(0/10). Chaine soudee a deux mailles (soudure croisee unique (0,0),
+module 10) : 5 modes SOUDES dans le gap a tout q (a distance pi/5 =
+0,628 >= 0,05 des 5 branches propres, min = max = 5 sur toute la
+grille) ; flux spectral en phase aux bords psi (grille 720, 8 q
+irrationnels de la liste V480) : 3 traversnees totales — les modes
+soudes dérivent d'une branche a l'autre quand le bord tourne : le
+defaut PORTE des modes (donnees intermediaires consignees), la
+branche unique n'arrive pas. Garde verte 5/5 : P = I rejoue V480
+exactement (5 gapless a Q = 2pi j/5, pentes 1 ; artefact cyclo_def
+9,639e-15 <= 9,7e-15), unitarite 1,11e-16 partout, soudure triviale
+0.00e+00, Cartan C_0^2 = I. GPU 0 non requis, consigne (5x5 et
+10x10 partout). Piece :
+results/v483_gravite_defaut_deplacement.json (+ _smoke ; officiel
+3,1 s, scope v483gravite).
+
+Les trois classes d'ingredient hors liste closee (groupe de Weyl
+complet, flux non centraux, defauts du fond) sont donc JUGEEs : la
+carte des six formes tient — etendue au groupe entier, au flux non
+abelien et au fond lui-meme, AUCUNE des trois ne deplie les 5
+branches cyclotomiques en une seule.
+
+Le corpus est a 392 experiences (376 publication), 386 PASS
 + 6 rouges.
