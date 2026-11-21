@@ -1,0 +1,168 @@
+{
+ "status": "DESERT-ECHELLES-INTRUVEES-FOURNITURE-CLOT",
+ "verdict": "DESERT-ECHELLES-INTRUVEES-FOURNITURE-CLOT",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "tau": {
+   "tau_desert_yr": 1.785375788944315e+36,
+   "tau_root_pi64_yr": 2.7648796282114365e+39,
+   "ceiling_superk_yr": 2.4e+34,
+   "root_margin": 115203.31784214318
+  },
+  "matching_v237": {
+   "dz10_efolds": -5.136700563421241,
+   "dz12_efolds": 13.097478575754943
+  },
+  "clock_identity": {
+   "pi64_over_meeting": 1.2256525646027596
+  },
+  "cibles_smoke": true,
+  "cibles_valeurs": {
+   "zX_adoptee": "6.5327069576416659",
+   "z12_pi64": "-1.3712657335104658"
+  },
+  "polynomes_16pi": {
+   "monomes": [
+    "(16pi)^0*(1/pi)^0",
+    "(16pi)^0*(1/pi)^1",
+    "(16pi)^0*(1/pi)^2",
+    "(16pi)^0*(1/pi)^3",
+    "(16pi)^0*(1/pi)^4",
+    "(16pi)^0*(1/pi)^5",
+    "(16pi)^0*(1/pi)^6",
+    "(16pi)^1*(1/pi)^0",
+    "(16pi)^1*(1/pi)^1",
+    "(16pi)^1*(1/pi)^2",
+    "(16pi)^1*(1/pi)^3",
+    "(16pi)^1*(1/pi)^4",
+    "(16pi)^1*(1/pi)^5",
+    "(16pi)^2*(1/pi)^0",
+    "(16pi)^2*(1/pi)^1",
+    "(16pi)^2*(1/pi)^2",
+    "(16pi)^2*(1/pi)^3",
+    "(16pi)^2*(1/pi)^4",
+    "(16pi)^3*(1/pi)^0",
+    "(16pi)^3*(1/pi)^1",
+    "(16pi)^3*(1/pi)^2",
+    "(16pi)^3*(1/pi)^3",
+    "(16pi)^4*(1/pi)^0",
+    "(16pi)^4*(1/pi)^1",
+    "(16pi)^4*(1/pi)^2",
+    "(16pi)^5*(1/pi)^0",
+    "(16pi)^5*(1/pi)^1",
+    "(16pi)^6*(1/pi)^0"
+   ],
+   "formes_testees": 649600,
+   "backend": "cupy-float64",
+   "meilleur_ecart": {
+    "zX_adoptee": "0.00086525",
+    "z12_pi64": "0.000566982"
+   },
+   "forme_minimale": {
+    "zX_adoptee": "+15*(16pi)^0*(1/pi)^5 +4*(16pi)^1*(1/pi)^3",
+    "z12_pi64": "+19*(16pi)^0*(1/pi)^0 -4*(16pi)^1*(1/pi)^2"
+   },
+   "contacts_1e-12": []
+  },
+  "rationnels": {
+   "borne": 5000,
+   "formes_testees": 100010000,
+   "backend": "cupy-float64",
+   "meilleur_ecart": {
+    "zX_adoptee": "3.32273e-6",
+    "z12_pi64": "2.08166e-7"
+   },
+   "forme_minimale": {
+    "zX_adoptee": "699/107",
+    "z12_pi64": "-4085/2979"
+   },
+   "contacts_1e-12": []
+  },
+  "pslq": {
+   "base": [
+    "1",
+    "L45",
+    "pi",
+    "invpi",
+    "ln2",
+    "ln3",
+    "ln5"
+   ],
+   "degre": 4,
+   "monomes": 210,
+   "coeffs_max": 20,
+   "resultats": {
+    "zX_adoptee": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "z12_pi64": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    }
+   },
+   "contacts": []
+  },
+  "cibles": [
+   {
+    "cible": "zX_adoptee",
+    "valeur": "6.5327069576416659",
+    "meilleur_ecart": "3.3227322e-6",
+    "forme_minimale": "699/107",
+    "contact_1e-12": false
+   },
+   {
+    "cible": "z12_pi64",
+    "valeur": "-1.3712657335104658",
+    "meilleur_ecart": "2.0816639e-7",
+    "forme_minimale": "-4085/2979",
+    "contact_1e-12": false
+   }
+  ],
+  "E_false": 5,
+  "duree_s": 7.0,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 reunion adoptee (alpha_X = 1/25) re-solue : M_X = 1.776470e+16, M_10 = 1.241551e+07, M_(1,2) = 1.009083e+12 GeV rejouent le json V412 a max 5.60e-17 <= 1e-13 relatif",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 reunion racine (alpha_X = pi/64) re-solue : M_X = 1.234524e+17, M_10 = 7.059711e+04, M_(1,2) = 4.864438e+17 GeV rejouent le json V412 a max 2.80e-17 <= 1e-13 relatif",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 tau : desert 1.7853758e+36 yr, racine 2.7648796e+39 yr, marge Super-K 115203.3 rejouent le json V412 a max 3.48e-17 <= 1e-12 relatif",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-4 matching V237 re-solu : dz10 = -5.136700563421241, dz12 = 13.097478575754943 e-folds rejouent les jsons V412 et V237 a max 3.68e-14 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-5 identite d'horloge : (pi/64)/pin(0.04005) = 1.2256525646027595 rejoue le json V412 a 6.56e-17 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : 649600 formes polynomiales + 100010000 rationnels + 2 PSLQ ; meilleur ecart global 2.082e-7 vs porte 1e-12 ; E_false 5 -> DESERT-ECHELLES-INTRUVEES-FOURNITURE-CLOT ; duree 7.0s ; scope v485desert",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "DESERT-ECHELLES-INTRUVEES-FOURNITURE-CLOT"
+ }
+}

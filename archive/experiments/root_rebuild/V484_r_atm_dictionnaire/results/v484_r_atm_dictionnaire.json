@@ -1,0 +1,180 @@
+{
+ "status": "R-ATM-INTRUVE-FOURNITURE-CLOT",
+ "verdict": "R-ATM-INTRUVE-FOURNITURE-CLOT",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "cibles_smoke": false,
+  "polynomes_16pi": {
+   "monomes": [
+    "(16pi)^0*(1/pi)^0",
+    "(16pi)^0*(1/pi)^1",
+    "(16pi)^0*(1/pi)^2",
+    "(16pi)^0*(1/pi)^3",
+    "(16pi)^0*(1/pi)^4",
+    "(16pi)^0*(1/pi)^5",
+    "(16pi)^0*(1/pi)^6",
+    "(16pi)^1*(1/pi)^0",
+    "(16pi)^1*(1/pi)^1",
+    "(16pi)^1*(1/pi)^2",
+    "(16pi)^1*(1/pi)^3",
+    "(16pi)^1*(1/pi)^4",
+    "(16pi)^1*(1/pi)^5",
+    "(16pi)^2*(1/pi)^0",
+    "(16pi)^2*(1/pi)^1",
+    "(16pi)^2*(1/pi)^2",
+    "(16pi)^2*(1/pi)^3",
+    "(16pi)^2*(1/pi)^4",
+    "(16pi)^3*(1/pi)^0",
+    "(16pi)^3*(1/pi)^1",
+    "(16pi)^3*(1/pi)^2",
+    "(16pi)^3*(1/pi)^3",
+    "(16pi)^4*(1/pi)^0",
+    "(16pi)^4*(1/pi)^1",
+    "(16pi)^4*(1/pi)^2",
+    "(16pi)^5*(1/pi)^0",
+    "(16pi)^5*(1/pi)^1",
+    "(16pi)^6*(1/pi)^0"
+   ],
+   "formes_testees": 649600,
+   "backend": "cupy-float64",
+   "meilleur_ecart": {
+    "r_atm": "0.000105332",
+    "window_r_min": "3.90761e-5",
+    "rho": "1.38794e-5",
+    "sanity_ln45": "1.49101e-5"
+   },
+   "forme_minimale": {
+    "r_atm": "+6*(16pi)^0*(1/pi)^1 +9*(16pi)^0*(1/pi)^6",
+    "window_r_min": "+13*(16pi)^0*(1/pi)^2 -12*(16pi)^0*(1/pi)^5",
+    "rho": "-12*(16pi)^0*(1/pi)^6 +6*(16pi)^1*(1/pi)^5",
+    "sanity_ln45": "+12*(16pi)^0*(1/pi)^1 -4*(16pi)^0*(1/pi)^5"
+   },
+   "contacts_1e-12": []
+  },
+  "rationnels": {
+   "borne": 5000,
+   "formes_testees": 200020000,
+   "backend": "cupy-float64",
+   "meilleur_ecart": {
+    "r_atm": "7.49852e-7",
+    "window_r_min": "4.16489e-8",
+    "rho": "6.13702e-9",
+    "sanity_ln45": "1.23875e-6"
+   },
+   "forme_minimale": {
+    "r_atm": "4769/2485",
+    "window_r_min": "3811/2982",
+    "rho": "3212/3301",
+    "sanity_ln45": "4686/1231"
+   },
+   "contacts_1e-12": []
+  },
+  "pslq": {
+   "base": [
+    "1",
+    "L45",
+    "pi",
+    "invpi",
+    "ln2",
+    "ln3",
+    "ln5"
+   ],
+   "degre": 4,
+   "monomes": 210,
+   "coeffs_max": 20,
+   "resultats": {
+    "r_atm": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "window_r_min": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "rho": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "sanity_ln45": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    }
+   },
+   "contacts": []
+  },
+  "cibles": [
+   {
+    "cible": "r_atm",
+    "valeur": "1.9191154379808832",
+    "hors_verdict": false,
+    "meilleur_ecart": "7.4985211e-7",
+    "forme_minimale": "4769/2485",
+    "contact_1e-12": false
+   },
+   {
+    "cible": "window_r_min",
+    "valeur": "1.2780012997327455",
+    "hors_verdict": false,
+    "meilleur_ecart": "4.1648878e-8",
+    "forme_minimale": "3811/2982",
+    "contact_1e-12": false
+   },
+   {
+    "cible": "rho",
+    "valeur": "0.97303847932696108",
+    "hors_verdict": false,
+    "meilleur_ecart": "6.1370186e-9",
+    "forme_minimale": "3212/3301",
+    "contact_1e-12": false
+   },
+   {
+    "cible": "sanity_ln45",
+    "valeur": "3.8066624897703198",
+    "hors_verdict": true,
+    "meilleur_ecart": "1.2387549e-6",
+    "forme_minimale": "4686/1231",
+    "contact_1e-12": false
+   }
+  ],
+  "E_false": 4,
+  "duree_s": 13.5,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-1 S17_eV = 0.14624768344284225 et M_ATM_EV = 0.0501 rejoues vs json V303 (|d| = 0.00e+00 <= 1e-12) ; sanity r_atm = 1.91911543798 >= window_r_min = 1.27800129973 (le point atmospherique dans la fenetre)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-2 window_r_min = 1.2780012997327455 rejoue vs json V303 (|d| = 0.0 <= 1e-12)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-3 rel_residual : m3_onset/M_ATM - 1 = -0.026961520673038922 rejoue vs json V303 (-0.026961520673038808) a |d| = 1.14e-16 <= 1e-12 ; rho = 0.97303847932696108",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-4 sanite de classe : ln 45 rejoue par le scan V484 retrouve la forme minimale V473 4686/1231 (4686/1231) et son ecart exact 1.2387549e-6 a 0.00e+00 <= 1e-15",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : 649600 formes polynomiales + 200020000 rationnels + 4 PSLQ ; meilleur ecart global (cibles du verdict) 6.137e-9 vs porte 1e-12 ; E_false 4 -> R-ATM-INTRUVE-FOURNITURE-CLOT ; duree 13.5s ; scope v484ratm",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "R-ATM-INTRUVE-FOURNITURE-CLOT"
+ }
+}

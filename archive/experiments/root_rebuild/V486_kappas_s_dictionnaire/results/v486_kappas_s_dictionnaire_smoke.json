@@ -1,0 +1,242 @@
+{
+ "status": "KAPPAS-INTRUVEES-FOURNITURE-CLOT",
+ "verdict": "KAPPAS-INTRUVEES-FOURNITURE-CLOT",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "ceiling_Z_MAX": 39.43577794494305,
+  "lignes_smoke": true,
+  "lignes": [
+   {
+    "n": 3,
+    "z0": 25.5673,
+    "kappas": [
+     -4.5312,
+     -5.7516,
+     9.1859,
+     7.6557,
+     9.1222,
+     5.848
+    ],
+    "residual": 7.105427357601002e-15
+   }
+  ],
+  "garde_lignes_max": 9.62317071007135e-06,
+  "kappa_etoile": [
+   {
+    "n": 3,
+    "invisible_classes": [
+     2
+    ],
+    "pinv_residual": "7.889e-31",
+    "kstar": [
+     "1.9692660722775001977",
+     "-2.6912462026573761261",
+     "0.0",
+     "6.6355921449132619977",
+     "4.6619697634075710018",
+     "-2.6926983057334117621"
+    ],
+    "norme": "9.172594199080302399"
+   }
+  ],
+  "cibles_zero_exactes": [
+   "n3_k2"
+  ],
+  "polynomes_16pi": {
+   "formes_testees": 4547200,
+   "backend": "cupy-float64",
+   "meilleur_ecart": {
+    "n3_k0": "6.4019e-5",
+    "n3_k1": "0.000220213",
+    "n3_k2": "0.0",
+    "n3_k3": "0.000338268",
+    "n3_k4": "6.606e-5",
+    "n3_k5": "0.00010378",
+    "n3_norme": "0.000110322"
+   },
+   "forme_minimale": {
+    "n3_k0": "+2*(16pi)^0*(1/pi)^0 -3*(16pi)^0*(1/pi)^4",
+    "n3_k1": "+1*(16pi)^0*(1/pi)^2 -17*(16pi)^1*(1/pi)^5",
+    "n3_k2": "-20*(16pi)^0*(1/pi)^0 +20*(16pi)^0*(1/pi)^0",
+    "n3_k3": "-1*(16pi)^1*(1/pi)^3 +16*(16pi)^1*(1/pi)^4",
+    "n3_k4": "+17*(16pi)^0*(1/pi)^6 +9*(16pi)^1*(1/pi)^4",
+    "n3_k5": "-2*(16pi)^0*(1/pi)^3 -16*(16pi)^1*(1/pi)^5",
+    "n3_norme": "-10*(16pi)^0*(1/pi)^2 +2*(16pi)^1*(1/pi)^2"
+   },
+   "contacts_1e-12": [
+    [
+     "n3_k2",
+     "-20*(16pi)^0*(1/pi)^0 +20*(16pi)^0*(1/pi)^0",
+     "0.0"
+    ]
+   ]
+  },
+  "rationnels": {
+   "borne": 5000,
+   "formes_testees": 350035000,
+   "backend": "cupy-float64",
+   "meilleur_ecart": {
+    "n3_k0": "1.72316e-8",
+    "n3_k1": "7.99741e-7",
+    "n3_k2": "0.0",
+    "n3_k3": "1.07543e-6",
+    "n3_k4": "2.06758e-6",
+    "n3_k5": "1.06965e-7",
+    "n3_norme": "5.36659e-6"
+   },
+   "forme_minimale": {
+    "n3_k0": "4293/2180",
+    "n3_k1": "-4489/1668",
+    "n3_k2": "0/1",
+    "n3_k3": "783/118",
+    "n3_k4": "331/71",
+    "n3_k5": "-4241/1575",
+    "n3_norme": "1807/197"
+   },
+   "contacts_1e-12": [],
+   "contacts_zeros_triviaux": [
+    [
+     "n3_k2",
+     "0/1"
+    ]
+   ]
+  },
+  "pslq": {
+   "base": [
+    "1",
+    "L45",
+    "pi",
+    "invpi",
+    "ln2",
+    "ln3",
+    "ln5"
+   ],
+   "degre": 4,
+   "monomes": 210,
+   "coeffs_max": 20,
+   "resultats": {
+    "n3_k0": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "n3_k1": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "n3_k2": "zero exact \u2014 PSLQ omis (0 dans la classe par 0 = 0/q, consigne hors verdict)",
+    "n3_k3": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "n3_k4": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "n3_k5": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    },
+    "n3_norme": {
+     "relation_interne": "-1*L45^3*ln5^1 -2*L45^3*ln3^1 +1*L45^4",
+     "nomme_la_cible": false
+    }
+   },
+   "contacts": []
+  },
+  "cibles": [
+   {
+    "cible": "n3_k0",
+    "valeur": "1.9692660722775002",
+    "zero_exact": false,
+    "meilleur_ecart": "1.7231629e-8",
+    "forme_minimale": "4293/2180",
+    "contact_1e-12": false,
+    "contact_trivial_zero": false
+   },
+   {
+    "cible": "n3_k1",
+    "valeur": "-2.6912462026573761",
+    "zero_exact": false,
+    "meilleur_ecart": "7.9974071e-7",
+    "forme_minimale": "-4489/1668",
+    "contact_1e-12": false,
+    "contact_trivial_zero": false
+   },
+   {
+    "cible": "n3_k2",
+    "valeur": "0.0",
+    "zero_exact": true,
+    "meilleur_ecart": "0.0",
+    "forme_minimale": "-20*(16pi)^0*(1/pi)^0 +20*(16pi)^0*(1/pi)^0",
+    "contact_1e-12": false,
+    "contact_trivial_zero": true
+   },
+   {
+    "cible": "n3_k3",
+    "valeur": "6.635592144913262",
+    "zero_exact": false,
+    "meilleur_ecart": "1.0754257e-6",
+    "forme_minimale": "783/118",
+    "contact_1e-12": false,
+    "contact_trivial_zero": false
+   },
+   {
+    "cible": "n3_k4",
+    "valeur": "4.661969763407571",
+    "zero_exact": false,
+    "meilleur_ecart": "2.0675783e-6",
+    "forme_minimale": "331/71",
+    "contact_1e-12": false,
+    "contact_trivial_zero": false
+   },
+   {
+    "cible": "n3_k5",
+    "valeur": "-2.6926983057334118",
+    "zero_exact": false,
+    "meilleur_ecart": "1.06965e-7",
+    "forme_minimale": "-4241/1575",
+    "contact_1e-12": false,
+    "contact_trivial_zero": false
+   },
+   {
+    "cible": "n3_norme",
+    "valeur": "9.1725941990803024",
+    "zero_exact": false,
+    "meilleur_ecart": "5.366593e-6",
+    "forme_minimale": "1807/197",
+    "contact_1e-12": false,
+    "contact_trivial_zero": false
+   }
+  ],
+  "E_false": 11,
+  "duree_s": 27.3,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f line n=3 : garde decimales epinglees max|A*kappa-b| = 9.623e-06 <= 5e-04 (colonnes exactement nulles: [2])",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f V96 : statut 'O4 CLOSES CONSTRUCTIVELY...' 10/10 lignes, theta* = 1.73078 (1.73078), residuals pleine precision <= 5e-14 (max 4.97e-14 \u2014 borne booking 2e-14 RECTIFIEE par l'artefact, consignee) \u2014 garde recalculee max 9.623e-06 <= 5e-04",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : 4547200 formes polynomiales + 350035000 rationnels + 7 PSLQ ; meilleur ecart global (cibles non nulles) 1.723e-8 vs porte 1e-12 ; 1 zeros triviaux consignes hors verdict ; E_false 11 -> KAPPAS-INTRUVEES-FOURNITURE-CLOT ; duree 27.3s ; scope v486kappas",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "KAPPAS-INTRUVEES-FOURNITURE-CLOT"
+ }
+}

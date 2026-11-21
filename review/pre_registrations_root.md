@@ -11685,3 +11685,144 @@ reproduit spec(T(q)) (x) spec(T(0)) <= 1e-12 ; T0-5 Cartan V403 rejoue
 (C_0^2 = I). Duree attendue <= 90 s CPU (5x5 et 10x10 partout) ; GPU
 inutile (consigner « GPU 0 non requis, consigne » dans la ledger).
 Scope v483gravite.
+
+## V484 — r atmospherique : la valeur selectionnee dans la classe dictionnaire (booking 2026-11-21, ordre auteur « fais les »)
+
+Cible : trois nombres sans dimension de la branche atmospherique de
+l'O2, epingles a l'artefact V303 (results/v303_junction_energy_r.json,
+bloc contact) et re-calcules in-script : r_atm = S17_eV/M_ATM_EV - 1
+= 1,919115438... (la valeur 1,92 que l'echelle atmospherique
+selectionne, papier l.927/l.1239, O2) ; window_r_min =
+1,2780012997327455 (bord de la fenetre cosmologique) ; rho =
+m3_onset_eV/M_ATM_EV = 0,9730384793269612 (l'placement de l'onset ;
+rel_residual = rho - 1 = -0,026961520673038808). La question de
+fourniture jamais jugee a la machine : ces nombres fitted appartiennent-ils
+a la classe dictionnaire certifiee (classe V473, porte 1e-12, deja
+jugee pour O1/O7/Newton avec verdicts consignes) ? Reponse algébrique
+= O2 amendee ; reponse absolue = provenance « fitted » verrouillee.
+
+Classe (recopiee de V473, bornes identiques) : (i) polynomes entiers
+a 2 termes en 16 pi et 1/pi — monomes (16 pi)^a (1/pi)^b, a + b <= 6,
+coefficients entiers 0 < |c| <= 20 — 649 600 formes ; (ii) rationnels
+p/q, max(|p|, q) <= 5000, grille explicite cupy float64 en prescan
+GPU 0, recheck exact mpmath dps 60 — 50 005 000 fractions par cible ;
+(iii) dictionnaire de phases a puissances entieres : PSLQ/mp.identify
+de degre <= 4, coefficients <= 20, sur [ln 45, pi, 1/pi, ln 2, ln 3,
+ln 5] (210 monomes). Porte 1e-12. Relations internes au dictionnaire
+(type pi * 1/pi = 1) classees internes, ne nomment aucune cible
+(code V473 recopie). Smoke (V484_DEV_SMOKE=1) : 2 cibles (r_atm, rho),
+MEMES bornes de classe (regle V473 : la classe est petite).
+
+E_false = 4 vertes : (1) S17_eV = 0,14624768344284225 et
+M_ATM_EV = 0,0501 rejoues vs json V303, et sanity r_atm >=
+window_r_min (le point atmospherique dans la fenetre) ; (2)
+window_r_min rejoue vs json V303 <= 1e-12 ; (3) rel_residual :
+m3_onset/M_ATM - 1 = -0,026961520673038808 rejoue vs json V303
+<= 1e-12 ; (4) sanite de classe : la cible ln 45 de V473 rejouee par
+le meme scan (polynomes + rationnels) reproduit la forme minimale
+epinglee 4686/1231 et le meilleur ecart enregistre par V473 a <= 1e-15
+(comparaison a la valeur exacte |4686/1231 - ln 45| recalculee
+in-script depuis la forme epinglee du json). Echec : dump
+T0-GARDE-ECHEC + exit 1. T0-gpu : device visible unique = 0 (RTX
+3090) ; cupy absent = CPU-only consigne.
+
+Verdict (litteraux bookees) : contact |valeur - cible| <= 1e-12 (une
+des 3 cibles, une des 3 parties) -> **R-ATM-NOMME** (r algébrique ;
+ligne O2 reecrite en consequence, audit amendé) ; sinon ->
+**R-ATM-INTRUVE-FOURNITURE-CLOT** (provenance fitted verrouillee
+contre la fourniture certifiée — precedent O1/O7/Newton, F3 tranche
+par la donnee). Attente consignee : precedente 3/3 sans hit. Duree
+attendue <= 1 min. Scope v484ratm.
+
+## V485 — echelles du desert : les e-folds fitted dans la classe dictionnaire (booking 2026-11-21, ordre auteur « fais les »)
+
+Cible : six e-folds sans dimension autour des deux seuils fitted de
+la solution du desert (O4, papier l.1040 « the two fitted numbers of
+the desert solution »). Les deux reunions sont RE-SOLUES in-script
+(pas seulement lues du json V412) avec la machinerie mp dps 30 de
+V412 : constantes epinglees M_Z = 91.1876, A_Z = (0.0169, 0.0338,
+0.118), B_SM = (4.1, -3.1666666666666665, -7), M_P = 1.22089e19,
+INV_A10 = 25, contenu 3x(10+10bar) + 1x(1,2), Cramer. Cotes :
+alpha_X = 1/25 (adoptee) et alpha_X = pi/64 (racine). Cibles : pour
+chaque cote z_X = ln(M_P/M_X), z_10 = ln(M_X/M_10), z_12 =
+ln(M_X/M_(1,2)) -> {6,5327, 21,0815, 9,7759} (reunion adoptee) et
+{4,5941, 28,1899, -1,3713} (pi64). Adaptation consignee : le booking
+citait entre parentheses {5,6065, 14,3399, -1,3646} pour le cote
+pi64 ; la rejoue sur les artefacts epingles montre que ces trois
+nombres ne sortent pas de la formule bookee (ni des artefacts
+V237/V412, ni d'aucune reunion en alpha_X balaye) — la formule aux
+valeurs re-solues fait foi, l'artefact est juge.
+
+Classe : classe V473 recopiee a l'identique (trois parties de V484,
+porte 1e-12). Smoke (V485_DEV_SMOKE=1) : 2 cibles (z_X adoptee,
+z_12 pi64), memes bornes.
+
+E_false = 5 : (1) reunion alpha_X = 1/25 rejouee vs json V412
+(meeting_mp : M_X = 1.7764703075458306e16, M_10 = 12415509.556185706,
+M_(1,2) = 1.0090830030455869e12 GeV) <= 1e-13 relatif ; (2) reunion
+pi64 rejouee vs json V412 (pi64_mp : M_X = 1.2345240460178835e17,
+M_10 = 70597.11391958068, M_(1,2) = 4.8644382506055616e17 GeV)
+<= 1e-13 relatif ; (3) tau : tau_desert = M_X^4/(alpha_X^2 *
+M_P_ROBSON^5) * GEV_TO_S/S_TO_YR (formule V412, constantes epinglees
+u10pred/config) vs json <= 1e-12 (tau_desert 1,785375788944315e36,
+tau_root 2,7648796282114365e39, marge Super-K 115203.3178...) ;
+(4) matching V237 : a M_X = 1.2345240460178835e17 epinglee
+(config desert m_x_closed), systeme 2x2 de Cramer en (zA, zB) ->
+dz10 = -5.136700563421241 et dz12 = 13.097478575754943 e-folds,
+rejoues <= 1e-12 vs jsons V412 (pi64_mp) et V237 (matching) ;
+(5) identite d'horloge : (pi/64)/0.04005 (pin V397
+alpha_X_meeting) = 1.2256525646027596 rejouee <= 1e-12 vs json V412.
+Echec : dump T0-GARDE-ECHEC + exit 1. T0-gpu comme V473.
+
+Verdict (litteraux bookees) : contact <= 1e-12 sur une des 6 cibles ->
+**DESERT-NOMME** (seuil du desert algébrique ; lignes O2/O4 reecrites,
+audit amendé) ; sinon -> **DESERT-ECHELLES-INTRUVEES-FOURNITURE-CLOT**
+(fourniture fitted closee comme O1/O7). Duree attendue <= 2 min.
+Scope v485desert.
+
+## V486 — les six kappa_s : solution minimale en norme dans la classe dictionnaire (booking 2026-11-21, ordre auteur « fais les »)
+
+Cible : 70 nombres de la couche de liaison a force par classe
+(O4, papier l.1065 ; V96 consigne « the six kappa_s are new automaton
+input » — ferme cote algebre, jamais cote dictionnaire). Les 10
+lignes reservees du json V96 (n = 3..12, theta = 1.73078, z0 a 4
+decimales, kappas a 4 decimales) sont rejouees avec la machinerie
+V96 : CL10_ANGLE = 0.2 epingle AVANT import cl10 (ancres V65 sur la
+branche 1/5) ; direction, class_thresholds, meeting recopies
+verbatim ; theta* = la racine selective physique du json V65.
+Linearite exacte en kappa (consignee V96 l.124-127) : par ligne,
+A (3x6) avec A[:,j] = meeting(e_j) - meeting(0), b = -meeting(0),
+calcules sur le z0 epingle de la ligne. Garde par ligne :
+max|A*kapasepingle - b| <= 5e-04 (decimales epinglees — arrondi a 4
+decimales ; residuals pleine precision V96 <= 1,6e-14, adaptation
+consignee). kappa* = solution minimale en norme pinv(A)*b en mp dps
+30 (A de rang 3 par lignes pleines ; residual systeme <= 1e-30).
+70 cibles : 60 composantes (10 lignes x 6) + 10 normes ||kappa*||.
+
+Structure consignee avant run (mesuree au booking) : une classe de
+fragments a tous ses seuils au-dessus de M_X a kappa = 0 — sa colonne
+dans A est exactement nulle et kappa*_s = 0 exact (norme minimale)
+pour les 10 lignes ; garde max mesuree 2,7e-04 <= 5e-04 sur les 10
+lignes. Le zero appartient trivialement a la classe (0 = 0/q) : les
+contacts triviaux sur 0 (6) sont CONSIGNES au json mais ne declenchent
+PAS le verdict — le nommage doit porter sur une valeur NON nulle
+(composantes visibles et normes), sinon le statut tomberait sur un
+nombre vide de sens. KAPPAS-NOMME booke pour un contact <= 1e-12 sur
+une cible non nulle uniquement.
+
+Classe : classe V473 recopiee a l'identique (porte 1e-12). Smoke
+(V486_DEV_SMOKE=1) : ligne n = 3 seulement -> 7 cibles (6 composantes
++ 1 norme), memes bornes. Prescan cupy batché (70 cibles diffusees),
+recheck exact mp.
+
+E_false = 11 : 10 gardes (les 10 lignes epinglees referment leur
+reunion a <= 5e-04 sur les decimales) + 1 reproduction V96
+(n_solutions 10/10, statut « O4 CLOSES CONSTRUCTIVELY... »,
+theta* = 1.73078 a 5 decimales, residuals enregistres <= 2e-14).
+Echec : dump T0-GARDE-ECHEC + exit 1. T0-gpu comme V473.
+
+Verdict (litteraux bookees) : contact (cible non nulle) <= 1e-12 ->
+**KAPPAS-NOMME** ; sinon -> **KAPPAS-INTRUVEES-FOURNITURE-CLOT**
+(provenance des six kappa_s verrouillee contre la fourniture
+certifiée). Duree attendue <= 12 min GPU 0 (le PSLQ sur 70 cibles x
+211 entrees domine). Scope v486kappas.

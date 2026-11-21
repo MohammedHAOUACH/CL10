@@ -5630,5 +5630,87 @@ carte des six formes tient — etendue au groupe entier, au flux non
 abelien et au fond lui-meme, AUCUNE des trois ne deplie les 5
 branches cyclotomiques en une seule.
 
-Le corpus est a 392 experiences (376 publication), 386 PASS
+**V484, soixante-neuvieme compagnon (booking 2026-11-21, ordre
+« fais les »)** — R-ATM-INTRUVE-FOURNITURE-CLOT : la classe
+dictionnaire certifiee (celle de V473, porte 1e-12, deja jugee pour
+O1/O7/Newton) juge pour la premiere fois les trois nombres sans
+dimension de la branche atmospherique de l'O2 epingles a l'artefact
+V303 : r_atm = S17/M_ATM - 1 = 1,9191154 (la valeur que l'echelle
+atmospherique selectionne), window_r_min = 1,2780013, rho =
+m3_onset/M_ATM = 0,9730385. AUCUN nommage : 649 600 formes a 2 termes
+en 16pi,1/pi (degres <= 6, hauteurs <= 20) + 200 020 000 rationnels
+max(|p|,q) <= 5000 (prescan cupy GPU 0, recheck exact mp dps 60) +
+PSLQ degre <= 4 sur 210 monomes (coeffs <= 20, rejet des relations
+internes type pi*1/pi = 1) ; meilleur ecart global 6,137e-09
+(3212/3301 sur rho ; r_atm 7,499e-07 par 4769/2485) vs porte 1e-12 :
+la provenance « fitted » de r est verrouillee contre la fourniture
+certifiee, comme O1/O7. E_false 4/4 vertes : S17/M_ATM/window/
+rel_residual rejoues vs V303 (ecarts 0 a 1,1e-16, r_atm dans la
+fenetre) + sanite de classe — la cible ln 45 de V473 rejouee par le
+MEME scan retrouve la forme minimale epinglee 4686/1231 et son ecart
+exact a 0.00e+00 (outil de non-derive du prescan GPU, consigne).
+Piece : results/v484_r_atm_dictionnaire.json (+ _smoke ; officiel
+13,5 s, GPU 0, scope v484ratm).
+
+**V485, soixante-dixieme compagnon (booking 2026-11-21, ordre
+« fais les »)** — DESERT-ECHELLES-INTRUVEES-FOURNITURE-CLOT : les six
+e-folds sans dimension autour des deux seuils fitted du desert (O4,
+papier l.1040) sont juges par la classe V473, les deux reunions
+RE-SOLUES in-script (Cramer mp dps 30, constantes epinglees
+M_Z/A_Z/B_SM/M_P, INV_A10 = 25) aux cotes alpha_X = 1/25 et pi/64 :
+{6,5327, 21,0815, 9,7759} et {4,5941, 28,1899, -1,3713}. AUCUN
+nommage : 649 600 formes polynomiales + 300 030 000 rationnels +
+6 PSLQ ; meilleur ecart 2,082e-07 (-4085/2979 sur z_12 du cote
+racine) vs porte 1e-12 — les deux seuils du desert gardent leur
+provenance fitted. Adaptation consignee : le booking citait
+{5,6065, 14,3399, -1,3646} entre parentheses pour le cote pi64 ; la
+rejouee sur les artefacts epingles montre que ces nombres ne sortent
+pas de la formule bookee (ni des artefacts V237/V412, ni d'aucune
+reunion en alpha_X balaye) — la formule aux valeurs re-solues fait
+foi, l'artefact est juge. E_false 5/5 vertes : reunions 1/25 et
+pi/64 rejouees vs V412 a 5,6e-17 et 2,8e-17 relatif ; tau
+(1,7853758e36 / 2,7648796e39 / marge Super-K 115203,3) a 3,5e-17 ;
+matching V237 (dz10 = -5.136700563421241, dz12 = 13.097478575754943)
+a 3,7e-14 ; identite d'horloge (pi/64)/pin(0.04005) =
+1.2256525646027595 a 6,6e-17. Piece :
+results/v485_desert_echelle_dictionnaire.json (+ _smoke ; officiel
+20,0 s, GPU 0, scope v485desert).
+
+**V486, soixante-onzieme compagnon (booking 2026-11-21, ordre
+« fais les »)** — KAPPAS-INTRUVEES-FOURNITURE-CLOT : les six kappa_s
+de la couche de liaison par classe (V96 — fermes cote algebre,
+jamais cote dictionnaire) sont juges par la classe V473 sur 70
+cibles : les 10 lignes reservees rejouees avec la machinerie V96
+(CL10_ANGLE = 0.2 epingle AVANT cl10 — ancres V65 branche 1/5 ;
+theta* = 1.7307836 de V65), linearite EXACTE en kappa (A 3x6 par
+differences de reunion, b = -meeting(0) sur le z0 epingle),
+kappa* = solution minimale en norme (pinv mp dps 30, residual
+systeme <= 1,2e-30) -> 60 composantes + 10 normes. DONNEE
+STRUCTURELLE consignee au booking : la classe de fragments invisible
+(seuils au-dessus de M_X a kappa = 0) rend sa colonne exactement
+nulle et kappa*_s = 0 exact sur les 10 lignes ; 0 appartient
+trivialement a la classe (0 = 0/q) — les 10 contacts triviaux sur 0
+sont CONSIGNES hors verdict (porte bookee avant run : sinon le
+statut tomberait sur un nombre vide de sens). Verdict sur les 60
+cibles non nulles : AUCUN nommage — 45 472 000 differences
+polynomiales + 3 500 350 000 p/q batches + 70 PSLQ ; meilleur ecart
+non trivial 1,641e-10 (-4021/2587 sur kappa*_5 de la ligne n = 7 —
+le plancher des fractions continues pour q <= 5000, pas une regle a
+1e-12). Borne RECTIFIEE par l'artefact (precedent V483) : le booking
+disait residuals pleine precision V96 <= 2e-14 ; l'artefact porte
+max 4.974e-14 (ligne n = 10) — l'artefact fait foi, consigne. E_false
+11/11 vertes : les 10 lignes epinglees referment leur reunion a
+<= 5e-04 (garde max mesuree 2.687e-04 sur les decimales a 4
+chiffres) + reproduction V96 (10/10 lignes, theta* = 1.73078 a 5
+decimales, residuals <= 5e-14). Piece :
+results/v486_kappas_s_dictionnaire.json (+ _smoke ; officiel
+251,1 s, GPU 0 — PSLQ 70 x 211 entrees dominant, scope v486kappas).
+
+Les trois dernieres questions de fourniture de l'audit sont donc
+JUGEEs : r atmospherique, les echelles des deux seuils du desert et
+les six kappa_s ne sont NOMMEs par aucune forme de la classe
+dictionnaire certifiee — la fourniture depuis le root est closee sur
+toute la classe fitted restante, gel intact, zero coefficient ajoute.
+
+Le corpus est a 395 experiences (379 publication), 389 PASS
 + 6 rouges.
