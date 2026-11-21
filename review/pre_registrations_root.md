@@ -11986,3 +11986,200 @@ closing the meeting must carry couplings incommensurable with the clock
 intersections empty, V487): a built extension would PREDICT the node
 count) ; rebuild publication.pdf. Duree attendue <= 20 min GPU 0.
 Scope v489ext.
+
+## V490 — l'echappee de parite comme habitat de l'electron : cote
+charge, sous-luminalite, doublures (booking 2026-11-21, ordre auteur
+« trouve une solution a l'absence de lieu nomme de l'electron »)
+
+**Cible** : O10/O9 — le papier consigne « l'electron n'a aucun lieu
+nomme dans le spectre » et la consequence (Section 6.1) : les bornes
+d'anisotropie SME (plafond secteur electron 8,0e-15) ne contraignent
+rien tant qu'aucun candidat n'est nomme. Le SEUL habitat du registre
+sous ce plafond est le cone d'echappee de parite de V191 : multiplicite
+4 A1g+T1u a Gamma sur le module de liaison (8 sous-sites), construit
+sur A = -24 O14 + 8 O50 (orbites 14/50 des 56 orbites de saut
+O_h-invariantes), niveau commun -192 (T2g/A2u a +192),
+anisotropie de cone 1,0e-15 (mesuree par 215 directions), rho_comm =
+1/sqrt(2), |T| = 96, P(q) = exp(-ig A(q)) exactement equivariante
+(1,2e-14). Trois portes JAMAIS mesurees pour qu'il porte l'electron :
+(1) **sous-luminalite** — la pente publiee est v = 96 g : a pi/4 et
+1/5, v = 75,4 et 19,2, soit 113x et 29x le front publie 0,67 ; la
+fenetre sous-luminale est g <= 0,67/96 = 6,979e-03 ; (2) **charge** —
+l'etat interne a phase zero de l'etage 45-plans (U_16^6 / U_32^6,
+V460) porte-t-il Q = T3L + Y tranchant (operateurs certifies V211 :
+Y = T3R + (B-L)/2, motif B-L {+1/3^6, -1^2, -1/3^6, +1^2}, rapport
+5/3) ; (3) **doublures** — recensement pleine zone du pas compose
+kron(P(q), U32) (la parite iw = i g1..g10 commute, decomposition
+n+/n- recopiee V459/V460).
+
+**Machinerie** : V191 recopie VERBATIM (G48/PERM/W48/CHAR/projecteurs,
+enumeration des 56 orbites, resolution d'echappee -> paire (13,49)
+poids (-24,+8), Aq, P_sym, protocole tangent) + FactorizedCore
+(C.U^6, ns = 6) + blocs V460 (internal_u32 = produit 45-plans signature
+^6, chiral seuil scelle 1e-09, raffinement dore, legerete q1) + bloc
+V211 (frame causale spacetime.causal_generators, su2L/su2R, u(3),
+Y/T3R/T3L, meme base que signature_generators — defaut 0,0 verifie au
+booking). 32 threads ; cupy GPU 0 pour le recensement (eigh 8x8 par
+lots, grille 96^3), CPU pour chiral/Fermi aux amas.
+
+**Horloges bookees** : {pi/4, 1/5} (fermee + mesuree — attente : datum
+HORS-FRONT) ∪ fenetre sous-luminale {1/192, 1/160, 1/144} (rationnelles
+<= FRONT_G/96 ; FRONT_G = 0,67 publie V192, consigne). Pour chaque g :
+theta interne reglee par la recette V191 (grille 1500 + Brent, cible
+-192g mod 2pi).
+
+**Mesures** : (M1) a Gamma : gap compose (garde 1e-09 scellee V459),
+multiplicite 4 x m0, contenu A1g+T1u par caracteres sur le facteur de
+liaison, rho_comm, pente (protocole V191, 215 directions), tenseur de
+Fermi V102 (100 directions fib) sur la paire sans-gap -> anisotropie.
+(M2) charges : auto-vecteurs de U(theta)^6 (16) et U32(theta)^6 (32) a
+phase -192g (mod 2pi) a 1e-09 : <T3L>, <Y>, <Q>, tranchant (ecart-type
+de Q), partage de poids (plus grande part propre), sur le module 32
+(Dirac double). (M3) recensement pleine zone : gap(q) = min_j,k
+|-g e_j(A(q)) + phi_k| ; grille 96^3 cupy ; amas (doublons 2e-03) ;
+labels Gamma/M/R/X/generique ; par amas : ng, n+, n- (chiral recopie,
+module 256) ; (M4) donnee pente vs FRONT_G par horloge.
+
+**E_false 5** : (1) ancres V191 recalculees : exactement 56 orbites ;
+paire (13,49) ; poids (-24,+8) ; niveaux (-192,-192,+192,+192) a
+1e-09 ; |T| = 96 a 1e-09 ; equivariance de P <= 5e-14 ; ligne g=0,7
+rejouee (gap <= 1e-08, A <= 1e-06, rho a 1e-06 de 1/sqrt2). (2) bloc
+charges rejoue : motif B-L exact a 1e-08 ; Tr(T3R+Y)^2/Tr T3R^2 = 5/3
+a 1e-10 ; fermetures su2L/su2R <= 1e-14 ; omega4^2 defaut <= 1e-12.
+(3) moteur V460 rejoue : unitarite U32 <= 1e-14 ; [iw, U32] <= 1e-12 ;
+[iw, kron] commute (structurel, verifie). (4) coherence recensement :
+Gamma est dans un amas pour chaque horloge dont M1 passe ; cupy vs
+numpy sur 200 q : eigs <= 5e-12. (5) T0 : device visible unique = 0
+(3090), 32 threads, CL10_ANGLE=0,2 epingle avant import cl10 (comme
+V486). Echec : dump T0-GARDE-ECHEC + exit 1.
+
+**Verdicts bookees** (litteraux) : un (g, theta) de la fenetre avec
+gap <= 1e-09 + contenu exact + anisotropie Fermi <= 1e-08 + v <=
+FRONT_G + un etat interne a phase zero de charge tranchante
+(partage >= 0,99, <Q> = -1 +/- 1e-06 ou +1) -> **ELECTRON-ECHAPPEE-
+NOMME** (dossier OUVERT : pli papier booke — clause O10 + ligne F9
+re-jugee, wordings ecrits au pli avec les nombres mesures) ; sinon
+cote sous-luminal passe mais AUCUN etat a phase zero tranchant en
+charge -> **ELECTRON-ECHAPPEE-SOUS-LUMINEUSE-SANS-CHARGE** (deuxieme
+serrure de O10 : le seul habitat sous le plafond F9 ne porte pas la
+charge electrique de son propre etage interne) ; sinon reglage
+d'echappatoire inoperant dans la fenetre (gap > 1e-09 partout) ou
+anisotropie > 1e-08 -> **ELECTRON-ECHAPPEE-HORS-LIMITE** (habitat
+exclue cinematiquement ; charge consignee comme datum). Attente
+consignee au booking : SANS-CHARGE (l'etage 45-plans a angle egal
+melange les poids — attente d'apres V211 : poids = base propre de
+Cartan, pas de U(45) a angle egal).
+
+**Smoke** (V490_DEV_SMOKE=1) : horloge 1/144 seule, grille 24^3,
+15 directions fib, MEMES seuils ; le smoke ne porte aucun verdict.
+Duree officielle attendue <= 5 min GPU 0. Scope v490echappee.
+Artefact : results/v490_habitat_electron_echappee.json (+ _smoke),
+dump modele {"status","verdict","data"}.
+
+## V491 — la factorisation en etages de la couche d'echappee : le
+travail nomme par V191 (5), juge a profondeur <= 8 (booking
+2026-11-21, MEME ordre ; suite directe de V490)
+
+**Cible** : V191 consigne : « the remaining work is a stage
+factorisation of that bond layer, not another search » ; V408 a juge
+la decomposition SUR les six etages implementes (obstruction triple :
+caracteres faux, pas de fermeture a q_c, plate a 7,2e-16). Ce qui
+n'a jamais ete juge : la famille des produits d'exponentielles
+d'ORBITES elles-memes — chaque bloch(O_j, q) est O_h-invariante par
+construction, donc chaque facteur exp(-i g c_j bloch(O_j,q)) est
+equivariant a TOUT q (garantie structurelle, verifiee <= 1e-12).
+
+**Objet booke** : pour la paire d'echappee (O13, O49) (indices 0-based
+= 14/50 du papier) et Trotter symetrique d'ordre m ∈ {1,2,3,5,8}
+(angles alpha = beta = poids de l'echappee aux variations pres),
+W_m(q) = [exp(-ig a1 O13) exp(-ig b1 O49)] ... symetrique ; portes
+par m : (i) equivariance <= 1e-12 (3 q x 48) ; (ii) gap a Gamma
+(reglage theta sur la phase propre de W_m(Γ)) <= 1e-09 ; (iii)
+contenu A1g+T1u exact par caracteres ; (iv) rho_comm ∈ [0,5 ; 1,1] ;
+(v) pente 0 < v <= FRONT_G ; (vi) anisotropie 215 directions <=
+1e-08 ; (vii) **structure de portes finies** : les termes
+monoparticules de chaque orbite commutent-ils deux a deux (defaut de
+commutateur des matrices de Bloch a 3 q) — si oui le facteur est un
+produit fini de portes deux-sites, profondeur comptee ; sinon
+l'exponentielle d'orbite n'est PAS circuit fini (datum nomme).
+
+**E_false 5** : (1) ancres V191 recalculees (comme V490 M-E1) ; (2)
+unitarite de chaque facteur et de W_m <= 1e-14 ; (3) equivariance des
+facteurs <= 1e-12 ; (4) coherence Trotter : ||W_m(Γ) - P_sym(Γ)||
+non-croissant en m (m ∈ {1,2,8}) a poids fixes, consigne + porte
+<= 1,0 (garde non-tautologique de sens) ; (5) T0 gpu/threads/angle.
+Echec : dump + exit 1.
+
+**Verdicts bookees** : un m <= 8 passe TOUTES les portes (i)-(vii)
+-> **ECHAPPEE-CIRCUIT-PROFILEE** (realisation en circuit fini du cone
+d'echappee a horloge sous-luminale : dossier retente au tribunal
+final au pli ; si V490 a dit NOMME, flip papier complet booke :
+clause O10 + F9 + Table 6) ; sinon -> **ECHAPPEE-TROTTER-SANS-GAIN**
+(defaut de commutation interne aux orbites consigne (recouvrement de
+liaisons) et/ou cône degrade a chaque m <= 8 : la factorisation est
+obstruee a profondeur <= 8 — le statut « hors classe » de la couche
+d'echappee est DECIDE, consigne au ledger ; papier : une clause de
+cLOTURE au pli B de V490).
+
+**Smoke** : m ∈ {1}, grille de 200 q, MEMES portes. Duree attendue
+<= 3 min GPU 0. Scope v491trotter. Artefact :
+results/v491_echappee_factorisation_circuits.json (+ _smoke).
+
+## V492 — sauvetage de la charge par les dix involutions d'echange du
+racine + tableau d'audit final de l'habitat (booking 2026-11-21, MEME
+ordre ; suite de V490 ; outil consigne V201)
+
+**Cible** : si V490 rend SANS-CHARGE, la derniere porte interne du
+racine est l'etage d'echange : V201 a montre que S_c = h_c w
+(10 involutions hermitiennes exactes, {S_c, w} = 0, S_c^2 = I) rend
+non-abéliens les points sans-gap (rho 0,50-0,80) mais ne les disperse
+pas — sur le PAS IMPLANTE. Sur la couche d'echappee, la question
+decidable : l'etage interne (U32(theta)^6 · S_c) place-t-il un etat de
+charge electrique tranchante (partage >= 0,99) a la phase -192g pour
+une horloge de la fenetre ? (S_c permute 16 et 16bar : les poids de
+charge -1 existent dans le module ; la question est leur phase.)
+
+**Mesures** : pour g ∈ {1/192, 1/160, 1/144} et theta rejoue du json
+V490 (ancrage : re-calcul du gap V490 a 1e-12 — sinon MACHINERY-
+BROKEN) : spectre + vecteurs de (U32^6 S_c) ; etats a phase -192g
+(mod 2pi) ; <T3L>, <Y>, <Q>, ecart-type, partage de poids ; datum :
+(iw S_c) commute-t-il encore (dev de chiral) ; datum : (S_c U^6)^k =
++-I ? ordre consigne <= 64. Table d'audit consolidee ( Lus des jsons
+V191/V408/V490/V491/V492) : portes [cône exact / aniso <= 8e-15 /
+sous-luminal / charge trancheante / circuit fini / cloture de
+l'operateur] x habitat echappee, avec litteraux.
+
+**E_false 5** : (1) ancres V201 rejouees : S_c^2 = I exact (0,0),
+S_c = S_c^dagger exact, {S_c, w} = 0 exact, compte 10 ; (2)
+ancrage json V490 : gap re-calcule <= 1e-12 aux (g, theta) bookees ;
+(3) bloc charges V211 rejoue (motif B-L + 5/3) ; (4) unitarite
+(U32^6 S_c) <= 1e-14 ; (5) T0 gpu/threads/angle. Echec : dump +
+exit 1.
+
+**Verdicts bookees** : un (c, g) avec etat a phase zero tranchant
+<Q> = -1 +/- 1e-06 (ou +1) partage >= 0,99 -> **ECHAPPEE-ECHANGE-
+CHARGE** (la charge est sauvee par l'involution du racine : dossier
+NOMME au sens de V490 + tribunal final au pli) ; sinon ->
+**ECHAPPEE-ECHANGE-SANS-GAIN** (les 30 configurations : aucune charge
+trancheante ; la serrure SANS-CHARGE de V490 est confirmee sur les
+involutions du racine ; tableau d'audit consigne).
+
+**Smoke** : c ∈ {0}, horloge 1/144 seule. Duree attendue <= 2 min.
+Scope v492echange. Artefact : results/v492_echappee_echange_charges.json
+(+ _smoke).
+
+**Pli papier booke d'avance (selon litteraux)** : branche CLOTURE
+(V490 SANS-CHARGE ou HORS-LIMITE + V491 SANS-GAIN + V492 SANS-GAIN,
+attendu) : phrase appendue a la cellule « the gap » de la ligne O10
+(Table 7) — motoring exact ecrit au pli d'apres les nombres mesures,
+structure reservee : « the only registry habitat under the F9 ceiling
+— the parity-escape cone (anisotropy 1,0e-15) — fails on charge (no
+zero-phase internal state of the 45-plane step, nor of its ten root
+swap variants, carries a sharp electric charge at any subluminal
+clock), on speed (v = 96g exceeds the 0,67 front beyond g = 6,98e-03)
+and on circuit depth (orbit-exponential factorisation obstructed to
+depth <= 8) » ; lignes F9/O9 inchangees ; rebuild pdf. Branche
+NOMME/PROFILEE (contre-attente) : clause O10 + F9 re-jugee + clause
+d'extension (circuit fini porte par la couche d'echappee a horloge
+sous-luminale nommee) + Table 6 selon le cas ; wordings exacts ecrits
+au pli.

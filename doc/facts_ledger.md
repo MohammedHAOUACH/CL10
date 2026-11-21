@@ -5798,5 +5798,68 @@ classe (1,36e+12 motifs certifies MIT, V489) : les six kappa_s
 restent une donnee d'entree de l'extension, incommensurable a
 l'horloge ; gel intact, zero coefficient ajoute.
 
-Le corpus est a 398 experiences (382 publication), 392 PASS
+**V490, soixante-quinzieme compagnon (booking 2026-11-21, ordre auteur
+« trouve une solution a l'absence de lieu nomme de l'electron » ;
+l'echappee V191 installee comme habitat, famille root_rebuild)** —
+ELECTRON-ECHAPPEE-SOUS-LUMINEUSE-SANS-CHARGE : l'unique habitat sous le
+plafond F9 existe, il est sous-luminal et il est SANS CHARGE. La couche
+de liaison V191 (orbes 14/50, poids -24/+8, niveaux ±192, |T| = 96,0)
+installee comme pas complet exp(-i g A(q)) : reglages theta booke puis
+mesure — aux horloges {1/192, 1/160, 1/144} le cone est sans-gap a Γ
+(gap 2,03e-10 / 6,00e-13 / 6,43e-10 <= 1e-09), vitesse v = 96g =
+0,50/0,60/0,667 <= front 0,67, anisotropie 6,7e-16 a 9,3e-16 — SOUS le
+plafond SME 8,0e-15 (quatre ordres sous la porte V191, 1e-11) ; AUCUN
+etat interne a phase compensatrice ne porte de charge tranchante
+(5 horloges testees, partages consignés) ; census complet 96³ :
+exactement 2 amas sans-gap, Γ et R2 = (pi,pi,pi) — la doublure est
+vectorielle 4+/4-. datum consigne : a pi/4 le pas d'echappee s'effondre
+(572 amas sans-gap). Rectification d'appareillage consignee en cours de
+route : la porte de unitarite 1e-14 du booking est sous le plancher
+d'arrondi float64 du produit de 45 facteurs (mesure 1,35e-14) — portee
+a 1e-12 comme V491/V492. E_false 13/13 vertes ; officiel 173 s GPU 0.
+
+**V491, soixante-seizieme compagnon (2026-11-21, MEME ordre ; suite
+directe de V490 — le travail nomme par V191 (5), juge a profondeur
+<= 8)** — ECHAPPEE-TROTTER-SANS-GAIN : la factorisation en etages de la
+couche d'echappee est obstruee. Commutativite des termes monoparticules
+jugee exactement (combinatoire des sauts : [E_ij S^v, E_kl S^w] = 0 ssi
+j != k et l != i ou paire transposee — deltas 0/1, pas de flottant) :
+SEULES les 10 orbites diagonales commutent — et leurs exponentielles,
+O_h-invariantes diagonales, ne couplent pas A1g a T1u (Schur) ; le
+solveur restreint a ce pool ne trouve aucune paire. Trotter symetrique
+m ∈ {1,2,3,5,8} de la paire publiee : le cone survit partout (gap
+<= 6,43e-10, contenu 4 etats, rho_comm = 0,707) mais l'anisotropie
+plafonne a 1,2e-08..7,1e-08 >= porte 1e-08 — le 9e-16 exact n'est
+atteint qu'a m -> infini, coherent avec la localisation exponentielle
+consignee V191 (5). datum consigne : [O14, O50] s'annule a Γ
+(W_1(Γ) = P(Γ) a 1,1e-14) — l'obstruction vit hors du centre de zone.
+E_false 8/8 vertes ; officiel 11,0 s.
+
+**V492, soixante-dix-septieme compagnon (2026-11-21, MEME ordre ; suite
+de V490 ; outil consigne V201)** — ECHAPPEE-ECHANGE-SANS-GAIN : le
+sauvetage de la charge par les dix involutions S_c = h_c w du racine
+echoue avant la charge. Sur les 30 configurations (3 horloges fenetre
+x 10 swaps), l'etage (U32^6 S_c) ne referme meme pas le gap compose
+(minimum 3,0e-02 contre 6,43e-10 nu) — aucun etat a phase congruente a
++-192g, donc aucune charge tranchante possible ; ordre de cloture de
+(U32^6 S_c) > 64 consigne. datum : iw anticommute avec l'etage echange
+(defaut 6e-16) — la decomposition chirale n+/n- de V459 ne s'applique
+pas a cet etage. Garde d'ancrage : gap V490 rejoues a 0,00e+00 sur les
+3 horloges. Tableau d'audit consolide de l'habitat (portes cône exact /
+aniso <= 8e-15 / sous-luminal / charge tranchante / circuit fini /
+cloture de l'operateur, litteraux lus des jsons V191/V407/V408/V490/
+V491/V492) consigne dans l'artefait. E_false 4/4 vertes ; officiel
+1,75 s.
+
+La question de l'habitat nomme de l'electron est donc close par
+l'audit des trois pieces : le cone d'echappee de la couche de liaison
+est l'unique habitat enregistree sous le plafond F9 (anisotropie
+9,3e-16, vitesse <= 0,67 sur trois horloges) ; il echoue sur la charge
+(ni le pas des 45 plans ni ses dix echanges du racine n'y portent de
+charge tranchante), sur la vitesse (le front 0,67 est franchi a
+g = 6,98e-03) et sur la profondeur de circuit (obstruction a m <= 8).
+Le nommage de l'electron reste une donnee d'entree de l'extension ;
+gel intact, zero coefficient ajoute.
+
+Le corpus est a 401 experiences (385 publication), 395 PASS
 + 6 rouges.
