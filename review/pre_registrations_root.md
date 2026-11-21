@@ -11322,3 +11322,126 @@ E_false : re-certification P/R/C + cloture baseline + lecture baseline
 + cone baseline + miss baseline rejoue = 5.
 Duree attendue <= 12 min (lectures ladder 256-dim sur candidats) ;
 scope v478gravite.
+
+## V479 - gravite : la metrologie du rung-208 (booking 2026-11-21)
+
+Suite de l'ordre « trouve la solution », route nommee par le datum V478
+(design owner : l'agent, ordre auteur « fait tous ce qu il faut ») : la
+porte 1e-03 est dominee par la derive float64 du ladder (trois
+instances consignees : coef 2,3828879 / 2,0426514 / 2,0923727 ; deficit
+0,962292942118582 / 0,964610043). L'obstruction n'est plus le porteur
+mais la METROLOGIE. Question fermee : quelle est la valeur CERTIFIEE
+du deficit du ladder cubond a l'horloge ferme e pi/4 au rung n* = 208
+(la regle de selection du rung est exacte — annulation entiere des
+boucles impaires, V209/papier O8), et ce deficit certifie tombe-t-il
+DANS ou HORS la porte du coefficient hierarchique
+d_porte = (COEF/3)^(1/10) = 0,9638787569864106 ?
+
+Chaine : G = G_gamma(pi/4), MG = (L_of(pi/4) @ G) @ G (definitions V384
+rejouees a l'identique ; L_of = somme des 3 projecteurs KLAM ponderee
+par exp(i g EV/2), EV entiers certifies V206). Instance A (reproduction
+honnete) : la chaine SEQUENTIELLE de V384 telle quelle (600 rung-reads,
+complex128) — doit retomber dans la bande des feuilles consignees.
+Instance B (metrologie) : B_208 = MG^208 et G^208 par PUISSANCES
+BINAIRES (8 matmul chacun — le conditionnement explose en sequentiel
+208 produits, pas en 8 ; 208 = 128+64+16), dans TROIS arithmetiques :
+(i) complex128, ordre (MG128 MG64) MG16 ; (ii) complex128, ordre
+MG16 (MG128 MG64) (associativite differente = instance de rounding
+independante) ; (iii) complex256 (x86 80-bit, 64 bits de mantisse),
+angles et cos/sin calculs en longdouble (cos = sqrt(2)/2 exact
+longdouble). norm_x rejouee a l'identique (Cartan content V384,
+CSTACK V206) avec somme de Kahan en (i)/(ii) et somme longdouble en
+(iii). Barre certifiee epsilon = max des ecart pairwise entre (i)
+(ii) (iii) ; GARD de validite : epsilon <= 1e-04 et ecart
+sequentiel-vs-certifie <= la deriveconsignee 4e-03 (l'instabilite doit
+etre REPRODUITE, pas inventee).
+
+Ancres rejouees des artefacts : deficit feuille fold 0,962292942118582
+et n* = 208 (json V384/V393) ; deficit de la branche fermee
+0,9898678167368703 (json V394, six-stage pi/4 — autre moteur, ancre de
+l'arbitrage) ; identite (COEF/3)^(1/10) = 0,9638787569864106 <= 1e-12
+(COEF = 2,0765641 config) ; LOOP = 1/(16 pi) config.
+
+Regle (litteraux bookees) : d_cert dans 1e-03 de d_porte ->
+RUNG208-DANSLAPORTE (contact au cadran ferme — V478 rouverte, le
+missing shift n'est plus requis au local) ; sinon si
+|d_cert - d_porte| < |d_cert - d_branche| -> RUNG208-COTE-HIERARCHIE-
+HORS-PORTE (le cubond a pi/4 lit du cote de la hierarchie, hors porte
+a 1e-04 pres — l'arbitrage F2 est METRE : la prediction de branche
+fermee 0,98987 n'est pas reproduite sur le moteur liaison) ; sinon
+RUNG208-COTE-BRANCHE-FERMEE ; si epsilon > 1e-04 ->
+RUNG208-METROLOGIE-INDECISE (honnete : la metrologie certifiee
+exigerait alors l'arithmetique exacte Z[zeta16], consigne nommee).
+E_false : reproduction feuille sequentielle (bande consignee) +
+identite porte + deficits des deux artefacts rejoues + accord
+complex128/complex256 dans la derive consigneec + ecart
+sequentiel-vs-puissances <= derive = 5.
+Duree attendue <= 4 min (une chaine sequentielle 600 rungs ~1,5 s +
+16 matmul 256) ; scope v479gravite.
+
+### ANNEXE AU BOOKING (2026-11-21, AVANT run officiel — smoke/debug seuls precedents)
+
+Le smoke a revele un fait structurel que le booking sous-estimait : sur
+le moteur CUBOND, les DEUX termes du rapport Fn sont au plancher de
+l'arithmetique au rung 208 — norm_x(G^208) = 2,45e-14 en float64 mais
+1,03e-38 en complex256 (80 bits) : separation 2,4e+24 >> rapport des
+epsilons (1e+03) — le contenu cartan de G^208 est un ZERO (a 38 chiffres
+sous l'echelle du contenu de G^207 = 0,7071068 = sqrt(2)/2, contenu des
+raggts impairs MACROSCOPIQUE, selection de parite des raggts pairs).
+Idem numerateur : contenu(MG^n) a l'etage 1..128 = plancher 1e-17 en
+80 bits. Les trois valeurs consignees (0.962292942118582 /
+0.964610043 / puissance-float64 0.858246029745) sont des RAPPORTS DE
+PLANCHER, pas des lectures. Les regles bookees ne changent pas
+(epsilon pairwise > 1e-04 -> RUNG208-METROLOGIE-INDECISE) mais
+l'experience consigne maintenant la STRUCTURE :
+
+D2 : nb, ng par instance (float64 vs complex256, separation des
+    planchers) ; carte du contenu cartan float64 pour n in 190..216
+    + n in {16,64,128,200,206,207,208} ; contenu 80 bits aux memes n.
+D3 : TEMOIN EXACT en Z[zeta16] (entiers int64, x^8=-1, sqrt2 = x^2-x^6,
+    i = x^4) : Gtilde = 2sqrt2*G a entries ENTIERS exacts (reconstruction
+    exacte depuis MONO, pas de cast flottant) ; Mtilde = 2025*L_of a
+    entries entieres exactes ; temoins : contenu(Mtilde Gtilde Gtilde)^2
+    = 0 EXACT (verifie au smoke). [CORRECTION PRE-RUN, smoke] :
+    contenu(Gtilde^2) et contenu(Gtilde^4) sont NON NULS exacts (unites
+    algebriques tres faibles) — le test zero sur la chaine G devient
+    DONNEE QUANTITATIVE : norm_x exact evalue (somme des |valeurs|
+    algebriques /256, de-scale (2sqrt2)^rung) confronte a la mesure
+    float64 et 80 bits aux memes rungs 2 et 4 ; zero test sur les 320
+    composantes cartan ENTIERS ; le denominateur accumule ~14 bits/rung,
+    rung 208 exact = hors portee int64, consigne nommee : chaine bigint.
+D4 : structure spectrale enregistree : spec(G) = racines d'unite
+    (|lambda| = 1 a 1e-12, arg/pi in {+-1/4,+-1/2}) ; spec(MG) module
+    unique 0,978030270430 (enregistre brut + arg/pi).
+D5 : instance GPU (cupy, GPU 0, float64, zgemm independant du CPU) :
+    chaine sequentielle complete + puissance 208 — une instance de
+    plus prouvant que le flottement survit au changement de
+    materiel (le plancher n'est pas un bug du CPU).
+
+E_false revise (6) : (i) seq hote dans la bande consignee ; (ii) identite
+de la porte ; (iii) deficits des deux artefacts rejoues ; (iv) powA=powB=
+powD a <= 1e-09 (reproductibilite float64 des puissances — stabilite
+metrologique) ; (v) separation des planchers au rung 208 :
+ng_float64 / ng_complex256 >= 1e+06 (l'effondrement est REPRODUIT, pas
+invente) ; (vi) fidelite de l'anneau exact : max|Gtilde/(2sqrt2) - G64|
+<= 1e-14 et max|Mtilde/2025 - L_of| <= 1e-14 (le temoin exact calcule
+bien le meme operateur). Threads : OMP/OPENBLAS = 32.
+
+### ANNEXE bis (pre-run, bugs d'outil corriges dans le smoke)
+
+Le 1,03e-38 de norm_x(G^208) en complex256 observe au debug etait un
+ARTEFACT d'un bug de precedence de l'outil (n >> shift & 1 dans la
+selection des bits de puissance — corrige avant run officiel). Avec les
+puissances correctes et des ENTREES 80 bits exactes (cos=sin=sqrt2/2
+longdouble, phases zeta16^EV par puissances), la separation des
+planchers ng64/ng256 est ENREGISTREE comme diagnostic (valeur attendue
+~1, soit : la valeur ~1e-14 au rung 208 est STABLE entre float64 et
+80 bits — ce n'est pas un plancher d'arrondi float64). La question
+devient : zero EXACT ou petite valeur exacte au rung 208 — tranchee
+par la chaine exacte Z[zeta16] sur les raggts accessibles (G^1, G^2,
+G^4 ; MG^1, MG^2) croisee avec la mesure : deja etabli au smoke
+(re-run apres correction de l'anneau) — contenu(MG) = 0 EXACT au rung
+1 (l'echelle 16200) et contenu((MG)^2) = 0 EXACT au rung 2. E_false
+(v) devient donc un diagnostic enregistre (les 5 autres restent des
+gates). L'experience ne peut pas echouer sur une prediction nee d'un
+bug d'outil corrige.

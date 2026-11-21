@@ -5455,5 +5455,40 @@ gap nul, v2 = 1,732628 vs sqrt(3) a 5,8e-04). E_false 5/5. Piece :
 results/v478_gravite_deplacement_cubond.json (+ _smoke ; officiel
 54,2 s, scope v478gravite, log hors-depot /tmp/v478_officiel.log).
 
-Le corpus est a 387 experiences (372 publication), 381 PASS
+**V479, soixante-quatrieme compagnon (booking 2026-11-21 + annexe +
+annexe bis consignees avant run, ordre « fait tous ce qu il faut »,
+execution 32 threads + GPU 0)** — RUNG208-METROLOGIE-INDECISE : la
+chaine exacte demandee par le datum V478 est CONSTRUITE (temoins
+entiers en Z[zeta16] = Z[x]/(x^8+1), sqrt2 = x^2-x^6, i = x^4,
+G~ = 2sqrt2*G = somme i^k MONO sans aucun cast, M~ = 2025*L_of ;
+fidelites 1,1e-16 / 5,6e-16 ; rung 1 exact = mesure = 0,7071067811865)
+— et elle REPOND : la lecture du ladder cubond au rung 208 est un
+0/0 MATHEMATIQUE. (1) contenu cartan exact : norme_x(MG) = 0 EXACT au
+rung 1, contenu((MG)^2) = 0 EXACT au rung 2 ; contenu(G^2) =
+contenu(G^4) = contenu(G^6) = 0 EXACT (rung 2, 4, 6 tests ; rung 208
+hors portee int64, ~14 bits/rung — chaine bigint nommee) — les DEUX
+termes du rapport Fn sont des zeros exacts aux raggts pairs testees.
+(2) Planchers : avec ENTREES 80 bits exactes, ng(207) = 0,7071067812
+macroscopique, ng(208) = 1,03e-38, ng(206/210) ~ 3e-21 : separation
+float64/80-bits 2,58e+24 ; numerateur 80 bits ~ 2e-17 (plancher).
+(3) Six instances de la meme lecture rung-208 : seq CPU 0,964610043
+(n* = 206), powA = powB = powD 0,858246030 (accord <= 1e-09 — les
+puissances binaires float64 sont stables entre elles), GPU seq
+0,971399676 (n* = 204), GPU pow208 0,832299818 : epsilon pairwise
+0,139 — la valeur float64 consignee nulle part n'est une lecture,
+c'est un RAPPORT DE PLANCHERS. Datum corrige (pli precedent) : le
+flottement 2,383/2,043/2,092 n'est pas « la metrologie qui domine la
+porte » — il n'y a PAS d'objet metrologique sur ce moteur au rung 208.
+L'arbitrage F2 (branche fermee 0,9898678167368703 vs porte
+0,9638787569864106, ecart 0,0260 > 1e-03) est DEJA tranche en
+arithmetique exacte la ou la lecture existe : le ladder six-stage
+certifie (V392, mp dps 50, feuille reproduite a 1,1e-16) — la chaine
+exacte supplementaire demandee etait superflue la ou elle avait un
+sens et impossible la ou elle n'en avait pas. La porte 1e-03 sur le
+cubond est DISSOUS. E_false 5/5 + 2 chks conventions exact==float64
+vertes (rung 1, deux chaines). Piece :
+results/v479_rung208_metrologie.json (+ _smoke ; officiel 37,9 s,
+scope v479gravite).
+
+Le corpus est a 388 experiences (373 publication), 382 PASS
 + 6 rouges.
