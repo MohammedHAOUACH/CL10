@@ -1,0 +1,458 @@
+{
+ "status": "ECHAPPEE-ECHANGE-SANS-GAIN",
+ "verdict": "ECHAPPEE-ECHANGE-SANS-GAIN",
+ "data": {
+  "garde_gpu": {
+   "backend": "cpu"
+  },
+  "ancrage_v490": [
+   {
+    "g": 0.005208333333333333,
+    "gap_recalc": 2.033779811227987e-10,
+    "gap_json": 2.033779811227987e-10,
+    "delta": 0.0
+   },
+   {
+    "g": 0.00625,
+    "gap_recalc": 5.999645225074346e-13,
+    "gap_json": 5.999645225074346e-13,
+    "delta": 0.0
+   },
+   {
+    "g": 0.006944444444444444,
+    "gap_recalc": 6.430842525162461e-10,
+    "gap_json": 6.430842525162461e-10,
+    "delta": 0.0
+   }
+  ],
+  "swaps": [
+   {
+    "g": 0.005208333333333333,
+    "swap": 0,
+    "gap_compose": 0.1113569487814492,
+    "unite": 3.774758352474847e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 1,
+    "gap_compose": 0.046094315627977396,
+    "unite": 3.330670541359511e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 2,
+    "gap_compose": 0.04643124307361157,
+    "unite": 3.774758292125424e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 3,
+    "gap_compose": 0.1051237874344777,
+    "unite": 3.774758352474847e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 4,
+    "gap_compose": 0.0888176743921062,
+    "unite": 3.774759540975361e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 5,
+    "gap_compose": 0.0888176743921052,
+    "unite": 3.774758292125424e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 6,
+    "gap_compose": 0.10512378743447794,
+    "unite": 3.774758368617353e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 7,
+    "gap_compose": 0.046431243073610906,
+    "unite": 3.774759540975361e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 8,
+    "gap_compose": 0.04609431562797762,
+    "unite": 3.774758668914873e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.005208333333333333,
+    "swap": 9,
+    "gap_compose": 0.11135694878145032,
+    "unite": 3.774758368617353e-15,
+    "comm_iw": 0.9100187605085321,
+    "anti_iw": 6.321466590923222e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 0,
+    "gap_compose": 0.06981396791023675,
+    "unite": 3.1086244878177413e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 1,
+    "gap_compose": 0.04517802158314588,
+    "unite": 3.1308289297458e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 2,
+    "gap_compose": 0.03960032981065397,
+    "unite": 3.108624515409777e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 3,
+    "gap_compose": 0.04054413488319453,
+    "unite": 3.1086244878177413e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 4,
+    "gap_compose": 0.1380386094242978,
+    "unite": 3.108624468953037e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 5,
+    "gap_compose": 0.13803860942429846,
+    "unite": 3.086420081303436e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 6,
+    "gap_compose": 0.04054413488319519,
+    "unite": 3.108624489836803e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 7,
+    "gap_compose": 0.039600329810653534,
+    "unite": 3.108624468953037e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 8,
+    "gap_compose": 0.04517802158314477,
+    "unite": 3.108624490797658e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.00625,
+    "swap": 9,
+    "gap_compose": 0.06981396791023675,
+    "unite": 3.1086244705144604e-14,
+    "comm_iw": 1.2740734881379032,
+    "anti_iw": 7.978219391693747e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 0,
+    "gap_compose": 0.06322270771315774,
+    "unite": 9.10383131433348e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 1,
+    "gap_compose": 0.029550002416971036,
+    "unite": 9.3258743801431e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 2,
+    "gap_compose": 0.20950880419135354,
+    "unite": 9.103830475139077e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 3,
+    "gap_compose": 0.1311134078699805,
+    "unite": 9.325873481451283e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 4,
+    "gap_compose": 0.1184254006716774,
+    "unite": 9.103829244775532e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 5,
+    "gap_compose": 0.11842540067167807,
+    "unite": 9.325873415244391e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 6,
+    "gap_compose": 0.1311134078699796,
+    "unite": 9.103829517251472e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 7,
+    "gap_compose": 0.20950880419135398,
+    "unite": 9.103829244775532e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 8,
+    "gap_compose": 0.02955000241697126,
+    "unite": 9.103829517840268e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   },
+   {
+    "g": 0.006944444444444444,
+    "swap": 9,
+    "gap_compose": 0.06322270771315752,
+    "unite": 9.103829517251472e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   }
+  ],
+  "datum_anti_iw": "iw anticommute avec l'etage echange (defaut anti max 7.98e-16) : la decomposition chirale n+/n- (V459) ne s'applique pas a l'etage echange \u2014 consigne, non utilisee",
+  "audit": {
+   "cone_exact_gamma": {
+    "source": "V191+V490",
+    "pass": true,
+    "lit": "cone A1g+T1u a \u0393, anisotropie 1,0e-15 (V191 : parity no-go: linear-term multiplicity 0 for all ten irreps ) / 9.25e-16 mesuree par horloge fenetre (V490)"
+   },
+   "anisotropie_sous_plafond_F9": {
+    "source": "V490",
+    "pass": true,
+    "lit": "A_191 <= 9,3e-16 << plafond SME 8,0e-15"
+   },
+   "sous_luminal": {
+    "source": "V490",
+    "pass": true,
+    "lit": "v = 96g <= 0,67 pour g \u2208 {1/192,1/160,1/144} (fenetre) ; HORS FRONT a pi/4 (75,4) et 1/5 (19,2) ; census : 2 amas (\u0393 + R2), doublure vectorielle 4+/4-"
+   },
+   "charge_trancheante": {
+    "source": "V490+V492",
+    "pass": false,
+    "lit": "non : 0/N etats a phase congruente tranchants (partage max 0.000)"
+   },
+   "circuit_fini": {
+    "source": "V491",
+    "pass": false,
+    "lit": "recouvrement nul seulement sur les 10 orbites diagonales (Schur : couplage A1g/T1u nul) ; Trotter m<=8 : cone survit mais aniso 1.2e-08..7.1e-08 >= 1e-08 ; l'exponentielle exacte est exponentiellement localisee (V191 (5))"
+   },
+   "fermeture_operateur": {
+    "source": "V191/V492",
+    "pass": false,
+    "lit": "P(q) ouvert a q generique ; etages echanges : ordre <= 64 trouve : 0/30 paires"
+   },
+   "statuts_lus": {
+    "V191": "construction V191 (cone exact)",
+    "V407": "PARITYMIX-MAP (the parity-mixing step of V191, put to the certified ladder through the forced lift: crossings found with deficits 0.8857389832522354, 0.8856555448411438, 0.8695823671554711; nearest booked-clock deficit-to-door 0.07813977373417513, nearest grid point 0.00013666814899548907; the bond ratio |B^2n|_1/|B^n|_1 never carries the -2.6% displacement at the booked clocks; paper UNCHANGED)",
+    "V408": "PARITYMIX-DECOMP-OBSTRUCTED",
+    "V490": "ELECTRON-ECHAPPEE-SOUS-LUMINEUSE-SANS-CHARGE",
+    "V491": "ECHAPPEE-TROTTER-SANS-GAIN",
+    "V492": "ECHAPPEE-ECHANGE-SANS-GAIN"
+   },
+   "attente_ecrite": "V490 SANS-CHARGE (attendu) ; V491 SANS-GAIN (attendu) ; V492 SANS-GAIN (attendu)"
+  },
+  "smoke": false,
+  "checks": [
+   {
+    "name": "E1 : 10 involutions S_c = h_c w (S^2=I, S=S^dag, {S,w}=0, S^dag S=I) a 1e-12",
+    "pass": true,
+    "detail": "compte 10"
+   },
+   {
+    "name": "E2 : statut V490 lu + gap rejoues a 1e-12 par horloge fenetre",
+    "pass": true,
+    "detail": "[(0.005208333333333333, '0.00e+00'), (0.00625, '0.00e+00'), (0.006944444444444444, '0.00e+00')]"
+   },
+   {
+    "name": "E3 : motif B-L a 1e-08 + rapport 5/3 a 1e-10",
+    "pass": true,
+    "detail": "defaut 8.88e-16 cinq_tiers 1.666666666667"
+   },
+   {
+    "name": "E4 : unitarite (U32^6 S_c) <= 1e-12 sur les 30 paires",
+    "pass": true,
+    "detail": "max 3.13e-14"
+   }
+  ],
+  "status": "ECHAPPEE-ECHANGE-SANS-GAIN",
+  "verdict": "ECHAPPEE-ECHANGE-SANS-GAIN"
+ }
+}

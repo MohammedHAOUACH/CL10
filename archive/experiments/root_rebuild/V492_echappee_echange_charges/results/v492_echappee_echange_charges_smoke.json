@@ -1,0 +1,110 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "garde_gpu": {
+   "backend": "cpu"
+  },
+  "ancrage_v490": [
+   {
+    "g": 0.005208333333333333,
+    "gap_recalc": 2.033779811227987e-10,
+    "gap_json": 2.033779811227987e-10,
+    "delta": 0.0
+   },
+   {
+    "g": 0.00625,
+    "gap_recalc": 5.999645225074346e-13,
+    "gap_json": 5.999645225074346e-13,
+    "delta": 0.0
+   },
+   {
+    "g": 0.006944444444444444,
+    "gap_recalc": 6.430842525162461e-10,
+    "gap_json": 6.430842525162461e-10,
+    "delta": 0.0
+   }
+  ],
+  "swaps": [
+   {
+    "g": 0.006944444444444444,
+    "swap": 0,
+    "gap_compose": 0.06322270771315774,
+    "unite": 9.10383131433348e-15,
+    "comm_iw": 0.6539904190728303,
+    "anti_iw": 5.9133718367218e-16,
+    "ordre": null,
+    "ordre_signe": null,
+    "charges": [],
+    "sharp_charge": false
+   }
+  ],
+  "datum_anti_iw": "iw anticommute avec l'etage echange (defaut anti max 5.91e-16) : la decomposition chirale n+/n- (V459) ne s'applique pas a l'etage echange \u2014 consigne, non utilisee",
+  "audit": {
+   "cone_exact_gamma": {
+    "source": "V191+V490",
+    "pass": true,
+    "lit": "cone A1g+T1u a \u0393, anisotropie 1,0e-15 (V191 : parity no-go: linear-term multiplicity 0 for all ten irreps ) / 9.25e-16 mesuree par horloge fenetre (V490)"
+   },
+   "anisotropie_sous_plafond_F9": {
+    "source": "V490",
+    "pass": true,
+    "lit": "A_191 <= 9,3e-16 << plafond SME 8,0e-15"
+   },
+   "sous_luminal": {
+    "source": "V490",
+    "pass": true,
+    "lit": "v = 96g <= 0,67 pour g \u2208 {1/192,1/160,1/144} (fenetre) ; HORS FRONT a pi/4 (75,4) et 1/5 (19,2) ; census : 2 amas (\u0393 + R2), doublure vectorielle 4+/4-"
+   },
+   "charge_trancheante": {
+    "source": "V490+V492",
+    "pass": false,
+    "lit": "non : 0/N etats a phase congruente tranchants (partage max 0.000)"
+   },
+   "circuit_fini": {
+    "source": "V491",
+    "pass": false,
+    "lit": "recouvrement nul seulement sur les 10 orbites diagonales (Schur : couplage A1g/T1u nul) ; Trotter m<=8 : cone survit mais aniso 1.2e-08..7.1e-08 >= 1e-08 ; l'exponentielle exacte est exponentiellement localisee (V191 (5))"
+   },
+   "fermeture_operateur": {
+    "source": "V191/V492",
+    "pass": false,
+    "lit": "P(q) ouvert a q generique ; etages echanges : ordre <= 64 trouve : 0/1 paires"
+   },
+   "statuts_lus": {
+    "V191": "construction V191 (cone exact)",
+    "V407": "PARITYMIX-MAP (the parity-mixing step of V191, put to the certified ladder through the forced lift: crossings found with deficits 0.8857389832522354, 0.8856555448411438, 0.8695823671554711; nearest booked-clock deficit-to-door 0.07813977373417513, nearest grid point 0.00013666814899548907; the bond ratio |B^2n|_1/|B^n|_1 never carries the -2.6% displacement at the booked clocks; paper UNCHANGED)",
+    "V408": "PARITYMIX-DECOMP-OBSTRUCTED",
+    "V490": "ELECTRON-ECHAPPEE-SOUS-LUMINEUSE-SANS-CHARGE",
+    "V491": "ECHAPPEE-TROTTER-SANS-GAIN",
+    "V492": "SMOKE-SANS-VERDICT"
+   },
+   "attente_ecrite": "V490 SANS-CHARGE (attendu) ; V491 SANS-GAIN (attendu) ; V492 SANS-GAIN (attendu)"
+  },
+  "smoke": true,
+  "checks": [
+   {
+    "name": "E1 : 10 involutions S_c = h_c w (S^2=I, S=S^dag, {S,w}=0, S^dag S=I) a 1e-12",
+    "pass": true,
+    "detail": "compte 10"
+   },
+   {
+    "name": "E2 : statut V490 lu + gap rejoues a 1e-12 par horloge fenetre",
+    "pass": true,
+    "detail": "[(0.005208333333333333, '0.00e+00'), (0.00625, '0.00e+00'), (0.006944444444444444, '0.00e+00')]"
+   },
+   {
+    "name": "E3 : motif B-L a 1e-08 + rapport 5/3 a 1e-10",
+    "pass": true,
+    "detail": "defaut 8.88e-16 cinq_tiers 1.666666666667"
+   },
+   {
+    "name": "E4 : unitarite (U32^6 S_c) <= 1e-12 sur les 30 paires",
+    "pass": true,
+    "detail": "max 9.10e-15"
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT"
+ }
+}

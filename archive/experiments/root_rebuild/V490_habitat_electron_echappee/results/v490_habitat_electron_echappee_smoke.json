@@ -1,0 +1,223 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "booking_rectifie": "le booking citait la paire (13,49) (0-based anticipe) ; l'artefait fait foi : enumeration triee -> paire (14,50), conforme au papier (O14/O50)",
+  "ancre_v191": {
+   "orbits": 56,
+   "pair": [
+    14,
+    50
+   ],
+   "levels": {
+    "A1g": -191.99999999999997,
+    "T2g": 192.0,
+    "A2u": 192.00000000000017,
+    "T1u": -192.0
+   },
+   "T": 96.00000000000001,
+   "iso": 3.947459643111667e-16,
+   "equivariance": 1.2319462883628764e-14,
+   "g07": {
+    "theta": 1.9862451353874013,
+    "gap": 1.3317347224983678e-10,
+    "rho": 0.7071067811865493,
+    "v": 67.14942283462217,
+    "A": 1.2909450312957403e-14
+   }
+  },
+  "ancre_charges": {
+   "omega4_square_defect": 0.0,
+   "omega4_central_defect": 0.0,
+   "su2L_dim": 3,
+   "su2L_closure": 0.0,
+   "su2R_dim": 3,
+   "su2R_closure": 0.0,
+   "u3_dim": 9,
+   "u3_closure": 4.665440427474662e-15,
+   "bl_charge_defect": 8.881784197001252e-16,
+   "five_thirds_measured": 1.6666666666666665
+  },
+  "moteur": {
+   "unit32": 1.3544721840363523e-14,
+   "comm_iw": 6.802776226132478e-16,
+   "iw2": 0.0,
+   "tr_iw": 0.0
+  },
+  "clocks": [
+   {
+    "g": 0.006944444444444444,
+    "theta": 0.7430226382608126,
+    "gap_Gamma": 6.430842525162461e-10,
+    "rho_comm": 0.7071067811865477,
+    "v_191": 0.6666665061728698,
+    "A_191": 6.661339751406503e-16,
+    "m0_phase_zero": 1,
+    "content": {
+     "A1g": 1.0,
+     "A2u": 0.333,
+     "T1u": 1.0
+    },
+    "charges": [
+     {
+      "phi": -1.3333333339764175,
+      "Q": 0.1718141678807834,
+      "std_Q": 0.5334765036907916,
+      "top_share": 0.3465245015711973,
+      "hist_Q": {
+       "-1.0": 0.01174742454621858,
+       "-0.666667": 0.1428543534649934,
+       "-0.333333": 0.1139987880893701,
+       "-0.0": 0.2583554285583821,
+       "0.333333": 0.061107621075773846,
+       "0.666667": 0.3465245015711973,
+       "1.0": 0.0654118826940646
+      }
+     }
+    ],
+    "sharp_charge": false,
+    "fermi": {
+     "n_linear": 0,
+     "n_quadratic": 15,
+     "n_mixed": 0,
+     "n_dirs": 15,
+     "v_principal": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "anisotropy": Infinity,
+     "exponent_min": 1.929901142848016,
+     "exponent_max": 1.9477885194504092,
+     "exponent_median": 1.9363517421976897
+    },
+    "subluminal": true,
+    "v_over_front": 0.9950246360789101
+   }
+  ],
+  "census": [
+   {
+    "g": 0.006944444444444444,
+    "n_hits": 2,
+    "n_clusters": 2,
+    "clusters": [
+     {
+      "q": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "gap": 6.430842525162461e-10,
+      "grid_pts": 1,
+      "label": "Gamma",
+      "chiral": {
+       "ng": 8,
+       "n_plus": 4,
+       "n_minus": 4,
+       "dev": 9.992007221626409e-16,
+       "phases_min": 6.430843912941182e-10
+      }
+     },
+     {
+      "q": [
+       3.141592653589793,
+       3.141592653589793,
+       3.141592653589793
+      ],
+      "gap": 6.430842525162461e-10,
+      "grid_pts": 1,
+      "label": "R2",
+      "chiral": {
+       "ng": 8,
+       "n_plus": 4,
+       "n_minus": 4,
+       "dev": 8.881784197001252e-16,
+       "phases_min": 6.430842889298144e-10
+      }
+     }
+    ],
+    "cupy_numpy_spot": 3.126388037344441e-13,
+    "gamma_expected": true,
+    "gamma_found": true
+   }
+  ],
+  "front_g": 0.67,
+  "g_max_window": 0.006979166666666667,
+  "smoke": true,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1a : exactement 56 orbites O_h de deplacement |v| <= 1",
+    "pass": true,
+    "detail": "compte 56"
+   },
+   {
+    "name": "E1b : paire d'echappatoire (14,50) et poids (-24,+8)",
+    "pass": true,
+    "detail": "paire [14, 50] poids (-24.0,8.0)"
+   },
+   {
+    "name": "E1c : niveaux (-192,-192,+192,+192) a 1e-09",
+    "pass": true,
+    "detail": "[-192.0, -192.0, 192.0, 192.0]"
+   },
+   {
+    "name": "E1d : |T| = 96 a 1e-09 et isotropie TT^dagger <= 1e-14",
+    "pass": true,
+    "detail": "|T| 96.000000 iso 3.95e-16"
+   },
+   {
+    "name": "E1e : equivariance P(Wq) = W P(q) W^T <= 5e-14",
+    "pass": true,
+    "detail": "defaut 1.23e-14"
+   },
+   {
+    "name": "E1f : spec(A(\u0393)) = [-192 x4, +192 x4] a 1e-09",
+    "pass": true,
+    "detail": "[-192. -192. -192. -192.  192.  192.  192.  192.]"
+   },
+   {
+    "name": "E1g : ligne g=0,7 rejouee (gap<=1e-08, A<=1e-06, |rho-1/sqrt2|<=1e-06)",
+    "pass": true,
+    "detail": "gap 1.33e-10 A 0.000000 rho 0.707107"
+   },
+   {
+    "name": "E2a : motif B-L {+1/3^6,-1^2,-1/3^6,+1^2} a 1e-08",
+    "pass": true,
+    "detail": "defaut 8.88e-16"
+   },
+   {
+    "name": "E2b : Tr(T3R+Y)^2/Tr T3R^2 = 5/3 a 1e-10",
+    "pass": true,
+    "detail": "mesure 1.666666666667"
+   },
+   {
+    "name": "E2c : fermetures su2L/su2R <= 1e-14 et omega4^2 <= 1e-12",
+    "pass": true,
+    "detail": "{'su2L_closure': 0.0, 'su2R_closure': 0.0, 'omega4_square_defect': 0.0}"
+   },
+   {
+    "name": "E3 : unitarite U32 <= 1e-12 ; [iw,U32] <= 1e-12 ; iw^2=I ; tr iw=0",
+    "pass": true,
+    "detail": "unit 1.35e-14 comm 6.80e-16 iw2 0.00e+00 tr 0.00e+00"
+   },
+   {
+    "name": "E4 : Gamma present ssi gap M1 <= 1e-09 ; cupy vs numpy <= 5e-12",
+    "pass": true,
+    "detail": "[(0.006944444444444444, True, 3.126388037344441e-13)]"
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT"
+ }
+}

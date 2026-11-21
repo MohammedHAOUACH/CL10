@@ -1,0 +1,411 @@
+{
+ "status": "T0-GARDE-ECHEC",
+ "verdict": "T0-GARDE-ECHEC",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "orbites_recouvrement": {
+   "table": [
+    {
+     "orbit": 0,
+     "hops": 16,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 1,
+     "hops": 48,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 2,
+     "hops": 48,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 3,
+     "hops": 48,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 4,
+     "hops": 48,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 5,
+     "hops": 48,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 6,
+     "hops": 8,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 7,
+     "hops": 48,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 8,
+     "hops": 48,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 9,
+     "hops": 16,
+     "noncomm_pairs": 0
+    },
+    {
+     "orbit": 10,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 11,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 12,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 13,
+     "hops": 24,
+     "noncomm_pairs": 60
+    },
+    {
+     "orbit": 14,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 15,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 16,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 17,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 18,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 19,
+     "hops": 24,
+     "noncomm_pairs": 60
+    },
+    {
+     "orbit": 20,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 21,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 22,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 23,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 24,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 25,
+     "hops": 24,
+     "noncomm_pairs": 60
+    },
+    {
+     "orbit": 26,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 27,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 28,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 29,
+     "hops": 24,
+     "noncomm_pairs": 60
+    },
+    {
+     "orbit": 30,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 31,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 32,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 33,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 34,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 35,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 36,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 37,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 38,
+     "hops": 24,
+     "noncomm_pairs": 60
+    },
+    {
+     "orbit": 39,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 40,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 41,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 42,
+     "hops": 96,
+     "noncomm_pairs": 960
+    },
+    {
+     "orbit": 43,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 44,
+     "hops": 24,
+     "noncomm_pairs": 60
+    },
+    {
+     "orbit": 45,
+     "hops": 48,
+     "noncomm_pairs": 240
+    },
+    {
+     "orbit": 46,
+     "hops": 8,
+     "noncomm_pairs": 4
+    },
+    {
+     "orbit": 47,
+     "hops": 24,
+     "noncomm_pairs": 36
+    },
+    {
+     "orbit": 48,
+     "hops": 24,
+     "noncomm_pairs": 36
+    },
+    {
+     "orbit": 49,
+     "hops": 24,
+     "noncomm_pairs": 36
+    },
+    {
+     "orbit": 50,
+     "hops": 48,
+     "noncomm_pairs": 144
+    },
+    {
+     "orbit": 51,
+     "hops": 24,
+     "noncomm_pairs": 36
+    },
+    {
+     "orbit": 52,
+     "hops": 8,
+     "noncomm_pairs": 4
+    },
+    {
+     "orbit": 53,
+     "hops": 24,
+     "noncomm_pairs": 36
+    },
+    {
+     "orbit": 54,
+     "hops": 24,
+     "noncomm_pairs": 36
+    },
+    {
+     "orbit": 55,
+     "hops": 8,
+     "noncomm_pairs": 4
+    }
+   ],
+   "zero_recouvrement": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "datum": "orbites a recouvrement nul : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  "solveur_restreint": null,
+  "trotter": [
+   {
+    "family": "publiee_14_50",
+    "m": 1,
+    "fidelite_Gamma_g07": 1.0880185641326534e-14,
+    "unite": 7.105427357601002e-15,
+    "gates": [
+     {
+      "gap": 2.0337842521200855e-10,
+      "ng": 4,
+      "theta": 2.952500003147924,
+      "rho": 0.7071067811865476,
+      "v": 0.47942547627069587,
+      "A": 5.530131097795443e-08,
+      "content": {
+       "A1g": 1.0,
+       "A2u": 0.333,
+       "T1u": 1.0
+      },
+      "split": 3.3306690738754696e-16,
+      "g": 0.005208333333333333
+     },
+     {
+      "gap": 5.999645225074346e-13,
+      "ng": 4,
+      "theta": 1.4260765716752568,
+      "rho": 0.7071067811865475,
+      "v": 0.5646423870919666,
+      "A": 3.8948689359619395e-08,
+      "content": {
+       "A1g": 1.0,
+       "A2u": 0.333,
+       "T1u": 1.0
+      },
+      "split": 8.881784197001252e-16,
+      "g": 0.00625
+     },
+     {
+      "gap": 6.430838084270363e-10,
+      "ng": 4,
+      "theta": 0.7430226382608126,
+      "rho": 0.7071067811865476,
+      "v": 0.6183697063523583,
+      "A": 4.000994898899422e-08,
+      "content": {
+       "A1g": 1.0,
+       "A2u": 0.333,
+       "T1u": 1.0
+      },
+      "split": 1.1102230246251565e-15,
+      "g": 0.006944444444444444
+     }
+    ]
+   }
+  ],
+  "datum_commutateur_ordre1": "||F_a F_b - exp(-ig(a O_a + b O_b))|| (\u0393, g=0,7) = 0.000000",
+  "smoke": true,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1a : 56 orbites exactement",
+    "pass": true,
+    "detail": "compte 56"
+   },
+   {
+    "name": "E1b : paire publiee (14,50) poids (-24,+8)",
+    "pass": true,
+    "detail": "paire [14, 50] poids (-24.0,8.0)"
+   },
+   {
+    "name": "E1c : niveaux (-192,-192,+192,+192) a 1e-09",
+    "pass": true,
+    "detail": "[-192.0, -192.0, 192.0, 192.0]"
+   },
+   {
+    "name": "E1d : |T| = 96 a 1e-09",
+    "pass": true,
+    "detail": "96.000000"
+   },
+   {
+    "name": "E2 : unitarite des facteurs <= 1e-12",
+    "pass": true,
+    "detail": "defaut 1.25e-14"
+   },
+   {
+    "name": "E3 : equivariance des facteurs <= 1e-12 (48 x 3 q)",
+    "pass": true,
+    "detail": "defaut 1.87e-14"
+   },
+   {
+    "name": "E4 : fidelite Trotter non-croissante en m (1,2,8) et <= 1,0",
+    "pass": false,
+    "detail": "{1: 0.0}"
+   }
+  ],
+  "status": "T0-GARDE-ECHEC",
+  "verdict": "T0-GARDE-ECHEC"
+ }
+}
