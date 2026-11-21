@@ -6011,5 +6011,86 @@ ouverte restante de la suite n'est plus une porte de nommage mais de
 physique : la bande (vitesse spin-2 1+-5e-04, cone nul) d'une
 presentation sur shift nomme. Gel intact, zero coefficient ajoute.
 
-Le corpus est a 407 experiences (391 publication), 401 PASS
+**V499, quatre-vingt-quatrieme compagnon (2026-11-21, ordre auteur
+« alors fais les »)** — BANDE-CONE-INPRESENTABLE : la bande physique
+du corpus — noyau M(q) du generateur committe V285/V208, famille
+exacte des cones — confrontee au schema band gele de la batterie
+(chemins finis, entrees rationnelles exactes ou flottants reels,
+im=0) : theoreme d'in-presentabilite mesure. Rationalite :
+2 035 080 entrees sur 8 748 000 du noyau N=15 non recuperables en
+fractions (cap 10^6, tolerance 1e-12) ; portee infinie — defaut de
+queue 3,54e-09 a la coquille 7 encore a l'echelle des portes.
+Troncatures |R|inf <= {1,2,4,7} evalucees avec les formules gelées
+recopiees : au rayon 7 (cellule complete) gap au noeud declare
+−5,13e-05 (porte 1e-8), rho_comm 1,6508, anisotropie 2,844 (porte
+0,1), v2 13,94 (porte 1+-5e-04) — aucune troncature ne passe, la
+branche conditionnelle de soumission n'est jamais armee (consignee
+NON-SOUMISE). Datum d'unites consigne : la cellule complete pente a
+v2 = 6,2831839 = 2π+-1,4e-06 dans les unites de la batterie (le
+selftest SU(2) gelé lit 8π) — le cone du corpus n'est jamais pente 1.
+E_false 5/5 (ancre profil V285 6,110064667990494e-14, rang/nullite
+107/53, selftest recopie, queue monotone, T0) ; officiel 18 s.
+
+**V500, quatre-vingt-cinquieme compagnon (MEME ordre)** —
+SHIFT-CARTE-COMPLETE-AVEC-TANGENTES-NOMMEES : la cartographie shift
+de V496 etendue a TOUTES les horloges fermantes — Farey reduite
+q <= 64 (627 horloges, recompte independant vert) ∪ q <= 256 a moins
+de 5e-03 des 24 centres d'intervalle G2b de V493 (fenetre 1 526,
+intersection 571, union 1 582 horloges) x 3 canaux certifies x
+alpha ∈ [-2 ; 2] (miroir f64/mp <= 1e-09) ; eligibilite G1 par la
+formule exacte k = q//gcd(36p,q) (V498). Plancher de grille hors la
+famille pi*3/56 : 2,39e-04. Le poli mp enregistre CINQ contacts
+transverses neufs de la porte G2b (residus de racines 1,1e-09 a
+8,1e-08) : pi*7/132 (e -12), pi*8/111 (e +4), pi*12/163 (e -32),
+pi*13/144 (e -32), pi*101/255 (e -32). Trois sont atteints par des
+QUADRIQUES NOMMEES (classe C-REGLE du classement gele) DANS la bande
+: (-5+4sqrt6)/6 a pi*13/144, rel 4,97e-06 — la plus proche lecture
+jamais mesuree (8,8x la lecture certifiee batterie de V497) ;
+(5-7sqrt2)/7 a pi*7/132 (2,78e-05, k=11 eligible au certificat
+exact) ; (-22+14sqrt3)/9 a pi*101/255 (5,71e-05, k=85 — sans
+certificat exact). Rien soumis a la batterie (mesure seule ; sans
+band, G3 s'appliquerait par construction, precedent V497) ; les
+transversales ne sont pas des tangences — la consigne V496 « pas de
+tangence sous 1e-3 hors famille » tient au sens tangentiel. E_false
+6/6 (miroir f64-vs-mp 12 tirages, tangence V496 reproduite a
+pi*3/56 residu 4,60e-06, ancre 0.2, 3 rejets V496 reproduits,
+compte Farey recompte, T0) ; officiel 308 s GPU.
+
+**V501, quatre-vingt-sixieme compagnon (MEME ordre)** —
+G2A-SHIFT-SANS-PREIMAGE : la porte G2a (croisement certifie
+1 <= n <= 208, |dfull - REQ_DEF| <= 1e-09, fenetre n >= 190 de
+V392) evaluee pour la premiere fois avec le shift declare :
+6 horloges (pi*3/56 + les 5 horloges drapeau de V500) x 3 canaux x
+alpha ∈ [-1 ; 1] pas 0,05 (738 chaines f64 nmax 215, 673 drapeaux),
+verification mp des drapeaux les plus profonds (cap 5) + des 3
+canaux a alpha=0. PREIMAGE VIDE. V494 reproduit (cross=None aux
+canaux alpha=0 de pi*3/56). Datum neuf consigne : hors alpha=0 le
+shift releve l'annulation sous la fenetre en deux triples isoles
+(pi*8/111 e+4 alpha=0,20 n=193 dfull 2,88e-07 ; pi*3/56 e-12
+alpha=0,65 n=194 dfull 1,12e-07) — sept ordres sous le deficit
+certifie 0,9639 : la porte reste fermee. RECTIFICATION consignee a
+la reservation (statut inchange) : la feuille certifiee de la chaine
+V209 est l'ancre V493 — horloge pi/4+1e-8, cross n=208, DEF_CERT
+0,9898678167368703 reproduit a 1,1e-16 — non l'horloge 0.2 ou la
+chaine X^n s'annule en fenetre (ratio min 1e-22) ; l'ancre 0.2 est
+rung-10 (def10 = 0,9644132015482024, V411) rejouee a <= 1e-12.
+Parallelisme consigne : pool fork de 10 processus mp (mpmath pur
+python, GIL), f64 numpy epingle a 32 threads. E_false 5/5 ;
+officiel 128 s.
+
+Apres V499-V501, la porte physique est fermee PAR LE HAUT par la
+mesure : la bande du corpus elle-meme ne peut pas entrer dans le
+schema gele (noyau de portee infinie, entrees non rationnelles,
+pente 2π contre porte 1 — V499), et la cloture cote shift etablie a
+V496-V498 tient sur la carte Farey complete (V500) : hors la famille
+pi*3/56, seuls des contacts TRANSVERSES de G2b existent, atteints
+par trois quadriques nommees (au mieux 4,97e-06 a pi*13/144), que la
+conjonction G1-certificat + G2a + bande arrete a G3 faute de bande —
+et G2a n'admet AUCUNE preimage sur le shift (V501, memes horloges).
+Il ne reste dans la suite d'acceptation gelée ni horloge, ni shift,
+ni bande ou une presentation du corpus passerait G0-G4 : la lecture
+du coefficient reste l'affaire du canal de datum, et le dossier est
+clos de tous les cotes mesures. Gel intact, zero coefficient ajoute.
+
+Le corpus est a 410 experiences (394 publication), 404 PASS
 + 6 rouges.

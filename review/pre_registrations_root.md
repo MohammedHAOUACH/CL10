@@ -12417,3 +12417,67 @@ Meme discipline que V494 (gel verifie, sha256 AVANT run, garde E_false-6 snapsho
 **Branche B (attendu)** — `V498_algebre_nouvelle_shift_carte` : consolidation : tableau des 13 presentations (1 + zoo 6 + zoo2 6) x portiques, preimage shift re-produite en sous-echantillon (10 couples (horloge,e) rejoues a 1e-12), datum final X_c (distance min nommee-regle a la bande) et lecture la plus proche certifiee avec shift. Statut booke : **ALG-NOUVELLE-SANS-PASSEUR-CARTES-2** — la derniere dimension bornee de la suite (shift declare) est fermee par mesure, comme le cote horloge (V493-V495) ; l'etape reste l'apport exterieur. Pli papier booke d'avance (branche B) : append cellule « the gap » ligne O8 (apres la clause V495) : « and the declared-shift dimension of the suite (reweighting alpha of a single certified eigen-channel e of the ladder, e the three V209 roots) is closed the same way: over the 16 closure clocks the G2b preimage in (alpha, e) is mapped, band widths measured, and no rule-named alpha (rationals to 5000, 16pi-forms to degree 6 height 20, quadratic rings) reaches the 1e-4 band — closest named value at distance X_c » (X_c a la valeur mesuree). E_false 3 : sha256/1itteraux egaux aux consignations ; sous-echantillon shift rejoue a 1e-12 ; T0. Duree <= 15 min. Scope v498shift2.
 
 **Attentes consignees avant run** : V496 = G2-SHIFT-CARTOGRAPHIEE, V497 = SOUMISSIONS-ZOO2-CLOSEES, V498 = ALG-NOUVELLE-SANS-PASSEUR-CARTES-2 ; coherent avec la rigidite V438 (tout alpha qui lit le coefficient par construction Porte la donnee — la chasse a un alpha NOME sans relation PSLQ est le seul passage, precedent V473 : le plancher des fractions continues disqualifie les contacts par densite).
+
+---
+
+## V499 - bande-cone-G3G4 (2026-11-21, ordre auteur « alors fais les »)
+
+Question : la bande physique du corpus - le noyau M(q) du generateur
+committe V285/V208 (famille exacte des cones) - est-elle PRÉSENTABLE dans
+le schema band gele de la batterie (chemins finis, entrees rationnelles
+exactes ou flottants reels, im=0) et y passerait-elle G3 |v2-1|<=5e-4 et
+G4 (gap<1e-8, rho>0,5, aniso<0,1) ? Mesures : IDFT du noyau N=15 du
+generateur committe -> noyaux reels T_R ; (i) sonde de rationalite :
+plus petit denominateur (cap 1e6) rendant chaque entree exacte sous 1e-12
+; (ii) balayage des rayons de troncature R_max ∈ {1,2,4,7} avec les
+formules cone_at recopiees gelees : gap au noeud declare (0,0,0), rho,
+aniso, v2 par rayon + defaut de queue par coquille ; (iii) datum d'unites
+: pente attendue 2pi en unites de bande de la batterie (le selftest SU(2)
+de la batterie lit v2=8pi - consigne). Submission CONDITIONNELLE :
+si une troncature est reconstituee exactement par rationnels (cap 1e6,
+<1e-12) et que les quatres nombres passent les portes en semantique
+recopiee, envoyer la presentation 01_candidat_41223 de V497 + champ band
+a la batterie (harnais V497, garde sha256+git). Verdicts :
+BANDE-CONE-INPRESENTABLE (attendu) / BANDE-CONE-ENVOYEE (verdict de la
+batterie consigne). E_false 5 : ancre profil V285 (defaut
+6,110064667990494e-14 <= 1e-9) ; rang/nullite 107/53 reproduits ;
+selftest recopie : module SU(2) synthetique de la batterie -> v2=8pi±1e-3,
+rho=sqrt2±1e-3 ; defaut de queue monotonement decroissant consigne ; T0.
+Officiel <= 10 min.
+
+## V500 - shift-carte-complete (meme ordre)
+
+Question : la cartographie shift de V496 tenait sur 10 horloges ; tient-
+elle sur TOUTES les horloges fermantes π·p/q, q <= 64, reduites, dans la
+fenetre [0,05 ; 1,55], plus toutes les q <= 256 a moins de 5e-03 d'un
+centre de l'intervalle G2b mesure V493 (data.intervalles_G2b) ? Balayage
+f64 batche (fonctions V496 recopiees) : alpha ∈ [-2 ; 2] pas 0,05 (81
+points) x 3 canaux e ∈ {-32,-12,4} ; flag relative <1e-3 ; poli mp
+(bisect+tangence V496) et classification A/B/C ; eligibilite G1 par la
+formule exacte k=q//gcd(36p,q)<=64 (V498). Attendu : aucune nouvelle
+tangence sous 1e-4 hors la famille π·3/56 ; minimum hors π·3/56 consigne.
+Compte d'horloges consigne (~600 attendu). Verdicts :
+SHIFT-CARTE-COMPLETE-SANS-NOUVELLE-TANGENCE (attendu) /
+SHIFT-CARTE-COMPLETE-AVEC-TANGENTES-NOMMEES (les nommées sont classées
+A/B/C et la plus proche alimente V501). E_false 6 : miroir f64-vs-mp sur
+12 tirages graine 500061412 <= 1e-9 ; tangence V496 reproduite a π·3/56
+(residu 4,60e-06±5e-8) ; ancre read10(0.2,alpha=0)=V496±1e-12 ; 3 rejets
+V496 reproduits (>= 8,7e-4) ; compte Farey recompte independamment ; T0.
+Officiel <= 15 min GPU.
+
+## V501 - G2a-shift-preimage (meme ordre)
+
+Question : la porte G2a (croisement 1<=n<=208, |F|<=LOOP, deficit vs
+REQ_DEF porte 1e-9) admet-elle une preimage sur le shift declare ?
+Prescan f64 (chaine generalisee nmax=215, fonctions V496 etendues) :
+horloges {pi*3/56} ∪ {horloges flaggées V500} x canaux {-32,-12,4} x
+alpha ∈ [-1 ; 1] pas 0,05 ; flag = min |F|/LOOP sur 1..208 <= 1,001 ;
+verification mp (mp_ladder_shift nmax=208 verbatim V440/V496) de tout
+prescan flaggé + des 3 canaux a alpha=0. Attendu : PREIMAGE VIDE - V494
+a consigne dfull=None (aucun croisement 190-215) aux 6 horloges zoo a
+alpha=0. Verdicts : G2A-SHIFT-SANS-PREIMAGE (attendu) /
+G2A-SHIFT-PREIMAGE-CLASSEE. E_false 5 : feuille V209 reproduite en mp :
+dfull(0.2, alpha=0) == REQ_DEF ±1e-12 ; reproduction V494 : dfull=None
+aux 6 horloges zoo alpha=0 en f64 ; f64-vs-mp sur 8 tirages du drapeau
+(graine 50108742, marge <= 1e-3) ; read10 V497 01_candidat_41223
+reproduit rel 4,39e-05 ±1e-6 (mp) ; T0. Officiel <= 15 min.
