@@ -5712,5 +5712,91 @@ les six kappa_s ne sont NOMMEs par aucune forme de la classe
 dictionnaire certifiee — la fourniture depuis le root est closee sur
 toute la classe fitted restante, gel intact, zero coefficient ajoute.
 
-Le corpus est a 395 experiences (379 publication), 389 PASS
+**V487, soixante-douzieme compagnon (booking 2026-11-21, ordre
+« travaille et trouve une solution pour la construction automaton
+etendu »)** — POLY-CARTE-CONSIGNEE : carte du polytope des six
+kappa_s dans le desert (forme LP tout-active de V96, A_eq 3x7 en
+(z0, kappa) + BOITE SERREE seuils in [0, xs], z0 in [-5, xs], kappa
+in [-10, 10]). Par n = 3..12 : rang(A_eq) = 3, nullite = 4 (residu
+de base mp dps 30 <= 7,9e-31), 14 extremaux par coordonnees consignes
+(planches de projection — base des ranges de treillis de V488/V489),
+volume 4D par grille indicative (1,95e+04 a n = 3, 2,2 a n = 10,
+sous-grille a n = 12). MESURE STRUCTURELLE : intersection complete
+des 45 paires (i,j) ET des chaines prefixes n = 3..k (k = 4..12) —
+TOUTES VIDES : aucune suite unique de six kappa ne clot la reunion a
+deux comptes de noeuds distincts ; l'universalite « 10/10 comptes »
+est propriete de la FAMILLE (le kappa change avec n), pas d'un
+vecteur — une extension qui clot sur un seul n fait de n une
+PREDICTION. La mesure de booking (3 paires testees, vides) se
+reproduit sur les 45. Annexe V122 : 6 paires d'invariants qui clotent
+(embedding flippee, residual 0.0), (g1,g2) jugees contre la classe
+V473 — EXT2-PAS-NOMME (meilleur ecart 9.285e-08). Rectifications
+consignees (artefait foi) : xs booke 32,9178 vs artefait
+ln(M_X_DESERT/M_Z) = 32,916229 ; la solution pleine precision epingle
+un seuil EXACTEMENT a M_X, l'arrondi des decimales a 4 chiffres
+depasse xs au plus de 1,23e-04 — garde de boite portee a la constante
+bookee 5e-04. E_false 5/5 vertes : regression V96 (A_eq x = b_eq sur
+les decimales, garde max 2.687e-04), rang/nullite, boite, encadrement
+des extremaux, xs + A/b rejoues vs kappa* V486 a 4,96e-20. Piece :
+results/v487_polyedre_kappa_desert.json (+ _smoke ; officiel
+106,3 s CPU, GPU 0 non requis consigne, scope v487poly).
+
+**V488, soixante-treizieme compagnon (booking 2026-11-21, meme
+ordre)** — KAP-QUANT-SANS-CLOT : les six kappa_s quantifies par
+classe, kappa = chi*m (m in Z^6) sur les quanta nommes du corpus
+{pi/2, pi/4, 2pi/5 (cyclotomique Z5 de V480/V481), (3-sqrt(5))/2
+(gap spectral de l'icosahedre, papier l.1262 — racine triple certifiee
+1/phi^2)} ; ranges par classe et par n bornes par la projection
+V487 (plafond |m_k| <= 12). Enumeration COMPLETE : 732 018 186
+motifs sur 40 enumerations (n, quantum) — prescan cupy GPU 0 par
+paquets de 10M (z0 resolu par chaque equation, consistance
+max|z0_i - z0_j| <= 1e-08, boite vectorisee par min/max sur les mu —
+identite exacte des 12n seuils), survivants rejuges EXACTS (reunion
+non-lineaire pleine float64 <= 1e-10 puis mp dps 30 <= 1e-12) :
+ZERO cloture a aucun n. Reconnaissance negative consignee : les six
+kappas epingles V96 (ligne n = 3) ne sont PAS un motif chi*m aux
+quanta bookees (distance min 0.0164). E_false 5/5 vertes : gardes des
+10 lignes V96 <= 5e-04 (2.687e-04), A/b par n vs litteraux du json
+V487 a 0.00e+00, compte == produit exact des ranges (entiers), motif
+kappa = 0 : reunion pleine = -b a 5.7e-14, reconnaissance negative.
+Piece : results/v488_kappas_quantifies_etendus.json (+ _smoke ;
+officiel 10,0 s GPU 0 — device visible unique, GPU 1 jamais visible,
+scope v488kappasq).
+
+**V489, soixante-quatorzieme compagnon (booking 2026-11-21, meme
+ordre ; Branche B bookee a l'execution par le status du json
+V488)** — TREILLIS-MIXTE-CLOS : fermeture jugee de l'espace
+quantifie. Quanta MIXTES par classe — chaque classe porte son propre
+quantum dans {pi/2, pi/4, 2pi/5, (3-sqrt(5))/2, pi/8},
+5^6 = 15 625 melanges (le booking ecrivait 15 626, l'artefait fait
+foi) — croises avec le treillis (ranges V488) :
+1 361 653 052 500 motifs MIXTES certifies par meet-in-the-middle
+(scission classes 0..2/3..5, demi-sommes du residu 3-dim
+(p1, p2, q) dans la base (complementaire de A0, A0/|A0|), outil
+consigne V461 : table droite triee + searchsorted, grille 3-dim de
+pas 1e-9, bucket -b) — identite de decompte |gauche| x |droite| ==
+produit complet enumere VERIFIEE en entiers exacts pour chaque n.
+206 paires bucket p1 a n = 3, AUCUNE ne passe le filtre p2/q ; ZERO
+cloture sur les 10 n. Le treillis uniforme V488 est reproduit en
+sous-cas (comptes par n egaux au json V488, vide des deux cotes).
+Datum consigne : la fourniture des six kappa_s par couplages
+quantifies sur quanta nommes exige des donnees spectrales
+incommensurables a l'horloge. Adaptation consignee : la porte fidele
+bookee 5e-15 absolue est sous l'ulp float64 des coordonnees
+(ulp(100) = 1.42e-14, valeur mesuree au premier jet) — portee a
+|delta|/max(1,|u|) <= 5e-15 (mesure 2,73e-16 ; decodage kap exact
+0.00e+00). E_false 5/5 vertes (regression V96 2.687e-04). Piece :
+results/v489_treillis_quanta_mixtes.json (+ _smoke ; officiel 7,8 s
+GPU 0, scope v489ext).
+
+La question de la construction de l'automaton etendu est donc close
+des deux cotes : AUCUN vecteur unique de six kappa_s ne clot a deux
+comptes de noeuds (V487 — une extension construite ferait de n une
+PREDICTION), et la fuite par couplages quantifies est fermee sur les
+quanta nommes, uniformes (732 M motifs, V488) comme melangees par
+classe (1,36e+12 motifs certifies MIT, V489) : les six kappa_s
+restent une donnee d'entree de l'extension, incommensurable a
+l'horloge ; gel intact, zero coefficient ajoute.
+
+Le corpus est a 398 experiences (382 publication), 392 PASS
 + 6 rouges.

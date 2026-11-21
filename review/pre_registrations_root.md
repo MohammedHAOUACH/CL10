@@ -11826,3 +11826,163 @@ Verdict (litteraux bookees) : contact (cible non nulle) <= 1e-12 ->
 (provenance des six kappa_s verrouillee contre la fourniture
 certifiée). Duree attendue <= 12 min GPU 0 (le PSLQ sur 70 cibles x
 211 entrees domine). Scope v486kappas.
+
+## V487 — carte du polytope des kappa_s dans le desert (booking 2026-11-21, ordre auteur « travaille et trouve une solution pour la construction automaton etendu »)
+
+Cible : la couche de liaison a force par classe (O4, papier l.1065-1080)
+fournit 10 lignes exactes n = 3..12 (V96) mais AUCUN vecteur unique de
+six kappa_s — jamais cartographie. Objet : pour chaque n = 3..12, le
+systeme lineaire exact A_eq(3x7) (z0, kappa_0..5) recopie V96 l.138-152
+(A[i,0] = -n/2pi * liv.sum ; A[i,1:] = n/2pi * liv ;
+b[i] = -(INV_A10 + B_SM[i]*xs/2pi - 1/A_Z[i]) - n/2pi * liv@(xs - lp_s),
+liv = w * lam_db[i, membres]) croise la BOITE SERREE : seuils
+z0 + lp_s[k] + kappa_k*mu_l in [0, xs] (2*6*n lignes generees
+explicitement), z0 in [-5, xs], kappa in [-10, 10]. xs =
+ln(1.8e16/91.1876) = 32,9178. Adaptation consignee : la borne basse LP
+de V96 (b_ub[r+1] = xs - lp_s) est plus faible que z >= 0 ; la boite
+serree est bookee, les 10 lignes epinglees y restent interieures
+(verifiee au booking — sinon bascule boite V96 litterale consignee).
+CL10_BACKEND=numpy, CL10_ANGLE=0.2 AVANT import cl10 (comme V486) ;
+cupy try/except pour T0-gpu (device visible unique = 0 si present,
+sinon CPU consigne). GPU 0 non requis (consigne : experimente CPU).
+
+Structure consignee avant run (sonde de booking, consigny ici) :
+l'intersection des polytopes est VIDE pour chaque paire testee (3,4),
+(3,12), (11,12) et toute chaine n=3..k, k>=4 — aucune suite unique de
+six kappa ne clot la reunion a deux comptes de noeuds distincts.
+L'universalite « 10/10 comptes » du papier est propriete de la FAMILLE
+(le kappa change avec n), pas d'une extension a UN vecteur : une
+extension qui clot sur un seul n fait de n une PREDICTION. Donnee
+structurelle annexe : la colonne « invisible » de V486 (classe d'indice
+2, seuils au-dessus de M_X a kappa=0) n'existe pas dans la forme LP
+tout-active (colonnes (n/2pi) w_k db_k != 0) — les deux linearisations
+coexistent, consigney. Classes : 6 de tailles [3,2,1,6,3,1].
+
+Mesures par n (scipy.optimize.linprog) : faisabilite ; rang(A_eq)
+(attendu 3) et nullite (attendu 4) en mpmath dps 30 avec residu de base
+<= 1e-25 ; extremaux par coordonnee (14 LP/n, consignes au json — table
+de projection par n pour les quanta de V488) ; intersection complete
+des 45 paires (i,j) ET des 10 chaines prefixes n=3..k, k>=4 (linprog
+empile) ; volume 2D approche du polytope (echantillonnage de la
+parametrisation affine x = x_p + N t, grille de t dans la boite
+projetee, comptage de points boites ; donnee indicative float64).
+Annexe V122 : paires d'invariants qui clotent la reunion dans
+l'embedding flippee (json V122, cle embeddings.flipped.two_coupling,
+residual 0.0) et leurs (g1,g2) jugees contre la classe dictionnaire
+V473 (rationnels q <= 5000 + polynomes 2 termes degres <= 6 hauteur
+<= 20 + PSLQ degre 4, porte 1e-12) — <= 20 paires, <= 5 min. Annex
+bookee : **EXT2-NOMME** si un couple est nomme (attendu : non).
+
+E_false = 5 : (1) regression V96 — les 10 lignes epinglees (z0,
+kappas du json V96) satisfont A_eq x = b_eq a <= 5e-04 (gardes V486 :
+max mesuree 2,687e-04) ; (2) rang 3 / nullite 4 par n avec residu de
+base <= 1e-25 ; (3) lignes epinglees interieures a la boite serree
+(0 - 1e-9 <= seuils <= xs, z0/kappa dans les bornes) ; (4) les extremaux
+consignes encadrent les valeurs epinglees ; (5) xs rejoue =
+ln(M_X_DESERT/M_Z) a <= 1e-12 et A/b rejoues vs le json V486 (colonnes
+A de ses lignes) a <= 1e-12. Echec : dump T0-GARDE-ECHEC + exit 1.
+
+Statuts bookees : **POLY-CARTE-CONSIGNEE** (experiment de carte ; le
+statut ne change PAS selon les intersections — elles sont consignees au
+json et au papier) ; si une intersection de paire etait vraie
+(contre-expectation) : **POLY-INTERSECTION-NON-VIDE** et la donnee
+passe en priorite du pli. Smoke V487_DEV_SMOKE=1 : n in {3,4} + 3
+paires + 3 paires V122, MEMES bornes. Duree attendue <= 2 min CPU.
+Scope v487poly.
+
+## V488 — les kappa_s quantifies par classe : treillis chi*m sur quanta nommes (booking 2026-11-21, meme ordre)
+
+Cible : fourniture des six kappa_s par QUANTIFICATION sur les quanta
+nommes du corpus, contre la reunion exacte. Hypothese bookee (non pas
+un dial) : l'extension de la couche de liaison par classe quantifie les
+forces de jonction sur les quanta nommes. Quanta bookees (litteraux) :
+chi in {pi/2, pi/4, 2pi/5 (cyclotomique Z5 de V480/V481),
+(3-sqrt(5))/2 (gap spectral de l'icosahedre, papier l.1262 — racine
+triple certifiee 1/phi^2)}. Tries : kappa = chi*m, m in Z^6 ; ranges
+par classe et par n bornes par la projection du json V487 :
+|m_k| <= floor(max|extreme_k(n)| / chi), plafond global |m_k| <= 12
+(consigney). Enumeration complete du produit de ranges, par n et par
+quantum. Machinerie : direction/class_thresholds/meeting recopies V486
+(non-lineaire pleine pour le rejugement exact des survivants), TH_STAR
+du json V65 ; A_eq/b_eq/boite par n recopies de l'artefait V487 (relire
+le json, PAS re-deriver). Prescan cupy par paquets de 10M motifs : z0
+resolu par l'equation (z0_i = (b_i - A_kap_i @ kappa)/A[i,0]),
+consistance max|z0_i - z0_j| <= 1e-08, boite vectorisee (12n seuils) ;
+survivants (rares) rejuges EXACTS : meeting(TH_STAR, z0, kappa, n)
+float64 pleine <= 1e-10 (seuil V96) puis mpmath dps 30 <= 1e-12, seuils
+dans [0, xs], z0/kappa dans les bornes. GPU 0, cupy ; GPU 1 jamais
+visible.
+
+E_false = 5 : (1) machinerie rejouee — gardes des 10 lignes V96
+max|A*kappa_epingle - b| <= 5e-04 (V486 : max 2,687e-04) ; (2) A/b par
+n vs json V487 a <= 1e-12 ; (3) compte de motifs enumere == produit
+exact des ranges (arithmetique entiere consignee) ; (4) motif kappa = 0
+: residu enregistre = |b| par n (sanite non-vide) ; (5) les six kappas
+epingles V96 (ligne n=3) ne sont PAS un motif exact chi*m aux quanta
+bookees (reconnaissance negative, consignee). Echec : dump
+T0-GARDE-ECHEC + exit 1.
+
+Statuts bookees : motif survivant (quantum, m, n) ->
+**KAP-QUANT-CLOT** (au moins un (chi, m, n) ; le json porte TOUS les
+survivants ; si un seul n clot : donnee bookee « le compte de noeuds
+est PREDIT ») ; sinon -> **KAP-QUANT-SANS-CLOT**. Smoke
+V488_DEV_SMOKE=1 : quantum pi/4 seul, m in {-2..2}^6 (15 625 motifs),
+n = 3 seule, MEMES bornes de test. Duree attendue <= 10 min GPU 0
+(cupy chunk 10M). Scope v488kappasq.
+
+## V489 — branche selon V488 : automaton etendu certifie OU fermeture des quanta mixtes (booking 2026-11-21, meme ordre ; le bloc reserve les DEUX branches, l'experiment choisit a l'execution via le status du json V488)
+
+Branche A (V488 = KAP-QUANT-CLOT) — V489_automaton_etendu_certifie :
+construire et certifier l'objet. Couche de jonction etendue par classe
+sur l'anneau de n0 noeuds (le n qui clot) : operateurs de classe
+U_s = diag_l(exp(i*(m_s*chi)*nu_l)) sur le canal de classe s (nu_l =
+degres de la jonction, mu_l de V96 deja normalises : sum nu = -n) ;
+U_ext = bloc-diag par classe (x) projecteurs Pi_s (projecteurs de classe
+certifies V105 « class_projections_at_theta_star »), gate de jonction
+courante P recopiee V86/V87 (matrice de jonction c_s(2 w0 I +
+kappa (J - I))). Certifications E_false = 5 : (G0) unitarite
+||U_ext^dag U_ext - I|| <= 1e-14, det = 1 ; (G1) cloture : ordre fini de
+U_ext a l'horloge racine — plus petit k <= 64 tel que U_ext^k = +-I,
+consigne (si ordre > 64 : datum « cloture hors classe » consignee, G1
+devient mesure non-gardi) ; (G2) preservation des racines du desert : le
+pas etendu n'agit que sur les noeuds — machinerie V96, unbroken == 8/40 ;
+(G3) reunion exacte rejouee a kappa = chi m : max|F| <= 1e-12 (mp dps
+30) ; (G4) donnees physiques : M_X, seuils (triennes), tau_p via la
+formule V412 vs plafond Super-K (>= 2.4e34), marges F10 (14x-1e9x) —
+consignees. Statuts : **EXT-CERTIFIE-FOURNITURE-NOMMEE** (ou
+**EXT-CERTIFIE-DEGRADE** si G1 echoue > 64 — construction fournie mais
+hors classe de cloture, datum consigne sans flip papier). Pli booke
+d'avance : ligne O4 amendee (the class-graded junction extension is
+BUILT and certified (unitary, root-desert-root-preserving) ; the six
+kappa_s are root-integer data chi*m at the [quantum] quantum, closing at
+node count n0 — n is predicted) ; Table 6 « fitted coefficient » : les
+six kappa_s sortent de la classe fitted (count 11 -> 5) vers une ligne
+« algebraic/declared (built extension) » ; rebuild publication.pdf.
+
+Branche B (V488 = KAP-QUANT-SANS-CLOT) — V489_treillis_quanta_mixtes :
+fermeture jugee de l'espace quantifie. Elargissement : quanta MIXTES par
+classe — chaque classe porte son propre quantum dans
+{pi/2, pi/4, 2pi/5, (3-sqrt5)/2, pi/8} (5^6 = 15 625 quanta) croises
+avec le treillis m (ranges comme V488), recherche MEET-IN-THE-MIDDLE
+(outil consigne V461) : scinder les classes 0..2 / 3..5, demi-sommes
+partielles (vecteur residu 3-dim + boites partielles), appariement au
+plus proche par hachissage GPU (grille 3-dim de pas 1e-9, bucket -b),
+puis rejugement exact comme V488. E_false = 5 : (1) identite de
+decompte MIT : |gauche| x |droite| == produit complet enumere ; (2)
+fidele : 200 motifs tires au sort rejoues brute-force vs MIT a
+<= 5e-15 de residu ; (3) le treillis uniforme de V488 est un sous-cas
+reproduit (meme survivant/vide) ; (4) quanta bookees exactes au json
+(litteraux) ; (5) regression V96 (gardes lignes <= 5e-04). Echec : dump
+T0-GARDE-ECHEC + exit 1. Statuts : **TREILLIS-MIXTE-CLOT** (survivant
+-> meme construction+flip que Branche A pour ce motif) /
+**TREILLIS-MIXTE-CLOS** (l'espace des extensions a couplages quantifies
+sur quanta nommes est juge : la fourniture des six kappa_s exige des
+donnees spectrales incommensurables a l'horloge — datum consigne). Pli
+reserve (branche B non-CLOT) : clause O4 ajoutee en fin de ligne l.1241
+(the quantified-coupling escape is closed on the named quanta
+{pi/2, pi/4, 2pi/5, (3-sqrt5)/2, pi/8}: any class-graded extension
+closing the meeting must carry couplings incommensurable with the clock
+— and no single six-tuple closes at two node counts (pairwise polytope
+intersections empty, V487): a built extension would PREDICT the node
+count) ; rebuild publication.pdf. Duree attendue <= 20 min GPU 0.
+Scope v489ext.

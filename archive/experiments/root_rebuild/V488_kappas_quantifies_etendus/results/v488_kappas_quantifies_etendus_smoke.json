@@ -1,0 +1,77 @@
+{
+ "status": "KAP-QUANT-SANS-CLOT",
+ "verdict": "KAP-QUANT-SANS-CLOT",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "quanta_litteraux": [
+   "pi/2",
+   "pi/4",
+   "2pi/5",
+   "(3-sqrt(5))/2"
+  ],
+  "census": [
+   {
+    "n": 3,
+    "quantum": "pi/4",
+    "ranges": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "n_motifs": 15625,
+    "produit_exact": true,
+    "survivants_prescan": 0,
+    "rejuges_exactes": 0,
+    "clotures": []
+   }
+  ],
+  "E_false": 5,
+  "duree_s": 5.5,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1 (GPU 1 jamais visible)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f2 : A_eq/b_eq par n construits par la machinerie vs json V487 (litteraux), ecart max 0.00e+00 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f1 : machinerie rejouee \u2014 gardes des 10 lignes V96 max|A*kappa-b| = 2.687e-04 <= 5e-04 (reference V486 : 2,687e-04)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f4 : motif kappa=0, z0=0 : reunion pleine rejouee F = -b composante par composante et par n, ecart max 5.68e-14 <= 1e-12 (sanite non-vide des equations)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f5 : reconnaissance negative \u2014 les six kappas epingles V96 (ligne n=3) ne sont PAS un motif exact chi*m aux 4 quanta bookees (distance min 0.0164 >> 1e-06)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f3 : motif enumere == produit exact des ranges pour chaque (n, quantum) \u2014 1 enumerations, total 15625 motifs (arithmetique entiere)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : 1 quanta x 1 n, 15625 motifs totaux, 0 clotures ; E_false 5 -> KAP-QUANT-SANS-CLOT ; duree 5.5s ; scope v488kappasq",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "KAP-QUANT-SANS-CLOT"
+ }
+}

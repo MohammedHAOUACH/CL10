@@ -1,0 +1,191 @@
+{
+ "status": "TREILLIS-MIXTE-CLOS",
+ "verdict": "TREILLIS-MIXTE-CLOS",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "quanta_litteraux": {
+   "pi/2": "1.5707963267948966",
+   "pi/4": "0.7853981633974483",
+   "2pi/5": "1.2566370614359172",
+   "(3-sqrt(5))/2": "0.3819660112501051",
+   "pi/8": "0.39269908169872414"
+  },
+  "quanta_bookees_toutes": {
+   "pi/2": "1.5707963267948966",
+   "pi/4": "0.7853981633974483",
+   "2pi/5": "1.2566370614359172",
+   "(3-sqrt(5))/2": "0.3819660112501051",
+   "pi/8": "0.39269908169872414"
+  },
+  "branche": "B (V489_treillis_quanta_mixtes), lue du json V488 : KAP-QUANT-SANS-CLOT",
+  "census": [
+   {
+    "n": 3,
+    "nL": 1007855,
+    "nR": 1007855,
+    "produit_LR": 1015771701025,
+    "produit_complet": 1015771701025,
+    "identite": true,
+    "paires_bucket": 206,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 428417756,
+    "uniforme_V488_json": 428417756
+   },
+   {
+    "n": 4,
+    "nL": 457805,
+    "nR": 380475,
+    "produit_LR": 174183357375,
+    "produit_complet": 174183357375,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 130609206,
+    "uniforme_V488_json": 130609206
+   },
+   {
+    "n": 5,
+    "nL": 413725,
+    "nR": 309285,
+    "produit_LR": 127958936625,
+    "produit_complet": 127958936625,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 117501342,
+    "uniforme_V488_json": 117501342
+   },
+   {
+    "n": 6,
+    "nL": 193185,
+    "nR": 129797,
+    "produit_LR": 25074833445,
+    "produit_complet": 25074833445,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 30397350,
+    "uniforme_V488_json": 30397350
+   },
+   {
+    "n": 7,
+    "nL": 152865,
+    "nR": 80301,
+    "produit_LR": 12275212365,
+    "produit_complet": 12275212365,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 16715380,
+    "uniforme_V488_json": 16715380
+   },
+   {
+    "n": 8,
+    "nL": 88803,
+    "nR": 28665,
+    "produit_LR": 2545537995,
+    "produit_complet": 2545537995,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 3426690,
+    "uniforme_V488_json": 3426690
+   },
+   {
+    "n": 9,
+    "nL": 70785,
+    "nR": 25137,
+    "produit_LR": 1779322545,
+    "produit_complet": 1779322545,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 2391006,
+    "uniforme_V488_json": 2391006
+   },
+   {
+    "n": 10,
+    "nL": 49445,
+    "nR": 16695,
+    "produit_LR": 825484275,
+    "produit_complet": 825484275,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 1138320,
+    "uniforme_V488_json": 1138320
+   },
+   {
+    "n": 11,
+    "nL": 44573,
+    "nR": 19575,
+    "produit_LR": 872516475,
+    "produit_complet": 872516475,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 954180,
+    "uniforme_V488_json": 954180
+   },
+   {
+    "n": 12,
+    "nL": 19575,
+    "nR": 18705,
+    "produit_LR": 366150375,
+    "produit_complet": 366150375,
+    "identite": true,
+    "paires_bucket": 0,
+    "filtres_p2q": 0,
+    "uniforme_V488_rejoue": 466956,
+    "uniforme_V488_json": 466956
+   }
+  ],
+  "fidele_max": 2.729545860576659e-16,
+  "datum": "l'espace des extensions a couplages quantifies sur les quanta nommes est juge : la fourniture des six kappa_s exige des donnees spectrales incommensurables a l'horloge",
+  "E_false": 5,
+  "duree_s": 7.8,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1 (GPU 1 jamais visible)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f5 : regression V96 \u2014 gardes des 10 lignes epinglees max|A*kappa-b| = 2.687e-04 <= 5e-04",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f1 : identite de decompte MIT |gauche| x |droite| == produit complet enumere (entiers exacts, par n)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f3 : sous-cas uniforme de V488 reproduit (comptes par n vs json V488 EGAUX, survivants vides des deux cotes)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f2 : fidele \u2014 200 motifs tires au sort dans la table MIT (graine 487) rejoues brute-force (u = A1 kap - b direct) : decodage kap EXACT (0.0) et ecart |delta|/max(1,|u|) sur (p1, p2, q) = 2.73e-16 <= 5e-15 \u2014 porte en unites relatives a l'echelle |u| des operateurs, consignee : la porte absolue bookee est sous l'ulp float64 des coordonnees (ulp(100) = 1,42e-14, valeur mesuree au premier jet)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E-f4 : quanta bookees exactes au json \u2014 litteraux {pi/2, pi/4, 2pi/5, (3-sqrt(5))/2, pi/8} a <= 1e-15 des constantes exactes ; 5^6 = 15625 melanges (le booking ecrivait 15 626, artefait fait foi)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "GATES : 5 quanta/classe x 10 n ; 1361653052500 motifs produits (identity par n OK) ; 0 clotures ; E_false 5 -> TREILLIS-MIXTE-CLOS ; duree 7.8s ; scope v489ext",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "TREILLIS-MIXTE-CLOS"
+ }
+}
