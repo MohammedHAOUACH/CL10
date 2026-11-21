@@ -5935,5 +5935,81 @@ L'etape reste l'apport d'une algebre dont les constantes ne portent
 pas la donnee — recherche interne epuisee. Gel de la batterie intact
 (sha256 verifie a chaque run), zero coefficient ajoute.
 
-Le corpus est a 404 experiences (388 publication), 398 PASS
+**V496, quatre-vingt-et-unieme compagnon (2026-11-21, ordre auteur
+« trouve la alors » ; cartographie de la dimension shift declaree de la
+porte G2, semantique gelee V440 recopiee verbatim — batterie NON
+touchee)** — G2-SHIFT-CARTOGRAPHIEE : la derniere porte bornee non
+cartographiee de la suite G0-G2 : le shift declare `ladder_shift`
+(reponderation Mx -> Mx + alpha*Ma_e d'UNE chaine propre du ladder —
+le ladder V209 en a exactement TROIS, e ∈ {-32,-12,4}, alpha = expr
+{mp,mpf,pi,sqrt}) n'avait jamais ete balaie (zoo V494 sans shift ;
+V439/V445-V447 sans shift). 30 couples (horloge fermee x canal) scannes
+en f64 batche GPU (miroir certifie a 1,9e-13 vs mp dps 50, tirages hors
+regime degenere) sur alpha ∈ [-16 ; 16] (4001 points) puis verifie mp :
+UNE seule region approchee — tangence a pi*3/56 canal -32,
+alpha* = -0,183872120155, residu **4,60e-06** — la plus proche
+approche de COEF jamais mesuree hors porte certifiee ; les 29 autres
+couples jamais sous 8,7e-04 relatif. Le point tangentiel n'est nommable
+par regle (convergente 123011/669003 = densite ; quadrique la plus
+proche (−5+√10)/10 a 9,99e-05 hors bande) ; la bande ne contient
+qu'exactement 3 rationnels q <= 256 (-41/223, -16/87, -25/136 — plancher
+des fractions continuees, datum de densite precedent V473). E_false 5/5
+(garde miroir en def10 comme la feuille V493 — rectification consignee ;
+1 bracket rejete par verif mp consigne, precedent V493) ; officiel
+146 s GPU 0.
+
+**V497, quatre-vingt-deuxieme compagnon (2026-11-21, MEME ordre ; zoo2
+de shifts nommes soumis a la batterie gelee, gel verifie + garde
+E_false-6 heritee du pli V494)** — SOUMISSIONS-ZOO2-CLOSEES : les 6
+valeurs nommees les plus proches du minimum tangentiel V496 (amendement
+consigne avant run : nommee = rationnelle q <= 256, plafond du
+certificat exact de la batterie, ∪ quadrique denom <= 12 ; distinction
+regle/densite jugee par audit, pas par le choix du zoo), squelette du
+zoo (cloture k=14 a pi*3/56) + `ladder_shift: {alpha, eig: -32}`.
+FAIT HISTORIQUE DU DOSSIER : deux presentations passent G0, G1
+(certificat exact) ET G2b jugees par la batterie gelee — -41/223 lu a
+**4,39e-05** relatif, -16/87 a 8,59e-05, les lectures les plus proches
+de la porte jamais certifiees (800 fois le record du zoo sans shift
+3,489e-02) — et la batterie les juge **REJETEE-AU-G3 : band absent**.
+-25/136 manque la porte de justesse (1,27e-04 vs 1e-04). La suite ne
+tombe plus cote horloge (V493-V495) ni cote lecture du coefficient :
+ce qui reste ouvert est G3/G4 — la bande physique (vitesse spin-2,
+cone nul) d'une presentation sur shift nomme — et les occupants nommes
+de la bande sont meubles de densite (3 rationnels q <= 256 dans la
+bande), pas regles. Audit anti-datum vert sur les 6 textes (alpha
+inclus), provenance sha256 avant run, dossier batterie retabli a
+l'etat gele (E_false-6). E_false 6/6 ; officiel 1004 s (7 runs
+batterie).
+
+**V498, quatre-vingt-troisieme compagnon (2026-11-21, MEME ordre ;
+branche B lue du status V497)** — ALG-NOUVELLE-SANS-PASSEUR-CARTES-2 :
+consolidation du dossier shift : tableau des 14 presentations
+(soumission 1 + zoo 6 + zoo2 6 + rejouees ; 14 sha256 verifies,
+litteraux egaux aux consignations) ; reproduction INDEPENDANTE du
+minimum tangentiel en mp dps 80 par reimplementation du ladder sans les
+helpers de la batterie : read10 2,076554561, residu 4,5989e-06 == la
+lecture V496 (dev 1,9e-05) ; preuve exacte independante de G1
+(arithmetique des angles : le mot grammatique tourne chaque plan de
+36g ; k minimal avec k*36p/q entier, signe par parite) rejouee sur les
+horloges du dossier : (1,-1), (3,+1), (25,+1), (14,-1), (31,+1),
+(10,-1), et pi*18/173 -> k=173 non fermable — egale aux certificats
+consignes, selftests inclus ; datum final X_c = 9,99e-05 (quadrique la
+plus proche hors bande) et consignment de la densite (3 rationnels).
+La porte G2 est mesuree fermee des DEUX cotes borneux — horloge (V495)
+et shift — au sens des regles de nommage ; l'ouverture mesuree cote
+shift (G2b passe sur nomme de densite, rejet G3 de la batterie elle-
+meme) deplace la porte ouverte restante vers G3/G4. E_false 3/3 ;
+officiel 5 s.
+
+Le dossier algèbre-nouvelle est clos des deux cotes borneux de la
+porte G2 : ni l'horloge (V493-V495) ni le shift declare (V496-V498)
+ne fournissent de nom pour la lecture du coefficient — les seules
+occupantes nommees de la bande G2b mesuree sont des coïncidences de
+densite (3 rationnels q <= 256, plancher des fractions continuees),
+rejetees par la batterie elle-meme a la porte physique G3. La porte
+ouverte restante de la suite n'est plus une porte de nommage mais de
+physique : la bande (vitesse spin-2 1+-5e-04, cone nul) d'une
+presentation sur shift nomme. Gel intact, zero coefficient ajoute.
+
+Le corpus est a 407 experiences (391 publication), 401 PASS
 + 6 rouges.
