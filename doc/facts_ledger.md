@@ -6179,5 +6179,94 @@ presentation du corpus au travers de G0-G4. La seule porte ouverte de
 la suite est physique, et le corpus ne peut pas la presenter. Dossier
 clos. Gel intact, zero coefficient ajoute.
 
-Le corpus est a 413 experiences (397 publication), 407 PASS
+**V505, quatre-vingt-dixieme compagnon (MEME ordre)** —
+PREIMAGE-PERIODE-COMPLETEE : la preimage de la porte G2 est
+cartographiee sur TOUTE la periode. Faits neufs : le ladder certifie
+est 2π-periodique AU SENS FORT — re-juge en mp dps60, deviation
+exactement NULLE (deux horloges, non pas 1e-12) ; la garde f64 du
+decalage d'argument est un conditionnement du miroir consigne a
+7,99e-12 (non juge), repli [0 ; 4π) NON declenche. Grille [0 ; 2π) pas
+1e-05 = 628 319 horloges, miroir f64 GPU certifie sur mp (20 tirages,
+max 1,00e-12), 300 traversees signe de la porte (cap 400 PAR STRATE —
+RECTIFICATION consignee : le cap global booke echantillonnait la
+fenetre et aurait detruit la reproduction V493 ; cap applique par
+strate, fenetre d'abord puis residus croissants). Polissage bisection
+f64 60 iterations puis JUGE mp dps50 : 300/300 racines a residu <=
+1e-09 (min 1,57e-16, max 9,27e-12), ZERO rejet ; les 24 racines V493
+de la fenetre [0.05 ; 1.55] reproduites a deviation NULLE ; 276
+racines JAMAIS VUEES hors fenetre. Nommage : batterie gelee V493
+(censitaire q <= 256, pi-rationnelle, fractions continues, PSLQ
+{pi, 1/pi, 16pi}) PLUS l'extension bookee — dictionnaire datum {mu,
+LOOP, COEF, REQ_DEF, DEF_CERT} en bases [1,g,X] (tol 1e-30, hauteur
+20, relations re-evaluees dps80) et polynome deg <= 4 en g/pi sur
+{1, mu, 16pi, 1/pi} : 300/300 NON-NOMMEE — 0 CENSITAIRE, 0
+RATIONNELLE-PI, 0 NOMMEE-DATUM. L'horloge ajustee 0.1999980 tient sa
+place : 1,1642488e-08 de la racine la plus proche, nommee par rien.
+def10(0.2) == feuille V411 a 0.0 ; def10(datum) == consigne V502 a
+0.0. E_false 5/5 (11 checks) ; officiel 321 s GPU 0.
+
+**V506, quatre-vingt-onzieme compagnon (MEME ordre)** —
+ORIGINE-COEFF-SANS-REGLE : la FORME de lecture elle-meme est balayee.
+Objet neuf : le miroir batche V493 fusionne avec la chaine nmax 215 de
+V501 — D[n,g] = |F_n|/LOOP pour 215 rungs x 20 349 horloges dans un
+seul processus. Grille bookee : Farey pi*p/q q <= 256 (9 540) UNION
+images de periode (2pi - g, 2pi p/q q <= 128 : 2 417) UNION colonne
+datum UNION les 24 racines V493 (REF) = 20 349 horloges, recompte
+INDEPENDANT (marche de Farey + arithmetique exacte des fractions) egal
+au direct. Balayage a*(def_n)^b, n dans [3 ; 215], b <= 12, a dans
+{1,2,3} : 7 668 formes, 156 036 132 combinaisons — SEULS 2 contacts
+sous 1e-06 : le REF qui rejoue une racine V493 a 3,11e-14, et le seul
+contact sur horloge nommee, 5,416e-07 a pi*103/221 (n=53, b=4, a=1),
+verifie mp a 5,416e-07 — cinq ordres AU-DESSUS de la porte 1e-09 ;
+zero sous 1e-09. Chance bookee (N_comb x 2e-09 / etendue) = 3,12e-03.
+Colonne datum (mesure neuve bookee) : sur TOUTE la famille, le contact
+le plus profond est la forme DECLAREE (a,b,n) = (3,10,10) — 6,663e-05
+absolu, 3,21e-05 relatif a 0.1999980 ; 1,154e-02 a 0.2. La convention
+de rung est mesuree optimale dans sa propre famille. Consistance :
+(3,10,10) rejoue COEF aux 6 racines zoo3 a <= 3,83e-13 relatif ;
+miroir f64-vs-mp aux rungs 10/64/208 a <= 1,18e-13 ; def10 du datum ==
+V502 a 1,08e-16 ; 3*def10(0.2)^10 == feuille V394 a 7,63e-14 relatif.
+E_false 5/5 ; officiel 133 s GPU 0.
+
+**V507, quatre-vingt-douzieme compagnon (MEME ordre)** —
+DATUM-CLOSE-BOXES-COMPLETEES : cloture re-etablie SANS la machinerie
+amont. Tribunal ladder dps80 (reimplementation mp.mpc, motif V498) :
+def10 des 3 racines les plus proches du cinquieme — residus vs REQ_DEF
+7,9e-15 / 2,15e-14 / 1,91e-14, accord avec la chaine gelee dps50 <=
+1,00e-15 (et V502 <= 8,88e-16) — et les 3 contacts de forme (la plus
+profonde horloge nommee pi*103/221 a 5,416e-07 ; la forme declaree du
+datum a 6,663e-05 a 0.1999980 et 1,154e-02 a 0.2) re-juges dps80 :
+accord des DEUX chaines sur le residu de forme <= 6,28e-14, porte
+1e-09 NON franchie. sha256 des 9 jsons amont consignes + relecture
+integrale (statuts == litteraux bookees, tous checks verts, aucun
+re-run GPU). Coherence croisee L1..L7 consignee ligne par ligne, 7
+vertes : les 24 racines V493 == sous-ensemble exact de V505 (dev
+nulle) ; les 300 racines de la periode toutes NON-NOMMEE ; periodicite
+confirmee (repli non declenche) ; les 6 horloges zoo3 == top-6 V505
+(dev nulle) ; les 6 horloges des tangences V500 (lecture AVEC shift
+declare) sont HORS de la preimage def10 nue (residus 4,4e-02 a 1,66) ;
+colonne datum : contact le plus profond a la forme declaree ; V506
+sans hit. Table datum_closes : 6 boites. RECTIFICATION consignee :
+l'accord du residu V506 (consigne a 8 chiffres significatifs) est juge
+au relatif 1e-07 ; le juge dur reste l'accord dps80 contre chaine
+gelee a 1e-13. E_false 3/3 + T0 ; officiel 40 s.
+
+Apres V505-V507, la chasse au nom du datum est close dans les DEUX
+dernieres boites bornees du cote lecture. La preimage n'est plus une
+fenetre : sur la periode 2π complete (628 319 horloges), 300 horloges
+lisent le coefficient a 1e-09 pres — 276 jamais vues — et pas une n'a
+de nom, ni par la batterie gelee, ni contre le dictionnaire datum {mu,
+LOOP, COEF, REQ_DEF, DEF_CERT}. La forme de lecture n'est plus une
+question ouverte : sur 7 668 formes a*(def_n)^b et 20 349 horloges
+nommees (156 millions de contacts), rien ne lit COEF a 1e-09 ; a
+l'horloge ajustee, le contact le plus profond de toute la famille est
+la forme declaree (3,10), mesuree optimale dans sa propre famille. Le
+datum — l'horloge ajustee 0.1999980 et son multiplicateur mu =
+0.9737449189568225 — n'a donc de nom dans AUCUNE boite que la racine
+genere : horloges (fenetre et periode), shifts, formes de lecture,
+algebres de mots, bande. Il est input declare, ou rien. La porte
+ouverte de la suite reste physique (G3/G4) et non presentable (V499).
+Dossier clos. Gel intact, zero coefficient ajoute.
+
+Le corpus est a 416 experiences (400 publication), 410 PASS
 + 6 rouges.

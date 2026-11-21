@@ -12546,3 +12546,66 @@ l'horloge ajustee. Verdicts : ALG-LIENS-CLOTURE-G3-SEULE (attendu) /
 ALG-LIENS-CLOTURE-INCOHERENTE (garde rouge). E_false 3 : dps80 reproduit
 V502 a <= 1e-13 ; identite S@S==I exacte ; table zoo 6+zoo2 6+zoo3 8 = sha256
 recomputes egaux aux consignations ; T0. Officiel <= 10 min.
+
+## V505 - preimage-periode-complete (2026-11-21, ordre auteur « trouve et fournis le mecanisme qui nomme le datum »)
+
+Question : la carte de la preimage G2 de V493 s'arretait a [0.05 ; 1.55] ;
+le ladder certifie est 2π-periodique — que donne la periode ENTIERE ?
+Grille [0, 2π) pas 1e-05 (628 319 points consignes), miroir f64 GPU 0
+(f64_def10 V493 recopie), brackets |def10 - REQ_DEF| <= 1e-07, polissage
+bisection f64 60 it + VERIF mp dps50 (porte 1e-09, raffinement <= 8
+bisections mp), cap 400 racines par residu croissant. Chaque racine passe
+la batterie de nommage gelee de V493 (censitaire, pi-rationnelle q <= 256,
+CF cap 1e6, PSLQ {pi, 1/pi, 16pi} maxcoeff 1e6, degre 4 en g/pi) ETAT
+EXTENSION BOOKEE ICI : dictionnaire datum {mu, LOOP, COEF, REQ_DEF,
+DEF_CERT} deg <= 4 hauteur 20. Garde de periodicite 2π consigne. Attendu :
+toute racine hors [0.05 ; 1.55] NON-NOMMEE ; les 24 racines V493 reproduites
+a <= 1e-12. Verdicts : PREIMAGE-PERIODE-COMPLETEE (attendu) /
+PREIMAGE-PERIODE-NOMMEE (une racine de classe REGLE — alors V506-ter
+soumission zoo4 + tribunal avant tout claim, pli arrete au commit pieces).
+E_false 5 : (1) ancres def10(0.2) = feuille V411 <= 1e-12 et def10(0.1999980)
+== consigne V502 <= 1e-12 ; (2) miroir f64-vs-mp 20 tirages graine 5050515
+<= 1e-9 ; (3) les 24 racines V493 reproduites <= 1e-12 ; (4) periodicite
+def10(g+2π) == def10(g) a 10 points f64 (2 mp) <= 1e-12 — sinon repli
+consigne [0 ; 4π) ; (5) T0 gpu+threads+compte grille == 628 319. Officiel <= 15 min GPU.
+
+## V506 - forme-lecture-origine (meme ordre)
+
+Question : la forme de lecture 3*def10^10 est une convention declaree
+(rung pair (3,10)) — existe-t-il UNE forme a*(def_n)^b, n ∈ [3 ; 215],
+b <= 12, a ∈ {1,2,3}, qui lise COEF a <= 1e-09 (mp) a une horloge NOMMEE
+(censitaire, Farey pi*p/q q <= 256 et images de periode, ~80k consigne
++ recompte) ou a la colonne datum {0.2 ; 0.1999980} ? Chaîne f64 GPU
+nmax 215 batchee sur la grille d'horloges nommees (chunk 20 000),
+contacts |a*def_n^b - COEF| minimises par matrice argmin GPU, verification
+mp dps50 des 5 contacts f64 les plus profonds (chaine nmax=n) avec porte
+1e-09. Consignation : la colonne datum (contact le plus profond a
+l'horloge ajustee sur toute la famille de formes — mesure neuve) et
+chance bookee N_comb × 2e-09 / etendue. Consistance interne exigee :
+(n=10, b=10, a=3) aux 6 racines zoo3 rejoue COEF <= 1e-11. Verdicts :
+ORIGINE-COEFF-SANS-REGLE (attendu) / ORIGINE-COEFF-LUE (forme + horloge
+nommee ou datum exact a 1e-12 — tribunal dps80 AVANT claim). E_false 5 :
+(1) consistance zoo3 ci-dessus ; (2) miroir f64-vs-mp 8 tirages graine
+5060514 sur n ∈ {10, 64, 208} <= 1e-9 ; (3) colonne datum rejoue
+def10(0.1999980) == V502 ; (4) recompte independant du compte d'horlogres
+nommees ; (5) T0. Officiel <= 25 min GPU.
+
+## V507 - datum-consolidation (meme ordre)
+
+Question : la cloture « le datum n'a pas de nom » est-elle etablie
+INDEPENDAMMENT et la publication dit-elle l'etat complet de la chasse ?
+Reverification ladder dps80 independent (motif V498) des 3 racines les
+plus proches du cinquieme <= 1e-13 ; table complete preimage periode x
+classes + table origine (forme, rung, horloge, residu mp des 5 verifies) ;
+sha256 des jsons V505/V506 consignés ; cohérence avec les consignes
+V493/V496/V500/V502 (24 racines, tangence pi*3/56, contacts V500,
+preimages zoo3) consignee ligne par ligne. Puis PLI PAPIER COMPLET :
+clauses V505/V506 appendues a la cellule O8 (cont.) (l.~1246, avant le
+` |` final), append de cloture dans la liste « Open remain: the ladder
+base origin... » de la ligne O8 (l.~1245), paragraphes ledger V505-V507
+(90e/91e/92e compagnons) + paragraphe de cloture + totaux, 3 lignes
+README, build. Verdicts : DATUM-CLOSE-BOXES-COMPLETEES (attendu) /
+DATUM-NOMME-MECANISME (si hit amont — alors branche C bookee, voir
+branche) / DATUM-CLOTURE-INCOHERENTE (garde rouge). E_false 3 : dps80
+<= 1e-13 sur 3 racines ; sha256 jsons amont egaux aux reconstitutions ;
+greps papier == 1 chacun ; T0. Officiel <= 10 min.
