@@ -1,0 +1,9 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V504_zoo3_consolidation/../../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V504_zoo3_consolidation/../../../../.venv
+[    0.9s] OK   T0 : 32 threads + CL10_ANGLE epingle + numpy backend
+[    0.9s] OK   T0-compte : 2 horloges zoo3 a reproduire (PASSEUR-PARTIEL-CONSTRUIT, dps 50)
+[    6.6s] OK   E_false-1 : ladder dps50 INDEPENDANT (V498, mp.mpc explicite) reproduit V502 max |dev| 2.55e-15 <= 1e-13 ; residus racines vs REQ_DEF max 7.88e-15 <= 1e-12 (6 s pool fork)
+[    6.6s] OK   E_false-2 : identite S@S == I EXACTE — preuve monomiale entiere (32 non nuls, 32 2-cycles, produits diagonale +1, matmul entier, S == S†) ; done W = S.S = I dans tout anneau — fermeture k=1 a TOUTES les horloges (dont tout pi*p/q)
+[    6.6s] OK   E_false-3 : table consolidée zoo 6 + zoo2 6 + zoo3 non-evalue = sha256 recomputes EGAUX aux consignations des dossiers geles, verdicts egaux aux litteraux enregistres ; census G1 conforme
+[    6.6s] OK   VERDICT : ALG-LIENS-CLOTURE-G3-SEULE — tout mot constant de la grammaire ferme k=1 a toute horloge (identite entiere), AUCUN pi-rationnel ne lit G2 nu, les seules horloges qui lisent sont les 24 preimage NON-NOMMEE de V493 ; le scelle datum est la seule porte qui frappe l'horloge ajustee
+[    6.6s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V504_zoo3_consolidation/results/v504_zoo3_consolidation_smoke.json

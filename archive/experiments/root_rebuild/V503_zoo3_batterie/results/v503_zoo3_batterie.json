@@ -1,0 +1,413 @@
+{
+ "status": "PASSEUR-PARTIEL-CERTIFIE-G3",
+ "verdict": "PASSEUR-PARTIEL-CERTIFIE-G3",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0
+  },
+  "gel": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "freeze_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "gel_apres": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "table_verdicts": [
+   {
+    "slug": "passeur_r1",
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "attendu_conforme": true
+   },
+   {
+    "slug": "passeur_r2",
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "attendu_conforme": true
+   },
+   {
+    "slug": "passeur_r3",
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "attendu_conforme": true
+   },
+   {
+    "slug": "passeur_r4",
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "attendu_conforme": true
+   },
+   {
+    "slug": "passeur_r5",
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "attendu_conforme": true
+   },
+   {
+    "slug": "passeur_r6",
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "attendu_conforme": true
+   },
+   {
+    "slug": "controle_pi3_56",
+    "status_batterie": "CANDIDAT-G2-MANQUE",
+    "attendu_conforme": true
+   },
+   {
+    "slug": "temoin_horloge_ajustee",
+    "status_batterie": "MACHINERY-BROKEN",
+    "attendu_conforme": true
+   }
+  ],
+  "datum_le_plus_proche_zoo3": {
+   "min_read10_vs_COEF_rel": 9.08895194570167e-14,
+   "note": "le plus proche contact coefficient (G2b) jamais certifie par la batterie gelee \u2014 precedent V497 : 4,39e-05"
+  },
+  "candidats": [
+   {
+    "folder": "01_passeur_r1",
+    "slug": "passeur_r1",
+    "clock": "0.19999798835751165",
+    "sha256": "11bfe8762900bb638586f3b748a19b5233ff5c97d7dce16de37bb5d517a0f43d",
+    "rc": 0,
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": false,
+     "G4": false
+    },
+    "datum_hit": false,
+    "first_failed_gate": "G3",
+    "G1": {
+     "first_close_k": 1,
+     "min_dev_dps50": "0.0",
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.19999798835751165",
+      "def10": 0.9638787569864193,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.076564111174021,
+      "read10_vs_COEF_rel": 9.08895194570167e-14,
+      "G2b_ok": true
+     }
+    ],
+    "failed_checks": []
+   },
+   {
+    "folder": "02_passeur_r2",
+    "slug": "passeur_r2",
+    "clock": "0.18666394110730733",
+    "sha256": "5aea174e2910d7a871f4c3b492345628785d12097affa9602a2f7f0bf0553c95",
+    "rc": 0,
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": false,
+     "G4": false
+    },
+    "datum_hit": false,
+    "first_failed_gate": "G3",
+    "G1": {
+     "first_close_k": 1,
+     "min_dev_dps50": "0.0",
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.18666394110730733",
+      "def10": 0.9638787569864318,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.0765641111742887,
+      "read10_vs_COEF_rel": 2.198457082395604e-13,
+      "G2b_ok": true
+     }
+    ],
+    "failed_checks": []
+   },
+   {
+    "folder": "03_passeur_r3",
+    "slug": "passeur_r3",
+    "clock": "0.17213787230135974",
+    "sha256": "ba77337470c9cd5ca63d2daa58f0b608e584e17dda76bff09cedb5db67a8ebd4",
+    "rc": 0,
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": false,
+     "G4": false
+    },
+    "datum_hit": false,
+    "first_failed_gate": "G3",
+    "G1": {
+     "first_close_k": 1,
+     "min_dev_dps50": "0.0",
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.17213787230135974",
+      "def10": 0.9638787569863909,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.0765641111734086,
+      "read10_vs_COEF_rel": 2.0402023896939748e-13,
+      "G2b_ok": true
+     }
+    ],
+    "failed_checks": []
+   },
+   {
+    "folder": "04_passeur_r4",
+    "slug": "passeur_r4",
+    "clock": "0.23090441052389943",
+    "sha256": "b7fb7036a294a689f00c8258b05a2b7141d827635b0db17bc3542ce7031a0567",
+    "rc": 0,
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": false,
+     "G4": false
+    },
+    "datum_hit": false,
+    "first_failed_gate": "G3",
+    "G1": {
+     "first_close_k": 1,
+     "min_dev_dps50": "0.0",
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.23090441052389943",
+      "def10": 0.9638787569863936,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.0765641111734663,
+      "read10_vs_COEF_rel": 1.7621873890019237e-13,
+      "G2b_ok": true
+     }
+    ],
+    "failed_checks": []
+   },
+   {
+    "folder": "05_passeur_r5",
+    "slug": "passeur_r5",
+    "clock": "0.1682224462626833",
+    "sha256": "f9515aa07cd19abc5a4164b09b9232340f0bedbe3c4804608bcb4f35caadca83",
+    "rc": 0,
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": false,
+     "G4": false
+    },
+    "datum_hit": false,
+    "first_failed_gate": "G3",
+    "G1": {
+     "first_close_k": 1,
+     "min_dev_dps50": "0.0",
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.1682224462626833",
+      "def10": 0.9638787569863737,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.0765641111730377,
+      "read10_vs_COEF_rel": 3.825914124908303e-13,
+      "G2b_ok": true
+     }
+    ],
+    "failed_checks": []
+   },
+   {
+    "folder": "06_passeur_r6",
+    "slug": "passeur_r6",
+    "clock": "0.23264970030658877",
+    "sha256": "f349686e348fd5f86b596b16744b8128c2188b1e5b3354dfe2e410293532ca70",
+    "rc": 0,
+    "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": false,
+     "G4": false
+    },
+    "datum_hit": false,
+    "first_failed_gate": "G3",
+    "G1": {
+     "first_close_k": 1,
+     "min_dev_dps50": "0.0",
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.23264970030658877",
+      "def10": 0.9638787569863979,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.0765641111735595,
+      "read10_vs_COEF_rel": 1.3130862340378412e-13,
+      "G2b_ok": true
+     }
+    ],
+    "failed_checks": []
+   },
+   {
+    "folder": "07_controle_pi3_56",
+    "slug": "controle_pi3_56",
+    "clock": "pi*3/56",
+    "sha256": "dc1185b513d8be2d21bde3aef99bb2ae3d2872933dcf2714f9fb9ab200ded9f4",
+    "rc": 0,
+    "status_batterie": "CANDIDAT-G2-MANQUE",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "datum_hit": false,
+    "first_failed_gate": "G2",
+    "G1": {
+     "first_close_k": 1,
+     "min_dev_dps50": "0.0",
+     "exact_certificate": [
+      1,
+      1
+     ],
+     "gate": "1.0e-30"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*3/56",
+      "def10": 0.9201706361044445,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 1.3055844142760211,
+      "read10_vs_COEF_rel": 0.3712766163824312,
+      "G2b_ok": false
+     }
+    ],
+    "failed_checks": []
+   },
+   {
+    "folder": "08_temoin_horloge_ajustee",
+    "slug": "temoin_horloge_ajustee",
+    "clock": "0.1999980",
+    "sha256": "1cab07d5212f63c70cd4154c22fb071defd16fad024e1cdb8df9eddf8403ef1b",
+    "rc": 1,
+    "status_batterie": "MACHINERY-BROKEN",
+    "gate_results": {
+     "G0": true,
+     "G1": true,
+     "G2": true,
+     "G3": false,
+     "G4": false
+    },
+    "datum_hit": true,
+    "first_failed_gate": "G3",
+    "G1": {
+     "first_close_k": 1,
+     "min_dev_dps50": "0.0",
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.1999980",
+      "def10": 0.9638818498501363,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 2.0766307442695986,
+      "read10_vs_COEF_rel": 3.208814763186451e-05,
+      "G2b_ok": true
+     }
+    ],
+    "failed_checks": [
+     "datum-audit: the six booked decimals hit NO constant of the presentation (numeric + raw text): HIT -> G4 = PORTEE-FERTEE-DATUM",
+     "VERDICT: MACHINERY-BROKEN"
+    ]
+   }
+  ],
+  "duree_s": 690.440988779068,
+  "dossier_batterie_retabli": {
+   "sha256_retablis": {
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/presentation.json": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/results/v440_author_presentation_battery.json": "34d9ed61750b3cf2384989f4457d1b9976c3296a87e65874496159b9f4198c13",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/submission_provenance.md": "836bd916b2b41596320e788cc7df430308a298f22cffd470ffe117618fed35e4"
+   },
+   "ok": true
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : V502 lu \u2014 statut PASSEUR-PARTIEL-CONSTRUIT == PASSEUR-PARTIEL-CONSTRUIT",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : gel intact \u2014 git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : 8 presentations lues de soumissions/, sha256 == consignations du json V502 (avant tout run)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : gel re-verifie APRES les 8 runs \u2014 git diff vide ET sha256 8435101c66f8de9d == freeze",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : table des 8 litteraux batterie == attendus bookees (6 x REJETEE-AU-G3 G2b<=1e-11, controle REJETEE-AU-G2 k=1, temoin frappe du scelle) ; datum zoo3 min rel 9.09e-14",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : PASSEUR-PARTIEL-CERTIFIE-G3 \u2014 8 soumissions jugees par la batterie gelee ; plus proche contact G2b certifie 9.09e-14",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-6 (amendement du pli V494) : dossier batterie retabli a l'etat gele \u2014 3 fichiers sha256 == snapshot",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "PASSEUR-PARTIEL-CERTIFIE-G3"
+ }
+}

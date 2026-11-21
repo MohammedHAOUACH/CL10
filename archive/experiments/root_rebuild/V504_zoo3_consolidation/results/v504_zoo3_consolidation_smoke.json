@@ -1,0 +1,164 @@
+{
+ "status": "ALG-LIENS-CLOTURE-G3-SEULE",
+ "verdict": "ALG-LIENS-CLOTURE-G3-SEULE",
+ "data": {
+  "ladder_independant": {
+   "rows": [
+    {
+     "clock": "0.1999980",
+     "def10_dps50": 0.9638818498501388,
+     "def10_consigne_V502": 0.9638818498501363,
+     "abs_dev": 2.55351295663786e-15,
+     "resid_vs_REQ_DEF": 3.0928637282379157e-06,
+     "read10_rel_vs_COEF": 3.2088147658382864e-05
+    },
+    {
+     "clock": "0.19999798835751165",
+     "def10_dps50": 0.9638787569864185,
+     "def10_consigne_V502": 0.9638787569864193,
+     "abs_dev": 8.881784197001252e-16,
+     "resid_vs_REQ_DEF": 7.882583474838611e-15,
+     "read10_rel_vs_COEF": 8.169363866489502e-14
+    }
+   ],
+   "max_abs_dev_vs_V502": 2.55351295663786e-15,
+   "max_resid_vs_REQ_DEF": 7.882583474838611e-15
+  },
+  "identite_symbolique": {
+   "monomiale_nz": 32,
+   "deux_cycles": 32,
+   "produits_diagonale_tous_un": true,
+   "matmul_entier_S2_eq_I": true,
+   "S_eq_S_transpose": true,
+   "exact": true
+  },
+  "census_G1": {
+   "closures_pi_rationnelles_k1": "le mot constant ne depend pas de g : W = I prouve en entiers (E_false-2) ; le certificat cyclotomique exact de la batterie est donc disponible a TOUTE horloge pi*p/q reduite q <= 256 (grammaire gel\u00e9e) \u2014 instance certifiee par la batterie : controle zoo3 pi*3/56 (1, +1)",
+   "G2_nu_pi_rationnel": "aucune horloge pi-rationale ne passe G2 sans shift (V493 preimage : 24 racines NON-NOMMEE ; V496/V500 : tangence seulement a la famille pi*3/56 AVEC shift declare, G2 nu en echec a pi*3/56 \u2014 rel 3,71e-01 mesure V502)",
+   "note_smoke": "lectures G1 V503 non evaluees en smoke"
+  },
+  "table_consolidree": {
+   "zoo_V494": {
+    "status": "SOUMISSIONS-ZOO-CLOSEES",
+    "rows": [
+     {
+      "clock": "pi*2/27",
+      "sha256": "f057b46e47db4d69fa22bc20b256c90af2513038b4e5b12313a81f520c106703",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*11/25",
+      "sha256": "3e7f5140b2b4728b71c00375a5f5a6391e272d5093b57fa33e546451746d22d7",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*3/56",
+      "sha256": "bcdfb84a14ae4400e73e6d2885506840d7ebd35d83d9e6c1ec98f685d9a76f8d",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*5/68",
+      "sha256": "3e223f03bb745ad4285190767de6ec3c44a109d4eb094d69bad28391b8c0235f",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*83/186",
+      "sha256": "468d0e2c2d8cba2f94b49be89e824a9399b42b849a9043123ffc918512fe772c",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*49/120",
+      "sha256": "e0c136876d0740e0fd35bf0d9a21d8806347079ecef72ea39513c33e27685cc3",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     }
+    ]
+   },
+   "zoo2_V497": {
+    "status": "SOUMISSIONS-ZOO2-CLOSEES",
+    "rows": [
+     {
+      "clock": "pi*3/56",
+      "sha256": "5549b4e679e53599a494918e3cf2cc66a9a82cc4975a73ce2eeaeb4819a6fafd",
+      "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*3/56",
+      "sha256": "68a941f36d747d00b517cd60088079f19df394251c59415b85013d9775aa9f16",
+      "status_batterie": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*3/56",
+      "sha256": "c9166a1def91537e8e6abf0e1433f0eaddb5a83a5a34f800b831972eab542caa",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*3/56",
+      "sha256": "fcaf5cc37c3cee946d9e2bd1650262df9f8f9f7324226efbb38b5cdc9213e6f0",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*3/56",
+      "sha256": "6924d36cb7c68c57912dda4094565a2c6771803111d429a7dace2b96c48218b4",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     },
+     {
+      "clock": "pi*3/56",
+      "sha256": "705fbcfc07a9401e106be1467280ca09c8d0295a0a478644d346d4a02e60078e",
+      "status_batterie": "CANDIDAT-G2-MANQUE",
+      "sha256_recompute_present": true
+     }
+    ]
+   }
+  },
+  "duree_s": 6.5560314655303955,
+  "parallelisme": {
+   "pool": "fork mp ladder80",
+   "max_processus": 32,
+   "jobs": 2
+  },
+  "checks": [
+   {
+    "name": "T0 : 32 threads + CL10_ANGLE epingle + numpy backend",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-compte : 2 horloges zoo3 a reproduire (PASSEUR-PARTIEL-CONSTRUIT, dps 50)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : ladder dps50 INDEPENDANT (V498, mp.mpc explicite) reproduit V502 max |dev| 2.55e-15 <= 1e-13 ; residus racines vs REQ_DEF max 7.88e-15 <= 1e-12 (6 s pool fork)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : identite S@S == I EXACTE \u2014 preuve monomiale entiere (32 non nuls, 32 2-cycles, produits diagonale +1, matmul entier, S == S\u2020) ; done W = S.S = I dans tout anneau \u2014 fermeture k=1 a TOUTES les horloges (dont tout pi*p/q)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : table consolid\u00e9e zoo 6 + zoo2 6 + zoo3 non-evalue = sha256 recomputes EGAUX aux consignations des dossiers geles, verdicts egaux aux litteraux enregistres ; census G1 conforme",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : ALG-LIENS-CLOTURE-G3-SEULE \u2014 tout mot constant de la grammaire ferme k=1 a toute horloge (identite entiere), AUCUN pi-rationnel ne lit G2 nu, les seules horloges qui lisent sont les 24 preimage NON-NOMMEE de V493 ; le scelle datum est la seule porte qui frappe l'horloge ajustee",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "ALG-LIENS-CLOTURE-G3-SEULE"
+ }
+}

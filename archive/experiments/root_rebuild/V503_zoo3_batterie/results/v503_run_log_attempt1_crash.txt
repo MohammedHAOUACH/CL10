@@ -1,0 +1,31 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V503_zoo3_batterie/../../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V503_zoo3_batterie/../../../../.venv
+[    0.4s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.4s] OK   E_false-5 : V502 lu — statut PASSEUR-PARTIEL-CONSTRUIT == PASSEUR-PARTIEL-CONSTRUIT
+[    0.4s] OK   E_false-1 : gel intact — git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json
+[    0.4s] OK   E_false-2 : 8 presentations lues de soumissions/, sha256 == consignations du json V502 (avant tout run)
+[    0.4s] provenance consignee (8 soumissions) — sha256 avant run
+[  109.4s] batterie passeur_r1 : status REJETEE-AU-G3 (NOT-EVALUE: band absent) (rc 0, 109 s)
+[  109.4s] passeur_r1 juge : REJETEE-AU-G3 (NOT-EVALUE: band absent) (rows [('bare', 9.08895194570167e-14)])
+[  258.7s] batterie passeur_r2 : status REJETEE-AU-G3 (NOT-EVALUE: band absent) (rc 0, 259 s)
+[  258.7s] passeur_r2 juge : REJETEE-AU-G3 (NOT-EVALUE: band absent) (rows [('bare', 2.198457082395604e-13)])
+[  363.6s] batterie passeur_r3 : status REJETEE-AU-G3 (NOT-EVALUE: band absent) (rc 0, 364 s)
+[  363.6s] passeur_r3 juge : REJETEE-AU-G3 (NOT-EVALUE: band absent) (rows [('bare', 2.0402023896939748e-13)])
+[  450.1s] batterie passeur_r4 : status REJETEE-AU-G3 (NOT-EVALUE: band absent) (rc 0, 450 s)
+[  450.1s] passeur_r4 juge : REJETEE-AU-G3 (NOT-EVALUE: band absent) (rows [('bare', 1.7621873890019237e-13)])
+[  536.2s] batterie passeur_r5 : status REJETEE-AU-G3 (NOT-EVALUE: band absent) (rc 0, 536 s)
+[  536.2s] passeur_r5 juge : REJETEE-AU-G3 (NOT-EVALUE: band absent) (rows [('bare', 3.825914124908303e-13)])
+[  622.3s] batterie passeur_r6 : status REJETEE-AU-G3 (NOT-EVALUE: band absent) (rc 0, 622 s)
+[  622.3s] passeur_r6 juge : REJETEE-AU-G3 (NOT-EVALUE: band absent) (rows [('bare', 1.3130862340378412e-13)])
+[  708.3s] batterie controle_pi3_56 : status CANDIDAT-G2-MANQUE (rc 0, 708 s)
+[  708.3s] controle_pi3_56 juge : CANDIDAT-G2-MANQUE (rows [('bare', 0.3712766163824312)])
+[  793.9s] batterie temoin_horloge_ajustee : status MACHINERY-BROKEN (rc 1, 794 s)
+[  793.9s] temoin_horloge_ajustee juge : MACHINERY-BROKEN (rows [('bare', 3.208814763186451e-05)])
+[  793.9s] OK   E_false-4 : gel re-verifie APRES les 8 runs — git diff vide ET sha256 8435101c66f8de9d == freeze
+Traceback (most recent call last):
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V503_zoo3_batterie/V503_zoo3_batterie.py", line 387, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V503_zoo3_batterie/V503_zoo3_batterie.py", line 362, in main
+    ok3 &= ok_s
+TypeError: unsupported operand type(s) for &=: 'bool' and 'list'

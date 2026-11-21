@@ -1,0 +1,8 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V503_zoo3_batterie/../../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/yo/Desktop/code/CL10/.venv, got /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V503_zoo3_batterie/../../../../.venv
+[    0.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.3s] OK   E_false-5 : V502 lu — statut PASSEUR-PARTIEL-CONSTRUIT == PASSEUR-PARTIEL-CONSTRUIT
+[    0.3s] OK   E_false-1 : gel intact — git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json
+[    0.3s] OK   SMOKE : garde gel + snapshot seuls — aucune soumission en smoke (consigne 0)
+[    0.3s] OK   E_false-6 (amendement du pli V494) : dossier batterie retabli a l'etat gele — 3 fichiers sha256 == snapshot
+[    0.3s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V503_zoo3_batterie/results/v503_zoo3_batterie_smoke.json

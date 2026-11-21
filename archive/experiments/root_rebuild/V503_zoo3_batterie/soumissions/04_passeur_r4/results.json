@@ -1,0 +1,194 @@
+{
+ "id": "V440_author_presentation_battery",
+ "tier": 1,
+ "suite": 307,
+ "status": "REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+ "pass": true,
+ "data": {
+  "freeze": {
+   "battery_sha256_at_run": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "battery_sha256_at_gel": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "note": "the battery was written and committed BEFORE any presentation existed; gel hash pinned in freeze.json at commit time"
+  },
+  "submission": {
+   "present": true,
+   "path": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/presentation.json",
+   "sha256": "b7fb7036a294a689f00c8258b05a2b7141d827635b0db17bc3542ce7031a0567",
+   "name": "zoo3-04 : mot constant S.S, S = H32[0]*W32 (involution d'echange racine de Cl(10,0), bloc V201 verbatim de V492 ; entrees monomiales +-1 exactes, S*S = I et S\u2020 = S en arithmetique entiere \u2014 le mot ferme I a TOUTE horloge, clause Hermite-Lindemann V440 consignee) ; band absent (G3/G4 NOT-EVALUE) ; construction V502, soumission V503 ; horloge = racine G2a NON-NOMMEE mesuree par V493 (def10 rung-10 = REQ_DEF au residu consigne)",
+   "n_generators": 1,
+   "n_letters": 2,
+   "has_clock": true,
+   "has_ladder_shift": false,
+   "has_band": false
+  },
+  "G0": {
+   "rows": [
+    {
+     "gen": "echange0",
+     "path": "exact",
+     "dev": 0,
+     "ok": true
+    }
+   ],
+   "note": "exact: A^dag A = I over Z[i]-fractions (zero tolerance); float path: mp dps40 <= 1e-30 (V438 A-unit precedent)"
+  },
+  "G1": {
+   "clock": "0.23090441052389943",
+   "min_dev_dps50": "0.0",
+   "argmin_k": 1,
+   "first_close_k": 1,
+   "first_close_sign": 1,
+   "exact_certificate": "noexact",
+   "gate": "1.0e-30",
+   "dev_at_clock_minus_1e-4": "0.0",
+   "dev_at_clock_plus_1e-4": "0.0",
+   "slope_at_clock": "1.0e-9"
+  },
+  "G2": {
+   "bare_replay_anchor": {
+    "def10_bare_mp_at_0.2": 0.9644132015482024,
+    "V411_leaf": 0.9644132015482024,
+    "abs_diff": 0.0,
+    "gate": 1e-12
+   },
+   "doors_arithmetique": {
+    "ratio": "0.9898678167368703008789024",
+    "V392_leaf": 0.9898678167368703,
+    "dev": "8.79e-19",
+    "gate": "1e-14"
+   },
+   "inherited_fifth_replay": {
+    "read": 2.088106865906787,
+    "COEF": 2.076564111173832,
+    "rel_miss": 0.00555858336896225,
+    "note": "V394 rule (ii): the only inheritable read when no word algebra exists - NOT a door"
+   },
+   "rows": [
+    {
+     "variant": "bare",
+     "clock": "0.23090441052389943",
+     "def10": 0.9638787569863936,
+     "deficit_full": null,
+     "G2a_ok": false,
+     "read10": 2.0765641111734663,
+     "read10_vs_COEF_rel": 1.7621873890019237e-13,
+     "G2b_ok": true
+    }
+   ]
+  },
+  "datum_audit": {
+   "booked_decimals": [
+    "0.2",
+    "0.1999980",
+    "2.076564111173832",
+    "0.9638787569864106",
+    "0.9737449189568225",
+    "0.9898678167368703"
+   ],
+   "audit": {
+    "0.2": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.1999980": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "2.076564111173832": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9638787569864106": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9737449189568225": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9898678167368703": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    }
+   },
+   "note": "the datum inside the presentation is the fault V394 named; the Hermite-Lindemann clause (closure at a clock that is not pi-rational forces e^{ig} algebraic) is the only clean exit; audit semantics V438 numeric equality + raw-text occurrence"
+  },
+  "chance": {
+   "G1": 5.859375e-09,
+   "G1_formula": "window 1.5 x 1e-12 / (K^2 x slope at the candidate clock, measured central diff 1e-4) - V438 pattern",
+   "G2a": 2e-09,
+   "G2b": 0.0002,
+   "G2_formula": "uniform over the deficit interval (2e-9 wide gate at unit range) / relative 1e-4 x 2",
+   "G3": 0.0005,
+   "G3_formula": "uniform speed interval width 2 x gate 5e-4",
+   "G4": 3.183098861837907e-09,
+   "G4_formula": "gapless-window fraction 1e-8/pi (phase range) - rho and anisotropy inequalities are structural (not chance windows), consigned as such",
+   "gate_booked": "each <= 1e-1"
+  },
+  "verdict_tree": {
+   "gate_results": {
+    "G0": true,
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": false
+   },
+   "datum_hit": false,
+   "first_failed_gate": "G3",
+   "rule": "five doors (G0..G4) all pass -> HIT-NEW-ALGEBRA-PROPOSE (V441 tribunal BEFORE any claim); G0+G1 pass but G2 misses -> CANDIDAT-G2-MANQUE; else REJETEE-AU-G<n> with the value consigned; off-format or unsubmitted -> BATTERIE-INAPPLICABLE; failed guard -> MACHINERY-BROKEN"
+  }
+ },
+ "checks": [
+  {
+   "name": "freeze: battery self-hash == gel-commit hash (the code cannot have adapted to the content)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "presentation-parsed: schema conformed (generators exact Fraction/float entries, word letters, clock+, ladder_shift-, band-)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G0-unitarity: every generator exactly unitary (or mp dps40 <= 1e-30): all pass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G1-selftest: exact cyclotomic engine certifies the 2x2 rotation closing at pi*1/2 (expect (2, -1), got (2, -1)) and declines the non-pi-rational clock 0.2 (got 'noexact')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G1-closure at their own clock 0.23090441052389943: first close k=1 sign 1 (min dev 0.0, gate 1.0e-30; exact cert 'noexact')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G2-reanchor+contact: bare rung-10 replay 0.964413201548 vs V411 leaf 0.964413201548 (<= 1e-12) AND doors 0.989867816737 (dev 8.79e-19 <= 1e-14) AND inherited-fifth replay (miss 5.558583e-03) AND contact at their clock 0.23090441052389943 EVALUATED (1 rows or FAIL-INHERITED consigned): deficits [None] vs 0.9638787569864106; reads [2.0765641111734663] (rel [1.7621873890019237e-13]); candidate pass = True (gate result feeds the verdict, not the check)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "datum-audit: the six booked decimals hit NO constant of the presentation (numeric + raw text): CLEAN",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G3-G4-band: engine selftest (synthetic SU(2) node: gap/rho/v2/aniso at analytic values) OK ; band NOT-EVALUE (no band block) ; G3 |v2-1| <= 5e-4 -> None ; G4 (gap, rho, aniso vs gates, datum seal: False) -> None (gate results feed the verdict, not the check)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "chance: per-gate expectations G1 5.86e-09 G2 2e-9/2e-4 G3 5e-4 G4 3.18e-09 all <= 1e-1 booked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "VERDICT: REJETEE-AU-G3 (NOT-EVALUE: band absent)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "property": "frozen battery over the author's presentation JSON (the human step V394 named): generators with exact entries, word-product clock closure (exact cyclotomic certificate or dps50/1e-12 portiques), certified-skeleton rung-10 coefficient contact, spin-2 speed and cone measured on the presentation's own band block (ADDENDA bis, V192 formulas verbatim), datum anti-smuggling audit, booked per-gate chance, code frozen and hashed BEFORE any submission"
+}

@@ -1,0 +1,669 @@
+{
+ "status": "PASSEUR-PARTIEL-CONSTRUIT",
+ "verdict": "PASSEUR-PARTIEL-CONSTRUIT",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "echanges": [
+   {
+    "c": 0,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 1,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 2,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 3,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 4,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 5,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 6,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 7,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 8,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   },
+   {
+    "c": 9,
+    "max_S2_minus_I": 0.0,
+    "max_S_minus_Sdag": 0.0,
+    "max_S_W_plus_W_S": 0.0,
+    "max_SdagS_minus_I": 0.0
+   }
+  ],
+  "replique_exacte": {
+   "monomiale": true,
+   "nonzeros": 32,
+   "S2_eq_I_entier": true,
+   "S_eq_S_transpose_entier": true
+  },
+  "racines": [
+   {
+    "g": "0.19999798835751165",
+    "resid_V493": 8.86027e-15,
+    "def10_mp50": 0.9638787569864193,
+    "resid_mp50_vs_REQ_DEF": 8.770761894538737e-15
+   },
+   {
+    "g": "0.18666394110730733",
+    "resid_V493": 2.1218e-14,
+    "def10_mp50": 0.9638787569864318,
+    "resid_mp50_vs_REQ_DEF": 2.120525977034049e-14
+   },
+   {
+    "g": "0.17213787230135974",
+    "resid_V493": 1.96252e-14,
+    "def10_mp50": 0.9638787569863909,
+    "resid_mp50_vs_REQ_DEF": 1.965094753586527e-14
+   },
+   {
+    "g": "0.23090441052389943",
+    "resid_V493": 1.70338e-14,
+    "def10_mp50": 0.9638787569863936,
+    "resid_mp50_vs_REQ_DEF": 1.6986412276764895e-14
+   },
+   {
+    "g": "0.1682224462626833",
+    "resid_V493": 3.69137e-14,
+    "def10_mp50": 0.9638787569863737,
+    "resid_mp50_vs_REQ_DEF": 3.68594044175552e-14
+   },
+   {
+    "g": "0.23264970030658877",
+    "resid_V493": 1.26669e-14,
+    "def10_mp50": 0.9638787569863979,
+    "resid_mp50_vs_REQ_DEF": 1.2656542480726785e-14
+   },
+   {
+    "g": "0.2640799758213086",
+    "resid_V493": 7.37458e-15,
+    "def10_mp50": 0.9638787569864031,
+    "resid_mp50_vs_REQ_DEF": 7.438494264988549e-15
+   },
+   {
+    "g": "0.13263322385070064",
+    "resid_V493": 1.56576e-16,
+    "def10_mp50": 0.9638787569864108,
+    "resid_mp50_vs_REQ_DEF": 2.220446049250313e-16
+   },
+   {
+    "g": "0.13205863884211405",
+    "resid_V493": 2.95815e-15,
+    "def10_mp50": 0.9638787569864077,
+    "resid_mp50_vs_REQ_DEF": 2.886579864025407e-15
+   },
+   {
+    "g": "0.2841797784906318",
+    "resid_V493": 1.22314e-14,
+    "def10_mp50": 0.9638787569863985,
+    "resid_mp50_vs_REQ_DEF": 1.2101430968414206e-14
+   },
+   {
+    "g": "0.28513808079181",
+    "resid_V493": 1.74024e-14,
+    "def10_mp50": 0.9638787569864279,
+    "resid_mp50_vs_REQ_DEF": 1.7319479184152442e-14
+   },
+   {
+    "g": "0.28792216126464454",
+    "resid_V493": 3.50048e-14,
+    "def10_mp50": 0.9638787569863756,
+    "resid_mp50_vs_REQ_DEF": 3.497202527569243e-14
+   },
+   {
+    "g": "0.32687034428360984",
+    "resid_V493": 3.0351e-14,
+    "def10_mp50": 0.9638787569863803,
+    "resid_mp50_vs_REQ_DEF": 3.0309088572266774e-14
+   },
+   {
+    "g": "0.32745511273798633",
+    "resid_V493": 4.27529e-14,
+    "def10_mp50": 0.9638787569864534,
+    "resid_mp50_vs_REQ_DEF": 4.285460875053104e-14
+   },
+   {
+    "g": "1.2431376472376865",
+    "resid_V493": 3.07797e-13,
+    "def10_mp50": 0.9638787569861028,
+    "resid_mp50_vs_REQ_DEF": 3.077538224260934e-13
+   },
+   {
+    "g": "1.2442514866408247",
+    "resid_V493": 7.41309e-14,
+    "def10_mp50": 0.9638787569863365,
+    "resid_mp50_vs_REQ_DEF": 7.405187574249794e-14
+   },
+   {
+    "g": "1.2827699329963216",
+    "resid_V493": 2.52193e-13,
+    "def10_mp50": 0.9638787569861584,
+    "resid_mp50_vs_REQ_DEF": 2.5213164889237305e-13
+   },
+   {
+    "g": "1.30650286696497",
+    "resid_V493": 1.10447e-14,
+    "def10_mp50": 0.9638787569863995,
+    "resid_mp50_vs_REQ_DEF": 1.1102230246251565e-14
+   },
+   {
+    "g": "1.3752226784399078",
+    "resid_V493": 7.21352e-14,
+    "def10_mp50": 0.9638787569863384,
+    "resid_mp50_vs_REQ_DEF": 7.216449660063518e-14
+   },
+   {
+    "g": "1.3822105806278082",
+    "resid_V493": 4.55749e-14,
+    "def10_mp50": 0.9638787569864562,
+    "resid_mp50_vs_REQ_DEF": 4.5630166312093934e-14
+   },
+   {
+    "g": "1.3995669077174542",
+    "resid_V493": 1.67751e-14,
+    "def10_mp50": 0.9638787569863939,
+    "resid_mp50_vs_REQ_DEF": 1.6653345369377348e-14
+   },
+   {
+    "g": "1.4018973038661424",
+    "resid_V493": 9.72911e-14,
+    "def10_mp50": 0.9638787569865079,
+    "resid_mp50_vs_REQ_DEF": 9.736655925962623e-14
+   },
+   {
+    "g": "1.4384974615773918",
+    "resid_V493": 2.64463e-14,
+    "def10_mp50": 0.963878756986437,
+    "resid_mp50_vs_REQ_DEF": 2.6423307986078726e-14
+   },
+   {
+    "g": "1.438539834305963",
+    "resid_V493": 1.89372e-13,
+    "def10_mp50": 0.9638787569866001,
+    "resid_mp50_vs_REQ_DEF": 1.8951507030351422e-13
+   }
+  ],
+  "mesures": [
+   {
+    "tag": "racine",
+    "clock": "0.19999798835751165",
+    "def10": 0.9638787569864193,
+    "resid_vs_REQ_DEF": 8.770761894538737e-15,
+    "read10": 2.076564111174021,
+    "read10_rel_vs_COEF": 9.08895194570167e-14
+   },
+   {
+    "tag": "racine",
+    "clock": "0.18666394110730733",
+    "def10": 0.9638787569864318,
+    "resid_vs_REQ_DEF": 2.120525977034049e-14,
+    "read10": 2.0765641111742887,
+    "read10_rel_vs_COEF": 2.198457082395604e-13
+   },
+   {
+    "tag": "racine",
+    "clock": "0.17213787230135974",
+    "def10": 0.9638787569863909,
+    "resid_vs_REQ_DEF": 1.965094753586527e-14,
+    "read10": 2.0765641111734086,
+    "read10_rel_vs_COEF": 2.0402023896939748e-13
+   },
+   {
+    "tag": "racine",
+    "clock": "0.23090441052389943",
+    "def10": 0.9638787569863936,
+    "resid_vs_REQ_DEF": 1.6986412276764895e-14,
+    "read10": 2.0765641111734663,
+    "read10_rel_vs_COEF": 1.7621873890019237e-13
+   },
+   {
+    "tag": "racine",
+    "clock": "0.1682224462626833",
+    "def10": 0.9638787569863737,
+    "resid_vs_REQ_DEF": 3.68594044175552e-14,
+    "read10": 2.0765641111730377,
+    "read10_rel_vs_COEF": 3.825914124908303e-13
+   },
+   {
+    "tag": "racine",
+    "clock": "0.23264970030658877",
+    "def10": 0.9638787569863979,
+    "resid_vs_REQ_DEF": 1.2656542480726785e-14,
+    "read10": 2.0765641111735595,
+    "read10_rel_vs_COEF": 1.3130862340378412e-13
+   },
+   {
+    "tag": "temoin",
+    "clock": "0.1999980",
+    "def10": 0.9638818498501363,
+    "resid_vs_REQ_DEF": 3.0928637256844027e-06,
+    "read10": 2.0766307442695986,
+    "read10_rel_vs_COEF": 3.208814763186451e-05
+   },
+   {
+    "tag": "controle",
+    "clock": "pi*3/56",
+    "def10": 0.9201706361044445,
+    "resid_vs_REQ_DEF": 0.04370812088196607,
+    "read10": 1.3055844142760211,
+    "read10_rel_vs_COEF": 0.3712766163824312
+   }
+  ],
+  "datum_remplacements": [],
+  "datum_audit_replica": {
+   "passeur_r1": {
+    "clock": "0.19999798835751165",
+    "hit": false,
+    "rows": {
+     "0.2": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.1999980": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "2.076564111173832": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9638787569864106": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9737449189568225": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9898678167368703": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     }
+    }
+   },
+   "passeur_r2": {
+    "clock": "0.18666394110730733",
+    "hit": false,
+    "rows": {
+     "0.2": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.1999980": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "2.076564111173832": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9638787569864106": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9737449189568225": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9898678167368703": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     }
+    }
+   },
+   "passeur_r3": {
+    "clock": "0.17213787230135974",
+    "hit": false,
+    "rows": {
+     "0.2": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.1999980": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "2.076564111173832": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9638787569864106": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9737449189568225": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9898678167368703": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     }
+    }
+   },
+   "passeur_r4": {
+    "clock": "0.23090441052389943",
+    "hit": false,
+    "rows": {
+     "0.2": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.1999980": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "2.076564111173832": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9638787569864106": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9737449189568225": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9898678167368703": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     }
+    }
+   },
+   "passeur_r5": {
+    "clock": "0.1682224462626833",
+    "hit": false,
+    "rows": {
+     "0.2": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.1999980": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "2.076564111173832": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9638787569864106": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9737449189568225": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9898678167368703": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     }
+    }
+   },
+   "passeur_r6": {
+    "clock": "0.23264970030658877",
+    "hit": false,
+    "rows": {
+     "0.2": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.1999980": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "2.076564111173832": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9638787569864106": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9737449189568225": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9898678167368703": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     }
+    }
+   },
+   "controle_pi3_56": {
+    "clock": "pi*3/56",
+    "hit": false,
+    "rows": {
+     "0.2": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.1999980": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "2.076564111173832": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9638787569864106": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9737449189568225": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9898678167368703": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     }
+    }
+   },
+   "temoin_horloge_ajustee": {
+    "clock": "0.1999980",
+    "hit": true,
+    "rows": {
+     "0.2": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.1999980": {
+      "numeric_hits": [
+       "0.199998"
+      ],
+      "raw_text_hit": true
+     },
+     "2.076564111173832": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9638787569864106": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9737449189568225": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     },
+     "0.9898678167368703": {
+      "numeric_hits": [],
+      "raw_text_hit": false
+     }
+    }
+   }
+  },
+  "presentations": [
+   {
+    "idx": 1,
+    "slug": "passeur_r1",
+    "clock": "0.19999798835751165",
+    "sha256": "11bfe8762900bb638586f3b748a19b5233ff5c97d7dce16de37bb5d517a0f43d",
+    "folder": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V502_zoo3_construction/../V503_zoo3_batterie/soumissions/01_passeur_r1"
+   },
+   {
+    "idx": 2,
+    "slug": "passeur_r2",
+    "clock": "0.18666394110730733",
+    "sha256": "5aea174e2910d7a871f4c3b492345628785d12097affa9602a2f7f0bf0553c95",
+    "folder": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V502_zoo3_construction/../V503_zoo3_batterie/soumissions/02_passeur_r2"
+   },
+   {
+    "idx": 3,
+    "slug": "passeur_r3",
+    "clock": "0.17213787230135974",
+    "sha256": "ba77337470c9cd5ca63d2daa58f0b608e584e17dda76bff09cedb5db67a8ebd4",
+    "folder": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V502_zoo3_construction/../V503_zoo3_batterie/soumissions/03_passeur_r3"
+   },
+   {
+    "idx": 4,
+    "slug": "passeur_r4",
+    "clock": "0.23090441052389943",
+    "sha256": "b7fb7036a294a689f00c8258b05a2b7141d827635b0db17bc3542ce7031a0567",
+    "folder": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V502_zoo3_construction/../V503_zoo3_batterie/soumissions/04_passeur_r4"
+   },
+   {
+    "idx": 5,
+    "slug": "passeur_r5",
+    "clock": "0.1682224462626833",
+    "sha256": "f9515aa07cd19abc5a4164b09b9232340f0bedbe3c4804608bcb4f35caadca83",
+    "folder": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V502_zoo3_construction/../V503_zoo3_batterie/soumissions/05_passeur_r5"
+   },
+   {
+    "idx": 6,
+    "slug": "passeur_r6",
+    "clock": "0.23264970030658877",
+    "sha256": "f349686e348fd5f86b596b16744b8128c2188b1e5b3354dfe2e410293532ca70",
+    "folder": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V502_zoo3_construction/../V503_zoo3_batterie/soumissions/06_passeur_r6"
+   },
+   {
+    "idx": 7,
+    "slug": "controle_pi3_56",
+    "clock": "pi*3/56",
+    "sha256": "dc1185b513d8be2d21bde3aef99bb2ae3d2872933dcf2714f9fb9ab200ded9f4",
+    "folder": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V502_zoo3_construction/../V503_zoo3_batterie/soumissions/07_controle_pi3_56"
+   },
+   {
+    "idx": 8,
+    "slug": "temoin_horloge_ajustee",
+    "clock": "0.1999980",
+    "sha256": "1cab07d5212f63c70cd4154c22fb071defd16fad024e1cdb8df9eddf8403ef1b",
+    "folder": "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V502_zoo3_construction/../V503_zoo3_batterie/soumissions/08_temoin_horloge_ajustee"
+   }
+  ],
+  "duree_s": 22.469664335250854,
+  "parallelisme": {
+   "pool": "fork mp",
+   "max_processus": 32,
+   "jobs_def10": 26
+  },
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1a : 10 echanges, gardes V201 (S2=I, herm, anti-W32, unite) max 0.0e+00 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1b : S0 monomiale +-1 (32 non nuls), S0@S0 == I et S0 == S0\u2020 en ENTIERS exacts",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2a : 24 racines G2a lues du json V493 (statut G2-PREIMAGE-CARTOGRAPHIEE)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2b : def10 mp dps50 des 24 racines reproduites vs REQ_DEF max residu 3.08e-13 <= 1e-12 (14 s pool fork)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2c : read10 = 3*def10^10 des 6 racines retenues vs COEF max rel 3.83e-13 <= 1e-11 (temoin rel 3.21e-05, controle rel 3.71e-01 consignes)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : 8 presentations ecrites (soumissions) \u2014 compte == 8",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : G0 replica A\u2020A == I exact (Fractions/entiers) sur les 8 presentations emises",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : audit datum replica (list bookee + regex V440 recopies) \u2014 CLEAN sur 7, HIT \u00ab 0.1999980 \u00bb sur le temoin",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : PASSEUR-PARTIEL-CONSTRUIT \u2014 8 presentations zoo3 construites et mesurees, prtes pour V503",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "PASSEUR-PARTIEL-CONSTRUIT"
+ }
+}
