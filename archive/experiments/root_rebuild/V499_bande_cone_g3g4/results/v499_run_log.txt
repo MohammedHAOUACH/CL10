@@ -1,0 +1,17 @@
+[    0.2s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    0.2s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.2s] generateur committe charge (V208 cone_generator.json, x0 = zeros(53) => le triple H lui-meme)
+[    0.6s] OK   E_false-1 : ancre profil V285 rejouee : defaut vs artefact V208 = 6.110e-14 (ancre bookee 6,110064667990494e-14 a <= 1e-9)
+[    7.2s] OK   E_false-2 : Jacobian de regularite Clifford rejoue : rang 107 / nullite 53 == 107/53 (famille des cones = 53 dim)
+[    7.2s] OK   E_false-3 : selftest recopie : module SU(2) synthetique de la batterie -> gap 0.0e+00 < 1e-8, rho 1.414214 vs sqrt2, v2 25.132741 vs 8pi = 25.132741, aniso 5.7e-16
+[    7.7s] noyau N=15 construit : 3375 cellules, ||T_0||_F = 5.2928, max |eig H| = 1.000000
+[   10.3s] sonde de rationalite : 2035080/8748000 entrees non recuperables (cap 1e6, tol 1e-12) -> NON-RECUPERABLE ; max den coquille centrale = 1
+[   10.3s] troncature R_max=1 : 27 termes, gap declare 0.000e+00, defaut queue aliassee 3.407e+00
+[   10.4s] troncature R_max=2 : 125 termes, gap declare 0.000e+00, defaut queue aliassee 3.950e-01
+[   10.9s] troncature R_max=4 : 729 termes, gap declare 0.000e+00, defaut queue aliassee 4.719e-03
+[   12.9s] troncature R_max=7 : 3375 termes, gap declare 0.000e+00, defaut queue aliassee 0.000e+00
+[   12.9s] OK   datum-unites : pente du cone mesuree v2 = 6.283184 vs 2 pi = 6.283185 (la porte G3 |v2-1|<=5e-4 est ratee de ~2 pi ; selftest batterie 8 pi consigne)
+[   17.9s] OK   E_false-4 : defaut de queue (noyau reel N=31) monotonement decroissant avec le rayon : OK ; a R=7 : 2.043e-06 (>= seuil 1e-8 des portes)
+[   17.9s] branche NON-SOUMISE : {"aucune_troncature_reconstituable": "NON-RECUPERABLE", "entrees_non_recuperables": 2035080, "gates_recopiees_R7": {"G3": false, "G4_gap": true, "G4_rho": true, "G4_aniso": true}, "defaut_queue_reelle_R7": 2.0427028607794373e-06, "seuil_porte_gap": 1e-08}
+[   17.9s] OK   VERDICT : BANDE-CONE-INPRESENTABLE — la bande physique du corpus (noyau du generateur committe) NE PEUT PAS entrer dans le schema band gele (porte G3/G4 cloturee par la mesure : portee infinie defaut de queue R=7 2.0e-06, entrees non rationnelles sous cap 1e6, pente 2 pi vs porte 1)
+[   17.9s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V499_bande_cone_g3g4/results/v499_bande_cone_g3g4.json

@@ -1,0 +1,25 @@
+[    1.1s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    1.1s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    1.1s] horloges : 6 (['pi*101/255', 'pi*12/163', 'pi*13/144', 'pi*3/56', 'pi*7/132', 'pi*8/111']...) ; alpha [-1 ; 1] pas 0.05 ; canaux [-32, -12, 4] ; nmax 215
+[    2.9s] OK   E_false-2 : reproduction V494 — dfull=None (aucun croisement f64 190-215 a alpha=0) aux 6 horloges zoo : pi*2/27(min 0.000) pi*11/25(min 0.000) pi*3/56(min 0.000) pi*5/68(min 0.000) pi*83/186(min 0.000) pi*49/120(min 0.000)
+[    3.8s] prescan pi*101/255 fini (1 s)
+[    4.7s] prescan pi*12/163 fini (2 s)
+[    5.6s] prescan pi*13/144 fini (3 s)
+[    6.5s] prescan pi*3/56 fini (4 s)
+[    7.3s] prescan pi*7/132 fini (4 s)
+[    8.2s] prescan pi*8/111 fini (5 s)
+[    8.2s] prescan : 673 drapeaux (ratio <= 1.001) sur 738 triples
+[   16.7s] OK   E_false-3 : miroir f64 vs mp sur 8 tirages du drapeau (graine 50108742) : max |ratio_f64 - ratio_mp| = 5.51e-14 <= 1e-3
+[  114.4s] chaines mp n=208 : 10job(s) sur 10 process fork (pool 32 max) en 98 s
+[  114.4s] mp pi*3/56 e=-32 alpha=0.0 : cross=None
+[  114.4s] mp pi*3/56 e=-12 alpha=0.0 : cross=None
+[  114.4s] mp pi*3/56 e=+4 alpha=0.0 : cross=None
+[  114.4s] mp pi*8/111 e=+4 alpha=0.20000000000000018 : cross=193 dfull=0.000000288
+[  114.4s] mp pi*12/163 e=-32 alpha=0.25 : cross=None
+[  114.4s] mp pi*3/56 e=-12 alpha=0.6500000000000001 : cross=194 dfull=0.000000112
+[  114.4s] mp pi*12/163 e=-32 alpha=-0.8 : cross=None
+[  114.4s] mp pi*13/144 e=-32 alpha=-1.0 : cross=None
+[  120.9s] OK   E_false-1 : feuille certifiee V209 reproduite en mp (pi/4+1e-8) : cross n=208 dfull = 0.9898678167368704 vs DEF_CERT 0.9898678167368703 (dev 1.1e-16 <= 1e-9) ; def10(0.2) rung-10 = 0.9644132015482024 (V411 <= 1e-12) ; 0.2 cross fenetre = None (ratio min 1.00e-22 — consigne)
+[  127.5s] OK   E_false-4 : read10 V497 01_candidat_41223 reproduit en mp (alpha=-41/223, e=-32) : rel = 4.394e-05 vs 4,39e-05 (+/- 1e-6)
+[  127.5s] OK   VERDICT : G2A-SHIFT-SANS-PREIMAGE — 6 horloges x 3 canaux x 41 alphas prescannes (673 drapeaux), 8 verifications mp (cap 5) : cross=None a pi*3/56 alpha=0 (V494 reproduit en mp) ; 2 croisement(s) window hors alpha=0 consignes (dfull 2.88e-07, 1.12e-07 — hors porte 1e-9, non preimages) ; preimages : 0 ; dfull feuille 0.2 = 0.989867816737
+[  127.5s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V501_G2a_shift_preimage/results/v501_g2a_shift_preimage.json

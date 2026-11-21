@@ -1,0 +1,297 @@
+{
+ "status": "BANDE-CONE-INPRESENTABLE",
+ "verdict": "BANDE-CONE-INPRESENTABLE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "t0": {
+   "profile_defect": 6.110064667990494e-14,
+   "ancre_book\u00e9e": 6.110064667990494e-14,
+   "profile": {
+    "0": 0.9108612370986989,
+    "1": 0.10705424159710787,
+    "2": 0.03413897778319677,
+    "3": 0.005435677538773018,
+    "4": 0.0007878570698367319,
+    "5": 7.157945101618305e-05,
+    "6": 6.862468908282258e-06,
+    "7": 4.6905564815458567e-07
+   },
+   "jac_rank": 107,
+   "nullity": 53
+  },
+  "selftest_batterie_recopie": {
+   "node": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_search_nodes": 0,
+   "gap": 0.0,
+   "ngapless": 2,
+   "rho_comm": 1.414213562373095,
+   "anisotropy": 5.654319493239787e-16,
+   "v_dirs_max": 25.132740964128878,
+   "v2_axes": [
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446
+   ],
+   "v2": 25.132741228719446,
+   "spin2_channel": 0
+  },
+  "noyau": {
+   "N": 15,
+   "convention": "cell (i,j,l) -> R = FFT-decode (<= 7); bandeme: path = -R, matrice T_R; somme sur la cellule complete = M(q) exacte sur la grille 2 pi m/15 (ifftn numpy)",
+   "n_cells": 3375,
+   "coquille0_frobenius": 5.292816319863613,
+   "max_abs_eig_H": 1.0000000000000049,
+   "profils_V208": {
+    "0": 0.9108612370986989,
+    "1": 0.10705424159710787,
+    "2": 0.03413897778319677,
+    "3": 0.005435677538773018,
+    "4": 0.0007878570698367319,
+    "5": 7.157945101618305e-05,
+    "6": 6.862468908282258e-06,
+    "7": 4.6905564815458567e-07
+   }
+  },
+  "rationalite": {
+   "cap_den": 1000000,
+   "tol": 1e-12,
+   "coquille_centrale_max_den": 1,
+   "entrees_non_recuperables_total": 2035080,
+   "entrees_total": 8748000,
+   "verdict_binaire": "NON-RECUPERABLE",
+   "coquilles": {
+    "coquille_0": {
+     "n_entrees": 2592,
+     "non_recuperables": 1896,
+     "max_den_recupere": 1,
+     "toutes_recuperables": false
+    },
+    "coquille_1": {
+     "n_entrees": 67392,
+     "non_recuperables": 12240,
+     "max_den_recupere": 1,
+     "toutes_recuperables": false
+    },
+    "coquille_2": {
+     "n_entrees": 254016,
+     "non_recuperables": 147216,
+     "max_den_recupere": 1,
+     "toutes_recuperables": false
+    },
+    "coquille_3": {
+     "n_entrees": 565056,
+     "non_recuperables": 110160,
+     "max_den_recupere": 1,
+     "toutes_recuperables": false
+    },
+    "coquille_4": {
+     "n_entrees": 1000512,
+     "non_recuperables": 570168,
+     "max_den_recupere": 1,
+     "toutes_recuperables": false
+    },
+    "coquille_5": {
+     "n_entrees": 1560384,
+     "non_recuperables": 260760,
+     "max_den_recupere": 1,
+     "toutes_recuperables": false
+    },
+    "coquille_6": {
+     "n_entrees": 2244672,
+     "non_recuperables": 616728,
+     "max_den_recupere": 1,
+     "toutes_recuperables": false
+    },
+    "coquille_7": {
+     "n_entrees": 3053376,
+     "non_recuperables": 315912,
+     "max_den_recupere": 1,
+     "toutes_recuperables": false
+    }
+   },
+   "note": "convergentes vectorisees (q <= 1e6, |x-p/q| <= 1e-12) sur TOUTES les entrees re et im des 3375 cellules ; une entree non convergente sous le cap disqualifie la reconstitution exacte du schema {'r','i'}"
+  },
+  "troncatures": {
+   "R1": {
+    "n_terms": 27,
+    "gap_declare": 0.0,
+    "gapless_node": true,
+    "defaut_queue_aliassee": 3.407111372254514,
+    "rho_comm": 0.48913773328840826,
+    "anisotropy": 4.0964965625838326e-13,
+    "v2_ch0": 0.0,
+    "ngapless": 36,
+    "v2_par_branche_max": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.16837691971804958,
+     0.16837691971804958,
+     0.16837691971804958,
+     0.16837691972249047,
+     0.25875846702216876,
+     0.25875846702216876,
+     0.25875846702660965,
+     0.25875846702660965,
+     0.25875846702660965,
+     0.25875846702660965,
+     0.25875846702660965,
+     0.25875846703105054,
+     0.286097216695147,
+     0.2860972166995879,
+     0.2860972166995879,
+     0.2860972166995879,
+     1.8712288485067674,
+     1.8712288485067674,
+     1.8712288485067674,
+     1.8712288485067674,
+     1.8712288485067674,
+     1.8712288485067674,
+     1.8712288485112083,
+     1.8712288485112083,
+     13.099509642948703,
+     13.099509642953144,
+     13.099509642953144,
+     13.099509642957585,
+     13.099509642957585,
+     13.099509642957585,
+     13.099509642962026,
+     13.099509642966467
+    ],
+    "spin2_channel_regle": 35,
+    "v2_regule": 13.099509642966467,
+    "gates_recopiees": {
+     "G3": false,
+     "G4_gap": true,
+     "G4_rho": false,
+     "G4_aniso": true
+    },
+    "rationalite_exacte": false
+   },
+   "R2": {
+    "n_terms": 125,
+    "gap_declare": 0.0,
+    "gapless_node": true,
+    "defaut_queue_aliassee": 0.39499818978277224,
+    "rho_comm": 0.639800803720317,
+    "anisotropy": 2.7992778383033926e-13,
+    "v2_ch0": 0.0,
+    "ngapless": 36,
+    "v2_par_branche_max": [
+     0.0,
+     0.0,
+     4.440892098500626e-12,
+     4.440892098500626e-12,
+     0.16830643316811944,
+     0.16830643316811944,
+     0.16830643317256033,
+     0.16830643317700122,
+     0.2585028814117152,
+     0.2585028814117152,
+     0.2585028814117152,
+     0.25850288141615607,
+     0.25850288141615607,
+     0.25850288141615607,
+     0.25850288141615607,
+     0.25850288141615607,
+     0.285751884470109,
+     0.2857518844745499,
+     0.2857518844745499,
+     0.2857518844789908,
+     1.7819139229935388,
+     1.7819139229979797,
+     1.7819139229979797,
+     1.7819139229979797,
+     1.7819139230024206,
+     1.7819139230024206,
+     1.7819139230024206,
+     1.7819139230068615,
+     5.601713962253285,
+     5.601713962257726,
+     5.601713962257726,
+     5.601713962257726,
+     5.601713962257726,
+     5.601713962257726,
+     5.601713962257726,
+     5.601713962257726
+    ],
+    "spin2_channel_regle": 29,
+    "v2_regule": 5.601713962257726,
+    "gates_recopiees": {
+     "G3": false,
+     "G4_gap": true,
+     "G4_rho": true,
+     "G4_aniso": true
+    },
+    "rationalite_exacte": false
+   }
+  },
+  "datum_unites": {
+   "v2": null,
+   "attendu": 6.283185307179586,
+   "selftest_batterie": 25.132741228718345,
+   "note": "datum pris a R_max = 7 (cellule complete : la somme aliassee vaut M(q) exactement sur la grille ; aux rayons tronques les pentes sont contaminees par le defaut de troncature \u2014 consigne aux troncatures). Le cone du corpus est RAPIDE dans les unites de bande de la batterie : phase de pente 1 en unites de reseau (rad/path) = 2 pi en unites de periode 1 ; la porte G3 exige la pente 1 dans les unites de la batterie"
+  },
+  "branche_soumise": false,
+  "raisons_non_soumise": {
+   "smoke": "soumission sautee en smoke"
+  },
+  "duree_s": 10.998632431030273,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : ancre profil V285 rejouee : defaut vs artefact V208 = 6.110e-14 (ancre bookee 6,110064667990494e-14 a <= 1e-9)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : Jacobian de regularite Clifford rejoue : rang 107 / nullite 53 == 107/53 (famille des cones = 53 dim)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : selftest recopie : module SU(2) synthetique de la batterie -> gap 0.0e+00 < 1e-8, rho 1.414214 vs sqrt2, v2 25.132741 vs 8pi = 25.132741, aniso 5.7e-16",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "datum-unites (smoke) : table des pentes partiellement evaluee (rayons [1, 2], R=7 reserve a l'officiel)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 (smoke) : defaut de queue aliassee mono decroissant ; queue fine N=31 sautee en smoke",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : BANDE-CONE-INPRESENTABLE \u2014 la bande physique du corpus (noyau du generateur committe) NE PEUT PAS entrer dans le schema band gele (porte G3/G4 cloturee par la mesure : portee infinie (smoke), entrees non rationnelles sous cap 1e6, pente 2 pi vs porte 1)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "BANDE-CONE-INPRESENTABLE"
+ }
+}

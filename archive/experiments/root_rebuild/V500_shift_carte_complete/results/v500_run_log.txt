@@ -1,0 +1,30 @@
+[    1.3s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    1.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    1.3s] OK   E_false-6 : |EIGS| == 3
+[    1.3s] horloges : farey(q<=64) = 627, fenetre(q<=256, 5e-3 autour de 24 centres) = 1526, union = 1582
+[    1.3s] OK   E_false-5 : compte Farey q<=64 = 627 recompte independamment (marche de Farey) — egale
+[    2.0s] prescan 128/1582 horloges (1 s)
+[    2.6s] prescan 256/1582 horloges (1 s)
+[    3.2s] prescan 384/1582 horloges (2 s)
+[    3.8s] prescan 512/1582 horloges (2 s)
+[    4.3s] prescan 640/1582 horloges (3 s)
+[    4.9s] prescan 768/1582 horloges (4 s)
+[    5.5s] prescan 896/1582 horloges (4 s)
+[    6.1s] prescan 1024/1582 horloges (5 s)
+[    6.7s] prescan 1152/1582 horloges (5 s)
+[    7.3s] prescan 1280/1582 horloges (6 s)
+[    7.9s] prescan 1408/1582 horloges (7 s)
+[    8.5s] prescan 1536/1582 horloges (7 s)
+[    8.7s] prescan fini : 5 couples drapeau (rel <= 0.001) sur 4746 couples
+[   15.2s] TANGENCE pi*7/132 e=-12 resid 7.870e-09
+[   21.7s] TANGENCE pi*8/111 e=+4 resid 8.149e-08
+[   28.2s] TANGENCE pi*12/163 e=-32 resid 3.411e-09
+[   40.5s] TANGENCE pi*13/144 e=-32 resid 1.117e-09
+[   51.9s] TANGENCE pi*101/255 e=-32 resid 5.128e-09
+[   51.9s] datum min hors pi*3/56 : rel grid 2.391e-04 a pi*13/144 ; 5 tangence(s) mp retenue(s) hors famille
+[  198.7s] OK   E_false-2 : tangence V496 reproduite a pi*3/56 e=-32 : alpha* = -0.183872120155 (V496 -0.183872120155), residu mp 4.598913e-06 vs 4,5989e-06 (+/- 5e-8)
+[  222.3s] OK   E_false-3 : ancre read10 mp a (0.2, alpha=0) = 2.088106865907 = l'ancre V496 a 0.0e+00 <= 1e-12 (et vs INHERIT_FIFTH a 1.6e-13)
+[  222.5s] OK   E_false-4 : 3 rejets V496 reproduits sur leur grille exacte (gap >= 8,7e-04 consignes) : ecarts 0.0e+00 0.0e+00 0.0e+00 <= 1e-09
+[  308.3s] OK   E_false-1 : miroir f64 vs mp sur 12 points tires (graine 500061412) : max |def10_f64 - def10_mp| = 1.31e-13 <= 1e-9
+[  308.3s] OK   VERDICT : SHIFT-CARTE-COMPLETE-AVEC-TANGENTES-NOMMEES — 1582 horloges (union farey 627 + fenetre 1526), 5 couples drapeau, 7 tangence(s) mp retenue(s) : pi*7/132 pi*8/111 pi*12/163 pi*13/144 pi*101/255 pi*3/56 pi*3/56 ; meilleure hors famille grid 2.391e-04 a pi*13/144 ; famille pi*3/56 retenue OUI (residus 4.60e-06 1.03e-13)
+[  308.3s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V500_shift_carte_complete/results/v500_shift_carte_complete.json

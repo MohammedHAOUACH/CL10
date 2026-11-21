@@ -1,0 +1,358 @@
+{
+ "status": "G2A-SHIFT-SANS-PREIMAGE",
+ "verdict": "G2A-SHIFT-SANS-PREIMAGE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "reproduction_V494": {
+   "all_none": true,
+   "detail": [
+    {
+     "clock": "pi*2/27",
+     "cross_f64": null,
+     "min_window": 2.3619215898783675e-28
+    },
+    {
+     "clock": "pi*11/25",
+     "cross_f64": null,
+     "min_window": 2.5633993479119394e-16
+    },
+    {
+     "clock": "pi*3/56",
+     "cross_f64": null,
+     "min_window": 1.2713005437076622e-18
+    },
+    {
+     "clock": "pi*5/68",
+     "cross_f64": null,
+     "min_window": 1.5119692465587192e-28
+    },
+    {
+     "clock": "pi*83/186",
+     "cross_f64": null,
+     "min_window": 2.0545242132484596e-13
+    },
+    {
+     "clock": "pi*49/120",
+     "cross_f64": null,
+     "min_window": 3.153714981014476e-37
+    }
+   ]
+  },
+  "prescan": [
+   {
+    "clock": "pi*101/255",
+    "e": -32,
+    "min_ratio": 2.3413106702294756e-48
+   },
+   {
+    "clock": "pi*101/255",
+    "e": -12,
+    "min_ratio": 3.4397927333421895e-68
+   },
+   {
+    "clock": "pi*101/255",
+    "e": 4,
+    "min_ratio": 3.868733563577766e-198
+   },
+   {
+    "clock": "pi*12/163",
+    "e": -32,
+    "min_ratio": 4.28689919896034e-30
+   },
+   {
+    "clock": "pi*12/163",
+    "e": -12,
+    "min_ratio": 3.1869950083931615e-28
+   },
+   {
+    "clock": "pi*12/163",
+    "e": 4,
+    "min_ratio": 4.2315171374117186e-158
+   },
+   {
+    "clock": "pi*13/144",
+    "e": -32,
+    "min_ratio": 3.1238865513776195e-37
+   },
+   {
+    "clock": "pi*13/144",
+    "e": -12,
+    "min_ratio": 1.392137395082535e-46
+   },
+   {
+    "clock": "pi*13/144",
+    "e": 4,
+    "min_ratio": 4.375999485170316e-183
+   },
+   {
+    "clock": "pi*3/56",
+    "e": -32,
+    "min_ratio": 7.646017942268728e-21
+   },
+   {
+    "clock": "pi*3/56",
+    "e": -12,
+    "min_ratio": 2.5172090126959299e-26
+   },
+   {
+    "clock": "pi*3/56",
+    "e": 4,
+    "min_ratio": 2.132330231315738e-146
+   },
+   {
+    "clock": "pi*7/132",
+    "e": -32,
+    "min_ratio": 5.557975081042614e-20
+   },
+   {
+    "clock": "pi*7/132",
+    "e": -12,
+    "min_ratio": 7.93458187379323e-26
+   },
+   {
+    "clock": "pi*7/132",
+    "e": 4,
+    "min_ratio": 2.560375268893495e-146
+   },
+   {
+    "clock": "pi*8/111",
+    "e": -32,
+    "min_ratio": 5.257124410652449e-29
+   },
+   {
+    "clock": "pi*8/111",
+    "e": -12,
+    "min_ratio": 6.608498050585784e-27
+   },
+   {
+    "clock": "pi*8/111",
+    "e": 4,
+    "min_ratio": 7.955457925963691e-156
+   }
+  ],
+  "n_flags": 673,
+  "e_false_f64_vs_mp": {
+   "devs": [
+    2.922263668027336e-20,
+    2.19824158875781e-14,
+    9.486769009248164e-19,
+    6.661338147750939e-15,
+    5.5067062021407764e-14,
+    2.6020852139652106e-18,
+    1.2656542480726785e-14,
+    5.773159728050814e-15
+   ],
+   "max": 5.5067062021407764e-14,
+   "seed": 50108742,
+   "tirages": [
+    {
+     "clock": "pi*7/132",
+     "e": 4,
+     "alpha": -0.95,
+     "ratio_f64": 1.901004352597811e-06,
+     "ratio_mp": 1.9010043525977819e-06,
+     "dev": 2.922263668027336e-20
+    },
+    {
+     "clock": "pi*13/144",
+     "e": -32,
+     "alpha": -0.04999999999999993,
+     "ratio_f64": 0.9101527374046955,
+     "ratio_mp": 0.9101527374046735,
+     "dev": 2.19824158875781e-14
+    },
+    {
+     "clock": "pi*7/132",
+     "e": 4,
+     "alpha": -0.75,
+     "ratio_f64": 6.445950293743446e-05,
+     "ratio_mp": 6.445950293743351e-05,
+     "dev": 9.486769009248164e-19
+    },
+    {
+     "clock": "pi*8/111",
+     "e": -12,
+     "alpha": -0.44999999999999996,
+     "ratio_f64": 2.823792760612944,
+     "ratio_mp": 2.823792760612937,
+     "dev": 6.661338147750939e-15
+    },
+    {
+     "clock": "pi*7/132",
+     "e": -12,
+     "alpha": 0.55,
+     "ratio_f64": 3.6755580882776675,
+     "ratio_mp": 3.6755580882776124,
+     "dev": 5.5067062021407764e-14
+    },
+    {
+     "clock": "pi*7/132",
+     "e": 4,
+     "alpha": -0.7,
+     "ratio_f64": 0.00016935565232336557,
+     "ratio_mp": 0.00016935565232336296,
+     "dev": 2.6020852139652106e-18
+    },
+    {
+     "clock": "pi*3/56",
+     "e": -32,
+     "alpha": -1.0,
+     "ratio_f64": 1.1817105326008936,
+     "ratio_mp": 1.181710532600881,
+     "dev": 1.2656542480726785e-14
+    },
+    {
+     "clock": "pi*8/111",
+     "e": -12,
+     "alpha": 0.10000000000000009,
+     "ratio_f64": 2.6351978907850513,
+     "ratio_mp": 2.6351978907850455,
+     "dev": 5.773159728050814e-15
+    }
+   ]
+  },
+  "mp_cap": {
+   "consigne": 5,
+   "n_flags": 673,
+   "verifiees": 8,
+   "note": "regle de cap fermee : les drapeaux les plus profonds (ratio croissant) sont verifies en mp ; le miroir E_false-3 couvre le reste"
+  },
+  "parallelisme": {
+   "processus_mp": 10,
+   "chaines_n208": 10,
+   "note": "mpmath pur python (GIL) -> parallelisme par processus fork (globaux V209 herites) ; f64 numpy reste epingle a 32 threads"
+  },
+  "verifies_mp": [
+   {
+    "clock": "pi*3/56",
+    "e": -32,
+    "alpha": 0.0,
+    "why": "canal a alpha=0",
+    "cross_mp": null,
+    "min_ratio_window_mp": 1.2713005437058326e-18
+   },
+   {
+    "clock": "pi*3/56",
+    "e": -12,
+    "alpha": 0.0,
+    "why": "canal a alpha=0",
+    "cross_mp": null,
+    "min_ratio_window_mp": 1.2713005437058326e-18
+   },
+   {
+    "clock": "pi*3/56",
+    "e": 4,
+    "alpha": 0.0,
+    "why": "canal a alpha=0",
+    "cross_mp": null,
+    "min_ratio_window_mp": 1.2713005437058326e-18
+   },
+   {
+    "clock": "pi*8/111",
+    "e": 4,
+    "alpha": 0.20000000000000018,
+    "why": "drapeau prescan (n_flag 16, ratio 5.027e-08)",
+    "cross_mp": 193,
+    "min_ratio_window_mp": 4.3851145350966987e-10,
+    "dfull": 2.8754412743019685e-07,
+    "dev_REQ_DEF": 0.9638784694422832,
+    "G2a_ok": false
+   },
+   {
+    "clock": "pi*12/163",
+    "e": -32,
+    "alpha": 0.25,
+    "why": "drapeau prescan (n_flag 10, ratio 5.027e-08)",
+    "cross_mp": null,
+    "min_ratio_window_mp": 1.2324941052728885e-28
+   },
+   {
+    "clock": "pi*3/56",
+    "e": -12,
+    "alpha": 0.6500000000000001,
+    "why": "drapeau prescan (n_flag 15, ratio 5.039e-08)",
+    "cross_mp": 194,
+    "min_ratio_window_mp": 6.3199468247571665e-12,
+    "dfull": 1.1236690360166444e-07,
+    "dev_REQ_DEF": 0.963878644619507,
+    "G2a_ok": false
+   },
+   {
+    "clock": "pi*12/163",
+    "e": -32,
+    "alpha": -0.8,
+    "why": "drapeau prescan (n_flag 10, ratio 5.045e-08)",
+    "cross_mp": null,
+    "min_ratio_window_mp": 1.358171670187552e-26
+   },
+   {
+    "clock": "pi*13/144",
+    "e": -32,
+    "alpha": -1.0,
+    "why": "drapeau prescan (n_flag 1, ratio 5.045e-08)",
+    "cross_mp": null,
+    "min_ratio_window_mp": 3.1238865513678885e-37
+   }
+  ],
+  "preimages": [],
+  "ancre_feuille": {
+   "horloge": "mp.pi/4 + mp.mpf('1e-8')",
+   "cross": 208,
+   "dfull": 0.9898678167368704,
+   "DEF_CERT": 0.9898678167368703,
+   "dev": 1.1102230246251565e-16,
+   "def10_0.2_rung10": 0.9644132015482024,
+   "cross_0.2_window": null,
+   "ratio_0.2_window_min": 1.0023619503638464e-22,
+   "note": "RECTIFICATION consignee : feuille V209 = ancre V493 (pi/4+1e-8, DEF_CERT, cross n=208) ; a 0.2 la chaine X^n s'annule en fenetre 190-208 (min ratio 1.00e-22) et ne croise pas \u2014 l'ancre 0.2 est rung-10 (V411) rejouee a <= 1e-12"
+  },
+  "ancre_V497_01": {
+   "rel_mp": 4.3935757478955935e-05,
+   "attendu": "4,39e-05"
+  },
+  "duree_s": 127.48558020591736,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : reproduction V494 \u2014 dfull=None (aucun croisement f64 190-215 a alpha=0) aux 6 horloges zoo : pi*2/27(min 0.000) pi*11/25(min 0.000) pi*3/56(min 0.000) pi*5/68(min 0.000) pi*83/186(min 0.000) pi*49/120(min 0.000)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : miroir f64 vs mp sur 8 tirages du drapeau (graine 50108742) : max |ratio_f64 - ratio_mp| = 5.51e-14 <= 1e-3",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : feuille certifiee V209 reproduite en mp (pi/4+1e-8) : cross n=208 dfull = 0.9898678167368704 vs DEF_CERT 0.9898678167368703 (dev 1.1e-16 <= 1e-9) ; def10(0.2) rung-10 = 0.9644132015482024 (V411 <= 1e-12) ; 0.2 cross fenetre = None (ratio min 1.00e-22 \u2014 consigne)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : read10 V497 01_candidat_41223 reproduit en mp (alpha=-41/223, e=-32) : rel = 4.394e-05 vs 4,39e-05 (+/- 1e-6)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : G2A-SHIFT-SANS-PREIMAGE \u2014 6 horloges x 3 canaux x 41 alphas prescannes (673 drapeaux), 8 verifications mp (cap 5) : cross=None a pi*3/56 alpha=0 (V494 reproduit en mp) ; 2 croisement(s) window hors alpha=0 consignes (dfull 2.88e-07, 1.12e-07 \u2014 hors porte 1e-9, non preimages) ; preimages : 0 ; dfull feuille 0.2 = 0.989867816737",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "G2A-SHIFT-SANS-PREIMAGE"
+ }
+}

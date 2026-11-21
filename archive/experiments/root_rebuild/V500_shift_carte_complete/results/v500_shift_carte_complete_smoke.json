@@ -1,0 +1,762 @@
+{
+ "status": "SHIFT-CARTE-COMPLETE-SANS-NOUVELLE-TANGENCE",
+ "verdict": "SHIFT-CARTE-COMPLETE-SANS-NOUVELLE-TANGENCE",
+ "data": {
+  "garde_gpu": {
+   "backend": "cupy",
+   "visible": 0,
+   "name": "NVIDIA GeForce RTX 3090",
+   "count": 1
+  },
+  "datum_compte": {
+   "qmax_farey": 16,
+   "n_farey": 39,
+   "attendu_farey": "~600 (consigne a la reservation)",
+   "centres_G2b_reels": 24,
+   "attendu_centres": "48 (hypothese du plan \u2014 le json V493 en porte 24, compte reel consigne)",
+   "qmax_fenetre": 16,
+   "n_fenetre": 8,
+   "intersection": 8,
+   "union": 39,
+   "delta_fenetre": 0.005,
+   "recompte_farey_walk": 39
+  },
+  "balayage": {
+   "n_points_alpha": 81,
+   "alpha_domain": [
+    -2.0,
+    2.0
+   ],
+   "pas": 0.05,
+   "flag_rel": 0.001,
+   "duree_scan_s": 0.24208617210388184,
+   "horloges": [
+    {
+     "clock": "pi*1/16",
+     "p": 1,
+     "q": 16,
+     "src": "farey",
+     "g1_k": 4,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 0.022853740847732448,
+      "-12": 0.007608748158989127,
+      "4": 0.8952910769022584
+     },
+     "min_rel": 0.007608748158989127
+    },
+    {
+     "clock": "pi*1/15",
+     "p": 1,
+     "q": 15,
+     "src": "farey",
+     "g1_k": 5,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 2332479.9693074175,
+      "-12": 216806468.0568,
+      "4": 0.8119595033034267
+     },
+     "min_rel": 0.8119595033034267
+    },
+    {
+     "clock": "pi*1/14",
+     "p": 1,
+     "q": 14,
+     "src": "farey",
+     "g1_k": 7,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 2052.7496419296986,
+      "-12": 245315.82232386348,
+      "4": 0.982678816869705
+     },
+     "min_rel": 0.982678816869705
+    },
+    {
+     "clock": "pi*1/13",
+     "p": 1,
+     "q": 13,
+     "src": "farey",
+     "g1_k": 13,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 90430.85949302917,
+      "-12": 1169248.7458181148,
+      "4": 0.8598328728145178
+     },
+     "min_rel": 0.8598328728145178
+    },
+    {
+     "clock": "pi*1/12",
+     "p": 1,
+     "q": 12,
+     "src": "farey",
+     "g1_k": 1,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 7085.280259804706,
+      "-12": 211.85950062874588,
+      "4": 0.4546418878053332
+     },
+     "min_rel": 0.4546418878053332
+    },
+    {
+     "clock": "pi*1/11",
+     "p": 1,
+     "q": 11,
+     "src": "farey",
+     "g1_k": 11,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 0.02079632539947195,
+      "-12": 0.08630801397837137,
+      "4": 0.4840117391172825
+     },
+     "min_rel": 0.02079632539947195
+    },
+    {
+     "clock": "pi*1/10",
+     "p": 1,
+     "q": 10,
+     "src": "farey",
+     "g1_k": 5,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 21945036436.09516,
+      "-12": 0.15228611624108085,
+      "4": 0.9627674667866017
+     },
+     "min_rel": 0.15228611624108085
+    },
+    {
+     "clock": "pi*1/9",
+     "p": 1,
+     "q": 9,
+     "src": "farey",
+     "g1_k": 1,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 4.3962623574377626e+17,
+      "-12": 0.4389162505760337,
+      "4": 0.9779410443078719
+     },
+     "min_rel": 0.4389162505760337
+    },
+    {
+     "clock": "pi*1/8",
+     "p": 1,
+     "q": 8,
+     "src": "farey",
+     "g1_k": 2,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 6768565305.221637,
+      "-12": 0.6446292832920645,
+      "4": 0.899096635047427
+     },
+     "min_rel": 0.6446292832920645
+    },
+    {
+     "clock": "pi*2/15",
+     "p": 2,
+     "q": 15,
+     "src": "farey",
+     "g1_k": 5,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 740305923746136.9,
+      "-12": 0.5550906624678752,
+      "4": 0.9802499723035107
+     },
+     "min_rel": 0.5550906624678752
+    },
+    {
+     "clock": "pi*1/7",
+     "p": 1,
+     "q": 7,
+     "src": "farey",
+     "g1_k": 7,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 1.413590804276884e+23,
+      "-12": 0.4912168324247599,
+      "4": 0.9894794071451497
+     },
+     "min_rel": 0.4912168324247599
+    },
+    {
+     "clock": "pi*2/13",
+     "p": 2,
+     "q": 13,
+     "src": "farey",
+     "g1_k": 13,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 2.229048797314496e+27,
+      "-12": 9.699115072041029e+19,
+      "4": 0.8032735230231968
+     },
+     "min_rel": 0.8032735230231968
+    },
+    {
+     "clock": "pi*1/6",
+     "p": 1,
+     "q": 6,
+     "src": "farey",
+     "g1_k": 1,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 3.11735430455631e+28,
+      "-12": 6.0797912636396086e+29,
+      "4": 0.4922265012166076
+     },
+     "min_rel": 0.4922265012166076
+    },
+    {
+     "clock": "pi*2/11",
+     "p": 2,
+     "q": 11,
+     "src": "farey",
+     "g1_k": 11,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 1.735144728322805e+47,
+      "-12": 6.3478250804481304e+47,
+      "4": 0.8981021863105114
+     },
+     "min_rel": 0.8981021863105114
+    },
+    {
+     "clock": "pi*3/16",
+     "p": 3,
+     "q": 16,
+     "src": "farey",
+     "g1_k": 4,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 2.689478888479173e+65,
+      "-12": 8.353604569269942e+63,
+      "4": 4931036262.2656555
+     },
+     "min_rel": 4931036262.2656555
+    },
+    {
+     "clock": "pi*1/5",
+     "p": 1,
+     "q": 5,
+     "src": "farey",
+     "g1_k": 5,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 1.1498152840245798e+62,
+      "-12": 1.5659223576621692e+56,
+      "4": 46.14567186898157
+     },
+     "min_rel": 46.14567186898157
+    },
+    {
+     "clock": "pi*3/14",
+     "p": 3,
+     "q": 14,
+     "src": "farey",
+     "g1_k": 7,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 6.405006817576528e+71,
+      "-12": 2.8922069662712635e+60,
+      "4": 0.8140155852722247
+     },
+     "min_rel": 0.8140155852722247
+    },
+    {
+     "clock": "pi*2/9",
+     "p": 2,
+     "q": 9,
+     "src": "farey",
+     "g1_k": 1,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 1.6425604533448156e+90,
+      "-12": 7.209156304354883e+75,
+      "4": 208799.92482715318
+     },
+     "min_rel": 208799.92482715318
+    },
+    {
+     "clock": "pi*3/13",
+     "p": 3,
+     "q": 13,
+     "src": "farey",
+     "g1_k": 13,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 4.168181675401317e+106,
+      "-12": 1.3330713687273004e+89,
+      "4": 8.795163127838832
+     },
+     "min_rel": 8.795163127838832
+    },
+    {
+     "clock": "pi*1/4",
+     "p": 1,
+     "q": 4,
+     "src": "farey",
+     "g1_k": 1,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 3.00298381363275e+34,
+      "-12": 458900760010.98145,
+      "4": 0.844124463796025
+     },
+     "min_rel": 0.844124463796025
+    },
+    {
+     "clock": "pi*4/15",
+     "p": 4,
+     "q": 15,
+     "src": "farey",
+     "g1_k": 5,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 3.2622023114153243e+101,
+      "-12": 6.607339272415092e+81,
+      "4": 1255.8684841137538
+     },
+     "min_rel": 1255.8684841137538
+    },
+    {
+     "clock": "pi*3/11",
+     "p": 3,
+     "q": 11,
+     "src": "farey",
+     "g1_k": 11,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 9.109035093834777e+98,
+      "-12": 3.6240275396932387e+81,
+      "4": 8436417282.265232
+     },
+     "min_rel": 8436417282.265232
+    },
+    {
+     "clock": "pi*2/7",
+     "p": 2,
+     "q": 7,
+     "src": "farey",
+     "g1_k": 7,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 4.885523238696482e+69,
+      "-12": 1.7125161474056737e+58,
+      "4": 0.5838535767347741
+     },
+     "min_rel": 0.5838535767347741
+    },
+    {
+     "clock": "pi*3/10",
+     "p": 3,
+     "q": 10,
+     "src": "farey",
+     "g1_k": 5,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 9.452730467106261e+60,
+      "-12": 1.1297786892750524e+56,
+      "4": 0.9664583837126469
+     },
+     "min_rel": 0.9664583837126469
+    },
+    {
+     "clock": "pi*4/13",
+     "p": 4,
+     "q": 13,
+     "src": "farey",
+     "g1_k": 13,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 2.5355559979023463e+62,
+      "-12": 1.1310823409444657e+60,
+      "4": 0.9702317541538616
+     },
+     "min_rel": 0.9702317541538616
+    },
+    {
+     "clock": "pi*5/16",
+     "p": 5,
+     "q": 16,
+     "src": "farey",
+     "g1_k": 4,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 4.333879563816783e+65,
+      "-12": 7.440638300040966e+64,
+      "4": 4.774359408733397
+     },
+     "min_rel": 4.774359408733397
+    },
+    {
+     "clock": "pi*1/3",
+     "p": 1,
+     "q": 3,
+     "src": "farey",
+     "g1_k": 1,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 2.138786270159231e+31,
+      "-12": 1.8450009102139244e+32,
+      "4": 0.8804632992225717
+     },
+     "min_rel": 0.8804632992225717
+    },
+    {
+     "clock": "pi*5/14",
+     "p": 5,
+     "q": 14,
+     "src": "farey",
+     "g1_k": 7,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 1.2924362523922997e+24,
+      "-12": 3889.2272126559046,
+      "4": 0.9999197088903422
+     },
+     "min_rel": 0.9999197088903422
+    },
+    {
+     "clock": "pi*4/11",
+     "p": 4,
+     "q": 11,
+     "src": "farey",
+     "g1_k": 11,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 403784.03112297505,
+      "-12": 0.14657152071066717,
+      "4": 0.5858880785995816
+     },
+     "min_rel": 0.14657152071066717
+    },
+    {
+     "clock": "pi*3/8",
+     "p": 3,
+     "q": 8,
+     "src": "farey",
+     "g1_k": 2,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 30578285.474582102,
+      "-12": 0.742430325179646,
+      "4": 0.23216157087099765
+     },
+     "min_rel": 0.23216157087099765
+    },
+    {
+     "clock": "pi*5/13",
+     "p": 5,
+     "q": 13,
+     "src": "farey",
+     "g1_k": 13,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 1107345557218690.8,
+      "-12": 0.8304654762245721,
+      "4": 0.9059602015989465
+     },
+     "min_rel": 0.8304654762245721
+    },
+    {
+     "clock": "pi*2/5",
+     "p": 2,
+     "q": 5,
+     "src": "farey",
+     "g1_k": 5,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 183040332.5311362,
+      "-12": 0.22490383214058102,
+      "4": 0.9177308657842341
+     },
+     "min_rel": 0.22490383214058102
+    },
+    {
+     "clock": "pi*5/12",
+     "p": 5,
+     "q": 12,
+     "src": "farey",
+     "g1_k": 1,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 23553.453695148823,
+      "-12": 5764.763100154127,
+      "4": 0.6454946137904036
+     },
+     "min_rel": 0.6454946137904036
+    },
+    {
+     "clock": "pi*3/7",
+     "p": 3,
+     "q": 7,
+     "src": "farey",
+     "g1_k": 7,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 248949.57895441633,
+      "-12": 23981667.616538543,
+      "4": 0.5186432824289198
+     },
+     "min_rel": 0.5186432824289198
+    },
+    {
+     "clock": "pi*7/16",
+     "p": 7,
+     "q": 16,
+     "src": "farey",
+     "g1_k": 4,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 0.02285374084751581,
+      "-12": 0.02230109026628377,
+      "4": 0.818238559239577
+     },
+     "min_rel": 0.02230109026628377
+    },
+    {
+     "clock": "pi*4/9",
+     "p": 4,
+     "q": 9,
+     "src": "farey",
+     "g1_k": 1,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 362.26445010601867,
+      "-12": 12.105410000510828,
+      "4": 0.9339446640309133
+     },
+     "min_rel": 0.9339446640309133
+    },
+    {
+     "clock": "pi*5/11",
+     "p": 5,
+     "q": 11,
+     "src": "farey",
+     "g1_k": 11,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 63353919493.949425,
+      "-12": 10491.771695036034,
+      "4": 0.5737540764046035
+     },
+     "min_rel": 0.5737540764046035
+    },
+    {
+     "clock": "pi*6/13",
+     "p": 6,
+     "q": 13,
+     "src": "farey",
+     "g1_k": 13,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 728273747.6719545,
+      "-12": 0.0340984566466319,
+      "4": 0.6387146162933667
+     },
+     "min_rel": 0.0340984566466319
+    },
+    {
+     "clock": "pi*7/15",
+     "p": 7,
+     "q": 15,
+     "src": "farey",
+     "g1_k": 5,
+     "g1_eligible": true,
+     "min_rel_par_canal": {
+      "-32": 44866276106.894455,
+      "-12": 0.22794837222825026,
+      "4": 0.9632466986345897
+     },
+     "min_rel": 0.22794837222825026
+    }
+   ]
+  },
+  "horloges_flag": [],
+  "drapeaux": [],
+  "tangences": [
+   {
+    "clock": "pi*3/56",
+    "e": -32,
+    "alpha_star": -0.1838721201552139,
+    "resid_mp_rel": 4.598913449418698e-06,
+    "tangence": true,
+    "classes": {
+     "A": {
+      "v": -0.18387212015491708,
+      "p": -123011,
+      "q": 669003,
+      "dist": 2.968181256335356e-13,
+      "classe": "DENSITE"
+     },
+     "B": null,
+     "C": {
+      "v": -0.183772233983162,
+      "r": -5,
+      "s": 1,
+      "q": 10,
+      "t": 10,
+      "dist": 9.988617205189398e-05,
+      "classe": "REGLE"
+     }
+    },
+    "g1_k": 14,
+    "note": "reproduction ciblee du procede V496 (le balayage 0,05 ne drapeaute pas ce couple \u2014 consignation)"
+   },
+   {
+    "clock": "pi*3/56",
+    "e": -32,
+    "alpha_star": -0.18387394602270224,
+    "resid_mp_rel": 1.0265169256321886e-13,
+    "tangence": false,
+    "classes": {
+     "A": {
+      "v": -0.18387394602204618,
+      "p": -180236,
+      "q": 980215,
+      "dist": 6.560585408266206e-13,
+      "classe": "DENSITE"
+     },
+     "B": null,
+     "C": {
+      "v": -0.183772233983162,
+      "r": -5,
+      "s": 1,
+      "q": 10,
+      "t": 10,
+      "dist": 0.000101712039540236,
+      "classe": "REGLE"
+     }
+    },
+    "g1_k": 14,
+    "note": "racine exacte de la bande (scan cible 2e-4 + bisect 48 it)"
+   }
+  ],
+  "datum_min_hors_famille": {
+   "resid_grid_min_rel": 0.007608748158989127,
+   "horloge_grid": "pi*1/16",
+   "canal_grid": "-12",
+   "tangences_mp_hors_famille": 0,
+   "note": "resid grid = min |read10-COEF|/COEF sur la grille 81 pts x 3 canaux (avant poli) ; une tangence retenue exige un residu mp <= 1e-4 apres poli"
+  },
+  "tangence_V496_reproduite": {
+   "alpha": -0.1838721201552139,
+   "resid_rel_mp": 4.598913449418698e-06,
+   "alpha_V496": -0.1838721201552139,
+   "resid_V496": 4.598913449418698e-06,
+   "procede": "ternaire mp 15 it autour de l'argmin de grille V496 (identique a V496)"
+  },
+  "racine_exacte_bande_pi3_56": {
+   "alpha_root": -0.18387394602270224,
+   "resid_mp_rel": 1.0265169256321886e-13
+  },
+  "ancre_read10_0.2_alpha0": {
+   "mp": 2.088106865906628,
+   "V496": 2.088106865906628,
+   "INHERIT_FIFTH": 2.088106865906787,
+   "dev_V496": 0.0
+  },
+  "rejets_V496_reproduits": [
+   {
+    "clock": "pi*83/186",
+    "e": -32,
+    "min_rel_V496": 0.0034090300055280103,
+    "min_rel_V500": 0.0034090300055280103,
+    "abs_dev": 0.0,
+    "grille": "[-16;16] pas 8e-3 (V496 exacte)"
+   },
+   {
+    "clock": "pi*49/120",
+    "e": -32,
+    "min_rel_V496": 0.0008732732480043835,
+    "min_rel_V500": 0.0008732732480043835,
+    "abs_dev": 0.0,
+    "grille": "[-16;16] pas 8e-3 (V496 exacte)"
+   },
+   {
+    "clock": "pi*5/68",
+    "e": -32,
+    "min_rel_V496": 0.001975210875470571,
+    "min_rel_V500": 0.001975210875470571,
+    "abs_dev": 0.0,
+    "grille": "[-16;16] pas 8e-3 (V496 exacte)"
+   }
+  ],
+  "e_false_f64_vs_mp": {
+   "devs": [
+    5.218048215738236e-15,
+    4.6629367034256575e-15,
+    5.10702591327572e-15,
+    7.105427357601002e-15,
+    1.2434497875801753e-14,
+    7.882583474838611e-15,
+    1.199040866595169e-14,
+    2.0650148258027912e-14,
+    1.587618925213974e-14,
+    9.103828801926284e-15,
+    1.0658141036401503e-13,
+    1.4210854715202004e-14
+   ],
+   "max": 1.0658141036401503e-13,
+   "seed": 500061412,
+   "tirees": 113,
+   "note": "garde en def10 (precedent V493/V496) ; regime degenere exclu : def10_f64 dans [0,5 ; 2]"
+  },
+  "duree_s": 173.70635843276978,
+  "checks": [
+   {
+    "name": "T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-6 : |EIGS| == 3",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : compte Farey q<=16 = 39 recompte independamment (marche de Farey) \u2014 egale",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : tangence V496 reproduite a pi*3/56 e=-32 : alpha* = -0.183872120155 (V496 -0.183872120155), residu mp 4.598913e-06 vs 4,5989e-06 (+/- 5e-8)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : ancre read10 mp a (0.2, alpha=0) = 2.088106865907 = l'ancre V496 a 0.0e+00 <= 1e-12 (et vs INHERIT_FIFTH a 1.6e-13)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : 3 rejets V496 reproduits sur leur grille exacte (gap >= 8,7e-04 consignes) : ecarts 0.0e+00 0.0e+00 0.0e+00 <= 1e-09",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : miroir f64 vs mp sur 12 points tires (graine 500061412) : max |def10_f64 - def10_mp| = 1.07e-13 <= 1e-9",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "VERDICT : SHIFT-CARTE-COMPLETE-SANS-NOUVELLE-TANGENCE \u2014 39 horloges (union farey 39 + fenetre 8), 0 couples drapeau, 2 tangence(s) mp retenue(s) : pi*3/56 pi*3/56 ; meilleure hors famille grid 7.609e-03 a pi*1/16 ; famille pi*3/56 retenue OUI (residus 4.60e-06 1.03e-13)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SHIFT-CARTE-COMPLETE-SANS-NOUVELLE-TANGENCE"
+ }
+}

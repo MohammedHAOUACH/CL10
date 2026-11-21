@@ -1,0 +1,15 @@
+[    0.3s] OK   T0-gpu : device visible unique = 0 (NVIDIA GeForce RTX 3090), count 1 == 1
+[    0.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.3s] generateur committe charge (V208 cone_generator.json, x0 = zeros(53) => le triple H lui-meme)
+[    0.7s] OK   E_false-1 : ancre profil V285 rejouee : defaut vs artefact V208 = 6.110e-14 (ancre bookee 6,110064667990494e-14 a <= 1e-9)
+[    7.8s] OK   E_false-2 : Jacobian de regularite Clifford rejoue : rang 107 / nullite 53 == 107/53 (famille des cones = 53 dim)
+[    7.8s] OK   E_false-3 : selftest recopie : module SU(2) synthetique de la batterie -> gap 0.0e+00 < 1e-8, rho 1.414214 vs sqrt2, v2 25.132741 vs 8pi = 25.132741, aniso 5.7e-16
+[    8.3s] noyau N=15 construit : 3375 cellules, ||T_0||_F = 5.2928, max |eig H| = 1.000000
+[   10.8s] sonde de rationalite : 2035080/8748000 entrees non recuperables (cap 1e6, tol 1e-12) -> NON-RECUPERABLE ; max den coquille centrale = 1
+[   10.9s] troncature R_max=1 : 27 termes, gap declare 0.000e+00, defaut queue aliassee 3.407e+00
+[   11.0s] troncature R_max=2 : 125 termes, gap declare 0.000e+00, defaut queue aliassee 3.950e-01
+[   11.0s] OK   datum-unites (smoke) : table des pentes partiellement evaluee (rayons [1, 2], R=7 reserve a l'officiel)
+[   11.0s] OK   E_false-4 (smoke) : defaut de queue aliassee mono decroissant ; queue fine N=31 sautee en smoke
+[   11.0s] branche NON-SOUMISE : {"smoke": "soumission sautee en smoke"}
+[   11.0s] OK   VERDICT : BANDE-CONE-INPRESENTABLE — la bande physique du corpus (noyau du generateur committe) NE PEUT PAS entrer dans le schema band gele (porte G3/G4 cloturee par la mesure : portee infinie (smoke), entrees non rationnelles sous cap 1e6, pente 2 pi vs porte 1)
+[   11.0s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V499_bande_cone_g3g4/results/v499_bande_cone_g3g4_smoke.json
