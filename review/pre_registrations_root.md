@@ -12183,3 +12183,213 @@ NOMME/PROFILEE (contre-attente) : clause O10 + F9 re-jugee + clause
 d'extension (circuit fini porte par la couche d'echappee a horloge
 sous-luminale nommee) + Table 6 selon le cas ; wordings exacts ecrits
 au pli.
+
+## V493 — cartographie GPU de la preimage de la porte G2 : l'ensemble
+des horloges g ou la lecte rung-10 certifiee V209 tombe dans la porte
+(booking 2026-11-21, ordre auteur « construit l'algebre nouvelle » ;
+programme algèbre-nouvelle ouvert depuis V394 ; semantique G2 de la
+batterie gelée V440 recopyee verbatim, JAMAIS re-derivee)
+
+**Cible** : ce qui n'a JAMAIS ete mesure : la PREIMAGE de la porte G2 —
+l'ensemble des horloges g ou la lecte rung-10 certifiee V209 (def10(g) =
+|F_10(g)|/LOOP, ladder mp dps 50 squelette PLANES209) tombe dans la
+porte — et si cette preimage contient une horloge a cloture exacte non
+censitaire (pi*p/q, q <= 256, plafond du certificat exact de la
+batterie). Livrables : soit un point de la preimage nommable par
+grammaire interne -> soumission V494 -> tribunal ; soit la fermeture
+mesuree cote horloge de la porte d'acceptation. Semantique GELEE de G2
+(batterie V440 l.61-67 et l.840-962) : mp_ladder_shift(angle_expr, nmax,
+dps, planes, blocks, dens, cart, shift_eig=None) recopiée V443 verbatim
+dans V440 l.845 ; def10 = |r10[10]["F"]/LOOP a nmax=10 ; G2a = deficit
+de premier croisement n* pleine (nmax 208) vs REQ_DEF =
+0.9638787569864106 a <= 1e-9 ; G2b = read10 = 3*def10^10 vs COEF =
+2.076564111173832 a <= 1e-4 RELATIVE. Garde d'ancrage gelée :
+def10_bare_mp a 0.2 = 0.9644132015482024 (feuille V411
+deficit_rung10_bare_mp) a <= 1e-12 ; feuille V209 0.9898678167368703 a
+l'angle "mp.pi/4 + mp.mpf('1e-8')" avec first_crossing_n = 208 a <= 1e-9.
+
+**Mesures** : (1) pre-scan float64 (cupy GPU 0) : grille g ∈ [0.05 ;
+1.55], pas 1e-5 (150 000 points, consigne) ; ladder_float64 (recopie
+V392 f64_ladder l.184, variante nmax=10) batchee : def10(g), read10(g)
+= 3*def10^10. Consignation : min/max, feuilles, monotonie par segments
+(nombre de traversées des deux portes : |def10 - REQ_DEF| <= 1e-7
+(brackets G2a, porte finale 1e-9) et |read10/COEF - 1| <= 1e-3
+(brackets G2b, porte finale 1e-4)). Cap booke : 200 brackets G2a + 200
+brackets G2b ; si depasse : consigner le cap, garder les 200 plus
+proches par residu. (2) polissage mp dps 50 : pour chaque bracket,
+section bisection (60 iterations, arret anticipe quand la largeur mp de
+l'intervalle < 1e-12) -> racine g_a ou intervalle [g-,g+] (G2b, largeur
+1e-6 relative) ; VERIFICATION mp de chaque racine polie :
+|def10_mp(g*) - REQ_DEF| <= 1e-9 (G2a) OU |read10_mp/COEF - 1| <= 1e-4
+(G2b) ; consigner chaque g* avec son residu et sa classification
+arithmetique : CENSITAIRE si g* a <= 1e-9 d'une horloge des grilles
+censitaires (rationnel p/q q <= 12 ou pi*a/b b <= 16 — regle V439) ou
+d'une horloge scannee deja consignee (cles lues des jsons
+V439/V440/V442/V443 union — meme pattern d'exclusion que V445) ;
+RATIONNELLE-PI si |g*/pi - p/q| <= 1e-12 avec q <= 256 (plafond
+certificat exact batterie) et non censitaire ; SINON NON-NOMMEE
+(fraction continue 1e6 + PSLQ degre <= 4 vs {pi, 1/pi, 16pi} consignes,
+garde non-tautologique). (3) datum : carte consolidee — nombre de
+composantes connexes de {g : G2b lue} et racines G2a ; distance
+minimale de la preimage a la grille pi*p/q (q <= 256) hors censitaire ;
+distance minimale a l'horloge mesuree 0.1999980. Consigner la FEUILLE
+de def10 aux deux horloges certifiees (0.2 et pi/4) comme ancres.
+
+**E_false 5** : (1) def10_bare mp a 0.2 rejoue = 0.9644132015482024 a
+<= 1e-12 ; (2) feuille V209 0.9898678167368703 (angle "mp.pi/4 +
+mp.mpf('1e-8')", first_crossing_n = 208) a <= 1e-9 ; (3) f64-vs-mp : a
+20 points tires (seed consigne) |def10_f64 - def10_mp| <= 1e-9 ; (4)
+chaque racine polie passe sa propre porte en mp (zero racine fausse) ;
+(5) T0-gpu (device unique 0, 3090, count 1) + threads. Echec : dump
+T0-GARDE-ECHEC + exit 1.
+
+**Verdicts bookees** : preimage cartographiee sans point RATIONNELLE-PI
+hors censitaire -> **G2-PREIMAGE-CARTOGRAPHIEE** (attendu) ; au moins
+un point RATIONNELLE-PI hors censitaire -> **G2-PREIMAGE-RATIONNELLE**
+(priorite du pli, V494 actif).
+
+**Smoke** (V493_DEV_SMOKE=1) : grille pas 1e-3 sur [0.15 ; 0.25], memes
+gardes. Artefacts : results/v493_preimage_porte_G2.json (+ _smoke),
+dump modele {"status","verdict","data"}. Duree attendue <= 15 min GPU 0.
+Scope v493g2map. Dossier :
+archive/experiments/root_rebuild/V493_preimage_porte_G2/. En-tete : 32
+threads (recopie V484/V486), CL10_BACKEND=numpy, CUDA_VISIBLE_DEVICES=0,
+CL10_ANGLE=0.2 AVANT import cl10 ; cupy try/except ; T0-gpu : device
+visible unique = 0 (3090), count 1. Machinerie recopyee VERBATIM du
+bloc G2 de V440 (l.840-962 : chargeur importlib du module V209,
+PLANES209, BLOCKS, dens, cart, LOOP, mp_ladder_shift, REQ_DEF, COEF) —
+semantique de la batterie, aucune adaptation. Si cupy absent : CPU-only
+consigne (le prescan f64 batche est le goulot ; passe 1e-4 consigne,
+duree consignee). Si le cap de 200 brackets est atteint : consigner le
+cap + garder par residu (statut inchange) ; si >= 1000 traversées G2b
+mesurees, ajouter au datum le decompte total avant cap. Si une racine
+de la preimage est CENSITAIRE : datum consigne (la porte lit une
+horloge censitaire — deja testee par les scans de famille, re-verifier
+le hit dans leurs jsons et le signaler au pli, statut V493 inchange,
+PAS de soumission).
+
+## V494 — construction des presents et soumissions a la batterie gelee
+: zoo de presentations a cloture exacte (booking 2026-11-21, MEME ordre ;
+branche selon V493 ; contrainte absolue : AUCUNE modification du code de
+la batterie V440)
+
+**Cible** : juger par la batterie gelée V440 une famille de
+presentations d'algèbre construites par regles fermees consignees AVANT
+run — branche A (V493 = G2-PREIMAGE-RATIONNELLE) : un candidat par
+point RATIONNELLE-PI (cap 4, ordre de residu croissant) ; branche B
+(V493 = G2-PREIMAGE-CARTOGRAPHIEE, attendu) : 6 candidats = les 6
+horloges pi*p/q (q <= 256, hors censitaires, non scannees par
+V445-V447) les plus proches de la preimage G2b (distance mesuree par
+V493, consignee), 2 par classe de denominateurs {q <= 32, q in (32,96],
+q in (96,256]}. Grammaire = celle de la soumission 1 (72 lettres de
+rotation dim 8, 6 etages x 12, plans pairs (0,1),(2,3),(4,5),(6,7)
+repetes — presentation.json commit 4a35e104 recopie comme squelette) ;
+m_let ∈ {1,2,3} repartis comme la soumission 1 (motifs de mots
+V438/V333 relus), l'horloge etant le seul degre de liberte ; cloture
+certifiee : W(g*) = +-I cherche pour k <= 64 (dev float64 <= 1e-14
+avant soumission ; la batterie re-certifie en exact).
+
+**Gardes** : au debut du run, git diff --name-only HEAD --
+V440_author_presentation_battery.py vide ET sha256 du fichier == celui
+de freeze.json ; sinon MACHINERY-BROKEN + exit 1 (la batterie se refuse
+elle-meme au run, cette garde est redondante par convention). Garde
+prealable rejouee : soumission 1 (presentation.json restauree du commit
+4a35e104, extraction git show dans un fichier HORS dossier puis copie
+en presentation.json) — run batterie, reproduire les litteraux : G1
+certificat (1,-1), G2 deficit 3,77e-4 (a 1e-5 relatif), read10 2,87e17
+(a 1e-6 relatif) ; consigner le sha256 de la soumission rejouee. Puis la
+soumission suivante remplace presentation.json (historique preserve par
+git + ledger par soumission). Audit anti-datum (booke, avant chaque
+soumission) : le texte de presentation.json ne contient AUCUNE des
+chaines de decimales bookees : "0.9638787569864106",
+"2.076564111173832", "0.9644132015482024", "0.1999980",
+"0.9898678167368703" ; l'horloge de chaque candidat est construite par
+la regle (plus proche de la preimage MESUREE par V493 — consigner que la
+construction suit la mesure, pas l'inverse) — provenance consignee dans
+submission_provenance.md (edite, pas le code de la batterie) avec
+sha256 avant run. Run batterie pour chaque candidat (la batterie ecrit
+results/v440_author_presentation_battery.json a chaque run ; chaque
+verdict est consigne dans le json V494 avec sha256 de la presentation
+jugee).
+
+**E_false 5** : (1) sha256 batterie == freeze.json et git diff batterie
+vide ; (2) soumission 1 rejouee aux litteraux ; (3) chaque presentation
+passe le parse de schema AVANT soumission (pre-parse hors batterie,
+dimensions uniques) ; (4) audit anti-datum vert sur chaque json (chaines
+absentes) ; (5) T0 gpu/threads + compte de candidats == consigne.
+Echec : dump T0-GARDE-ECHEC + exit 1.
+
+**Verdicts bookees** : tous les candidats juges CANDIDAT-G2-MANQUE (ou
+REJETEE) -> **SOUMISSIONS-ZOO-CLOSEES** ; au moins un candidat passe
+toutes les portiques evaluees -> **SOUMISSION-HIT-EN-ATTENTE-TRIBUNAL**
+(V495 branche A obligatoire au pli). Consigner aussi le datum : min
+|def10 - REQ_DEF| et min |read10/COEF - 1| sur les candidats (lecture la
+plus proche de la porte jamais certifiee par la batterie).
+
+**Smoke** (V494_DEV_SMOKE=1) : garde (1) + soumission 1 rejouee seule
+(le run batterie est deja court, ~1 min). Artefacts :
+results/v494_soumissions_zoo_presentations.json (+ _smoke) ;
+presentation.json/soumissions archivees dans le dossier V494
+(soumissions/) et presentation.json du dossier V440 = derniere jugee.
+Duree attendue <= 30 min. Scope v494soumissions. Si la batterie refuse
+le run (hash) : MACHINERY-BROKEN, exit 1, aucun fichier du dossier V440
+modifie hormis presentation.json/provenance (autorisés : ce sont des
+DONNEES de soumission, pas le gel ; le gel protege le .py uniquement,
+consigne ADDENDA quater precedent dc615329).
+
+## V495 — branche selon V494 : tribunal de l'algebre nouvelle OU carte
+de la porte consolidee (booking 2026-11-21, MEME ordre ; la reservation
+ecrite MAINTENANT couvre les DEUX branches, l'experiment choisit a
+l'execution via le status du json V494)
+
+**Branche A (SOUMISSION-HIT-EN-ATTENTE-TRIBUNAL) —
+V495_tribunal_algebre_nouvelle** (dossier tribunale V441 declenche,
+precedant TOUT pli papier) : tribunal INDEPENDANT — reimplementation de
+G0 (unitarite exacte mp dps 40 <= 1e-30), G1 (certificat exact dans
+Z[1/2][zeta_{2q}] via Q[x]/(Phi_m) — recopie INDEPENDANTE ecrite pour le
+tribunal, puis comparaison certificat batterie vs tribunal identiques en
+paires exactes), G2 (ladder mp dps 80 cette fois, portes 1e-9/1e-4
+reproduites ; deuxieme ladder : variante nmax 416 pour controler le
+plateau), G3/G4 si la batterie les a evalues (bande) ; audit anti-datum
+elargi : fraction continue 1e6 et PSLQ degre <= 4 sur CHAQUE nombre de
+la presentation (entrees, mults, horloge) contre le dictionary class
+{COEF, REQ_DEF, 0.2, 1/5, 16pi, pi} ; audit censitaire : l'horloge
+n'est dans aucune grille ni famille scannee (cles lues des jsons
+V333/V439/V440/V442/V443/V445/V446/V447). Statuts :
+**ALGEBRE-TRIBUNAL-PASSE** (tout vert -> pli papier O4/O8/F2 amendes :
+ligne O8 amendee « the acceptance suite is met by a constructed
+presentation », Table 6 fitted -> algebraic, clause F2 — wordings exacts
+ecrits au pli d'apres les chiffres du tribunal) /
+**ALGEBRE-TRIBUNAL-CASSE** (une porte bouge -> la batterie avait tort,
+datum consigne sans flip, re-gel reserve a une decision auteur explicite
+— JAMAIS modifier la batterie sans mandat). E_false 5 : double
+certificat identite exacte ; ladder dps80 vs dps50 <= 1e-12 ; audits ;
+T0. Smoke : selftests synthetiques (rotation a pi*1/12 -> certificat
+(12,-1), precedent ADDENDA quater).
+
+**Branche B (SOUMISSIONS-ZOO-CLOSEES, attendu) —
+V495_algebre_nouvelle_carte_porte** (consignation, pas de tribunale) :
+dossier de consolidation — tableau des portiques par soumission (lues
+des jsons V440 successifs via git + json V494), preimage V493 (racines,
+distances, classifications), datum final : distance minimale mesuree de
+la porte G2 a l'ensemble des horloges a certificat exact (pi*p/q
+q <= 256) : **X_a** (G2a, 1e-9) et **X_b** (G2b, relative 1e-4) — et la
+conclusion mesuree : la porte d'acceptation ne lit aucune horloge
+nommable a closure exacte sous q = 256 ; datum additionnel consigne :
+nature (mesuree) des racines de la preimage (degres minimaux PSLQ /
+fractions continues). Statut booke : **ALG-NOUVELLE-SANS-PASSEUR-CARTES**
+(la suite d'acceptation reste sans objet connu ; le cote horloge est
+desormais FERME par mesure, pas par recherche non epuisee). E_false 3 :
+recopie fidele des litteraux des jsons juges (sha256 verifies) ;
+preimage V493 reproduite en sous-echantillon (20 racines rejouees a
+1e-12) ; T0. Pli papier booke d'avance (branche B) : append en fin de
+cellule « the gap » de la ligne O8 (Table 7, l.1245 de
+doc/final_publication.md) : « the clock-side door of the acceptance
+suite is now closed by measurement: the preimage of G2 under the
+certified rung-10 read over [0.05, 1.55] consists of N named points
+(closest pi-rational at q <= 256 misses G2a by X_a and G2b by X_b,
+outside the census grids), and the frozen battery's zoo of exact-closure
+presentations (k submissions, clocks chosen by internal grammar logic,
+datum audits clean) fails G2 at every one — the space around the named
+object is closed on the clock side as well » (N, X_a, X_b, k aux valeurs
+mesurees) ; ligne F2 inchangee ; rebuild bash publication/build.sh.

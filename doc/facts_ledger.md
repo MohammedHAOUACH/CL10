@@ -5861,5 +5861,79 @@ g = 6,98e-03) et sur la profondeur de circuit (obstruction a m <= 8).
 Le nommage de l'electron reste une donnee d'entree de l'extension ;
 gel intact, zero coefficient ajoute.
 
-Le corpus est a 401 experiences (385 publication), 395 PASS
+**V493, soixante-dix-huitieme compagnon (2026-11-21, ordre auteur
+« construit l'algebre nouvelle » ; cartographie de la porte G2 de la
+batterie gelée V440, semantique recopiee verbatim — batterie NON
+touchee)** — G2-PREIMAGE-CARTOGRAPHIEE : la PREIMAGE de la porte G2
+par la lecte rung-10 certifiee V209 est cartographiee pour la premiere
+fois sur g ∈ [0.05 ; 1.55] (150 001 points, pas 1e-5 ; prescan f64
+GPU 0 certifie contre mp dps 50 a 3,69e-13 sur 20 points tires, seed
+4930515 ; traversees detectees par changement de signe — la bande des
+masques bookees etant plus fine que le pas, rectification consignee) :
+24 racines de def10 = REQ_DEF rejugees mp a <= 1e-9 (residus
+1e-15..2,5e-13), 24 composantes connexes de la bande G2b (largeurs
+mesurees 5,0e-09..3,0e-07, frontieres mp-fideles a 1,0001e-04 —
+l'attendu booke > 1e-6 RECTIFIE par la pente mesuree ~2e3, datum
+consigned), 0 point pi-rationnel q <= 256 hors censitaire, 0 horloge
+censitaire : les 48 points sont NON-NOMMES (PSLQ deg <= 4 sans
+relation, coeffs <= 1e6, fractions continuees cap 1e6 consignees).
+datum : distance minimale de la preimage a la grille pi*p/q
+(q <= 256, hors censitaires non scannees) = 5,64e-07 (pi*18/173,
+non fermable sous la grammaire, k = 173) ; l'horloge mesuree
+0.1999980 est a 1,16e-08 de la preimage ; ancres rejouees : feuille
+V411 a 0,2 a 0,00e+00, feuille V209 (crossing 208) a <= 1e-9.
+E_false 5/5 ; officiel 199 s GPU 0.
+
+**V494, soixante-dix-neuvieme compagnon (2026-11-21, MEME ordre ; zoo
+de presentations a cloture exacte soumises a la batterie gelée, gel
+verifie intact)** — SOUMISSIONS-ZOO-CLOSEES : la batterie gelee
+(sha256 8435101c... == freeze.json, git diff vide) rejuge d'abord la
+soumission 1 AU BIT PRES (certificat exact (1,-1), deficit
+3,774542e-04, read10 2,868265e+17 — relatifs 0,0 vs enregistrements
+du 25e compagnon), puis 6 candidats du zoo : squelette exact de la
+soumission 1 (72 lettres de rotation dim 8, 6 etages x 12, m_let
+∈ {1,2,3}) — l'horloge seul degre de liberte — horloges pi*p/q
+(q <= 256) fermees sous la grammaire les plus proches de la preimage
+MESUREE par V493, 2 par classe de denominateurs : {pi*2/27, pi*11/25},
+{pi*3/56, pi*5/68}, {pi*83/186, pi*49/120}. Les 6 passent G0 et G1
+(certificats exacts re-delivres par la batterie, k <= 31) et manquent
+G2 partout : dfull SANS croisement dans la fenetre 190-215 aux 6
+horloges (G2a echoue par ABSENCE de croisement, consigne), lecture la
+plus proche jamais certifiee par la batterie : rel 3,489e-02
+(pi*83/186) vs porte 1e-4. Audit anti-datum vert sur les 7 texts
+(chaines bookees absentes), provenance consignee avec sha256 AVANT
+run, soumissions archivees. Amendement consigne au pli : le run a
+laisse la derniere jugee en presentation.json et re-dumpe le results/
+officiel de la batterie (comportement documente par le header
+original) ; dossier V440 retabli a l'etat gele au pli (sha256 == git
+HEAD), script corrige (snapshot/restore a chaque sortie, garde
+E_false-6) et smoke rejoue avec la garde verte. E_false 5/5 ;
+officiel 590 s
+(7 runs batterie, gel intact a chaque run).
+
+**V495, quatre-vingtieme compagnon (2026-11-21, MEME ordre ; branche B
+bookee de la reservation V495, lue du status V494)** —
+ALG-NOUVELLE-SANS-PASSEUR-CARTES : consolidation du programme
+algèbre-nouvelle (V394 -> V495) — tableau des portiques par soumission
+(7 archives, 7 sha256 verifies, litteraux egaux aux consignations),
+preimage V493 reproduite en sous-echantillon (20 racines rejouees en
+mp dps 50, |def10 - REQ_DEF| max 9,73e-14 <= 1e-12), datum final :
+X_a = 3,417e-03 (rung-10 ; G2a pleine sans croisement dans la
+fenetre) et X_b = 3,489e-02 (relative) — la distance minimale de la
+porte G2 a l'ensemble des horloges a certificat exact (pi*p/q
+q <= 256) — k = 6 soumissions, N = 0 point nommable dans la preimage.
+E_false 3/3 ; officiel 133 s.
+
+Le programme algèbre-nouvelle (suite d'acceptation G0-G4 de V394,
+verdict TARGET-SPEC-SET ; V438/V439/V440 ; scans de familles
+V445-V447 ; batterie gelee et son zoo V494) est clos cote mesure :
+la porte d'acceptation cote horloge est fermee par mesure — la
+preimage rung-10 de G2 ne contient aucun point nommable q <= 256
+hors grilles censitaires, et la plus proche horloge a certificat
+exact manque la porte de 3,4e-03 (rung-10) et 3,5e-02 (relative).
+L'etape reste l'apport d'une algebre dont les constantes ne portent
+pas la donnee — recherche interne epuisee. Gel de la batterie intact
+(sha256 verifie a chaque run), zero coefficient ajoute.
+
+Le corpus est a 404 experiences (388 publication), 398 PASS
 + 6 rouges.
