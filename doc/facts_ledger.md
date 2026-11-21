@@ -6092,5 +6092,92 @@ ni bande ou une presentation du corpus passerait G0-G4 : la lecture
 du coefficient reste l'affaire du canal de datum, et le dossier est
 clos de tous les cotes mesures. Gel intact, zero coefficient ajoute.
 
-Le corpus est a 410 experiences (394 publication), 404 PASS
+**V502, quatre-vingt-septieme compagnon (2026-11-21, ordre auteur
+« alors fait le prochain coup decisif »)** — PASSEUR-PARTIEL-CONSTRUIT :
+la sortie Hermite-Lindemann consignee par le gel de V440 (« la cloture
+a une horloge non pi-rationnelle force e^{ig} algebrique — la seule
+sortie propre ») est ADMISSIBLE dans la grammaire gele elle-meme
+(lettre matricielle + horloge decimale) et attaque frontalement.
+Passes construits : mot constant S.S, S = H32[0]@W32 — involution
+d'echange racine de Cl(10,0), bloc V201 verbatim de V492 — entrees
+monomiales +-1 exactes (32 non nuls, une par ligne/colonne) :
+S@S = I et S == S† en arithmetique entiere, gardes V201/V492 sur les
+10 echanges a 0.0 (porte 1e-12). Horloges : les 6 racines G2a NON-
+NOMMEE de V493 les plus proches du cinquieme + controle pi*3/56 +
+temoin 0.1999980 (scelle datum ASSUME). Reproduction V493 : def10 mp
+dps50 des 24 racines rejouees a residu <= 3,08e-13 (pool fork 24
+processus) ; les 6 retenues : |def10 - REQ_DEF| 8,77e-15..3,69e-14 et
+read10 = 3*def10^10 vs COEF a **9,09e-14..3,83e-13 RELATIF** — le
+contact G2 le plus proche jamais mesure. Replica de l'audit datum (list
+bookee + regex recopies) : CLEAN x7 + HIT sur le temoin (0
+remplacement) ; 8 presentations ecrites pour V503 avec sha256
+consignes. Datum consigne : l'horloge ajustee 0.1999980 LIT a 3,21e-05
+(def10 residu 3,09e-06) — elle aussi lit, seul le scelle la frappe ;
+pi*3/56 nu : 3,71e-01. E_false 5/5 ; officiel 23 s.
+
+**V503, quatre-vingt-huitieme compagnon (MEME ordre)** —
+PASSEUR-PARTIEL-CERTIFIE-G3 : la batterie gelee V440 ELLE-MEME juge les
+8 presentations de V502 (harnais V497 : gel sha256+git avant/apres,
+snapshot/restore byte-egal E_false-6, sha256 des presentations ==
+consignations V502 avant tout run). Table : 8/8 litteraux bookees.
+6 x **REJETEE-AU-G3 (NOT-EVALUE: band absent)** — G0 unitaire exact
+(Fractions, tolerance nulle), G1 chaine numerique (porte 1e-30) a
+**residu de cloture NUL** avec premier k=1 et certificat exact
+« noexact » (horloges non pi-rationnelles : la sortie HL consignee par
+le gel), G2b lu a **9,09e-14..3,83e-13 relatif — le plus proche
+contact coefficient jamais certifie par la batterie, 5*10^8 fois le
+record zoo2 (4,39e-05)** ; controle pi*3/56 : CANDIDAT-G2-MANQUE avec
+certificat exact cyclotomique (1,+1) (le mot constant donne W = I,
+k = 1) et G2 nu rejete a 3,71e-01 — discrimination nette par
+l'horloge ; temoin : **le scelle datum frappe l'horloge ajustee
+elle-meme** — la garde datum gelee declenche (datum_hit = true dans
+verdict_tree, datum-audit et VERDICT seuls checks en defaut, rc 1),
+G2b la lit a 3,21e-05. RECTIFICATIONS consignees avant rejouee
+(relecture du code gel, sans reinterpreter) : le litteral attendu du
+temoin PORTEE-FERTEE-DATUM est inatteignable sans band — l'audit datum
+est GARDE, garde en defaut ⟹ statut global MACHINERY-BROKEN
+(l.1043+1338-1345) ; litteral du controle REJETEE-AU-G2 ⟹
+CANDIDAT-G2-MANQUE (G0+G1 passent et G2 manque, l.1334-1337,
+precedent V494). Attempt 1 consigne : crash du HARNAIS (bool &= list)
+apres les 8 runs — gel retabli par git (sha256 == freeze), rejouee
+propre. Gel intact avant/apres (8435101c66f8de9d…), dossier batterie
+retabli byte-egal. E_false 6/6 ; officiel 690 s.
+
+**V504, quatre-vingt-neuvieme compagnon (MEME ordre)** —
+ALG-LIENS-CLOTURE-G3-SEULE : cloture INDEPENDANTE de la batterie et
+table complete. Ladder reimplemente en dps80 (motif V498, mp.mpc
+explicites, pool fork) : def10 des 6 racines + temoin reproduit les
+consignes V502 a <= 6,44e-15 et REQ_DEF a <= 3,04e-14. **Identite
+symbolique** : preuve combinatoire monomiale — S a exactement une
+entree par ligne/colonne (±1, 32 deux-cycles), produits diagonaux +1,
+matmul entier S@S == I, S == S† ⟹ W = S.S = I dans TOUT anneau : le
+mot constant ferme k=1 a CHAQUE horloge, sans un seul flottant.
+Census G1 de la batterie (lecture du json V503, pas de re-run) :
+certificat exact (1,+1) a pi*3/56 ; « noexact » + residu de cloture
+numerique 0.0 aux 6 racines et au temoin — les deux visages de la
+sortie HL. Table consolidee zoo (6) + zoo2 (6) + zoo3 (8) = 20
+presentations : sha256 recomputes EGAUX aux consignations des dossiers
+geles, verdicts egaux aux litteraux enregistres. Datum : les seules
+horloges qui lisent G2 sont les 24 preimage NON-NOMMEE de V493 ;
+aucun pi-rationnel ne lit nu ; le scelle datum est la seule porte qui
+s'ouvre sur l'horloge ajustee. E_false 3/3 + T0 ; officiel 7 s.
+
+Apres V502-V504, la sortie « new algebra » qu'Hermite-Lindemann
+menage dans le gel est franchie PAR CONSTRUCTION dans la grammaire
+elle-meme, et c'est la batterie gelee qui la juge : les mots constants
+d'involutions matricielles exactes ferment a toute horloge (G0 exact,
+G1 residu nul, k=1 — certificat cyclotomique (1,+1) des que
+l'horloge est pi-rationnelle) et les horloges preimage NON-NOMMEE de
+V493 lisent le coefficient a 9*10^-14 pres — tout tombe desormais a
+G3 faute de bande, la bande physique ayant ete dite in-presentable
+(V499) — et le scelle datum frappe l'horloge ajustee elle-meme, garde
+gelee, la ou la lecture G2b passe a 3,2e-05. La table d'exclusion est
+complete : aucune horloge (tout pi-rationnel ferme mais ne lit jamais
+nu ; ce qui lit est non nomme), aucun shift (V500-V501), aucune
+algebre de mots (V502-V504), aucune bande (V499) ne mene une
+presentation du corpus au travers de G0-G4. La seule porte ouverte de
+la suite est physique, et le corpus ne peut pas la presenter. Dossier
+clos. Gel intact, zero coefficient ajoute.
+
+Le corpus est a 413 experiences (397 publication), 407 PASS
 + 6 rouges.

@@ -12481,3 +12481,68 @@ dfull(0.2, alpha=0) == REQ_DEF ±1e-12 ; reproduction V494 : dfull=None
 aux 6 horloges zoo alpha=0 en f64 ; f64-vs-mp sur 8 tirages du drapeau
 (graine 50108742, marge <= 1e-3) ; read10 V497 01_candidat_41223
 reproduit rel 4,39e-05 ±1e-6 (mp) ; T0. Officiel <= 15 min.
+
+## V502 - zoo3-construction (2026-11-21, ordre auteur « alors fait le prochain coup decisif »)
+
+Question : la sortie Hermite-Lindemann (« new algebra ») est-elle franchissable
+PAR CONSTRUCTION dans la grammaire gele elle-meme ? Construction : mot constant
+S.S avec S = H32[c]@W32 (dix echanges racine de Cl(10,0), bloc V201 verbatim de
+V492, entrees monomiales +-1 exactes) fermant I exactement (donc ∀g — la clause
+d'echappement HL de V440 est la sortie documentee) ; horloges = les 6 racines
+G2a de V493 les plus proches de 0.2 (def10 == REQ_DEF a <= 4e-14 par la
+consignation V493) + controle pi*3/56 + temoin 0.1999980 (scelle datum assume).
+Mesures sans batterie : S@S==I et S==S† en arithmetique entiere exacte ;
+reproduction mp (recopie V496, pool fork 32) def10 de chaque horloge vs
+REQ_DEF <= 1e-12 ; read10 = 3*def10^10 vs COEF (attendu <= 1e-11 relatif) ;
+replica exacte de l'audit datum de V440 (list bookee + regex recopies) sur les
+8 presentations -> attendu CLEAN sur 7, HIT sur le temoin. Verdicts :
+PASSEUR-PARTIEL-CONSTRUIT (attendu) / GRamma-REJETEE-REPLIQUE (si une matrice
+n'est pas exactement monomiale ou une horloge sort de 1e-11 — alors V503 ne
+soumet pas le lot fautif, consignation). E_false 5 : ancres echanges V201
+(S2=I, herm, anti-W32, unite <= 1e-12, compte 10) ; 24 residus V493 reproduits a
+<= 1e-12 ; G0 exact replica (A†A=I entier) ; audit datum replica conforme ;
+T0 threads. Officiel <= 10 min (mp pool).
+
+## V503 - zoo3-batterie (meme ordre)
+
+Question : que juge la batterie gelee elle-meme des presentations construites
+a V502 ? 8 soumissions via le harnais V497 (garde git + sha256 freeze,
+snapshot/restore byte-egal, provenance sha256 avant run, E_false-6 heritee) :
+6 racines + controle pi*3/56 + temoin 0.1999980. Attendu consigne : 6 x
+REJETEE-AU-G3 (band absent ; G0 unitaire exact, G1 chaine numerique 1e-30
+residu nul, G2b lu a <= 1e-11 relatif — le plus proche G2 jamais certifie),
+controle REJETEE-AU-G2 (nu a pi*3/56), temoin : frappe du scelle datum sur
+l'horloge ajustee. (RECTIFICATION consignee a la reservation, relecture du code
+gele V440 l.1043 + l.1338-1345 avant tout run : l'audit datum est GARDE —
+datum_hit = true fait basculer le statut global en MACHINERY-BROKEN (rc 1) quand
+band est absent ; le litteral PORTEE-FERTEE-DATUM n'est atteint que si G4 est la
+premiere porte en defaut, donc band present et G3 passant — hors V499 a consigne
+la bande in-presentable. Litteral attendu du temoin : MACHINERY-BROKEN avec
+datum_hit=true dans verdict_tree et datum-audit seul check en defaut — c'est la
+frappe du scelle, consignee comme telle, pas une machinery casse.) Si une
+soumission sortait HIT-NEW-ALGEBRA-PROPOSE : tribunal dps120 a reserver AVANT
+toute claim (regle gelee, precedent V498) ; le pli s'arrete au commit pieces.
+Verdicts : PASSEUR-PARTIEL-CERTIFIE-G3 (attendu) / ZOO3-HIT-TUNAL-RESERVER.
+E_false 6 : sha256 batterie == freeze avant/apres ; git diff batterie vide
+avant/apres ; presentation.json+results restaures byte-egaux ; 8 sha256 de
+presentations consignees avant run ; verdicts batterie == litteraux attendus
+sinon statut ROUGE ; T0. Officiel <= 25 min (8 runs batterie ~115 s chacun,
+precedent V497 1004 s pour 7).
+
+## V504 - zoo3-consolidation (meme ordre)
+
+Question : la cloture est-elle independamment etablie et la table
+d'exclusion horloge x fermeture complete ? Reproduire SANS les helpers de la
+batterie (reimplementation du ladder, precedent V498, pool fork 32, dps80) :
+def10 des 6 racines (vs REQ_DEF attendu <= 1e-12) et du temoin ; S@S=I en
+symbolique entier (fermeture ∀g, pas numerique) ; census : toute horloge
+pi*p/q reduite q <= 256 admet le certificat G1 exact k=1 pour le mot constant
+(le mot ne depend pas de g — consigner 3 verifications cyclotomiques batterie
+en lecture du json V503 seulement, pas de re-run) ; table consolidatee des
+verdicts zoo+zoo2+zoo3 (sha256 de chaque presentation, relecture des dossiers
+geles). Attendu : aucun pi-rationnel ne passe G2 (V493/V496/V500) alors que
+tout pi-rationnel ferme (k=1) ; le scelle datum est la seule porte qui frappe
+l'horloge ajustee. Verdicts : ALG-LIENS-CLOTURE-G3-SEULE (attendu) /
+ALG-LIENS-CLOTURE-INCOHERENTE (garde rouge). E_false 3 : dps80 reproduit
+V502 a <= 1e-13 ; identite S@S==I exacte ; table zoo 6+zoo2 6+zoo3 8 = sha256
+recomputes egaux aux consignations ; T0. Officiel <= 10 min.
