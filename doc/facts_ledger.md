@@ -6567,6 +6567,67 @@ dessus) ; W4 0/4 presentations. Les lignes de pli A18-A21 (dont A20
 et A21 amendees conformement a l'amendement) sont certifiees au json.
 E_false 10/10 ; officiel 107,1 s GPU 0.
 
+**V522, vingt-septieme compagnon (ordre auteur « finis la chasse du
+contact »)** — CONTACT-HORLOGES-SANS-MONTEE : la cense Farey de la
+boite contact est densifiee de 630 horloges (q <= 64, V520) a
+159 482 horloges (q <= 1024, compte exact a l'execution, recroise au
+crible d'Euler E3b — amendement V522 consigne), poids de V520 epingles
+w* = (11(3−sqrt5)/2, pi). Le scan float (cupy GPU, repli consigne) ne
+bouge rien : la serie du meilleur hors-datum sur q ∈ {64, 128, 256,
+512, 1024} est CONSTANTE a 7,94393e-05, tenue par la meme horloge
+pi*3/56 — la garde E6 reproduit le classement float q <= 64 de V520 a
+1e-10 et son hit a 7,943929236249607e-05. Une seule horloge sur
+159 482 tombe sous 1e-04 en evaluation float (la nommee elle-meme) ;
+les 7 928 horloges a petit denominateur (classement float sans valeur
+de classe — amendement V522-bis) sont consignees et TOUTES dirigees
+vers la verification mp exacte : budget 240 s epuise a 24/7 928,
+epuisement consigne (22 verifiees hors-datum, 2 datum) ; meilleur
+hors-datum pi*3/56, classe SANS-NOM-DATUM, read10 mp 2,076399150390295.
+Gardes E1a/b/c, E2 (n* = 208), E1d-i (chaine == chain_mp V407, 0.0e+00
+rungs 2..236), E4 scindee (datum GPU-vs-simple consigne : facteur 2,24
+aux rungs 2/6/10 a pi/4+1e-8 — machine, consigne au booking), E5, E7
+vertes. E_false 14/14 ; officiel 465,5 s GPU 1 (replis nommes).
+
+**V523, vingt-huitieme compagnon (meme ordre)** — RACINE-HORLOGE-
+INNOMEE : sur l'horloge continue, la lecture rung-10 aux poids epingles
+croise le coefficient dans la boite [pi*3/56 − pi/112, +pi/112] —
+scan 4 097 points, 5 encadrements de signe consignés (pas
+d'extrapolation), racines secantes menees a dps80 en <= 12 iterations,
+rel vs COEF de 1,1e-13 a 3,6e-11. NOMMEE : aucune — fractions
+continues jusqu'au denominateur 1e-6 (convergent le plus serre :
+707 201 a 8,8e-14 — densite, pas nom), PSLQ(1, g/pi) degree <= 3 :
+rien sur les cinq ; l'horloge nommee pi*3/56 n'est PAS racine : la
+racine la plus proche en est a 7,9e-9 (en g/pi). Racines rationnelles
+candidates hors-datum : 0. Gardes E1a/b/c/E2/E1d-i/E5/E7/E8 vertes.
+E_false 9/9 ; officiel 207,1 s GPU 1 (scan 4 097 points).
+
+**V524, vingt-neuvieme compagnon (meme ordre)** — RACINE-POIDS-HORS-
+GRAMMAIRE : a l'horloge pi*3/56 epinglee, les deux axes de poids de la
+paire epinglee (w14 a w50 = pi fixe ; w50 a w14 = 4,201626123751 fixe)
+croisent le coefficient — 11 puis 47 encadrements de signe consignes
+(grille pas 1,0), 4 racines par axe retenues, polissees a dps80
+(rel vs COEF de 4,6e-37 a 3,3e-31). Greffe grammaticale V488 :
+5 quanta x |m| <= 240, aucune racine a distance <= 1e-12 d'un nom de
+la grille ; le nom le plus proche est (3−sqrt5)/2 x 11, a 3,341e-6 de
+la racine w14* = 4,2016273997118609533596 — la porte W3 du scoreboard
+est ouverte par un contact hors grammaire, pas par un nom. E_false
+10/10 ; officiel 216,6 s GPU 1 (scans d'encadrement).
+
+**V525, trentieme compagnon (meme ordre)** — CONTACT-CLOT-JUGE :
+tribunal dps80 des trois certificates amont (patron V521, chaine mp
+reimplementee ici, garde E1d-i : identite bit-a-bit avec chain_mp de
+V407 sur rungs 2..236) — ancre HIT V520 rejouee : read10(pi*3/56, w*)
+= 2,076399150390293 vs 2,076399150390295 a 1,28e-15 relatif ;
+candidat V522 (pi*3/56) dps50 vs dps80 ecart 2,67e-49 ; racine
+d'horloge V523 re-evaluee a 2,43e-28 ; racine de poids V524 rel vs
+COEF 4,55e-15 (porte 1e-13, convergee) ; gel V440 intact (git diff
+vide, sha256 .py == consigne V521 8435101c...) ; statuts amont
+reproduits litteralement (E0-a/b/c) ; sha256 des 3 jsons officiels
+amont + json ancre V520 ; scoreboard V521 reporte, W3 mise a jour :
+« ouverte a 7,94393e-05, contact consigne racine-innommee hors
+grammaire ». Greps papier pre-pli A22/A23/A24 == 0 chacun. E_false
+10/10 ; officiel 9,4 s GPU 0.
+
 Vague V518-V521 — « cherche mieux que la CL10 » : l'unique habitat
 mesure vivant (couche de liaison parity-mixing, cone A1g+T1u de V191)
 a ete juge devant la machine gelee sur quatre portes bookees. Trois
@@ -6590,5 +6651,25 @@ vague (HABITAT-CLOT-POURSUIVI, branche bookee). Gel V440 intact
 (sha256 == freeze avant/apres), zero presentation inventee. Dossier
 clos pour trois portes, ouvert pour une.
 
-Le corpus est a 430 experiences (414 publication), 424 PASS
+Vague V522-V525 — « finis la chasse du contact » : le fil pi*3/56
+laisse ouvert par V521 a ete couru jusqu'au bout dans trois boites
+bornees et un tribunal. Densifier les horloges de 630 a 159 482
+(q <= 1024) ne fait PAS descendre le contact sous 1e-05 : la serie
+des meilleurs est plate, tenue par la meme horloge ; une seule
+horloge sur 159 482 entre dans la fenetre 1e-04 en float, et les
+7 928 horloges a petit denominateur sont toutes dirigees vers le
+mp exact (budget epuise a 24/7 928, consigne). Cote racines : cinq
+racines d'horloge encadrees et polies a dps80, AUCUNE nommee (PSLQ
+muet, convergents > 5e5 ; pi*3/56 elle-meme n'est pas racine — la
+plus proche en est a 7,9e-9) ; huit racines de poids par axe, aucune
+a 1e-12 d'un nom de la grille grammaticale (le plus proche : 3,3e-6).
+Le tribunal dps80 rejoue les trois certificates (2,7e-49 / 2,4e-28 /
+4,6e-15). VERDICT BOOKE RENDU : CONTACT-CLOT-JUGE — le contact est
+consigne artefact de bornes : racine de la grammaire gelee, pas un
+nom dans cette grammaire. W3 reste ouverte a 7,94393e-05 sans suivi
+dû ; le scoreboard habitat se clot là — cone mort, causalite morte,
+suite gelee morte, echelle ouverte a un sur 1,3e4 et rien au-dessus.
+Gel V440 intact (sha256 == freeze avant/apres), zero objet invente.
+
+Le corpus est a 434 experiences (418 publication), 428 PASS
 + 6 rouges.
