@@ -1,0 +1,253 @@
+{
+ "status": "HABITAT-CLOT-POURSUIVI",
+ "verdict": "HABITAT-CLOT-POURSUIVI",
+ "data": {
+  "sha256_amont": {
+   "v518_officiel": "8ce7e2934f1c0ffc271e319134a5eec9036bf8bed8fad67685d536adc0e70617",
+   "v519_officiel": "fc6d3797b0333037bbc8d38d0847b4c4e07e9fb8a4478d981ecd25a580273235",
+   "v520_officiel": "1a473e3ef41c97ba8757662d9b7a06b869a4385643f894a4f921b1530ec9d4d4",
+   "v491_ancre": "f5eaffa69710b8e02eabd46ff517a50c5ac30be16c72a413b6236de4aada47b3",
+   "v407_ancre": "7fa6e37c6d81527bd5b3eb5dbec03d06c4634896c0fe03b07da4cf2fdac84054"
+  },
+  "gel_v440": {
+   "git_diff_vide": true,
+   "sha256_battery_py": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "freeze_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "tribunal_v519": [
+   {
+    "tag": "habitat_1_192",
+    "grep_G0": 1,
+    "grep_verdict": 1,
+    "sha_presentation": "5e2b798c5a9c71ec38ab5d0d9fc6198cbd3c411929c10ff5a0665c928afbf10d",
+    "sha_conforme": true,
+    "generateurs_rederives": true,
+    "mot_rederive": true,
+    "band_rederive": true,
+    "first_failed_gate": "G0",
+    "status_batterie": "MACHINERY-BROKEN"
+   },
+   {
+    "tag": "habitat_1_160",
+    "grep_G0": 1,
+    "grep_verdict": 1,
+    "sha_presentation": "a7473784a5fd6eb52aae30cb7c16a42d408bf3ae7edf6c9bc48b67758e96de7b",
+    "sha_conforme": true,
+    "generateurs_rederives": true,
+    "mot_rederive": true,
+    "band_rederive": true,
+    "first_failed_gate": "G0",
+    "status_batterie": "MACHINERY-BROKEN"
+   },
+   {
+    "tag": "habitat_1_144",
+    "grep_G0": 1,
+    "grep_verdict": 1,
+    "sha_presentation": "3272b18e0e0a7fc1308e9cb9195b753a199f4c9b88cf52078b6da1aa47e8b939",
+    "sha_conforme": true,
+    "generateurs_rederives": true,
+    "mot_rederive": true,
+    "band_rederive": true,
+    "first_failed_gate": "G0",
+    "status_batterie": "MACHINERY-BROKEN"
+   },
+   {
+    "tag": "cinquieme_pi_5",
+    "grep_G0": 1,
+    "grep_verdict": 1,
+    "sha_presentation": "f3667ee05095bcd2a693ed0a3dc3cfb49e2c00a79c855224d86379bdf3e3cb56",
+    "sha_conforme": true,
+    "generateurs_rederives": true,
+    "mot_rederive": true,
+    "band_rederive": true,
+    "first_failed_gate": "G0",
+    "status_batterie": "MACHINERY-BROKEN"
+   }
+  ],
+  "tribunal_v518": [
+   {
+    "m": 8,
+    "g": 0.005208333333333333,
+    "A_publie": 1.1559423348342333e-08,
+    "A_dps80": 1.1559425915446039e-08,
+    "ecart_A": 2.5671037061556737e-15,
+    "gap_publie": 2.0337820316740363e-10,
+    "gap_dps80": 2.0337820316740363e-10,
+    "ecart_gap": 0.0,
+    "rho_dps80": 0.7071067811865476,
+    "ng_dps80": 4,
+    "duree_s": 11.4
+   },
+   {
+    "m": 8,
+    "g": 0.00625,
+    "A_publie": 2.0562324908719084e-08,
+    "A_dps80": 2.0562326830766292e-08,
+    "ecart_A": 1.9220472077771496e-15,
+    "gap_publie": 5.999645225074346e-13,
+    "gap_dps80": 5.999645225074346e-13,
+    "ecart_gap": 0.0,
+    "rho_dps80": 0.7071067811865476,
+    "ng_dps80": 4,
+    "duree_s": 11.3
+   },
+   {
+    "m": 5,
+    "g": 0.006944444444444444,
+    "A_publie": 3.692452877986167e-08,
+    "A_dps80": 3.6924528122415084e-08,
+    "ecart_A": 6.574465853110497e-16,
+    "gap_publie": 6.43084696605456e-10,
+    "gap_dps80": 6.43084696605456e-10,
+    "ecart_gap": 0.0,
+    "rho_dps80": 0.7071067811865476,
+    "ng_dps80": 4,
+    "duree_s": 11.3
+   }
+  ],
+  "tribunal_v520_g2a": {
+   "pair": [
+    -10.053096491487,
+    3.437694101251
+   ],
+   "clock": "pi*16/41",
+   "n": 3,
+   "def_float_v520": 0.9638786657093099,
+   "def_dps50": 0.9638786657092977,
+   "def_dps80": 0.9638786657092977,
+   "ecart_50_80": 0.0,
+   "def_vs_REQ_80": 9.127711286804896e-08
+  },
+  "tribunal_v520_g2b": {
+   "pair": [
+    4.201626123751,
+    3.14159265359
+   ],
+   "clock": "pi*3/56",
+   "read10_mp_v520": 2.076399150390295,
+   "read10_dps50": 2.076399150390295,
+   "read10_dps80": 2.076399150390295,
+   "rel_50_80": 0.0,
+   "rel_vs_COEF_80": 7.943929236249607e-05,
+   "ecart_dps80_vs_v520_dps50": 0.0,
+   "ligne_censitaire_exclue": {
+    "pair": [
+     -12.566370614359,
+     -6.28318530718
+    ],
+    "clock": "pi*1/11",
+    "rel_float": 2.0766946374929924
+   }
+  },
+  "scoreboard": {
+   "W1": {
+    "porte": "cone : gap<1e-8 & A<1e-8 & rho>0,5",
+    "baseline_CL10": "0 de 426",
+    "vague": "0 de 27 points (m,g) ; A_min tribunal dps80 = 1.155942e-08 (m=8, g=1/192)",
+    "ouverte": false
+   },
+   "W2": {
+    "porte": "vitesse : |v-1| <= 5e-4 sous le front",
+    "baseline_CL10": "front franchi a g = 6,98e-03 (V490), hors causalite",
+    "vague": "v2 = [(0.0, False), (0.0, False), (0.0, False), (0.0, False)] sur les 4 presentations (G3) ; |v2-1| = 1",
+    "ouverte": false
+   },
+   "W3": {
+    "porte": "echelle rung-10 : 2,076564111173832 a 1e-04 ou deficit 0,9638787569864106 a 1e-09",
+    "baseline_CL10": "porte manquante 7,8e-02 (V407)",
+    "vague": "meilleur residu deficit-vs-porte = 9.128e-08 (n=3, pi*16/41) ; HIT certifie w=(11(3-sqrt5)/2, pi) (et signe oppose) a pi*3/56 : read10 dps80 = 2.076399150390295 (rel 7.944e-05 <= 1e-04) ; hits verifies = 2, exclus datum = 2 (censitaire pi*1/11)",
+    "ouverte": true
+   },
+   "W4": {
+    "porte": "une presentation du corpus passe G0-G4 (V440)",
+    "baseline_CL10": "0 de 20 presentations + 1 bloc bande (V509)",
+    "vague": "0 de 4 presentations (toutes rejetees au G0, generateurs non unitaires \u2014 hors grammaire exacte)",
+    "ouverte": false
+   }
+  },
+  "greps_papier_pre_pli": {
+   "A18": 0,
+   "A19": 0,
+   "A20": 0,
+   "A21": 0,
+   "REJETEE-AU-G3": 1
+  },
+  "lignes_pli": [
+   {
+    "id": "A18",
+    "enonce": "no Trotter depth up to 55 brings the escape cone under the anisotropy gate",
+    "supporte_par": "V518 : 0 de 9 profondeurs m<=55 sous A=1e-08 ; A_min 1,155942e-08 reconfirme dps80"
+   },
+   {
+    "id": "A19",
+    "enonce": "no habitat presentation reaches the suite band gates",
+    "supporte_par": "V519 : 4 presentations rejetees au G0 (M14/M50 non unitaires a Gamma, defauts exacts 47 et 143)"
+   },
+   {
+    "id": "A20",
+    "enonce": "no quantized habitat weight reads the fifth division except at one named clock",
+    "supporte_par": "V520 (amendement V521 consigne) : 8 649 paires x 630 horloges Farey q<=64, 5 446 250 croisements ; UN nom propre survit au filtre datum \u2014 w = (11(3-sqrt5)/2, pi) a pi*3/56, read10 dps80 = 2.076399150390295 a rel 7.944e-05 ; le deficit G2a le plus proche reste a 9.128e-08 de la porte 1e-09 ; 2 contacts plus proches (pi*1/11) exclus censitaires"
+   },
+   {
+    "id": "A21",
+    "enonce": "the habitat scoreboard closes three of the four escape doors",
+    "supporte_par": "V521 : scoreboard W1-W4 \u2014 W1 (cone), W2 (vitesse), W4 (suite gelee) fermees ; W3 (echelle) OUVERTE par le hit certifie pi*3/56 ; la baseline CL10 n'est amelioree que sur la porte d'echelle"
+   }
+  ],
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0,2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E0-a : statut V518 == ECHAPPEE-PROFONDEUR-SANS-PASSE (booke)",
+    "pass": true,
+    "detail": "ECHAPPEE-PROFONDEUR-SANS-PASSE"
+   },
+   {
+    "name": "E0-b : statut V519 == HABITAT-BATTERIE-REJETEE-AU-G0 (booke)",
+    "pass": true,
+    "detail": "HABITAT-BATTERIE-REJETEE-AU-G0"
+   },
+   {
+    "name": "E0-c : statut V520 dans {CINQUIEME-HABITAT-SANS-CLE, ECHELLE-HABITAT-NOMMEE-*} (bookes)",
+    "pass": true,
+    "detail": "ECHELLE-HABITAT-NOMMEE-10-pi*3/56"
+   },
+   {
+    "name": "E_false-2 : gel V440 intact revifie (git diff vide, sha256 == freeze) + sha256 des 5 jsons amont consignees",
+    "pass": true,
+    "detail": "sha 8ce7e2934f1c0ffc"
+   },
+   {
+    "name": "T2 : V519 rejoue \u2014 4 logs (grep G0 == 1, grep VERDICT == 1), 4 sha256 de presentations conformes, contenu re-derive (generateurs entiers Gamma, mot [M14,M50,M14]xm*, band par chemin)",
+    "pass": true,
+    "detail": "habitat_1_192 g0=1 ver=1 sha=OK gens=OK ; habitat_1_160 g0=1 ver=1 sha=OK gens=OK ; habitat_1_144 g0=1 ver=1 sha=OK gens=OK ; cinquieme_pi_5 g0=1 ver=1 sha=OK gens=OK"
+   },
+   {
+    "name": "E_false-1a : ancre 1 \u2014 les trois certificats A_min de V518 rejuges dps80 reproduisent A et gap publies a 1e-13 et re-sellectionnent ng=4",
+    "pass": true,
+    "detail": "ecarts A : 2.6e-15, 1.9e-15, 6.6e-16"
+   },
+   {
+    "name": "E_false-1b : ancre 2 \u2014 meilleur residu G2a de V520 rejoue chaine mp : dps80 vs dps50 <= 1e-13 (def80=0.963878665709 vs REQ 0.9638787569864106, porte fermee)",
+    "pass": true,
+    "detail": "ecart 0.0e+00"
+   },
+   {
+    "name": "E_false-1c : ancre 3 \u2014 HIT certifie G2b (11(3-sqrt5)/2, pi) a pi*3/56 rejoue : read10 dps80 vs dps50 <= 1e-13 relatif et rel_vs_COEF dps80 = 7.944e-05 <= 1e-04 (W3 OUVERTE)",
+    "pass": true,
+    "detail": "rel_50_80 0.0e+00 ; dps80 2.076399150390295 ; ecart 0.0e+00"
+   },
+   {
+    "name": "E_false-3 : greps A18-A21 compte actuel 0 chacun (reserves pour le pli) et \u00ab REJETEE-AU-G3 \u00bb == 1 (consigne booking : V519 n'a PAS rendu REJETEE-AU-G3)",
+    "pass": true,
+    "detail": "{'A18': 0, 'A19': 0, 'A20': 0, 'A21': 0, 'REJETEE-AU-G3': 1}"
+   }
+  ],
+  "status": "HABITAT-CLOT-POURSUIVI",
+  "verdict": "HABITAT-CLOT-POURSUIVI",
+  "duree_s": 57.63645029067993
+ }
+}

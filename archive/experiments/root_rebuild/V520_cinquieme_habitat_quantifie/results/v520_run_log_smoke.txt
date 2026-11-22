@@ -1,0 +1,14 @@
+[    2.1s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    2.2s] OK   E1a : V407 paire publiee a pi/4+1e-8 : croisement (196, 0,8857389832503799) float reproduit a 1e-09 croisement (196, 0.8857389832477992) (dev 2.58e-12)
+[    2.2s] OK   E1b : V407 F_10 = 12 509 674 649,634872 reproduit a 1e-06 relatif F_10 = 1.25096734e+10 (rel 1.01e-07)
+[    2.2s] OK   E1c : V407 porte manquante = 0,07813977373417513 (REQ_deficit − croisement) reproduite a 1e-09 gate 0.078139773739
+[    2.2s] OK   E2 : ladder certifiee V276/V209 seule : croisement certifie (n*=208, deficit 0,9898678167368703) a 1e-09 a pi/4+1e-8 croisement (208, 0.9898678167301184)
+[  108.6s] OK   E1d-i : identite inter-moteurs — ma chaine mp dps50 (poids artefat) vs la chaine chain_mp de V407 rejouee ICI, rungs 2..236, max relatif 0.0e+00 (<= 1e-13)
+[  108.6s] OK   E1d : chaine mp dps50 recroise au rung booke 196 et rejoint l'ancre publiee 0,8857389832522354 a 1e-09 (dérive d'environnement 2,58e-12 consignée, garde renforcée E1d-i inter-moteurs 1e-13) mp (196, 0.8857389832496525) (ecart ancre 2.58e-12)
+[  108.6s] OK   E3a : arithmetique de grille : |W| consigne, produit exact |W| = 93 (combos 125, paires 8649) — RECTIFICATION bookee V508 : le compte de l'ordre 65^2 etait une estimation
+[  108.6s] OK   E3b : compte Farey q<=16 dans (0, pi/2] == recompte marche independante grille 40, marche 40
+[  108.6s] boite : 13 valeurs de poids x 40 horloges ; ladder par horloge
+[  108.6s] OK   E4 : chemin batche = chaines simples (2 echantillons) : unitarite B <= 1e-12, F_n rungs 1..40 a 1e-09 relatif g=0.785398 unit=8.88e-16 ecart=0.00e+00
+[  108.6s] OK   E4 : chemin batche = chaines simples (2 echantillons) : unitarite B <= 1e-12, F_n rungs 1..40 a 1e-09 relatif g=0.436332 unit=1.11e-15 ecart=0.00e+00
+[  108.9s] horloges 6/40 : croisements totaux 960
+[  109.8s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V520_cinquieme_habitat_quantifie/results/v520_cinquieme_habitat_quantifie_smoke.json

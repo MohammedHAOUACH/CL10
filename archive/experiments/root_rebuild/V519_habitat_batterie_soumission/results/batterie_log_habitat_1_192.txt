@@ -1,0 +1,19 @@
+$ habitat_1_192
+[rc 1]
+--- stdout ---
+[    0.8s] OK  freeze: battery self-hash == gel-commit hash (the code cannot have adapted to the content)
+[    0.8s] presentation hashed (sha256 5e2b798c5a9c71ec...) before interpretation
+[    0.8s] OK  presentation-parsed: schema conformed (generators exact Fraction/float entries, word letters, clock+, ladder_shift-, band+)
+[    0.8s] FAIL G0-unitarity: every generator exactly unitary (or mp dps40 <= 1e-30): FAILURE
+[    0.8s] OK  G1-selftest: exact cyclotomic engine certifies the 2x2 rotation closing at pi*1/2 (expect (2, -1), got (2, -1)) and declines the non-pi-rational clock 0.2 (got 'noexact')
+[    1.2s] FAIL G1-closure at their own clock 0.005208333333333333: first close k=None sign None (min dev 1.987421319e+25, gate 1.0e-30; exact cert 'noexact')
+[   95.8s] OK  G2-reanchor+contact: bare rung-10 replay 0.964413201548 vs V411 leaf 0.964413201548 (<= 1e-12) AND doors 0.989867816737 (dev 8.79e-19 <= 1e-14) AND inherited-fifth replay (miss 5.558583e-03) AND contact at their clock 0.005208333333333333 EVALUATED (1 rows or FAIL-INHERITED consigned): deficits [None] vs 0.9638787569864106; reads [7.621459581393229e+19] (rel [3.670225995134337e+19]); candidate pass = False (gate result feeds the verdict, not the check)
+[   95.8s] OK  datum-audit: the six booked decimals hit NO constant of the presentation (numeric + raw text): CLEAN
+[   95.8s] band-engine-selftest: synthetic unitary SU(2) module recovered at the declared node (gap 0.0e+00 < 1e-8, rho 1.414214 vs sqrt2 = 1.414214, v2 25.132741 vs 8pi = 25.132741, aniso 5.7e-16 < 1e-3) - V192 formulas verbatim in the band semantics: OK
+[   95.9s] OK  G3-G4-band: engine selftest (synthetic SU(2) node: gap/rho/v2/aniso at analytic values) OK ; band measured ; G3 |v2-1| <= 5e-4 -> False ; G4 (gap, rho, aniso vs gates, datum seal: False) -> False (gate results feed the verdict, not the check)
+[   95.9s] OK  chance: per-gate expectations G1 5.86e-09 G2 2e-9/2e-4 G3 5e-4 G4 3.18e-09 all <= 1e-1 booked
+[   95.9s] FAIL VERDICT: MACHINERY-BROKEN
+[   95.9s] MACHINERY-BROKEN
+
+--- stderr ---
+

@@ -6461,5 +6461,134 @@ son dossier de fermeture dans le papier. Gel V440 intact (sha256 ==
 freeze avant/apres), zero coefficient ajoute, zero presentation
 inventee. Dossier clos.
 
-Le corpus est a 426 experiences (410 publication), 420 PASS
+**V518, vingt-troisieme compagnon (ordre auteur « cherche mieux que la
+CL10 »)** — ECHAPPEE-PROFONDEUR-SANS-PASSE (W1 cone, porte reste
+fermee) : la famille d'orbites de V491 (publiee_14_50, poids (−24,+8),
+56 orbites, A = −24·O14 + 8·O50) est recopyee VERBATIM et sa profondeur
+Trotter poussee a m ∈ {13, 21, 34, 55} (suite de Fibonacci, au-dela du
+m <= 8 publie) aux trois horloges nommees de l'habitat g ∈ {1/192,
+1/160, 1/144}. Amendement consigne a l'inscription (precedent V328/
+V517) : la garde bookee « A >= 1,2e-08 aux points publies » contredit
+sa propre source — le A publie minimal est 1,1559423348342333e-08
+(m=8, g=1/192) ; la garde amendee rejoue les valeurs publiees
+elles-memes (15 entrees (m,g) : gap et rho a 1e-12, A a 5e-12 — toutes
+vertes) et consigne le datum A_pub >= 1,15e-08. Ancres V191 rejouees :
+TT† (bloc A1g/T1u) = 16 I a 5,551115123125785e-16, gap 2,8526514483928622e-11
+a 1e-12 sur les 7 g, anisotropie 1,0408348985470997e-15, rho_comm
+0,7071067811865478. Verdict de profondeur : le gap TROTTER tombe sous
+la porte — 2,0338e-10 a m=13 et 5,9996e-13 a m>=21 (g=1/160) — et rho
+reste epingle a 0,7071 (multiplicite ng=4), mais l'anisotropie MONTE
+avec m : 3,46e-08..5,43e-08 a m=13, 5,08e-08..6,94e-08 a m=55 ; AUCUN
+point des 27 mesures m<=55 n'est sous 1e-08, et le minimum de toute la
+boite reste le datum publie m=8, 1,156e-08. « Le 9e-16 exact exige
+m -> infini » de V491 a sa limite mesuree : la profondeur n'est pas
+l'obstacle, l'operateur lui-meme porte l'anisotropie. E_false 16/16 ;
+officiel 22,0 s GPU 0.
+
+**V519, vingt-quatrieme compagnon (meme ordre)** — HABITAT-BATTERIE-
+REJETEE-AU-G0 (W4 suite gelee, porte reste fermee) : l'instance m=8 de
+l'habitat (V518 n'a rendu aucun m* passe) est soumise a la batterie
+gelee V440, harnais V509, sur 4 horloges nommees de l'habitat :
+1/192, 1/160, 1/144 et le cinquieme pi/5 (les presentations, sha256
+5e2b798c... / a7473784... / 3272b18e... / f3667ee0..., encodent les
+facteurs d'orbites en generateurs M14, M50). La batterie rend
+LITTERALEMENT MACHINERY-BROKEN rc 1 avec first_failed_gate G0 et
+gate_results tous False : le canal exact (exactFraction, additifs
+entiers) echoue a dev 47 (M14) et 143 (M50), et le certificat
+cyclotomique dps50 de G1 manque sa porte de trente-deux ordres
+(min_dev 1,987e+25 contre 1e-30) — l'habitat est HORS GRAMMAIRE
+EXACTE de la suite (lecon V499 consignee). Amendement consigne a
+l'inscription (precedent V503) : la semantice gelee de la batterie
+supplee le statut REJETEE-AU-G<n> par MACHINERY-BROKEN quand G0 ne
+ferme pas ; l'agregat booké est pris sur first_failed_gate == G0 et
+gate_results.G0 == False — rendu conforme, aucune retouche de V440.
+Gel certifie AVANT et APRES (git diff vide sur le dossier batterie,
+sha256 8435101c66f8de9d == freeze.json), dossier batterie retabli
+octet-par-octet (3 fichiers == snapshot), logs subprocess conserves.
+Rien d'invente : la branche REJETEE-AU-G0 bookee est le resultat.
+E_false 10/10 ; officiel 417,4 s GPU 0.
+
+**V520, vingt-cinquieme compagnon (meme ordre)** — ECHELLE-HABITAT-
+NOMMEE-10-pi*3/56 (W3 echelle : PORTE OUVERTE) : la grammaire
+quantifiee de V488 appliquee aux poids memes de l'habitat —
+A = w14·O14 + w50·O50, poids q·m, q ∈ {pi/2, pi/4, 2pi/5,
+(3−sqrt5)/2, pi/8}, |m| <= 12 ; |W| = 93 valeurs distinctes consignees
+(amendement V520-ter : le compte d'ordre 65^2 etait une estimation),
+8 649 paires x 630 horloges Farey pi·p/q q <= 64 dans (0, pi/2]
+(recompte en marche verte), rungs n <= 208 ; identite factorisee de
+V407 (|B^2n|1/|B^n|1 x ladder cert-32 par horloge), filtre datum de
+V505. INCIDENT DE MACHINERIE consigne (AMENDEMENT V520-quater) : le
+premier run officiel (822 s, 3 404 749 croisements, verdict
+CINQUIEME-HABITAT-SANS-CLE) avait un einsum mal etiquete au coeur du
+chemin batche — B = exp(−i g A) y etait rang-1 et non unitaire
+(||BB†−I|| = 62) ; le candidat G2b « golden x golden a pi*5/36 a
+5,30e-05 » etait un artefact du B casse (chaines simple et mp au meme
+point : F_10/LOOP = 18,55, hors bande). Verdict invalide, frappe
+d'invalidation au booking ; garde nouvelle E4 consignee et verrouillee
+: bloc batche == chaines simples a 1e-09 sur 2 echantillons +
+unitarite <= 1e-12. Run repare (801,8 s, cupy GPU — machinerie nommee
+par V407 pour ce scan) : 5 446 250 croisements recomptes ; les 424
+candidats float sont TOUS verifies mp dps50 (214 s, budget 240 s non
+epuise) ; DEUX hits verifies sans datum — w = (11(3−sqrt5)/2, pi) et
+son miroir de signe (−11(3−sqrt5)/2, −pi), horloge pi*3/56 (0.1682996,
+NON-NOMMEE / SANS-NOM-DATUM), lecture rung-10 = 2,076399150390295,
+rel 7,94393e-05 <= 1e-04 — premier contact d'echelle de l'habitat
+sans datum depuis la porte manquante 7,8e-02 de V407 ; DEUX contacts
+plus proches (pi*1/11, rel 6,286e-05) EXCLUS par le filtre datum
+(cle censitaire b <= 16 — mobilier de recensement, conserves au json,
+non comptés) ; cote deficit, le plus proche reste 9,128e-08 (n=3,
+pi*16/41) — la porte 1e-09 n'est pas franchie. Gardes d'amont :
+ancres V407 reproduites (croisement (196, 0,8857389832478) a 2,58e-12
+— derive d'environnement consignee par E1d-i, identite inter-moteurs
+0.0e+00 rungs 2..236 ; F_10 a 1e-06 ; porte 0,078139773739 a 1e-09),
+ladder V276/V209 (208, 0,9898678167301) a 1e-09. E_false 11/11 ;
+officiel 801,8 s GPU cupy:0.
+
+**V521, vingt-sixieme compagnon (meme ordre)** — HABITAT-CLOT-
+POURSUIVI (statut agregre booke, branche W3 ouverte) : tribunal dps80
+de la vague + scoreboard W1-W4 (patron V510). Ancres rejouees a 80
+chiffres (chaine mp de V520 importee, zero re-run amont) : ancre 1 —
+les trois certificats A_min de V518 reproduits a 2,6e-15 pres et
+re-selectionnes ng=4 ; ancre 2 — meilleur residu G2a de V520
+(0,963878665709 vs REQ 0,9638787569864106 : ecart dps50-vs-dps80
+0.0e+00 ; porte fermee a 9,1e-08) ; ancre 3 — le HIT certifie
+(11(3−sqrt5)/2, pi) a pi*3/56 rejoue : read10 dps80 =
+2,076399150390295, rel 7,944e-05 <= 1e-04, coherence dps50-vs-dps80
+0.0e+00, ecart a la valeur V520 0.0e+00 (amendement V521 consigne :
+l'ancre-3 est le HIT, la ligne censitaire pi*1/11 restant consignee
+comme mobilier sans rejeu). Statuts amont re-verifies litteraux
+(E0-a/b/c) ; gel V440 intact revifie + sha256 des 5 jsons amont ;
+grep des 4 logs batterie (G0 == 1, VERDICT == 1) et 4 sha256 de
+presentations conformes ; greps papier pre-pli A18-A21 == 0 chacun et
+« REJETEE-AU-G3 » == 1 (V519 n'a pas rendu G3 — consigne au booking).
+Scoreboard : W1 cone 0/27 points, A_min dps80 1,155942e-08 ; W2
+vitesse |v2−1| = 1 sur les 4 presentations ; W3 OUVERTE (hit ci-
+dessus) ; W4 0/4 presentations. Les lignes de pli A18-A21 (dont A20
+et A21 amendees conformement a l'amendement) sont certifiees au json.
+E_false 10/10 ; officiel 107,1 s GPU 0.
+
+Vague V518-V521 — « cherche mieux que la CL10 » : l'unique habitat
+mesure vivant (couche de liaison parity-mixing, cone A1g+T1u de V191)
+a ete juge devant la machine gelee sur quatre portes bookees. Trois
+se ferment avec certificat : profondeur (V518 — aucune profondeur
+Trotter <= 55 sous la porte d'anisotropie ; l'anisotropie MONTE avec
+m, le gap tombe a 6e-13 : la limite de V491 n'etait pas la
+profondeur), suite gelee (V519 — l'habitat est hors grammaire exacte
+de la batterie : G0 rendu litteralement), vitesse (V490 rejuge,
+inchangee). La quatrieme s'ouvre : dans sa propre boite de poids
+quantifies, l'habitat lit la cinquieme division a UN nom propre —
+w = (11(3−sqrt5)/2, pi) a l'horloge pi*3/56, rung-10 a 2,07639915039
+(dps80) a 7,94e-05 relatif, sans datum, les contacts plus proches
+etant du mobilier censitaire (V520, ECHELLE-HABITAT-NOMMEE-10-pi*3/56 ;
+V521, tribunal dps80 : hit reproduit a 0.0e+00). Un incident de
+machinerie dans le scan batche de V520 a invalide le premier verdict
+et sa garde manque est desormais consignee (E4) ; l'amendement
+d'ancres A20/A21 suit le precedent V514. Le corpus ne doit plus rien
+aux boites de la vague, sauf le fil ouvert : le contact pi*3/56 est
+la seule porte W restee ouverte — son suivi releve d'une prochaine
+vague (HABITAT-CLOT-POURSUIVI, branche bookee). Gel V440 intact
+(sha256 == freeze avant/apres), zero presentation inventee. Dossier
+clos pour trois portes, ouvert pour une.
+
+Le corpus est a 430 experiences (414 publication), 424 PASS
 + 6 rouges.

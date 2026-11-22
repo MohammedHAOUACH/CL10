@@ -1,0 +1,27 @@
+[    0.8s] OK  T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.8s] OK  E1a : 56 orbites exactement compte 56
+[    0.8s] OK  E1b : paire publiee (14,50) poids (-24,+8) paire [14, 50] poids (-24.0,8.0)
+[    0.8s] OK  E1c : niveaux (-192,-192,+192,+192) a 1e-09 [-192.0, -192.0, 192.0, 192.0]
+[    0.8s] OK  E1d : |T| = 96 a 1e-09 96.000000
+[    0.8s] OK  E1e : 15 entrees publiees V491 chargees (m ∈ {1,2,3,5,8}, 3 g)
+[    2.6s] Trotter m=1 fid=1.088e-14 unite=7.11e-15 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=5.53e-08 v=0.4794) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=3.89e-08 v=0.5646) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=4.00e-08 v=0.6184)
+[    4.5s] Trotter m=2 fid=1.066e-14 unite=6.88e-15 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=1.81e-08 v=0.4948) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=5.82e-08 v=0.5910) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=5.35e-08 v=0.6544)
+[    6.4s] Trotter m=3 fid=1.732e-14 unite=1.67e-14 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=5.43e-08 v=0.4977) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=5.37e-08 v=0.5960) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=4.38e-08 v=0.6612)
+[    8.3s] Trotter m=5 fid=1.449e-14 unite=9.81e-15 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=4.53e-08 v=0.4992) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=5.40e-08 v=0.5986) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=3.69e-08 v=0.6647)
+[   10.2s] Trotter m=8 fid=1.077e-14 unite=7.55e-15 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=1.16e-08 v=0.4997) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=2.06e-08 v=0.5994) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=7.06e-08 v=0.6659)
+[   12.1s] Trotter m=13 fid=2.898e-14 unite=2.15e-14 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=3.46e-08 v=0.4999) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=5.28e-08 v=0.5998) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=5.43e-08 v=0.6664)
+[   13.9s] Trotter m=21 fid=2.409e-14 unite=1.51e-14 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=4.06e-08 v=0.5000) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=5.40e-08 v=0.5999) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=6.91e-08 v=0.6666)
+[   15.8s] Trotter m=34 fid=2.542e-14 unite=1.70e-14 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=5.20e-08 v=0.5000) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=6.59e-08 v=0.6000) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=5.93e-08 v=0.6666)
+[   17.7s] Trotter m=55 fid=2.694e-14 unite=2.11e-14 gates: (g=0.00521 gap=2.03e-10 ng=4 rho=0.707 A=5.08e-08 v=0.5000) (g=0.00625 gap=6.00e-13 ng=4 rho=0.707 A=5.77e-08 v=0.6000) (g=0.00694 gap=6.43e-10 ng=4 rho=0.707 A=6.94e-08 v=0.6667)
+[   17.7s] OK  E2a : replay V491 gap a <= 1e-12 (15 entrees) max |d gap| = 0.00e+00
+[   17.7s] OK  E2b : replay V491 rho a <= 1e-12 max |d rho| = 0.00e+00
+[   17.7s] OK  E2c : replay V491 A a <= 5e-12 (amendement booking) max |d A| = 0.00e+00
+[   17.7s] OK  E2d : datum amendement - min A publie >= 1,15e-08 (aucun m <= 8 sous la porte 1e-08) min A_pub = 1.155942e-08
+[   17.7s] OK  E2e : unitarite de chaque W_m <= 1e-12 max 2.15e-14
+[   17.7s] OK  E3a : TT† A1g/T1u = 16 I a 1e-12 (valeurs propres rejouees) TT† ['16.000000000000', '16.000000000000', '16.000000000000'] (defaut isotropie 5.55e-16)
+[   17.7s] OK  E3b : defaut d'isotropie TT† <= 5,6e-16 (ancre 5,551115123125785e-16) rejoue 5.551115e-16 publie 5.551115e-16
+[   22.0s] OK  E3c : cone exact V191 - gap rejoue a 1e-12 sur les 7 g (ancre 2,8526514483928622e-11) max |d gap| = 0.00e+00 ; min gap rejoue 2.852651e-11
+[   22.0s] OK  E3d : cone exact V191 - anisotropie min <= 1,1e-15 (ancre 1,0408348985470997e-15) min A rejoue 1.040835e-15 publie 1.040835e-15
+[   22.0s] OK  E3e : cone exact V191 - rho_comm a 1e-12 (ancre 0,7071067811865478) max |d rho| = 0.00e+00
+[   22.0s] statut ECHAPPEE-PROFONDEUR-SANS-PASSE (gardes 16/16)
+[   22.0s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V518_echappee_trotter_profondeur/results/v518_echappee_trotter_profondeur.json

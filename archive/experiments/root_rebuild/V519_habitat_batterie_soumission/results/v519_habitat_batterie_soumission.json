@@ -1,0 +1,561 @@
+{
+ "status": "HABITAT-BATTERIE-REJETEE-AU-G0",
+ "verdict": "HABITAT-BATTERIE-REJETEE-AU-G0",
+ "data": {
+  "spectre_liaison": {
+   "M14": [
+    -12.000000000000002,
+    -4.000000000000002,
+    -3.9999999999999996,
+    -3.9999999999999996,
+    3.9999999999999982,
+    4.000000000000003,
+    4.000000000000009,
+    11.999999999999998
+   ],
+   "M50": [
+    -12.0,
+    -12.0,
+    -12.0,
+    -12.0,
+    12.0,
+    12.0,
+    12.0,
+    12.0
+   ]
+  },
+  "V518_statut": "ECHAPPEE-PROFONDEUR-SANS-PASSE",
+  "certificats_facteurs": [
+   {
+    "clock": "0.005208333333333333",
+    "label": "1/192",
+    "Fa_closure": [
+     null,
+     1,
+     0.03121441130520975
+    ],
+    "Fb_closure": [
+     null,
+     -1,
+     0.016591892229348
+    ],
+    "mot_closure_k<=64": [
+     null,
+     -1,
+     0.0044256546452046035
+    ],
+    "Fa_rationnel_cap1e6": null
+   },
+   {
+    "clock": "0.00625",
+    "label": "1/160",
+    "Fa_closure": [
+     null,
+     1,
+     0.037438514248022234
+    ],
+    "Fb_closure": [
+     null,
+     -1,
+     0.00840724736714918
+    ],
+    "mot_closure_k<=64": [
+     null,
+     -1,
+     0.013275577012002654
+    ],
+    "Fa_rationnel_cap1e6": null
+   },
+   {
+    "clock": "0.006944444444444444",
+    "label": "1/144",
+    "Fa_closure": [
+     null,
+     1,
+     0.041582336192811695
+    ],
+    "Fb_closure": [
+     null,
+     -1,
+     0.0250713857951688
+    ],
+    "mot_closure_k<=64": [
+     null,
+     1,
+     0.008850962552705371
+    ],
+    "Fa_rationnel_cap1e6": null
+   },
+   {
+    "clock": "pi*1/5",
+    "label": "pi*1/5",
+    "Fa_closure": [
+     5,
+     1,
+     1.7361898032392987e-15
+    ],
+    "Fb_closure": [
+     5,
+     1,
+     4.440892098500626e-16
+    ],
+    "mot_closure_k<=64": [
+     5,
+     1,
+     3.129021066584348e-14
+    ],
+    "Fa_rationnel_cap1e6": null
+   }
+  ],
+  "gel": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "freeze_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "soumissions": [
+   {
+    "tag": "habitat_1_192",
+    "clock": "0.005208333333333333",
+    "label": "1/192",
+    "presentation_sha256": "5e2b798c5a9c71ec38ab5d0d9fc6198cbd3c411929c10ff5a0665c928afbf10d",
+    "datum_audit_pre_vol": false,
+    "rc": 1,
+    "status_batterie": "MACHINERY-BROKEN",
+    "gate_results": {
+     "G0": false,
+     "G1": false,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "first_failed_gate": "G0",
+    "datum_hit_batterie": false,
+    "G0_rows": [
+     {
+      "gen": "M14",
+      "path": "exact",
+      "dev": 47.0,
+      "ok": false
+     },
+     {
+      "gen": "M50",
+      "path": "exact",
+      "dev": 143.0,
+      "ok": false
+     }
+    ],
+    "G1": {
+     "clock": "0.005208333333333333",
+     "min_dev_dps50": "1.987421319e+25",
+     "argmin_k": 1,
+     "first_close_k": null,
+     "first_close_sign": null,
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30",
+     "dev_at_clock_minus_1e-4": "1.9874213e+25",
+     "dev_at_clock_plus_1e-4": "1.9874213e+25",
+     "slope_at_clock": "1.0e-9"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.005208333333333333",
+      "def10": 87.19502160234646,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 7.621459581393229e+19,
+      "read10_vs_COEF_rel": 3.670225995134337e+19,
+      "G2b_ok": false
+     }
+    ],
+    "band_measure": {
+     "node": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_search_nodes": 0,
+     "gap": 0.0,
+     "ngapless": 4,
+     "rho_comm": 0.7071067811865476,
+     "anisotropy": 0.1726229534424683,
+     "v_dirs_max": 137021.90170698188,
+     "v2_axes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": 0.0,
+     "spin2_channel": 0
+    },
+    "G3": {
+     "v2": 0.0,
+     "gate": "|v2 - 1| <= 5e-4",
+     "pass": false
+    },
+    "G4": {
+     "gap": 0.0,
+     "rho_comm": 0.7071067811865476,
+     "anisotropy": 0.1726229534424683,
+     "gate": "gap < 1e-8 AND rho > 0.5 AND aniso < 0.1",
+     "datum_seal": false,
+     "status": "fail",
+     "pass": false
+    }
+   },
+   {
+    "tag": "habitat_1_160",
+    "clock": "0.00625",
+    "label": "1/160",
+    "presentation_sha256": "a7473784a5fd6eb52aae30cb7c16a42d408bf3ae7edf6c9bc48b67758e96de7b",
+    "datum_audit_pre_vol": false,
+    "rc": 1,
+    "status_batterie": "MACHINERY-BROKEN",
+    "gate_results": {
+     "G0": false,
+     "G1": false,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "first_failed_gate": "G0",
+    "datum_hit_batterie": false,
+    "G0_rows": [
+     {
+      "gen": "M14",
+      "path": "exact",
+      "dev": 47.0,
+      "ok": false
+     },
+     {
+      "gen": "M50",
+      "path": "exact",
+      "dev": 143.0,
+      "ok": false
+     }
+    ],
+    "G1": {
+     "clock": "0.00625",
+     "min_dev_dps50": "1.987421319e+25",
+     "argmin_k": 1,
+     "first_close_k": null,
+     "first_close_sign": null,
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30",
+     "dev_at_clock_minus_1e-4": "1.9874213e+25",
+     "dev_at_clock_plus_1e-4": "1.9874213e+25",
+     "slope_at_clock": "1.0e-9"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.00625",
+      "def10": 81.57664841394502,
+      "deficit_full": null,
+      "G2a_ok": false,
+      "read10": 3.915433369513573e+19,
+      "read10_vs_COEF_rel": 1.8855345464389595e+19,
+      "G2b_ok": false
+     }
+    ],
+    "band_measure": {
+     "node": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_search_nodes": 0,
+     "gap": 0.0,
+     "ngapless": 4,
+     "rho_comm": 0.7071067811865476,
+     "anisotropy": 0.1726229534424683,
+     "v_dirs_max": 137021.90170698188,
+     "v2_axes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": 0.0,
+     "spin2_channel": 0
+    },
+    "G3": {
+     "v2": 0.0,
+     "gate": "|v2 - 1| <= 5e-4",
+     "pass": false
+    },
+    "G4": {
+     "gap": 0.0,
+     "rho_comm": 0.7071067811865476,
+     "anisotropy": 0.1726229534424683,
+     "gate": "gap < 1e-8 AND rho > 0.5 AND aniso < 0.1",
+     "datum_seal": false,
+     "status": "fail",
+     "pass": false
+    }
+   },
+   {
+    "tag": "habitat_1_144",
+    "clock": "0.006944444444444444",
+    "label": "1/144",
+    "presentation_sha256": "3272b18e0e0a7fc1308e9cb9195b753a199f4c9b88cf52078b6da1aa47e8b939",
+    "datum_audit_pre_vol": false,
+    "rc": 1,
+    "status_batterie": "MACHINERY-BROKEN",
+    "gate_results": {
+     "G0": false,
+     "G1": false,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "first_failed_gate": "G0",
+    "datum_hit_batterie": false,
+    "G0_rows": [
+     {
+      "gen": "M14",
+      "path": "exact",
+      "dev": 47.0,
+      "ok": false
+     },
+     {
+      "gen": "M50",
+      "path": "exact",
+      "dev": 143.0,
+      "ok": false
+     }
+    ],
+    "G1": {
+     "clock": "0.006944444444444444",
+     "min_dev_dps50": "1.987421319e+25",
+     "argmin_k": 1,
+     "first_close_k": null,
+     "first_close_sign": null,
+     "exact_certificate": "noexact",
+     "gate": "1.0e-30",
+     "dev_at_clock_minus_1e-4": "1.9874213e+25",
+     "dev_at_clock_plus_1e-4": "1.9874213e+25",
+     "slope_at_clock": "1.0e-9"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "0.006944444444444444",
+      "def10": 77.34657062253142,
+      "deficit_full": 0.22861833096454975,
+      "G2a_ok": false,
+      "read10": 2.298962475868922e+19,
+      "read10_vs_COEF_rel": 1.1070992046421207e+19,
+      "G2b_ok": false
+     }
+    ],
+    "band_measure": {
+     "node": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_search_nodes": 0,
+     "gap": 0.0,
+     "ngapless": 4,
+     "rho_comm": 0.7071067811865476,
+     "anisotropy": 0.1726229534424683,
+     "v_dirs_max": 137021.90170698188,
+     "v2_axes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": 0.0,
+     "spin2_channel": 0
+    },
+    "G3": {
+     "v2": 0.0,
+     "gate": "|v2 - 1| <= 5e-4",
+     "pass": false
+    },
+    "G4": {
+     "gap": 0.0,
+     "rho_comm": 0.7071067811865476,
+     "anisotropy": 0.1726229534424683,
+     "gate": "gap < 1e-8 AND rho > 0.5 AND aniso < 0.1",
+     "datum_seal": false,
+     "status": "fail",
+     "pass": false
+    }
+   },
+   {
+    "tag": "cinquieme_pi_5",
+    "clock": "pi*1/5",
+    "label": "pi*1/5",
+    "presentation_sha256": "f3667ee05095bcd2a693ed0a3dc3cfb49e2c00a79c855224d86379bdf3e3cb56",
+    "datum_audit_pre_vol": false,
+    "rc": 1,
+    "status_batterie": "MACHINERY-BROKEN",
+    "gate_results": {
+     "G0": false,
+     "G1": false,
+     "G2": false,
+     "G3": false,
+     "G4": false
+    },
+    "first_failed_gate": "G0",
+    "datum_hit_batterie": false,
+    "G0_rows": [
+     {
+      "gen": "M14",
+      "path": "exact",
+      "dev": 47.0,
+      "ok": false
+     },
+     {
+      "gen": "M50",
+      "path": "exact",
+      "dev": 143.0,
+      "ok": false
+     }
+    ],
+    "G1": {
+     "clock": "pi*1/5",
+     "min_dev_dps50": "1.987421319e+25",
+     "argmin_k": 1,
+     "first_close_k": null,
+     "first_close_sign": null,
+     "exact_certificate": null,
+     "gate": "1.0e-30",
+     "dev_at_clock_minus_1e-4": "1.9874213e+25",
+     "dev_at_clock_plus_1e-4": "1.9874213e+25",
+     "slope_at_clock": "1.0e-9"
+    },
+    "G2_rows": [
+     {
+      "variant": "bare",
+      "clock": "pi*1/5",
+      "def10": 2017100.1443747606,
+      "deficit_full": 8.265533433364845e-06,
+      "G2a_ok": false,
+      "read10": 3.344997976648113e+63,
+      "read10_vs_COEF_rel": 1.6108329902500652e+63,
+      "G2b_ok": false
+     }
+    ],
+    "band_measure": {
+     "node": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_search_nodes": 0,
+     "gap": 0.0,
+     "ngapless": 4,
+     "rho_comm": 0.7071067811865476,
+     "anisotropy": 0.1726229534424683,
+     "v_dirs_max": 137021.90170698188,
+     "v2_axes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": 0.0,
+     "spin2_channel": 0
+    },
+    "G3": {
+     "v2": 0.0,
+     "gate": "|v2 - 1| <= 5e-4",
+     "pass": false
+    },
+    "G4": {
+     "gap": 0.0,
+     "rho_comm": 0.7071067811865476,
+     "anisotropy": 0.1726229534424683,
+     "gate": "gap < 1e-8 AND rho > 0.5 AND aniso < 0.1",
+     "datum_seal": false,
+     "status": "fail",
+     "pass": false
+    }
+   }
+  ],
+  "compte_soumissions": {
+   "consigne": 4,
+   "reel": 4
+  },
+  "gel_apres": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "dossier_batterie_retabli": {
+   "sha256_retablis": {
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/presentation.json": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/results/v440_author_presentation_battery.json": "34d9ed61750b3cf2384989f4457d1b9976c3296a87e65874496159b9f4198c13",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/submission_provenance.md": "836bd916b2b41596320e788cc7df430308a298f22cffd470ffe117618fed35e4"
+   },
+   "ok": true
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1a : 56 orbites exactement",
+    "pass": true,
+    "detail": "compte 56"
+   },
+   {
+    "name": "E1b : niveaux (-192,-192,+192,+192) a 1e-09 (ancre V191)",
+    "pass": true,
+    "detail": "[-192.0, -192.0, 192.0, 192.0]"
+   },
+   {
+    "name": "E1c : |T| = 96 a 1e-09 (ancre V191)",
+    "pass": true,
+    "detail": "96.000000"
+   },
+   {
+    "name": "E3 : spectre ENTIER de M14 et M50 a 1e-09 (datum \u00ab facteurs a spectre entier \u00bb)",
+    "pass": true,
+    "detail": "ecart max 8.88e-15"
+   },
+   {
+    "name": "E2a : band ecrit : A(Gamma) spectre (-192,-192,+192,+192) a 1e-09",
+    "pass": true,
+    "detail": "max dev 0.00e+00"
+   },
+   {
+    "name": "E2b : equivariance O_h de A <= 1e-12 (48 x 3 q)",
+    "pass": true,
+    "detail": "defaut 1.42e-14"
+   },
+   {
+    "name": "E_false-4a : gel intact AVANT \u2014 git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "gel re-verifie APRES runs : git diff batterie vide ET sha256 8435101c66f8de9d == freeze",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4b : dossier batterie retabli a l'etat gele \u2014 3 fichiers sha256 == snapshot (harnais V509)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "HABITAT-BATTERIE-REJETEE-AU-G0",
+  "verdict": "HABITAT-BATTERIE-REJETEE-AU-G0",
+  "duree_s": 417.40176272392273
+ }
+}

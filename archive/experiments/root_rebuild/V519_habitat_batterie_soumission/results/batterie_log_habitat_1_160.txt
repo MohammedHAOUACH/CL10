@@ -1,0 +1,19 @@
+$ habitat_1_160
+[rc 1]
+--- stdout ---
+[    1.4s] OK  freeze: battery self-hash == gel-commit hash (the code cannot have adapted to the content)
+[    1.4s] presentation hashed (sha256 a7473784a5fd6eb5...) before interpretation
+[    1.4s] OK  presentation-parsed: schema conformed (generators exact Fraction/float entries, word letters, clock+, ladder_shift-, band+)
+[    1.4s] FAIL G0-unitarity: every generator exactly unitary (or mp dps40 <= 1e-30): FAILURE
+[    1.4s] OK  G1-selftest: exact cyclotomic engine certifies the 2x2 rotation closing at pi*1/2 (expect (2, -1), got (2, -1)) and declines the non-pi-rational clock 0.2 (got 'noexact')
+[    2.2s] FAIL G1-closure at their own clock 0.00625: first close k=None sign None (min dev 1.987421319e+25, gate 1.0e-30; exact cert 'noexact')
+[  147.4s] OK  G2-reanchor+contact: bare rung-10 replay 0.964413201548 vs V411 leaf 0.964413201548 (<= 1e-12) AND doors 0.989867816737 (dev 8.79e-19 <= 1e-14) AND inherited-fifth replay (miss 5.558583e-03) AND contact at their clock 0.00625 EVALUATED (1 rows or FAIL-INHERITED consigned): deficits [None] vs 0.9638787569864106; reads [3.915433369513573e+19] (rel [1.8855345464389595e+19]); candidate pass = False (gate result feeds the verdict, not the check)
+[  147.4s] OK  datum-audit: the six booked decimals hit NO constant of the presentation (numeric + raw text): CLEAN
+[  147.4s] band-engine-selftest: synthetic unitary SU(2) module recovered at the declared node (gap 0.0e+00 < 1e-8, rho 1.414214 vs sqrt2 = 1.414214, v2 25.132741 vs 8pi = 25.132741, aniso 5.7e-16 < 1e-3) - V192 formulas verbatim in the band semantics: OK
+[  147.4s] OK  G3-G4-band: engine selftest (synthetic SU(2) node: gap/rho/v2/aniso at analytic values) OK ; band measured ; G3 |v2-1| <= 5e-4 -> False ; G4 (gap, rho, aniso vs gates, datum seal: False) -> False (gate results feed the verdict, not the check)
+[  147.4s] OK  chance: per-gate expectations G1 5.86e-09 G2 2e-9/2e-4 G3 5e-4 G4 3.18e-09 all <= 1e-1 booked
+[  147.4s] FAIL VERDICT: MACHINERY-BROKEN
+[  147.4s] MACHINERY-BROKEN
+
+--- stderr ---
+

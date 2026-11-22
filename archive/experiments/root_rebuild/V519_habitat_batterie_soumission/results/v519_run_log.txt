@@ -1,0 +1,21 @@
+[    0.6s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.6s] OK   E1a : 56 orbites exactement compte 56
+[    0.6s] OK   E1b : niveaux (-192,-192,+192,+192) a 1e-09 (ancre V191) [-192.0, -192.0, 192.0, 192.0]
+[    0.6s] OK   E1c : |T| = 96 a 1e-09 (ancre V191) 96.000000
+[    0.6s] OK   E3 : spectre ENTIER de M14 et M50 a 1e-09 (datum « facteurs a spectre entier ») ecart max 8.88e-15
+[    0.6s] instance soumise : Trotter m* = 8 (V518 : ECHAPPEE-PROFONDEUR-SANS-PASSE)
+[    0.6s] certificat 1/192 : Fa (k=None,sign=1,dev=3.12e-02) Fb (k=None,sign=-1,dev=1.66e-02) mot (k=None,dev=4.43e-03)
+[    0.6s] certificat 1/160 : Fa (k=None,sign=1,dev=3.74e-02) Fb (k=None,sign=-1,dev=8.41e-03) mot (k=None,dev=1.33e-02)
+[    0.6s] certificat 1/144 : Fa (k=None,sign=1,dev=4.16e-02) Fb (k=None,sign=-1,dev=2.51e-02) mot (k=None,dev=8.85e-03)
+[    0.6s] certificat pi*1/5 : Fa (k=5,sign=1,dev=1.74e-15) Fb (k=5,sign=1,dev=4.44e-16) mot (k=5,dev=3.13e-14)
+[    0.6s] OK   E2a : band ecrit : A(Gamma) spectre (-192,-192,+192,+192) a 1e-09 max dev 0.00e+00
+[    0.6s] OK   E2b : equivariance O_h de A <= 1e-12 (48 x 3 q) defaut 1.42e-14
+[    0.6s] OK   E_false-4a : gel intact AVANT — git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json
+[   97.1s] batterie habitat_1_192 : status MACHINERY-BROKEN (rc 1, 97 s)
+[  245.2s] batterie habitat_1_160 : status MACHINERY-BROKEN (rc 1, 245 s)
+[  324.2s] batterie habitat_1_144 : status MACHINERY-BROKEN (rc 1, 324 s)
+[  417.4s] batterie cinquieme_pi_5 : status MACHINERY-BROKEN (rc 1, 417 s)
+[  417.4s] OK   gel re-verifie APRES runs : git diff batterie vide ET sha256 8435101c66f8de9d == freeze
+[  417.4s] statut HABITAT-BATTERIE-REJETEE-AU-G0 (gardes 9/9)
+[  417.4s] OK   E_false-4b : dossier batterie retabli a l'etat gele — 3 fichiers sha256 == snapshot (harnais V509)
+[  417.4s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V519_habitat_batterie_soumission/results/v519_habitat_batterie_soumission.json

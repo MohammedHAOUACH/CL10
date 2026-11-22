@@ -1,0 +1,15 @@
+[   49.8s] OK  T0-threads : 32 threads + CL10_ANGLE=0,2 epingle
+[   49.8s] OK  E0-a : statut V518 == ECHAPPEE-PROFONDEUR-SANS-PASSE (booke) ECHAPPEE-PROFONDEUR-SANS-PASSE
+[   49.8s] OK  E0-b : statut V519 == HABITAT-BATTERIE-REJETEE-AU-G0 (booke) HABITAT-BATTERIE-REJETEE-AU-G0
+[   49.8s] OK  E0-c : statut V520 dans {CINQUIEME-HABITAT-SANS-CLE, ECHELLE-HABITAT-NOMMEE-*} (bookes) ECHELLE-HABITAT-NOMMEE-10-pi*3/56
+[   49.8s] OK  E_false-2 : gel V440 intact revifie (git diff vide, sha256 == freeze) + sha256 des 5 jsons amont consignees sha 8ce7e2934f1c0ffc
+[   49.8s] OK  T2 : V519 rejoue — 4 logs (grep G0 == 1, grep VERDICT == 1), 4 sha256 de presentations conformes, contenu re-derive (generateurs entiers Gamma, mot [M14,M50,M14]xm*, band par chemin) habitat_1_192 g0=1 ver=1 sha=OK gens=OK ; habitat_1_160 g0=1 ver=1 sha=OK gens=OK ; habitat_1_144 g0=1 ver=1 sha=OK gens=OK ; cinquieme_pi_5 g0=1 ver=1 sha=OK gens=OK
+[   62.1s] tribunal V518 m=8 g=0.005208 : A80=1.155942591545e-08 (ecart 2.6e-15) gap80=2.034e-10 (ecart 0.0e+00) rho=0.7071067812 [12s]
+[   74.3s] tribunal V518 m=8 g=0.006250 : A80=2.056232683077e-08 (ecart 1.9e-15) gap80=6.000e-13 (ecart 0.0e+00) rho=0.7071067812 [12s]
+[   86.4s] tribunal V518 m=5 g=0.006944 : A80=3.692452812242e-08 (ecart 6.6e-16) gap80=6.431e-10 (ecart 0.0e+00) rho=0.7071067812 [12s]
+[   86.4s] OK  E_false-1a : ancre 1 — les trois certificats A_min de V518 rejuges dps80 reproduisent A et gap publies a 1e-13 et re-sellectionnent ng=4 ecarts A : 2.6e-15, 1.9e-15, 6.6e-16
+[   92.3s] OK  E_false-1b : ancre 2 — meilleur residu G2a de V520 rejoue chaine mp : dps80 vs dps50 <= 1e-13 (def80=0.963878665709 vs REQ 0.9638787569864106, porte fermee) ecart 0.0e+00
+[  107.1s] OK  E_false-1c : ancre 3 — HIT certifie G2b (11(3-sqrt5)/2, pi) a pi*3/56 rejoue : read10 dps80 vs dps50 <= 1e-13 relatif et rel_vs_COEF dps80 = 7.944e-05 <= 1e-04 (W3 OUVERTE) rel_50_80 0.0e+00 ; dps80 2.076399150390295 ; ecart 0.0e+00
+[  107.1s] OK  E_false-3 : greps A18-A21 compte actuel 0 chacun (reserves pour le pli) et « REJETEE-AU-G3 » == 1 (consigne booking : V519 n'a PAS rendu REJETEE-AU-G3) {'A18': 0, 'A19': 0, 'A20': 0, 'A21': 0, 'REJETEE-AU-G3': 1}
+[  107.1s] statut HABITAT-CLOT-POURSUIVI (portes fermees : ['W1', 'W2', 'W4'])
+[  107.1s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V521_habitat_tribunal_scoreboard/results/v521_habitat_tribunal_scoreboard.json

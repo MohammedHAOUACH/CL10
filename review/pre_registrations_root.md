@@ -13029,3 +13029,294 @@ des gardes |A.[z0,kappa]-b| des 10 lignes epinglees (table V487
 rejouee, E-f5 « max|A*kappa-b| = 2.687e-04 <= 5e-04 ») exigée a
 1e-09 relatif sur les dix lignes, plus les six residus par classe
 kappa_0..kappa_5 de la ligne epinglee n = 3 consignés au json V517.
+
+## V518–V521 - BOOKING (2026-11-22, ordre auteur « cherche mieux que la CL10 »)
+
+Question de vague : l'unique habitat jamais mesure vivant — la couche
+parity-mixing (V191 : cône A1g+T1u construit, anisotropie 1,0e-15,
+rho_comm = 1/√2, hors classe de circuits ; V407 : première échelle non
+écrasée, porte manquante 7,8e-02), jugée seulement par portes privées
+(V490 vitesse, V491 Trotter <= 8 avec « le 9e-16 exact exige m -> infini »
+consigné, V492 charge) — est-elle « mieux que CL10 », c'est-à-dire ouvre
+l'une des quatre portes ci-dessous ? Sinon l'habitat est consigné mort
+devant la machine gelée et c'est le résultat publié. Changer la géométrie
+de cellule ou l'axiome de fermeture n'est pas dans cette vague : réécriture
+d'axiome, pas boîte bornée.
+
+SCOREBOARD BOOKE (fixe pour la vague) :
+- W1 (cône) : gap < 1e-08, anisotropie < 1e-08, rho_comm > 0,5, contenu
+  A1g+T1u, charge non nulle (grammaire de V491 + code de charge de V511,
+  AC.chirality_at) — baseline CL10 : 0 de 426.
+- W2 (vitesse) : porteur avec |v - 1| <= 5e-04 sous le front causal —
+  baseline : front franchi à g = 6,98e-03 (V490), hors causalité.
+- W3 (échelle) : lecture rung-10 = 2,076564111173832 à 1e-04 relatif ou
+  déficit = 0,9638787569864106 à 1e-09, sans datum_hit — baseline : porte
+  manquante 7,8e-02 (V407).
+- W4 (suite gelée) : une présentation du corpus passe G0–G4 de V440 —
+  baseline : 0 de 20 présentations + 1 bloc bande (V509).
+
+## V518 - echappee-trotter-profondeur (même ordre)
+
+Question : la limite mesurée de V491 (profondeur Trotter m <= 8, aucune
+entrée sous l'anisotropie 1e-08 ; « le 9e-16 exact exige m -> infini »
+consigné) est-elle prolongée : existe-t-il m <= 55 dont le produit
+symetrique d'orbites passe gap < 1e-08 ET anisotropie < 1e-08 ET
+rho > 0,5 aux trois horloges de l'habitat ?
+
+BOÎTE : famili recopiée VERBATIM de root_rebuild/
+V491_echappee_factorisation_circuits (publiee_14_50, A = -24·O14 + 8·O50,
+facteurs par orbite, transformée de Cayley par lots — ici produits
+d'exponentielles 8x8 + matrix_power, CPU seul, pas de grille de fidélité
+9^6 réservée hors cette vague). m ∈ {1,2,3,5,8,13,21,34,55} (extension de
+la liste {1,2,3,5,8}). Mesures aux MÊMES points que /data/trotter du json
+officiel V491 : g ∈ {1/192, 1/160, 1/144} (θ réglé au protocole V491,
+tune_theta recopié) : gap, multiplicité ng, rho, anisotropie A, contenu de
+caractère. Grille (θ,g) récupérée sans divergence : le json officiel V491
+porte le statut valide ECHAPPEE-TROTTER-SANS-GAIN (vérifié à l'inscription
+— l'hypothèse de repli « /status T0-GARDE-ECHEC » ne s'applique pas).
+
+Gardes E_false (avant interprétation) : (1) rejouer depuis
+archive/experiments/root_rebuild/V491_echappee_factorisation_circuits/
+results/v491_echappee_factorisation_circuits.json les 15 entrées
+(m,g), m ∈ {1,2,3,5,8} : |gap - gap_pub| <= 1e-12, |rho - rho_pub| <=
+1e-12, |A - A_pub| <= 5e-12 (reconstruction déterministe du même moteur),
+les poids (−24, +8), les niveaux (−192,−192,+192,+192), |T| = 96 à
+1e-09, et les 56 orbites ; (2) rejouer l'ancrage V191 depuis
+alt_step/V191_parity_dirac_cone : TT† = 16 I à 5,6e-16 (eigvalsh du bloc
+A1g/T1u, protocole verbatim), gap 2,8526514483928622e-11 à g = 0,05
+(consigné « 2,9e-11 à Γ ») à 1e-12, anisotropie min 1,0408348985470997e-15
+<= 1,1e-15, rho_comm 0,7071067811865478 à 1e-12 ; (3) T0 : 32 threads +
+CL10_ANGLE=0,2 épinglé (chk de V511 recopié).
+
+AMENDEMENT V518 (consigné à l'inscription, avant première exécution,
+précédent V328/V517) : la garde bookée à l'ordre « A >= 1,2e-08 aux points
+publiés » contredit sa propre source — le A publié minimal du json V491
+est 1,1559423348342333e-08 (m = 8, g = 1/192) < 1,2e-08. La garde amendée
+rejoue fidèlement les valeurs publiées elles-mêmes (|A - A_pub| <= 5e-12,
+garde (1) ci-dessus) et consigne comme datum que A_pub >= 1,15e-08 aux 15
+points publiés : aucun m <= 8 publié sous la porte d'anisotropie 1e-08.
+
+DECISION BOOKEE : premier m (ordre croissant) avec gap < 1e-08 ET
+A < 1e-08 ET rho > 0,5 aux trois horloges => W1 (cône) ouverte, statut
+ECHAPPEE-PASSE-SEUIL-{m}, ce m* alimente V519 ; sinon aucun m <= 55 sous
+1e-08, statut ECHAPPEE-PROFONDEUR-SANS-PASSE, et V519 soumet l'instance
+m = 8 (la meilleure publiée).
+Smoke V518_DEV_SMOKE=1 : garde (1) complète + m ∈ {1,13} mesurés, aucun
+verdict. Durée : officiel <= 10 min CPU. Périmètre : scope v518.
+
+## V519 - habitat-batterie-soumission (même ordre)
+
+Question : l'habitat d'échappée — le Trotter-m* de V518 (m* rendu ; à
+défaut m = 8, meilleure instance publiée de V491) aux horloges Farey
+nommées de l'habitat g ∈ {1/192, 1/160, 1/144} (V490) plus le cinquième
+π·1/5 — est-il PRÉSENTABLE devant la batterie gelée V440 (G0 entités
+exactes/certificats cyclotomiques, additifs entiers (k, ±1)) et y
+atteint-il une porte que le corpus n'a jamais franchie ? Les facteurs
+exp(−i·w_c·g·O_c) ont spectre entier : certificat cyclotomique exact (k,
+±1) des précédents. NE PAS soumettre d'horloge du dictionnaire datum
+(sceau V505-V507).
+
+HARNAIS : copié de root_rebuild/V509_batterie_bande_soumission (sha256 du
+gel V440 vérifié AVANT et APRÈS, addendum BOOKING->COMMITTED avant
+transmission, timeout subprocess 1500 s, aucune retouche de V440 — git
+diff vide sur le dossier V440 exigé). Premier geste d'exécution : lire le
+schéma de présentation (V440 zone exactFraction/G0 ~l.1100-1320,
+V509 soumissions/01_bande_exacte/presentation.json, une zoo3 de V504)
+puis encoder. Si les entrées ne sont pas inscriptibles dans le canal
+exact (leçon V499 : « not writable as fractions within 1e-12 at
+denominator cap 1e6 »), soumettre quand même — le verdict G0 de la
+batterie EST le résultat, consigné « habitat hors grammaire exacte de la
+suite ».
+
+STATUTS BOOKÉS (littéraux exacts) : HABITAT-BATTERIE-REJETEE-AU-G0 ;
+HABITAT-BATTERIE-REJETEE-AU-G1G2 (attendu : la lecture rung-10 de
+l'habitat manque la porte de 7,8e-02, V407) ;
+HABITAT-BATTERIE-REJETEE-AU-G3 (attendu : v = 96g <= 0,67 < 1, V490) ;
+HABITAT-VIVANT-A-JUGER si G4 est atteint (escalade tribunal dans V521).
+Pré-branchement : G0 -> REJETEE-AU-G0 ; G1/G2 -> REJETEE-AU-G1G2 ; arrêt
+à G3 -> REJETEE-AU-G3 ; atteinte de G4 -> VIVANT-A-JUGER.
+E_false : sha256 du gel vérifié deux fois dans le log ; log subprocess de
+la batterie conservé dans results/ ; V440 non modifié ; T0.
+Durée : officiel <= 10 min. Périmètre : scope v519.
+
+## V520 - cinquieme-habitat-quantifie (même ordre)
+
+Question : dans la grammaire quantifiée de V488 appliquée aux propres
+poids de l'habitat — A = w14·O14 + w50·O50, (w14,w50) ∈ {q·m : q ∈ {π/2,
+π/4, 2π/5, (3−√5)/2, π/8}, m ∈ Z, |m| <= 12}² (65² = 4 225 paires ; la
+paire publiée (−24, +8) sert de GARDE, pas d'entrée de boîte) — sur les
+horloges Farey q <= 64 de (0, π/2], n <= 208 — une paire lit-elle la
+cinquième division : rung-10 = 2,076564111173832 à 1e-04 relatif ou
+déficit = 0,9638787569864106 à 1e-09, sans datum_hit ?
+
+BOÎTE CLOSE, sans cadran : identité de factorisation certifiée de V407
+F_n = (|B^{2n}|₁/|Bⁿ|₁) × F_n^cert-32, F_n^cert-32 = ladder certifiée
+V209/V276 pré-calculée par horloge (63 × 208), |B^k|₁ en arithmétique
+exacte paires (moteur factorisé de V407 recopié). Greffe du filtre datum
+de V505 (datum_hit exclus du hit).
+
+E_false : reproduire F_10 et le déficit de porte 7,8e-02 de la paire
+publiée (ancre du json officiel V407) ; reproduire le crossing certifié
+n* = 208 et le déficit 0,9898678167368703 de la ladder (V276) ; T0.
+DECISION BOOKEE : hit (W3, seuils ci-dessus, sans datum) =>
+ECHELLE-HABITAT-NOMMEE-{n}-{horloge} + escalade tribunal dans V521
+(déclencheur 1e-09 seul, précédent V489) ; sinon CINQUIEME-HABITAT-SANS-CLE.
+Durée : officiel <= 10 min CPU. Périmètre : scope v520.
+
+## V521 - habitat-tribunal-scoreboard (même ordre)
+
+Patron V510_bande_tribunal_consolidation : rejuger à dps80 (mpmath 80
+chiffres) les certificates de V518 (gap/anisotropie du meilleur m de
+chaque famili), V519 (verdict de batterie rejoué par grep des logs +
+sha256 des présentations) et V520 (meilleur résidu) ; publier le tableau
+W1–W4 avec baseline CL10 (0, 0, 7,8e-02, 0) et les valeurs de la vague ;
+statuts bookés reproduits.
+E_false 3 : dps80 <= 1e-13 sur trois ancres ; sha256 des jsons amont égaux
+aux reconstitutions ; greps papier == 1 chacun.
+STATUTS BOOKÉS : HABITAT-CLOT-JUGE si les quatre portes sont fermées ;
+HABITAT-CLOT-POURSUIVI sinon (si une porte W s'ouvre, la vague ne
+s'étend pas : le suivi relève d'une prochaine vague).
+Durée : officiel <= 10 min. Périmètre : scope v521.
+
+## Greps papier bookés (V518–V521)
+
+- A18 (ligne O10) : « no Trotter depth up to 55 brings the escape cone
+  under the anisotropy gate » — compte actuel dans doc/ : 0 ; attendu
+  après pli : 1 dans final_publication.md et 1 dans le texte du pdf.
+  AMENDEMENT réservé si un m <= 55 passe les seuils (W1 ouverte) :
+  l'ancre est amendée (précédent O5 de V514) et l'amendement consigné au
+  paragraphe habitat.
+- A19 (ligne O8 (cont.)) : « no habitat presentation reaches the suite
+  band gates » — compte actuel : 0 ; attendu : 1.
+- A20 (ligne O8) : « no quantized habitat weight reads the fifth
+  division » — compte actuel : 0 ; attendu : 1.
+- A21 (paragraphe habitat) : « the habitat scoreboard closes at the four
+  escape doors » — compte actuel : 0 ; attendu : 1.
+- Comptes des littéraux français rendus dans le pdf (texte sans blancs) :
+  chaque statut rendu == 1 ; « REJETEE-AU-G3 » : compte actuel 1 dans
+  final_publication.md (présent pré-vague) — attendu 2 si V519 rend
+  HABITAT-BATTERIE-REJETEE-AU-G3, 1 sinon ; consigné ici.
+
+Total corpus attendu après la vague : « Le corpus est a 430 experiences
+(414 publication), 424 PASS + 6 rouges. » (+4 expériences, +4 publication,
++4 PASS si les quatre officiels passent ; ajusté si un officiel vire
+rouge, formule consignée : rouges += 1, publication -= 1).
+
+AMENDEMENT V519 (consigne a l'inscription de l'encodeur, avant premiere
+execution, precedent V517) : la batterie gelée V440 traite la garde
+« G0-unitarity » comme une de ses checks internes et le verrou final
+« failed guard -> MACHINERY-BROKEN » (litteral de son verdict_tree)
+supplée le statut REJETEE-AU-G<n> quand un generateur non unitaire fait
+echouer G0 (ou quand G1 ne ferme pas) — precedent consigne au json V503
+(« temoin_horloge_ajustee » -> status_batterie MACHINERY-BROKEN, attendu
+conforme). V519 consigne donc le statut batterie rendu LITTERALEMENT
+(MACHINERY-BROKEN avec rc 1 le cas echeant) ET le verdict_tree de la
+batterie (gate_results, first_failed_gate) ; l'agregat booké
+HABITAT-BATTERIE-REJETEE-AU-G0 est pris sur first_failed_gate == G0 et
+gate_results.G0 == False. Aucun contournement : la batterie n'est pas
+retouchee ; c'est sa semantice gelée qui consigne G0-hors-grammaire comme
+garde.
+
+AMENDEMENT V520 (consigne a l'inscription de l'encodeur, avant premiere
+execution, precedent V508 « RECTIFICATION bookee sur l'arithmetique du
+plan ») : l'arithmetique de la grille bookee « 65² = 4 225 paires » ne
+suit pas de la grammaire enoncee {q·m : q ∈ {pi/2, pi/4, 2pi/5,
+(3−sqrt5)/2, pi/8}, m ∈ Z, |m| <= 12} ; l'ensemble des valeurs distinctes
+est compte EXACTEMENT au run et consigne (recompte independent par
+cle de valeur arrondie a 1e-12) ; la boite fermee est (W,+)² avec ce W
+compte — precedent V508 : c'est la grille enoncee qui fait foi, le compte
+de l'ordre etait une estimation. De meme « 63 horloges » : la grille
+bookee est Farey reduite pi·p/q, q <= 64, 0 < pi·p/q <= pi/2 — compte
+exact consigne (627-628 selon bords, precedent V500 : « 627 horloges,
+recompte independant vert » dans la fenetre [0,05 ; 1,55] ; ici la fenetre
+est (0 ; pi/2]). Garde de duree : « <= 10 min » s'applique au backend
+effectivement rendu — cupy GPU 0 avec repli numpy consigne (precedent
+V407 : cupy GPU + numpy fallback consigne, ladder scan 308 s GPU accepte
+sous « <= 10 min » ; ici CPU seul depasse la garde bookee, le repli GPU
+est la machinerie nommee par V407 pour ce scan).
+
+AMENDEMENT V520-bis (consigne a l'inscription, avant toute execution
+officielle de V520 ; precedent V491 « rejouer a 1e-12 » puis re-lecture
+des ancres) : la garde bookee (1) « reproduire le croisement V407
+(196, 0,8857389832522354) a 1e-12 » est INREPRODUISIBLE a 1e-12 par la
+propre chaine dps50 de V407 rejouee dans l'environnement courant — son
+propre chain_mp redonne aujourd'hui (196, 0,8857389832496525), rejet
+2,58e-12, identique au deplacement de la chaine float64 (entrees float32
+de V206.step via BLAS ; l'ancre V407 avait ete ecrite sous une
+accumulation differente ; precedent consigne : V491 rejoue a 8e-9 sur ses
+propres gaps). L'ancre de poids publie est aussi consignee : le second
+poids de la paire V191 est 7,999999999999996 dans l'artefat, pas 8.0 —
+chainer sur 8.0 deplace toute la chaine de 7e-12 (datum). La garde V520
+est donc : (E1d-i) IDENTITE inter-moteurs — ma chaine mp dps50 (poids de
+l'artefat) contre chain_mp de V407 importe et rejoue ICI, rungs 2..236,
+max relatif <= 1e-13 ; (E1d) recroisement au rung booke 196 et ecart a
+l'ancre publiee <= 1e-09, ecart effectif (2,58e-12) consigne. Aucune
+porte ne change de valeur : les deux ancres float (E1a, E2) passent deja
+a 1e-09 et la porte G2a utilise sa propre chaine mp.
+
+AMENDEMENT V520-ter (consigne avant re-execution officielle ; precedent
+V508/V517) : la garde de duree bookee (<= 10 min) impose deux
+rectifications de machinerie sans changement de semantique. (1) Le
+suivi des croisements (1e-09 < |F_n| <= LOOP, PREMIER croisement par
+(paire, horloge), booke) est calcule vecteurise sur le GPU : la
+premiere implementation iteree en Python a depasse la garde (3,26 M
+croisements comptes sur la boite officielle 93 poids x 630 horloges
+q<=64, 8 649 paires, n <= 208 — execute a 604/630 horloges avant
+reprise) ; le recompte est identique (fresh = fenetre & non-croise,
+argmin/sum en noyaux). Les deficits consignes sont desormais le TOP-50
+des ecarts-a-la-porte (les 5 plus proches publies ; precedent V407 :
+nearest_deficit + nearest_point). (2) La verification mp dps50 des
+candidats float (|residu| <= 1e-06 G2a ; rel <= 1e-02 G2b) recoit un
+BUDGET de 240 s : candidats tries par residu float croissant,
+nmax mp = n_float + 28 (booke : n <= 208 ; precedent V407 « extension
+mp sur divergence seulement ») ; le nombre de candidats verifies et
+l'epuisement eventuel du budget sont consignes au json. Aucune porte
+ne change : seuils 1e-09 (G2a) et 1e-04 relatif (G2b), filtre datum,
+et horloges du dictionnaire exclues, invariants.
+
+AMENDEMENT V520-quater (consigne avant re-execution officielle ;
+precedents V520-ter « rectification de machinerie sans changement de
+semantique » et V491 « rejouer puis re-lecture des ancres ») : le
+premier run officiel (822 s, 3 404 749 croisements, statut
+CINQUIEME-HABITAT-SANS-CLE) est frappe d'un BUG DE MACHINERIE dans le
+chemin batche — l'etiquetage einsum du produit d'etat propre
+« pij,pk,pkl->pjl » sommait aussi l'indice i : B = exp(−i g A) y etait
+rang-1 et NON unitaire (||BB†−I|| = 62, consigne). Les gardes
+officielles etaient vertes car E1a/E1d/E1d-i rejouent la chaine simple
+(bondrat_float x cert_float / chain_mp), qui ne voit pas le bloc
+batche ; le candidat G2b « golden x golden a pi*5/36, rel 5,30e-05 »
+est un artefact du B casse (les chaines simple et mp au meme point
+donnent F_10/LOOP = 18,55 — hors bande, read10 = 3,7e+13). Verdict
+invalide, json non consigne. Machinerie reparee : einsum corrige
+« pij,pj,plj->pil » (B = V diag(phase) V†, unitaire a 1e-12) ; GARDE
+NOUVELLE E4 consigne et verrouille le chemin de scan lui-meme — sur
+deux echantillons (paire publiee (−24,+8) a pi/4+1e-8 et golden x
+golden a pi*5/36), F_n rungs 1..40 du bloc batche == chaines simples a
+1e-09 relatif ET ||BB†−I|| <= 1e-12. Boite, seuils, filtre datum,
+budget verification 240 s, gardes E1/E2/E3 invariants ; le recompte
+des croisements et le top-5 des deficits seront ceux du run repare,
+l'ancien compte (3,4 M) est frappe d'invalidation et n'entre nulle
+part. Re-execution officielle fondee sur cet amendement.
+
+AMENDEMENT V521 (consigne avant execution officielle de V521,
+precedent V514 « amendement d'ancre quand le verdict contredit
+l'enonce reserve ») : le run V520 repare rend ECHELLE-HABITAT-NOMMEE-
+10-pi*3/56 — 2 hits verifies SANS datum (w = (11(3−sqrt5)/2, pi) et
+son symetrique de signe (−11(3−sqrt5)/2, −pi), horloge pi*3/56,
+read10 = 2,076399150390295 dps50, rel 7,94393e-05 <= 1e-04, classe
+NON-NOMMEE/SANS-NOM-DATUM) ; 2 hits verifies mais EXCLUS par le filtre
+datum (censitaire pi*1/11, rel 6,286e-05 — mobilier de recensement,
+conserve au json, non compte). La porte W3 (echelle) est DONC OUVERTE.
+Les ancres reservees A20 et A21 sont rendues fausses par ce verdit et
+amendees litteralement, comme reserve au booking ( precedent O5 de
+V514 ) : A20 devient « no quantized habitat weight reads the fifth
+division except at one named clock » ; A21 devient « the habitat
+scoreboard closes three of the four escape doors ». Le tribunal de
+V521 rejoue en ancre-3 le HIT certifie (chaine mp dps50 puis dps80,
+<= 1e-13 relatif entre les deux precision ; la ligne censitaire
+pi*1/11 reste consignee comme mobilier, non rejouee) ; le tableau W3
+cite la valeur dps80 du hit. Statut agrège : HABITAT-CLOT-POURSUIVI
+(W3 ouverte), branche bookee ; la vague ne s'etend pas — le suivi de
+W3 releve d'une prochaine vague. Les gardes E_false de V521 (dps80
+1e-13 sur trois ancres, sha256 amont, greps pre-pli 0/0/0/0 et
+REJETEE-AU-G3 == 1) sont inchangees.
