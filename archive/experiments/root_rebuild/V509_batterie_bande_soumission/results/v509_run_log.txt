@@ -1,0 +1,9 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.0s] OK   E_false-6 : V508 lu — statut BANDE-EXACTE-SANS-CANDIDAT dans {BANDE-EXACTE-*)
+[    0.0s] OK   E_false-1 : gel intact — git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json
+[    0.0s] OK   E_false-4 : le band ecrit reproduit les matrices V508 en Fraction exactes a 0.00e+00 <= 1e-14
+[    0.0s] OK   E_false-2 : sha256 de la presentation consigne AVANT run : d012eccf09f403fb
+[    0.0s] OK   E_false-3 : audit datum recopie (numerique + texte) CLEAN sur la presentation entiere
+[    0.0s] OK   gel re-verifie apres NON-soumission : git diff vide ET sha256 8435101c66f8de9d == freeze
+[    0.0s] OK   E_false-5 : dossier batterie retabli a l'etat gele — 3 fichiers sha256 == snapshot (amendement V494)
+[    0.0s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V509_batterie_bande_soumission/results/v509_batterie_bande_soumission.json

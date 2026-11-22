@@ -1,0 +1,151 @@
+{
+ "status": "BANDE-NON-SOUMISE",
+ "verdict": "BANDE-NON-SOUMISE",
+ "data": {
+  "gel": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "freeze_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "band_reproduction_exacte": {
+   "dev_max": 0.0,
+   "n_termes": 4,
+   "note": "(4) consigne aussi sur la branche NON-SOUMISE"
+  },
+  "presentation": {
+   "path": "archive/experiments/root_rebuild/V509_batterie_bande_soumission/soumissions/01_bande_exacte/presentation.json",
+   "sha256": "d012eccf09f403fb624345eccbc01f5cb02e70a04439b54c2b772c83863c8502",
+   "clock": "0.19999798835751165",
+   "bloc": "diamond|S1|sgn+1|A(Eij+Eji)|w=1"
+  },
+  "datum_audit_pre_vol": {
+   "hit": false,
+   "audit": {
+    "0.2": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.1999980": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "2.076564111173832": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9638787569864106": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9737449189568225": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9898678167368703": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    }
+   }
+  },
+  "branche": "NON-SOUMISE",
+  "raisons_non_soumise": {
+   "statut_V508": "BANDE-EXACTE-SANS-CANDIDAT",
+   "compte_par_porte": {
+    "gap<1e-8": 2340,
+    "rho>0.5": 24,
+    "aniso<0.1": 0,
+    "|v2-1|<=5e-4": 0,
+    "les_quatre": 0
+   },
+   "proche_par_porte": {
+    "G3": {
+     "bloc": "diamond|S1|sgn+1|A(Eij+Eji)|w=1",
+     "valeur": 0.5707962880373572
+    },
+    "G4_rho": {
+     "bloc": "fcc|S2|sgn+1|A(Eij+Eji)|w=1",
+     "valeur": 0.521663317762288
+    },
+    "G4_aniso": {
+     "bloc": "fcc|S2|sgn+1|A(Eij+Eji)|w=1",
+     "valeur": 0.9680510075364378
+    }
+   },
+   "min_abs_v2_minus_1": {
+    "valeur": 0.5707962880373572,
+    "bloc": "diamond|S1|sgn+1|A(Eij+Eji)|w=1"
+   },
+   "min_aniso": {
+    "valeur": 0.9680510075364378,
+    "bloc": "fcc|S2|sgn+1|A(Eij+Eji)|w=1"
+   },
+   "max_rho_comm": {
+    "valeur": 0.521663317762288,
+    "bloc": "fcc|S2|sgn+1|A(Eij+Eji)|w=1"
+   },
+   "bloc_designe_non_soumis": "diamond|S1|sgn+1|A(Eij+Eji)|w=1",
+   "seuils": {
+    "gap": 1e-08,
+    "rho": 0.5,
+    "aniso": 0.1,
+    "v2": 0.0005
+   }
+  },
+  "gel_apres": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "dossier_batterie_retabli": {
+   "sha256_retablis": {
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/presentation.json": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/results/v440_author_presentation_battery.json": "34d9ed61750b3cf2384989f4457d1b9976c3296a87e65874496159b9f4198c13",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/submission_provenance.md": "836bd916b2b41596320e788cc7df430308a298f22cffd470ffe117618fed35e4"
+   },
+   "ok": true
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-6 : V508 lu \u2014 statut BANDE-EXACTE-SANS-CANDIDAT dans {BANDE-EXACTE-*)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : gel intact \u2014 git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-4 : le band ecrit reproduit les matrices V508 en Fraction exactes a 0.00e+00 <= 1e-14",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : sha256 de la presentation consigne AVANT run : d012eccf09f403fb",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : audit datum recopie (numerique + texte) CLEAN sur la presentation entiere",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "gel re-verifie apres NON-soumission : git diff vide ET sha256 8435101c66f8de9d == freeze",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : dossier batterie retabli a l'etat gele \u2014 3 fichiers sha256 == snapshot (amendement V494)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "BANDE-NON-SOUMISE",
+  "duree_s": 0.03223133087158203
+ }
+}

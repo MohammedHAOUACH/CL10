@@ -1,0 +1,8 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[   76.5s] OK   E_false-1 : fermeture du groupe et max|S_c@S_c-I| == 0.0 exacts (|G|=2048, viol=0)
+[  133.4s] OK   normalisation {+-h_a} verifiee sur tout le groupe (adjoint exact)
+[  133.5s] OK   E_false-2 : tailles d'orbites historiques (12,12,8,6,2,1) reproduites OU drift consigne OUI ; ensembles recalcules juges tels quels
+[  175.7s] O3 : orbites noeuds [4, 4, 4] liens [4, 4, 4] plans [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] -> COMPTE-TOUJOURS-PAS-FORCE
+[  175.7s] O4 : kappa_s fournis ['n3_k2', 'n4_k2', 'n5_k2', 'n6_k2', 'n7_k2', 'n8_k2', 'n9_k2', 'n10_k2', 'n11_k2', 'n12_k2'] -> KAPPA-S-TOUJOURS-PAS-FORNIS
+[  175.7s] OK   coherence : statuts parmi les litteraux bookes COMPTE-TOUJOURS-PAS-FORCE | KAPPA-S-TOUJOURS-PAS-FORNIS
+[  175.7s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V515_forcing_orbites_algebre_nouvelle/results/v515_forcing_orbites_algebre_nouvelle_smoke.json

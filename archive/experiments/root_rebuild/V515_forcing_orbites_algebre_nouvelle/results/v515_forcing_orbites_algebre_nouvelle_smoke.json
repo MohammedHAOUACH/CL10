@@ -1,0 +1,1657 @@
+{
+ "status": "COMPTE-TOUJOURS-PAS-FORCE",
+ "kappa_s_status": "KAPPA-S-TOUJOURS-PAS-FORNIS",
+ "t0": "2026-11-22T13:07:51",
+ "duration_s": 175.7,
+ "smoke": true,
+ "checks": [
+  {
+   "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false-1 : fermeture du groupe et max|S_c@S_c-I| == 0.0 exacts (|G|=2048, viol=0)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "normalisation {+-h_a} verifiee sur tout le groupe (adjoint exact)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false-2 : tailles d'orbites historiques (12,12,8,6,2,1) reproduites OU drift consigne OUI ; ensembles recalcules juges tels quels",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "coherence : statuts parmi les litteraux bookes",
+   "pass": true,
+   "detail": "COMPTE-TOUJOURS-PAS-FORCE | KAPPA-S-TOUJOURS-PAS-FORNIS"
+  }
+ ],
+ "data": {
+  "groupe": {
+   "ordre": 2048,
+   "dev_S2_max": 0.0
+  },
+  "adjoint": {
+   "elements": 2048,
+   "actions distinctes (pi,s)": 1024,
+   "actions sur indices (pi seuls)": 1
+  },
+  "table_oh": {
+   "shells": [
+    [
+     1.5707963267948966,
+     1.5707963267948966,
+     0.0
+    ],
+    [
+     3.141592653589793,
+     1.5707963267948966,
+     0.0
+    ],
+    [
+     1.5707963267948966,
+     1.5707963267948966,
+     1.5707963267948966
+    ],
+    [
+     3.141592653589793,
+     0.0,
+     0.0
+    ],
+    [
+     3.141592653589793,
+     1.5707963267948966,
+     3.141592653589793
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "tailles_recalculees": [
+    12,
+    12,
+    8,
+    3,
+    6,
+    1
+   ],
+   "attendu_historique": [
+    12,
+    12,
+    8,
+    6,
+    2,
+    1
+   ],
+   "drift_consigne": true,
+   "note": "fold [-pi,pi) de AC.oh_star : les reperes pi se replient (6 -> 3) - drift consigne, l'ensemble n'est JAMAIS corrige"
+  },
+  "orbites": {
+   "noeuds12": {
+    "orbites": [
+     4,
+     4,
+     4
+    ],
+    "elements_preservant_axes": 1024,
+    "tailles_ensemble": 12
+   },
+   "liens24_fcc": {
+    "orbites": [
+     4,
+     4,
+     4
+    ],
+    "elements_preservant_axes": 1024,
+    "tailles_ensemble": 24
+   },
+   "plans45": {
+    "orbites": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "orbite_taille_3_partout": false
+  },
+  "kappa_s": {
+   "v486_sha256": "12473ef1c029cc9fe0e98f06e6d40e7a2f6d921d5a38520f8e3b548e354ea13c",
+   "cibles": [
+    [
+     "n3_k0",
+     1.9692660722775002,
+     false
+    ],
+    [
+     "n3_k1",
+     -2.6912462026573762,
+     false
+    ],
+    [
+     "n3_k2",
+     0.0,
+     true
+    ],
+    [
+     "n3_k3",
+     6.635592144913262,
+     false
+    ],
+    [
+     "n3_k4",
+     4.661969763407571,
+     false
+    ],
+    [
+     "n3_k5",
+     -2.692698305733412,
+     false
+    ],
+    [
+     "n3_norme",
+     9.172594199080303,
+     false
+    ],
+    [
+     "n4_k0",
+     4.8498627102351595,
+     false
+    ],
+    [
+     "n4_k1",
+     -0.7747196552741706,
+     false
+    ],
+    [
+     "n4_k2",
+     0.0,
+     true
+    ],
+    [
+     "n4_k3",
+     6.847077060761732,
+     false
+    ],
+    [
+     "n4_k4",
+     4.717740163580217,
+     false
+    ],
+    [
+     "n4_k5",
+     0.1321222824103762,
+     false
+    ],
+    [
+     "n4_norme",
+     9.658071840537033,
+     false
+    ],
+    [
+     "n5_k0",
+     1.0266194593243885,
+     false
+    ],
+    [
+     "n5_k1",
+     -2.4006012594662285,
+     false
+    ],
+    [
+     "n5_k2",
+     0.0,
+     true
+    ],
+    [
+     "n5_k3",
+     2.3476338544781368,
+     false
+    ],
+    [
+     "n5_k4",
+     2.900671948954513,
+     false
+    ],
+    [
+     "n5_k5",
+     -1.8740487415326332,
+     false
+    ],
+    [
+     "n5_norme",
+     4.924852797495356,
+     false
+    ],
+    [
+     "n6_k0",
+     0.764191133471307,
+     false
+    ],
+    [
+     "n6_k1",
+     -2.341323345105473,
+     false
+    ],
+    [
+     "n6_k2",
+     0.0,
+     true
+    ],
+    [
+     "n6_k3",
+     1.2533387223483634,
+     false
+    ],
+    [
+     "n6_k4",
+     2.4514252869980253,
+     false
+    ],
+    [
+     "n6_k5",
+     -1.6872307790651517,
+     false
+    ],
+    [
+     "n6_norme",
+     4.061142042247233,
+     false
+    ],
+    [
+     "n7_k0",
+     0.5759613767360556,
+     false
+    ],
+    [
+     "n7_k1",
+     -2.299372453548321,
+     false
+    ],
+    [
+     "n7_k2",
+     0.0,
+     true
+    ],
+    [
+     "n7_k3",
+     0.4710485484891853,
+     false
+    ],
+    [
+     "n7_k4",
+     2.1302744971165697,
+     false
+    ],
+    [
+     "n7_k5",
+     -1.5543100117605073,
+     false
+    ],
+    [
+     "n7_norme",
+     3.576965329491815,
+     false
+    ],
+    [
+     "n8_k0",
+     0.02615563504412125,
+     false
+    ],
+    [
+     "n8_k1",
+     -2.47222576993229,
+     false
+    ],
+    [
+     "n8_k2",
+     0.0,
+     true
+    ],
+    [
+     "n8_k3",
+     -0.45619692022125813,
+     false
+    ],
+    [
+     "n8_k4",
+     1.7532005054780813,
+     false
+    ],
+    [
+     "n8_k5",
+     -1.7270414163511218,
+     false
+    ],
+    [
+     "n8_norme",
+     3.518108024348018,
+     false
+    ],
+    [
+     "n9_k0",
+     1.969388733176862,
+     false
+    ],
+    [
+     "n9_k1",
+     -1.4212386623166386,
+     false
+    ],
+    [
+     "n9_k2",
+     0.0,
+     true
+    ],
+    [
+     "n9_k3",
+     0.7983285602917809,
+     false
+    ],
+    [
+     "n9_k4",
+     2.2502059246237973,
+     false
+    ],
+    [
+     "n9_k5",
+     -0.28081662981367606,
+     false
+    ],
+    [
+     "n9_norme",
+     3.417312466046535,
+     false
+    ],
+    [
+     "n10_k0",
+     0.02626776775047668,
+     false
+    ],
+    [
+     "n10_k1",
+     -2.329300755020991,
+     false
+    ],
+    [
+     "n10_k2",
+     0.0,
+     true
+    ],
+    [
+     "n10_k3",
+     -1.1128071290321675,
+     false
+    ],
+    [
+     "n10_k4",
+     1.4819098513417026,
+     false
+    ],
+    [
+     "n10_k5",
+     -1.4556391723128912,
+     false
+    ],
+    [
+     "n10_norme",
+     3.31355004743615,
+     false
+    ],
+    [
+     "n11_k0",
+     -0.19927938563830794,
+     false
+    ],
+    [
+     "n11_k1",
+     -2.390121861458641,
+     false
+    ],
+    [
+     "n11_k2",
+     0.0,
+     true
+    ],
+    [
+     "n11_k3",
+     -1.5395644101010095,
+     false
+    ],
+    [
+     "n11_k4",
+     1.3080628617584176,
+     false
+    ],
+    [
+     "n11_k5",
+     -1.5073392327182653,
+     false
+    ],
+    [
+     "n11_norme",
+     3.479332316956212,
+     false
+    ],
+    [
+     "n12_k0",
+     0.09198698192011485,
+     false
+    ],
+    [
+     "n12_k1",
+     -2.201195218699884,
+     false
+    ],
+    [
+     "n12_k2",
+     0.0,
+     true
+    ],
+    [
+     "n12_k3",
+     -1.4958435548106281,
+     false
+    ],
+    [
+     "n12_k4",
+     1.3229308626944436,
+     false
+    ],
+    [
+     "n12_k5",
+     -1.23094141889149,
+     false
+    ],
+    [
+     "n12_norme",
+     3.2181722732555134,
+     false
+    ]
+   ],
+   "bande_contact_consignee_V486": 1e-12,
+   "recherche": {
+    "n3_k0": {
+     "distance_min": 0.000516072277500168,
+     "forme_min": [
+      "-",
+      2,
+      [
+       "/",
+       1,
+       32
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n3_k1": {
+     "distance_min": 0.30875379734262376,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       4
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n3_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n3_k3": {
+     "distance_min": 0.23559214491326178,
+     "forme_min": [
+      "/",
+      32,
+      [
+       "+",
+       1,
+       4
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n3_k4": {
+     "distance_min": 0.16196976340757097,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       1,
+       2
+      ],
+      4
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n3_k5": {
+     "distance_min": 0.30730169426658804,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       4
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n3_norme": {
+     "distance_min": 0.1725941990803026,
+     "forme_min": [
+      "+",
+      [
+       "*",
+       2,
+       4
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n4_k0": {
+     "distance_min": 0.15013728976484053,
+     "forme_min": [
+      "*",
+      [
+       "+",
+       1,
+       4
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n4_k1": {
+     "distance_min": 0.024719655274170638,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       4
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n4_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n4_k3": {
+     "distance_min": 0.15292293923826783,
+     "forme_min": [
+      "+",
+      [
+       "+",
+       2,
+       4
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n4_k4": {
+     "distance_min": 0.21774016358021697,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       1,
+       2
+      ],
+      4
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n4_k5": {
+     "distance_min": 0.0012110509229571206,
+     "forme_min": [
+      "/",
+      4,
+      [
+       "-",
+       32,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n4_norme": {
+     "distance_min": 0.3419281594629666,
+     "forme_min": [
+      "*",
+      [
+       "+",
+       1,
+       4
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n5_k0": {
+     "distance_min": 0.0046305406756115275,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       1,
+       32
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n5_k1": {
+     "distance_min": 0.4006012594662285,
+     "forme_min": [
+      "-",
+      1,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n5_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n5_k3": {
+     "distance_min": 0.09763385447813677,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       1,
+       4
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n5_k4": {
+     "distance_min": 0.09932805104548681,
+     "forme_min": [
+      "+",
+      [
+       "+",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n5_k5": {
+     "distance_min": 0.0009512584673667668,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       4,
+       32
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n5_norme": {
+     "distance_min": 0.07514720250464357,
+     "forme_min": [
+      "*",
+      [
+       "+",
+       1,
+       4
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n6_k0": {
+     "distance_min": 0.01419113347130696,
+     "forme_min": [
+      "-",
+      1,
+      [
+       "/",
+       1,
+       4
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n6_k1": {
+     "distance_min": 0.34132334510547313,
+     "forme_min": [
+      "-",
+      1,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n6_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n6_k3": {
+     "distance_min": 0.00333872234836341,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       1,
+       4
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n6_k4": {
+     "distance_min": 0.04857471300197469,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       1,
+       2
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n6_k5": {
+     "distance_min": 0.06276922093484827,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       4
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n6_norme": {
+     "distance_min": 0.0013579577527673692,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       2,
+       32
+      ],
+      4
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n7_k0": {
+     "distance_min": 0.07596137673605563,
+     "forme_min": [
+      "/",
+      1,
+      [
+       "+",
+       1,
+       1
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n7_k1": {
+     "distance_min": 0.2993724535483211,
+     "forme_min": [
+      "-",
+      1,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n7_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n7_k3": {
+     "distance_min": 0.028951451510814685,
+     "forme_min": [
+      "/",
+      1,
+      [
+       "+",
+       1,
+       1
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n7_k4": {
+     "distance_min": 0.0052744971165696874,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       4,
+       32
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n7_k5": {
+     "distance_min": 0.054310011760507315,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       2
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n7_norme": {
+     "distance_min": 0.07696532949181512,
+     "forme_min": [
+      "-",
+      4,
+      [
+       "/",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n8_k0": {
+     "distance_min": 0.0016221427336565294,
+     "forme_min": [
+      "/",
+      1,
+      [
+       "+",
+       4,
+       32
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n8_k1": {
+     "distance_min": 0.4722257699322898,
+     "forme_min": [
+      "-",
+      1,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n8_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n8_k3": {
+     "distance_min": 0.04380307977874187,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       2
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n8_k4": {
+     "distance_min": 0.0032005054780812614,
+     "forme_min": [
+      "-",
+      2,
+      [
+       "/",
+       1,
+       4
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n8_k5": {
+     "distance_min": 0.02295858364887815,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       4
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n8_norme": {
+     "distance_min": 0.01810802434801806,
+     "forme_min": [
+      "-",
+      4,
+      [
+       "/",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n9_k0": {
+     "distance_min": 0.0006387331768620275,
+     "forme_min": [
+      "-",
+      2,
+      [
+       "/",
+       1,
+       32
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n9_k1": {
+     "distance_min": 0.07876133768336135,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       2
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n9_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n9_k3": {
+     "distance_min": 0.0016714397082191023,
+     "forme_min": [
+      "/",
+      4,
+      [
+       "+",
+       1,
+       4
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n9_k4": {
+     "distance_min": 0.00020592462379731558,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       1,
+       4
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n9_k5": {
+     "distance_min": 0.030816629813676055,
+     "forme_min": [
+      "/",
+      [
+       "-",
+       1,
+       2
+      ],
+      4
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n9_norme": {
+     "distance_min": 0.08268753395346495,
+     "forme_min": [
+      "-",
+      4,
+      [
+       "/",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n10_k0": {
+     "distance_min": 0.001510010027301096,
+     "forme_min": [
+      "/",
+      1,
+      [
+       "+",
+       4,
+       32
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n10_k1": {
+     "distance_min": 0.329300755020991,
+     "forme_min": [
+      "-",
+      1,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n10_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n10_k3": {
+     "distance_min": 0.03005001382497536,
+     "forme_min": [
+      "/",
+      32,
+      [
+       "-",
+       4,
+       32
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n10_k4": {
+     "distance_min": 0.01809014865829739,
+     "forme_min": [
+      "+",
+      [
+       "/",
+       1,
+       2
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n10_k5": {
+     "distance_min": 0.044360827687108806,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       2
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n10_norme": {
+     "distance_min": 0.1864499525638501,
+     "forme_min": [
+      "-",
+      4,
+      [
+       "/",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n11_k0": {
+     "distance_min": 0.05072061436169206,
+     "forme_min": [
+      "/",
+      [
+       "-",
+       1,
+       2
+      ],
+      4
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n11_k1": {
+     "distance_min": 0.39012186145864103,
+     "forme_min": [
+      "-",
+      1,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n11_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n11_k3": {
+     "distance_min": 0.03956441010100953,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       2
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n11_k4": {
+     "distance_min": 0.02527047157491576,
+     "forme_min": [
+      "/",
+      4,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n11_k5": {
+     "distance_min": 0.007339232718265309,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       2
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n11_norme": {
+     "distance_min": 0.020667683043788188,
+     "forme_min": [
+      "-",
+      4,
+      [
+       "/",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n12_k0": {
+     "distance_min": 0.0017630180798851453,
+     "forme_min": [
+      "/",
+      [
+       "+",
+       1,
+       2
+      ],
+      32
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n12_k1": {
+     "distance_min": 0.20119521869988422,
+     "forme_min": [
+      "-",
+      1,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n12_k2": {
+     "distance_min": 0.0,
+     "forme_min": [
+      "*",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": true,
+     "forme_fournie": [
+      "/",
+      [
+       "-",
+       1,
+       1
+      ],
+      1
+     ],
+     "zero_exact_deja_book_V486": true
+    },
+    "n12_k3": {
+     "distance_min": 0.00415644518937186,
+     "forme_min": [
+      "-",
+      [
+       "/",
+       1,
+       2
+      ],
+      2
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n12_k4": {
+     "distance_min": 0.010402470638889735,
+     "forme_min": [
+      "/",
+      4,
+      [
+       "+",
+       1,
+       2
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n12_k5": {
+     "distance_min": 0.08808427603434714,
+     "forme_min": [
+      "/",
+      32,
+      [
+       "-",
+       4,
+       32
+      ]
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    },
+    "n12_norme": {
+     "distance_min": 0.21817227325551336,
+     "forme_min": [
+      "+",
+      [
+       "+",
+       1,
+       1
+      ],
+      1
+     ],
+     "fourni_1e-12": false,
+     "forme_fournie": null,
+     "zero_exact_deja_book_V486": false
+    }
+   },
+   "note": "les SIX kappa_s = kstar(n=3) = cibles n3_k0..n3_k5 (bande de contact 1e-12 consignee V486 ; les 30 cibles n=3..12 sont consignees en extension) ; FORNIS exige les SIX ; n3_k2 = 0 est deja book\u00e9 zero_exact/trivial par V486 (contact_trivial_zero)",
+   "statut_attendu_reserve": "KAPPA-S-TOUJOURS-PAS-FORNIS"
+  }
+ }
+}

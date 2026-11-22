@@ -1,0 +1,7 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.0s] OK   E_false-2 : sha256 des 7 jsons amont consignes + statuts conformes aux litteraux bookes
+[    0.1s] OK   E_false-1 : accord des DEUX chaines : gap/rho <= 1e-13 (max 0.00e+00) ; v2/aniso au relatif 1e-07 (max 1.96e-13) — ecart absolu global consigne 3.07e-13
+[    0.1s] OK   coherence croisee L1..L7 : 7 vertes
+[    0.1s] OK   table porte_closes : 8 boites (6 heritees V507 + 2 nouvelles)
+[    0.1s] OK   E_false-3 : etat papier/ledger/README hashe AVANT le pli ; les 10 ancres du pli sont consignees dans ce json
+[    0.1s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V510_bande_tribunal_consolidation/results/v510_bande_tribunal_consolidation_smoke.json

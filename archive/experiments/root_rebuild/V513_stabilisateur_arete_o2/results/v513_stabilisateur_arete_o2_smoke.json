@@ -1,0 +1,508 @@
+{
+ "status": "STABILISATEUR-ABSENT-CERTIFIE",
+ "t0": "2026-11-22T12:48:12",
+ "duration_s": 120.1,
+ "smoke": true,
+ "checks": [
+  {
+   "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false-1 : ancres reproduites (fenetre r>1.2780 avec r_atm dedans ; r_atm=1.9191154 ; r*=2 ; 6 modes a r=2 ; residu -2.696152%) a 1e-12/a la consignation V413",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false-2 : inventaire du groupe monomial re-ferme localement (|G|=2048, classes=[1, 2]) ; tout candidat trace au dictionnaire nomme",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false-3 : chance bookee <= 1e-1 de garde (consignee 2.834e-13) et statut parmi les litteraux bookes",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "data": {
+  "ancres": {
+   "r_min_tight": 1.278001299732745,
+   "r_atm": 1.9191154379808828,
+   "r_star": 1.9999999999999991,
+   "modes_r2": 6,
+   "residu_atm_cfg": -0.02696152067303906,
+   "sum_bord_eV": 0.05734922781428074,
+   "plafond_tight": 0.0642,
+   "plafond_conservatif": 0.077,
+   "marge_tight": 0.10670984712958344,
+   "marge_conservative": 0.25520483358076956,
+   "v413_sha256": "b163d3ac0a368d1c19ff44a3a86202b51f411cd9db64bf288d7c997b54fd6387"
+  },
+  "groupe": {
+   "ordre": 2048,
+   "dev_sq": 0.0,
+   "viol": 0,
+   "cap_hit": false,
+   "cls_sizes": [
+    1,
+    2
+   ]
+  },
+  "boite": {
+   "N_candidats": 32,
+   "candidats": [
+    [
+     1.0,
+     "classe conjugaison groupe monomial"
+    ],
+    [
+     2.0,
+     "classe conjugaison groupe monomial"
+    ],
+    [
+     107.0,
+     "entier certifie du ladder"
+    ],
+    [
+     53.0,
+     "entier certifie du ladder"
+    ],
+    [
+     45.0,
+     "entier certifie du ladder"
+    ],
+    [
+     24.0,
+     "entier certifie du ladder"
+    ],
+    [
+     179.0,
+     "entier certifie du ladder"
+    ],
+    [
+     32.0,
+     "entier certifie du ladder"
+    ],
+    [
+     12.0,
+     "entier certifie du ladder"
+    ],
+    [
+     8.0,
+     "entier certifie du ladder"
+    ],
+    [
+     6.0,
+     "entier certifie du ladder"
+    ],
+    [
+     2.0,
+     "entier certifie du ladder"
+    ],
+    [
+     1.0,
+     "entier certifie du ladder"
+    ],
+    [
+     1.0,
+     "k = 1"
+    ],
+    [
+     0.019894367886486918,
+     "LOOP^1 (V209)"
+    ],
+    [
+     50.26548245743669,
+     "1/LOOP^1"
+    ],
+    [
+     50.26548245743669,
+     "(16 pi)^1"
+    ],
+    [
+     0.00039578587360288194,
+     "LOOP^2 (V209)"
+    ],
+    [
+     2526.6187266788756,
+     "1/LOOP^2"
+    ],
+    [
+     2526.6187266788756,
+     "(16 pi)^2"
+    ],
+    [
+     7.873909773730346e-06,
+     "LOOP^3 (V209)"
+    ],
+    [
+     127001.70928250805,
+     "1/LOOP^3"
+    ],
+    [
+     127001.70928250806,
+     "(16 pi)^3"
+    ],
+    [
+     1.5664645774359646e-07,
+     "LOOP^4 (V209)"
+    ],
+    [
+     6383802.190004382,
+     "1/LOOP^4"
+    ],
+    [
+     6383802.190004384,
+     "(16 pi)^4"
+    ],
+    [
+     3.1163822584661355e-09,
+     "LOOP^5 (V209)"
+    ],
+    [
+     320884896.9934112,
+     "1/LOOP^5"
+    ],
+    [
+     320884896.9934113,
+     "(16 pi)^5"
+    ],
+    [
+     6.199845512484625e-11,
+     "LOOP^6 (V209)"
+    ],
+    [
+     16129434160.67869,
+     "1/LOOP^6"
+    ],
+    [
+     16129434160.678696,
+     "(16 pi)^6"
+    ]
+   ]
+  },
+  "jugement": {
+   "Q(2)": 14.0,
+   "courbure_base": -34524.859436996565,
+   "chance_bookee": 2.8342150914215424e-13,
+   "N_candidats": 32,
+   "table_par_candidat": [
+    {
+     "c": 6.199845512484625e-11,
+     "prov": "LOOP^6 (V209)",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699649,
+     "terme_bord": 8.679783717478475e-10,
+     "distance_atterrissage": 0.026961521541017434,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 3.1163822584661355e-09,
+     "prov": "LOOP^5 (V209)",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.859436996565,
+     "terme_bord": 4.3629351618525894e-08,
+     "distance_atterrissage": 0.02696156430239068,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 1.5664645774359646e-07,
+     "prov": "LOOP^4 (V209)",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699649,
+     "terme_bord": 2.1930504084103505e-06,
+     "distance_atterrissage": 0.026963713723447472,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 7.873909773730346e-06,
+     "prov": "LOOP^3 (V209)",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.859436996565,
+     "terme_bord": 0.00011023473683222483,
+     "distance_atterrissage": 0.027071755409871286,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 0.00039578587360288194,
+     "prov": "LOOP^2 (V209)",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699649,
+     "terme_bord": 0.005541002230440347,
+     "distance_atterrissage": 0.03250252290347941,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 0.019894367886486918,
+     "prov": "LOOP^1 (V209)",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699649,
+     "terme_bord": 0.2785211504108169,
+     "distance_atterrissage": 0.30548267108385596,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 1.0,
+     "prov": "classe conjugaison groupe monomial",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699649,
+     "terme_bord": 14.0,
+     "distance_atterrissage": 14.026961520673039,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 1.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699649,
+     "terme_bord": 14.0,
+     "distance_atterrissage": 14.026961520673039,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 1.0,
+     "prov": "k = 1",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699649,
+     "terme_bord": 14.0,
+     "distance_atterrissage": 14.026961520673039,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 2.0,
+     "prov": "classe conjugaison groupe monomial",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699653,
+     "terme_bord": 28.0,
+     "distance_atterrissage": 28.02696152067304,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 2.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699653,
+     "terme_bord": 28.0,
+     "distance_atterrissage": 28.02696152067304,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 6.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.859436996565,
+     "terme_bord": 84.0,
+     "distance_atterrissage": 84.02696152067304,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 8.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699642,
+     "terme_bord": 112.0,
+     "distance_atterrissage": 112.02696152067304,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 12.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699642,
+     "terme_bord": 168.0,
+     "distance_atterrissage": 168.02696152067304,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 24.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699685,
+     "terme_bord": 336.0,
+     "distance_atterrissage": 336.026961520673,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 32.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699628,
+     "terme_bord": 448.0,
+     "distance_atterrissage": 448.026961520673,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 45.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699685,
+     "terme_bord": 630.0,
+     "distance_atterrissage": 630.026961520673,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 50.26548245743669,
+     "prov": "1/LOOP^1",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699685,
+     "terme_bord": 703.7167544041137,
+     "distance_atterrissage": 703.7437159247867,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 50.26548245743669,
+     "prov": "(16 pi)^1",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699685,
+     "terme_bord": 703.7167544041137,
+     "distance_atterrissage": 703.7437159247867,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 53.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699571,
+     "terme_bord": 742.0,
+     "distance_atterrissage": 742.026961520673,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 107.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943699457,
+     "terme_bord": 1498.0,
+     "distance_atterrissage": 1498.026961520673,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 179.0,
+     "prov": "entier certifie du ladder",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.8594369923,
+     "terme_bord": 2506.0,
+     "distance_atterrissage": 2506.026961520673,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 2526.6187266788756,
+     "prov": "1/LOOP^2",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943700594,
+     "terme_bord": 35372.66217350426,
+     "distance_atterrissage": 35372.68913502493,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "c": 2526.6187266788756,
+     "prov": "(16 pi)^2",
+     "courbure_base": -34524.859436996565,
+     "courbure_stab": -34524.85943700594,
+     "terme_bord": 35372.66217350426,
+     "distance_atterrissage": 35372.68913502493,
+     "criteres": [
+      false,
+      false,
+      true
+     ]
+    }
+   ],
+   "trouves": 0
+  },
+  "statut_attendu_reserve": "STABILISATEUR-ABSENT-CERTIFIE"
+ }
+}

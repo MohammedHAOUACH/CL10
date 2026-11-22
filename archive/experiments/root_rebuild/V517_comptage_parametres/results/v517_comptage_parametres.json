@@ -1,0 +1,172 @@
+{
+ "checks": [
+  {
+   "detail": "",
+   "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "E_false-1 : gardes epinglees rejouees 10/10 a 1e-9 et max 2.6868e-04 == ancre E-f5 V489 2.687e-04 ; six classes kappa de la ligne n=3 consignees",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "E_false-2 : 5^6 = 15625 quanta, 10 lignes x 7 boites de projection, 300 cellules R recalculees",
+   "pass": true
+  },
+  {
+   "detail": "min residu par cout : {\"2/0.001\": 0.6211848528219406, \"2/0.01\": 0.6211848528219406, \"2/0.1\": 0.6211848528219406, \"4/0.001\": 0.02360670244437557, \"4/0.01\": 0.02360670244437557, \"4/0.1\": 0.02360670244437557, \"6/0.001\": 0.002875586470025837, \"6/0.01\": 0.002875586470025837, \"6/0.1\": 0.002875586470025837}",
+   "name": "recherche epuisee : 37950546 motifs (<= 3 classes actives, n = 3,4,5,6,7,8,9,10,11,12) -> COUT-MINIMAL-CONFIRME ; contact 1e-3 : 0",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "hasard consigne p = 3.036e-01 ; traitement mobilier de densite (V473) si >= 1e-1",
+   "pass": true
+  }
+ ],
+ "data": {
+  "amont_sha256": {
+   "V487": "6823a055959697412a8318917a3ee0e4d5579cb72a19a924e5bf0e5558935e7c",
+   "V489": "a2a9e6f10958ef78ca3184cb168094328ce1351405b672f9616465e341b4aa7b"
+  },
+  "ancre_ef5_V489": 0.0002687,
+  "comptes": {
+   "boites_par_ligne": 7,
+   "cellules_R": 300,
+   "lignes_projection": 10,
+   "quanta": 15625
+  },
+  "contacts_bande_1e-3": [],
+  "gardes_rejouees": {
+   "10": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 0.0002406793653619843
+   },
+   "11": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 5.2922721664572236e-05
+   },
+   "12": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 0.0001602793813617609
+   },
+   "3": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 9.623170704742279e-06
+   },
+   "4": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 0.00010313438138354059
+   },
+   "5": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 0.00010626455551943081
+   },
+   "6": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 1.3819896025779599e-05
+   },
+   "7": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 0.00012863363356530044
+   },
+   "8": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 0.000268679514661585
+   },
+   "9": {
+    "dev_vs_garde_V487": 0.0,
+    "max_abs_residu": 0.0001846484984895369
+   }
+  },
+  "hasard_consigne": {
+   "formule": "N x (2e-3)^3",
+   "n_comb": 37950546,
+   "p": 0.303604368,
+   "traitement": "mobilier de densite (V473) si >= 1e-1"
+  },
+  "min_residu_par_cout": {
+   "2/0.001": 0.6211848528219406,
+   "2/0.01": 0.6211848528219406,
+   "2/0.1": 0.6211848528219406,
+   "4/0.001": 0.02360670244437557,
+   "4/0.01": 0.02360670244437557,
+   "4/0.1": 0.02360670244437557,
+   "6/0.001": 0.002875586470025837,
+   "6/0.01": 0.002875586470025837,
+   "6/0.1": 0.002875586470025837
+  },
+  "n_motifs_evalues": 37950546,
+  "pins": {
+   "sin2theta12": {
+    "cl": "1sigma",
+    "err_hi": 0.012,
+    "err_lo": 0.011,
+    "flip": false,
+    "ordering": "NO (normal)",
+    "paper_used": 0.307,
+    "source": "PDG 2026 mini-review 'Neutrino Masses, Mixing, and Oscillations', Table 14.7 (Ref [193] global analysis, without SK-ATM/IC24)",
+    "url": "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-neutrino-mixing.pdf",
+    "value": 0.307
+   },
+   "sin2theta13": {
+    "err_hi": 0.00054,
+    "err_lo": 0.00058,
+    "flip": false,
+    "note": "1.1% move since the paper's value; the theta13 row is OUVERT (O(2) unfixed by the theory) so status unchanged",
+    "paper_used": 0.0222,
+    "source": "PDG 2026 Table 14.7 NO (without SK-ATM/IC24)",
+    "url": "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-neutrino-mixing.pdf",
+    "value": 0.02195
+   },
+   "sin2theta23": {
+    "cl": "3sigma range 0.435-0.585",
+    "err_hi": 0.115,
+    "err_lo": 0.035,
+    "flip": false,
+    "paper_used": 0.47,
+    "source": "PDG 2026 Table 14.7 (with SK-ATM+IC24; octant unresolved: NO bfp 0.561 w/o atm)",
+    "url": "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-neutrino-mixing.pdf",
+    "value": 0.47
+   }
+  },
+  "pins_sha256": "3f8d0086a20ee2081cf35486ee1b508cee3edea6ec2e1646ea56f38990fc2fdf",
+  "residus_par_classe_n3": [
+   {
+    "kappa_0": -4.5312,
+    "residu_amont": 6.335137084933578,
+    "residu_apres_classe": 7.777462841209569
+   },
+   {
+    "kappa_1": -5.7516,
+    "residu_amont": 6.335137084933578,
+    "residu_apres_classe": 7.310664610142446
+   },
+   {
+    "kappa_2": 9.1859,
+    "residu_amont": 6.335137084933578,
+    "residu_apres_classe": 6.335137084933578
+   },
+   {
+    "kappa_3": 7.6557,
+    "residu_amont": 6.335137084933578,
+    "residu_apres_classe": 1.8307815182039846
+   },
+   {
+    "kappa_4": 9.1222,
+    "residu_amont": 6.335137084933578,
+    "residu_apres_classe": 5.479873468767757
+   },
+   {
+    "kappa_5": 5.848,
+    "residu_amont": 6.335137084933578,
+    "residu_apres_classe": 6.335137084933578
+   }
+  ],
+  "status": "COUT-MINIMAL-CONFIRME",
+  "statut_attendu_reserve": "COUT-MINIMAL-CONFIRME"
+ },
+ "pass": true
+}

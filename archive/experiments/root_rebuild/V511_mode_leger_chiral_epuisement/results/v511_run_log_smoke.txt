@@ -1,0 +1,7 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.0s] OK   E_false-3 : compte DIRS == 179
+[    0.0s] OK   E_false-1 : auto-test 2x2 [[0,f],[f*,0]], f = cos(2 pi k_x) : zero a k = 1/4, pente mesuree 6.283185 vs 2 pi = 6.283185 (+- 1e-3)
+[    0.0s] OK   E_false-2 : bloc quadratique connu -> exposants (2,2,2) a 0.25 pres ([2.0, 2.0, 2.0]) ; bloc de test -> permutation (1,1,2) reproduite ([1.0, 1.0, 2.0])
+[    0.0s] OK   verdict : MODE-LEGER-ABSENT-CERTIFIE (4 blocs sans-gap juges, les-quatre 0, O9 non-abelien+lineaire 0)
+[    0.0s] chance bookee : N x 2e-3 (fenetre pente) x 0.1 (fenetre aniso) ~ 195 x 2e-4 = 3,9e-2 <= 1e-1
+[    0.0s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V511_mode_leger_chiral_epuisement/results/v511_mode_leger_chiral_epuisement_smoke.json

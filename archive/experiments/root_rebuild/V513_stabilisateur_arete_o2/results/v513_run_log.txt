@@ -1,0 +1,6 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.0s] OK   E_false-1 : ancres reproduites (fenetre r>1.2780 avec r_atm dedans ; r_atm=1.9191154 ; r*=2 ; 6 modes a r=2 ; residu -2.696152%) a 1e-12/a la consignation V413
+[  118.3s] OK   E_false-2 : inventaire du groupe monomial re-ferme localement (|G|=2048, classes=[1, 2]) ; tout candidat trace au dictionnaire nomme
+[  118.3s] jugement : 32 candidats, courbure base -3.452e+04, chance 2.834e-13
+[  118.3s] OK   E_false-3 : chance bookee <= 1e-1 de garde (consignee 2.834e-13) et statut parmi les litteraux bookes
+[  118.3s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V513_stabilisateur_arete_o2/results/v513_stabilisateur_arete_o2.json

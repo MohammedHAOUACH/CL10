@@ -12609,3 +12609,423 @@ DATUM-NOMME-MECANISME (si hit amont — alors branche C bookee, voir
 branche) / DATUM-CLOTURE-INCOHERENTE (garde rouge). E_false 3 : dps80
 <= 1e-13 sur 3 racines ; sha256 jsons amont egaux aux reconstitutions ;
 greps papier == 1 chacun ; T0. Officiel <= 10 min.
+
+## V508 - bande-exacte-construction (2026-11-22, ordre auteur « ferme et solutionne ces portes ouvertes »)
+
+Question : la porte physique G3/G4 de la batterie gelee V440 peut-elle
+etre ouverte par CONSTRUCTION — existe-t-il un bloc de bande (chemins +
+matrices + poids TOUS nommes dans le corpus) dont la mesure dans la
+semantique gelee passe les quatre portes, ou la porte est-elle fermee
+comme classe de mesure (certificat d'atteignabilite : distance mesuree
+a chaque porte, bloc le plus proche nomme) ?
+
+REGLES FERMEES (boite exhaustive) :
+- Moteur : band_matrix_terms, T_of_k, wrap, band_eval recopies
+  VERBATIM de V440 l.1052-1172 (batterie non touchee) ; DIRS =
+  AC.sphere_dirs(6) (compte 179 consigne au run) ; portes : gap < 1e-8,
+  rho_comm > 0.5, aniso < 0.1, |v2-1| <= 5e-4 (sémantique recopiee).
+  Recherche grille bookee : range(33)^3 pas 1/32 sur [0;1]^3 (35 937
+  nœuds, ordre de balayage i-majeur, premier gap < 1e-8 ; repli best <
+  1e-6 comme la batterie — consigne). Vecteurisation autorisee si
+  egale au moteur recopie a <= 1e-9 sur 500 nœuds tires par forme
+  (consigne, pas une porte).
+- Chemins : AC.lattice_cell("diamond")["bonds"] (4 triples entiers) et
+  AC.lattice_cell("fcc")["bonds"] (24) — format (site_i, site_j,
+  (di,dj,dk)), composantes entieres verifiees au run. Convention :
+  path = (di,dj,dk) ET path = -(di,dj,dk) (les deux variantes bookees,
+  consigne V499 : path = -R pour e^{+2i pi k.path}). Coquille S1 =
+  paths des liens ; coquille S2 = sommes p_a+p_b de deux liens,
+  dedoublees, dedupliees (tri lexicographique, compte de chemins
+  distincts consigne par jeu).
+- Matrices (dictionnaire exhaustif, toutes verifiees au run entrees
+  dans {0, +-1, +-i} exactement — max|re|,max|im| in {0,1}, produits
+  exacts) : famille A (dim = nsub : 2 diamond, 4 fcc), par lien
+  l=(i,j,p) : E_ij, E_ij+E_ji, E_ij-E_ji (3 types) ; famille B (dim
+  32) : I32, W32 = AC.pseudoscalar_sig(0), H32[c] =
+  AC.signature_generators(0)[c] c=0..9, S_c = H32[c]@W32 (10 echanges
+  V201/V502) — 22 matrices. Total 25 types par lien.
+  RECTIFICATION bookee sur l'arithmetique du plan (192 = 2x2x2x12x2
+  comptait les familles, pas les matrices) : la grille bookee est
+  2 jeux x 2 coquilles x 2 sens x 25 matrices x 12 poids = 6 000
+  blocs, CACHES par forme (jeu, coquille, sens, matrice) = 200 formes
+  — pour poids reel > 0 les angles propres de w*T sont ceux de T :
+  gap/node/rho/aniso invariants par w, v2 lineaire en w (math
+  consignée, verifiee numeriquement a <= 1e-12 sur 12 tirages
+  E_false). Pour famille B (M commune a tous les liens) T(k)=c(k)*M
+  scalaire-vectorise ; S2 : matrice du terme = produit M(l_a)@M(l_b),
+  termes nuls jetes et consignes par compte.
+- Poids nommes (12, source pour chacun) : 1 ; 1/2 ; 1/4 (nombre de
+  liens diamond) ; 1/24 (nombre de liens fcc) ; 1/6 (label
+  sphere_dirs(6)) ; LOOP = 1/(16 pi) (float(V209.LOOP), V209) ;
+  8*LOOP = 1/(2 pi) ; 2*LOOP ; 1/179 (compte DIRS V440) ; 1/107 et
+  1/53 (rang/nullite du Jacobien V285, artefact gravity/
+  V285_most_local_lightlike_generator) ; 12/179. INTERDICTION
+  absolue : les six decimales bookees de l'audit datum ("0.2",
+  "0.1999980", "2.076564111173832", "0.9638787569864106",
+  "0.9737449189568225", "0.9898678167368703") comme poids ou constante
+  — le predicat d'audit V440 (l.998-1016 : egalite numerique
+  recursive + occurrence texte brute) est recopie et execute sur
+  chaque bloc et sur le texte de presentation construit (E_false-4).
+- Nœuds declares bookes : [0,0,0], [0.5,0.5,0.5], [0,0.5,0.5] ; si
+  gap >= 1e-8 aux trois declares, recherche grille (semantique ci-
+  dessus). spin2 : v2 mesuree pour CHAQUE branche sans-gap ch =
+  0..ng-1 (table par bloc), convention V509 = index de la branche de
+  plus grande vitesse mesuree au nœud.
+- Certificat d'atteignabilite (toujours rendu, candidat ou non) :
+  min |v2-1| sur la famille (bloc nomme jeu/coquille/sens/matrice/
+  poids), min aniso, max rho_comm, compte de blocs par porte partielle
+  (gap<1e-8 ; rho>0.5 ; aniso<0.1 ; |v2-1|<=5e-4 et les 4 ensemble),
+  bloc le plus proche nomme porte par porte ; rapport du cône causal
+  (bloc REF = A/diamond/S1/sens+/poids 1, nœud Γ) consigne, et
+  reproduction de l'ancre V499 LUE DANS L'ARTEFACT v499 json (v2 =
+  6,283183902051626 vs 2 pi attendu 6,283185307179586, ecart <= 1e-6).
+STATUTS BOOKES : BANDE-EXACTE-CANDIDAT (>= 1 bloc passe les quatre
+portes en semantique recopiee — le bloc est designe par la regle de
+departage V509 : plus faible dimension, puis |v2-1| minimal, puis
+aniso minimale) / BANDE-EXACTE-SANS-CANDIDAT (attendu ; certificat
+avec distances mesurees, blocs nommes) / BANDE-EXACTE-SANS-NOEUD
+(tous gap >= 1e-8 partout, nœud aucun — consigne, pas de nœud
+invente).
+E_false (5) : (1) selftest synthetique SU(2) de la batterie recopie ->
+v2 = 8 pi +- 1e-3, rho = sqrt2 +- 1e-3, gap < 1e-8, aniso < 1e-3
+(precedent V499 E_false-3) ; (2) exactitude monomiale de chaque
+matrice du dictionnaire (entrees in {0,+-1,+-i}, max|S@S-I| == 0.0
+pour les involutions, unitaire exact AC.unitary_err == 0.0 pour B) ;
+(3) a 8 horloges k tirees (graine 5080517), evaluation du bloc en
+float64 recopiee == evaluation mp dps50 terme a terme a <= 1e-13
+(rationnels exacts en Fraction pour les poids rationnels ; LOOP en
+mp dps50) ; (4) predicat d'audit datum recopie : aucune des six
+decimales dans aucun poids/entree/texte construit (numerique + texte) ;
+(5) T0 threads/angle + aucun re-run GPU.
+Chance bookee : par bloc 5e-4 (fenetre G3, formule V440) x 1e-8/pi
+(fenetre gap G4 ; rho et aniso inegalites structurelles consignees
+comme telles par V440) -> x6 000 blocs ≈ 9,5e-6 <= 1e-1.
+Duree : officiel <= 10 min (CPU 32 threads). Perimetre : scope v508
+(dossier + json + logs ; rien d'autre n'est touche).
+
+## V509 - batterie-bande-soumission (meme ordre)
+
+Question : le bloc candidat de V508 franchit-il la batterie GELEE
+V440 (G0..G4) — sinon la porte reste-t-elle fermee par NON-SOUMISE
+mesuree (raisons chiffres) ?
+REGLES FERMEES : harnais = motif V503 (gel verifie AVANT et APRES :
+git diff batterie vide ET sha256(V440 py) == freeze.json
+["battery_sha256"] = 8435101c...87eb2 ; snapshot/restore byte-egal des
+3 fichiers gelés presentation.json / submission_provenance.md /
+results/v440_author_presentation_battery.json ; presentation ecrite
+DANS le dossier V509/soumissions/ puis copiee vers la batterie ;
+subprocess.run([sys.executable, BATT_PY], cwd=BATT_DIR, timeout=1500) ;
+lecture du json batterie). Presentation bookee (litteraux fixes ici) :
+name = "bande-exacte-01 : ..." (interdit : les six decimales en
+texte) ; generators = [{"name":"echange0","dim":32, entrees exactes
+{"r":[n,1]},{"i":[n,1]} du mot S = H32[0]@W32 (S*S = I et S dagger =
+S en arithmetique entiere, verification au run max|S@S-I| == 0.0)}] ;
+clock_product letters = [{"kind":"matrix","gen":"echange0","mult":1},
+{"kind":"matrix","gen":"echange0","mult":1}] (mot constant S.S = I,
+k=1 — V502/V504) ; clock = "0.19999798835751165" (racine NON-NOMMEE
+de la preimage, V493/V505 reproduction match[5] ; lit G2b a
+8,86027e-15 ; ni numeriquement ni textuellement l'une des six
+decimales — audit local AVANT run) ; band = bloc designe par V508
+(regle de departage bookee V508 : plus faible dimension, puis
+|v2-1| min, puis aniso min), entrees EXACTES {"r":[num,den]}/
+{"i":[num,den]} uniquement (aucun flottant — V499 legon : non-
+reconstituable = non-soumettable ; poids irrationnels LOOP/8LOOP/
+2LOOP exclus du bloc soumis), node = le nœud qui a donne gap < 1e-8,
+spin2_channel = index de la branche sans-gap de plus grande vitesse
+mesuree au nœud (convention V499/V508). Horloge de secours bookee si
+la batterie declenche datum_hit malgre l'audit local (ne pas
+modifier l'horloge pour tromper l'audit ; precedent V503 temoin) :
+la deuxieme racine de la preimage la plus proche du cinquieme,
+"0.18666394110730733".
+STATUTS BOOKES : BANDE-SOUMISE-<verdict> ou <verdict> est recopie
+verbatim du rendu batterie (REJETEE-AU-G0 / REJETEE-AU-G1 /
+REJETEE-AU-G2 / REJETEE-AU-G3 / REJETEE-AU-G4 / CANDIDAT-G2-MANQUE /
+HIT-NEW-ALGEBRA-PROPOSE) ou BANDE-NON-SOUMISE (V508 sans candidat ou
+sans nœud : raisons_non_soumise peuple avec les nombres de V508,
+precedent V499 ; la presentation est quand meme ecrite et hashee
+dans le dossier V509, jamais copiee vers la batterie).
+CONTINGENCE BOOKEE : si verdict batterie = HIT-NEW-ALGEBRA-PROPOSE,
+V510 execute la branche H (tribunal dps120 reserve ici) et AUCUNE
+phrase de papier ne mentionne un franchissement avant le verdict du
+tribunal.
+E_false (6) : (1) gel intact avant run (git diff vide + sha == freeze) ;
+(2) sha256 de la presentation consigne AVANT run, egal au fichier
+soumis ; (3) audit datum pre-vol (predicat recopie V440 l.998-1016)
+CLEAN sur la presentation entiere ; (4) re-verif en Fraction exactes
+que le band soumis reproduit les matrices V508 a <= 1e-14 ; (5)
+restauration byte-egale apres run (sha256 des 3 fichiers geles ==
+snapshot) ; (6) T0. Si NON-SOUMISE : (1)(2)(3)(5)(6) seulement.
+Chance bookee : recaptee de la batterie (V440) : G1 1e-12-window
+(formule consignee par la batterie au run), G2 2e-9/2e-4, G3 5e-4,
+G4 1e-8/pi — toutes <= 1e-1 consignees par V440 lui-meme.
+Duree : officiel <= 10 min (batterie seule, une soumission).
+Perimetre : scope v509.
+
+## V510 - bande-tribunal-consolidation (meme ordre)
+
+Question : le verdict de la porte physique est-il etabli
+INDEPENDAMMENT (tribunal re-implante, zero fonction amont) et la
+table de cloture est-elle complete ?
+BRANCHE H (si HIT batterie) : tribunal dps120 — G0 refait en Fraction
+(zero tolerance) ; G1 dans l'anneau cyclotomique si l'horloge est pi-
+rationnelle sinon chaine dps120 porte 1e-40 ; G2 ladder mp dps120
+(motif V493 recopie) ; G3/G4 RE-IMPLEMENTES independamment en mp
+dps120 (motif V507 : aucune fonction de V440/V508 appelee).
+BRANCHE N (attendu, aucun hit) : tribunal dps80/dps120 des TROIS
+blocs les plus proches de V508 (reimplementation independante des
+formules de bande : T, phases, tangentes S_a = i Q dag T dag dT Q
+par differences centrales 1e-5 en mp dps80, rho, aniso sur 179 DIRS,
+v2 axe par axe k0=1e-4, portes gelées jugees) ; + sha256 et statuts
+des jsons amont (V440, V499, V505, V506, V507, V508, V509) relus
+contre les litteraux bookes ; + coherence croisee ligne par ligne
+(motif L1..L7 V507) : les nombres V499 reproduits (v2 = 2 pi au
+cône causal a 1e-6 pres, gates R7 gap/rho/aniso vrais / G3 faux) ; le
+certificat d'atteignabilite de V508 reproduit (min |v2-1|, min aniso,
+max rho, au moins le bloc REF causal) ; extension de la table
+datum_closes de V507 (6 boites) a 8 boites en table porte_closes :
+les 6 heritees + "bande exacte du corpus dans le schema gele (V508-
+V509)" + "mode leger dispersant isotrope chiral (V511)".
+STATUTS BOOKES : branche H : TRIBUNAL-DPS120-CONFIRME (attendu si les
+nombres V509 sont verts) / TRIBUNAL-DPS120-INFIRME ; branche N :
+BANDE-CONSOLIDEE-BOITES-COMPLETEES (attendu) / BANDE-CONSOLIDATION-
+INCOHERENTE (garde rouge). Ancre du pli papier : les dix ancres
+textuelles des clauses V508-V517 sont fixees au pli et consignees
+dans le json V510 (preflight etat papier/ledger/README avant/apres,
+motif V507).
+E_false (3) : (1) accord des deux chaines (independante vs consignee)
+<= 1e-13, avec la rectification maison bookee : les residus consignés
+a 8 chiffres significatifs sont juges au relatif 1e-07 ; (2) sha256 +
+statuts amont conformes aux litteraux bookes ; (3) ancres du pli
+papier (preflight avant/apres) + T0.
+Chance bookee : 0 (tribunal de re-audit, aucune porte neuve ; les
+chances restent celles consignees en amont).
+Duree : officiel <= 10 min. Perimetre : scope v510 + consignation
+des ancres papier (le pli lui-meme est fait dans le pli de la vague).
+
+## V511 - mode-leger-chiral-epuisement (meme ordre)
+
+Question : un bloc de la boite V508 possedant un nœud sans-gap
+reunit-il les QUATRE criteres du mode leger — (a) linéaire : les trois
+exposants axes sont une permutation de (1,1,2) exclue, i.e. les trois
+exposants mesures via differences centrales a k0 = 1e-4 sont ~1 (test
+"permutation de (1,1,2)" : au moins un axe d'ordre 2 = echec, critere
+O10) ; (b) anisotropie sur les 179 DIRS < 0.1 ; (c) charge de
+chiralite AC.chirality_at(bloch_fn, q_star, dq=1e-4) in {+-1, +-2} ;
+(d) isolement : ecart au niveau suivant > 1e-3 (AC.node_modes /
+effective_hamiltonian de cl10/altcell.py, precedent papier 8,7e-3 aux
+coins Abeliens) ? Ajout O9 : sur ces blocs, re-test de l'obstruction
+Abélienne — commutateurs des opérateurs tangents (S_a de la
+sémantique bande) et rho_comm : un bloc est-il a la fois non-Abelien
+(rho_comm > 0.5) et dispersant lineaire ?
+Boite : TOUS les blocs V508 (2400... 6 000 avec caches) possedant un
+nœud sans-gap ; table critere par critere, bloc par bloc ; consigne
+des plus proches partiels (critère manquant, valeur mesuree).
+STATUTS BOOKES : MODE-LEGER-CERTIFIE (un bloc reunit les quatre) /
+MODE-LEGER-ABSENT-CERTIFIE (attendu ; table des plus proches
+partiels nommes).
+E_false (4) : (1) auto-test : bloc synthetique 2x2 [[0,f],[f*,0]]
+avec f = cos(2 pi k) a un zero a k = 1/4 et pente 2 pi (attendu v2 =
+2 pi +- 1e-3 via la chaine de mesure du dossier) ; (2) reproduction
+des trois exposants (1,1,2) sur un bloc quadratique de test connu
+(f = 1-cos(2 pi k) : exposants (2,2,2) consignes) ; (3) compte DIRS
+== 179 ; (4) T0.
+Chance bookee : par bloc lineaire : fenetre de pente 2e-3 (ecart a
+l'exposant 1 sur differences centrales k0=1e-4, portee 1) x fenetre
+aniso 0.1 (porte/gamme unite) -> 2e-4 x N_blocs_sans_gap (consigne)
+<= 1e-1 garde (si depassee : contact consigne comme mobilier de
+densite, precedent V473).
+Duree : officiel <= 10 min. Perimetre : scope v511 (lit le json V508,
+ne le touche pas).
+
+## V512 - lambda-B-inverse (meme ordre)
+
+Question (O7) : la force du portail lambda_B = 4.0623088619285984e-14
+(feuille V195 lue dans l'artefait theory_hunt/V327_algebraicity_
+lambda_B/results/v327_algebraicity_lambda_B.json — E_false-2 : valeur
+lue == consignee V327/V397 a 1e-12 relatif) est-elle FOURNIE par
+l'algèbre nouvelle en SENS INVERSE : existe-t-il une combinaison
+rationnelle de <= 3 entiers nommes de la nouvelle algebre (inventaire
+exact ci-dessous) qui atterrisse sur lambda_B dans sa bande (bande
+5%, consigne V327 dictionary_class.band_rel) ?
+Boite : inventaire exact des entiers fournis par le groupe monomial
+engendre par {I32, W32, H32[c], S_c = H32[c]@W32, c=0..9} (Cl(10,0)) :
+tailles de classes de conjugaison, ordres des elements (produits
+fermes, plafond de taille d'ensemble CONSIGNE 200 000 — garde),
+orbites de conjugaison sur les 32 axes monomiaux, degres des
+representations diagonales (trace exacte, entiers) ; puis recherche
+meet-in-the-middle (motif V461/V489 : table droite triee +
+searchsorted) des combinaisons de <= 3 entiers de l'inventaire,
+hauteur <= 10^4, visant lambda_B dans la bande. Tout atterrissage est
+NOMME (chaque entier traceable a un artefact du corpus consigne) ;
+sinon distance mesuree consignee (boite epuisee).
+STATUTS BOOKES : LAMBDA-B-NOMME (combinaison trouvee + tribunal de
+relecture au run) / LAMBDA-B-SANS-NOM-CERTIFIE (attendu ; distance
+minimale mesuree sur la boite epuisee, consignée).
+E_false (3) : (1) le groupe monomial re-ferme : S_c@S_c == I en
+entiers (max|S@S-I| == 0.0 exactement), fermeture verifiee sur
+generateurs et plafond consigne — sinon exit 1, pas de verdict ; (2)
+cible lue == consignee V327/V397 a 1e-12 relatif ; (3) T0.
+Chance bookee : par combinaison, densite log-uniforme de la bande 5% :
+2 log10(1,05) / log10(etendue des valeurs — consigne) x N_comb
+(consigne) ; si >= 1e-1 : tout contact consigne comme mobilier de
+densite (V473), statut exige le nommage.
+Duree : officiel <= 10 min. Perimetre : scope v512 (inventaire consigne
+aussi pour V515/V516, recalcul local chez chacun — pas de fichier
+partage).
+
+## V513 - stabilisateur-arete-o2 (meme ordre)
+
+Question (O2) : un terme NOMME du corpus stabilise-t-il le bord de
+fuite de l'energie de jonction — changement de signe de la courbure
+effective au bord r = 2 (plateau au lieu de la fuite monotone),
+atterrissage sur le residu atmospherique -2,7 % dans sa bande, somme
+cosmologique Sigma m_nu sous les deux plafonds bookes (0,0642 et
+0,077, world pins V397/ladder) ?
+REGLES FERMEES : chaine lue dans les artefacts neutrino/
+V413_o2_edge_exact_recontact (fenetre r > 1,278 ; r_atm = 1,92 ;
+onset r* = 2 ; 6 modes critiques a r = 2 ; residu atmospherique
+-2,7 %) et machinerie de jonction RECOPIEE de neutrino/
+V303_junction_energy_r/V303_junction_energy_r.py l.64-142
+(junction_group, edge_list, adjacency, levels, e_quad_can, dE,
+first_crossing) ; ancres de reproduction exigees AVANT toute mesure
+(statuées E_false-1) : fenêtre r > 1.278, r_atm = 1.92, r* = 2, 6
+modes a r = 2, residu -2,7 % (a la consignation V413).
+Boite : stabilisateurs candidats = masse/terme nomme du corpus :
+entiers de l'algèbre nouvelle (inventaire V512 recalculé localement)
+U union entiers certifies du ladder {107, 53, 45, 24, 179, 32, 12, 8,
+6, 2, 1} union k = 1 union puissances <= 6 de LOOP et 16 pi ; chaque
+candidat entre dans la courbe un-loop de l'energie de jonction comme
+terme additif consigne (formule recopiée + coefficient candidat) ;
+jugement des trois criteres ci-dessus, table par candidat.
+STATUTS BOOKES : STABILISATEUR-TROUVE / STABILISATEUR-ABSENT-
+CERTIFIE (attendu ; distances mesurees consignees).
+E_false (3) : (1) reproduction exacte des ancres V413/V303 listees ;
+(2) toute valeur testee provient du dictionnaire nomme (aucun
+flottant libre) ; (3) T0.
+Chance bookee : par candidat, fenetre de residu 2x0,001 (bande 1e-3
+autour de -2,7 %) / portee de la courbe (consignee) ; x N_candidats
+(consigne) <= 1e-1 garde.
+Duree : officiel <= 10 min. Perimetre : scope v513.
+
+## V514 - sakharov3-o5-fenetre (meme ordre)
+
+Question (O5) : la seule raison ouverte d'O5 (Sakharov 3, hors
+equilibre) admet-elle UNE fenetre dans la boite epuisee : M_N en
+grille log 10^12 ... 10^15 GeV (2 000 points) x y en grille 0,01 ...
+1 (500 points) = 10^6 points, critere Gamma/H < 1 (hors equilibre)
+ET kappa_f x (force CP mesuree du corpus, valeur lue dans l'artefait
+V397/contact sheet — consignee au run) >= eta_B observe (valeur lue
+dans l'artefait V397) ? Consigner le maximum atteignable du produit
+et, si aucune fenetre, la boite comme mesure close (nombre de points
+testes, distance au critere).
+REGLES FERMEES : formules Gamma/H et kappa_f RECOPIEES des dossiers
+baryogenesis/V106_washout_audit et V125_cp_flux_washout ; ancres de
+reproduction exigees (E_false-1) : Gamma/H = 47 (K = 46,8 consigne
+V106) a y = 0,40 (y = 0,3986) et M_N = 9,6e13 GeV, kappa_f = 5,5e-3,
+incompatibilite y < 0,058 avec m_nu = 0,05 eV, m_nu_max = 1,070e-3 eV
+(lus des artefacts V106).
+STATUTS BOOKES : SAKHAROV3-FENETRE / SAKHAROV3-SANS-FENETRE (attendu).
+E_false (3) : (1) reproduction des deux ancres numeriques ci-dessus ;
+(2) monotonie des deux courbes (Gamma/H croissant en M_N, kappa_f
+decroissant en y) consignee ; (3) T0.
+Chance bookee : N_points x (bande relative 2x0,05 du produit)/(etendue
+du produit sur la boite — consignee) ; si >= 1e-1 la fenetre est
+consignee comme mobilier de densite (V473) et le statut exige les
+deux criteres aux portes exactes.
+Duree : officiel <= 10 min. Perimetre : scope v514.
+
+## V515 - forcing-orbites-algebre-nouvelle (meme ordre)
+
+Question (O3) : sur la NOUVELLE algebre, les operateurs monomiaux
+exactes (10 S_c, 10 H32[c], W32) agissant par conjugaison sur (i)
+l'ensemble des nœuds cubiques — OBTENU PAR CALCUL : orbite O_h d'une
+impulsion generique via AC.oh_group() et AC.oh_star, taille d'orbite
+mesuree et consignee au run (l'attendu historique 12, 12, 8, 6, 2, 1
+cite papier l.1240 est reproduit ou son drift consigne — juger sur la
+table RECALCULEE, jamais « corriger » l'ensemble) ; (ii) les 24 liens
+fcc de AC.lattice_cell("fcc") ; (iii) les 45 plans du pas
+AC.plane_generators_sig(0) — fait-il apparaitre UNE orbite de taille
+3 quelque part ? DECISION BOOKEE : une orbite de taille 3 dans une
+ligne quelconque -> le compte 3 est force par la nouvelle algebre ;
+sinon le compte 3 reste une brisure declaree, certifiee sur la
+nouvelle algebre. Question (O4, meme dossier, cle separée du json) :
+les six nombres kappa_s de la couche de liens etendue (valeurs et
+bandes LUES dans root_rebuild/V486_kappas_s_dictionnaire/results/
+v486_kappas_s_dictionnaire.json,cles kappa_etoile / cibles /
+cibles_zero_exactes) sont-ils fournis par une classe de conjugaison,
+un degre de representation ou un invariant exact du groupe monomial
+(inventaire recalculé localement, motif V512) ? Recherche meet-in-
+the-middle sur <= 3 entiers nommes, hauteur <= 10^4, jugement dans la
+bande V486.
+STATUTS BOOKES : COMPTE-FORCE / COMPTE-TOUJOURS-PAS-FORCE (attendu) ;
+et dans le meme json : KAPPA-S-FORNIS / KAPPA-S-TOUJOURS-PAS-FORNIS
+(attendu).
+E_false (3) : (1) fermeture du groupe et S_c@S_c == I exacts (max ==
+0.0) ; (2) tailles d'orbites historiques reproduites (table
+12, 12, 8, 6, 2, 1) OU drift consigne ; (3) T0.
+Chance bookee : 0 — enumeration exacte finie (structurelle, consignee
+comme telle ; precedent V487/V489).
+Duree : officiel <= 10 min. Perimetre : scope v515.
+
+## V516 - mecanisme-rupture-trace-o1 (meme ordre)
+
+Question (O1) : eps_crit = 1,5791367041742974e-120 (LU dans
+algebra_root/V78_lambda_protection/results/v78_lambda_protection.json
+cle data.eps_crit — E_false-1 : lu == consigne a 1e-14 relatif) est-il
+engendre par une REGLE nommee — (a) elargissement juge de la classe
+fermee V328 (findpoly degres 1..6 hauteur <= 20 sur eps_crit/LOOP^70,
+garde c_0 = 0 recopiee, theorie_hunt/V328_algebraicity_lambda_cc) :
+findpoly degres 1..8, hauteur <= 40, PLUS rapports (entiers nommes)/
+(puissances <= 6 de 16 pi et 1/pi) en meet-in-the-middle ; (b)
+MECANISME : pour chaque objet de rupture nomme du corpus (eclatement
+des 12 nœuds, flux brise K_s et ses residus lus du json V486, energie
+de jonction V303, classe n = 4k du ladder), calculer la taille de
+rupture de phase de trace induite avec la chaine V78/V328 recopiee et
+juger l'atterrissage dans la bande [1,6e-120 +/- bande consignee].
+STATUTS BOOKES : RUPTURE-NOMMEE / RUPTURE-SANS-MECANISME-CERTIFIEE
+(attendu).
+E_false (3) : (1) eps_crit lu == consigne a 1e-14 relatif ; (2)
+reproduction de l'attendu V328 (la classe fermee ne donne rien) AVANT
+l'elargissement ; (3) T0.
+Chance bookee : borne PSLQ-type pour la classe elargie : degre 8,
+hauteur 40 -> porte 1e-14 relative ; N_polynomes consigne x 2e-14 /
+(etendue log 120 decades) ~ 1e-14 attendu — toute relation trouvee
+exige re-evaluation dps80 (tribunal interne au run).
+Duree : officiel <= 10 min. Perimetre : scope v516.
+
+## V517 - comptage-parametres-o6 (meme ordre)
+
+Question (O6) : le cout en parametres nommes du triple mesure de
+melange est-il INFERIEUR a 7 (le cout certifie actuel 7-13) dans
+l'espace juge de root_rebuild/V489_treillis_quanta_mixtes (quanta par
+classe dans {pi/2, pi/4, 2 pi/5, (3-sqrt5)/2, pi/8}, 5^6 = 15 625,
+treillis m avec |m_k| <= floor(max|extreme_k(n)|/chi_k), plafond 12,
+table de projection lue dans root_rebuild/V487_polyedre_kappa_desert/
+results/v487_polyedre_kappa_desert.json) — recherche meet-in-the-
+middle (moities de classes 0..2 / 3..5) des ensembles de <= 6
+parametres nommes atterrissant sur le triple epingle (world pins
+lus dans root_rebuild/V397_real_world_contact_sheet/world_pins_
+2026_11_07.json : sin2theta12/23/13) a l'interieur des bandes 10^-3
+bookees ? DECISION BOOKEE : le cout minimal est < 7 (inferieur au
+certifie) ou la boite epuisee confirme >= 7.
+STATUTS BOOKES : COUT-MINIMAL-INFERIEUR / COUT-MINIMAL-CONFIRME
+(attendu : rien sous 7 ; la litterature interne du dossier consigne
+le plus petit compte atteint, attendu 7-13).
+E_false (3) : (1) reproduction des six residus les plus proches
+consignes par V489 (a 1e-9 relatif — lu du json V489) ; (2) compte
+exact des 15 625 quanta et de la table de projection (recompte
+independant) ; (3) T0.
+Chance bookee : N_comb (consigne) x (2x1e-3)^3 (trois angles dans
+[0;1], bandes 1e-3) ; si >= 1e-1 : contact consigne comme mobilier de
+densite (V473).
+Duree : officiel <= 10 min. Perimetre : scope v517.
+
+AMENDEMENT V517 (consigne a l'inscription, avant premiere execution,
+precedent V328 « Amended class ») : la garde E_false-1 bookee
+« reproduction des six residus les plus proches consignes par V489 »
+vise des valeurs que le json V489 ne consigne pas littéralement ;
+l'amende rejoue fidelement l'ancre que V489 a consignee — la table
+des gardes |A.[z0,kappa]-b| des 10 lignes epinglees (table V487
+rejouee, E-f5 « max|A*kappa-b| = 2.687e-04 <= 5e-04 ») exigée a
+1e-09 relatif sur les dix lignes, plus les six residus par classe
+kappa_0..kappa_5 de la ligne epinglee n = 3 consignés au json V517.

@@ -1,0 +1,52 @@
+{
+ "status": "SMOKE-GARDES-VERTES",
+ "verdict": "SMOKE-GARDES-VERTES",
+ "data": {
+  "gel": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "freeze_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "compte_soumissions": {
+   "consigne": 0,
+   "reel": 0
+  },
+  "dossier_batterie_retabli": {
+   "sha256_retablis": {
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/presentation.json": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/results/v440_author_presentation_battery.json": "34d9ed61750b3cf2384989f4457d1b9976c3296a87e65874496159b9f4198c13",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/submission_provenance.md": "836bd916b2b41596320e788cc7df430308a298f22cffd470ffe117618fed35e4"
+   },
+   "ok": true
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-6 : V508 lu \u2014 statut BANDE-EXACTE-SANS-CANDIDAT dans {BANDE-EXACTE-*)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : gel intact \u2014 git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "SMOKE : garde gel + snapshot seuls \u2014 aucune soumission en smoke (consigne 0)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-5 : dossier batterie retabli a l'etat gele \u2014 3 fichiers sha256 == snapshot (amendement V494)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-GARDES-VERTES",
+  "duree_s": 0.0036046504974365234
+ }
+}

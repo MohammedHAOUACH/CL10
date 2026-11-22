@@ -1,0 +1,6 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.0s] OK   E_false-1 : ancres reproduites : Gamma/H = 46.81 (K consigne 46.8) a y=0.3986, M_N=9.6e13 ; kappa_f = 0.0055 ; y_ooeq = 0.05826 incompat. m_nu=0.05 eV ; m_nu_max = 1.0702e-03 eV ; CP=lue 0.225 ; eta_B=lue 6.12e-10
+[    0.5s] boite : 1000000 pts, hors-equilibre 44242, fenetre 44242, chance 444446.4
+[    0.5s] OK   E_false-2 : monotonies consignees aux directions MESUREES (drifts d'enonce reserves consignes)
+[    0.5s] OK   coherence : statut parmi les litteraux bookes SAKHAROV3-FENETRE
+[    0.5s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V514_sakharov3_o5_fenetre/results/v514_sakharov3_o5_fenetre.json

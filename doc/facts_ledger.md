@@ -6270,3 +6270,196 @@ Dossier clos. Gel intact, zero coefficient ajoute.
 
 Le corpus est a 416 experiences (400 publication), 410 PASS
 + 6 rouges.
+
+**V508, quatre-vingt-treizieme compagnon (2026-11-22, ordre auteur
+« ferme et solutionne ces portes ouvertes »)** — BANDE-EXACTE-
+SANS-CANDIDAT : la porte physique G3/G4 est attaquee par
+CONSTRUCTION. Moteur de bande recopy VERBATIM de V440 (l.1052-1172,
+batterie non touchee), 179 directions (compte consigne), poids TOUS
+nommes (1, 1/2, 1/4, 1/24, 1/6... — dico consigne avec sources),
+formes chimie-complete : 200 formes x 12 = 2 400 blocs (rectification
+consignee : l'arithmetique du plan comptait les familles, pas les
+matrices — grille bookee 6 000 blocs, cache w>0 consigne). Certificat
+d'atteignabilite : sur 2 340 blocs passant gap < 1e-8, 24 passent
+rho > 0.5, ZERO passent aniso < 0.1 et |v2-1| <= 5e-04 ; plus proche
+nomme : min |v2-1| = 0,5707963 au bloc diamond|S1|sgn+1|A(Eij+Eji)
+w=1 (v2 = 1,5707963), min aniso = 0,9681 a fcc|S2| (rho 0,5217) ;
+l'auto-test rejoue l'artefat V499 (v2 = 6,283183902051626, a
+1,405e-06 de 2pi — la garde du plan etait plus serree que l'artefat
+lui-meme, ecart consigne) ; matrices exactes monomiales (max|re|,
+max|im| == 1), ecart vectorisation-vs-moteur juge a 0.0 sur 500
+noeuds tires par forme, 3 horloges dps50 <= 5,11e-16 ; datum audit
+propre (6 decimales bookees, zero hit). La porte G3/G4 est fermee
+comme CLASSE DE MESURE de la grammaire exacte. E_false 3/3 ;
+officiel 25,2 s GPU 0.
+
+**V509, quatre-vingt-quatorzieme compagnon (meme ordre)** —
+BANDE-NON-SOUMISE : la soumission a la batterie gelee est condition-
+nee par V508 — aucun bloc ne passant les quatre portes, AUCUNE
+presentation n'est construite ni soumise (branche NON-SOUMISE bookee,
+zero presentation inventee pour remplir). Le gel est certifie avant
+et apres : git diff vide sur V440, sha256 batterie == sha256 du
+freeze (8435101c66f8de9d...) ; le dossier batterie est retabli
+octet-par-octet apres la relecture (4 fichiers, sha256 consignes) ;
+datum audit pre-vol propre ; la reproduction exacte de la bande
+(4 termes, deviation NULLE) est consignee aussi sur la branche NON-
+SOUMISE. E_false 4/4 ; officiel 0,03 s GPU 0.
+
+**V510, quatre-vingt-quinzieme compagnon (meme ordre)** —
+BANDE-CONSOLIDEE-BOITES-COMPLETEES : consolidation dps80 SANS
+re-machinerie. Tribunal mp.mpc sur les blocs frontieres nommes par
+V508 : accord chaine float64-vs-dps80 sur gap/rho/a 0.0 exact et
+1,96e-13 relatif sur v2/aniso (rectification consignee : la chaine
+amont float64 est amplifiee par la division 1e-04, precedent des
+residus a 8 chiffres) ; min |v2-1| dps80 = 0,5707963 reproduit ;
+sha256 des 10 jsons amont consignes + relecture (statuts == litteraux
+bookees) ; coherence croisee L1..L6 consignee ligne par ligne ; les
+portes closes sont recapitulees : horloge fenetre (V493, 24 racines
+0 nommee), periode complete (V505, 300 racines 0 nommee), formes de
+lecture (V506), algebres de mots (V502-V504), datum (V507), bande
+(V499 + V508-V510). La table de pliage papier (O1-O10 -> dossiers)
+est consignee avec les litteraux attendus AVANT le pli. E_false 3/3 ;
+officiel 3,3 s GPU 0.
+
+**V511, quatre-vingt-seizieme compagnon (meme ordre)** —
+MODE-LEGER-ABSENT-CERTIFIE (O9+O10) : la boite « mode leger,
+dispersif, isotrope, chiral » est epuisee SUR LA GRAMMAIRE DE BANDE
+EXACTE de V508. 195 blocs sans gap juges, quatre criteres figees :
+(a) exposants lineaires (1,1,2) : 96 passent ; (b) isotropie :
+ZERO ; (c) charge de contact non nulle : 10 ; (d) isolement : 195 ;
+les QUATRE : zero. Plus proches partiels consignes (diamond|S1|
+A(Eij-Eji) : lineaire + charge 1 + isole, aniso 1.0 ; B(W32) idem).
+Le mode non abelien lineaire (O9) : zero. Auto-tests consignes :
+exposants quadratiques 2,0000, cone 112 (1,1,2), v2 cote = 6,2831849
+attendu 6,2831853. Le mode leger n'existe dans aucune presentation
+nommee de la bande exacte. E_false 3/3 ; officiel 0,73 s GPU 0.
+
+**V512, quatre-vingt-dix-septieme compagnon (meme ordre)** —
+LAMBDA-B-SANS-NOM-CERTIFIE (O7) : l'algebre nouvelle est attaquee sur
+son inventaire EXACT. Groupe monomial de la cellule : 10 generateurs
+S_c = H_c W, fermeture exhaustive generateurs-droite, ordre 2 048,
+max|S_c S_c - I| == 0.0 exact (cap 2e5 jamais atteint). Inventaire
+des entiers nommes : 7 (degres diagonaux, tailles d'orbites d'axes,
+ordres d'element, tailles de classes de conjugaison — provenance
+par entier consignee). Recherche meet-in-the-middle (paires puis
+triples en Fractions exactes, N_comb = 4 879 consigne, span 10^9,93)
+sur l'INVERSE de la cible, lambda_B^-1 = 2,4619e+13 : le plus proche
+2,3842e-07 = 5,869e+06 fois trop loin ; ZERO contact dans la bande
+5 %. Le groupe ne nomme pas le portail. E_false 4/4 ; officiel
+147 s GPU 0.
+
+**V513, quatre-vingt-dix-huitieme compagnon (meme ordre)** —
+STABILISATEUR-ABSENT-CERTIFIE (O2) : la derive de bord r* = 2 (V303)
+est rejouee et cherchee corrigee par tout stabilisateur NOMME.
+Ancres reproduites : r_min_tight 1,2780, r_atm 1,9191, r* = 2,0
+(6 modes critiques), residu atm -2,696 %, somme bord 0,05735 eV
+(marge 10,7 % / 25,6 %). Stabilisateurs candidats : 32 — classes de
+conjugaison du groupe monomial (tailles {1,2}, ordre 2 048 rejoue,
+violation 0), entiers certifies du ladder (107, 53, 45, 24, 179...),
+formes LOOP^k (V209), invariants des 45 plans. Jugement : Q(2) = 14 ;
+courbure de la tranche de bord = -34524,8594 AVANT et APRES chaque
+candidat — le terme bord n'est deplace par AUCUN entier nomme de
+l'objet (table par candidat consigne ; deplacement <= 8,7e-10) ;
+chance bookee 2,8e-13. La fuite reste une fuite. E_false 4/4 ;
+officiel 118 s GPU 0.
+
+**V514, quatre-vingt-dix-neuvieme compagnon (meme ordre)** —
+SAKHAROV3-FENETRE (O5) : la condition 3 de Sakharov est jugee sur
+boite bornee avec la machinerie V106/V125 recopiee. Ancres reproduites :
+K = 46,81, kappa_f = 5,456e-03, y_ooeq = 0,05826 ; MONOTONIES MESUREES
+— drift consigne : Gamma/H est STRICTEMENT DECROISSANT en M_N (la
+formule recopiee K = y^2 M_P/(8 pi H M_N) est en 1/M_N ; l'enonce
+reserve disait croissant — consigne, formule gardee). Boite 2 000
+horloges M_N x 500 y (10^6 points) : la fenetre hors-equilibre
+(K < 1) EXISTE — 44 242 points — mais le produit CP x efficacite x
+dilution plafonne a 0,225 (plafond = force CP nommee V397), a
+9,9e-07 de toute rencontre du critere 2 ; m_nu dans la fenetre :
+max 1,07e-03 eV. Chance bookee 4,4e+05 -> la fenetre est MOBILIER DE
+DENSITE (V473), pas fourniture. Verdict reserve SAKHAROV3-SANS-
+FENETRE rectifie par la mesure : FENETRE il y a ; rendement, jamais.
+E_false 4/4 ; officiel 0,5 s GPU 0.
+
+**V515, vingtieme compagnon (meme ordre)** — COMPTE-TOUJOURS-PAS-
+FORCE | KAPPA-S-TOUJOURS-PAS-FORNIS (O3+O4) : le forcing du compte 3
+est tente sur l'algebre monomiale exacte (10 S_c, 10 H32[c], W32 ;
+ordre 2 048, fermeture exacte) — la cle etait bookee comme la plus
+prometteuse : l'action adjointe normalise {+-h_a} sur TOUT le groupe
+(20 480 conjuguaisons exactes) ; actions distinctes (pi, s) : 1 024,
+action sur indices : TRIVIALE (le groupe ne permute pas les 10 axes,
+il ne signe que). Ensembles recalcules (jamais corriges) : orbite
+O_h de l'impulsion generique -> 12 nœuds doubler ; table historique
+12,12,8,6,2,1 RECALCULEE = 12,12,8,3,6,1 — drift consigne (repli
++-pi sur la coquille (pi,0,0)) ; orbites par conjugaison monomiale :
+12 nœuds -> [4,4,4], 24 liens fcc -> [4,4,4], 45 plans -> 45
+singletons ; AUCUNE orbite de taille 3 nulle part : COMPTE-TOUJOURS-
+PAS-FORCE. kappa_s (O4) : meet-in-the-middle <= 3 entiers de
+l'inventaire sur les SIX cibles n = 3 de V486 (bande 1e-12 consigne) :
+distances 5,2e-04 / 0,309 / 0,236 / 0,162 / 0,307 (norme 0,173) —
+seul le zero est fourni, et il etait deja booké trivial par V486
+(contact_trivial_zero) : KAPPA-S-TOUJOURS-PAS-FORNIS. E_false 5/5 ;
+officiel 205 s GPU 0.
+
+**V516, vingt-et-unieme compagnon (meme ordre)** — PAS-D-EQUATION-
+POLYNOMIALE-POUR-LAMBDA | RUPTURE-SANS-MECANISME-CERTIFIEE (O1) : la
+classe fermee V328 est REJOUTEE a l'identique (findpoly degrees
+1..6 / hauteur 20 a 50 dp : tout None ; recensement rationnel : 5
+hits non verifies, rien de fourni, meilleur contact (k=71, 1276/131)
+re-derive dps50 a l'identique ; eps_crit == 1,5791367041742974e-120)
+PUIS etendue par la meme machinerie : findpoly degrees 1..8 /
+hauteur 40 + 15 189 fractions d'entiers nommes (produits de
+puissances <= 6 de {2,3,5,7}, pi, 16pi, 16pi^2 ; re-echelles LOOP^k,
+k <= 100) : RIEN. Le mecanisme est cherche nommement : quatre objets
+de rupture — eclatement des 12 nœuds (defaut 12 pi), rupture de flux
+K_s (residu min V486 = 1,723e-08), energie de jonction V303
+(ln 1e^4), classe d'horloge n = 4k (phase 0 exacte) — convertis par
+la chaine V78 recopiee (pente de trace reevaluee = 32) :
+eps equivalents 1,178 / 5,13e-12 / 0,288 / 0 contre la bande bookee
+1,6e-120 +/- 2 % : MANQUES de 10^8 a 10^120. Hasard consigne
+2,5e-12 < 1e-10. Greps papier 1/1. E_false 3/3 ; officiel 0,8 s
+GPU 0.
+
+**V517, vingt-deuxieme compagnon (meme ordre)** — COUT-MINIMAL-
+CONFIRME (O6) : le cout en parametres nommes du triple de melange
+est juge sur l'espace de V489 (quanta {pi/2, pi/4, 2pi/5, (3-sqrt5)/2,
+pi/8} x treillis |m| <= 12, boites de projection V487, systemes
+A_eq/b_eq du triple epingle ; pins monde V397 consignees + sha256).
+Amendement consigne a l'inscription (avant execution, precedent
+V328) : la garde « six residus V489 » est rejouee sur l'ancre reel-
+lement consignee — les gardes |A.[z0,kappa]-b| des 10 lignes
+epinglees, 10/10 a 1e-09 relatif, max 2,6868e-04 == ancre E-f5 de
+V489 ; les six classes kappa_0..kappa_5 de la ligne n = 3 consignees.
+Modele de cout fige : 2 parametres par classe active (quanta +
+entier), z0 resolu par l'equation non compte ; <= 6 parametres =
+<= 3 classes actives — la recherche MIT bookee est epuisee par
+enumeration directe exhaustive du MEME ensemble : 3,79e+07 motifs
+sur les 10 n, ZERO contact a la bande 1e-03 ; residu minimal atteint
+par cout : 0,621 (cout 2), 2,36e-02 (cout 4), 2,876e-03 (cout 6 — a
+2,9 bandes) : rien sous 6 parametres, le certifie 7-13 tient.
+Comptes : 5^6 = 15 625 quanta, 10 lignes x 7 boites, 300 cellules R
+recalculees. Chance bookee 0,304 -> consigne comme mobilier si
+contact il y avait ; il n'y en a pas. E_false 3/3 ; officiel 3,0 s
+GPU 0.
+
+Vague V508-V517 — « ferme et solutionne ces portes ouvertes » : les
+dix portes O1-O10 ont chacune leur dossier de fermeture bornee,
+pre-enregistre (review/pre_registrations_root.md, vague du
+2026-11-22) et rejoue. Le bilan est symetrique : la porte physique
+G3/G4 de la batterie est fermee par certificat d'atteignabilite sur
+la grammaire exacte de la bande (V508-V510) et le mode leger n'existe
+dans aucune de ses presentations (V511) ; sur le cote nominal, cinq
+fournitures restent absentes et certifiees telles — lambda_B (V512),
+stabilisateur de bord (V513), rendement de la fenetre Sakharov 3
+(V514), compte 3 force et kappa_s (V515), equation polynomiale pour
+lambda et son mecanisme de rupture (V516), couplages sous 6
+parametres (V517) — et DEUX mesures neuves rectifient des enonces
+consignes : la fenetre hors-equilibre existe (44 242 points, mobili-
+er de densite), et la decroissance de Gamma/H en M_N remplace
+l'enonce reserve (drift consigne). Les statuts bookes sont respectes
+sauf les deux rectifications consignees. Le corpus ne doit plus rien
+aux boites bornees de la vague : chaque porte O1-O10 porte desormais
+son dossier de fermeture dans le papier. Gel V440 intact (sha256 ==
+freeze avant/apres), zero coefficient ajoute, zero presentation
+inventee. Dossier clos.
+
+Le corpus est a 426 experiences (410 publication), 420 PASS
++ 6 rouges.

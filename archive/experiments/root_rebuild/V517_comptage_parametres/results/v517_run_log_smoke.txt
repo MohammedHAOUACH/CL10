@@ -1,0 +1,7 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.0s] OK   E_false-1 : gardes epinglees rejouees 10/10 a 1e-9 et max 2.6868e-04 == ancre E-f5 V489 2.687e-04 ; six classes kappa de la ligne n=3 consignees
+[    0.0s] OK   E_false-2 : 5^6 = 15625 quanta, 10 lignes x 7 boites de projection, 300 cellules R recalculees
+[    2.1s] OK   recherche epuisee : 24787398 motifs (<= 3 classes actives, n = 3,4) -> COUT-MINIMAL-CONFIRME ; contact 1e-3 : 0 : min residu par cout : {"2/0.001": 1.6207175480447376, "2/0.01": 1.6207175480447376, "2/0.1": 1.6207175480447376, "4/0.001": 0.02360670244437557, "4/0.01": 0.02360670244437557, "4/0.1": 0.02360670244437557, "6/0.001": 0.02227231391660922, "6/0.01": 0.02227231391660922, "6/0.1": 0.02227231391660922}
+[    2.1s] OK   hasard consigne p = 1.983e-01 ; traitement mobilier de densite (V473) si >= 1e-1
+[    2.1s] V517 COUT-MINIMAL-CONFIRME (N=24787398, p_hasard=1.98e-01)
+[    2.1s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V517_comptage_parametres/results/v517_comptage_parametres_smoke.json

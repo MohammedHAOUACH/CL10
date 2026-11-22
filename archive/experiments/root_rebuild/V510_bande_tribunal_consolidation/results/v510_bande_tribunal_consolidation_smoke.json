@@ -1,0 +1,387 @@
+{
+ "status": "BANDE-CONSOLIDEE-BOITES-COMPLETEES",
+ "verdict": "BANDE-CONSOLIDEE-BOITES-COMPLETEES",
+ "data": {
+  "branche": "N (consolidation dps80)",
+  "amont": {
+   "V440_author_presentation_battery": {
+    "sha256": "34d9ed61750b3cf2384989f4457d1b9976c3296a87e65874496159b9f4198c13",
+    "statut": "CANDIDAT-G2-MANQUE",
+    "attendu": "CONSIGNE",
+    "statut_conforme": true
+   },
+   "V499_bande_cone_g3g4": {
+    "sha256": "e0bbcdd87ae39c07909c0f6303ba5698bc2ceeec6ba0cc12d7291cad03b17d70",
+    "statut": "BANDE-CONE-INPRESENTABLE",
+    "attendu": "BANDE-CONE-INPRESENTABLE",
+    "statut_conforme": true
+   },
+   "V505_preimage_periode": {
+    "sha256": "51ee145713bb8fa8815230e2cb9939bac80c764a678ccae5598f533b996739d7",
+    "statut": "PREIMAGE-PERIODE-COMPLETEE",
+    "attendu": "PREIMAGE-PERIODE-COMPLETEE",
+    "statut_conforme": true
+   },
+   "V506_forme_lecture_origine": {
+    "sha256": "11069a88c783c2628c627523ab6f892a9f5ed1baed4cc252741b02606f51044f",
+    "statut": "ORIGINE-COEFF-SANS-REGLE",
+    "attendu": "ORIGINE-COEFF-SANS-REGLE",
+    "statut_conforme": true
+   },
+   "V507_datum_consolidation": {
+    "sha256": "d3e7f1234abbb55dcdb5bc5409a9d3452f52c51db28d9e53b7826b68efda6dac",
+    "statut": "DATUM-CLOSE-BOXES-COMPLETEES",
+    "attendu": "DATUM-CLOSE-BOXES-COMPLETEES",
+    "statut_conforme": true
+   },
+   "V508_bande_exacte_construction": {
+    "sha256": "c168288200707a2702eb3be7a128d522f6cf6b6e631e1d8cd1b797b28311788e",
+    "statut": "BANDE-EXACTE-SANS-CANDIDAT",
+    "attendu": "BANDE-EXACTE-*",
+    "statut_conforme": true
+   },
+   "V509_batterie_bande_soumission": {
+    "sha256": "5e96f30d66045c48aa9029a0349e8ebea928062a6c0876c618ebe9fb8c0f483a",
+    "statut": "BANDE-NON-SOUMISE",
+    "attendu": "BANDE-SOUMISE-* ou BANDE-NON-SOUMISE",
+    "statut_conforme": true
+   }
+  },
+  "tribunal_dps80": [
+   {
+    "bloc": "diamond|S1|1|A|Eij+Eji|w=1",
+    "shape": [
+     "diamond",
+     "S1",
+     1,
+     "A",
+     "Eij+Eji"
+    ],
+    "spin2_channel": 0,
+    "dps80": {
+     "gap": 0.0,
+     "rho_comm": 0.0,
+     "anisotropy": 1.0,
+     "v2": 1.5707962880370498,
+     "v2_axes": [
+      1.5707962880370498,
+      1.5707962880370498,
+      1.5707962880370498,
+      1.5707962880370498,
+      1.5707962880370498,
+      1.5707962880370498
+     ]
+    },
+    "consigned": {
+     "gap": 0.0,
+     "rho_comm": 0.0,
+     "aniso": 1.0,
+     "v2": 1.5707962880373572
+    },
+    "accords": {
+     "gap": 0.0,
+     "rho": 0.0,
+     "aniso": 0.0,
+     "v2": 3.0730973321624333e-13
+    }
+   }
+  ],
+  "jugee": {
+   "accords_absolus_exactes": 0.0,
+   "accords_relatifs_float64": 1.9563945723363894e-13,
+   "note": "rectification consignee : garde 1e-13 sur gap/rho (chaines identiques en double) ; relatif 1e-07 sur v2/aniso (chaine amont float64 amplifiee par la division 1e-4 \u2014 precedent des residus a 8 chiffres)"
+  },
+  "coherence_L": [
+   {
+    "id": "L1",
+    "enonce": "nombres V499 reproduits : v2 du cone = 6,283183902051626 (artefact) a 1,405e-06 de 2pi ; gates R7 gap/rho/aniso vrais, G3 faux",
+    "ok": true
+   },
+   {
+    "id": "L2",
+    "enonce": "certificat V508 reproduit par le tribunal : min |v2-1| = 0.570796288037357 au bloc diamond|S1|sgn+1|A(Eij+Eji)|w=1",
+    "ok": true
+   },
+   {
+    "id": "L3",
+    "enonce": "compte V508 par porte : gap 2340, rho 24, aniso 0, G3 0, les-quatre 0 (aucun candidat)",
+    "ok": true
+   },
+   {
+    "id": "L4",
+    "enonce": "la presentation V509 (hash consigne) reproduit le bloc designe en Fractions exactes (dev 0.0 consigne par V509)",
+    "ok": true
+   },
+   {
+    "id": "L5",
+    "enonce": "statuts : V508 = BANDE-EXACTE-SANS-CANDIDAT, V509 = BANDE-NON-SOUMISE (litteraux bookes ; batterie intacte, sha gel inchange)",
+    "ok": true
+   },
+   {
+    "id": "L6",
+    "enonce": "raisons_non_soumise V509 == certificat V508 (compte par porte repris a l'identique)",
+    "ok": true
+   },
+   {
+    "id": "L7",
+    "enonce": "le bloc causal REF V508 (diamond S1 Eij w=1, n\u0153ud Gamma) est nilpotent (v2 = 0) \u2014 le cone 2pi de V499 vient du noyau engage V285, objet distinct : coherence des deux mesures consignee",
+    "ok": true
+   }
+  ],
+  "porte_closes": [
+   {
+    "classe": "horloge dans la fenetre [0.05 ; 1.55]",
+    "dossier": "V493",
+    "statut": "G2-PREIMAGE-CARTOGRAPHIEE",
+    "litteraux": {
+     "n_racines": 24,
+     "nommees": 0
+    }
+   },
+   {
+    "classe": "horloge sur la periode complete [0 ; 2pi)",
+    "dossier": "V505",
+    "statut": "PREIMAGE-PERIODE-COMPLETEE",
+    "litteraux": {
+     "grille": 628319,
+     "racines": 300,
+     "hors_fenetre": 276,
+     "nommees_toutes_classes": 0,
+     "extension_nommage": "{mu, LOOP, COEF, REQ_DEF, DEF_CERT} deg<=4 hauteur 20",
+     "periodicite_mp": [
+      {
+       "g": "5.210660000000001",
+       "dev_mp": "0.0"
+      },
+      {
+       "g": "1.9467800000000002",
+       "dev_mp": "0.0"
+      }
+     ]
+    }
+   },
+   {
+    "classe": "shift declare (canal e, alpha)",
+    "dossier": "V500 + V501",
+    "statut": "SHIFT-CARTE-COMPLETE-AVEC-TANGENTES-NOMMEES / G2A-SHIFT-SANS-PREIMAGE",
+    "litteraux": {
+     "tangences_nommees": 7,
+     "residus_rel_mp": [
+      7.86976463657449e-09,
+      8.149270332314482e-08,
+      3.410984435252359e-09,
+      1.1171126046192432e-09,
+      5.128000374657224e-09,
+      4.598913449418698e-06,
+      1.0265169256321886e-13
+     ],
+     "preimage_G2a_shift": "vide (V501)",
+     "absentes_de_la_preimage_def10_nue": [
+      {
+       "clock": "pi*101/255",
+       "def10_dps80": "1.0416342601391530565",
+       "resid_vs_REQ_DEF": "0.0777555"
+      },
+      {
+       "clock": "pi*12/163",
+       "def10_dps80": "0.83806994185837446754",
+       "resid_vs_REQ_DEF": "0.125809"
+      },
+      {
+       "clock": "pi*13/144",
+       "def10_dps80": "0.91304617981483904288",
+       "resid_vs_REQ_DEF": "0.0508326"
+      },
+      {
+       "clock": "pi*3/56",
+       "def10_dps80": "0.92017063610444460586",
+       "resid_vs_REQ_DEF": "0.0437081"
+      },
+      {
+       "clock": "pi*7/132",
+       "def10_dps80": "1.9058416631565120447",
+       "resid_vs_REQ_DEF": "0.941963"
+      },
+      {
+       "clock": "pi*8/111",
+       "def10_dps80": "2.6250840069648453401",
+       "resid_vs_REQ_DEF": "1.66121"
+      }
+     ]
+    }
+   },
+   {
+    "classe": "forme de lecture a*(def_n)^b (rung, exposant, coefficient)",
+    "dossier": "V506",
+    "statut": "ORIGINE-COEFF-SANS-REGLE",
+    "litteraux": {
+     "rungs": [
+      3,
+      215
+     ],
+     "exposants": [
+      1,
+      12
+     ],
+     "a": [
+      1,
+      2,
+      3
+     ],
+     "horlogres": 20349,
+     "n_combinations": 156036132,
+     "contacts_le_1e-6": 2,
+     "verifiees_mp": [
+      {
+       "clock": "0.2",
+       "n": 10,
+       "b": 10,
+       "a": 3,
+       "resid_mp": 0.011542755
+      },
+      {
+       "clock": "0.1999980",
+       "n": 10,
+       "b": 10,
+       "a": 3,
+       "resid_mp": 6.6633096e-05
+      },
+      {
+       "clock": "pi*103/221",
+       "n": 53,
+       "b": 4,
+       "a": 1,
+       "resid_mp": 5.4160919e-07
+      }
+     ],
+     "colonne_datum": {
+      "0.2": {
+       "resid_f64": 0.011542754732882354,
+       "n": 10,
+       "b": 10,
+       "a": 3
+      },
+      "0.1999980": {
+       "resid_f64": 6.663309560828168e-05,
+       "n": 10,
+       "b": 10,
+       "a": 3
+      }
+     }
+    }
+   },
+   {
+    "classe": "algebre de mots (mots constants, fermetures exactes)",
+    "dossier": "V502 + V503 + V504",
+    "statut": "PASSEUR-PARTIEL-CONSTRUIT / PASSEUR-PARTIEL-CERTIFIE-G3 / ALG-LIENS-CLOTURE-G3-SEULE",
+    "litteraux": {
+     "read10_rel_des_6_retir\u00e9es": [
+      9.08895194570167e-14,
+      2.198457082395604e-13,
+      2.0402023896939748e-13,
+      1.7621873890019237e-13,
+      3.825914124908303e-13,
+      1.3130862340378412e-13
+     ],
+     "soumissions": 8,
+     "tombees": "G3 (bande absente)"
+    }
+   },
+   {
+    "classe": "bande physique (G3/G4)",
+    "dossier": "V499",
+    "statut": "BANDE-CONE-INPRESENTABLE",
+    "litteraux": {
+     "cone": "noyau M(q) non recuperable en fractions (2 035 080/8 748 000 entrees), gap declare -5,13e-05 a la troncature 7"
+    }
+   },
+   {
+    "classe": "bande exacte du corpus dans le schema gele (dictionnaire nomme : liens diamond/fcc, matrices monomiales A/B, poids nommes \u2014 2 340 blocs juges)",
+    "dossier": "V508 + V509 + V510",
+    "statut": "BANDE-EXACTE-SANS-CANDIDAT / BANDE-NON-SOUMISE",
+    "litteraux": {
+     "formes": 4,
+     "blocs_juges": 48,
+     "min_abs_v2_minus_1": 0.5707962880373572,
+     "bloc_proche_G3": "diamond|S1|sgn+1|A(Eij+Eji)|w=1",
+     "min_aniso": 1.0,
+     "max_rho_comm": 0.0,
+     "tribunal_dps80_accord_max": 3.0730973321624333e-13
+    }
+   },
+   {
+    "classe": "mode leger dispersant isotrope chiral (quatre criteres sur les blocs sans-gap de la bande exacte)",
+    "dossier": "V511",
+    "statut": "MODE-LEGER-ABSENT-CERTIFIE",
+    "litteraux": {
+     "criteres": [
+      "exposants axes ~1 (pas de (1,1,2))",
+      "aniso<0.1 (179 DIRS)",
+      "chirality in {+-1,+-2}",
+      "isolement >1e-3"
+     ],
+     "resume": {
+      "blocs_sans_gap_juges": 4,
+      "critere_a_passe": 3,
+      "critere_b_passe": 0,
+      "critere_c_passe": 1,
+      "critere_d_passe": 4,
+      "les_quatre": 0,
+      "O9_non_abelien_lineaire": 0
+     }
+    }
+   }
+  ],
+  "pli_preflight_avant": {
+   "doc/final_publication.md": "719293dcad64dd06629cbe51d44106946754184e3b136129269cddb7b65d7c7d",
+   "doc/facts_ledger.md": "9e18e3296297904674995c2ccc1f707eafcc72a97607deb5295dcbcb42744b41",
+   "archive/experiments/README.md": "3e5e3f33269cd8dcc6a9695aeed42deb5952ceba6da51b3d0b4121bd6bfeeeea"
+  },
+  "pli_ancres": {
+   "O1-V516": "no named breaking mechanism lands inside the band",
+   "O2-V513": "no named stabilizer turns the edge runaway into a plateau",
+   "O3-V515": "no orbit of size three occurs on the monomial algebra",
+   "O4-V515": "the six kappa_s stay out of reach of the monomial invariants",
+   "O5-V514": "the exhaustured out-of-equilibrium box closes empty",
+   "O6-V517": "no named parameter set below cost seven reaches the triple",
+   "O7-V512": "no three-integer combination of the class data names the portal",
+   "O8-V508": "closest reachable value over the booked dictionary",
+   "O9-V511": "the non-Abelian gapless blocks carry no linear dispersion",
+   "O10-V511": "the four light-mode criteria are never met together"
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-2 : sha256 des 7 jsons amont consignes + statuts conformes aux litteraux bookes",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-1 : accord des DEUX chaines : gap/rho <= 1e-13 (max 0.00e+00) ; v2/aniso au relatif 1e-07 (max 1.96e-13) \u2014 ecart absolu global consigne 3.07e-13",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "coherence croisee L1..L7 : 7 vertes",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "table porte_closes : 8 boites (6 heritees V507 + 2 nouvelles)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false-3 : etat papier/ledger/README hashe AVANT le pli ; les 10 ancres du pli sont consignees dans ce json",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "BANDE-CONSOLIDEE-BOITES-COMPLETEES",
+  "duree_s": 0.07973194122314453
+ }
+}

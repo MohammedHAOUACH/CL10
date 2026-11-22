@@ -1,0 +1,11 @@
+[    0.7s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.7s] OK   E_false-1 : eps_crit re-lu == 1.5791367041742974e-120 et classe fermee V328 reproduite (findpoly 1..6/20 tous None : True ; recensement : 5 hits non verifies, rien de fourni, meilleur contact (71,1276,131) re-derive : True) : eps rel drift 0.000e+00 ; sha256 V78 22705295c082 V328 d7db5d7aeb81
+[    0.8s] OK   a : findpoly 1..8/40 + 15189 fractions d'entiers nommes -> PAS-D-EQUATION-POLYNOMIALE-POUR-LAMBDA : hit_poly=False hit_frac=False
+[    0.8s] OK   b : eclatement_12_noeuds eps_eq = 1.178e+00 (rapport 7.363e+119) hors bande
+[    0.8s] OK   b : rupture_flux_K_s eps_eq = 5.127e-12 (rapport 3.204e+108) hors bande
+[    0.8s] OK   b : energie_jonction_V303 eps_eq = 2.878e-01 (rapport 1.799e+119) hors bande
+[    0.8s] OK   b : classe_horloge_n4k eps_eq = 0.000e+00 (rapport 0.000e+00) hors bande
+[    0.8s] OK   E_false-2 : coherence des statuts + hasard consigne p = 2.53e-12 < 1e-10
+[    0.8s] OK   E_false-3 : greps papier == 1 chacun (phrase section 13 (ligne 1175) : 1 ; ligne table O1 (ligne 1238) : 1) ; T0 : T0 0.8 s
+[    0.8s] V516 PAS-D-EQUATION-POLYNOMIALE-POUR-LAMBDA | RUPTURE-SANS-MECANISME-CERTIFIEE
+[    0.8s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V516_mecanisme_rupture_trace/results/v516_mecanisme_rupture_trace.json

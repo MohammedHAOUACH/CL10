@@ -1,0 +1,7 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.0s] OK   E_false-2 : cible lue == consignee V327 (2 variantes) + ancre nommee V397 a 1e-12 relatif
+[   78.5s] OK   E_false-1 : fermeture du groupe monomial : max|S_c@S_c-I|==0.0 exact, fermeture verifiee sur generateurs, plafond 200000 non atteint (|G|=2048, dev_sq=0.0e+00, viol=0)
+[  122.2s] inventaire : 4 entiers <= 100
+[  122.2s] recherche : N_comb=922, contacts=0, dist_min=2.404e+10
+[  122.2s] OK   coherence : statut parmi les litteraux bookes LAMBDA-B-SANS-NOM-CERTIFIE
+[  122.2s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V512_lambda_B_inverse/results/v512_lambda_B_inverse_smoke.json

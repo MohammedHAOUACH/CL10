@@ -1,0 +1,69 @@
+{
+ "status": "SAKHAROV3-FENETRE",
+ "t0": "2026-11-22T12:58:42",
+ "duration_s": 0.5,
+ "smoke": false,
+ "checks": [
+  {
+   "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false-1 : ancres reproduites : Gamma/H = 46.81 (K consigne 46.8) a y=0.3986, M_N=9.6e13 ; kappa_f = 0.0055 ; y_ooeq = 0.05826 incompat. m_nu=0.05 eV ; m_nu_max = 1.0702e-03 eV ; CP=lue 0.225 ; eta_B=lue 6.12e-10",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false-2 : monotonies consignees aux directions MESUREES (drifts d'enonce reserves consignes)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "coherence : statut parmi les litteraux bookes",
+   "pass": true,
+   "detail": "SAKHAROV3-FENETRE"
+  }
+ ],
+ "data": {
+  "amont": {
+   "V106": "ee79529dc9fd2a066f04b965f5bd2c66d14f84cd6aad2e9cfad8738fcdd938e3",
+   "V125": "d5138af5ee6e585f848ba5692620fd58e8fca9cff01e305c1653080ec8a7645a",
+   "V397": "0fa454e857e188fb304fcd6f6ac4ab89dc1d2e4cc84d6288b893fa3e05b99f2c",
+   "V57": "caae9cf5b4b8ff772c907d4ac9a3d586e7a973e525e5596fd4a15d8e13c110e6",
+   "M_N_GeV": 96131777036496.42
+  },
+  "ancres": {
+   "K_anchor": 46.81291817422153,
+   "kappa_f_anchor": 0.0054557780306321085,
+   "y_ooeq": 0.058258749945667314,
+   "m_nu_max_eV": 0.0010702174090823624,
+   "J_available_max_V125": 0.24999999999999992,
+   "CP_force_V397_lambda_CKM": 0.225,
+   "eta_B_V397_delta_B": 6.12e-10
+  },
+  "monotonies": {
+   "Gamma/H vs M_N (y=0.01, premiere colonne)": "STRICTEMENT DECROISSANT (mesure ; l'enonce reserve disait \u00ab croissant \u00bb - drift consigne : la formule recopiee K = y^2 M_P/(8 pi Hcoeff M_N) est en 1/M_N)",
+   "Gamma/H vs M_N croissant?": false,
+   "Gamma/H vs M_N decroissant?": true,
+   "kappa_f vs y (M_N=1e12)": "DECROISSANTE (mesure ; conforme a l'enonce reserve : gellee a 1 aux petits K, puis decharge forte BDP aux grands K ~ y^2)"
+  },
+  "boite": {
+   "N_points": 1000000,
+   "NM": 2000,
+   "NY": 500,
+   "points_hors_equilibre_K_lt_1": 44242,
+   "fenetre_count": 44242,
+   "produit_max": 0.225,
+   "produit_max_point": {
+    "M_N_GeV": 1000000000000.0,
+    "y": 0.01,
+    "K": 2.832335181875856
+   },
+   "distance_min_critere2": 9.90739438767155e-07,
+   "chance_bookee": 444446.40267813666,
+   "m_nu_max_boite_hors_equilibre_eV": 3.0312144199999992e-06
+  },
+  "statut_attendu_reserve": "SAKHAROV3-SANS-FENETRE"
+ }
+}
