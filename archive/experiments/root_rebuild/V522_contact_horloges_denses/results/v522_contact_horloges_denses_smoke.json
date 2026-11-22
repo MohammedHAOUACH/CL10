@@ -1,0 +1,162 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "backend": "cupy:GPU (CUDA_VISIBLE_DEVICES=0)",
+  "chaine_mp_v407_rejouee": {
+   "F196": "(0.01762121718417146+0j)",
+   "F208": "(0.01944236351016411+0j)",
+   "LOOP_v407": 0.019894367886486918
+  },
+  "horloges": {
+   "q_max": 64,
+   "compte": 630,
+   "recompte_marche": 630
+  },
+  "petits_denominateurs": {
+   "compte": 31,
+   "consigne": "horloges ou |csum(S^10)| <= 1e-10 ou |csum(Y_10)| <= 1e-10 : classement float sans valeur, dirigees vers la verification mp (AMENDEMENT V522-bis)"
+  },
+  "serie_approche": {
+   "64": {
+    "rel": 7.943929226347995e-05,
+    "horloge": "pi*3/56"
+   }
+  },
+  "verification_mp": {
+   "candidats_float": 1,
+   "petits_denominateurs_verifies_demandes": 31,
+   "verifies_mp": 25,
+   "budget_s": 240.0,
+   "budget_epuise": true,
+   "temps_s": 241.8
+  },
+  "meilleur_hors_datum": {
+   "canal": "G2b",
+   "pair": [
+    4.201626123751,
+    3.14159265359
+   ],
+   "pair_symetrique": [
+    -4.201626123751,
+    -3.14159265359
+   ],
+   "symetrie_consignee": "read10(\u2212w*) == read10(w*) (B -> B\u2020)",
+   "clock": "pi*3/56",
+   "q": 56,
+   "read10_mp": 2.076399150390295,
+   "gate_rel": 7.943929236249607e-05,
+   "cross_mp": [
+    10,
+    0.9638710997280395
+   ],
+   "classe_horloge": {
+    "g": "0.1682996064423103520604988",
+    "class": "NON-NOMMEE",
+    "class_datum": "SANS-NOM-DATUM",
+    "datum_extension": {}
+   },
+   "datum_hit": false
+  },
+  "meilleur_datum": {
+   "canal": "G2b",
+   "pair": [
+    4.201626123751,
+    3.14159265359
+   ],
+   "pair_symetrique": [
+    -4.201626123751,
+    -3.14159265359
+   ],
+   "symetrie_consignee": "read10(\u2212w*) == read10(w*) (B -> B\u2020)",
+   "clock": "pi*1/2",
+   "q": 2,
+   "read10_mp": 3.3499741484416435e+18,
+   "gate_rel": 1.61322933899112e+18,
+   "cross_mp": null,
+   "classe_horloge": {
+    "g": "1.570796326794896619231322",
+    "class": "CENSITAIRE",
+    "why": "cle censitaire census pi*1/2 (b <= 16)",
+    "class_datum": "SANS-NOM-DATUM",
+    "datum_extension": {}
+   },
+   "datum_hit": true
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1a : V407 paire publiee a pi/4+1e-8 : croisement (196, 0,8857389832503799) float reproduit a 1e-09",
+    "pass": true,
+    "detail": "croisement (196, 0.8857389832477992) (dev 2.58e-12)"
+   },
+   {
+    "name": "E1b : V407 F_10 = 12 509 674 649,634872 reproduit a 1e-06 relatif",
+    "pass": true,
+    "detail": "F_10 = 1.25096734e+10 (rel 1.01e-07)"
+   },
+   {
+    "name": "E1c : V407 porte manquante = 0,07813977373417513 reproduite a 1e-09",
+    "pass": true,
+    "detail": "gate 0.078139773739"
+   },
+   {
+    "name": "E2 : ladder certifiee V276/V209 seule : croisement certifie (n*=208, deficit 0,9898678167368703) a 1e-09 a pi/4+1e-8",
+    "pass": true,
+    "detail": "croisement (208, 0.9898678167301184)"
+   },
+   {
+    "name": "E1d-i : identite inter-moteurs \u2014 ma chaine mp dps50 (poids artefat) vs chain_mp de V407 rejouee ICI, rungs 2..236, max relatif 0.0e+00 (<= 1e-13)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1d : chaine mp dps50 recroise au rung booke 196 et rejoint l'ancre publiee 0,8857389832522354 a 1e-09 (derive d'environnement 2,58e-12 consignee, garde renforcee E1d-i inter-moteurs 1e-13)",
+    "pass": true,
+    "detail": "mp (196, 0.8857389832496525) (ecart ancre 2.58e-12)"
+   },
+   {
+    "name": "E5 : HIT NOMME V520 rejoue en chaine mp dps50 : g = pi*3/56, w* rend read10 = 2,076399150390295 et rel = 7,943929236249607e-05 a 1e-12",
+    "pass": true,
+    "detail": "read10 2.076399150390295 rel 7.943929236249607e-05"
+   },
+   {
+    "name": "E7 : A_fourier(g) == bloch(g) (base finie k \u2208 [-3,3]) a 1e-12 sur trois horloges",
+    "pass": true,
+    "detail": "max 7.11e-15"
+   },
+   {
+    "name": "E4 : chemin dense == chaines simples : unitarite B <= 1e-12, ratios |B^2n|/|B^n| rungs 1..40 a 1e-09 relatif, ladder certifiee batchee a 1e-09 (relatif ou absolu \u2014 rung mal conditionne = petit denominateur, consigne) (voie CPU deterministe)",
+    "pass": true,
+    "detail": "g=0.785398 unit=8.88e-16 ratio=7.44e-16 ladder=0.00e+00 smallcond=0"
+   },
+   {
+    "name": "E4 : chemin dense == chaines simples : unitarite B <= 1e-12, ratios |B^2n|/|B^n| rungs 1..40 a 1e-09 relatif, ladder certifiee batchee a 1e-09 (relatif ou absolu \u2014 rung mal conditionne = petit denominateur, consigne) (voie backend rendu)",
+    "pass": true,
+    "detail": "g=0.436332 unit=1.05e-15 ratio=6.59e-16 ladder=4.73e-13 smallcond=0"
+   },
+   {
+    "name": "E3a : arithmetique de boite : 2 poids consignes (w*, \u2212w* \u2014 read10 identique par symetrie B -> B\u2020, datum consigne)",
+    "pass": true,
+    "detail": "entree de boite : w* = (4.201626123751, 3.14159265359)"
+   },
+   {
+    "name": "E3b : compte Farey q<=64 dans (0, pi/2] == recompte marche independante",
+    "pass": true,
+    "detail": "grille 630, marche 630"
+   },
+   {
+    "name": "E6 : meilleur rel float du sous-boite q <= 64 (paire nommee) == 7,943929236249607e-05 a 1e-10, horloge pi*3/56 (classement V520 reproduit par le moteur dense)",
+    "pass": true,
+    "detail": "rel 7.943929226347995e-05 horloge pi*3/56"
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "duree_s": 376.75078797340393
+ }
+}

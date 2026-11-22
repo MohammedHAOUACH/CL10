@@ -1,0 +1,166 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "sha256_amont": {
+   "v522_officiel": "1e1b631a78863fa281e05f275882ff8aa504508ee27155e7c3848f0ba8b9e8f4",
+   "v523_officiel": "1b688738edc6a2fda25adff4d49a314cd609656364fdde51a4046802951e9f94",
+   "v524_officiel": "337ef9e743163dc566b17c2a61da272a85165527a587fc5ca76805daf1d85084",
+   "v520_ancre": "1a473e3ef41c97ba8757662d9b7a06b869a4385643f894a4f921b1530ec9d4d4"
+  },
+  "gel_v440": {
+   "git_diff_vide": true,
+   "sha256_battery_py": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "ancre_hit_dps80": {
+   "read10": "2.076399150390292494067688",
+   "ecart_vs_v520": "1.28325e-15"
+  },
+  "tribunal_v522": {
+   "clock": "pi*3/56",
+   "read10_mp_v522": 2.076399150390295,
+   "read10_dps50_ici": "2.076399150390292494068",
+   "read10_dps80_ici": "2.076399150390292494067688",
+   "rel_50_80": "2.6670273306792852e-49",
+   "rel_vs_COEF_dps80": "7.9439292e-5",
+   "classe_maxcoeff40": {
+    "class": "NON-NOMMEE",
+    "class_datum": "SANS-NOM-DATUM"
+   }
+  },
+  "tribunal_v523": {
+   "g_star": "0.167389968029050946804370262775",
+   "rel_vs_COEF_dps80_recalcule": "3.5842673e-12",
+   "ecart_rejugement": "2.42764e-28",
+   "classe_maxcoeff40": {
+    "class": "NON-NOMMEE",
+    "class_datum": "SANS-NOM-DATUM"
+   },
+   "statut": "RACINE-HORLOGE-INNOMEE"
+  },
+  "tribunal_v524": {
+   "axe": "w14",
+   "valeur": "3.844738889142464300775113",
+   "rel_vs_COEF_dps80": "4.55025e-15",
+   "grammaire_recoupee": null,
+   "statut": "RACINE-POIDS-HORS-GRAMMAIRE"
+  },
+  "scoreboard": {
+   "W1": {
+    "porte": "cone : gap<1e-8 & A<1e-8 & rho>0,5",
+    "baseline_CL10": "0 de 426",
+    "vague": "0 de 27 points (m,g) ; A_min tribunal dps80 = 1.155942e-08 (m=8, g=1/192)",
+    "ouverte": false
+   },
+   "W2": {
+    "porte": "vitesse : |v-1| <= 5e-4 sous le front",
+    "baseline_CL10": "front franchi a g = 6,98e-03 (V490), hors causalite",
+    "vague": "v2 = [(0.0, False), (0.0, False), (0.0, False), (0.0, False)] sur les 4 presentations (G3) ; |v2-1| = 1",
+    "ouverte": false
+   },
+   "W3": {
+    "porte": "echelle rung-10 : 2,076564111173832 a 1e-04 ou deficit 0,9638787569864106 a 1e-09",
+    "baseline_CL10": "porte manquante 7,8e-02 (V407)",
+    "vague": "meilleur residu deficit-vs-porte = 9.128e-08 (n=3, pi*16/41) ; HIT certifie w=(11(3-sqrt5)/2, pi) (et signe oppose) a pi*3/56 : read10 dps80 = 2.076399150390295 (rel 7.944e-05 <= 1e-04) ; hits verifies = 2, exclus datum = 2 (censitaire pi*1/11)",
+    "ouverte": true,
+    "suivi_V522_V524": {
+     "V522": "CONTACT-HORLOGES-SANS-MONTEE",
+     "V522_meilleur_hors_datum": 7.943929236249607e-05,
+     "V522_serie_qmax": {
+      "64": {
+       "rel": 7.943929226583238e-05,
+       "horloge": "pi*3/56"
+      },
+      "128": {
+       "rel": 7.943929226583238e-05,
+       "horloge": "pi*3/56"
+      },
+      "256": {
+       "rel": 7.943929226583238e-05,
+       "horloge": "pi*3/56"
+      },
+      "512": {
+       "rel": 7.943929226583238e-05,
+       "horloge": "pi*3/56"
+      },
+      "1024": {
+       "rel": 7.943929226583238e-05,
+       "horloge": "pi*3/56"
+      }
+     },
+     "V523": "RACINE-HORLOGE-INNOMEE",
+     "V524": "RACINE-POIDS-HORS-GRAMMAIRE",
+     "racine_nommee": false,
+     "montee_1e_05": false
+    },
+    "etat_apres_chasse": "ouverte a 7,94393e-05, contact consigne racine-innommee hors grammaire"
+   },
+   "W4": {
+    "porte": "une presentation du corpus passe G0-G4 (V440)",
+    "baseline_CL10": "0 de 20 presentations + 1 bloc bande (V509)",
+    "vague": "0 de 4 presentations (toutes rejetees au G0, generateurs non unitaires \u2014 hors grammaire exacte)",
+    "ouverte": false
+   }
+  },
+  "greps_papier_pre_pli": {
+   "A22": 0,
+   "A23": 0,
+   "A24": 0
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0,2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E0-a : statut V522 dans les branches bookees",
+    "pass": true,
+    "detail": "CONTACT-HORLOGES-SANS-MONTEE"
+   },
+   {
+    "name": "E0-b : statut V523 dans les branches bookees",
+    "pass": true,
+    "detail": "RACINE-HORLOGE-INNOMEE"
+   },
+   {
+    "name": "E0-c : statut V524 dans les branches bookees",
+    "pass": true,
+    "detail": "RACINE-POIDS-HORS-GRAMMAIRE"
+   },
+   {
+    "name": "E1 : gel V440 intact (git diff vide sur le dossier, sha256 du .py == sha256 consigne au json V521)",
+    "pass": true,
+    "detail": "sha 8435101c66f8de9d"
+   },
+   {
+    "name": "E2 : ancre HIT NOMME V520 rejouee dps80 : read10(pi*3/56, w*) vs 2,076399150390295 a 1e-13 relatif",
+    "pass": true,
+    "detail": "read10 2.076399150390293 ecart 1.28e-15"
+   },
+   {
+    "name": "E3 : tribunal V522 \u2014 dps50 vs dps80 sur le meilleur candidat hors-datum a 1e-13",
+    "pass": true,
+    "detail": "ecart 2.67e-49"
+   },
+   {
+    "name": "E4 : tribunal V523 \u2014 re-evaluation dps80 de la racine d'horloge a 1e-13",
+    "pass": true,
+    "detail": "ecart 2.43e-28"
+   },
+   {
+    "name": "E5 : tribunal V524 \u2014 re-evaluation dps80 de la racine consignee : convergee => COEF a 1e-13 relatif ; sinon (budget epuise) atterrie a 1e-06, datum consigne",
+    "pass": true,
+    "detail": "rel 4.55e-15 converge=True"
+   },
+   {
+    "name": "E6 : greps papier pre-pli A22/A23/A24 == 0 chacun",
+    "pass": true,
+    "detail": "{'A22': 0, 'A23': 0, 'A24': 0}"
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "duree_s": 68.1717426776886
+ }
+}

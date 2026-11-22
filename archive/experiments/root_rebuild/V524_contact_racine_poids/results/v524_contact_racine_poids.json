@@ -1,0 +1,420 @@
+{
+ "status": "RACINE-POIDS-HORS-GRAMMAIRE",
+ "verdict": "RACINE-POIDS-HORS-GRAMMAIRE",
+ "data": {
+  "backend": "cupy:GPU (AMENDEMENT V522-bis : ladder batchee sur le backend rendu)",
+  "chaine_mp_v407_rejouee": {
+   "F196": "(0.01762121718417146+0j)",
+   "F208": "(0.01944236351016411+0j)",
+   "LOOP_v407": 0.019894367886486918
+  },
+  "axes": [
+   {
+    "axe": "w14",
+    "racines": [
+     {
+      "valeur": "3.844738889142464300775113",
+      "float": 3.844738889142464,
+      "it": 6,
+      "converge": true,
+      "rel_dps80": "3.28889e-39",
+      "grammaire": [
+       {
+        "quantum": "pi/2",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.4476"
+       },
+       {
+        "quantum": "pi/4",
+        "m_plus_proche": 5,
+        "ecart_wsurq_minus_m": "0.1047"
+       },
+       {
+        "quantum": "2pi/5",
+        "m_plus_proche": 3,
+        "ecart_wsurq_minus_m": "0.05955"
+       },
+       {
+        "quantum": "(3-sqrt5)/2",
+        "m_plus_proche": 10,
+        "ecart_wsurq_minus_m": "0.06566"
+       },
+       {
+        "quantum": "pi/8",
+        "m_plus_proche": 10,
+        "ecart_wsurq_minus_m": "0.2095"
+       }
+      ]
+     },
+     {
+      "valeur": "3.857879026768546802422451",
+      "float": 3.857879026768547,
+      "it": 6,
+      "converge": true,
+      "rel_dps80": "1.63025e-39",
+      "grammaire": [
+       {
+        "quantum": "pi/2",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.456"
+       },
+       {
+        "quantum": "pi/4",
+        "m_plus_proche": 5,
+        "ecart_wsurq_minus_m": "0.088"
+       },
+       {
+        "quantum": "2pi/5",
+        "m_plus_proche": 3,
+        "ecart_wsurq_minus_m": "0.07"
+       },
+       {
+        "quantum": "(3-sqrt5)/2",
+        "m_plus_proche": 10,
+        "ecart_wsurq_minus_m": "0.1001"
+       },
+       {
+        "quantum": "pi/8",
+        "m_plus_proche": 10,
+        "ecart_wsurq_minus_m": "0.176"
+       }
+      ]
+     },
+     {
+      "valeur": "4.201627399711860953359627",
+      "float": 4.201627399711861,
+      "it": 5,
+      "converge": true,
+      "rel_dps80": "1.28433e-39",
+      "grammaire": [
+       {
+        "quantum": "pi/2",
+        "m_plus_proche": 3,
+        "ecart_wsurq_minus_m": "0.3252"
+       },
+       {
+        "quantum": "pi/4",
+        "m_plus_proche": 5,
+        "ecart_wsurq_minus_m": "0.3497"
+       },
+       {
+        "quantum": "2pi/5",
+        "m_plus_proche": 3,
+        "ecart_wsurq_minus_m": "0.3435"
+       },
+       {
+        "quantum": "(3-sqrt5)/2",
+        "m_plus_proche": 11,
+        "ecart_wsurq_minus_m": "3.341e-6"
+       },
+       {
+        "quantum": "pi/8",
+        "m_plus_proche": 11,
+        "ecart_wsurq_minus_m": "0.3006"
+       }
+      ]
+     },
+     {
+      "valeur": "4.222203169290906579244637",
+      "float": 4.222203169290907,
+      "it": 5,
+      "converge": true,
+      "rel_dps80": "2.32952e-31",
+      "grammaire": [
+       {
+        "quantum": "pi/2",
+        "m_plus_proche": 3,
+        "ecart_wsurq_minus_m": "0.3121"
+       },
+       {
+        "quantum": "pi/4",
+        "m_plus_proche": 5,
+        "ecart_wsurq_minus_m": "0.3759"
+       },
+       {
+        "quantum": "2pi/5",
+        "m_plus_proche": 3,
+        "ecart_wsurq_minus_m": "0.3599"
+       },
+       {
+        "quantum": "(3-sqrt5)/2",
+        "m_plus_proche": 11,
+        "ecart_wsurq_minus_m": "0.05387"
+       },
+       {
+        "quantum": "pi/8",
+        "m_plus_proche": 11,
+        "ecart_wsurq_minus_m": "0.2482"
+       }
+      ]
+     }
+    ],
+    "encadrements": [
+     [
+      3.8446261237509995,
+      3.8451261237509997
+     ],
+     [
+      3.857626123751,
+      3.8581261237509996
+     ],
+     [
+      4.201626123751,
+      4.2021261237509995
+     ],
+     [
+      4.222126123751,
+      4.222626123751
+     ],
+     [
+      4.443626123751,
+      4.4441261237509995
+     ],
+     [
+      4.460626123751,
+      4.461126123751
+     ],
+     [
+      4.498126123751,
+      4.4986261237509995
+     ],
+     [
+      4.511626123751,
+      4.512126123751
+     ]
+    ]
+   },
+   {
+    "axe": "w50",
+    "racines": [
+     {
+      "valeur": "2.686271284518901174922418",
+      "float": 2.686271284518901,
+      "it": 6,
+      "converge": true,
+      "rel_dps80": "1.1507e-41",
+      "grammaire": [
+       {
+        "quantum": "pi/2",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.2899"
+       },
+       {
+        "quantum": "pi/4",
+        "m_plus_proche": 3,
+        "ecart_wsurq_minus_m": "0.4203"
+       },
+       {
+        "quantum": "2pi/5",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.1377"
+       },
+       {
+        "quantum": "(3-sqrt5)/2",
+        "m_plus_proche": 7,
+        "ecart_wsurq_minus_m": "0.03275"
+       },
+       {
+        "quantum": "pi/8",
+        "m_plus_proche": 7,
+        "ecart_wsurq_minus_m": "0.1595"
+       }
+      ]
+     },
+     {
+      "valeur": "2.699135788855679851823485",
+      "float": 2.69913578885568,
+      "it": 6,
+      "converge": true,
+      "rel_dps80": "3.42565e-47",
+      "grammaire": [
+       {
+        "quantum": "pi/2",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.2817"
+       },
+       {
+        "quantum": "pi/4",
+        "m_plus_proche": 3,
+        "ecart_wsurq_minus_m": "0.4366"
+       },
+       {
+        "quantum": "2pi/5",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.1479"
+       },
+       {
+        "quantum": "(3-sqrt5)/2",
+        "m_plus_proche": 7,
+        "ecart_wsurq_minus_m": "0.06643"
+       },
+       {
+        "quantum": "pi/8",
+        "m_plus_proche": 7,
+        "ecart_wsurq_minus_m": "0.1267"
+       }
+      ]
+     },
+     {
+      "valeur": "2.776387453745414414064411",
+      "float": 2.7763874537454143,
+      "it": 8,
+      "converge": true,
+      "rel_dps80": "4.3005e-36",
+      "grammaire": [
+       {
+        "quantum": "pi/2",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.2325"
+       },
+       {
+        "quantum": "pi/4",
+        "m_plus_proche": 4,
+        "ecart_wsurq_minus_m": "0.465"
+       },
+       {
+        "quantum": "2pi/5",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.2094"
+       },
+       {
+        "quantum": "(3-sqrt5)/2",
+        "m_plus_proche": 7,
+        "ecart_wsurq_minus_m": "0.2687"
+       },
+       {
+        "quantum": "pi/8",
+        "m_plus_proche": 7,
+        "ecart_wsurq_minus_m": "0.07001"
+       }
+      ]
+     },
+     {
+      "valeur": "2.777376701333005638866439",
+      "float": 2.7773767013330057,
+      "it": 8,
+      "converge": true,
+      "rel_dps80": "4.63951e-37",
+      "grammaire": [
+       {
+        "quantum": "pi/2",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.2319"
+       },
+       {
+        "quantum": "pi/4",
+        "m_plus_proche": 4,
+        "ecart_wsurq_minus_m": "0.4637"
+       },
+       {
+        "quantum": "2pi/5",
+        "m_plus_proche": 2,
+        "ecart_wsurq_minus_m": "0.2102"
+       },
+       {
+        "quantum": "(3-sqrt5)/2",
+        "m_plus_proche": 7,
+        "ecart_wsurq_minus_m": "0.2713"
+       },
+       {
+        "quantum": "pi/8",
+        "m_plus_proche": 7,
+        "ecart_wsurq_minus_m": "0.07253"
+       }
+      ]
+     }
+    ],
+    "encadrements": [
+     [
+      2.6860926535900003,
+      2.68659265359
+     ],
+     [
+      2.69909265359,
+      2.69959265359
+     ],
+     [
+      2.77609265359,
+      2.77659265359
+     ],
+     [
+      2.77709265359,
+      2.77759265359
+     ],
+     [
+      2.8190926535900003,
+      2.81959265359
+     ],
+     [
+      2.82859265359,
+      2.82909265359
+     ],
+     [
+      2.84709265359,
+      2.84759265359
+     ],
+     [
+      2.86359265359,
+      2.86409265359
+     ]
+    ]
+   }
+  ],
+  "racines_grammaticales": [],
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1a : V407 paire publiee a pi/4+1e-8 : croisement (196, 0,8857389832503799) float reproduit a 1e-09",
+    "pass": true,
+    "detail": "croisement (196, 0.8857389832477992)"
+   },
+   {
+    "name": "E1b : V407 F_10 = 12 509 674 649,634872 reproduit a 1e-06 relatif",
+    "pass": true,
+    "detail": "rel 1.01e-07"
+   },
+   {
+    "name": "E1c : V407 porte manquante = 0,07813977373417513 reproduite a 1e-09",
+    "pass": true,
+    "detail": "gate 0.078139773739"
+   },
+   {
+    "name": "E2 : ladder certifiee V276/V209 seule : croisement certifie (n*=208, deficit 0,9898678167368703) a 1e-09 a pi/4+1e-8",
+    "pass": true,
+    "detail": "croisement (208, 0.9898678167301184)"
+   },
+   {
+    "name": "E1d-i : identite inter-moteurs \u2014 ma chaine mp dps50 vs chain_mp V407 rejouee ICI, rungs 2..236, max relatif 0.0e+00 (<= 1e-13)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E5 : HIT NOMME V520 rejoue : read10(mp, pi*3/56) == 2,076399150390295 et rel == 7,943929236249607e-05 a 1e-12",
+    "pass": true,
+    "detail": "read10 2.076399150390369 rel 7.943929232699568e-05"
+   },
+   {
+    "name": "E7 : A_fourier(g) == bloch(g) a 1e-12 sur trois horloges",
+    "pass": true,
+    "detail": "max 7.11e-15"
+   },
+   {
+    "name": "E8-axis0 : encadrement REEL \u2014 f = read10 \u2212 COEF change de signe sur [3.701626, 4.701626] (11 encadrements consignes, pas d'extrapolation)",
+    "pass": true,
+    "detail": "11 encadrements"
+   },
+   {
+    "name": "E8-axis1 : encadrement REEL \u2014 f = read10 \u2212 COEF change de signe sur [2.641593, 3.641593] (47 encadrements consignes, pas d'extrapolation)",
+    "pass": true,
+    "detail": "47 encadrements"
+   }
+  ],
+  "status": "RACINE-POIDS-HORS-GRAMMAIRE",
+  "verdict": "RACINE-POIDS-HORS-GRAMMAIRE",
+  "duree_s": 216.6152663230896
+ }
+}

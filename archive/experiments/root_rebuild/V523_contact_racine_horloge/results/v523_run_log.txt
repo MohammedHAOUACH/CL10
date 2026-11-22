@@ -1,0 +1,11 @@
+[    7.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    7.4s] OK   E1a : V407 paire publiee a pi/4+1e-8 : croisement (196, 0,8857389832503799) float reproduit a 1e-09 croisement (196, 0.8857389832477992)
+[    7.4s] OK   E1b : V407 F_10 = 12 509 674 649,634872 reproduit a 1e-06 relatif rel 1.01e-07
+[    7.4s] OK   E1c : V407 porte manquante = 0,07813977373417513 reproduite a 1e-09 gate 0.078139773739
+[    7.4s] OK   E2 : ladder certifiee V276/V209 seule : croisement certifie (n*=208, deficit 0,9898678167368703) a 1e-09 a pi/4+1e-8 croisement (208, 0.9898678167301184)
+[  169.4s] OK   E1d-i : identite inter-moteurs — ma chaine mp dps50 vs chain_mp V407 rejouee ICI, rungs 2..236, max relatif 0.0e+00 (<= 1e-13)
+[  170.3s] OK   E5 : HIT NOMME V520 rejoue : read10(mp dps50, pi*3/56) == 2,076399150390295 et rel == 7,943929236249607e-05 a 1e-12 read10 2.076399150390369 rel 7.943929232699568e-05
+[  170.3s] OK   E7 : A_fourier(g) == bloch(g) a 1e-12 sur trois horloges max 7.11e-15
+[  170.7s] OK   E8 : encadrement REEL — f = read10 − COEF change de signe sur la boite [pi*3/56 − pi/112, +pi/112] (5 encadrements trouves, consignes, pas d'extrapolation) 5 encadrements
+[  207.1s] statut RACINE-HORLOGE-INNOMEE (rationnelles verifiees hors-datum 0 / 0 candidates)
+[  207.1s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V523_contact_racine_horloge/results/v523_contact_racine_horloge.json

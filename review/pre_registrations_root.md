@@ -13320,3 +13320,216 @@ cite la valeur dps80 du hit. Statut agrège : HABITAT-CLOT-POURSUIVI
 W3 releve d'une prochaine vague. Les gardes E_false de V521 (dps80
 1e-13 sur trois ancres, sha256 amont, greps pre-pli 0/0/0/0 et
 REJETEE-AU-G3 == 1) sont inchangees.
+
+## V522–V525 - BOOKING (2026-11-22, ordre auteur « oui — remonte le contact »)
+
+Question de vague : V520 a ouvert W3 (echelle) avec UN nom — w =
+(11(3−sqrt5)/2, pi) (valeurs arrondies de la grille : 4,201626123751 et
+3,14159265359) a l'horloge pi*3/56, read10 = 2,076399150390295 dps50,
+rel 7,943929236249607e-05, certifie dps80 a 0.0e+00 de ecart (V521) —
+et le booking de V520 reservait l'escalade tribunal au declencheur
+1e-09 seul (precedent V489). Le contact est-il une structure de la
+grammaire de l'habitat ou un artefact de grille ? Suivi booke ici, en
+trois boites bornees plus tribunal : (V522) la densite d'horloges
+rapproche-t-elle le contact nomme (Farey q <= 1024, canal G2b rung-10,
+paire nommee + symetrique de signe) ; (V523) la lecture rung-10 de la
+paire nommee a-t-elle une RACINE d'horloge exactement rationnelle
+pi*a/b, b <= 1e6 (lecon V499 « denominator cap 1e6 »), verifiee a
+1e-09 ; (V524) cette lecture a-t-elle une RACINE de poids dans la
+grammaire (q·m, |m| <= 1e6) aux coordonnees tour a tour libres,
+verifiee a 1e-09 ; (V525) tribunal dps80 des trois et tableau W1–W4
+republic. Si une racine nommee survit au filtre datum, le declencheur
+1e-09 (V489) est atteint et la prochaine vague herite de
+l'escalade ; sinon le contact est consigne racine-innomme hors
+grammaire, et c'est le resultat publie.
+
+SCOREBOARD reporte (V521, fixe) : W1 fermee (A_min dps80 1,155942e-08,
+0 de 27 points) ; W2 fermee (G3, |v2−1| = 1) ; W3 OUVERTE a 7,94393e-05
+(nom ci-dessus ; la ligne censitaire pi*1/11 a 6,286e-05 reste mobilier
+exclu) ; W4 fermee (4 presentations MACHINERY-BROKEN au G0). La vague
+ne juge que le suivi de W3 ; les portes fermees ne sont pas rejugees.
+
+Boite commune des quatre experiences : moteur recopie VERBATIM de
+root_rebuild/V520_cinquieme_habitat_quantifie (orbites O14/O50, bloch,
+ladder certifiee 32 V206/V209, factorisation F_n = (|B^{2n}|1/|B^n|1) ×
+F_n^{cert-32}, chaines mp dps50 chain_mp, filtre datum greffe V505 :
+CENSITAIRE ou NOMMEE-DATUM disqualifie). Canal mesure : G2b rung-10
+exclusivement (read10 = 3·(F_10/LOOP)^10 vs COEF = 2,076564111173832 ;
+le canal G2a (deficit a 1e-09) garde son meilleur residu consigne
+9,127710065559569e-08 a n = 3, pi*16/41 (V520) reconfirme dps80 a
+9,127711286804896e-08 (V521) — cette vague ne le densifie pas, consigne
+ici : la boite densifie le canal NOMME). Valeurs de poids = cles
+arrondies a 12 decimales de la grille V520 (datum consigne V520-bis).
+
+Gardes E_false communes (avant tout nombre neuf) :
+- E1a/E1b/E1d/E1d-i : gardes V407 de V520 rejouees verbatim (croisement
+  publie (196, 0,8857389832503799) a 1e-09, F_10 = 12 509 674 649,634872
+  a 1e-06, recroisement mp dps50 et identite inter-moteurs a 1e-13,
+  poids de l'artefat (−24, 7,999999999999996)) ;
+- E2 : ladder certifiee seule — croisement (208, 0,9898678167368703) a
+  1e-09 a pi/4+1e-8 (V276/V209) ;
+- E5 : HIT NOMME rejoue : chaine mp dps50 a g = pi*3/56, w =
+  (4,201626123751, 3,14159265359) rend read10 = 2,076399150390295 et
+  rel = 7,943929236249607e-05 a 1e-12 (ancre du json officiel V520 /
+  tableau V521) ;
+- T0 : 32 threads + CL10_ANGLE=0,2 epingle (chk V511 recopie).
+E_false propres : V522 — E3a/E3b arithmetique de grille (|W| nom = 2
+signes consignes) + compte Farey q <= 1024 recompte independant par
+crible d'Euler ; E4 : garde du chemin de scan (AMENDEMENT V520-quater
+verbatim : bloc batche == chaines simples a 1e-09 relatif, unitarite
+||BB†−I|| <= 1e-12, echantillons paire publiee a pi/4+1e-8 et golden x
+golden a pi*5/36) ; E6 : le meilleur rel G2b sur le sous-boite q <= 64
+doit reproduire 7,943929236249607e-05 a pi*3/56 a 1e-10 (reproduction
+indépendante du classement V520 par le moteur dense) ; V523/V524 —
+encadrement (changement de signe de read10−COEF) avant toute racine,
+racine refinee en dps50 puis dps80, re-evaluation exacte de read10 a la
+racine ; V525 — sha256 des jsons amont + dps80 des certificates amont a
+1e-13.
+
+## V522 - contact-horloges-denses (même ordre)
+
+Question : sur la paire nommee w* = (4,201626123751, 3,14159265359) et
+son symetrique de signe (seules entrees de boite, la paire publiee
+(−24, 7,999999999999996) servant de garde E1, pas d'entree), sur les
+horloges Farey reduites pi·p/q, q <= 1024, 0 < pi·p/q <= pi/2 (grille
+V520 etendue ; lecon V500 : compte exact consigne + recompte par phi
+d'Euler), canal G2b rung-10 : quel est le plus proche contact NON
+CENSITAIRE/SANS-NOM-DATUM, et la montee est-elle reelle ?
+
+MACHINERIE : le bloc dense est vectorise par horloge (produit de
+matrices batche cupy GPU 0 / repli numpy consigne, precedent V520) ;
+la verification des candidats est EN CHAINES MP dps50 (chain_mp de
+V520 — voie exacte independante du bloc batche), budget 240 s,
+candidats tries par rel float croissant, nmax mp = 38 (precedent
+V520-ter) ; le filtre datum classe chaque horloge candidate (V505).
+Duree : officiel <= 10 min au backend rendu.
+
+STATUTS BOOKES : meilleur rel verifie hors-datum r* —
+`CONTACT-HORLOGES-SOUS-1e-09-{horloge}` (reserve ; declencheur V489) ;
+`CONTACT-HORLOGES-MONTE-{horloge}` si r* <= 1e-05 ;
+`CONTACT-HORLOGES-SANS-MONTEE` sinon — le plus proche (rel, horloge,
+classe datum) est consigne dans TOUS les cas, y compris entre 1e-05 et
+7,94393e-05 (amelioration sans porte : consignee au json et au ledger,
+sans statut de porte). Fumee : V522_DEV_SMOKE=1 (q <= 32, gardes
+complets, aucun verdict).
+
+## V523 - contact-racine-horloge (même ordre)
+
+Question : a poids fixe w*, la fonction read10(g) − COEF (canal G2b,
+chaines mp) change-t-elle de signe pres de pi*3/56, et sa racine g* est-
+elle EXACTEMENT un nom d'horloge de la grammaire Farey — g*/pi = a/b
+entiers, b <= 1e6 (cap consigne, lecon V499), residu pslq/ fractions
+continues consigne a dps80 — avec re-evaluation exacte |read10 −
+COEF|/COEF <= 1e-09 a l'horloge nommee et filtre datum vert ?
+
+BOITE BORNEE : recherche d'encadrements sur [pi*3/56 − pi/112, pi*3/56
++ pi/112] (la demi-pas de la grille q = 56), 4097 points float64
+(moteur dense), puis refinement secante en dps50 (<= 80 evaluations de
+chain_mp, budget 240 s consigne) ; la racine rendue est refinee et
+evaluee en dps80. Table des convergents de g*/pi (denominateurs <= 1e6)
+consignee.
+
+STATUTS BOOKES : `RACINE-HORLOGE-NOMMEE-pi*{a}/{b}` si racine
+rationnelle verifiee (<= 1e-09, hors-datum) ; `RACINE-HORLOGE-INNOMEE`
+sinon — g* (25 chiffres), distance au convergent de plus petit
+denominateur et tableau des convergents consignes. Fumee :
+V523_DEV_SMOKE=1 (grille ampucee 512 points, racine en 20 iterations,
+aucun verdict).
+
+## V524 - contact-racine-poids (même ordre)
+
+Question : a horloge fixe pi*3/56, la lecture rung-10 a-t-elle une
+racine dans la grammaire de poids — coordonnee w14 libre (w50 fixe a
+3,14159265359), puis coordonnee w50 libre (w14 fixe a 4,201626123751) :
+read10 − COEF change de signe, la racine est-elle q·m avec q ∈ {pi/2,
+pi/4, 2pi/5, (3−sqrt5)/2, pi/8}, m entier, |m| <= 1e6 (cap consigne),
+re-evaluation exacte <= 1e-09 ?
+
+BOITE BORNEE : balayage float64 sur [v − 0,5, v + 0,5] par coordonnee
+(2001 points), encadrement, secante dps50 (<= 80 evaluations, budget
+240 s consigne), dps80 a la racine ; test d'appartenance a la grammaire
+par m = racine/q entier a 1e-12 pres (toutes les grainas, deux
+coordonnees) ; la valeur w* de la paire nommee est l'ancre E5.
+
+STATUTS BOOKES : `RACINE-POIDS-GRAMMATIQUE-{quantum}*{m}` si une
+coordonnee racine est dans la grammaire et verifiee <= 1e-09 ;
+`RACINE-POIDS-HORS-GRAMMAIRE` sinon — racines (25 chiffres) et
+plus proches ecarts-a-la-grammaire consignes. Fumee : V524_DEV_SMOKE=1
+(201 points, 20 iterations, aucun verdict).
+
+## V525 - contact-tribunal-cloture (même ordre)
+
+Patron V521 (lui-meme patron V510) : rejouer a dps80 — (1) le meilleur
+candidat verifie de V522 (chaine mp dps80, ecart dps50-vs-dps80 a
+1e-13) ; (2) la racine de V523 (read10 dps80 a g*, ecarts a COEF) ;
+(3) la racine de V524 ; re-classer au filtre datum a maxcoeff 40 (les
+racines sont des reels, pas des grilles) ; sha256 des trois jsons
+amont + gel V440 intact revifie (git diff vide, sha256 == freeze —
+la batterie n'est pas rejugee, son gel reste scelle) ; publier le
+tableau W1–W4 reporte avec la ligne W3 mise a jour (valeur de la
+chasse) et les statuts bookes reproduits litteralement.
+
+STATUTS BOOKES : `CONTACT-CLOT-JUGE` si aucune racine nommee (V523,
+V524) et aucune montee <= 1e-05 (V522) — le contact est consigne
+artefact de bornes, W3 reste ouverte a 7,94393e-05 sans suivi ouvert ;
+`CONTACT-CLOT-POURSUIVI` sinon — declencheur 1e-09 (V489) atteint,
+l'escalade releve d'une prochaine vague (la vague ne s'etend pas).
+E_false : dps80 <= 1e-13 sur les trois certificates ; sha256 amont ;
+greps papier pre-pli 0 chacun. Fumee : V525_DEV_SMOKE=1 (aucun
+verdict). Duree : <= 10 min.
+
+## Greps papier bookés (V522–V525)
+
+- A22 (paragraphe de vague contact) : « denser clocks to q 1024 do not
+  lift the named habitat contact below one part in a hundred thousand »
+  — compte actuel dans doc/ : 0 ; attendu apres pli : 1 dans
+  final_publication.md et 1 dans le texte du pdf. AMENDEMENT reserve si
+  V522 rend CONTACT-HORLOGES-MONTE-* : ancre amendee (precedent O5 de
+  V514) et amendement consigne au paragraphe contact.
+- A23 (paragraphe de vague contact) : « the clock-root and weight-root
+  of the contact are measured, and the grammar holds no closer name »
+  — compte actuel : 0 ; attendu : 1. AMENDEMENT reserve si V523 ou V524
+  rend une racine NOMMEE/GRAMMATIQUE.
+- A24 (ligne O8 (cont.)) : « the fifth-division contact of the habitat
+  is a root of the frozen grammar, not a name in it » — compte actuel :
+  0 ; attendu : 1. AMENDEMENT reserve dans le meme cas.
+- Comptes des litteraux francais rendus dans le pdf (texte sans
+  blancs) : chaque statut rendu == 1 ; verifications que les statuts
+  V518–V521 rendus restent aux comptes consignés a l'annexe precedente
+  (HABITAT-CLOT-POURSUIVI passe de 1 a 2 si V525 le rend aussi —
+  consigne ici : attendu 2 si CONTACT-CLOT-POURSUIVI, 1 sinon).
+
+Total corpus attendu apres la vague : « Le corpus est a 430 experiences
+(414 publication), 424 PASS + 6 rouges. » -> « Le corpus est a 434
+experiences (418 publication), 428 PASS + 6 rouges. » (+4 experiences,
++4 publication, +4 PASS si les quatre officiels passent ; ajuste si un
+officiel vire rouge, formule consinee : rouges += 1, publication -= 1).
+
+AMENDEMENT V522 (consigne a l'inscription, avant premiere execution,
+precedent V520 « le compte de l'ordre etait une estimation — la grille
+enoncee fait foi ») : le compte d'horloges Farey q <= 1024 dans
+(0, pi/2] n'est pas enonce a l'avance ; il sera compte EXACTEMENT au
+run et recroise par le crible d'Euler (E3b). Le choix « q <= 1024 » est
+la borne bookee ; si la garde de duree (<= 10 min) force un backend, le
+repli est consigne (precedent V520 : cupy GPU 0 nomme comme machinerie
+de scan, numpy fallback consigne) sans changement de semantique.
+
+AMENDEMENT V522-bis (consigne a la fumee, avant toute execution
+officielle ; precedent V520-quater « le premier run avait un bug de
+machinerie dans le chemin de scan — la garde voit le chemin, pas seule-
+ment les chaines ») : la garde E4 fumee a revele que la ladder
+certifiee batchee sur GPU est SANS VALEUR DE CLASSEMENT aux horloges ou
+le denominateur csum(S^10) (ou le numerateur csum(Y_10)) est un petit
+denominateur (|.| <= 1e-10) — a l'horloge-pairie pi/4+1e-8, la voie GPU
+differe de la chaine simple d'un facteur 2,24 aux rungs 2, 6, 10 (datum
+consigne au log E4), la voie CPU batchee etant identique a la chaine
+simple. Rectifications de machinerie sans changement de semantique :
+(1) E4 scindee — echantillon paire publiee a pi/4+1e-8 rejoue sur la
+voie CPU deterministe (ratios relatifs 1e-09 + ladder relative OU
+absolue 1e-09), echantillon golden x golden a pi*5/36 rejoue sur le
+backend rendu ; datum GPU-vs-simple consigne au log ; (2) le scan
+CONSIGTE le compte d'horloges a petit denominateur et les DIRIGE TOUTES
+vers la verification mp (budget 240 s, epuisement consigne) — le
+classement float ne peut plus cacheter un vrai contact derriere un rung
+mal conditionne. Boite, seuils, filtre datum, gardes E1/E2/E3/E5/E6/E7
+invariants.

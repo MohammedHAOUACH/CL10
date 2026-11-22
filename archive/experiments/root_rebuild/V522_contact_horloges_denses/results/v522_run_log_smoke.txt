@@ -1,0 +1,17 @@
+[    2.1s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    2.2s] OK   E1a : V407 paire publiee a pi/4+1e-8 : croisement (196, 0,8857389832503799) float reproduit a 1e-09 croisement (196, 0.8857389832477992) (dev 2.58e-12)
+[    2.2s] OK   E1b : V407 F_10 = 12 509 674 649,634872 reproduit a 1e-06 relatif F_10 = 1.25096734e+10 (rel 1.01e-07)
+[    2.2s] OK   E1c : V407 porte manquante = 0,07813977373417513 reproduite a 1e-09 gate 0.078139773739
+[    2.2s] OK   E2 : ladder certifiee V276/V209 seule : croisement certifie (n*=208, deficit 0,9898678167368703) a 1e-09 a pi/4+1e-8 croisement (208, 0.9898678167301184)
+[  132.8s] OK   E1d-i : identite inter-moteurs — ma chaine mp dps50 (poids artefat) vs chain_mp de V407 rejouee ICI, rungs 2..236, max relatif 0.0e+00 (<= 1e-13)
+[  132.8s] OK   E1d : chaine mp dps50 recroise au rung booke 196 et rejoint l'ancre publiee 0,8857389832522354 a 1e-09 (derive d'environnement 2,58e-12 consignee, garde renforcee E1d-i inter-moteurs 1e-13) mp (196, 0.8857389832496525) (ecart ancre 2.58e-12)
+[  134.8s] OK   E5 : HIT NOMME V520 rejoue en chaine mp dps50 : g = pi*3/56, w* rend read10 = 2,076399150390295 et rel = 7,943929236249607e-05 a 1e-12 read10 2.076399150390295 rel 7.943929236249607e-05
+[  134.8s] OK   E7 : A_fourier(g) == bloch(g) (base finie k ∈ [-3,3]) a 1e-12 sur trois horloges max 7.11e-15
+[  134.8s] OK   E4 : chemin dense == chaines simples : unitarite B <= 1e-12, ratios |B^2n|/|B^n| rungs 1..40 a 1e-09 relatif, ladder certifiee batchee a 1e-09 (relatif ou absolu — rung mal conditionne = petit denominateur, consigne) (voie CPU deterministe) g=0.785398 unit=8.88e-16 ratio=7.44e-16 ladder=0.00e+00 smallcond=0
+[  134.9s] OK   E4 : chemin dense == chaines simples : unitarite B <= 1e-12, ratios |B^2n|/|B^n| rungs 1..40 a 1e-09 relatif, ladder certifiee batchee a 1e-09 (relatif ou absolu — rung mal conditionne = petit denominateur, consigne) (voie backend rendu) g=0.436332 unit=1.05e-15 ratio=6.59e-16 ladder=4.73e-13 smallcond=0
+[  134.9s] OK   E3a : arithmetique de boite : 2 poids consignes (w*, −w* — read10 identique par symetrie B -> B†, datum consigne) entree de boite : w* = (4.201626123751, 3.14159265359)
+[  134.9s] OK   E3b : compte Farey q<=64 dans (0, pi/2] == recompte marche independante grille 630, marche 630
+[  134.9s] scan dense : 630 horloges x 1 paire (canal G2b rung-10)
+[  134.9s] horloges 630/630 : meilleur rel partiel 7.944e-05 (petits denominateurs 31)
+[  134.9s] OK   E6 : meilleur rel float du sous-boite q <= 64 (paire nommee) == 7,943929236249607e-05 a 1e-10, horloge pi*3/56 (classement V520 reproduit par le moteur dense) rel 7.943929226347995e-05 horloge pi*3/56
+[  376.8s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V522_contact_horloges_denses/results/v522_contact_horloges_denses_smoke.json

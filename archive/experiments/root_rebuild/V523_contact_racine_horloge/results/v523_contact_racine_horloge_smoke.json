@@ -1,0 +1,289 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "backend": "cupy:GPU (AMENDEMENT V522-bis : ladder batchee sur le backend rendu, petits denominateurs conserves au scan)",
+  "chaine_mp_v407_rejouee": {
+   "F196": "(0.01762121718417146+0j)",
+   "F208": "(0.01944236351016411+0j)",
+   "LOOP_v407": 0.019894367886486918
+  },
+  "racines": [
+   {
+    "float": 0.167389968029052,
+    "g_star": "0.167389968029052010143092671919",
+    "it": 13,
+    "converge": true,
+    "read10_dps80": "2.07656411115875666157790294879",
+    "rel_dps80": "7.25975e-12",
+    "convergents_1e6": [
+     [
+      4,
+      75
+     ],
+     [
+      13,
+      244
+     ],
+     [
+      56,
+      1051
+     ],
+     [
+      69,
+      1295
+     ],
+     [
+      1436,
+      26951
+     ],
+     [
+      7249,
+      136050
+     ],
+     [
+      30432,
+      571151
+     ],
+     [
+      37681,
+      707201
+     ]
+    ],
+    "meilleur_convergent": {
+     "a": 37681,
+     "b": 707201,
+     "ecart_gstar_sur_pi": "8.84945e-14"
+    },
+    "pslq_1_gsurpi": null
+   },
+   {
+    "float": 0.16768385012865358,
+    "g_star": "0.167683850128653589982071434772",
+    "it": 8,
+    "converge": true,
+    "read10_dps80": "2.076564111173832",
+    "rel_dps80": "5.88544e-40",
+    "convergents_1e6": [
+     [
+      4,
+      75
+     ],
+     [
+      15,
+      281
+     ],
+     [
+      34,
+      637
+     ],
+     [
+      355,
+      6651
+     ],
+     [
+      1454,
+      27241
+     ],
+     [
+      3263,
+      61133
+     ],
+     [
+      7980,
+      149507
+     ],
+     [
+      27203,
+      509654
+     ]
+    ],
+    "meilleur_convergent": {
+     "a": 27203,
+     "b": 509654,
+     "ecart_gstar_sur_pi": "1.33302e-12"
+    },
+    "pslq_1_gsurpi": null
+   },
+   {
+    "float": 0.16829958169339265,
+    "g_star": "0.168299581693392661301012781522",
+    "it": 7,
+    "converge": true,
+    "read10_dps80": "2.07656411117613927831311631148",
+    "rel_dps80": "1.1111e-12",
+    "convergents_1e6": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      1,
+      19
+     ],
+     [
+      3,
+      56
+     ]
+    ],
+    "meilleur_convergent": {
+     "a": 3,
+     "b": 56,
+     "ecart_gstar_sur_pi": "7.87783e-9"
+    },
+    "pslq_1_gsurpi": null
+   },
+   {
+    "float": 0.17266950792266164,
+    "g_star": "0.17266950792266164374046859984",
+    "it": 9,
+    "converge": true,
+    "read10_dps80": "2.07656411117361381176287213169",
+    "rel_dps80": "1.05072e-13",
+    "convergents_1e6": [
+     [
+      1,
+      18
+     ],
+     [
+      5,
+      91
+     ],
+     [
+      31,
+      564
+     ],
+     [
+      36,
+      655
+     ],
+     [
+      139,
+      2529
+     ],
+     [
+      870,
+      15829
+     ],
+     [
+      4489,
+      81674
+     ],
+     [
+      5359,
+      97503
+     ]
+    ],
+    "meilleur_convergent": {
+     "a": 5359,
+     "b": 97503,
+     "ecart_gstar_sur_pi": "1.2914e-12"
+    },
+    "pslq_1_gsurpi": null
+   },
+   {
+    "float": 0.18665811761981924,
+    "g_star": "0.186658117619819248378667903302",
+    "it": 8,
+    "converge": true,
+    "read10_dps80": "2.07656411117207008083928499023",
+    "rel_dps80": "8.48478e-13",
+    "convergents_1e6": [
+     [
+      65,
+      1094
+     ],
+     [
+      384,
+      6463
+     ],
+     [
+      833,
+      14020
+     ],
+     [
+      1217,
+      20483
+     ],
+     [
+      4484,
+      75469
+     ],
+     [
+      5701,
+      95952
+     ],
+     [
+      10185,
+      171421
+     ],
+     [
+      46441,
+      781636
+     ]
+    ],
+    "meilleur_convergent": {
+     "a": 46441,
+     "b": 781636,
+     "ecart_gstar_sur_pi": "6.02118e-13"
+    },
+    "pslq_1_gsurpi": null
+   }
+  ],
+  "racines_rationnelles": [],
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1a : V407 paire publiee a pi/4+1e-8 : croisement (196, 0,8857389832503799) float reproduit a 1e-09",
+    "pass": true,
+    "detail": "croisement (196, 0.8857389832477992)"
+   },
+   {
+    "name": "E1b : V407 F_10 = 12 509 674 649,634872 reproduit a 1e-06 relatif",
+    "pass": true,
+    "detail": "rel 1.01e-07"
+   },
+   {
+    "name": "E1c : V407 porte manquante = 0,07813977373417513 reproduite a 1e-09",
+    "pass": true,
+    "detail": "gate 0.078139773739"
+   },
+   {
+    "name": "E2 : ladder certifiee V276/V209 seule : croisement certifie (n*=208, deficit 0,9898678167368703) a 1e-09 a pi/4+1e-8",
+    "pass": true,
+    "detail": "croisement (208, 0.9898678167301184)"
+   },
+   {
+    "name": "E1d-i : identite inter-moteurs \u2014 ma chaine mp dps50 vs chain_mp V407 rejouee ICI, rungs 2..236, max relatif 0.0e+00 (<= 1e-13)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E5 : HIT NOMME V520 rejoue : read10(mp dps50, pi*3/56) == 2,076399150390295 et rel == 7,943929236249607e-05 a 1e-12",
+    "pass": true,
+    "detail": "read10 2.076399150390369 rel 7.943929232699568e-05"
+   },
+   {
+    "name": "E7 : A_fourier(g) == bloch(g) a 1e-12 sur trois horloges",
+    "pass": true,
+    "detail": "max 7.11e-15"
+   },
+   {
+    "name": "E8 : encadrement REEL \u2014 f = read10 \u2212 COEF change de signe sur la boite [pi*3/56 \u2212 pi/112, +pi/112] (5 encadrements trouves, consignes, pas d'extrapolation)",
+    "pass": true,
+    "detail": "5 encadrements"
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "duree_s": 226.22847938537598
+ }
+}

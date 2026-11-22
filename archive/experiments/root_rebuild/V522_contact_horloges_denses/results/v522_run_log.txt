@@ -1,0 +1,37 @@
+[   92.5s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[   92.6s] OK   E1a : V407 paire publiee a pi/4+1e-8 : croisement (196, 0,8857389832503799) float reproduit a 1e-09 croisement (196, 0.8857389832477992) (dev 2.58e-12)
+[   92.6s] OK   E1b : V407 F_10 = 12 509 674 649,634872 reproduit a 1e-06 relatif F_10 = 1.25096734e+10 (rel 1.01e-07)
+[   92.6s] OK   E1c : V407 porte manquante = 0,07813977373417513 reproduite a 1e-09 gate 0.078139773739
+[   92.6s] OK   E2 : ladder certifiee V276/V209 seule : croisement certifie (n*=208, deficit 0,9898678167368703) a 1e-09 a pi/4+1e-8 croisement (208, 0.9898678167301184)
+[  211.8s] OK   E1d-i : identite inter-moteurs — ma chaine mp dps50 (poids artefat) vs chain_mp de V407 rejouee ICI, rungs 2..236, max relatif 0.0e+00 (<= 1e-13)
+[  211.8s] OK   E1d : chaine mp dps50 recroise au rung booke 196 et rejoint l'ancre publiee 0,8857389832522354 a 1e-09 (derive d'environnement 2,58e-12 consignee, garde renforcee E1d-i inter-moteurs 1e-13) mp (196, 0.8857389832496525) (ecart ancre 2.58e-12)
+[  213.7s] OK   E5 : HIT NOMME V520 rejoue en chaine mp dps50 : g = pi*3/56, w* rend read10 = 2,076399150390295 et rel = 7,943929236249607e-05 a 1e-12 read10 2.076399150390295 rel 7.943929236249607e-05
+[  213.7s] OK   E7 : A_fourier(g) == bloch(g) (base finie k ∈ [-3,3]) a 1e-12 sur trois horloges max 7.11e-15
+[  213.7s] OK   E4 : chemin dense == chaines simples : unitarite B <= 1e-12, ratios |B^2n|/|B^n| rungs 1..40 a 1e-09 relatif, ladder certifiee batchee a 1e-09 (relatif ou absolu — rung mal conditionne = petit denominateur, consigne) (voie CPU deterministe) g=0.785398 unit=8.88e-16 ratio=7.44e-16 ladder=0.00e+00 smallcond=0
+[  213.8s] OK   E4 : chemin dense == chaines simples : unitarite B <= 1e-12, ratios |B^2n|/|B^n| rungs 1..40 a 1e-09 relatif, ladder certifiee batchee a 1e-09 (relatif ou absolu — rung mal conditionne = petit denominateur, consigne) (voie backend rendu) g=0.436332 unit=1.05e-15 ratio=6.59e-16 ladder=4.73e-13 smallcond=0
+[  213.9s] OK   E3a : arithmetique de boite : 2 poids consignes (w*, −w* — read10 identique par symetrie B -> B†, datum consigne) entree de boite : w* = (4.201626123751, 3.14159265359)
+[  213.9s] OK   E3b : compte Farey q<=1024 dans (0, pi/2] == recompte marche independante grille 159482, marche 159482
+[  213.9s] scan dense : 159482 horloges x 1 paire (canal G2b rung-10)
+[  214.4s] horloges 8192/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 406)
+[  214.9s] horloges 16384/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 814)
+[  215.3s] horloges 24576/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 1223)
+[  215.8s] horloges 32768/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 1628)
+[  216.3s] horloges 40960/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 2039)
+[  216.7s] horloges 49152/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 2438)
+[  217.2s] horloges 57344/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 2852)
+[  217.7s] horloges 65536/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 3257)
+[  218.2s] horloges 73728/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 3664)
+[  218.6s] horloges 81920/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 4068)
+[  219.1s] horloges 90112/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 4480)
+[  219.6s] horloges 98304/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 4887)
+[  220.0s] horloges 106496/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 5301)
+[  220.5s] horloges 114688/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 5691)
+[  221.0s] horloges 122880/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 6117)
+[  221.5s] horloges 131072/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 6512)
+[  221.9s] horloges 139264/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 6927)
+[  222.4s] horloges 147456/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 7322)
+[  222.9s] horloges 155648/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 7743)
+[  223.1s] horloges 159482/159482 : meilleur rel partiel 7.944e-05 (petits denominateurs 7928)
+[  223.1s] OK   E6 : meilleur rel float du sous-boite q <= 64 (paire nommee) == 7,943929236249607e-05 a 1e-10, horloge pi*3/56 (classement V520 reproduit par le moteur dense) rel 7.943929226583238e-05 horloge pi*3/56
+[  464.6s] statut CONTACT-HORLOGES-SANS-MONTEE (verifies hors-datum 22, datum 2)
+[  464.6s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V522_contact_horloges_denses/results/v522_contact_horloges_denses.json

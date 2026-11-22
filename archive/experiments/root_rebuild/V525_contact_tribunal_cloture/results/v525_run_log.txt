@@ -1,0 +1,12 @@
+[    1.7s] OK   T0-threads : 32 threads + CL10_ANGLE=0,2 epingle
+[    1.7s] OK   E0-a : statut V522 dans les branches bookees CONTACT-HORLOGES-SANS-MONTEE
+[    1.7s] OK   E0-b : statut V523 dans les branches bookees RACINE-HORLOGE-INNOMEE
+[    1.7s] OK   E0-c : statut V524 dans les branches bookees RACINE-POIDS-HORS-GRAMMAIRE
+[    1.7s] OK   E1 : gel V440 intact (git diff vide sur le dossier, sha256 du .py == sha256 consigne au json V521) sha 8435101c66f8de9d
+[    3.6s] OK   E2 : ancre HIT NOMME V520 rejouee dps80 : read10(pi*3/56, w*) vs 2,076399150390295 a 1e-13 relatif read10 2.076399150390293 ecart 1.28e-15
+[    7.4s] OK   E3 : tribunal V522 — dps50 vs dps80 sur le meilleur candidat hors-datum a 1e-13 ecart 2.67e-49
+[    8.4s] OK   E4 : tribunal V523 — re-evaluation dps80 de la racine d'horloge a 1e-13 ecart 2.43e-28
+[    9.4s] OK   E5 : tribunal V524 — re-evaluation dps80 de la racine consignee : convergee => COEF a 1e-13 relatif ; sinon (budget epuise) atterrie a 1e-06, datum consigne rel 4.55e-15 converge=True
+[    9.4s] OK   E6 : greps papier pre-pli A22/A23/A24 == 0 chacun {'A22': 0, 'A23': 0, 'A24': 0}
+[    9.4s] statut CONTACT-CLOT-JUGE (nommee523=False gram524=False monte522=False)
+[    9.4s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V525_contact_tribunal_cloture/results/v525_contact_tribunal_cloture.json
