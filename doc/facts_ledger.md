@@ -6709,5 +6709,30 @@ nommes, pas une absence muette. Gel V440 intact, zero presentation
 inventee, amendements d'ancres A25/A27 consignes (precedent V514/
 V518), A26 rendue telle quelle (R4 fermee).
 
+CORRECTION GLOBALE DU COMPAGNON (ordre auteur « corrige toute la
+theorie », 2026-11-23, zero experience nouvelle) : le compagnon de
+validation (run_validation.py) ne reconnaissait plus les verdicts du
+corpus depuis V444 — 65 expériences root_rebuild comptées à tort
+« no_verdict » puis FAILED (schémas json status/checks sans cle « pass »,
+checks au niveau racine ou sous data, cle « ok » au lieu de « pass »,
+V444 status en liste). Le rollup affichait 368 PASS + 71 FAILED ; il
+rendait le compte du ledger faux depuis 96 pliages. Correction :
+reconnaissance des deux familles de schémas bookées (_is_verdict /
+_normalize — pass = toutes les gardes bookées vertes ET statut rendu
+hors T0-GARDE-ECHEC/MACHINERY-BROKEN), bucket NO-VERDICT distinct pour
+les procédures interrompues sur ordre et pliées sans verdict (V455,
+consignée INTERROMPU au README — ni PASS ni FAILED), exclusion des
+_smoke.json du choix du verdict, préférence de nom insensible à la
+casse. Rollup aligné sur le ledger : 432 PASS + 6 rouges bookés
+(V369/V373/V374/V381/V457/V461) + 1 NO-VERDICT (V455) sur 439 dossiers.
+Fingerprints re-baselines sur les verdicts disque (--seed-fingerprints)
+— le gate incrémental ne relance plus le corpus entier et surtout ne
+re-écrit aucun json officiel (la chaine sha256 V526→V529 est préservee).
+pytest 14/14. PAPIER : datum périmé corrigé ligne O10 — « gap à Γ fermé
+à ≤ 6,4e-10 » contredisait le json publie V490 (valeur publiee
+6,43e-10 a g = 1/144, amendement V526 consigne a l'annexe) ; l'enonce
+porte desormais 6,43e-10 avec la clause d'amendement. pdf reconstruit,
+77 p., clause certifiee dans le pdf.
+
 Le corpus est a 438 experiences (422 publication), 432 PASS
 + 6 rouges.

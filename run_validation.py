@@ -69,17 +69,56 @@ def verdict_file(exp_dir):
     # glob() n'est PAS trie : on choisit deterministement le JSON qui
     # EST un verdict (cle "pass" presente), en priorite celui nomme
     # d'apres l'experience ; les meta (fig*.meta.json) sont ignorees.
-    jfs = sorted(glob.glob(os.path.join(residir, "*.json")))
+    jfs = sorted(j for j in glob.glob(os.path.join(residir, "*.json"))
+                 if not os.path.basename(j).endswith("_smoke.json"))
     preferred = [j for j in jfs
-                 if os.path.basename(j) == os.path.basename(exp_dir) + ".json"]
+                 if os.path.basename(j).lower()
+                 == os.path.basename(exp_dir).lower() + ".json"]
     for jf in preferred + [j for j in jfs if j not in preferred]:
         try:
             d = json.load(open(jf))
         except Exception:  # noqa: BLE001
             continue
-        if isinstance(d, dict) and "pass" in d:
+        if isinstance(d, dict) and _is_verdict(d):
             return jf
     return None
+
+
+def _is_verdict(d):
+    """Verdict schemas booked in the corpus: the classic one (explicit
+    "pass" key) and the root_rebuild family (rendered "status" and/or a
+    booked-guard "checks" list, at top level or under "data", from V444)."""
+    if "pass" in d:
+        return True
+    if isinstance(d.get("checks"), list):
+        return True
+    return ("status" in d and isinstance(d.get("data"), dict)
+            and "checks" in d["data"])
+
+
+def _normalize(d):
+    """Fold the root_rebuild schemas into the runner's verdict shape:
+    pass = every booked guard green and the rendered status not a
+    machinery/guard failure; the rendered French status is the verdict."""
+    if "pass" in d:
+        d = dict(d)
+        d.setdefault("status", "no_verdict")
+        return d
+    data = d.get("data", {})
+    checks = d.get("checks") or data.get("checks", [])
+    status = d.get("status", "")
+    if not isinstance(status, str):
+        status = ",".join(str(s) for s in status)
+    broken = status.startswith(("T0-GARDE-ECHEC", "MACHINERY-BROKEN",
+                                "SMOKE"))
+    d = dict(d)
+    d["status"] = status
+    d["pass"] = (not broken) and all(
+        bool(c.get("pass", c.get("ok", False))) for c in checks)
+    d["inconclusive"] = False
+    d["wall_time"] = data.get("duree_s") or d.get("duration_s")
+    d.setdefault("tier", None)
+    return d
 
 
 def read_verdict(exp_dir):
@@ -87,7 +126,7 @@ def read_verdict(exp_dir):
     if jf is None:
         return None
     try:
-        return json.load(open(jf))
+        return _normalize(json.load(open(jf)))
     except Exception:  # noqa: BLE001
         return None
 
@@ -447,7 +486,16 @@ def main():
     # rollup says so instead of folding it into the failure count.
     n_inconclusive = sum(1 for r in results
                          if r.get("inconclusive") and not r["pass"])
-    n_failed = n - n_pass - n_inconclusive
+    # an experiment folded from disk with NO verdict JSON at all is a booked
+    # interruption (author-ordered stop, folded as a procedure, e.g. V455):
+    # it is neither a pass nor a failed check - it is listed apart.  A run
+    # that crashed in THIS run (returncode set) stays FAILED.
+    n_no_verdict = sum(1 for r in results
+                       if not r["pass"] and not r.get("inconclusive")
+                       and r.get("status") == "no_verdict"
+                       and not r.get("crashed")
+                       and r.get("returncode") is None)
+    n_failed = (n - n_pass - n_inconclusive - n_no_verdict)
     # the hard-tier verdict: tiers 0-3 all PASS - the one object, the
     # kinematics, the dynamics, the anomaly-free matter and the 5/3
     # normalisation.  Tier 4 is the exploration programme, tier 5 the
@@ -474,6 +522,7 @@ def main():
         "n": n,
         "n_pass": n_pass,
         "n_inconclusive": n_inconclusive,
+        "n_no_verdict": n_no_verdict,
         "n_failed": n_failed,
         "pass": bool(n_failed == 0),
         "backend_parent": E._BACKEND,
@@ -515,6 +564,7 @@ def main():
             json.dump(fps, f, indent=1)
     print("=" * 68)
     print(f"  ->  {n_pass} PASS + {n_inconclusive} INCONCLUSIVE + "
+          f"{n_no_verdict} NO-VERDICT (interrompus plies, e.g. V455) + "
           f"{n_failed} FAILED of {n}  ->  results/validation_summary.json")
     vstr = ("hard tier MET (the root, the kinematics, the unitary causal "
             "dynamics, the anomaly-free matter, the 5/3)"
