@@ -14470,3 +14470,109 @@ MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA) » — le reste de
 la phrase bookee (huit pistes hors cible) est frappe de faux par V541,
 la contingence s'y substitue mot a mot. GREP PAPIER BOOQUE : fragment
 « MECANISME-TROUVE » >= 1 dans le pdf.
+
+## V547 - tribunal-porte-fermee (2026-11-23, ordre auteur « ferme cette
+porte ouverte » ; 132e experience)
+
+QUESTION BOOKEE : la derniere porte ouverte du programme mecanisme m_H
+est l'axiome d'extension de l'auteur (pli V465, repris V537/V546) :
+fournir une extension de la racine supplyant le mecanisme qui calcule
+l'exposant nomme 3/4 comme ratio de masse. L'ordre auteur la ferme. La
+fermeture rend-elle sans rien perdre de certifie (correlation V541,
+huit fermetures V538-V545, verdicts V533-V537) et ne subsiste-t-il
+AUCUNE autre porte ouverte dans le programme ? Perimetre : la porte du
+programme mecanisme m_H uniquement ; les autres litteraux « porte » du
+ledger (l. 2087, 2713, 6001, 6071, 6178, 6465, 6489 — V394, G0-G4,
+suite gelee, echappee profondeur) appartiennent a d'autres programmes,
+consignes hors perimetre, non juges. Fermeture par jugement (precedent
+tribunaux V537/V546 — une seule experience de cloture), pas par mesure
+nouvelle : le tribunal rejoue l'etat certifie et cense les litteraux ;
+aucune nouvelle physique calculee. Lecture anaphorique de l'ordre : « la
+porte ouverte » singuliere = celle designee par le pli V546 (mecanisme
+de l'exposant nomme / axiome d'extension), pas les problemes ouverts
+O1-O10 — rien ici ne prejuge d'O1-O10.
+
+MESURE (liste figee) : (1) rejoue des 14 jsons officiels V533-V546
+(statuts exacts : V533 SPLITTING-COINCIDENCE-NOMMEE ; V534
+MOT-PUISSANCE ; V535 RAPPORT-PAS-A-PAS-ABSENT ; V536
+BARREAU-10-CONVENTION ; V537 ROUAGE-ABSENT-CARTE-COMPLETE ; V538
+GAZ-BOUCLES-HORS-FENETRE ; V539 MOTS-ENSEMBLES-HORS-FENETRE ; V540
+LIGNES-MULTIPLIEES-HORS-FENETRE ; V541
+HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA ; V542
+PUISSANCE-NOMMEE-SANS-MECANISME ; V543
+BARREAU-10-CONVENTION-CONFIRMEE ; V544 SELF-ENERGIE-HORS-FENETRE ;
+V545 COEFFICIENT-INSOUCIANT ; V546
+MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA ; gardes toutes
+vertes ; durees consignees) ; (2) rejoue de la correlation V541 :
+ecart_sigma recopie du json (ancre 0,17359263258883417), |ecart| <= 1,
+et litteral de reserve « PAS une derivation » present dans le json
+V541 ; (3) recensement des litteraux de porte : papier « open door »
+== 1 hit (celui qui est ferme, l. 844, contenant « remains the open
+door (V546 ») ; ledger == exactement 3 litteraux historiques du
+programme (« porte laissee a l'intervention physique de l'auteur » 2
+hits l. 5000 et 6912 ; « porte ouverte (precedent V465/V537) » 1 hit
+l. 7015 — historique, jamais reecrit) ; la liste hors perimetre (l.
+2087, 2713, 6001, 6071, 6178, 6465, 6489) consignee au json comme
+appartenant a d'autres programmes.
+
+AMENDEMENT A L'INSCRIPTION (avant execution, precedent V541/V518) :
+l'ancre du plan « pass = true pour les 14 jsons » est fausse pour
+V533-V537 — ces jsons sont anterieurs a la convention racine
+pass/wall_time (introduite a V538) ; leurs cles racine sont
+status/verdict/data seulement. La garde (1) est bookee : les 14 jsons
+existent, statuts exacts, gardes toutes vertes (n/n) ; pour V538-V546
+pass = true et wall_time consignes en plus ; pour V533-V537 duree_s
+consigne dans data. Physique et statuts inchanges.
+
+GARDES E_false : (1) les 14 jsons existent, pass = true (jsons
+V538-V546 ; V533-V537 juges sur gardes toutes vertes, amendement
+ci-dessus), statuts dans le booke exactement ; (2) ecart_sigma rejoue a
+<= 1e-06 de l'ancre et |ecart| <= 1, reserve « PAS une derivation »
+presente ; (3) E_false : une porte ouverte du programme mecanisme
+subsiste APRES la porte qui est fermee — attendu FAUX (papier : 1 hit =
+celle fermee ; ledger : 3 historiques seulement) ; la garde passe si
+c'est faux.
+
+STATUTS BOOQUES : `PORTE-FERMEE-MECANISME-CLOS` (fermeture rendue ;
+rien de certifie n'est perdu ; aucune porte residuelle dans le
+programme) / `PORTE-RESIDUELLE-PROGRAMME-OUVERT` (le recensement trouve
+une porte residuelle du programme — la fermeture ne rend pas ; arret
+avant le pli, ecart consigne au json, amendement consigne a l'annexe
+avant rejoue, precedent V518/V536). `T0-GARDE-ECHEC` si une garde T0/T1
+tombe.
+
+ANCRE A34 BOOKEE (texte exact a rendre au pli, avant execution) : dans
+doc/final_publication.md l. 844, remplacer la derniere phrase de la
+sous-section A33
+
+« the mechanism that would compute the named exponent remains the open
+door (V546, MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA). »
+
+par
+
+« the mechanism that would compute the named exponent is closed by
+authorial order (V547, PORTE-FERMEE-MECANISME-CLOS): the extension
+axiom left open at the V465 and V537 folds is withdrawn, the certified
+clock-window correlation stands as the final statement of the mechanism
+program, and no open door remains in it. »
+
+Ne pas toucher au reste du paragraphe ni a la clause A32 (l. 1308, pas
+de litteral de porte).
+
+GREP PAPIER BOOQUE : fragment « PORTE-FERMEE » >= 1 dans le pdf ;
+« remains the open door » == 0 dans le pdf. AMENDEMENT A L'INSCRIPTION
+(precedent V541/V518) : le grep booke par le plan « open door == 0 »
+est incompatible avec le texte A34 booke lui-meme, qui contient le
+litteral « open door » dans sa clause de fermeture (« no open door
+remains in it ») ; le grep est amendé a l'inscription : « remains the
+open door » == 0 (la clause de porte ouverte est effacee) et « open
+door » == 1 (seule occurrence : la clause de fermeture). Les greps
+longs cassent aux cesures — verifier par fragments (precedent V537).
+
+Total corpus attendu : « 455 experiences (439 publication), 449 PASS +
+6 rouges. » -> « 456 experiences (440 publication), 450 PASS + 6
+rouges. » (V547 = 1 experience ; ajuster si rouge : consigner, ne pas
+cacher).
+
+PRECEDENTS : V465 (porte laissee a l'auteur), V537 (tribunal de
+programme), V546 (tribunal de vague).

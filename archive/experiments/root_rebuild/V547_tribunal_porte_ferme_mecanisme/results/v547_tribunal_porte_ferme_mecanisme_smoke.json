@@ -1,0 +1,187 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "t0_tableau": {
+   "V533": {
+    "statut": "SPLITTING-COINCIDENCE-NOMMEE",
+    "pass": null,
+    "gardes": "8/8",
+    "duree_s": 0.0
+   },
+   "V534": {
+    "statut": "MOT-PUISSANCE",
+    "pass": null,
+    "gardes": "4/4",
+    "duree_s": 0.0
+   },
+   "V535": {
+    "statut": "RAPPORT-PAS-A-PAS-ABSENT",
+    "pass": null,
+    "gardes": "5/5",
+    "duree_s": 0.0
+   },
+   "V536": {
+    "statut": "BARREAU-10-CONVENTION",
+    "pass": null,
+    "gardes": "5/5",
+    "duree_s": 0.0
+   },
+   "V537": {
+    "statut": "ROUAGE-ABSENT-CARTE-COMPLETE",
+    "pass": null,
+    "gardes": "4/4",
+    "duree_s": 0.0
+   },
+   "V538": {
+    "statut": "GAZ-BOUCLES-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "duree_s": 13.3
+   },
+   "V539": {
+    "statut": "MOTS-ENSEMBLES-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "duree_s": 41.5
+   },
+   "V540": {
+    "statut": "LIGNES-MULTIPLIEES-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "duree_s": 0.0
+   },
+   "V541": {
+    "statut": "HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+    "pass": true,
+    "gardes": "5/5",
+    "duree_s": 0.0
+   },
+   "V542": {
+    "statut": "PUISSANCE-NOMMEE-SANS-MECANISME",
+    "pass": true,
+    "gardes": "6/6",
+    "duree_s": 2.6
+   },
+   "V543": {
+    "statut": "BARREAU-10-CONVENTION-CONFIRMEE",
+    "pass": true,
+    "gardes": "4/4",
+    "duree_s": 149.2
+   },
+   "V544": {
+    "statut": "SELF-ENERGIE-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "duree_s": 3.3
+   },
+   "V545": {
+    "statut": "COEFFICIENT-INSOUCIANT",
+    "pass": true,
+    "gardes": "4/4",
+    "duree_s": 0.0
+   },
+   "V546": {
+    "statut": "MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+    "pass": true,
+    "gardes": "3/3",
+    "duree_s": 0.0
+   }
+  },
+  "t1_correlation": {
+   "ecart_sigma": 0.17359263258883417,
+   "ancre_bookee": 0.17359263258883417,
+   "delta_vs_ancre": 0.0,
+   "sous_1sigma": true,
+   "reserve_PAS_une_derivation": true
+  },
+  "t2_census": {
+   "papier_open_door": {
+    "lignes": [
+     844
+    ],
+    "attendu": 1,
+    "conforme": true
+   },
+   "ledger_programme": {
+    "litteraux": {
+     "porte laissee a l'intervention physique de l'auteur": [
+      5000,
+      6912
+     ],
+     "porte ouverte (precedent V465/V537)": [
+      7015
+     ]
+    },
+    "total": 3,
+    "attendu": 3,
+    "conforme": true
+   },
+   "hors_perimetre": [
+    {
+     "ligne": 2087,
+     "texte": "la seule porte ouverte reste l'hypothese de travail V394 (algebre"
+    },
+    {
+     "ligne": 2713,
+     "texte": "ce n'est pas une porte ouverte, c'est un recoupement exact note)."
+    },
+    {
+     "ligne": 6001,
+     "texte": "meme) deplace la porte ouverte restante vers G3/G4. E_false 3/3 ;"
+    },
+    {
+     "ligne": 6071,
+     "texte": "certifie 0,9639 : la porte reste fermee. RECTIFICATION consignee a"
+    },
+    {
+     "ligne": 6178,
+     "texte": "presentation du corpus au travers de G0-G4. La seule porte ouverte de"
+    },
+    {
+     "ligne": 6465,
+     "texte": "CL10 \u00bb)** \u2014 ECHAPPEE-PROFONDEUR-SANS-PASSE (W1 cone, porte reste"
+    },
+    {
+     "ligne": 6489,
+     "texte": "REJETEE-AU-G0 (W4 suite gelee, porte reste fermee) : l'instance m=8 de"
+    }
+   ]
+  },
+  "fermeture": {
+   "ordre_auteur": "ferme cette porte ouverte",
+   "date_ordre": "2026-11-23",
+   "axiome_retire": "l'axiome d'extension laisse ouvert aux plis V465/V537/V546 \u2014 fournir une extension de la racine supplyant le mecanisme qui calcule l'exposant nomme 3/4 comme ratio de masse \u2014 est retire par ordre auteur",
+   "enonce_final": "la correlation d'horloge certifiee V541 (ecart 0,1736 sigma, reserve \u00ab PAS une derivation \u00bb) reste l'enonce final du programme mecanisme m_H",
+   "mecanisme": "le mecanisme de l'exposant nomme reste absent PAR MESURE (V534-V546) ; la porte est close par ordre (jugement, precedent V537/V546) \u2014 aucune porte ouverte ne subsiste dans le programme",
+   "precedents": [
+    "V465 (porte laissee a l'auteur)",
+    "V537 (tribunal de programme)",
+    "V546 (tribunal de vague)"
+   ]
+  },
+  "checks": [
+   {
+    "name": "T0/E1 : 14 jsons officiels rejoues, pass = true (ou gardes toutes vertes pour V533-V537, amendement consigne), statuts dans les issues bookees exactement ? True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : ecart_sigma rejoue a <= 1e-06 de l'ancre, |ecart| <= 1, reserve presente ? True (ecart 0.173593 sigma)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : E_false \u2014 une porte ouverte du programme subsiste APRES la porte fermee ? FAUX (papier 1 hit(s) l. [844] ; ledger 3 litteraux historiques) \u2014 la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 0.0
+ },
+ "pass": true,
+ "wall_time": 0.0
+}

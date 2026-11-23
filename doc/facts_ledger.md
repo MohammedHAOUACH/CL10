@@ -7015,5 +7015,21 @@ derivation ; le mecanisme qui calculerait l'exposant nomme reste la
 porte ouverte (precedent V465/V537). Ancre A33 bookee avant le pli.
 E_false 3/3 ; gardes 3/3 ; officiel 0,0 s.
 
-Le corpus est a 455 experiences (439 publication), 449 PASS
+**V547, cent-trentieme-deuxieme compagnon (booking 2026-11-23, ordre
+auteur « ferme cette porte ouverte » — tribunal de fermeture)** —
+PORTE-FERMEE-MECANISME-CLOS : les 14 json du programme mecanisme m_H
+rejoues (V533-V546, statuts exacts, gardes vertes) ; corrélation V541
+rejouee (ecart 0,1736 sigma, reserve « PAS une derivation » presente) ;
+recensement des portes : papier 1 litteral vivant (celui ferme), ledger
+3 litteraux historiques (V465 l. 5000, V537 l. 6912, V546 l. 7015 —
+historique, jamais reecrits), autres hits « porte » hors programme
+(V394, G0-G4, echappee) consignes. FERMETURE PAR ORDRE AUTEUR :
+l'axiome d'extension laisse ouvert aux plis V465/V537/V546 est retire ;
+la correlation d'horloge certifiee reste l'enonce final du programme ;
+le mecanisme de l'exposant nomme reste absent PAR MESURE (V534-V546) et
+la porte est close par ordre — aucune porte ouverte ne subsiste dans le
+programme. A34 rendue au pli. E_false 3/3 ; gardes 3/3 ; officiel
+0,0 s.
+
+Le corpus est a 456 experiences (440 publication), 450 PASS
 + 6 rouges.
