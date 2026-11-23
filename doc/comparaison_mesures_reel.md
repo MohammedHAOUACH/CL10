@@ -89,3 +89,13 @@ barreau 10 et Λ à 1,75 barreaux de sa borne — elle CHIFFRE les silences
 sans les combler. Les quantités sans scale (sin²θ, η, Ω) restent hors de
 portée de toute lecture de barreau : c'est l'inventaire exact de ce
 qu'une extension de la racine à source nommée devrait fournir.
+
+---
+
+Post-scriptum (2026-11-23) : le calcul exploratoire de la section 4 a ete
+booké et execute comme experience certifiee V532 (BARREAU-DIX-SATURE,
+gardes 8/8 — ledger, entree V532). Le census certifie confirme : m_H seul
+des 12 masses PDG dans la tolerance 0,06 d'un barreau entier (9,986) ;
+fente du barreau 10 = [93,3 ; 149,3] GeV, indissociable de m_B
+(couverture 1,600 > 1,061) ; gap Λ = 1,748 barreaux (facteur 941) ;
+residu de m_H nomme par aucun poids de boucle.

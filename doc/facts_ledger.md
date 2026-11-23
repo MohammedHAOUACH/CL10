@@ -6806,5 +6806,29 @@ auteur, jamais reglage). E_false 4/4 (auto-test du testeur : objet clos
 trouve m=16, objet non-clos refuse) ; gardes 7/7 ; officiel 1,4 s.
 A29 consigne (ligne F8).
 
-Le corpus est a 440 experiences (424 publication), 434 PASS
+**V532, cent-dix-septieme compagnon (booking 2026-11-23, ordre « oui fait
+le » — proposition consinee au doc de travail comparaison_mesures_reel.md)**
+— BARREAU-DIX-SATURE : la regle d'echelle certifiee du papier
+x(m) = log(m/M_P)/log(1/16pi) est jugee sur les masses du reel. T0 :
+ancres rejouees — m_B = 118 GeV au barreau 10,0012 (coincidence F7
+publiee), exposant de la borne nommee 1,6e-120 rendu 70,4156 (publie
+70,42), residus theorie M_X/M_12/M_10 = 0,173/0,166/0,368 dans la bande
+publiee 0,06-0,37. T1 : census de 12 masses PDG — UNE seule dans la
+tolerance certifiee 0,06 d'un barreau entier : m_H = 125,20 au barreau
+9,986 (residu -0,014) ; m_W 10,099, m_t 9,904, v 9,814, m_Z 10,067 hors
+tolerance. T2 : fente du barreau 10 = [93,3 ; 149,3] GeV — membres
+{B (ancre), m_H (census)} ; couverture facteur 1,600 > rapport
+m_H/m_B = 1,0610 — INDISSOCIABILITE certifiee : la regle LOCALISE le
+Higgs sur le slot du porteur sans le RESONDRE ; coincidence de
+resolution consignee, jamais derivation. T3 : residu de m_H rapporte a
+1/16pi = 0,698, aucune relation nommee a hauteur 40 — la clause publiee
+« chaque residu est un poids de boucle » NE s'etend pas aux masses du
+reel (consigne). T4 : gap Λ = 1,748 barreaux (facteur 941) entre le
+ratio observe (16pi)^-72,16 et la borne nommee (16pi)^-70,42 — PSLQ muet
+a hauteur 40 : le manque est un nombre, pas une quantite nommee.
+E_false 3/3 (auto-test du testeur : barreau 10 lit residu 0, barreau 10,5
+refuse) ; gardes 8/8 ; officiel 0,0 s. A30 consigne (paragraphe « The
+shape of each gap »).
+
+Le corpus est a 441 experiences (425 publication), 435 PASS
 + 6 rouges.
