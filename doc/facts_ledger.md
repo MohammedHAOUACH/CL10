@@ -6913,5 +6913,107 @@ plus la cible numerale de V533 (e^(3/16pi) a 0,046 % ; rho^(-8/3) a
 (meme forme qu'au pli V465), pas un deficit d'execution. E_false 3/3 ;
 gardes 4/4 ; officiel 0,0 s.
 
-Le corpus est a 446 experiences (430 publication), 440 PASS
+**V538, cent-vingt-troisieme compagnon (booking 2026-11-23, ordre
+« explore toutes les pistes jusqu'à la solution, budget illimité » —
+vague des huit pistes, piste 1/8)** — GAZ-BOUCLES-HORS-FENETRE : le gaz
+de boucles clusterise produit-il ln Z = 3/16pi ? Objets certifies V479
+(G = G_gamma(pi/4), L = L_of(pi/4), MG = (L@G)@G, 256x256) ; C_n compte
+brut des marches fermees sur le support, W_n = Tr(MG^n) somme de poids
+(pas le ratio Cartan F_n), n pair <= 40 ; Z par la formule exponentielle
+des partitions ; a = ln Z_40 = 39,799 - 0,909i — 666 fois la cible,
+hors les deux fenetres. La source de la table F_n certifiee est
+amendee a l'inscription : json V209 (data/certified/pi/4@1e-8), non
+V187. E_false 3/3 ; gardes 4/4 (F_4/F_8/F_20 rejoues a 50 chiffres,
+ecart ZERO ; rho V312 ; somme ordinaire hors fenetre) ; officiel
+13,3 s.
+
+**V539, cent-vingt-quatrieme compagnon (meme ordre, piste 2/8)** —
+MOTS-ENSEMBLES-HORS-FENETRE : la combinatoire factorielle vit dans les
+ensembles — EGF des mots survivants (moteur V126 rejoue, recensement en
+flux n <= 12) : S_10 = 55 326, S_9 = 19 472, S_8 = 6 560 exacts ; S_11
+= 169 182, S_12 = 419 997 consignés neufs (le compte booke S_12 = 496
+n'avait aucune source certifiee — amendement consigne avant execution).
+E(1) = 19,0831, a_E = 2,9488 — le 1/n! existe (E(1) ~ e^3) mais tombe
+18 unites au-dessus de la fenetre : signature factorielle sans domicile
+numérique. E_false 3/3 ; gardes 4/4 ; officiel 41,5 s.
+
+**V540, cent-vingt-cinquieme compagnon (meme ordre, piste 3/8)** —
+LIGNES-MULTIPLIEES-HORS-FENETRE : la structure « 17 lignes qui
+multiplient » (§10.1, 17 = exposant certifie du ladder neutrino 2x10-3
+rejoue du ledger + champ ladder_17_factor du json V126) jugee sur la
+liste figee : (1+w)^+-17, somme C(17,k) w^k/k!, C(17,k) w^k pour w dans
+{F_4, F_8, F_12, rho-1, 1/16pi, 3/16pi} — ZERO valeur dans la fenetre
+1,061017+-0,000932. E_false 3/3 ; gardes 4/4 ; officiel 0,0 s.
+
+**V541, cent-vingt-sixieme compagnon (meme ordre, piste 4/8)** —
+HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA : la fenetre d'horloge predit-elle
+le splitting ? c = 0,92546257898452342 +- 0,00803838109809 (V469/V467)
+; c_requise = 1,061017^(-4/3) = 0,924067 (le compte booke 0,920057
+etait un mauvais compte — amendement consigne avant rejoue) ; ecart =
+0,1736 sigma <= 1 sigma. Balayage fige c^(+-p/q), p,q dans {2,3,4,5,8,
+10,16} : ZERO hit (audit de multiplicite, precedent V535). c^(-3/4) =
+1,059817 — l'ancre bookee 1,059871 est un glissement du litteral ledger
+(5,4e-05 vs le json officiel V535) — consigne. RESERVE BOOKEE RENDUE :
+accord-sous-1-sigma = CORRELATION certifiee entre deux mesures
+certifiees, PAS une derivation — aucun objet certifie ne calcule le
+rapport ; l'exposant 3/4 est nomme (3 entier boucle, 4 classe de
+periode 4 du filtre). E_false 3/3 ; gardes 5/5 ; officiel 0,0 s.
+
+**V542, cent-vingt-septieme compagnon (meme ordre, piste 5/8)** —
+PUISSANCE-NOMMEE-SANS-MECANISME : (a) balayage rho^(-p/q), p dans {2,
+3,4,5,8,10,16,208}, q <= 16 — une seule hit (8,3), deja consignee V535
+comme coincidence a exposant inconnu ; (b) route determinants (les
+integrales gaussiennes donnent des puissances 1/2) sur L_of(pi/4) et MG
+(ln|det| = -5,687 — G unitaire) et TL (ln|det| = 2379,2) : |det|^(+-1/q)
+q dans {2,3,4,8} et produits — ZERO hit dans la fenetre. La puissance
+nommee reste sans mecanisme. E_false 3/3 ; gardes 6/6 ; officiel 2,6 s.
+
+**V543, cent-vingt-huitieme compagnon (meme ordre, piste 6/8)** —
+BARREAU-10-CONVENTION-CONFIRMEE : le croisement n* = 10 (V469 D0..D11,
+machine V206 Fn_of/reading) rejoue sous variations figees x, g_pred,
+S2phase (facteurs 0,90/0,99/1,01/1,10 ; 144 runs) : a +-1 % seulement
+60/72 = 83,3 % < 90 % ; a +-10 % 66,7 %. Le croisement est robuste aux
+entrees de la derivation (x, S2phase : 100 %) mais casse sous +-1 %
+direct sur g_pred (0,202 -> n* = 12 ; 0,18 -> 8). 10 n'est pas un
+croisement robuste de la dynamique certifiee : la convention declaree
+tient. E_false 3/3 ; gardes 4/4 ; officiel 149,2 s.
+
+**V544, cent-vingt-neuvieme compagnon (meme ordre, piste 7/8)** —
+SELF-ENERGIE-HORS-FENETRE : la self-energie une boucle du porteur,
+calculee avec le propagateur du pas certifie (AVERTISSEMENT consigne a
+l'inscription : V269/V272/V100 ne fournissent pas de propagateur en
+impulsion exploitable — contingence bookee, pas d'abandon de piste) ;
+Sigma = somme_{n<=8} somme_lambda M_lambda G^n M_lambda^dagger a pi/4 ;
+delta m_B/m_B = norme_Cartan(Sigma)/norme_Cartan(G) : n=4 -> 1,291 ;
+n=6 -> 0,645 ; n=8 -> 0 — le contenu de Cartan de la self-energie
+s'annule sous le filtre pi/4 (selection de parite des boucles fermees,
+V209). Rapport 1,000000 hors fenetre. Noeud Gamma : charge du porteur
+0,0 (convention V63/V511) rejouee du ledger. E_false 3/3 ; gardes 4/4 ;
+officiel 3,3 s.
+
+**V545, cent-trentieme compagnon (meme ordre, piste 8/8)** —
+COEFFICIENT-INSOUCIANT : les 10 relations bookees entre 2,0765641
+(litteral ledger rejoue) et le splitting / les entiers nommes — ZERO a
+<= 0,05 % d'un entier nomme ; approches consignees : 17/8,19 a 0,042 %
+du coefficient (8,19 non nomme — pas un hit du test booke) et
+9,8135/4,72 a 0,12 %. Le coefficient O8 ne lie pas le splitting.
+E_false 3/3 ; gardes 4/4 ; officiel 0,0 s.
+
+**V546, cent-trentieme-et-unieme compagnon (meme ordre — tribunal de
+vague, carte complete)** — MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-
+SOUS-1SIGMA : les 8 json officiels V538-V545 rejoues (statuts dans les
+issues bookees exactement, gardes toutes vertes, wall_times consignees)
+; E_false « deux pistes simultanement dans cible » FAUX — une seule
+hit : V541. VERDICT DE VAGUE : la carte des huit pistes restantes du
+mecanisme m_H est COMPLETE — sept certifiees hors cible par mesure
+(gaz de boucles, ensembles de mots, lignes multipliees, puissances
+nommees et demi-puissances de determinants, croisement du barreau 10,
+self-energie du porteur, relations du coefficient), une dans cible : la
+fenetre d'horloge contient a 0,1736 sigma la valeur qui reproduit le
+splitting a l'exposant nomme 3/4 — correlation certifiee, PAS
+derivation ; le mecanisme qui calculerait l'exposant nomme reste la
+porte ouverte (precedent V465/V537). Ancre A33 bookee avant le pli.
+E_false 3/3 ; gardes 3/3 ; officiel 0,0 s.
+
+Le corpus est a 455 experiences (439 publication), 449 PASS
 + 6 rouges.
