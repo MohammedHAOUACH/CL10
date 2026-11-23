@@ -14018,3 +14018,88 @@ GREPS PAPIER BOOKE (V532) :
 Total corpus attendu : « 440 experiences (424 publication), 434 PASS +
 6 rouges. » -> « 441 experiences (425 publication), 435 PASS + 6
 rouges. » (formule d'ajustement consinee).
+
+## V533 - derivation-splitting-barreau-dix (2026-11-23, ordre auteur
+« trouve comment la deriver » — deriver m_H)
+
+QUESTION BOOKEE : la chaine certifiee est m_H (mesuree) <- m_B = 118
+(DECLARE) <- barreau 10 (paire (3,10) DECLAREE) <- facteur de boucle
+(choisi). Deriver m_H exige DEUX portes : (i) le barreau 10 derive de la
+racine — fermee par cartographie (« the dynamical side supplies no loop
+factor », pair (3,10) declare ; consigne, non re-courue) ; (ii) le
+SPLITTING m_H/m_B = 1,061017 +- 0,000878 (125,20+-0,11 / 118) rendu par
+une CONSTRUCTION SUR CONSTANTES NOMMEES + un MECANISME certifie qui la
+calcule. V533 juge (ii) : recherche BORNEE PRE-ENREGISTREE, peche
+interdite.
+
+REGISTRE NOMME (seules constantes admises, provenance ledger/papier) :
+16pi ; 3 (entier de boucle declare) ; 45 (generateurs) ; 36 (niveaux) ;
+24 (covariance) ; 64 (sans masse) ; 16, 8, 5, 6, 10, 208 (nombres du
+cycle/echelle) ; 1/(16pi) ; 4ln45 ; 5/3 ; sqrt(2)/2 ; S3/S2 = -16
+(exact) ; c = 0,92546257898452342 (horloge resolue) ; +-0,00804 (fenetre)
+; 0,9898678167368703 (deficit ferme) ; 2,0e-6 (offset du cinquieme) ;
+0,0029 ; 0,0092 (projections) ; 15,2 ; 6,6 ; 6,567e-2 ; 5802,398188 ;
+64,000000 ; 1,404e-13 ; 5,2e4. Litteraux du datum (COEF, REQ_DEF,
+g_obs) EXCLUS du registre par construction (audit V505).
+
+MESURES :
+(T0) ancres rejouees : ratio m_H/m_B = 1,061017 +- 0,000878 ; barreaux
+V532 (10,0012 / 9,9861) ; M_P/(16pi)^10 = 117,85 GeV (l'ancre declaree
+118 est a 0,13 % du barreau nu — consigne).
+(T1) recherche additive : residu -0,01389 (barreaux) contre polynomes
+de degre <= 3 en {ln(16pi), ln 3, ln 45, 1/(16pi)} a hauteur <= 1e4
+(PSLQ) ; recherche multiplicative : ln(m_H/m_B) contre les memes.
+(T2) liste FIXEE de constructions certifiees (12, figee ici) :
+e^(3/16pi) ; 1+3/16pi ; (16pi)^(3/(16pi)^2) ; (1+1/45)^3 ;
+(1+3/(16pi))(1+1/45) ; c^(-3/4) ; c^(-1) ; (1-0,9898678)^(-1/...) EXCLUE
+(hors liste) ; 1+(S3/S2)/(16pi*...) EXCLUE ; (45/42) EXCLUE (42 non
+nomme) ; 1+1/(4ln45) ; (16pi)^(1/72) EXCLUE (72 non nomme) ;
+1+3/16pi+3/(16pi)^2. Sont admises comme candidates : e^(3/16pi),
+1+3/16pi, (1+1/45)^3, (1+3/(16pi))(1+1/45), c^(-3/4), c^(-1),
+1+1/(4ln45), 1+3/16pi+3/(16pi)^2. Une candidate « tombe dans la
+fenetre » si |candidate - 1,061017| <= 0,000878.
+(T3) exigence MECANISME : pour chaque candidate dans la fenetre, un
+objet certifie doit CALCULER le facteur (element de matrice / ratio
+spectral du moteur engage, <= 1e-6) — balayage : deplacements propres du
+moteur V530 (gate/pas habille), spectre S3 (5 valeurs), projections
+0,0029/0,0092, Casimir -16 : aucun ne porte d'echelle de masse (le
+module est sans masse a Γ) — consigne attendue : mecanisme ABSENT.
+(T4) audit datum (V505, maxcoeff 40) sur les candidates retenues : zero
+hit attendu ; la coincidence e^(3/16pi) (attendue a 0,046 % — DANS la
+fenetre) est consigneee comme CIBLE nommee pour l'extension de racine,
+JAMAIS comme derivation.
+
+STATUTS (litteraux) : `DERIVATION-CERTIFIEE` si une candidate est dans
+la fenetre ET calculee par un mecanisme certifie (alors m_H derive —
+requalifier F7/O10) ; `SPLITTING-COINCIDENCE-NOMMEE` si candidate dans
+la fenetre sans mecanisme (alors : la derivation de m_H est ramenee a
+un probleme nomme — produire le mecanisme qui calcule exp(entier de
+boucle / facteur de boucle) — specification consignee) ;
+`SPLITTING-ABSENT` si aucune candidate ; `T0-GARDE-ECHEC`.
+
+GARDES E_false : (1) ratio et barreaux rejoues a 1e-6 ; (2) auto-test :
+la candidate construite M_P(16pi)^-10 * (1+3/16pi) doit tomber dans une
+fenetre bookee sur elle-meme (test du testeur) ; (3) registre : zero
+litterau du datum (COEF/REQ_DEF/g_obs) dans les constantes admises —
+verifie par chaine ; (4) hauteur de recherche <= 1e4 respectee.
+
+GREPS PAPIER BOOKE (V533) :
+- A31 (paragraphe « The shape of each gap ») : « the rung-10 splitting
+  is a named coincidence awaiting a mechanism » — compte actuel 0 ;
+  attendu 1 si SPLITTING-COINCIDENCE-NOMMEE. AMENDEMENT reserve si
+  DERIVATION-CERTIFIEE : clause de requalification (precedent V530).
+- Compte du litterau francais rendu dans le pdf : statut rendu == 1.
+
+Total corpus attendu : « 441 experiences (425 publication), 435 PASS +
+6 rouges. » -> « 442 experiences (426 publication), 436 PASS + 6
+rouges. » (formule d'ajustement consinee).
+
+AMENDEMENT V533 (consigne apres le premier officiel — precedent V530-ter) :
+(1) le compte booke « M_P/(16pi)^10 = 117,85 GeV, declare 118 a +0,13 % »
+etait un mauvais compte ; valeur officielle 118,57 GeV, declare 118 a
+-0,48 % (consigne au json t0_ancres). (2) le premier officiel (garde T0
+frappee du label booke +0,13 % en dur au lieu de la valeur calculee) est
+frappe d'invalidation par le present amendement ; la piece officielle est
+le re-run avec label calcule. Physique inchangee : statut
+SPLITTING-COINCIDENCE-NOMMEE, candidates e^(3/16pi) (0,046 %) et
+1+3/16pi+3/(16pi)^2 (0,014 %) dans la fenetre 0,000932, mecanisme ABSENT.
