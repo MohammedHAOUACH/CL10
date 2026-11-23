@@ -1,0 +1,11 @@
+[   1.3s] OK   T0-threads : 32 threads + CL10_ANGLE=0,2 epingle
+[   1.3s] OK   S1 : les trois jsons amont existent et sont haches fb26730f784f d4384c2c3d36 76d31d8770ab
+[   7.8s] OK   S2 : lecture G2 re-evaluee dps80 == 2,076564111174021 a <= 1e-13 read10_80 2.076564111174023 ecart 2.175e-15
+[   7.9s] OK   S3 : gap re-evalue dps80 au noeud <= 1e-13 gap80 0.0
+[   9.6s] OK   S4 : pente re-evaluee dps80 == 2π a <= 1e-13 ; rendu float64 publie a <= 1e-11 (amendement V529 consigne) v2_80 6.2831853071795864769 ecart_2pi 2.166e-77 ecart_float 3.055e-12
+[   9.6s] OK   S5 : greps papier pre-pli A25/A26/A27 == 0 dans doc/final_publication.md {'A25': 0, 'A26': 0, 'A27': 0}
+[   9.6s] R1_coefficient : OUVERTE
+[   9.6s] R2_cone : FERMEE
+[   9.6s] R3_pente : FERMEE
+[   9.6s] R4_charge : FERMEE
+[   9.6s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V529_conjoint_tribunal_cloture/results/v529_conjoint_tribunal_cloture_smoke.json

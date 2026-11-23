@@ -1,0 +1,181 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "compte_orbites": 56,
+  "echanges": {
+   "g_S2": 0.0,
+   "g_herm": 0.0,
+   "g_anti": 0.0,
+   "g_unit": 0.0
+  },
+  "ancre_G2": {
+   "read10": 2.076564111174021,
+   "ecart": 0.0,
+   "rel_vs_COEF": 9.08895194570167e-14
+  },
+  "habitat_rejeu": [
+   {
+    "g": 0.005208333333333333,
+    "gap_Gamma": 2.033779811227987e-10,
+    "rho": 0.7071067811865475,
+    "v": 0.4999998958333479,
+    "A": 8.881786047373086e-16
+   },
+   {
+    "g": 0.00625,
+    "gap_Gamma": 5.999645225074346e-13,
+    "rho": 0.7071067811865475,
+    "v": 0.5999998640000229,
+    "A": 9.25186063563103e-16
+   },
+   {
+    "g": 0.006944444444444444,
+    "gap_Gamma": 6.430842525162461e-10,
+    "rho": 0.7071067811865477,
+    "v": 0.6666665061728698,
+    "A": 6.661339751406503e-16
+   }
+  ],
+  "band_selftest": {
+   "node": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_search_nodes": 0,
+   "gap": 0.0,
+   "ngapless": 2,
+   "rho_comm": 1.414213562373095,
+   "anisotropy": 5.654319493239787e-16,
+   "v_dirs_max": 25.132740964128878,
+   "v2_axes": [
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446,
+    25.132741228719446
+   ],
+   "v2": 25.132741228719446,
+   "spin2_channel": 0
+  },
+  "datum_F0": {
+   "node": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_search_nodes": 0,
+   "gap": 0.0,
+   "ngapless": 16,
+   "rho_comm": 1.7950652347997648e-16,
+   "anisotropy": 0.17081920759364713,
+   "v_dirs_max": 60282.97963197841,
+   "v2_axes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v2": 0.0,
+   "spin2_channel": 0
+  },
+  "hermiticity_max_F0": 95.95981937444736,
+  "datum_audit": {
+   "class": "NON-NOMMEE",
+   "class_datum": "SANS-NOM-DATUM"
+  },
+  "unitarite_max": 1.3944517335527204e-15,
+  "scoreboard": {
+   "blocs_evalues": 720,
+   "gapless": 720,
+   "R2_cone": 0,
+   "R3_pente": 0,
+   "R2_et_R3": 0,
+   "par_famille": {
+    "F1": {
+     "n": 60,
+     "gapless": 60
+    },
+    "F2p": {
+     "n": 540,
+     "gapless": 540
+    },
+    "F4": {
+     "n": 120,
+     "gapless": 120
+    }
+   }
+  },
+  "meilleur_bloc": {
+   "family": "F4",
+   "gap": 0.0,
+   "rho": 0.35355339059337787,
+   "aniso": 5.310819531609706e-13,
+   "v2": 6.283185307176531,
+   "node": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_terms": 8
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0,2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E0 : 56 orbites comme V491/V490",
+    "pass": true,
+    "detail": "compte 56"
+   },
+   {
+    "name": "E1 : ancres echanges V201 (10 echanges, 4 gardes <= 1e-12)",
+    "pass": true,
+    "detail": "S2-I 0.00e+00 S-S\u2020 0.00e+00 {S,W} 0.00e+00 S\u2020S-I 0.00e+00"
+   },
+   {
+    "name": "E2 : ancre G2 rejouee : read10(0,19999798835751165) == 2,076564111174021 a 1e-12 relatif",
+    "pass": true,
+    "detail": "read10 2.076564111174021 ecart 0.00e+00"
+   },
+   {
+    "name": "E3 : ancres habitat rejouees en accord avec le json publie (amendement V526 : |gap \u2212 gap_publie| <= 1e-12, rho, v, aniso d'accord ; 3 horloges de la fenetre bookee)",
+    "pass": true,
+    "detail": "g=0.00521 gap 2.03e-10 v 0.500000; g=0.00625 gap 6.00e-13 v 0.600000; g=0.00694 gap 6.43e-10 v 0.666667"
+   },
+   {
+    "name": "E4 : auto-test du moteur de bande (module SU(2) synthetique, gap<1e-8, rho vs sqrt2, v2 vs 8pi, aniso<1e-3)",
+    "pass": true,
+    "detail": "gap 0.0e+00 rho 1.414214 v2 25.132741 aniso 5.7e-16"
+   },
+   {
+    "name": "E5 : datum F0 consigne (bloc somme, pas de cone en semantique angle \u2014 amendement V526-bis)",
+    "pass": true,
+    "detail": "gap 0.0 v2 0.0 note "
+   },
+   {
+    "name": "E6 : exactitude F0 (entrees fractionnaires, paths entiers) ; hermicite CONSIGNEE comme datum \u2014 la somme d'orbites de liaison n'est pas hermitienne (amendement V526-ter, fumee : max |T\u2212T\u2020| = 9,6e+01, l'orbite n'est pas close par transposee conjugee)",
+    "pass": true,
+    "detail": "terms 24 hermit max 9.60e+01 (datum)"
+   },
+   {
+    "name": "E7 : audit datum (V505, maxcoeff 40) sur l'horloge : zero hit",
+    "pass": true,
+    "detail": "NON-NOMMEE"
+   },
+   {
+    "name": "E8 : unitarite des pas F1-F2p-F4 (12 blocs echantillonnes, 32 k tires, |T\u2020T\u2212I| <= 1e-12)",
+    "pass": true,
+    "detail": "max 1.39e-15"
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT"
+ }
+}

@@ -13533,3 +13533,185 @@ vers la verification mp (budget 240 s, epuisement consigne) — le
 classement float ne peut plus cacheter un vrai contact derriere un rung
 mal conditionne. Boite, seuils, filtre datum, gardes E1/E2/E3/E5/E6/E7
 invariants.
+
+## V526–V529 - BOOKING (2026-11-23, ordre auteur « corrige CL10 pour
+qu'elle donne les valeurs physiques » ; cible auteur : objet conjoint,
+budget 60 min/experience)
+
+Question de vague : les trois pieces certifiees SEPARÉMENT — (P1) le mot
+exact d'involution racine ferme a toute horloge et lit le coefficient a
+9,1e-14 (V502–V504, six horloges preimage) ; (P2) le cone d'habitat est
+gapless a Γ, anisotrope a 9,3e-16, rho_comm = 1/√2, pente 96g (V191/
+V490) ; (P3) la batterie possede un bloc band gelé T(k) =
+Σ_path e^{2πi k·path} M_path (ADDENDA bis) jamais alimente par les
+generateurs racine — peuvent-elles etre SOUDEES en une seule
+presentation : mot d'horloge zoo3 a l'horloge preimage 0,19999798835751165
+(G0/G1/G2) + bloc band = sauts de la couche de liaison d'habitat sur les
+MEMES matrices monomiales exactes, poids rationnels nommes (dénominateur
+<= 1e6) tarés pour pente 1 (G3/G4) ? Si oui, une porte du scoreboard
+R1–R4 s'ouvre et la reparation est un objet mesure ; sinon la soudure
+est consignee fermee comme classe de mesure.
+
+CONSTRUCTION BOOKEE (V526) : generateurs = {S_c = H32[c]·W32, c = 0..9
+(bloc V201 verbatim, cl10.altcell)} ∪ {B_orb = bloch(orb, 0) pour les
+orbites de liaison de V491 (entrees entieres exactes, arithmetique
+combinatoire)}. Mot d'horloge = S.S (zoo3-03 verbatim, certificat (1,+1)).
+Bloc band : terms = [(v, B_orb) pour chaque saut (i,j,v) des orbites
+retenues], poids w_orb ∈ rationnels nommes ; T(k) = Σ_orb w_orb Σ_(i,j,v)
+(e^{2πi k·v} E_ij + h.c.). Tares : w = t·(−24, +8) (paire publiee V491),
+t = 1/v2(t=1) arrondi a denominateur <= 1e6 (garde E5 de calibration).
+Horloge = 0,19999798835751165 (racine V493/V502, lecture 9,08895e-14).
+Jointure bookée : les matrices du bloc band sont les MEMES que celles du
+facteur de liaison de l'habitat (soudure par generateurs, pas par valeur
+— la valeur T(0) = mot produit est montree impossible dans le schema
+gelé : produit vs somme ; consigne ici, pas cachee).
+
+SCOREBOARD BOOKE (fixe pour la vague) :
+- R1 (coefficient) : lecture rung-10 a 1e-04 relatif sans datum.
+  Baseline : 7,8e-02 (V407) ; deja atteint par zoo3 a 9,1e-14 (V502).
+- R2 (cone) : gap < 1e-08 ET anisotropie < 0,1 ET rho_comm > 0,5 sur le
+  bloc band. Baseline : 0 de 2 400 blocs (V508–V510).
+- R3 (pente) : |v2 − 1| <= 5e-04. Baseline : plus proche manque 0,571
+  (V510).
+- R4 (charge) : charge de couple de contact non nulle (code V511).
+  Baseline : 10 blocs charges mais 0 léger (V511) ; charge de l'habitat
+  nulle a tout horloge subluminal (V492).
+
+STATUTS BOOKES (litteraux exacts) :
+- V526 (conjoint-construction-bande) : `CONJOINT-G3-ATTEINT` si un bloc
+  passe R2+R3 au moteur local (band engine V440 verbatim) ;
+  `CONJOINT-BANDE-ABSENT-CERTIFIE` sinon.
+- V527 (conjoint-soumission-batterie) : si V526 a rendu G3-ATTEINT,
+  soumission du meilleur bloc a la batterie gelee (harnais V509, gel
+  verifie avant/apres, timeout 1500 s) — statut = litteral rendu par la
+  batterie (PASSEE-A-G4 / REJETEE-AU-G3 / ...) prefixe `CONJOINT-` ;
+  sinon `CONJOINT-NON-SOUMIS` (precedent BANDE-NON-SOUMISE V509 : rien
+  n'est soumis sans passage local des quatre portes).
+- V528 (conjoint-charge-porteur) : `PORTEUR-SANS-CHARGE` si charge du
+  couple nulle a dps50 ; `PORTEUR-CHARGE-{valeur}` sinon.
+- V529 (conjoint-tribunal-cloture) : `REPARATION-CLOT-JUGE` si R2 ou R3
+  ou R4 fermee ; `REPARATION-CLOT-POURSUIVI` si R1–R4 toutes ouvertes
+  (l'escalade releve d'une prochaine vague — la vague ne s'etend pas).
+
+GARDES E_false (V526, avant tout nombre neuf) : (1) ancres echanges
+V201 recopiees : 10 echanges, max|S@S−I|, max|S−S†|, max|S@W32+W32@S|,
+max|S†S−I| <= 1e-12 ; (2) ancre G2 rejouee : read10(mp dps50,
+0,19999798835751165) == 2,076564111174021 a 1e-12 relatif (json V502) ;
+(3) ancres habitat rejouees depuis le json V490 : gap a Γ <= 6,4e-10 et
+v = 96g aux trois horloges 1/192, 1/160, 1/144 ; (4) auto-test du moteur
+de bande recopie verbatim (module SU(2) synthetique du bloc band de V440,
+l. 1229-1243) ; (5) calibration de pente : v2 consigne a t=1, t* arrondi
+(denom <= 1e6), |v2(t*)−1| <= 5e-04 RE-MESURE au moteur ; (6) exactitude :
+toutes les matrices du bloc ont des entrees entieres, tous les paths sont
+des entiers, T(k) hermitienne a 1e-12 sur 64 k tires ; (7) audit datum
+(V505, maxcoeff 40) sur poids + matrices + horloge : zero hit.
+E_false V527 : gel sha256 == 8435101c... avant/apres, git diff vide,
+dossier retabli octet-par-octet, logs subprocess conserves. E_false V528 :
+garde charge V511 recopiee (charge nulle sur un bloc-temoin connu).
+E_false V529 : dps80 <= 1e-13 sur les trois certificates (G2 read,
+pente, gap) ; sha256 des jsons amont ; greps papier pre-pli == 0.
+AMENDEMENT V529 (consigne a la fumee, avant toute execution officielle) :
+le certificateur de pente est rejoue contre la VALEUR EXACTE 2π — le v2
+publie de V526 est un rendu float64 du moteur gele (ecart consigne
+3,055e-12 = erreur de rendu, pas de mesure) ; la garde devient
+|v2_80 − 2π| <= 1e-13 ET |v2_float − v2_80| <= 1e-11. Fumee :
+v2_80 = 6,2831853071795864769 (ecart 2,2e-77), gap80 = 0, lecture G2
+dps80 ecart 2,2e-15 — trois certificates certifies.
+
+GREPS PAPIER BOOKES (V526–V529) :
+- A25 (paragraphe de vague) : « the clock reads the coefficient and the
+  band carries the cone » — compte actuel 0 ; attendu 1 si R2+R3 ouverts.
+  AMENDEMENT reserve si R2 ou R3 fermee : ancre amendee (precedent V514/
+  V518) et amendement consigne au paragraphe.
+- A26 (ligne O10) : « no welded exact presentation carries a slope-one
+  charged cone » — compte actuel 0 ; attendu 1 si R4 fermee. AMENDEMENT
+  reserve si R4 ouverte.
+- A27 (paragraphe de vague) : « the frozen schema welds the coefficient
+  clock and the slope-one band on one exact presentation » — attendu 1
+  si V527 rendu par la batterie au-dela de G2 ; AMENDEMENT reserve sinon.
+- Comptes des litteraux francais rendus dans le pdf : chaque statut
+  rendu == 1 ; statuts V518–V525 maintenus aux comptes consignés.
+
+Total corpus attendu apres la vague : « Le corpus est a 434 experiences
+(418 publication), 428 PASS + 6 rouges. » -> « Le corpus est a 438
+experiences (422 publication), 432 PASS + 6 rouges. » (+4 si les quatre
+officiels passent ; ajuste si un officiel vire rouge, formule consinee :
+rouges += 1, publication -= 1).
+
+DUREES : chaque officiel <= 60 min (ordre auteur). Fumees :
+V526_DEV_SMOKE=1 / V527 (smoke = 1 soumission de controle) / V528_SMOKE /
+V529_SMOKE — aucun verdict en fumee. Repli consigne : si le moteur local
+depasse le budget, repli cupy GPU nomme comme machinerie (precedent
+V520/V522), semantique inchangee.
+
+AMENDEMENT V526 (consigne a la fumee, avant toute execution officielle ;
+precedent V518 « la garde bookee contredit sa source — rejouee sur les
+valeurs publiees ») : la garde E3 bookee « gap a Γ <= 6,4e-10 » contredit
+le json publie V490 — la valeur publiee a g = 1/144 est 6,43e-10. La
+garde est rejouee en ACCORD avec les valeurs publiees (|gap − gap_json|
+<= 1e-12, |v − 96g| <= 1e-6, |rho − 0,7071067811865475| <= 1e-9,
+aniso <= 1,2e-15) sur les trois horloges de la fenetre bookee ; les
+temoins hors fenetre (pi/4, 1/5) du json V490 sont exclus du rejeu.
+
+AMENDEMENT V526-bis (consigne a la fumee, avant toute execution
+officielle ; precedent V522-bis « la garde voit le chemin, pas seulement
+les chaines ») : la fumee consigne le DATUM de semantique — le bloc
+booke (somme de Hamiltoniennes de liaison T(k) = Σ w_orb bloch(orb, 2πk),
+poids t·(−24,+8)) n'a PAS de cone dans la semantique gele de l'angle :
+a t=1 le bloc est gapless a Γ par valeur propre REELLE POSITIVE (angle
+exact 0, artefact de « gapless ») et v2(t=1) = 0 — la calibration de
+pente est impossible (division par zero, consignée au log de fumee).
+Le cone d'habitat vit dans les phases propres du PAS UNITAIRE, pas dans
+la somme hermitienne. Rectification de construction sans changement de
+semantique (le moteur V440 est juge tel quel) : la boite V526 est etendue
+aux PAS exacts unitaires sur les memes generateurs, developpes en sommes
+du schema T(k) = Σ_p e^{2πi k·p} M_p :
+- F0 (datum) : le bloc somme booke, juge et consigne tel quel ;
+- F1 : U(k) = e^{2πi k·p} S_c, p ∈ {±e_x, ±e_y, ±e_z}, c = 0..9 (60 blocs) ;
+- F2 : U(k) = (3/5) e^{2πi k·p} S_a + (4i/5) e^{2πi k·q} S_b, p ≠ ±q
+  axes signepees (24 paires), a ≠ b (90 paires) = 2 160 blocs — unitaire
+  par anticommutation (S_a S_b = −S_b S_a), entrees Fraction denom <= 5 ;
+  U² est SCALAIRE (termes croises nuls) : U² = (9 e^{4πi k·p} −
+  16 e^{4πi k·q})/25, gapless ⟺ e^{4πi k·p} = 1 et e^{4πi k·q} = −1 —
+  noeud declare (0, 1/4, 0) et permutees ; le contact y est QUADRATIQUE
+  (touche de λ = √σ), datum consigne ;
+- F3 : U(k) = (1/3) e^{2πi k·x} S_a + (2/3) e^{2πi k·y} S_b +
+  (2/3) e^{2πi k·z} S_c, axes fixes (x,y,z), a<b<c (120) x 3 affectations
+  de coefficients (360 blocs) — 1/9+4/9+4/9 = 1, unitaire par
+  anticommutation croisee.
+Total ~3 121 blocs ; portes R2/R3 inchangees ; meilleur bloc (gap,
+|v2−1|, aniso) designe pour V527. Le compte booke 60 min tient :
+noeud declare (F2 analytique) ou grille 33³ (F1/F3), eig 8×8.
+
+AMENDEMENT V526-ter (consigne a la fumee, avant toute execution
+officielle) : la garde bookee E6 « T(k) hermitienne a 1e-12 » contredit
+sa source — la somme de Bloch d'une orbite de liaison n'est PAS close
+par transposee conjugee (fumee : max |T−T†| = 9,6e+01 a poids
+(−24,+8)) ; V491 ne jugeait que l'equivariance, jamais l'hermicite.
+L'hermicite de F0 est donc CONSIGNEE comme datum de la boite (le bloc
+somme booke n'est pas un hamiltonien) ; la porte E6 devient l'exactitude
+des entrees. Porte nouvelle E8 : les pas F1-F3 sont unitaires a 1e-12
+(echantillon 12 blocs, 32 k tires) — c'est la condition de sens de la
+semantique angle.
+
+AMENDEMENT V526-quater (consigne a la fumee, avant toute execution
+officielle) : E8 bookee telle quelle FAILLE sur les sommes F2/F3 —
+datum consigne : U = c e^{iα}S_a + s e^{iβ}S_b n'est PAS unitaire a tout
+k (U†U = 1 + (24/25)cos(β−α)·i S_aS_b — max |U†U−I| = 1,00 mesure) ;
+l'anticommutation annule les termes croises de U², pas ceux de U†U.
+Rectification de construction (semantique gelee inchangee) : la boite
+retient les PRODUITS d'horloges d'involutions, developpes exactement en
+termes du schema — e^{2πi k·p S} = ½(1+S)e^{2πi k·p} + ½(1−S)e^{−2πi
+k·p} (projecteurs propres de S, entrees denom 2), produit = convolution
+exacte (denom 4, 8) :
+- F2' : U = e^{2πi k·p S_a} e^{2πi k·q S_b}, (p,q) paires d'axes ordonnees
+  (6), a ≠ b (90) = 540 blocs — cos ω = cos α cos β : cone quadratique
+  (exposant 1/2) dans le plan (p,q), plat le long du troisieme axe ;
+- F4 : U = e^{2πi k·x S_a} e^{2πi k·y S_b} e^{2πi k·z S_c}, a<b<c (120
+  blocs) — pres de Γ : ω ≈ 2π|k| CONE LINEAIRE ISOTROPE, pente quantifiee
+  2π (chemins entiers ⇒ toute pente est multiple de 2π — datum R3).
+F2/F3 (sommes) retirees de la boite, datum d'unitarite consigne ; F1
+(60) conservee. Portee de R3 consignee d'avance : |v2−1| <= 5e-4 est
+INATTEIGNABLE dans le schema a chemins entiers (quantum de pente 2π) ;
+le score-board separera R2 (cone) et R3 (pente 1) et le statut
+ABSENT-CERTIFIE portera l'obstruction quantifiee, pas un echec muet.

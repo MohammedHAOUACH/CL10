@@ -1,0 +1,9 @@
+[    0.0s] OK   T0-threads : 32 threads + CL10_ANGLE=0.2 epingle
+[    0.0s] OK   E0 : statut V526 dans les branches bookees CONJOINT-BANDE-ABSENT-CERTIFIE
+[    0.0s] OK   E1 : gel intact — git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json
+[    0.0s] OK   E2 : calibration V526 absente — presentation jugee telle quelle (branche NON-SOUMISE) w = (−24, +8) t=1
+[    0.0s] OK   E2 : toutes les entrees du bloc band sont des Fractions de denominateur <= 1e6 (canal G0) w14 -24 w50 8
+[    0.0s] OK   E3 : sha256 de la presentation consigne AVANT run : 2dbe460cbf4c3684
+[    0.2s] OK   E4 : audit datum recopie (numerique + texte) CLEAN sur la presentation entiere
+[    0.2s] OK   E5 : dossier batterie retabli a l'etat gele — 3 fichiers sha256 == snapshot (amendement V494)
+[    0.2s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V527_conjoint_soumission_batterie/results/v527_conjoint_soumission_batterie.json

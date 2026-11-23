@@ -1,0 +1,103 @@
+{
+ "status": "CONJOINT-NON-SOUMIS",
+ "verdict": "CONJOINT-NON-SOUMIS",
+ "data": {
+  "gel": {
+   "git_diff_batterie_vide": true,
+   "sha256_batterie": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2",
+   "freeze_sha256": "8435101c66f8de9d55dd89cb7da294f730e4cf9e18d7c702379e3d2fdc887eb2"
+  },
+  "raisons_non_soumise": {
+   "V526": "CONJOINT-BANDE-ABSENT-CERTIFIE",
+   "note": "aucun bloc conjoint ne passe R2+R3 au moteur local \u2014 la batterie n'est pas appelee (precedent BANDE-NON-SOUMISE V509)"
+  },
+  "presentation": {
+   "path": "archive/experiments/root_rebuild/V526_conjoint_construction_bande/soumissions/01_conjoint/presentation.json",
+   "sha256": "2dbe460cbf4c3684598026a2248ceb4430e182d62248401a4202de195f041791",
+   "clock": 0.19999798835751165
+  },
+  "datum_audit_pre_vol": {
+   "hit": false,
+   "audit": {
+    "0.2": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.1999980": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "2.076564111173832": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9638787569864106": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9737449189568225": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    },
+    "0.9898678167368703": {
+     "numeric_hits": [],
+     "raw_text_hit": false
+    }
+   }
+  },
+  "branche": "NON-SOUMISE",
+  "dossier_batterie_retabli": {
+   "sha256_retablis": {
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/presentation.json": "bcd78393ea89c22f4ee4973dd1822ac781e2b8eb7d0e32f11a6645a620c28f41",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/results/v440_author_presentation_battery.json": "34d9ed61750b3cf2384989f4457d1b9976c3296a87e65874496159b9f4198c13",
+    "/home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V440_author_presentation_battery/submission_provenance.md": "836bd916b2b41596320e788cc7df430308a298f22cffd470ffe117618fed35e4"
+   },
+   "ok": true
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0.2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E0 : statut V526 dans les branches bookees",
+    "pass": true,
+    "detail": "CONJOINT-BANDE-ABSENT-CERTIFIE"
+   },
+   {
+    "name": "E1 : gel intact \u2014 git diff batterie vide ET sha256 8435101c66f8de9d == freeze.json",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : calibration V526 absente \u2014 presentation jugee telle quelle (branche NON-SOUMISE)",
+    "pass": true,
+    "detail": "w = (\u221224, +8) t=1"
+   },
+   {
+    "name": "E2 : toutes les entrees du bloc band sont des Fractions de denominateur <= 1e6 (canal G0)",
+    "pass": true,
+    "detail": "w14 -24 w50 8"
+   },
+   {
+    "name": "E3 : sha256 de la presentation consigne AVANT run : 2dbe460cbf4c3684",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E4 : audit datum recopie (numerique + texte) CLEAN sur la presentation entiere",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E5 : dossier batterie retabli a l'etat gele \u2014 3 fichiers sha256 == snapshot (amendement V494)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "CONJOINT-NON-SOUMIS",
+  "verdict": "CONJOINT-NON-SOUMIS",
+  "duree_s": 0.15134406089782715
+ }
+}

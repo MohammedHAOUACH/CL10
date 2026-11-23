@@ -1,0 +1,89 @@
+{
+ "status": "REPARATION-CLOT-JUGE",
+ "verdict": "REPARATION-CLOT-JUGE",
+ "data": {
+  "sha256_amont": {
+   "v526_conjoint_construction_bande.json": "fb26730f784f69ce0eaad97fb7106c8b0bec7241b8e05de586168ad90a5d42bc",
+   "v527_conjoint_soumission_batterie.json": "d4384c2c3d36e7dbee8d32724c85db68ab146e78e8724bcff01849ac775b418b",
+   "v528_conjoint_charge_porteur.json": "76d31d8770ab0a9ab8053a31b0eb0184c49933ec58e3a7bdddb56dace600ed67"
+  },
+  "G2_dps80": {
+   "read10": "2.076564111174023",
+   "ecart": "2.17501e-15"
+  },
+  "gap_dps80": "0.0",
+  "pente_dps80": {
+   "v2_80": "6.283185307179586476925287",
+   "ecart_2pi": "2.16579e-77",
+   "ecart_float_publie": "3.05548e-12"
+  },
+  "greps_preplis": {
+   "A25": 0,
+   "A26": 0,
+   "A27": 0
+  },
+  "scoreboard_final": {
+   "R1_coefficient": {
+    "ouverte": true,
+    "fermee": false,
+    "lecture": 0.0,
+    "cite": "9,1e-14 (V502), re-evaluee dps80"
+   },
+   "R2_cone": {
+    "ouverte": false,
+    "fermee": true,
+    "compte": 0,
+    "plus_proche": "rho_comm 0,3536 (manque 0,1464) ; gap 0 et aniso 5,3e-13 passent"
+   },
+   "R3_pente": {
+    "ouverte": false,
+    "fermee": true,
+    "compte": 0,
+    "plus_proche": "|v2−1| = 5,2832 ; quantum de pente 2π (chemins entiers)"
+   },
+   "R4_charge": {
+    "ouverte": false,
+    "fermee": true,
+    "statut_V528": "PORTEUR-SANS-CHARGE",
+    "statut_V527": "CONJOINT-NON-SOUMIS",
+    "plus_proche": "charge 0 au noeud Γ (semantique V63 : axes sautes)"
+   }
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0,2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "S1 : les trois jsons amont existent et sont haches",
+    "pass": true,
+    "detail": "fb26730f784f d4384c2c3d36 76d31d8770ab"
+   },
+   {
+    "name": "S2 : lecture G2 re-evaluee dps80 == 2,076564111174021 a <= 1e-13",
+    "pass": true,
+    "detail": "read10_80 2.076564111174023 ecart 2.175e-15"
+   },
+   {
+    "name": "S3 : gap re-evalue dps80 au noeud <= 1e-13",
+    "pass": true,
+    "detail": "gap80 0.0"
+   },
+   {
+    "name": "S4 : pente re-evaluee dps80 == 2π a <= 1e-13 ; rendu float64 publie a <= 1e-11 (amendement V529 consigne)",
+    "pass": true,
+    "detail": "v2_80 6.2831853071795864769 ecart_2pi 2.166e-77 ecart_float 3.055e-12"
+   },
+   {
+    "name": "S5 : greps papier pre-pli A25/A26/A27 == 0 dans doc/final_publication.md",
+    "pass": true,
+    "detail": "{'A25': 0, 'A26': 0, 'A27': 0}"
+   }
+  ],
+  "status": "REPARATION-CLOT-JUGE",
+  "verdict": "REPARATION-CLOT-JUGE",
+  "duree_s": 9.735065698623657,
+  "smoke": false
+ }
+}

@@ -1,0 +1,7 @@
+[    0.0s] OK  T0-threads : 32 threads + CL10_ANGLE=0,2 epingle
+[    0.0s] OK  E1 : garde charge V511 recopiee — rejeu AC.chirality_at au noeud du bloc-temoin (charge nulle rendue 0) ET module chiral synthetique (charge ±1 rendue ±1) temoin diamond|S1|sgn+1|A(Eij) : charge 0.0 pentes 0 (V511 0.0 / 0) ; syn 1.0
+[    0.0s] OK  E2 : rejeu du noeud V526 — gap reproduit a 1e-09 (ou gapless perdu, consigne) gap ici 0.000e+00 vs V526 0.0 (famille F4)
+[    0.0s] charge 0.0 pentes [] au noeud [0.0, 0.0, 0.0]
+[    0.1s] OK  E3 : accord float/dps50 de la charge (semantique V63 : axes |q|<tol sautes aux deux precision) float 0.0 dps50 0.0 (axes sautes 3)
+[    0.1s] statut PORTEUR-SANS-CHARGE
+[    0.1s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V528_conjoint_charge_porteur/results/v528_conjoint_charge_porteur.json

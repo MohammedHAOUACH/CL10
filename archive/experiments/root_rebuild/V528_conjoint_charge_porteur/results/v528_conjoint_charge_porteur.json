@@ -1,0 +1,52 @@
+{
+ "status": "PORTEUR-SANS-CHARGE",
+ "verdict": "PORTEUR-SANS-CHARGE",
+ "data": {
+  "temoin": {
+   "bloc_v511": "diamond|S1|sgn+1|A(Eij)",
+   "syn_charge": 0.0,
+   "syn_slopes": []
+  },
+  "charge": {
+   "charge": 0.0,
+   "slopes": [],
+   "node": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gap": 0.0,
+   "famille": "F4"
+  },
+  "charge_dps50": {
+   "charge": 0.0,
+   "slopes_n": 0,
+   "axes_sautes": 3
+  },
+  "checks": [
+   {
+    "name": "T0-threads : 32 threads + CL10_ANGLE=0,2 epingle",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1 : garde charge V511 recopiee \u2014 rejeu AC.chirality_at au noeud du bloc-temoin (charge nulle rendue 0) ET module chiral synthetique (charge \u00b11 rendue \u00b11)",
+    "pass": true,
+    "detail": "temoin diamond|S1|sgn+1|A(Eij) : charge 0.0 pentes 0 (V511 0.0 / 0) ; syn 1.0"
+   },
+   {
+    "name": "E2 : rejeu du noeud V526 \u2014 gap reproduit a 1e-09 (ou gapless perdu, consigne)",
+    "pass": true,
+    "detail": "gap ici 0.000e+00 vs V526 0.0 (famille F4)"
+   },
+   {
+    "name": "E3 : accord float/dps50 de la charge (semantique V63 : axes |q|<tol sautes aux deux precision)",
+    "pass": true,
+    "detail": "float 0.0 dps50 0.0 (axes sautes 3)"
+   }
+  ],
+  "status": "PORTEUR-SANS-CHARGE",
+  "verdict": "PORTEUR-SANS-CHARGE",
+  "duree_s": 0.07255244255065918
+ }
+}

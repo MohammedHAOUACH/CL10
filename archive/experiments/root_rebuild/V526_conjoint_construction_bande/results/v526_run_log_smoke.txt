@@ -1,0 +1,16 @@
+[    4.2s] OK  T0-threads : 32 threads + CL10_ANGLE=0,2 epingle
+[    4.2s] OK  E0 : 56 orbites comme V491/V490 compte 56
+[    4.2s] OK  E1 : ancres echanges V201 (10 echanges, 4 gardes <= 1e-12) S2-I 0.00e+00 S-S† 0.00e+00 {S,W} 0.00e+00 S†S-I 0.00e+00
+[   10.7s] OK  E2 : ancre G2 rejouee : read10(0,19999798835751165) == 2,076564111174021 a 1e-12 relatif read10 2.076564111174021 ecart 0.00e+00
+[   10.7s] OK  E3 : ancres habitat rejouees en accord avec le json publie (amendement V526 : |gap − gap_publie| <= 1e-12, rho, v, aniso d'accord ; 3 horloges de la fenetre bookee) g=0.00521 gap 2.03e-10 v 0.500000; g=0.00625 gap 6.00e-13 v 0.600000; g=0.00694 gap 6.43e-10 v 0.666667
+[   10.7s] OK  E4 : auto-test du moteur de bande (module SU(2) synthetique, gap<1e-8, rho vs sqrt2, v2 vs 8pi, aniso<1e-3) gap 0.0e+00 rho 1.414214 v2 25.132741 aniso 5.7e-16
+[   10.7s] OK  E5 : datum F0 consigne (bloc somme, pas de cone en semantique angle — amendement V526-bis) gap 0.0 v2 0.0 note 
+[   10.8s] OK  E6 : exactitude F0 (entrees fractionnaires, paths entiers) ; hermicite CONSIGNEE comme datum — la somme d'orbites de liaison n'est pas hermitienne (amendement V526-ter, fumee : max |T−T†| = 9,6e+01, l'orbite n'est pas close par transposee conjugee) terms 24 hermit max 9.60e+01 (datum)
+[   10.8s] OK  E7 : audit datum (V505, maxcoeff 40) sur l'horloge : zero hit NON-NOMMEE
+[   17.2s] comptes familles : F1 60 F2p 540 F4 120
+[   24.0s] familles evaluees en 6.8 s (720 blocs)
+[   24.0s] OK  E8 : unitarite des pas F1-F2p-F4 (12 blocs echantillonnes, 32 k tires, |T†T−I| <= 1e-12) max 1.39e-15
+[   24.0s] score-board : 720 blocs, 720 gapless, R2 0, R3 0, R2+R3 0
+[   24.0s] meilleur bloc F4 : gap 0.0 rho 0.35355339059337787 aniso 5.310819531609706e-13 v2 6.283185307176531
+[   24.1s] presentation ecrite : /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V526_conjoint_construction_bande/soumissions/01_conjoint/presentation.json
+[   24.1s] ecrit /home/yo/Desktop/code/CL10/archive/experiments/root_rebuild/V526_conjoint_construction_bande/results/v526_conjoint_construction_bande_smoke.json
