@@ -1,0 +1,98 @@
+{
+ "status": "MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+ "verdict": "MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+ "data": {
+  "t0_tableau": {
+   "V538": {
+    "statut": "GAZ-BOUCLES-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "wall_time_s": 13.3
+   },
+   "V539": {
+    "statut": "MOTS-ENSEMBLES-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "wall_time_s": 41.5
+   },
+   "V540": {
+    "statut": "LIGNES-MULTIPLIEES-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "wall_time_s": 0.0
+   },
+   "V541": {
+    "statut": "HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+    "pass": true,
+    "gardes": "5/5",
+    "wall_time_s": 0.0
+   },
+   "V542": {
+    "statut": "PUISSANCE-NOMMEE-SANS-MECANISME",
+    "pass": true,
+    "gardes": "6/6",
+    "wall_time_s": 2.6
+   },
+   "V543": {
+    "statut": "BARREAU-10-CONVENTION-CONFIRMEE",
+    "pass": true,
+    "gardes": "4/4",
+    "wall_time_s": 149.2
+   },
+   "V544": {
+    "statut": "SELF-ENERGIE-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "wall_time_s": 3.3
+   },
+   "V545": {
+    "statut": "COEFFICIENT-INSOUCIANT",
+    "pass": true,
+    "gardes": "4/4",
+    "wall_time_s": 0.0
+   }
+  },
+  "t1_hits": [
+   "V541"
+  ],
+  "verdict_vague": {
+   "pistes_jugees": [
+    "gaz de boucles clusterise (V538)",
+    "fonctions generatrices exponentielles de mots (V539)",
+    "multiplications sur 17 lignes (V540)",
+    "fenetre d'horloge preditive (V541)",
+    "puissances rationnelles nommees et demi-puissances de determinants (V542)",
+    "croisement du barreau 10 (V543)",
+    "self-energie une boucle du porteur (V544)",
+    "relations du coefficient 2,0765641 (V545)"
+   ],
+   "hits": [
+    "V541"
+   ],
+   "conclusion": "une seule piste dans cible : V541 \u2014 la fenetre d'horloge certifiee c = 0,92546257898452342 +- 0,00803838109809 contient, a 0,1736 sigma, la valeur qui reproduit le splitting mesure 1,061017 +- 0,000932 a l'exposant nomme 3/4. RESERVE CONSIGNE (booke a l'inscription) : accord-sous-1-sigma = correlation certifiee entre deux mesures certifiees, PAS une derivation \u2014 aucun objet certifie ne calcule le rapport (module sans masse en Gamma, m_B declare). Les sept autres pistes sont certifiees hors cible par mesure ; la carte des pistes est complete et aucune piste ouverte ne subsiste dans le corpus. La porte reste l'axiome d'extension de l'auteur (precedent V465/V537)."
+  },
+  "checks": [
+   {
+    "name": "T0/E1 : 8 jsons officiels rejoues, pass = true et gardes toutes vertes ? True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0/E2 : statuts dans les issues bookees exactement ? True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : E_false \u2014 deux pistes simultanement dans cible ? FAUX (hits : ['V541']) \u2014 la garde passe si < 2",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+  "verdict": "MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+  "smoke": false,
+  "duree_s": 0.0
+ },
+ "pass": true,
+ "wall_time": 0.0
+}

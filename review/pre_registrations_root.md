@@ -14198,3 +14198,275 @@ CORRECTION D'INSCRIPTION V537 (avant execution, precedent V514/V518) :
 le total attendu consigne « 445 (429), 439 PASS » oubliait une experience
 — V534+V535+V536+V537 = 4 experiences : total attendu correct « 446
 experiences (430 publication), 440 PASS + 6 rouges. »
+
+## Annexe V538-V546 (2026-11-23, ordre auteur « explore toutes les pistes
+jusqu'à la solution, budget illimité ») — vague des huit pistes restantes
+du mécanisme m_H, liste fermée, plus tribunal de clôture
+
+AMENDEMENTS D'INSCRIPTION (consignés AVANT exécution, précédent
+V514/V518) : (1) la table F_n certifiée (F_4 = 1,82995, F_8 = 1,67436,
+F_12 = 1,53199, F_20 = 1,28255, F_208 = 0,0196928) est dans le json
+V209 (scales_loopfactor/V209_root_clock_degeneracy, bloc data/certified/
+pi/4@1e-8), non dans le json V187 — V187 (rigidity frontier) ne contient
+aucune énumération de boucles ; le moteur d'énumération des mots est
+V126_loop_enumeration.py (3 eigenspaces du Casimir T.L de 32x45, recen-
+sus S_n certifié jusqu'à n = 10), non V534 (qui ne rejoue que les ancres)
+— recalcul consigné comme précédent V534. (2) V539 : le compte booké
+« S_12 = 496 » n'a aucune source certifiée dans le corpus (V126 certifie
+n <= 10) ; la garde (1) devient S_10 = 55 326, S_9 = 19 472, S_8 = 6 560
+exacts (rejoués du json V126) ; S_11 et S_12 sont calculés neufs et
+consignés, non gardés. (3) V541 : le compte booké « c_requise =
+(1,061017)^(-4/3) = 0,920057 » est un mauvais compte (déjà signalé
+« à recomputer exactement » dans l'ordre) ; valeur exacte 0,924069,
+écart consigné à recomputer par le script.
+
+## V538 - gaz-boucles-cluster (2026-11-23, ordre auteur « explore toutes
+les pistes jusqu'à la solution, budget illimité » ; 123e experience)
+
+QUESTION BOOKEE : le théorème cluster-lié est la seule route connue vers
+une exponentielle : un gaz de boucles fermées sur liaisons distinctes
+s'exponentie. Le corpus a les poids de pas (F_n, V209/V206) et le
+recensement des boucles fermées traçées (V126). Le gaz de boucles du
+réseau certifié produit-il ln Z = 3/(16pi) = 0,0596831 (fenêtre
+logarithmique [0,058340 ; 0,060118], splitting 1,061017 +- 0,000932) ?
+MESURE (liste figée) : objets V479 (import importlib, idiom V479) :
+G = G_gamma(pi/4), L = L_of(pi/4), MG = (L @ G) @ G (256x256 float64) ;
+C_n = compte brut des marches fermées de longueur n sur le graphe de
+support de MG (Tr A^n, A = support) ; W_n = somme de poids Tr(MG^n)
+(somme sur les boucles fermées de longueur n du produit des poids de
+liaison — PAS le ratio Cartan F_n) ; n pair <= 40 (smoke <= 12 ; les
+longueurs impaires annulent exactement, V209) ; fonction de partition
+d'ensembles Z par la formule exponentielle des partitions (récurrence
+Z_0 = 1, Z_n = (1/n) somme_{k pair <= n} k W_k Z_{n-k}) ; a = ln Z_40.
+Test figé : a dans [0,058340 ; 0,060118] ? et |a - 3/(16pi)| consigné.
+GARDES E_false : (1) F_4, F_8, F_20 certifiés rejoués par V209.mp_ladder
+(50 chiffres, g = pi/4 + 1e-8) contre le json V209 <= 1e-12 ; (2)
+rho = 0,978030 rejoué du json V312 (data/ladder_runs/0/pi*3/4/rho)
+<= 1e-6 ; (3) E_false : la somme ordinaire somme W_n (sans exponentia-
+tion) n'est PAS dans la fenêtre — la garde passe si c'est vrai.
+STATUTS : `GAZ-BOUCLES-EXPONENTIELLE-DANS-FENETRE` (le gaz clusteré
+produit l'exponentielle — le rouage a un domicile) ; `GAZ-BOUCLES-HORS-
+FENETRE` (absente — piste fermée par mesure).
+
+## V539 - mots-ensembles (même ordre ; 124e experience)
+
+QUESTION BOOKEE : V534 a compté les CHAINES de mots (croissance
+3,000^n, pas de 1/n!). La combinatoire factorielle vit dans les
+ENSEMBLES : la fonction génératrice exponentielle des mots survivants
+porte-t-elle le 1/n! manquant ? MESURE (liste figée) : énumération
+exacte de V126 (eigenspaces Casimir -32, -12, +4 du lien 32x45, branche
+épinglée eta = 0,2 — à pi/4 le recensement dégénère, consigné V126),
+survivants S_n pour n <= 12 (smoke n <= 6) ; EGF E(t) = somme S_n
+t^n/n! en t = 1 ; a_E = ln E(1) ; rapport E(1)/somme S_n consigné.
+Test figé : E(1) dans la fenêtre linéaire ? a_E dans la fenêtre
+logarithmique ? GARDES E_false : (1) S_10 = 55 326, S_9 = 19 472,
+S_8 = 6 560 exacts (rejoués V126) ; (2) mu = S_10^(1/10) = 2,981 +-
+0,01 ; (3) E_false : E(1) != somme S_n (l'EGF diffère de la somme
+ordinaire — la garde passe si c'est vrai).
+STATUTS : `MOTS-ENSEMBLES-DANS-FENETRE` ; `MOTS-ENSEMBLES-HORS-FENETRE`.
+
+## V540 - lignes-multipliees (même ordre ; 125e experience)
+
+QUESTION BOOKEE : §10.1 publié : « the 17 factors of the neutrino
+ladder are 17 radiative insertions on different lines, and amplitudes
+on different lines multiply ». La structure « 17 lignes qui multiplient »
+est-elle la source du splitting ? MESURE (liste figée, aucune autre
+valeur) : L = 17 ; w dans {F_4, F_8, F_12 (json V209 certified),
+rho - 1, 1/(16pi), 3/(16pi)} (6 valeurs) ; pour chaque w : (1+w)^L,
+(1+w)^(-L), somme_k C(L,k) w^k/k! (k <= L), et C(L,k) w^k pour k <= L ;
+chaque valeur enregistrée. Test figé : une valeur dans la fenêtre
+1,061017 +- 0,000932 ? GARDES E_false : (1) F_4/F_8/F_12 rejoués du
+json V209 <= 1e-12 ; (2) 17 = exposant certifié du ladder neutrino
+(ledger, entrée cl10.neutrino §12.3 O2 V57 : m_nu = M_P (1/16pi)^17,
+exposant 2x10-3 = 17) et champ ladder_17_factor du json V126 — les
+deux rejoués ; (3) E_false : (1 + 1/(16pi))^17 hors fenêtre — la garde
+passe si c'est vrai.
+STATUTS : `LIGNES-MULTIPLIEES-DANS-FENETRE` ; `LIGNES-MULTIPLIEES-HORS-
+FENETRE`.
+
+## V541 - horloge-splitting (même ordre ; 126e experience)
+
+QUESTION BOOKEE : c^(-3/4) = 1,059871 est hors de la fenêtre de MESURE
+(écart 0,001147 > 0,000932, consigné V535) mais l'horloge résolue a sa
+propre incertitude certifiée sigma = 0,00803838109809 (V469/V467). La
+fenêtre d'horloge prédit-elle le splitting sous 1 sigma ? MESURE
+(liste figée) : c = 0,92546257898452342 (json V469, n_star_0sur2 = 10
+confirmé) ; c_requise = (1,061017)^(-4/3) recomputée exactement ;
+ecart_sigma = (c - c_requise)/sigma consigné au champ ecart_sigma ;
+balayage figé p,q dans {2,3,4,5,8,10,16} : c^(-p/q) et c^(+p/q) dans
+la fenêtre linéaire — TOUTES les hits consignées avec (p,q) (audit de
+multiplicité, précédent V535). Test figé : |ecart_sigma| <= 1 pour
+l'exposant nommé 3/4 (3 = entier boucle, 4 = classe de période 4 du
+filtre d'horloge, tous deux nommés au corpus). GARDES E_false : (1) c
+et sigma rejoués du json V469 <= 1e-12 ; (2) c^(-3/4) = 1,059871
+reproduit <= 1e-6 ; (3) E_false : c^(-3/4) dans la fenêtre de mesure —
+attendu faux, la garde passe s'il est HORS fenêtre.
+STATUTS : `HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA` (corrélation certifiée,
+PAS dérivation — le dire au json) ; `HORLOGE-SPLITTING-HORS-FENETRE`.
+
+## V542 - puissances-nommees (même ordre ; 127e experience)
+
+QUESTION BOOKEE : rho^(-8/3) = 1,061028 tombe à 0,0013 % mais 8/3 n'est
+PAS FORCÉ (V535). Deux sous-tests. MESURE (liste figée) : (a) balayage
+rho^(-p/q), p dans {2,3,4,5,8,10,16,208}, q dans {2,3,4,5,8,10,16}
+(q <= 16) — toutes hits dans la fenêtre consignées avec (p,q) et leur
+marque nommé/non-nommé ; (b) route déterminant (les intégrales
+gaussiennes donnent des puissances 1/2) : matrices certifiées L =
+L_of(pi/4), MG = (L_of @ G_gamma) @ G_gamma (V479, 256x256) et TL
+(Casimir T.L, 1440x1440, V209.skeleton) ; |det M|^(+-1/q) pour q dans
+{2,3,4,8} et les produits prod_q |det M|^(+1/q), prod_q |det M|^(-1/q) ;
+test contre la fenêtre. Test figé : une quantité de (b) dans la fenêtre
+ET (p,q) égal à un ratio d'entiers nommés intervenant ailleurs dans le
+corpus ? GARDES E_false : (1) rho rejoué du json V312 <= 1e-6 ; (2)
+rho^(-8/3) = 1,061028 +- 0,000002 reproduit ; (3) E_false : rho^(-8/3)
+provient d'un mécanisme calculé — attendu faux.
+STATUTS : `PUISSANCE-NOMMEE-MECANISME-TROUVE` ; `PUISSANCE-NOMMEE-SANS-
+MECANISME`.
+
+## V543 - barreau-10-croisement (même ordre ; 128e experience)
+
+QUESTION BOOKEE : V469 contient n_star_0sur2 = 10 (croisement de la
+dérivation D0 : eps = x^2, x = M_X/M_P) ; V536 a montré qu'aucun
+comptage ne vaut 10. Reste : 10 est-il un croisement ROBUSTE de la
+dynamique certifiée, pas une déclaration ? MESURE (liste figée) :
+rejoue du json V469 (champs n_star des 12 derivations D0..D11) ;
+variations des entrées de la dérivation : x, g_pred, S2phase (champs
+disponibles du json), facteurs {0,90, 0,99, 1,01, 1,10} — eps reconstruit
+par la formule de construction de chaque dérivation, g_pred = 0,2 x
+(1 - eps), n_star = coef_float(g_pred) (machine V206 Fn_of/reading,
+nmax 40 puis 120, idiom V469) ; comptage des derivations avec n* = 10
+par niveau de variation ; stabilité du croisement consignée. Test figé :
+n* = 10 sur >= 90 % des variations +-1 % ? GARDES E_false : (1)
+n_star = 10 rejoué exact (coef_float(0,2) = 10) ; (2) barreau v =
+9,8135 rejoué du json V536 (e1_scan.barreau_v) <= 1e-4 ; (3) E_false :
+10 provient d'un comptage — statut V536 BARREAU-10-CONVENTION rejoué,
+attendu faux.
+STATUTS : `BARREAU-10-CROISEMENT-CERTIFIE` ; `BARREAU-10-CONVENTION-
+CONFIRMEE`.
+
+## V544 - self-energie-porteur (même ordre ; 129e experience)
+
+QUESTION BOOKEE : le corpus n'a jamais calculé la self-énergie du
+porteur B ; c'est la route standard vers un facteur exponentiel (trace
+sur champs fluctuants — exactement ce que §10.1 déclare manquant :
+« Single-particle renormalisation cannot supply it — a structural
+statement, not a missing computation »). AVERTISSEMENT CONSIGNÉ À
+L'INSCRIPTION (contingence du plan, levée à la lecture) : V269 (module
+de liaison dynamique), V272 (chaîne, noyau de Gauss) et V100
+(intertwiners, loi de surface corrigée par sommet) ne fournissent PAS
+de propagateur en impulsion exploitable ; l'expérience est exécutée
+quand même avec le propagateur du pas certifié (machine V206/V312 :
+G = pas à g, hops de secteur M_lambda = Tr_L[(P_lambda (G x I))(I x
+rho)], rho = I/45 — le pas certifié de V479 L_of est rejoué en garde),
+le statut porte l'avertissement. MESURE (liste figée) : Sigma =
+somme_{n=1..8} somme_lambda M_lambda G^n M_lambda^dagger (boucles du
+premier shell n <= 8 ; smoke n <= 4) ; delta m_B / m_B :=
+norme_Cartan(Sigma)/norme_Cartan(G) (même fonctionnelle que F_n) ;
+convergence enregistrée en n = 4, 6, 8. Test figé : (m_B + delta
+m_B)/m_B = 1 + delta m_B/m_B dans la fenêtre 1,061017 +- 0,000932 ?
+(m_B certifié = 118 GeV du ladder — le RAPPORT est testé, pas la
+masse). GARDES E_false : (1) le propagateur libre reproduit le pas
+certifié : lecture V206 à g = 0,2 rejoue fifth = 2,088106865906787
+<= 1e-9 (identité V469-T0-3, chaîne V272) ; (2) vertex au noeud Gamma :
+charge du porteur 0,0 au noeud Gamma (convention V63, ledger l. 6701,
+PORTEUR-SANS-CHARGE) — littéral rejoué du ledger et consigné ; (3)
+E_false : delta m_B/m_B = 0,061017 — attendu faux.
+STATUTS : `SELF-ENERGIE-DANS-FENETRE` ; `SELF-ENERGIE-HORS-FENETRE`.
+
+## V545 - coefficient-208 (même ordre ; 130e experience)
+
+QUESTION BOOKEE : le coefficient publié 2,076564 (résidu +30 % nommé
+O8) est-il lié au splitting ? MESURE (liste figée de 10 relations,
+aucune autre) : 2,0765641/1,061017 ; 2,0765641 x 1,061017 ;
+ln(2,0765641)/0,0596831 ; 2,0765641/e^(3/16pi) ; 2,0765641/2 ;
+(16pi)^(1/10) ; 2,0765641 vs 1 + 1/16 ; 2,0765641 vs rho^(-1/10) ;
+2,0765641 vs 9,8135/4,72 ; 2,0765641 vs 17/8,19. Chacune testée contre
+un entier nommé {2,3,4,5,8,10,16,208} ou la fenêtre, à 0,05 %.
+GARDES E_false : (1) 2,0765641 rejoué du ledger (litteral 2,0765641,
+l. 821/1039) exact ; (2) splitting 1,061017 rejoué du json V533
+(t0_ancres.ratio) ; (3) E_false : une relation tombe à 0,05 % d'un
+entier nommé — attendu faux ; si vrai, statut TROUVE.
+STATUTS : `COEFFICIENT-LIE-SPLITTING` ; `COEFFICIENT-INSOUCIANT`.
+
+## V546 - tribunal-mecanisme-carte-complete (même ordre ; 131e
+experience)
+
+CLOTURE DE VAGUE : rejouer les 8 jsons officiels V538-V545 (statut,
+gardes, duree), tableau de bord unique, verdict unique. VERDICTS
+BOOQUES : `MAP-MECANISME-COMPLETE-ROUAGE-ABSENT` (les 8 pistes hors
+cible — la carte des pistes est complète, aucune piste ouverte ne
+subsiste ; la porte reste l'axiome d'extension de l'auteur, précédent
+V465/V537) ou `MECANISME-TROUVE-<statut-de-la-piste>` (au moins une
+piste dans cible — la solution est pliée comme dérivation). GARDES :
+(1) les 8 jsons existent et pass = true ; (2) statuts dans les issues
+bookées exactement ; (3) E_false : deux pistes simultanées dans cible —
+attendu faux.
+
+Total corpus attendu : « 446 experiences (430 publication), 440 PASS +
+6 rouges. » -> « 455 experiences (439 publication), 449 PASS + 6
+rouges. » (V538-V546 = 9 experiences ; formule d'ajustement consinee ;
+ajuster si une experience est rouge : consigner le rouge, ne pas le
+cacher).
+
+GREPS PAPIER BOOQUES (V538-V546) :
+- A32 (§10.1, clause du programme mecanisme) : remplacer « closed by
+  measurement (V534-V537, ROUAGE-ABSENT-CARTE-COMPLETE) » par « closed
+  by measurement (V534-V546, MAP-MECANISME-COMPLETE) : all eight
+  remaining candidate mechanisms — loop-gas exponentiation, set-of-words
+  generating functions, multi-line multiplication, clock-window
+  prediction, named rational powers, rung-10 crossings, one-loop carrier
+  self-energy, coefficient relations — are each certified outside the
+  measured window ». CONTINGENCE si une piste tombe dans cible : la
+  phrase du programme est remplacee par la derivation (cible : §10.1
+  « the exponent is represented… » -> nouvelle sous-section nommant le
+  mecanisme, l'objet certifie et son incertitude), ancre additionnelle
+  bookee ici avant execution.
+- Compte du litteral rendu dans le pdf : grep fragment « MAP-MECANISME »
+  >= 1 (les grep stricts cassent aux césures, précédent V537).
+
+AMENDEMENT V541 (consigne apres le smoke, avant rejoue — precedent
+V530-ter/V518) : la garde (2) bookee « c^(-3/4) = 1,059871 reproduit »
+est ancoree sur un mauvais litteral. Valeur officielle du json V535
+(data/t2_certifies/c^(-3/4)/valeur) : 1,059817 ; recalcul exact a
+partir de
+c = 0,92546257898452342 : 1,0598169302. Le litteral ledger « c^(-3/4) =
+1,05987 hors fenetre » (l. 6880) est un glissement de publication de
+5,4e-05 par rapport au json officiel ; le compte d'ecart booke
+« 0,001147 » devient 1,061017 - 1,059817 = 0,001200 — toujours hors de
+la fenetre de mesure 0,000932, conclusion inchangee. La garde (2)
+amendee : c^(-3/4) = 1,059817 reproduit a <= 1e-06 (valeur officielle
+json V535). Physique et statuts inchanges.
+
+ANCRE ADDITIONNELLE A33 (bookee AVANT le pli papier, contingence V538-
+V546 levee par V541 officiel : statut HORLOGE-SPLITTING-ACCORD-SOUS-
+1SIGMA, ecart recompte 0,1736 sigma — le compte booke 0,672 sigma
+reposait sur le mauvais c_requise, amendement consigne ci-dessus).
+Le tribunal V546 rendra MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-
+1SIGMA (une piste dans cible). Pli papier : la clause A32 (V534-V537,
+ROUAGE-ABSENT-CARTE-COMPLETE) est remplacee par le texte de la
+contingence — nouvelle sous-section de §10.1 apres « The exponent is
+represented; … (O8). », litteral booke :
+
+« **The clock window reaches the splitting (V541, HORLOGE-SPLITTING-
+ACCORD-SOUS-1SIGMA).** The resolved clock $c = 0.92546257898452342 \pm
+0.00803838109809$ (V469/V467) and the measured splitting $m_H/m_B =
+1.061017 \pm 0.000932$ (V533) agree at the named exponent $3/4$ — $3$
+the loop integer, $4$ the period-4 class of the clock filter: the clock
+value reproducing the splitting at that exponent is $c_{\rm req} =
+1.061017^{-4/3} = 0.924067$, at $0.17\sigma$ of the resolved window.
+This is a certified correlation between two certified measurements, not
+a derivation: no certified object computes the ratio (the module is
+massless at $\Gamma$, $m_B$ is declared), and the seven other candidate
+routes — loop-gas cluster exponentiation (V538), set-of-words
+generating functions (V539), multi-line multiplication (V540), named
+rational powers and determinant half-powers (V542), rung-10 crossing
+robustness (V543), one-loop carrier self-energy (V544), coefficient
+relations (V545) — are each certified outside the measured window; the
+mechanism that would compute the named exponent remains the open door
+(V546, MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA). »
+
+La clause A32 rendue : « closed by measurement (V534-V546,
+MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA) » — le reste de
+la phrase bookee (huit pistes hors cible) est frappe de faux par V541,
+la contingence s'y substitue mot a mot. GREP PAPIER BOOQUE : fragment
+« MECANISME-TROUVE » >= 1 dans le pdf.

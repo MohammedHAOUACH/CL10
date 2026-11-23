@@ -1,0 +1,1063 @@
+{
+ "status": "BARREAU-10-CONVENTION-CONFIRMEE",
+ "verdict": "BARREAU-10-CONVENTION-CONFIRMEE",
+ "data": {
+  "e1": {
+   "n_star_0sur2_rejoue": 10,
+   "json": 10,
+   "coef": "2.0881068659067221"
+  },
+  "e2_barreau_v": 9.8135,
+  "e3_statut_v536": "BARREAU-10-CONVENTION",
+  "t1_detail": [
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999957391884934",
+    "n_star": 10
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999955652955637",
+    "n_star": 10
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999964786681762",
+    "n_star": 10
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999947397388806",
+    "n_star": 10
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799956961499932",
+    "n_star": 10
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199956092035282",
+    "n_star": 12
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999960874090845",
+    "n_star": 8
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999952179444368",
+    "n_star": 12
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999956526767609",
+    "n_star": 10
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999956526767609",
+    "n_star": 10
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999956526767609",
+    "n_star": 10
+   },
+   {
+    "derivation": "D0 redshift plein nu",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999956526767609",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999786959424659",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999778264778181",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999823933408811",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999736986944025",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799784807499657",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199780460176417",
+    "n_star": 12
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999804370454234",
+    "n_star": 8
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999760897221843",
+    "n_star": 12
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D1 x^2 x n_gen",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999829567539729",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999822611822546",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.1999985914672705",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.1999978958955522",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799827845999723",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199824368141134",
+    "n_star": 12
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999843496363385",
+    "n_star": 8
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999808717777472",
+    "n_star": 12
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999826107070429",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999826107070429",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999826107070429",
+    "n_star": 10
+   },
+   {
+    "derivation": "D2 x^2 sur boucle",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999826107070429",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999802589581817",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999794861483478",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999835676577224",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999758427488823",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799800755012317",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.2019979672986105",
+    "n_star": 12
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999818868193015",
+    "n_star": 8
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999778616680354",
+    "n_star": 12
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999798742436684",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999798742436684",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999798742436684",
+    "n_star": 10
+   },
+   {
+    "derivation": "D3 ELU (dressing lineaire)",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999798742436684",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999771329267502",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999761668072888",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999812190240396",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999715546399227",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799768859986996",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199764190491784",
+    "n_star": 12
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999789872715452",
+    "n_star": 8
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999743177763331",
+    "n_star": 12
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.1999976652523939",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.1999976652523939",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.1999976652523939",
+    "n_star": 10
+   },
+   {
+    "derivation": "D4 retourne de signe",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.1999976652523939",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999801521225541",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999793705739763",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999834942312911",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999756811418715",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799799654713165",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199795607333634",
+    "n_star": 12
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999817867921061",
+    "n_star": 8
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999777394125741",
+    "n_star": 12
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.199997976310234",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.199997976310234",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.199997976310234",
+    "n_star": 10
+   },
+   {
+    "derivation": "D5 geometrique",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.199997976310234",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999802029981281",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999794255569581",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999835293521717",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999757576854055",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.1979980017842303",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199796141623497",
+    "n_star": 12
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999818344020937",
+    "n_star": 8
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999777976025592",
+    "n_star": 12
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999798160023263",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999798160023263",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999798160023263",
+    "n_star": 10
+   },
+   {
+    "derivation": "D6 exponentielle",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999798160023263",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999998137688801",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999998061683855",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999998460899834",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999997700850369",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799998118877574",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199998080875101",
+    "n_star": 12
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999998289888705",
+    "n_star": 8
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999997909863972",
+    "n_star": 12
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999998118877574",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999998080875103",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999998289888704",
+    "n_star": 10
+   },
+   {
+    "derivation": "D7 bulle rung-10 phasees",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999997909863973",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19998583068203235",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19998529757456593",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19998811889062584",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19998278927873048",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.1979857095872693",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20198542089206262",
+    "n_star": 12
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17998700871569936",
+    "n_star": 8
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21998412176363258",
+    "n_star": 12
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19998556523966599",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19998556523966599",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19998556523966599",
+    "n_star": 10
+   },
+   {
+    "derivation": "D8 courant gravitationnel du desert",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19998556523966599",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999791934658206",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999783547673555",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999827671375411",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.199997438116814",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799789883750596",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.2019978563897788",
+    "n_star": 12
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999808985227814",
+    "n_star": 8
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999766537500665",
+    "n_star": 12
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999787761364241",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999787761364241",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999787761364241",
+    "n_star": 10
+   },
+   {
+    "derivation": "D9 habillage sans pi (ancre 16)",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999787761364241",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999786959424659",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999778264778181",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999823933408811",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999736986944025",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799788794377821",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199784527597575",
+    "n_star": 12
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999807994888928",
+    "n_star": 8
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999765327086471",
+    "n_star": 12
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D10 ancre 4pi",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "x",
+    "facteur": "0.99",
+    "g_pred": "0.19999786959424659",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "x",
+    "facteur": "1.01",
+    "g_pred": "0.19999778264778181",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "x",
+    "facteur": "0.9",
+    "g_pred": "0.19999823933408811",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "x",
+    "facteur": "1.1",
+    "g_pred": "0.19999736986944025",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "g_pred",
+    "facteur": "0.99",
+    "g_pred": "0.19799816702524978",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "g_pred",
+    "facteur": "1.01",
+    "g_pred": "0.20199812999545683",
+    "n_star": 12
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "g_pred",
+    "facteur": "0.9",
+    "g_pred": "0.17999833365931797",
+    "n_star": 8
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "g_pred",
+    "facteur": "1.1",
+    "g_pred": "0.21999796336138866",
+    "n_star": 12
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "S2phase",
+    "facteur": "0.99",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "S2phase",
+    "facteur": "1.01",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "S2phase",
+    "facteur": "0.9",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   },
+   {
+    "derivation": "D11 ancre 32pi",
+    "entree": "S2phase",
+    "facteur": "1.1",
+    "g_pred": "0.19999782633838037",
+    "n_star": 10
+   }
+  ],
+  "t1_stabilite": {
+   "+-1%": {
+    "n": 72,
+    "n10": 60
+   },
+   "+-10%": {
+    "n": 72,
+    "n10": 48
+   },
+   "frac_1pct": 0.8333333333333334,
+   "frac_10pct": 0.6666666666666666
+  },
+  "checks": [
+   {
+    "name": "E1 : n_star = 10 rejoue exact (json V469 n_star_0sur2 = 10) ; coef_float64(0,2) = 2.0881068659067221 rejoue a 1e-09",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : barreau v = 9.8135 rejoue du json V536 (e1_scan.barreau_v) <= 1e-4",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : E_false \u2014 10 provient d'un comptage ? statut V536 = BARREAU-10-CONVENTION (attendu BARREAU-10-CONVENTION, donc FAUX) \u2014 la garde passe",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : stabilite du croisement n* = 10 \u2014 a +-1 % : 60/72 = 83.3 % (test >= 90 % ? False) ; a +-10 % : 48/72 = 66.7 %",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "BARREAU-10-CONVENTION-CONFIRMEE",
+  "verdict": "BARREAU-10-CONVENTION-CONFIRMEE",
+  "smoke": false,
+  "duree_s": 149.2
+ },
+ "pass": true,
+ "wall_time": 149.2
+}

@@ -1,0 +1,50 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "e1_pas": {
+   "n_star": 10,
+   "coef": 2.088106865906722,
+   "fifth_v469": 2.088106865906787,
+   "ecart": 6.483702463810914e-14
+  },
+  "e2_convention_gamma": "charge 0.0 au noeud Gamma (V63/V511, PORTEUR-SANS-CHARGE) \u2014 le vertex d'insertion au noeud Gamma est nul par convention certifiee ; consigne",
+  "t1": {
+   "dm_sur_m": 1.2908641975308663,
+   "ratio_m_plus_dm_sur_m": 2.2908641975308663,
+   "convergence_n": {
+    "4": 1.2908641975308663
+   },
+   "norme_Cartan_G": 0.17677669529663714
+  },
+  "checks": [
+   {
+    "name": "E1 : propagateur libre = pas certifie \u2014 lecture V206 a g = 0,2 rejoue fifth = 2.0881068659068 a 6.48e-14 <= 1e-09 (n* = 10)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : convention V511/V63 rejouee du ledger \u2014 \u00ab 0.0 au noeud Gamma \u00bb present ? True \u2014 vertex Gamma nul consigne",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : Sigma (n <= 4, 3 hops de secteur) \u2014 delta m_B/m_B = 1.290864 ; (m_B + delta m_B)/m_B = 2.290864 dans la fenetre [1.060085 ; 1.061949] ? False ; convergence n = {4: 1.290864}",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : E_false \u2014 delta m_B/m_B = 0,061017 ? 1.290864 \u2014 FAUX (attendu FAUX, la garde passe)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "avertissement": "pas de propagateur en impulsion certifie dans V269/V272/V100 (modules de contrainte de Gauss/intertwiners) \u2014 execute avec le propagateur du pas certifie (V206/V312), idiom V479 L_of rejoue en garde E1 ; le statut porte cet avertissement (contingence bookee, pas d'abandon de piste)",
+  "duree_s": 3.3
+ },
+ "pass": true,
+ "wall_time": 3.3
+}

@@ -1,0 +1,99 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "e1_coef_litteral_ledger": true,
+  "e2_splitting_v533": 1.0610169491525423,
+  "t1_table": {
+   "coef/split": {
+    "v": 1.9571449844818698,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.0214275077590651,
+    "dans_fenetre": false
+   },
+   "coef*split": {
+    "v": 2.2032698116897005,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.10163490584485024,
+    "dans_fenetre": false
+   },
+   "ln(coef)/0,0596831": {
+    "v": 12.24324152163188,
+    "entier_le_plus_proche": 10,
+    "ecart_rel": 0.22432415216318802,
+    "dans_fenetre": false
+   },
+   "coef/e^(3/16pi)": {
+    "v": 1.9562542526917681,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.021872873654115943,
+    "dans_fenetre": false
+   },
+   "coef/2": {
+    "v": 1.03828205,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.48085897499999997,
+    "dans_fenetre": false
+   },
+   "(16pi)^(1/10)": {
+    "v": 1.4795409352994904,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.2602295323502548,
+    "dans_fenetre": false
+   },
+   "coef vs 1+1/16": {
+    "v": 1.0625,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.46875,
+    "dans_fenetre": false
+   },
+   "coef vs rho^(-1/10)": {
+    "v": 1.0022239350899849,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.49888803245500757,
+    "dans_fenetre": false
+   },
+   "coef vs 9,8135/4,72": {
+    "v": 2.0791313559322036,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.039565677966101775,
+    "dans_fenetre": false
+   },
+   "coef vs 17/8,19": {
+    "v": 2.075702075702076,
+    "entier_le_plus_proche": 2,
+    "ecart_rel": 0.03785103785103794,
+    "dans_fenetre": false
+   }
+  },
+  "t1_hits_entiers": [],
+  "checks": [
+   {
+    "name": "E1 : coefficient 2,0765641 rejoue du ledger (litteral \u00ab 2.0765641 \u00bb present) ? True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : splitting 1,061017 rejoue du json V533 (t0_ancres.ratio = 1.0610169491525423) <= 1e-6",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : 10 relations bookees \u2014 0 relation(s) a <= 0,05 % d'un entier nomme : AUCUNE",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : E_false \u2014 une relation tombe a 0,05 % d'un entier nomme ? FAUX (attendu FAUX, la garde passe si c'est faux)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 0.0
+ },
+ "pass": true,
+ "wall_time": 0.0
+}

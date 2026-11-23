@@ -1,0 +1,88 @@
+{
+ "status": "MOTS-ENSEMBLES-HORS-FENETRE",
+ "verdict": "MOTS-ENSEMBLES-HORS-FENETRE",
+ "data": {
+  "secteurs": {
+   "eigenvalues": [
+    -32.0,
+    -12.0,
+    4.0
+   ],
+   "eta_root": 0.2
+  },
+  "S_n": {
+   "1": 3,
+   "2": 9,
+   "3": 27,
+   "4": 81,
+   "5": 243,
+   "6": 729,
+   "7": 2187,
+   "8": 6560,
+   "9": 19472,
+   "10": 55326,
+   "11": 169182,
+   "12": 419997
+  },
+  "mots_n": {
+   "1": 3,
+   "2": 9,
+   "3": 27,
+   "4": 81,
+   "5": 243,
+   "6": 729,
+   "7": 2187,
+   "8": 6561,
+   "9": 19683,
+   "10": 59049,
+   "11": 177147,
+   "12": 531441
+  },
+  "e2_mu": 2.980526,
+  "e3": {
+   "E1": 19.083148141885122,
+   "somme_ordinaire": 673816
+  },
+  "t1": {
+   "E1": 19.083148141885122,
+   "a_E": 2.948805649363787,
+   "rapport_EGF_sur_somme": 2.8321007725974336e-05,
+   "fenetre_lineaire": [
+    1.0600850000000002,
+    1.061949
+   ],
+   "fenetre_log": [
+    0.05834,
+    0.060118
+   ]
+  },
+  "checks": [
+   {
+    "name": "E1 : S_10 = 55326, S_9 = 19472, S_8 = 6560 exacts vs json V126 (55326, 19472, 6560)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : mu = S_10^(1/10) = 2.9805 vs 2,981 +- 0,01",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : E_false \u2014 E(1) = 19.0831 != somme ordinaire 673816 (l'EGF differe de la somme ordinaire \u2014 la garde passe si c'est vrai)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : E(1) = 19.0831 (fenetre lineaire (1.0600850000000002, 1.061949) ? False) ; a_E = ln E(1) = 2.9488 (fenetre log (0.05834, 0.060118) ? False) ; rapport E(1)/somme = 2.83e-05",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "MOTS-ENSEMBLES-HORS-FENETRE",
+  "verdict": "MOTS-ENSEMBLES-HORS-FENETRE",
+  "smoke": false,
+  "duree_s": 41.5
+ },
+ "pass": true,
+ "wall_time": 41.5
+}

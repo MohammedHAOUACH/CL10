@@ -1,0 +1,119 @@
+{
+ "status": "PUISSANCE-NOMMEE-SANS-MECANISME",
+ "verdict": "PUISSANCE-NOMMEE-SANS-MECANISME",
+ "data": {
+  "e1_rho": 0.9780302704295726,
+  "e2_rho_-8sur3": 1.0610288898809859,
+  "e3": {
+   "statut_v535": "RAPPORT-PAS-A-PAS-ABSENT",
+   "lecture": "aucun mecanisme calcule ne produit 8/3 dans le corpus \u2014 la garde attend FAUX et passe"
+  },
+  "t1a_hits": [
+   {
+    "p": 8,
+    "q": 3,
+    "v": 1.0610288898809859,
+    "p_nomme": true,
+    "q_nomme": true
+   }
+  ],
+  "t1a_multiplicite": 1,
+  "t1b_table": {
+   "L_of(pi/4)": {
+    "ln_absdet": -5.686952465106282,
+    "sgn_phase": [
+     0.8933704800559851,
+     0.44932080450894807
+    ],
+    "absdet^+1/2": 0.0582229173673439,
+    "absdet^-1/2": 17.175367453518923,
+    "absdet^+1/3": 0.1502205364399093,
+    "absdet^-1/3": 6.656879436720801,
+    "absdet^+1/4": 0.24129425473339372,
+    "absdet^-1/4": 4.144317489469034,
+    "absdet^+1/8": 0.4912171156763511,
+    "absdet^-1/8": 2.0357596836240357,
+    "prod_q absdet^(+1/q)": 0.0010366776686496577,
+    "prod_q absdet^(-1/q)": 964.619987717655
+   },
+   "MG": {
+    "ln_absdet": -5.686952465106383,
+    "sgn_phase": [
+     0.8933704800559851,
+     0.44932080450894796
+    ],
+    "absdet^+1/2": 0.05822291736734095,
+    "absdet^-1/2": 17.17536745351979,
+    "absdet^+1/3": 0.15022053643990424,
+    "absdet^-1/3": 6.6568794367210256,
+    "absdet^+1/4": 0.24129425473338761,
+    "absdet^-1/4": 4.14431748946914,
+    "absdet^+1/8": 0.4912171156763449,
+    "absdet^-1/8": 2.0357596836240615,
+    "prod_q absdet^(+1/q)": 0.0010366776686495307,
+    "prod_q absdet^(-1/q)": 964.6199877177733
+   },
+   "TL": {
+    "ln_absdet": 2379.2063484828186,
+    "sgn_phase": [
+     1.0,
+     0.0
+    ],
+    "absdet^+1/2": Infinity,
+    "absdet^-1/2": 0.0,
+    "absdet^+1/3": Infinity,
+    "absdet^-1/3": 0.0,
+    "absdet^+1/4": 2.0847170283882417e+258,
+    "absdet^-1/4": 4.7968140825958065e-259,
+    "absdet^+1/8": 1.443854919439014e+129,
+    "absdet^-1/8": 6.925903610790296e-130,
+    "prod_q absdet^(+1/q)": Infinity,
+    "prod_q absdet^(-1/q)": 0.0
+   }
+  },
+  "t1b_hits": [],
+  "t2": {
+   "hits_a": 1,
+   "hits_b": 0,
+   "jugement": "aucune quantite de (b) dans la fenetre"
+  },
+  "checks": [
+   {
+    "name": "E1 : rho = 0.978030270430 rejoue du json V312 vs 0,978030 a 2.70e-07 <= 1e-6",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : rho^(-8/3) = 1.061029 reproduit vs 1,061028 +- 0,000002 (|d| = 8.90e-07)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : E_false \u2014 rho^(-8/3) provient d'un mecanisme calcule ? FAUX (portes 1-3 fermees par mesure V534-V536) \u2014 la garde passe car c'est faux",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1a : balayage rho^(-p/q), p dans {2,3,4,5,8,10,16,208}, q dans {2,3,4,5,8,10,16} \u2014 1 hit(s) dans la fenetre : [(8, 3)]",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1b : route determinants (L_of, MG, TL ; q dans {2,3,4,8} et produits) \u2014 0 valeur(s) dans la fenetre : AUCUNE",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : jugement \u2014 (b) dans fenetre avec (p,q) nomme ? False ; hits (a) consignees avec marque nomme/non-nomme (audit multiplicite)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "PUISSANCE-NOMMEE-SANS-MECANISME",
+  "verdict": "PUISSANCE-NOMMEE-SANS-MECANISME",
+  "smoke": false,
+  "duree_s": 2.6
+ },
+ "pass": true,
+ "wall_time": 2.6
+}

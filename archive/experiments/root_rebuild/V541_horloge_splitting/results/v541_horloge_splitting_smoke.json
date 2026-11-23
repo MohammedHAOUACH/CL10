@@ -1,0 +1,55 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "e1": {
+   "c": 0.9254625789845234,
+   "sigma": 0.00803838109809,
+   "n_star_0sur2": 10
+  },
+  "e2_c_-3sur4": {
+   "recalcule": 1.0598169301594043,
+   "ancre_v535": 1.059817
+  },
+  "t1": {
+   "c_requise": 0.9240671752479537,
+   "ecart_sigma": 0.17359263258883417,
+   "amendement": "compte booke 0,920057 = mauvais compte ; valeur exacte recomputee 0.924067"
+  },
+  "t2_hits": [],
+  "t2_multiplicite": 0,
+  "checks": [
+   {
+    "name": "E1 : c = 0.92546257898452344 et sigma = 0.00803838109809 rejoues du json V469 <= 1e-12 ; n_star_0sur2 = 10",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 (amendee) : c^(-3/4) = 1.059817 reproduit vs ancre officielle V535 1.059817 (|d| = 6.98e-08 <= 1e-6)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : E_false \u2014 c^(-3/4) = 1.059817 dans la fenetre de mesure [1.060085 ; 1.061949] ? False \u2014 attendu HORS, la garde passe si c'est hors",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : c_requise = 1,061017^(-4/3) = 0.924067 ; ecart = (c - c_requise)/sigma = 0.1736 sigma ; |ecart| <= 1 ? True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : balayage c^(+-p/q), p,q dans {2,3,4,5,8,10,16} \u2014 0 hit(s) dans la fenetre lineaire (audit de multiplicite, precedent V535) : []",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 0.0
+ },
+ "pass": true,
+ "wall_time": 0.0
+}
