@@ -6859,5 +6859,59 @@ d'invalidation par l'amendement V533 — label booke en dur vs valeur
 calculee ; piece = re-run). A31 consigne (paragraphe « The shape of each
 gap »).
 
-Le corpus est a 442 experiences (426 publication), 436 PASS
+**V534, cent-dix-neuvieme compagnon (booking 2026-11-23, ordre « construis
+ce rouage » — programme mecanisme, porte 1/3)** — MOT-PUISSANCE : la
+route « le fonctionnel mot produit l'exponentielle » est jugee sur les
+donnees certifiees §10.1 (3 eigenspaces du Casimir T.L de 32x45 -> 3^n
+mots ; 55 326 survivants sur 59 049 a n=10 ; mu = 2,981 a 0,2 % de
+55 326^{1/10}). Signature factorielle exigee par exp(3/16pi) : mult(10)
+= 3^10/10! = 0,0163 mots — facteur 3,4e6 sous le certifie ; 10-racine
+de la croissance 2,981 contre seuil factoriel 0,662. Le rouage
+exponentiel n'a AUCUN domicile dans la seule machine a somme de mots du
+corpus. E_false 3/3 ; gardes 4/4 ; officiel 0,0 s.
+
+**V535, cent-vingtieme compagnon (meme ordre, porte 2/3)** —
+RAPPORT-PAS-A-PAS-ABSENT : le splitting vient-il d'une puissance du pas
+trace ? rho = 0,978030 : rho^-n, n = 1..20 — aucun dans la fenetre
+1,061017+-0,000932 (encadrement rho^-2 = 1,04543, rho^-3 = 1,06892).
+Facteurs certifies de decimation F_p(g=1/5) = 1,06/1,90/0,75/1,01 :
+publies a 3 chiffres — precision certifiee INSUFFISANTE pour trancher
+la fenetre 4 chiffres, consignee sans jamais la combler. Ratios
+certifies 1,09294 ; 1/deficit = 1,010235 ; c^(-3/4) = 1,05987 hors
+fenetre. rho^(-8/3) = 1,061030 a 1,3e-05 — DANS la fenetre mais
+puissance NON ENTIERE de pas : consigne comme coincidence a exposant
+non mecanique, frappee par la garde d'exposant. E_false 3/3 ; gardes
+5/5 ; officiel 0,0 s.
+
+**V536, cent-vingtieme-et-unieme compagnon (meme ordre, porte 3/3)** —
+BARREAU-10-CONVENTION : l'entier 10 n'est force par AUCUN comptage
+certifie — inventaire de 18 entiers certifies [1,3,5,6,8,15,16,24,32,
+36,45,53,56,60,64,107,160,208], 10 absent ; ordre de cloture 10 non
+realise (condition gate cos t = 0,2, refusee par Niven ; V531 : 0
+cloture). Rejoue du scan publie §10.1 : best n=10 a 0,317 decades
+CONFIRME ; next-best n=9 a 1,384 decades — le litteral publie « 1,8 »
+est un GLISSE DE PUBLICATION, consigne et corrige au papier (1,8 -> 1,4
+avec clause). La paire (3,10) reste declaree : la chaine de derivation
+de m_H bute en bas comme en haut. E_false 3/3 ; gardes 5/5 ; officiel
+0,0 s.
+
+**V537, cent-vingtieme-deuxieme compagnon (meme ordre — tribunal du
+programme mecanisme)** — ROUAGE-ABSENT-CARTE-COMPLETE : les quatre json
+V533-V536 rejoues (statuts exacts, ancres croisees concordantes :
+ratio 1,061017, mu 2,981, rho^-2 1,04543, barreau v 9,8135) ; auto-test
+de discordance passe ; litteral §10.1 rejoue (1,384 vs 1,8 publie —
+correction bookee rendue au pli). VERDICT DE PROGRAMME : construire le
+rouage qui calcule exp(3/16pi) comme ratio de masse est IMPOSSIBLE DANS
+LA RACINE ACTUELLE PAR MESURE — les trois routes concretes sont fermees
+(V534 pas de combinatoire factorielle ; V535 pas de puissance entiere
+de pas ; V536 pas de comptage valant 10). La specification de
+l'extension requise est exacte et consignee : fournir un objet dont la
+combinatoire porte des denominateurs factoriels, OU un comptage certifie
+egal au barreau, OU une puissance entiere de pas egale au splitting —
+plus la cible numerale de V533 (e^(3/16pi) a 0,046 % ; rho^(-8/3) a
+0,0013 %). C'est la porte laissee a l'intervention physique de l'auteur
+(meme forme qu'au pli V465), pas un deficit d'execution. E_false 3/3 ;
+gardes 4/4 ; officiel 0,0 s.
+
+Le corpus est a 446 experiences (430 publication), 440 PASS
 + 6 rouges.
