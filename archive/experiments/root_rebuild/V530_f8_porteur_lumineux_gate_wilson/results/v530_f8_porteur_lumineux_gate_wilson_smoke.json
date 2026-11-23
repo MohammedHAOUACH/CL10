@@ -1,0 +1,169 @@
+{
+ "status": "T0-GARDE-ECHEC",
+ "verdict": "T0-GARDE-ECHEC",
+ "data": {
+  "t1_pas_nu": {
+   "corner_max_def_I": 5.207118395416545e-17,
+   "modes_sans_masse_aux_coins": 288,
+   "propageants_cone_x_coins": 64
+  },
+  "t2_gate": {
+   "hermiteicite": 0.0,
+   "G2_minus_Psupp": 5.962637683129639e-11,
+   "annulation_kerS": 4.61346341747586e-12,
+   "commutateur_central_defaut": 2.628217033368169e-10,
+   "invariance_24_propres": 4.904355909687786e-11,
+   "f_max_regularisation": 52014.02944318241,
+   "inversion_defaut_plus": 0.5673032845717356,
+   "inversion_datum": "ni + ni - : le triple committe n'est covariant que sur les 24 propres \u2014 chiralite du reseau dirige (V208), consigne",
+   "signature_cone": {
+    "plus": 8,
+    "minus": 0,
+    "pure": true,
+    "valeurs": [
+     0.999999999995326,
+     0.9999999999965651,
+     0.9999999999975557,
+     0.9999999999985688,
+     0.9999999999999245,
+     1.000000000001266,
+     1.0000000000030072,
+     1.0000000000039764
+    ]
+   }
+  },
+  "t3_habille": {
+   "Mhat0_minus_I": 0.0,
+   "unitarite": 9.328817249935864e-15,
+   "pentes_richardson": {
+    "axe0": 1.0000000000002107,
+    "axe1": 0.9999999999991018,
+    "axe2": 0.9999999999989677
+   },
+   "gap_coin_min": 1.5707963267287268,
+   "gaps_par_coin": {
+    "(0.0, 0.0, 3.141592653589793)": 1.5707963267730238,
+    "(0.0, 3.141592653589793, 0.0)": 1.5707963267730243,
+    "(0.0, 3.141592653589793, 3.141592653589793)": 3.1415926535456795,
+    "(3.141592653589793, 0.0, 0.0)": 1.5707963267730238,
+    "(3.141592653589793, 0.0, 3.141592653589793)": 3.141592653545681,
+    "(3.141592653589793, 3.141592653589793, 0.0)": 3.14159265354568,
+    "(3.141592653589793, 3.141592653589793, 3.141592653589793)": 1.5707963267287268
+   },
+   "branches_platees_aux_coins": {
+    "(0.0, 0.0, 3.141592653589793)": 3,
+    "(0.0, 3.141592653589793, 0.0)": 3,
+    "(0.0, 3.141592653589793, 3.141592653589793)": 2,
+    "(3.141592653589793, 0.0, 0.0)": 3,
+    "(3.141592653589793, 0.0, 3.141592653589793)": 2,
+    "(3.141592653589793, 3.141592653589793, 0.0)": 2,
+    "(3.141592653589793, 3.141592653589793, 3.141592653589793)": 2
+   }
+  },
+  "t4_census": {
+   "grille": 9,
+   "points_sans_masse_grille": 1,
+   "grille_note": "le pas de grille 0.6981 ne sonde pas les lignes etroites \u2014 precedent V227",
+   "zeros_axe_hors_Gamma": [],
+   "zeros_de_contenu_quintet_hors_Gamma": 0
+  },
+  "t5_localite": {
+   "profil_nu": {
+    "0": 0.9108612370986984,
+    "1": 0.10705427306577597,
+    "2": 0.03413941545513195,
+    "3": 0.005442538462615489,
+    "4": 0.0008594364287838573
+   },
+   "profil_habille": {
+    "0": 0.4608812572450241,
+    "1": 0.21566092209322407,
+    "2": 0.05849756835294093,
+    "3": 0.010354810061036283,
+    "4": 0.0016741116711348405
+   },
+   "covariance_W_24": 5.197873082216916e-11,
+   "invariance_W_inversion_defaut": 0.7939875898146435,
+   "Mhat_sur_ker_minus_I": 5.781620143926009e-12
+  },
+  "t6_cone": {
+   "branches_gapless_a_Gamma": 36,
+   "contenu_cone": {
+    "E": 1,
+    "T1": 1,
+    "T2": 1
+   },
+   "poids_quintet": 5.000000000000002
+  },
+  "t7_cloture": {
+   "registre_V472_instances_G3": 0,
+   "statut": "le pas habille n'est pas un mot de la presentation certifiee \u2014 la jambe cloture de la conjunction F8 reste ouverte pour ce porteur"
+  },
+  "checks": [
+   {
+    "name": "E1 : ancres V208 rejouees (herm 9.9e-15, cov 1.1e-15, cliff 1.404e-13 vs json 1.404e-13, spread 5.2e-15, cone 8, quintet 5.0000 vs json 5.0000, M(0)=I 0.0e+00, unitarite 1.0e-14)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : auto-test du gate sur jouet 4x4 \u2014 gap de coin 1.570796326795 (exact pi/2 = 1.570796326795), zero d'axe trouve a 1.810045154 (attendu 2 arctan(1/w) = 1.810045154)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : pente Richardson du pas NU |pente - 1| = 2.93e-13 <= 1e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E4 : unitarite de W seule 1.3e-15 <= 1e-14",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E5 : audit datum sur w = pi/4 (NOMMEE racine) : zero hit litterau inattendu ",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : pas nu \u2014 M(c) = I aux 8 coins a 5.2e-17 ; 288 modes sans masse aux coins (64 propagants : 8 branches de cone x 8 coins)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : G hermitien 0.0e+00, G^2 = P_supp a 6.0e-11, annule ker S a 4.6e-12, CENTRAL [G,H_k] = 0 a 2.6e-10 (amendement : pas d'anticiommutation en dim 3), invariant 24 propres a 4.9e-11, INVARIANT par inversion a 5.7e-01 (A1g mesure \u2014 attente A2 de l'inscription infirmee, datum consigne) ; signature sur le cone : 8+/0- (purete : True)",
+    "pass": false,
+    "detail": ""
+   },
+   {
+    "name": "T3 : habille \u2014 Mhat(0)=I a 0.0e+00, unitarite 9.3e-15, pente a \u0393 |p-1| <= 1.0e-12 (Richardson {'axe0': '1.000000000000', 'axe1': '0.999999999999', 'axe2': '0.999999999999'}), gap de coin minimal 1.570796326729 >= pi/2 - 1e-9 ; 4 branches plates sans masse aux coins consigne es (mobilier de contrainte, pas doubleurs)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T4 : census \u2014 1 points de grille sans masse (\u0393 inclus), 0 zeros d'axe hors \u0393 trouves, dont 0 a recouvrement cone > 0,9 []",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T5 : localite \u2014 prof[1] nu 0.107 habille 0.216 (<= +0,2), queue r>=6 habille non resolue en fumee (N=9) ; W invariant 24 propres a 5.2e-11 ; inversion de W consignee a 7.9e-01 (chiralite) ; Mhat = I sur ker S a 5.8e-12",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T6 : cone survivant a \u0393 \u2014 contenu {'E': 1, 'T1': 1, 'T2': 1}, poids quintet 5.0000 >= 4,99 ; 36 branches sans masse a \u0393 (8 cone + 4 plates + 24 intermediaires)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T7 : registre V472 rejoue \u2014 0 instance G3 du porteur a quintet ; cloture du porteur habille CONSIGNEE ouverte",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "T0-GARDE-ECHEC",
+  "verdict": "T0-GARDE-ECHEC",
+  "smoke": true,
+  "duree_s": 4.1
+ }
+}

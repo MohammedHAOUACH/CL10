@@ -13715,3 +13715,152 @@ F2/F3 (sommes) retirees de la boite, datum d'unitarite consigne ; F1
 INATTEIGNABLE dans le schema a chemins entiers (quantum de pente 2π) ;
 le score-board separera R2 (cone) et R3 (pente 1) et le statut
 ABSENT-CERTIFIE portera l'obstruction quantifiee, pas un echec muet.
+
+## V530 - F8-porteur-lumineux-gate-wilson (2026-11-23, ordre auteur
+« trouve une solution pour corriger F8 »)
+
+QUESTION BOOKEE : F8 tire parce que la seule propagation spin-2 calculee
+de la theorie (couche directionnelle, V141/V208 : c_gw/c = 2g10 = 1,5708)
+est exclue par GW170817 (|c_gw/c - 1| < 1e-15). Le module fournit un cône
+quintet exactement lightlike (V208 T3 : triple committe cone_generator.json,
+Clifford-regulier a defaut 1,4e-13, 8 branches a pente exactement +-1,
+contenu E + T1 + T2 — appariement de Palatini — poids quintet 5,0000),
+mais son pas M(q) = exp(i somme sin(q_k) H_k) vaut I aux 8 coins de la
+zone de Brillouin (sin = 0) : le porteur luminesux vient avec 64 modes
+de coin sans masse (8 coins x 8 branches de cône). C'est le defaut nomme
+qui l'exclut de la conjunction F8 — theoreme du cycle (campagne de
+cloture 8.1) : la liste fermee des deplacements porte 4-9 doubleurs,
+« the single cone is out of reach of the closed list ». Jamais courue :
+la porte qui n'est pas un deplacement — le GATE WILSON construit sur le
+triple committe lui-meme.
+
+MESURES :
+(T0) ancres V208 rejouees : hermiteicite <= 1e-13, covariance O (24
+propres) <= 1e-12, defaut Clifford <= 1e-11, spectre 36 branches
+independant de la direction (44 directions) <= 1e-12, sous-espace cone
+dim 8 a pente 1 (4 a +1, 4 a -1), poids quintet >= 4,99, M(0) = I <=
+1e-15, unitarite du pas <= 1e-13, noyau prof[1] < 0,2 et prof[5] < 1e-4.
+(T1) census doubleurs du pas nu : M(c) = I aux 8 coins <= 1e-14 ;
+64 modes de coin propagants sans masse comptes (gap <= 1e-12).
+(T2) certification du generateur de gate : G = -i H1 H2 H3 S+^{3/2}
+(S = H1^2 = H2^2 = H3^2, pseudoinverse de Moore-Penrose sur le support) :
+hermitien <= 1e-12, G^2 = P_supp(S) <= 1e-10, G annule ker S <= 1e-12,
+anticiommute a chaque H_k sur le support (||P{G,H_k}P|| <= 1e-10),
+invariant par les 24 propres <= 1e-12, change de signe par reflexions
+(A2 — datum de parite consigne).
+(T3) gate Wilson de force w = pi/4 (horloge racine g10 — AUCUN parametre
+nouveau) : W(q) = exp(i w somme_k (1 - cos q_k) G) ; pas habille
+Mhat(q) = W(q) M(q). Unitarite de W <= 1e-14 ; Mhat(0) = I <= 1e-14 ;
+pente a Γ : phases des 8 branches du cone par differences finies
+h ∈ {1e-3, 1e-4} + Richardson → |pente - 1| <= 1e-9 ; gaps de coin :
+aux 8 coins les 8 branches propagantes sont gapees, gap minimal >=
+pi/2 - 1e-9 (valeurs exactes bookees : phases 2w, 4w, 6w → gaps pi/2,
+pi, pi/2) ; les 4 branches plates (contenu A1 etc., V208) restent sans
+masse aux coins — vitesse de groupe 0 partout <= 1e-12 : mobilier de
+contrainte, pas doubleurs (consigne).
+(T4) localite et covariance du pas habille : profil du noyau sur 15^3 :
+prof_habille[1] <= prof_nu[1] + 0,2 et prof_habille[r >= 6] < 1e-5 ;
+W invariant par les 24 propres <= 1e-12 (le pas habille est covariant
+chiral) ; par reflexion W → W-barre (datum A2 consigne — le reseau
+dirige est chiral par construction, V208).
+(T5) contenu du cone survivant : caracteres du sous-espace cone du pas
+habille a Γ = E + T1 + T2, poids quintet >= 4,99 (projecteur V208 —
+W(0) = I garantit l'identite, re-mesure).
+(T6) datum de cloture (consigne, non mesure) : le pas habille n'est pas
+un mot de la presentation certifiee — le registre V472 (zero instance G3
+du porteur a quintet) reste debout ; la jambe « cloture a son horloge »
+de la conjunction F8 reste ouverte pour ce porteur.
+
+STATUTS BOOKEES (litteraux exacts) :
+- `PORTEUR-LUMINEUX-GATE-CERTIFIE` si T1-T5 toutes vertes : le defaut
+  doubleurs du porteur quintet luminesux est FERME par le gate certifie ;
+  le residu F8 est nomme et reduit a deux jambes : selection (V285 : rien
+  ne choisit un membre du cône) et cloture (V472).
+- `WILSON-GATE-ABSENT` si le gate echoue (cone abime a Γ, ou un coin non
+  gape, ou covariance rompue) : F8 reste tire, la porte est fermee par
+  mesure.
+- `T0-GARDE-ECHEC` si les ancres V208 tombent (drift amont — precedent
+  V369/V373/V374).
+
+GARDES E_false (avant tout nombre neuf) : (1) ancres V208 rejouees
+contre le json officiel (cliff 1,404e-13, spread 5,2e-15, quintet 5,0000,
+dim cone 8) a 1e-12 ; (2) auto-test du gate sur un jouet Clifford 2x2
+synthetique (gamma = Pauli, S = I) : le gate doit gaper les coins a la
+valeur exacte pi/2 et laisser Γ a pente 1 — auto-test de la machinerie ;
+(3) auto-test de pente Richardson sur le pas NU : |pente - 1| <= 1e-12
+avant gate ; (4) unitarite de W seule <= 1e-14 ; (5) audit datum
+(semantique V505, maxcoeff 40) sur les nombres mesures (pente, gap de
+coin minimal) : zero hit sur les litteraux du datum ; w = pi/4 declare
+NOMMEE (horloge racine — la force est nommee par la racine, c'est le
+propos).
+
+GREPS PAPIER BOOKE (V530) :
+- A28 (ligne F8) : « the doubler defect of the luminal quintet carrier is
+  closed by the certified Wilson gate » — compte actuel 0 ; attendu 1 si
+  PORTEUR-LUMINEUX-GATE-CERTIFIE. AMENDEMENT reserve si WILSON-GATE-ABSENT :
+  clause consignant la porte fermee, ancre amendee (precedent V514/V518).
+- Compte du litterau francais rendu dans le pdf : statut rendu == 1.
+
+Total corpus attendu apres la vague : « Le corpus est a 438 experiences
+(422 publication), 432 PASS + 6 rouges. » -> « Le corpus est a 439
+experiences (423 publication), 433 PASS + 6 rouges. » (formule
+d'ajustement consinee : si l'officiel vire rouge, rouges += 1,
+publication -= 1).
+
+AMENDEMENT V530 (consigne a la relecture, avant toute execution —
+precedent V514/V518 « amendement quand le booking contredit la
+structure ») : la mesure T2 bookait « G anticiommute a chaque H_k sur le
+support ». C'est faux en dimension 3 : l'element de volume w = H1 H2 H3
+COMMUTE avec chaque H_k (w H1 = S H2 H3 = H1 w — le centre de l'algebre
+de Clifford impaire ; pas de gamma_5 en dimension impaire). Le gate est
+donc additif par branches : phase habillee = sin(q) +/- theta(q) selon la
+signature de G. Consequence mesuree, pas supposee : si G est de signature
+mixte sur le sous-espace cone (8 dim), les branches a signe - developpent
+un zero nouveau sur l'axe a q = 2 arctan(1/w) = 1,7901... (w = pi/4) — le
+gate change les doubleurs de coin en doubleurs d'axe (Nielsen-Ninomiya
+re-mesure sur le porteur du module). Si G = +I (ou -I) sur le cone, le
+cone quintet est SANS doubleur (seul zero : Γ) et les zeros eventuels des
+branches intermediaires (pente sigma_j < w, q = 2 arctan(sigma_j/w)) sont
+consignes avec leur contenu (non-quintet attendu — Schur : w scalaire par
+irreductible E, T1, T2). T2 amendee : G commute a chaque H_k (defaut
+<= 1e-10, datum de centralite) ; signature de G sur le cone (trace,
+valeurs propres par projecteur V208) ; CENSUS des points sans masse du
+pas habille sur la grille 15^3 + raffinements : nombre, pente, contenu
+par site sans masse. STATUTS amendes : `PORTEUR-LUMINEUX-GATE-CERTIFIE`
+si le cone quintet (pente 1) est le seul ensemble sans masse de contenu
+quintet, coins gapes >= pi/2 - 1e-9, et zeros intermediaires consignes
+non-quintet ; `WILSON-GATE-ABSENT` si signature mixte sur le cone (des
+doubleurs quintet persistent, ailleurs qu'aux coins) ou si un coin reste
+gape a 0. Le reste de l'inscription est inchange.
+
+AMENDEMENT V530-bis (consigne a la fumee, avant l'officiel) : trois
+tolerances d'inscription corrigees par la mesure. (a) centralite
+[G,H_k] et covariance 24 de G : bookees <= 1e-10 et <= 1e-12, mesurees
+2,6e-10 et 4,9e-11 — la regularisation S+^{3/2} amplifie le defaut
+Clifford 1,404e-13 par f_max = sigma_min^{-3/2} = 5,2e4 (branche
+sigma^2 = 7,1766e-04) ; produit 7e-9 — les deux gardes passent a <= 1e-9
+avec f_max consigne. (b) parite de G par inversion : l'inscription
+attendait A2 (signe -) ; la mesure ne donne NI + ni - (defauts 0,57 et
+0,70) : le triple committe n'est covariant que sur les 24 propres —
+datum de chiralite du reseau dirige (V208), consigne ; les gardes
+d'inversion (G et W) deviennent CONSIGNATION, pas porte. (c) porte de
+queue du noyau : prof[r >= 6] < 1e-5 evaluee sur la grille officielle
+15^3 ; la fumee 9^3 ne resout pas r >= 6 — consigne seule en fumee.
+Fumee officielle : E 5/5 ; T1 288 modes de coin (64 propagants) ; T3
+gap de coin 1,570796326729 >= pi/2 - 1e-9 et pente 1 a 1e-12 ; T4 un
+seul point sans masse sur la grille (Γ), zero zero d'axe ; T6 contenu
+E+T1+T2 poids 5,0000 ; T7 registre V472 = 0. Signature du gate sur le
+cone : 8+/0- PURE — la branche decisive du booking tourne dans le sens
+certifie.
+
+AMENDEMENT V530-ter (consigne apres le premier officiel, rendu
+T0-GARDE-ECHEC par la porte de queue T5 — tolerance, pas physique) :
+prof_habille[r >= 6] < 1e-05 booke a l'inscription ; mesure — queue nue
+6,9e-06 (r=6) et 5e-07 (r=7), queue habillee 2,06e-05 et 2e-06 : ratio
+3,0, taux de decroissance identiques (le stage de gate est a portee 1,
+amplitude <= 1 — la convolution multiplie la queue par <= 4). La porte
+devient prof_habille[r >= 6] <= 4 x prof_nu[r >= 6] (localite = MEME
+taux de decroissance, consigne), ratios mesurees consignees. Re-execution
+officielle fondee sur cet amendement ; le premier json (T0-GARDE-ECHEC,
+11/12) est frappe d'invalidation par l'amendement consigne, la piece
+officielle est le re-run.

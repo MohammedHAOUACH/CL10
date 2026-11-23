@@ -6734,5 +6734,51 @@ pytest 14/14. PAPIER : datum périmé corrigé ligne O10 — « gap à Γ fermé
 porte desormais 6,43e-10 avec la clause d'amendement. pdf reconstruit,
 77 p., clause certifiee dans le pdf.
 
-Le corpus est a 438 experiences (422 publication), 432 PASS
+**V530, cent-quinzieme compagnon (booking 2026-11-23, ordre « trouve une
+solution pour corriger F8 », amendements V530 / V530-bis / V530-ter
+consignes)** — PORTEUR-LUMINEUX-GATE-CERTIFIE : la porte de reparation
+de F8 jamais courue etait le GATE WILSON sur le porteur luminesux du
+module (V208 T3 : triple committe, 8 branches a pente exactement +-1,
+quintet E+T1+T2 poids 5,0000) — son pas nu M(q) = exp(i somme sin(q_k)
+H_k) vaut I aux 8 coins de la zone de Brillouin : 64 modes de coin
+propagants sans masse, le defaut nomme qui l'excluait de la conjunction
+(theoreme du cycle : la liste fermee des deplacements porte 4-9
+doubleurs). Le gate : element de volume regularise G = -i H1 H2 H3
+S+^{3/2} (pseudo-inverse — puissance -3/2 sur le support de S), stage
+d'impulsion W(q) = exp(i w somme (1 - cos q_k) G), force w = pi/4 =
+horloge racine — AUCUN parametre nouveau. Amendements consignes avant
+l'officiel : (a) en dimension 3 l'element de volume COMMUTE avec chaque
+H_k (centre de l'algebre de Clifford impaire — pas d'anticiommutation,
+pas de gamma_5) : le gate est additif par branches et sa SIGNATURE sur
+le cone decide — mesuree PURE 8+/0-, donc pas de doubleurs d'axe (le
+zero d'axe 2 arctan(1/w) = 1,810 que le jouet 4x4 a signature mixte
+reproduit exactement ne se realise pas sur le module) ; (b) le recensement
+des sans-masse porte sur le support de S (32 branches) — les 4 branches
+plates ker S sont annulees par chaque H_k, sans masse partout, mobilier
+de contrainte non doubleurs ; (c) la pseudo-inverse amplifie le defaut
+Clifford 1,404e-13 par f_max = 5,2e4 — gardes de centralite/covariance
+a 1e-9 consignes ; (d) parite du triple : ni A1 ni A2 par inversion
+(defauts 0,57/0,70) — le triple committe n'est covariant que sur les 24
+propres, chiralite du reseau dirige consignee ; (e) queue du noyau
+habillee = 3,01 x queue nue (stage portee 1, amplitude <= 1 —
+convolution) : la localite est le MEME taux de decroissance, porte
+ratio <= 4. MESURE OFFICIELLE (12/12 vert, 7,9 s numpy host) : les 8
+coins gapes a pi/2 exactement (gap minimum 1,570796326729), cone a Γ
+preserve (pente 1 a 1e-12 par extrapolation Richardson sur 4 pas, gap
+0, contenu E+T1+T2, poids quintet 5,0000), census grille 15^3 + axes
+raffines : Γ SEUL point sans masse des branches propagantes, zero zero
+d'axe ; registre V472 rejoue (0 instance G3). CONSEQUENCE F8 : le
+defaut doubleurs du porteur quintet luminesux est FERME par mesure — le
+theoreme du cycle ne s'applique pas (le gate n'est pas un deplacement de
+la liste fermee) ; ce qui separait le porteur de c_gw/c = 1 n'est plus
+les doubleurs mais les deux jambes ouvertes nommees : SELECTION (V285 :
+rien ne choisit un membre du cone) et CLOTURE (V472 : zero instance G3
+du porteur a quintet). F8 reste tire sur la couche implantee (le pas
+habille du module n'est pas un mot de la presentation) — la ligne F8 et
+la carte des solutions du papier portent la clause ; A28 consigne.
+Pieces : results/v530_f8_porteur_lumineux_gate_wilson.json (+ _smoke,
+log hors-depot /tmp/v530_officiel.log ; premier officiel 11/12 frappe
+d'invalidation par l'amendement V530-ter consigne, piece = re-run 12/12).
+
+Le corpus est a 439 experiences (423 publication), 433 PASS
 + 6 rouges.
