@@ -13864,3 +13864,89 @@ taux de decroissance, consigne), ratios mesurees consignees. Re-execution
 officielle fondee sur cet amendement ; le premier json (T0-GARDE-ECHEC,
 11/12) est frappe d'invalidation par l'amendement consigne, la piece
 officielle est le re-run.
+
+## V531 - F8-porteur-cloture-registre (2026-11-23, ordre auteur « moi je
+veux corriger la CL10 pour qu'elle trouve les memes mesures du reel »)
+
+QUESTION BOOKEE : depuis V530, la construction contient un porteur
+quintet luminesux SANS doubleur (pente 1 a 1e-12, coins gapes a pi/2,
+Γ seul sans masse). La conjunction F8 lui doit encore la jambe CLOTURE :
+le pas habille Mhat(q) = W(q) M(q) cloture-t-il a une horloge du
+registre — c'est-a-dire Mhat(q)^m = I pour m <= 64, toutes phases
+multiples rationnels de 2pi ? Si OUI a une horloge nommee : c_gw/c = 1
+devient PREDICTION DERIVEE a cette horloge (le cone est aveugle a
+l'horloge — V313 — donc pente 1 y tient), F8 est CORRIGE sur le
+porteur, et la theorie retrouve la mesure GW170817. Si NON partout :
+la jambe cloture est fermee par cartographie + theoreme, et retrouver
+la mesure exige des donnees certifiees neuves a source nommee —
+extension de la racine, decision auteur, jamais reglage.
+
+MESURES :
+(T0) ancres V530 rejouees depuis le json officiel + in-script : gap de
+coin minimal 1,570796326729 >= pi/2 - 1e-9, signature pure 8+/0-,
+pente 1 a 1e-9.
+(T1) spectre sigma_j de S3 certifie dps50 (valeurs + polynomes minimaux
+de degre <= 4 par PSLQ sur 1, sqrt2, sqrt3, sqrt5, sqrt6 — corps
+consigne) ; non-nullite de chaque sigma consigne.
+(T2) CENSUS de cloture du pas habille sur le registre : horloges =
+intactes V313 {1/5, pi/4, pi/2} + Farey pi*p/q reduites q <= 64 (627
+compte V313) + paire datum (0,1999980 ; 0,19999798835751165) ; axe x,
+q = (t,0,0) : phases = sigma_j sin(t) +/- w(1-cos t) (secteurs G) ;
+cloture = toutes les phases dans 2pi Q a denominateur <= 64 — test
+double : fractions continues a 1e-12 ET Mhat^m - I <= 1e-10 pour
+m <= 64.
+(T3) CERTIFICAT de non-cloture (Lindemann-Weierstrass, consigne et
+verifie, pas invoque) : pour toute horloge pi-rationnelle avec
+sin(t) != 0 (dps50) : sigma_j algebrique != 0 (T1) x sin(t) algebrique
+!= 0 (racine de unite — Niven/cyclotomique) = alpha algebrique != 0 ;
+alpha/pi transcendant (sinon pi = alpha/beta algebrique) — donc la
+phase du cone n'est JAMAIS un multiple rationnel de pi. Temoins
+numeriques : PSLQ/denominateurs de fractions continues de alpha_j/(2pi)
+a 40 chiffres — denominateur > 1e6 consigne. Horloges non pi-rationnelles
+(datum inclus) : PSLQ(t/pi) muet a hauteur 40 (rejoue V505) → e^{it}
+transcendant → HORS classe de cloture (semantique G1 V440, precedent
+Hermite-Lindemann 5.3). Le secteur du gate (w(1-cos t)) cloture aux
+horloges de Niven (cos rationnel) — consigne — mais ne sauve pas le
+secteur cone.
+
+STATUTS (litteraux) : `PORTEUR-CLOS-LUMINEUX-{horloge}` si une horloge
+du registre cloture le pas habille (alors F8 CORRIGE sur le porteur :
+c_gw/c = 1 derive a cette horloge) ; `PORTEUR-CLOS-JAMAIS-CERTIFIE` si
+census 0 ET certificat vert (alors : la mesure c_gw/c = 1 n'est
+atteignable par AUCUN objet de la racine certifiee — la correction
+exige une extension de la racine a source nommee, specification
+consignee au ledger) ; `T0-GARDE-ECHEC` si les ancres V530 tombent.
+
+GARDES E_false : (1) ancres V530 vs json a 1e-9 ; (2) auto-test du
+testeur de cloture sur un objet qui CLOT (M = diag(e^{2pi i/16}, e^{2pi
+i/8}) : doit trouver m = 16) et sur un objet qui ne clot pas
+(diag(e^{2pi i/16}, e^{2pi i alpha}) alpha = racine(2)/10 : doit
+refuser) ; (3) spectre S3 rejoue vs V530 a 1e-12 ; (4) audit datum
+(V505 maxcoeff 40) sur les sigma et les temoins : zero hit.
+
+GREPS PAPIER BOOKE (V531) :
+- A29 (ligne F8) : « the closure leg of the luminal carrier is closed
+  by cartography and Lindemann-Weierstrass » — compte actuel 0 ; attendu
+  1 si PORTEUR-CLOS-JAMAIS-CERTIFIE. AMENDEMENT reserve si une horloge
+  cloture : clause « c_gw/c = 1 derived at {horloge} » et F8 requalifie.
+- Compte du litterau francais rendu dans le pdf : statut rendu == 1.
+
+Total corpus attendu : « 439 experiences (423 publication), 433 PASS +
+6 rouges. » -> « 440 experiences (424 publication), 434 PASS + 6
+rouges. » (formule d'ajustement consinee).
+
+AMENDEMENT V531 (consigne apres l'officiel — consignation, pas re-execution ;
+precedent V530-ter) : (a) le compte Farey booke « 627 (compte V313) » etait un
+mauvais compte — le registre V313 ne consigne pas de compte Farey dans son
+json ; le census officiel a couvert les 1260 fractions reduites pi*p/q
+(1 <= p <= q, q <= 64) + 5 horloges nommees = 1265 horloges, SUR-ENSEMBLE du
+booke — le verdict (0 cloture) est renforce, pas affaibli, et la porte bookee
+(PORTEUR-CLOS-JAMAIS-CERTIFIE) exigeait census 0 sur le registre booke :
+atteint sur le sur-ensemble. (b) T1 bookee « polynomes minimaux par PSLQ sur
+1, sqrt2, sqrt3, sqrt5, sqrt6 » ; executee en PSLQ sur 1, v, v^2, v^3, v^4
+(deg <= 4 sur Q, hauteur 1e6) : AUCUNE relation pour les quatre sigma^2
+intermediaires (seul 1,0 a son polynome x^3-1) — l'algebricite des sigma
+utilisee par le certificat T3 ne depend pas de T1 : sigma valeurs propres du
+polynome caracteristique a coefficients rationnels de S3 (entrees float64 =
+rationnels), donc algebriques de degre <= 36 par construction ; consigne.
+Gardes 7/7, statut PORTEUR-CLOS-JAMAIS-CERTIFIE, 1,4 s.

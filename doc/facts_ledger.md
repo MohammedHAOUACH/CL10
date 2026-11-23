@@ -6780,5 +6780,31 @@ Pieces : results/v530_f8_porteur_lumineux_gate_wilson.json (+ _smoke,
 log hors-depot /tmp/v530_officiel.log ; premier officiel 11/12 frappe
 d'invalidation par l'amendement V530-ter consigne, piece = re-run 12/12).
 
-Le corpus est a 439 experiences (423 publication), 433 PASS
+**V531, cent-seizieme compagnon (booking 2026-11-23, ordre « moi je veux
+corriger la CL10 pour qu'elle trouve les memes mesures du reel »,
+amendement V531 consigne)** — PORTEUR-CLOS-JAMAIS-CERTIFIE : la jambe
+CLOTURE de la conjunction F8 sur le porteur quintet luminesux sans
+doubleur de V530 est mesuree fermee. Census du pas habille
+Mhat(q) = W(q)M(q) sur le registre complet — 1265 horloges : 1260
+fractions reduites pi*p/q (q <= 64) + intactes V313 {1/5, pi/4, pi/2} +
+paire datum — test double (fractions continues a 1e-12 ET Mhat^m - I a
+1e-10, m <= 64) : ZERO cloture, 1265 refus. Le certificat nomme le
+theoreme : sigma algebrique != 0 (valeurs propres du polynome
+caracteristique a coefficients rationnels de S3, degre <= 36 ; T1
+consigne l'absence de relation de degre <= 4 a hauteur 1e6) x sin(pi*r)
+racine d'unite != 0 = alpha algebrique != 0, donc alpha/pi transcendant
+— la phase du cone n'est jamais un multiple rationnel de pi sur horloge
+pi-rationnelle a sin non nul (temoins de denominateurs de fractions
+continues > 1e6 a 50 chiffres) ; le datum est HORS classe de cloture
+(PSLQ(t/pi) muet a hauteur 40, rejoue V505) ; le secteur du gate cloture
+aux horloges de Niven (cos rationnel) mais ne sauve pas le secteur cone.
+CONSEQUENCE F8 : la conjunction c_gw/c = 1 est VIDE sur l'inventaire
+certifie — ni doubleur (V530), ni horloge du registre (V531) ; retrouver
+la mesure GW170817 exige des donnees certifiees neuves a source nommee
+(extension de la racine, specification O8 consignee au papier — decision
+auteur, jamais reglage). E_false 4/4 (auto-test du testeur : objet clos
+trouve m=16, objet non-clos refuse) ; gardes 7/7 ; officiel 1,4 s.
+A29 consigne (ligne F8).
+
+Le corpus est a 440 experiences (424 publication), 434 PASS
 + 6 rouges.
