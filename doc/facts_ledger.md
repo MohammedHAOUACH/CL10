@@ -6671,5 +6671,43 @@ dû ; le scoreboard habitat se clot là — cone mort, causalite morte,
 suite gelee morte, echelle ouverte a un sur 1,3e4 et rien au-dessus.
 Gel V440 intact (sha256 == freeze avant/apres), zero objet invente.
 
-Le corpus est a 434 experiences (418 publication), 428 PASS
+Vague V526-V529 — « corrige CL10 pour donner des valeurs physiques
+réelles » : la question bookee etait la SOUDURE — mot d'horloge zoo3
+(S.S sur les generateurs racine S_c = H32[c]·W32, certificat (1,+1),
+horloge-preimage 0,19999798835751165) et bloc band exact du schema
+T(k) = Σ_p e^{2πi k·p} M_p (les deux moitiés gelées du corpus) en UNE
+seule presentation exacte, jugee au score-board R1-R4. Le bloc somme
+booke (orbites 14,50 de V491, poids (−24,+8)) a FAILLI ses propres
+gardes comme datum consigné avant tout officiel : la somme de Bloch
+d'une orbite de liaison n'est pas close par transposee conjugee
+(module max de T−T† = 9,6e+01 ; V491 ne jugeait que l'equivariance) et
+porte v2 = 0 en semantique angle — le cone d'habitat vit dans les
+phases du PAS UNITAIRE, pas dans la somme hermitienne (amendements
+V526/V526-bis/V526-ter). La boite a ete etendue AVANT l'officiel a la
+classe unitaire que le schema admet : PRODUITS d'horloges d'involutions
+e^{2πi k·p S} = ½(1+S)e^{2πi k·p} + ½(1−S)e^{−2πi k·p} developpes
+exactement en termes du schema (denominateurs 2/4/8, amendement
+V526-quater) — 720 blocs (F1 60, F2p 540, F4 120), tous gapless, tous
+unitaires a 1,39e-15. Le meilleur (F4) porte un VRAI cone de Dirac a Γ :
+gap 0, anisotropie 5,31e-13 sur 179 directions, dispersion lineaire —
+et la pente est QUANTIFIEE : v2 = 2π exactement (re-evaluee dps80 a
+2,166e-77 de 2π ; le v2 publie 6,283185307176531 est un rendu float64,
+ecart 3,055e-12 consigne, amendement V529), car les chemins entiers ne
+laissent aucune pente sous le quantum 2π ; le rayon de commutateur
+mesure 0,3536 manque la porte 0,5 de 0,1464. La batterie gelee n'a PAS
+ete saisie (portes locales R2+R3 non franchies, branche bookee) :
+CONJOINT-NON-SOUMIS, gel intact (sha256 8435101c66f8de9d == freeze
+avant/apres, git diff vide, 3 fichiers retablis octet-par-octet).
+Charge du porteur au code V511 recopie : 0.0 au noeud Γ (convention
+V63 : axes de coordonnee nulle sautes), confirmee dps50 —
+PORTEUR-SANS-CHARGE. Tribunal dps80 : les trois certificates certifies
+(G2 2,175e-15, gap 0 exact, pente 2π) ; score-board final R1 OUVERTE
+(lecture 9,1e-14), R2 FERMEE (cone present, commutateur manquant),
+R3 FERMEE (quantum de pente), R4 FERMEE (charge nulle a Γ) —
+REPARATION-CLOT-JUGE : la reparation est un objet MESURE a residus
+nommes, pas une absence muette. Gel V440 intact, zero presentation
+inventee, amendements d'ancres A25/A27 consignes (precedent V514/
+V518), A26 rendue telle quelle (R4 fermee).
+
+Le corpus est a 438 experiences (422 publication), 432 PASS
 + 6 rouges.
