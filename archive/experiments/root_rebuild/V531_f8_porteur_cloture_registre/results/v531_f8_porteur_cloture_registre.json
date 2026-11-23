@@ -1,0 +1,97 @@
+{
+ "status": "PORTEUR-CLOS-JAMAIS-CERTIFIE",
+ "verdict": "PORTEUR-CLOS-JAMAIS-CERTIFIE",
+ "data": {
+  "t1_spectre": {
+   "0.000717661531": {
+    "polynome_min_deg4": null,
+    "non_nul": true
+   },
+   "0.001693381951": {
+    "polynome_min_deg4": null,
+    "non_nul": true
+   },
+   "0.002069393914": {
+    "polynome_min_deg4": null,
+    "non_nul": true
+   },
+   "0.08208473215": {
+    "polynome_min_deg4": null,
+    "non_nul": true
+   },
+   "1.0": {
+    "polynome_min_deg4": [
+     1,
+     0,
+     0,
+     -1,
+     0
+    ],
+    "non_nul": true
+   }
+  },
+  "t2_census": {
+   "horloges_testees": 1265,
+   "farey_q64": 1260,
+   "clotures": [],
+   "refus": 1265
+  },
+  "t3_certificat": {
+   "enonce": "sigma algebrique != 0 (valeurs propres du polynome caracteristique a coefficients rationnels de S3 \u2014 algebriques par construction, degre <= 36 ; T1 consigne l'absence de relation de degre <= 4 et la non-nullite) x sin(pi*r) algebrique != 0 (racine de unite) = alpha algebrique != 0 ; alpha/pi transcendant (sinon pi algebrique) \u2014 la phase du cone n'est jamais un multiple rationnel de pi sur horloge pi-rationnelle a sin non nul",
+   "temoins_denominateurs_cf": {
+    "intacte-pi/4": 1030185,
+    "pi*1/3": 1011765,
+    "pi*1/6": 1130269,
+    "pi*3/56": 4339355
+   },
+   "datum_PSLQ_t_sur_pi": "muet a hauteur 40 \u2014 e^{it} transcendant, hors classe de cloture (G1 V440)",
+   "secteur_gate_Niven": {
+    "pi*1/3": 0.062499999999999986,
+    "pi*1/2": 0.12499999999999999,
+    "pi*2/3": 0.18749999999999997
+   },
+   "note_gate": "le secteur du gate cloture aux horloges de Niven (cos rationnel) mais ne sauve pas le secteur cone"
+  },
+  "checks": [
+   {
+    "name": "E1/T0 : ancres V530 rejouees (gap coin in-script 1.570796326729 vs json 1.570796326729, signature 8+/0- pure, pente 1)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : auto-test du testeur \u2014 objet clos trouve (denoms [16, 8]), objet non-clos refuse (None)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : spectre S3 support (32 branches, 5 valeurs distinctes) rejoue",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E4 : audit datum sur les sigma : zero hit ",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : spectre sigma certifie dps50 \u2014 5 valeurs, toutes non nulles, polynomes {'0.000717661531': None, '0.001693381951': None, '0.002069393914': None, '0.08208473215': None, '1.0': [1, 0, 0, -1, 0]}",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : census cloture \u2014 1265 horloges (Farey q<=64 : 1260), 0 cloture(s), 1265 refus",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T3 : certificat \u2014 temoins cf {'intacte-pi/4': 1030185, 'pi*1/3': 1011765, 'pi*1/6': 1130269, 'pi*3/56': 4339355} (> 1e6), datum PSLQ muet : True ; Lindemann-Weierstrass consigne",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "PORTEUR-CLOS-JAMAIS-CERTIFIE",
+  "verdict": "PORTEUR-CLOS-JAMAIS-CERTIFIE",
+  "smoke": false,
+  "duree_s": 1.4
+ }
+}
