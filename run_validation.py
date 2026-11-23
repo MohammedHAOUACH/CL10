@@ -27,10 +27,16 @@ change re-runs the whole suite, a script change re-runs that experiment alone, a
 verdict that is missing, failed, or older than a crash log is re-run regardless.
 Each experiment is a **0-parameter** check: it confirms a prediction of the
 publication (Section 10) or reports an honest residual.  The verdict JSON has
-``pass``, ``status``, the 0-parameter number, and ``wall_time``.  A check that
+``pass``, ``status``, the 0-parameter number, and ``wall_time``; the
+root_rebuild family (from V444) instead renders ``status`` and the booked
+guard list ``checks`` (at top level or under ``data``, key ``pass`` or
+``ok``) — both are normalized here, pass meaning every booked guard green
+and the rendered status not a machinery or guard failure.  A check that
 ran correctly but whose pre-registered physics branches did not fire declares
 ``"inconclusive": true``: it is counted apart from a failure, because "nature
-said neither" is not "the check broke".
+said neither" is not "the check broke".  An experiment folder with no verdict
+JSON at all is a booked interruption folded as a procedure (V455): counted
+NO-VERDICT, apart from both PASS and FAILED.
 """
 
 import argparse
