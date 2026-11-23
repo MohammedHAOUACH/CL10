@@ -1,6 +1,6 @@
 {
-  "n": 439,
-  "n_pass": 432,
+  "n": 440,
+  "n_pass": 433,
   "n_inconclusive": 0,
   "n_no_verdict": 1,
   "n_failed": 6,
@@ -12,7 +12,7 @@
   "hard_tier": false,
   "hard_tier_inconclusive": [],
   "hard_tier_n": 232,
-  "n_untiered": 150,
+  "n_untiered": 151,
   "untiered": [
     "V100_vertex_correction",
     "V101_bond_current_ground_state",
@@ -130,6 +130,7 @@
     "V527_conjoint_soumission_batterie",
     "V528_conjoint_charge_porteur",
     "V529_conjoint_tribunal_cloture",
+    "V530_f8_porteur_lumineux_gate_wilson",
     "V64_desert",
     "V65_wilson",
     "V66_dm_identity",
@@ -2053958,6 +2053959,202 @@
           "limits_ok": true
         },
         "wall_time": 13.998
+      }
+    },
+    {
+      "id": "V530_f8_porteur_lumineux_gate_wilson",
+      "dir": "V530_f8_porteur_lumineux_gate_wilson",
+      "tier": null,
+      "property": null,
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "PORTEUR-LUMINEUX-GATE-CERTIFIE",
+      "returncode": null,
+      "crashed": false,
+      "stale": false,
+      "wall_time": 7.7,
+      "backend": null,
+      "verdict": {
+        "status": "PORTEUR-LUMINEUX-GATE-CERTIFIE",
+        "verdict": "PORTEUR-LUMINEUX-GATE-CERTIFIE",
+        "data": {
+          "t1_pas_nu": {
+            "corner_max_def_I": 5.207118395416545e-17,
+            "modes_sans_masse_aux_coins": 288,
+            "propageants_cone_x_coins": 64
+          },
+          "t2_gate": {
+            "hermiteicite": 0.0,
+            "G2_minus_Psupp": 5.962637683129639e-11,
+            "annulation_kerS": 4.61346341747586e-12,
+            "commutateur_central_defaut": 2.628217033368169e-10,
+            "invariance_24_propres": 4.904355909687786e-11,
+            "f_max_regularisation": 52014.02944318241,
+            "inversion_defaut_plus": 0.5673032845717356,
+            "inversion_datum": "ni + ni - : le triple committe n'est covariant que sur les 24 propres — chiralite du reseau dirige (V208), consigne",
+            "signature_cone": {
+              "plus": 8,
+              "minus": 0,
+              "pure": true,
+              "valeurs": [
+                0.999999999995326,
+                0.9999999999965651,
+                0.9999999999975557,
+                0.9999999999985688,
+                0.9999999999999245,
+                1.000000000001266,
+                1.0000000000030072,
+                1.0000000000039764
+              ]
+            }
+          },
+          "t3_habille": {
+            "Mhat0_minus_I": 0.0,
+            "unitarite": 9.328817249935864e-15,
+            "pentes_richardson": {
+              "axe0": 1.0000000000002107,
+              "axe1": 0.9999999999991018,
+              "axe2": 0.9999999999989677
+            },
+            "gap_coin_min": 1.5707963267287268,
+            "gaps_par_coin": {
+              "(0.0, 0.0, 3.141592653589793)": 1.5707963267730238,
+              "(0.0, 3.141592653589793, 0.0)": 1.5707963267730243,
+              "(0.0, 3.141592653589793, 3.141592653589793)": 3.1415926535456795,
+              "(3.141592653589793, 0.0, 0.0)": 1.5707963267730238,
+              "(3.141592653589793, 0.0, 3.141592653589793)": 3.141592653545681,
+              "(3.141592653589793, 3.141592653589793, 0.0)": 3.14159265354568,
+              "(3.141592653589793, 3.141592653589793, 3.141592653589793)": 1.5707963267287268
+            },
+            "branches_platees_aux_coins": {
+              "(0.0, 0.0, 3.141592653589793)": 3,
+              "(0.0, 3.141592653589793, 0.0)": 3,
+              "(0.0, 3.141592653589793, 3.141592653589793)": 2,
+              "(3.141592653589793, 0.0, 0.0)": 3,
+              "(3.141592653589793, 0.0, 3.141592653589793)": 2,
+              "(3.141592653589793, 3.141592653589793, 0.0)": 2,
+              "(3.141592653589793, 3.141592653589793, 3.141592653589793)": 2
+            }
+          },
+          "t4_census": {
+            "grille": 15,
+            "points_sans_masse_grille": 1,
+            "grille_note": "le pas de grille 0.4189 ne sonde pas les lignes etroites — precedent V227",
+            "zeros_axe_hors_Gamma": [],
+            "zeros_de_contenu_quintet_hors_Gamma": 0
+          },
+          "t5_localite": {
+            "profil_nu": {
+              "0": 0.9108612370986987,
+              "1": 0.10705424159710794,
+              "2": 0.034138977783196765,
+              "3": 0.005435677538772973,
+              "4": 0.0007878570698366837,
+              "5": 7.157945101618305e-05,
+              "6": 6.862468908269155e-06,
+              "7": 4.690556481458848e-07
+            },
+            "profil_habille": {
+              "0": 0.4608812432207939,
+              "1": 0.2156610056626634,
+              "2": 0.058499286412918315,
+              "3": 0.010372203924459701,
+              "4": 0.0015140887195115777,
+              "5": 0.00018931333456002314,
+              "6": 2.064638371629429e-05,
+              "7": 2.0017738203453277e-06
+            },
+            "covariance_W_24": 5.197873082216916e-11,
+            "invariance_W_inversion_defaut": 0.7939875898146435,
+            "Mhat_sur_ker_minus_I": 5.781620143926009e-12,
+            "queue_nue_r6plus": 6.862468908269155e-06,
+            "queue_habillee_r6plus": 2.064638371629429e-05
+          },
+          "t6_cone": {
+            "branches_gapless_a_Gamma": 36,
+            "contenu_cone": {
+              "E": 1,
+              "T1": 1,
+              "T2": 1
+            },
+            "poids_quintet": 5.000000000000002
+          },
+          "t7_cloture": {
+            "registre_V472_instances_G3": 0,
+            "statut": "le pas habille n'est pas un mot de la presentation certifiee — la jambe cloture de la conjunction F8 reste ouverte pour ce porteur"
+          },
+          "checks": [
+            {
+              "name": "E1 : ancres V208 rejouees (herm 9.9e-15, cov 1.1e-15, cliff 1.404e-13 vs json 1.404e-13, spread 5.2e-15, cone 8, quintet 5.0000 vs json 5.0000, M(0)=I 0.0e+00, unitarite 1.0e-14)",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "E2 : auto-test du gate sur jouet 4x4 — gap de coin 1.570796326795 (exact pi/2 = 1.570796326795), zero d'axe trouve a 1.810045154 (attendu 2 arctan(1/w) = 1.810045154)",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "E3 : pente Richardson du pas NU |pente - 1| = 2.93e-13 <= 1e-12",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "E4 : unitarite de W seule 1.3e-15 <= 1e-14",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "E5 : audit datum sur w = pi/4 (NOMMEE racine) : zero hit litterau inattendu ",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "T1 : pas nu — M(c) = I aux 8 coins a 5.2e-17 ; 288 modes sans masse aux coins (64 propagants : 8 branches de cone x 8 coins)",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "T2 : G hermitien 0.0e+00, G^2 = P_supp a 6.0e-11, annule ker S a 4.6e-12, CENTRAL [G,H_k] = 0 a 2.6e-10 (amendement : pas d'anticiommutation en dim 3), invariant 24 propres a 4.9e-11, INVARIANT par inversion a 5.7e-01 (A1g mesure — attente A2 de l'inscription infirmee, datum consigne) ; signature sur le cone : 8+/0- (purete : True)",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "T3 : habille — Mhat(0)=I a 0.0e+00, unitarite 9.3e-15, pente a Γ |p-1| <= 1.0e-12 (Richardson {'axe0': '1.000000000000', 'axe1': '0.999999999999', 'axe2': '0.999999999999'}), gap de coin minimal 1.570796326729 >= pi/2 - 1e-9 ; 4 branches plates sans masse aux coins consigne es (mobilier de contrainte, pas doubleurs)",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "T4 : census — 1 points de grille sans masse (Γ inclus), 0 zeros d'axe hors Γ trouves, dont 0 a recouvrement cone > 0,9 []",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "T5 : localite — prof[1] nu 0.107 habille 0.216 (<= +0,2), queue r>=6 : nue 6.86e-06 habillee 2.06e-05 (ratio 3.01 <= 4, amendement V530-ter) ; W invariant 24 propres a 5.2e-11 ; inversion de W consignee a 7.9e-01 (chiralite) ; Mhat = I sur ker S a 5.8e-12",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "T6 : cone survivant a Γ — contenu {'E': 1, 'T1': 1, 'T2': 1}, poids quintet 5.0000 >= 4,99 ; 36 branches sans masse a Γ (8 cone + 4 plates + 24 intermediaires)",
+              "pass": true,
+              "detail": ""
+            },
+            {
+              "name": "T7 : registre V472 rejoue — 0 instance G3 du porteur a quintet ; cloture du porteur habille CONSIGNEE ouverte",
+              "pass": true,
+              "detail": ""
+            }
+          ],
+          "status": "PORTEUR-LUMINEUX-GATE-CERTIFIE",
+          "verdict": "PORTEUR-LUMINEUX-GATE-CERTIFIE",
+          "smoke": false,
+          "duree_s": 7.7
+        },
+        "pass": true,
+        "inconclusive": false,
+        "wall_time": 7.7,
+        "tier": null
       }
     },
     {
