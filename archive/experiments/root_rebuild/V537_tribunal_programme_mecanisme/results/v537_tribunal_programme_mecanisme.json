@@ -1,0 +1,58 @@
+{
+ "status": "ROUAGE-ABSENT-CARTE-COMPLETE",
+ "verdict": "ROUAGE-ABSENT-CARTE-COMPLETE",
+ "data": {
+  "t0_statuts": {
+   "V533": "SPLITTING-COINCIDENCE-NOMMEE",
+   "V534": "MOT-PUISSANCE",
+   "V535": "RAPPORT-PAS-A-PAS-ABSENT",
+   "V536": "BARREAU-10-CONVENTION"
+  },
+  "t1_ancres": {
+   "ratio": 1.0610169491525423,
+   "mu_10racine": 2.981,
+   "rho^-2": 1.045432,
+   "barreau_v": 9.8135
+  },
+  "t3_litteral": {
+   "publie": "next-best n=9 a 1,8 decades",
+   "rejoue": 1.384,
+   "conclusion": "ecart de publication consigne (1,8 publie vs 1,384 rejoue) ; la claim qualitative (n=10 le plus proche a 0,32) tient ; correction du papier bookee"
+  },
+  "verdict_programme": {
+   "routes_jugees": [
+    "exponentiation du fonctionnel mot (V534)",
+    "rapport pas-a-pas (V535)",
+    "barreau 10 force (V536)"
+   ],
+   "cible_nommee": "e^(3/16pi) a 0,046 % et rho^(-8/3) a 0,0013 % du ratio m_H/m_B \u2014 deux co\u00efncidences sans mecanisme ; specification d'extension consignee au ledger",
+   "conclusion": "construire le rouage dans la racine actuelle est IMPOSSIBLE PAR MESURE : les trois routes concretes sont fermees ; la construction exige une extension de la racine dont la specification est exacte (fournir un objet dont la combinatoire porte des denominateurs factoriels OU un comptage valant 10 OU une puissance entiere de pas egale au splitting)"
+  },
+  "checks": [
+   {
+    "name": "T0 : quatre statuts rejoues \u2014 {'V533': 'SPLITTING-COINCIDENCE-NOMMEE', 'V534': 'MOT-PUISSANCE', 'V535': 'RAPPORT-PAS-A-PAS-ABSENT', 'V536': 'BARREAU-10-CONVENTION'}",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : ancres croisees concordantes \u2014 ratio 1.061017, mu 2.981, rho^-2 1.04543, barreau v 9.8135",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : auto-test \u2014 discordance simulee de statut signalee",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T3 : litteral \u00a710.1 rejoue \u2014 next-best n=9 a 1.384 decades (publie 1,8) \u2014 ecart consigne, correction bookee",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "ROUAGE-ABSENT-CARTE-COMPLETE",
+  "verdict": "ROUAGE-ABSENT-CARTE-COMPLETE",
+  "smoke": false,
+  "duree_s": 0.0
+ }
+}

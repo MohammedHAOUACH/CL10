@@ -1,0 +1,44 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "e1": {
+   "mu10": 55414.0,
+   "surv10": 55326,
+   "frac": 0.937
+  },
+  "t1": {
+   "mult10_factoriel_pred": 0.016272321428571428,
+   "mult10_certifie": 55326,
+   "facteur_ecart": 3400006.6,
+   "croissance_10racine": 2.9805,
+   "seuil_factoriel_10racine": 0.6624
+  },
+  "checks": [
+   {
+    "name": "E1 : ancres rejouees \u2014 3^10 = 59049 ; survie 55326/59049 = 0.9370 ; mu^10 = 55414 vs 55326 (0.2 %)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : auto-test \u2014 jeu factoriel construit lit 0.662 (< 1), jeu certifie lit 2.981 (> 1)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : audit datum mu/r : zero hit ",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : prediction factorielle a n=10 = 0.0163 mots vs 55326 certifies (facteur 3.40e+06) ; 10-racine de la croissance = 2.981 (seuil factoriel 0.662) \u2014 signature PUISSANCE",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 0.0
+ }
+}

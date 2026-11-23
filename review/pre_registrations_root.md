@@ -14103,3 +14103,98 @@ frappe d'invalidation par le present amendement ; la piece officielle est
 le re-run avec label calcule. Physique inchangee : statut
 SPLITTING-COINCIDENCE-NOMMEE, candidates e^(3/16pi) (0,046 %) et
 1+3/16pi+3/(16pi)^2 (0,014 %) dans la fenetre 0,000932, mecanisme ABSENT.
+
+## V534 - mot-exponentiation (2026-11-23, ordre auteur « construis ce
+rouage » ; programme mecanisme, porte 1/3)
+
+QUESTION BOOKEE : le rouage cherché (V533) doit calculer exp(3/16pi) =
+1,0615 comme ratio de masse. L'unique machine a somme de mots du corpus
+est le fonctionnel mot trace (§10.1 : 3 eigenspaces du Casimir T.L de
+32x45, done 3^n mots a la longueur n ; 55 326 survivants sur 59 049 a
+n=10 ; taux de croissance de multiplicite mu = 2,981 ; decay par mot
+r = 0,2232). Une exponentielle exige des denominateurs factoriels
+(mult(n) ~ c^n/n!) ; une puissance exige une croissance libre
+(mult(n) ~ mu^n). MESURE : signature factorielle vs puissance sur les
+donnees certifiees : mult(10) = 55 326, mu = 2,981, fraction de
+survie 0,937 a n=10 ; test : mult(n)^{1/n} doit tendre vers 0 sous
+factorielles, reste borne loin de 0 sous puissances ; marge mesuree a
+n=10 : (10!)^{1/10} = 3,63 — la croissance certifiee 2,981 est a
+l'oppose de la signature factorielle (la prediction factorielle a n=10
+est 3^10/10! = 0,0165 contre 55 326 observes — facteur 3,4e6).
+GARDES E_false : (1) ancres rejouees (59049 = 3^10 exact ; 55 326/59 049
+= 0,9370 exact a 1e-4 ; mu^10 vs 55 326 a 2 %) ; (2) auto-test : un jeu
+de mots factoriel construit (mult_f(n) = 3^n/n!) doit passer le test
+factoriel, le jeu certifie doit echouer ; (3) audit datum sur mu et r :
+zero hit. STATUTS : `MOT-EXPONENTIEL` (signature factorielle — le
+rouage a un domicile) ; `MOT-PUISSANCE` (absente — exp(3/16pi) ne peut
+sortir d'aucune somme de mots du fonctionnel certifie ; porte 1 fermee
+par mesure).
+
+## V535 - rapport-pas-a-pas (programme mecanisme, porte 2/3, meme ordre)
+
+QUESTION BOOKEE : le rouage pourrait etre une contraction/extension par
+hop : le ratio certifie rho = 0,978030 (rayon spectral du pas trace MG,
+§10.1) eleve a une puissance ENTIERE donne-t-il le splitting
+m_H/m_B = 1,061017 +- 0,000932 ? MESURE : balayage rho^{-n}, n = 1..20
+(attendu : rho^-2 = 1,0454, rho^-3 = 1,0687 — encadrement sans hit) ;
+plus balayage des facteurs certifies de decimation : F_p = 1,06 ; 1,90 ;
+0,75 ; 1,01 (g = 1/5, 3 chiffres — consigner que la precision certifiee
+est INSUFFISANTE pour trancher la fenetre 4 chiffres, jamais la combler)
+; ratios certifies F_4/F_8 = F_8/F_12 = 1,09294 ; 1/deficit = 1,010235 ;
+c^(-3/4) = 1,05987 (hors fenetre, consigne) ; rho^(-8/3) = 1,061028 —
+DANS la fenetre mais exposant 8/3 NON NOMME : consigne comme
+coincidence a exposant inconnu, frappee d'office par la garde
+« exposant doit etre un entier ou rationnel nomme du registre ».
+GARDES E_false : (1) rho rejoue depuis l'ancre publiee a 1e-6 ; (2)
+auto-test du testeur de fenetre (construit accepte, decale refuse) ;
+(3) audit datum sur chaque valeur balayee : zero hit. STATUTS :
+`RAPPORT-PAS-A-PAS-TROUVE` (puissance entiere dans la fenetre) ;
+`RAPPORT-PAS-A-PAS-ABSENT` (aucune — porte 2 fermee par mesure).
+
+## V536 - barreau-10-force (programme mecanisme, porte 3/3, meme ordre)
+
+QUESTION BOOKEE : la chaine de derivation bute aussi sur le barreau 10
+— l'entier 10 est-il FORCE par un comptage certifie, ou reste-t-il la
+convention declaree du pli (paire (3,10)) ? MESURE : inventaire des
+entiers certifies du corpus (45, 36, 24, 64, 16, 8, 5, 3, 6, 208, 107,
+160, 53, 15, 4, 2) ; test : un entier certifie unique egale 10 ?
+comptages de fermeture (ordres de cloture du registre V531 : denominateurs
+jusqu'a 64 — 10 apparait-il comme ordre REALISE ?) ; comptage Molien
+rang-2 = 1, stabilisateur 60, irreductibles 3 (32+288+1120), eigenspaces
+3, branches 32/36, coins 8, polarisations 6, niveaux 36, generateurs 45 :
+aucun ne vaut 10 ; le 10 des problemes Ouverts/falsificateurs est du
+reel de tenue de compte, consigne comme non comptable. Le scan publie
+§10.1 (n=10 le plus proche a 0,32 decades, next-best 1,8 — « 10 = 2x5
+est une identification numerologique, pas une derivation ») est rejoue
+en in-script sur la regle certifiee. GARDES E_false : (1) scan publie
+rejoue a 1e-3 sur les decades ; (2) auto-test : un comptage construit
+egal a 10 doit etre reconnu (test du testeur) ; (3) audit datum : zero
+hit. STATUTS : `BARREAU-10-FORCE` (un comptage certifie vaut 10 — la
+derivation a une assise) ; `BARREAU-10-CONVENTION` (aucun — porte 3
+fermee, la paire (3,10) reste declaree).
+
+## V537 - tribunal-programme-mecanisme (meme ordre « construis ce rouage »)
+
+CLOTURE DU PROGRAMME : rejouer les quatre json officiels (V533
+SPLITTING-COINCIDENCE-NOMMEE, V534 MOT-PUISSANCE, V535
+RAPPORT-PAS-A-PAS-ABSENT, V536 BARREAU-10-CONVENTION), verifier la
+concordance des statuts et des ancres, et rendre le verdict de programme
+: `ROUAGE-ABSENT-CARTE-COMPLETE` si les trois routes concretes du
+rouage (exponentiation du fonctionnel mot, rapport pas-a-pas, barreau
+10 force) sont fermees par mesure ET que la cible nommee de V533
+survit (coincidence e^(3/16pi) a 0,046 % sans mecanisme) ; sinon
+`PROGRAMME-INACHEVE`. Consignation du programme : la construction du
+rouage dans la racine actuelle est impossible par mesure (trois portes
+fermees) ; la specification de l'extension requise est consignee mot a
+mot au ledger. GARDES : (1) quatre statuts rejoues exacts ; (2) ancres
+croisees (ratio 1,061017 ; rho ; mu ; barreau v 9,8135) concordantes
+entre json ; (3) auto-test : une discordance simulee de statut doit
+etre signalee. Rejoue du litteral publie §10.1 « next-best n=9 a 1,8
+decades » : valeur rejouee 1,384 — ecart de publication consigne,
+correction du papier bookee (1,8 -> 1,4 avec clause d'amendement).
+Total corpus attendu : « 445 experiences (429 publication), 439 PASS +
+6 rouges. » (V534-V537, formule d'ajustement consinee).
+CORRECTION D'INSCRIPTION V537 (avant execution, precedent V514/V518) :
+le total attendu consigne « 445 (429), 439 PASS » oubliait une experience
+— V534+V535+V536+V537 = 4 experiences : total attendu correct « 446
+experiences (430 publication), 440 PASS + 6 rouges. »

@@ -1,0 +1,107 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "t1_scan_rho": {
+   "1": 1.022464,
+   "2": 1.045432,
+   "3": 1.068916,
+   "4": 1.092927,
+   "5": 1.117478,
+   "6": 1.142581,
+   "7": 1.168247,
+   "8": 1.19449,
+   "9": 1.221323,
+   "10": 1.248758,
+   "11": 1.276809,
+   "12": 1.305491,
+   "13": 1.334817,
+   "14": 1.364802,
+   "15": 1.39546,
+   "16": 1.426807,
+   "17": 1.458858,
+   "18": 1.491629,
+   "19": 1.525136,
+   "20": 1.559396
+  },
+  "t2_certifies": {
+   "F1_g15": {
+    "valeur": 1.06,
+    "ecart": 0.001017,
+    "dans_fenetre": false
+   },
+   "F2_g15": {
+    "valeur": 1.9,
+    "ecart": 0.838983,
+    "dans_fenetre": false
+   },
+   "F3_g15": {
+    "valeur": 0.75,
+    "ecart": 0.311017,
+    "dans_fenetre": false
+   },
+   "F4_g15": {
+    "valeur": 1.01,
+    "ecart": 0.051017,
+    "dans_fenetre": false
+   },
+   "F4/F8": {
+    "valeur": 1.092925,
+    "ecart": 0.031908,
+    "dans_fenetre": false
+   },
+   "F8/F12": {
+    "valeur": 1.092931,
+    "ecart": 0.031914,
+    "dans_fenetre": false
+   },
+   "1/deficit": {
+    "valeur": 1.010236,
+    "ecart": 0.050781,
+    "dans_fenetre": false
+   },
+   "c^(-3/4)": {
+    "valeur": 1.059817,
+    "ecart": 0.0012,
+    "dans_fenetre": false
+   },
+   "rho^(-8/3)": {
+    "valeur": 1.06103,
+    "ecart": 1.3e-05,
+    "dans_fenetre": true
+   }
+  },
+  "t2_precision": "F(g=1/5) = 1,06 publie a 3 chiffres \u2014 fenetre 4 chiffres : precision certifiee INSUFFISANTE pour trancher, consignee, jamais comblee",
+  "checks": [
+   {
+    "name": "E1 : ancre rho = 0.978030 rejouee",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : auto-test fenetre \u2014 construit +5e-4 accepte, +2e-3 refuse",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : audit datum balayage : zero hit ",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : rho^-n, n=1..20 \u2014 dans la fenetre +-0.000932 : aucun (encadrement rho^-2 = 1.04543, rho^-3 = 1.06892)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : facteurs certifies \u2014 dans la fenetre : ['rho^(-8/3)'] ; rho^(-8/3) = 1.061030 (ecart 1.3e-05) MAIS exposant 8/3 = puissance non entiere de pas \u2014 PAS un mecanisme pas-a-pas, consigne comme coincidence",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 0.0
+ }
+}
