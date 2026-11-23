@@ -1,0 +1,160 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "t0_ancres": {
+   "rung_mB": 10.001234097530917,
+   "expo_borne_nomme": 70.41556613762164,
+   "residus_theorie": {
+    "M_X": 0.17266119179454908,
+    "M_12": 0.165523812373932,
+    "M_10": 0.36752717403931534
+   }
+  },
+  "t1_census": [
+   {
+    "masse": "m_H",
+    "m_GeV": 125.2,
+    "barreau": 9.9861,
+    "residu": -0.0139
+   },
+   {
+    "masse": "m_W",
+    "m_GeV": 80.377,
+    "barreau": 10.0992,
+    "residu": 0.0992
+   },
+   {
+    "masse": "m_t",
+    "m_GeV": 172.5,
+    "barreau": 9.9043,
+    "residu": -0.0957
+   },
+   {
+    "masse": "v",
+    "m_GeV": 246.22,
+    "barreau": 9.8135,
+    "residu": -0.1865
+   },
+   {
+    "masse": "m_Z",
+    "m_GeV": 91.1876,
+    "barreau": 10.067,
+    "residu": 0.067
+   },
+   {
+    "masse": "m_b",
+    "m_GeV": 4.18,
+    "barreau": 10.854,
+    "residu": -0.146
+   },
+   {
+    "masse": "m_tau",
+    "m_GeV": 1.77686,
+    "barreau": 11.0723,
+    "residu": 0.0723
+   },
+   {
+    "masse": "m_c",
+    "m_GeV": 1.27,
+    "barreau": 11.1581,
+    "residu": 0.1581
+   },
+   {
+    "masse": "m_s",
+    "m_GeV": 0.093,
+    "barreau": 11.8254,
+    "residu": -0.1746
+   },
+   {
+    "masse": "m_mu",
+    "m_GeV": 0.10566,
+    "barreau": 11.7928,
+    "residu": -0.2072
+   },
+   {
+    "masse": "m_e",
+    "m_GeV": 0.000511,
+    "barreau": 13.1539,
+    "residu": 0.1539
+   },
+   {
+    "masse": "m_u",
+    "m_GeV": 0.0022,
+    "barreau": 12.7812,
+    "residu": -0.2188
+   }
+  ],
+  "t2_fente": {
+   "fente_GeV": [
+    93.284,
+    149.265
+   ],
+   "membres": [
+    "m_H"
+   ],
+   "facteur_couverture": 1.6001,
+   "m_H_sur_mB": 1.061,
+   "indissociable": true
+  },
+  "t3_residu": {
+   "residu_mH": -0.01389,
+   "rapport_a_1_sur_16pi": 0.698,
+   "relation_nomme": null,
+   "consigne": "la clause publiee \u00ab chaque residu est un poids de boucle \u00bb ne s'etend PAS aux masses du reel : le residu de m_H n'est nomme par aucun poids de boucle (rapport 0,70 hors toute relation a hauteur 40)"
+  },
+  "t4_gap_lambda": {
+   "barreau_obs": 72.1635,
+   "barreau_borne": 70.4156,
+   "gap_barreaux": 1.7479,
+   "facteur": 941.2,
+   "relation_nomme": null
+  },
+  "checks": [
+   {
+    "name": "E1 : auto-test du testeur \u2014 objet au barreau 10 lit residu 0 (0.00e+00), objet a barreau 10,5 refuse (residu 0.500)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 : census booke \u2014 12 litteraux du doc de travail consigne",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E3 : audit datum sur les barreaux : zero hit ",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0 : ancres certifiees rejouees \u2014 m_B au barreau 10.0012 (publie 10,0012), exposant de la borne nommee 70.4156 (publie 70,42), residus theorie {'M_X': 0.1727, 'M_12': 0.1655, 'M_10': 0.3675} dans la bande publiee 0,06-0,37",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : census 12 masses \u2014 dans la tolerance 0.06 d'un barreau entier : ['m_H']",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : fente du barreau 10 = [93.3, 149.3] GeV, membres ['m_H'], couverture facteur 1.600 > rapport m_H/m_B 1.0610 \u2014 INDISSOCIABLE a la resolution certifiee",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T3 : residu de m_H = -0.01389, rapport a 1/16pi = 0.698, aucune relation nommee a hauteur 40 \u2014 consigne",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T4 : gap \u039b = 1.748 barreaux (facteur 941) \u2014 PSLQ muet a hauteur 40 : le manque est un nombre, pas une quantite nommee",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 0.0
+ }
+}

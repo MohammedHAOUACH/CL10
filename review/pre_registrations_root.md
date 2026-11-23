@@ -13950,3 +13950,71 @@ utilisee par le certificat T3 ne depend pas de T1 : sigma valeurs propres du
 polynome caracteristique a coefficients rationnels de S3 (entrees float64 =
 rationnels), donc algebriques de degre <= 36 par construction ; consigne.
 Gardes 7/7, statut PORTEUR-CLOS-JAMAIS-CERTIFIE, 1,4 s.
+
+## V532 - barreau-dix-masses-reel (2026-11-23, ordre auteur « oui fait le »
+suite de la proposition consinee au doc de travail comparaison_mesures_reel.md)
+
+QUESTION BOOKEE : la regle d'echelle certifiee du papier,
+x(m) = log(m/M_P)/log(1/16pi) (M_P = 1,2209e19 GeV), SAISIT-ELLE les
+masses mesurees du reel — et les RESOUT-ELLE ? Le doc de travail (calcule
+hors corpus) a consigne : m_H au barreau 9,986 (residu -0,014, dans la
+tolerance certifiee 0,06), m_W 10,099, m_t 9,904, v 9,814 hors tolerance ;
+le barreau 10 est occupe par le porteur certifie B = 118 GeV (coincidence
+F7). Question decisive : le Higgs TOMBE dans la fente du porteur — mais
+la regle distingue-t-elle m_H de m_B ? (rapport 1,061 vs largeur de
+fente (16pi)^{+-0,06} = facteur 1,58 attendu). Si non : la regle LOCALISE
+sans RESONDRE — coincidence de resolution consigneep, pas derivation ;
+le silence reste entier et sa taille est mesuree.
+
+MESURES :
+(T0) ancres certifiees rejouees : m_B = 118 GeV au barreau 10,0012 +-
+1e-3 (coincidence F7 publiee) ; la borne nommee 1,6e-120 rend
+l'exposant de boucle nu 70,42 +- 0,01 (publie) ; les residus de theorie
+M_X = 1,235e17, M_(1,2) = 1e12, M_10 = 7,1e4 dans la bande publiee
+0,06-0,37.
+(T1) CENSUS de barreau sur les masses du reel (PDG 2024 + ATLAS/CMS,
+litteraux + sources consignees au doc de travail) : m_H 125,20+-0,11 ;
+m_W 80,377+-0,012 ; m_t 172,5+-0,7 ; v 246,22 ; m_Z 91,1876 ; m_b 4,18 ;
+m_tau 1,77686 ; m_c 1,27 ; m_s 0,093 ; m_mu 0,10566 ; m_e 0,000511 ;
+m_u 0,0022 — barreau + residu pour chacune ; compte de celles dans la
+tolerance certifiee |residu| <= 0,06 d'un barreau ENTIER.
+(T2) CERTIFICAT de fente : fente du barreau 10 a la tolerance certifiee :
+[m_B (16pi)^-0,06, m_B (16pi)^+0,06] ; membres attendus {B, m_H} ;
+facteur de couverture attendu 1,58 ; certificat d'INDISSOCIABILITE :
+m_H/m_B = 1,061 < facteur — la regle ne resout pas le Higgs du porteur.
+(T3) audit datum (semantique V505, maxcoeff 40) sur les barreaux des
+masses du reel et sur le residu de m_H : zero hit attendu ; le residu
+-0,0139 est confronte aux poids de boucle nommes (1/16pi = 0,019894 :
+rapport 0,70 — NON nomme, consigne ; la clause publiee « chaque residu
+est un poids de boucle » ne s'etend pas aux masses du reel — consigne).
+(T4) gap Λ consigne : barreau du ratio observe 1,7e-123 (72,16) moins
+barreau de la borne nommee (70,42) = 1,75 barreaux ; PSLQ du gap sur les
+constantes nommees : relation attendue muette — le manque est un nombre,
+pas une quantite nommee.
+
+STATUTS (litteraux) : `BARREAU-DIX-SATURE` si exactement UNE masse du
+reel (m_H) est dans la tolerance d'un barreau entier, ce barreau est 10,
+la fente contient {B, m_H} et le certificat d'indissociabilite passe
+(alors : la regle certifiee LOCALISE le Higgs sur le slot du porteur
+sans le RESONDRE — coincidence de resolution consigneep, le silence est
+chiffre, aucune derivation) ; `BARREAU-DIX-RESOLU` si la fente resout
+m_H vs m_B (facteur < 1,061) ; `REGLE-SANS-PRISE` si zero masse du reel
+dans la tolerance ; `T0-GARDE-ECHEC` si les ancres certifiees tombent.
+
+GARDES E_false : (1) ancres T0 rejouees a +-1e-3 / +-0,01 / bande ;
+(2) auto-test du testeur de barreau : m = M_P(16pi)^-10 doit lire residu
+0, m = M_P(16pi)^-10,5 doit etre refuse ; (3) les litteraux du census
+sont ceux du doc de travail consigne (compte 12 masses) ; (4) audit
+datum zero hit.
+
+GREPS PAPIER BOOKE (V532) :
+- A30 (paragraphe « The shape of each gap », discussion 16) : « the rung
+  ruler localizes the measured Higgs mass into the rung-10 slot of the
+  certified carrier without resolving it » — compte actuel 0 ; attendu 1
+  si BARREAU-DIX-SATURE. AMENDEMENT reserve si REGLE-SANS-PRISE : clause
+  consignant la porte fermee, ancre amendee (precedent V514/V518).
+- Compte du litterau francais rendu dans le pdf : statut rendu == 1.
+
+Total corpus attendu : « 440 experiences (424 publication), 434 PASS +
+6 rouges. » -> « 441 experiences (425 publication), 435 PASS + 6
+rouges. » (formule d'ajustement consinee).
