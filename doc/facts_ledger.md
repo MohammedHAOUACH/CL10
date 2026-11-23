@@ -6830,5 +6830,34 @@ E_false 3/3 (auto-test du testeur : barreau 10 lit residu 0, barreau 10,5
 refuse) ; gardes 8/8 ; officiel 0,0 s. A30 consigne (paragraphe « The
 shape of each gap »).
 
-Le corpus est a 441 experiences (425 publication), 435 PASS
+**V533, cent-dix-huitieme compagnon (booking 2026-11-23, ordre « trouve
+comment la deriver » — deriver m_H ; amendement V533 consigne)** —
+SPLITTING-COINCIDENCE-NOMMEE : la derivation de m_H est decomposee en
+deux portes. Porte (i) — barreau 10 derive de la racine : fermee par
+cartographie consinee (paire (3,10) declaree ; « the dynamical side
+supplies no loop factor »), non re-courue. Porte (ii) — le splitting
+m_H/m_B = 1,061017 +- 0,000932 rendu par une construction sur constantes
+NOMMEES : recherche BORNEE PRE-ENREGISTREE (registre de 30 constantes du
+ledger, datum exclu par construction, PSLQ deg <= 3 hauteur 1e4, liste
+FIGEE de 8 candidates). T0 : barreau nu M_P/(16pi)^10 = 118,57 GeV — le
+DECLARE 118 n'est pas l'ancre exacte de la regle (ecart -0,48 %,
+consigne ; le compte booke 117,85 etait faux — amendement). T1 : PSLQ
+Muet — le splitting n'est relation EXACTE sur aucune base nommee a
+hauteur 1e4. T2 : DEUX candidates dans la fenetre : e^(3/16pi) a 0,046 %
+(0,55 sigma) et 1+3/16pi+3/(16pi)^2 a 0,014 % — les deux developpements
+de exp(entier de boucle / facteur de boucle). T3 : MECANISME ABSENT —
+balayage consigne : aucun objet certifie ne calcule un ratio de masses
+(module sans masse a Γ, spectre S3 adimensionne, projections sans
+echelle, Casimir entier ; m_B elle-meme declaree). T4 : audit datum zero
+hit — la coincidence est CONSIGNEE comme cible nommee, jamais comme
+derivation. CONSEQUENCE : la derivation de m_H est ramenee a un probleme
+nomme — fournir le mecanisme certifie qui calcule exp(3/16pi) comme
+ratio de masse — et a la paire declaree (3,10) en dessous ; les deux
+portes sont des specications d'extension de racine, pas des reglages.
+E_false 3/3 ; gardes 8/8 ; officiel 0,0 s (premier officiel frappe
+d'invalidation par l'amendement V533 — label booke en dur vs valeur
+calculee ; piece = re-run). A31 consigne (paragraphe « The shape of each
+gap »).
+
+Le corpus est a 442 experiences (426 publication), 436 PASS
 + 6 rouges.
