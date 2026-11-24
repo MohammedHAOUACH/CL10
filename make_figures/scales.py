@@ -69,7 +69,7 @@ def fig18_residual_reduction():
     axA.scatter([n_best], [min(hv, dv)], color=C_ZERO, s=90, zorder=5,
                 edgecolor="k", lw=0.6)
     axA.set_xlabel("loop count $n$  (scan $n = 1\\dots20$)")
-    axA.set_ylabel("deviation from observed  (e-folds)")
+    axA.set_ylabel("deviation from observed  (decades)")
     axA.set_xlim(0, 21)
     axA.set_ylim(-0.5, 2.4)
     axA.legend(loc="upper center", bbox_to_anchor=(0.5, -0.36),
@@ -77,32 +77,32 @@ def fig18_residual_reduction():
     axA.set_title("One loop integer, one scale: the hierarchy and the DM mass are\n"
                   r"one equation, $v = 2.08\,m_{\rm DM}$ — not two independent confirmations",
                   fontsize=12)
-    # (b) the scan n = 1..20: n = 10 nearest, n = 9 is 1.4 decades away
-    worst = {n: max(h, dv) for (n, h), (nn2, dv) in zip(h_scan, d_scan)
-             if n == nn2}
-    ns = sorted(worst)
-    axB.bar([str(n) for n in ns], [worst[n] for n in ns],
+    # (b) the scan n = 1..20 on the hierarchy ratio: n = 10 nearest
+    # (0.3 decades), n = 9 next (1.4 decades) - the paper's scan claim
+    hdev = dict(h_scan)
+    ns = sorted(hdev)
+    axB.bar([str(n) for n in ns], [hdev[n] for n in ns],
             color=[C_ZERO if n == n_best else
                    ("#e07b00" if n == n_best - 1 else "0.7") for n in ns],
             width=0.7)
     axB.set_xlabel(r"scan $n$  (distinct from the coupling scan $\alpha = 1/n^2$)")
-    axB.set_ylabel(r"worst deviation of the two scales (e-folds)")
+    axB.set_ylabel(r"deviation of $v/M_P$ from observed (decades)")
     axB.set_ylim(0, 3.4)
     axB.tick_params(axis="x", labelsize=8)
-    axB.annotate(f"$n = {n_best}$: nearest", xy=(str(n_best), worst[n_best]),
+    axB.annotate(f"$n = {n_best}$: nearest", xy=(str(n_best), hdev[n_best]),
                  xytext=(19.5, 3.15), ha="right",
                  fontsize=11.5, color=C_ZERO,
                  bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none",
                            alpha=0.92),
                  arrowprops=dict(arrowstyle="->", color=C_ZERO, lw=1.1))
-    axB.annotate(f"$n = {n_best - 1}$: {worst[n_best - 1]:.1f} decades away",
-                 xy=(str(n_best - 1), worst[n_best - 1]), xytext=(1.2, 3.15),
+    axB.annotate(f"$n = {n_best - 1}$: {hdev[n_best - 1]:.1f} decades away",
+                 xy=(str(n_best - 1), hdev[n_best - 1]), xytext=(1.2, 3.15),
                  fontsize=11.5, color="#e07b00",
                  bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none",
                            alpha=0.92),
                  arrowprops=dict(arrowstyle="->", color="#e07b00", lw=1.1))
     axB.set_title(f"The scan $n = 1\\dots20$: $n = {n_best}$ is nearest\n"
-                  f"($n = {n_best - 1}$ is {worst[n_best - 1]:.1f} decades away)", fontsize=12)
+                  f"($n = {n_best - 1}$ is {hdev[n_best - 1]:.1f} decades away)", fontsize=12)
     fig.tight_layout(rect=[0, 0, 1, 0.95])
     fig.subplots_adjust(bottom=0.34)
     save(fig, "fig18_residual_reduction.png")

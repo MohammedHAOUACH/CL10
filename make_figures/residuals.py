@@ -213,7 +213,7 @@ def fig14_loop_selection():
     axB.axhline(loop, color=C_ZERO, ls="--", lw=1.8)
     axB.plot([nstar], [Fev[nstar]], "*", ms=18, color=C_ZERO, zorder=6)
     axB.annotate(f"first crossing\n$n^* = {nstar}$: float64 $F = {Fev[nstar]:.6f}$\n"
-                 f"certified $F = {cert['F_208']:.6f}$, deficit"
+                 f"verified $F = {cert['F_208']:.6f}$, deficit"
                  f" $100(1-F/16\\pi) = {(1.0 - cert['deficit']) * 100:.3f}\\%$",
                  xy=(nstar, Fev[nstar]), xytext=(40, 0.06), fontsize=10,
                  color=C_ZERO, ha="left",
