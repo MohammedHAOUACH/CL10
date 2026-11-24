@@ -1,0 +1,524 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "t0_fenetre": {
+   "ratio_v533": 1.0610169491525423,
+   "dratio_v533": 0.000932,
+   "SPLIT": 1.061017,
+   "SIGMA": 0.000932,
+   "fenetre_lineaire": [
+    1.0600850000000002,
+    1.061949
+   ],
+   "fenetre_log": [
+    0.05834,
+    0.060118
+   ]
+  },
+  "S_n": {
+   "1": 3,
+   "2": 9,
+   "3": 27,
+   "4": 81,
+   "5": 243,
+   "6": 729
+  },
+  "mots_n": {
+   "1": 3,
+   "2": 9,
+   "3": 27,
+   "4": 81,
+   "5": 243,
+   "6": 729
+  },
+  "t1_grille_n_evalues": 53,
+  "t1_grille": [
+   {
+    "n": 3,
+    "forme": "F1",
+    "variante": "v",
+    "valeur": 4.5,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F1",
+    "variante": "1+v",
+    "valeur": 5.5,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F1",
+    "variante": "1/(1+v)",
+    "valeur": 0.18181818181818182,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F1",
+    "variante": "ln|v|",
+    "valeur": 1.5040773967762742,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F2",
+    "variante": "v",
+    "valeur": 0.2222222222222222,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F2",
+    "variante": "1+v",
+    "valeur": 1.2222222222222223,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F2",
+    "variante": "1/(1+v)",
+    "valeur": 0.8181818181818181,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F2",
+    "variante": "v/(1-v)",
+    "valeur": 0.2857142857142857,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F2",
+    "variante": "ln|v|",
+    "valeur": -1.5040773967762742,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F3",
+    "variante": "v",
+    "valeur": 1.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F3",
+    "variante": "1+v",
+    "valeur": 2.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F3",
+    "variante": "1/(1+v)",
+    "valeur": 0.5,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F3",
+    "variante": "ln|v|",
+    "valeur": 0.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F4",
+    "variante": "v",
+    "valeur": 0.75,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F4",
+    "variante": "1+v",
+    "valeur": 1.75,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F4",
+    "variante": "1/(1+v)",
+    "valeur": 0.5714285714285714,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F4",
+    "variante": "v/(1-v)",
+    "valeur": 3.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F4",
+    "variante": "ln|v|",
+    "valeur": -0.2876820724517809,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F5",
+    "variante": "v",
+    "valeur": 1.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F5",
+    "variante": "1+v",
+    "valeur": 2.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F5",
+    "variante": "1/(1+v)",
+    "valeur": 0.5,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F5",
+    "variante": "ln|v|",
+    "valeur": 0.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F6",
+    "variante": "v",
+    "valeur": 1.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F6",
+    "variante": "1+v",
+    "valeur": 2.0,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F6",
+    "variante": "1/(1+v)",
+    "valeur": 0.5,
+    "hit": false
+   },
+   {
+    "n": 3,
+    "forme": "F6",
+    "variante": "ln|v|",
+    "valeur": 0.0,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F1",
+    "variante": "v",
+    "valeur": 3.375,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F1",
+    "variante": "1+v",
+    "valeur": 4.375,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F1",
+    "variante": "1/(1+v)",
+    "valeur": 0.22857142857142856,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F1",
+    "variante": "ln|v|",
+    "valeur": 1.2163953243244932,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F2",
+    "variante": "v",
+    "valeur": 0.2962962962962963,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F2",
+    "variante": "1+v",
+    "valeur": 1.2962962962962963,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F2",
+    "variante": "1/(1+v)",
+    "valeur": 0.7714285714285715,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F2",
+    "variante": "v/(1-v)",
+    "valeur": 0.42105263157894735,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F2",
+    "variante": "ln|v|",
+    "valeur": -1.2163953243244932,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F3",
+    "variante": "v",
+    "valeur": 0.75,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F3",
+    "variante": "1+v",
+    "valeur": 1.75,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F3",
+    "variante": "1/(1+v)",
+    "valeur": 0.5714285714285714,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F3",
+    "variante": "v/(1-v)",
+    "valeur": 3.0,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F3",
+    "variante": "ln|v|",
+    "valeur": -0.2876820724517809,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F4",
+    "variante": "v",
+    "valeur": 0.6,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F4",
+    "variante": "1+v",
+    "valeur": 1.6,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F4",
+    "variante": "1/(1+v)",
+    "valeur": 0.625,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F4",
+    "variante": "v/(1-v)",
+    "valeur": 1.4999999999999998,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F4",
+    "variante": "ln|v|",
+    "valeur": -0.5108256237659907,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F5",
+    "variante": "v",
+    "valeur": 1.0,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F5",
+    "variante": "1+v",
+    "valeur": 2.0,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F5",
+    "variante": "1/(1+v)",
+    "valeur": 0.5,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F5",
+    "variante": "ln|v|",
+    "valeur": 0.0,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F6",
+    "variante": "v",
+    "valeur": 1.0,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F6",
+    "variante": "1+v",
+    "valeur": 2.0,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F6",
+    "variante": "1/(1+v)",
+    "valeur": 0.5,
+    "hit": false
+   },
+   {
+    "n": 4,
+    "forme": "F6",
+    "variante": "ln|v|",
+    "valeur": 0.0,
+    "hit": false
+   }
+  ],
+  "t2_egf_horloges": {
+   "1/(16pi)": {
+    "z": 0.019894367886486918,
+    "EGF": 0.0615001077398979,
+    "EGF/3": 0.0205000359132993,
+    "EGF/10": 0.00615001077398979,
+    "hit_EGF": false,
+    "hit_EGF/3": false,
+    "hit_EGF/10": false
+   },
+   "3/(16pi)": {
+    "z": 0.05968310365946075,
+    "EGF": 0.1960797213778274,
+    "EGF/3": 0.06535990712594246,
+    "EGF/10": 0.019607972137782738,
+    "hit_EGF": false,
+    "hit_EGF/3": false,
+    "hit_EGF/10": false
+   },
+   "1/45": {
+    "z": 0.022222222222222223,
+    "EGF": 0.0689391057460753,
+    "EGF/3": 0.022979701915358433,
+    "EGF/10": 0.00689391057460753,
+    "hit_EGF": false,
+    "hit_EGF/3": false,
+    "hit_EGF/10": false
+   },
+   "1/mu": {
+    "z": 0.3355112486856347,
+    "EGF": 1.7358634989883128,
+    "EGF/3": 0.5786211663294376,
+    "EGF/10": 0.1735863498988313,
+    "hit_EGF": false,
+    "hit_EGF/3": false,
+    "hit_EGF/10": false
+   },
+   "x_MX_sur_MP": {
+    "z": 0.00147433429711,
+    "EGF": 0.004432798805746132,
+    "EGF/3": 0.0014775996019153774,
+    "EGF/10": 0.0004432798805746132,
+    "hit_EGF": false,
+    "hit_EGF/3": false,
+    "hit_EGF/10": false
+   }
+  },
+  "e_false3_litteral": "AUCUN RAPPORT n!/m! (n,m <= 12) NE VAUT 3/4 ET AUCUNE FORME FACTORIELLE DE LA GRILLE (F1, F2 et variantes) NE VAUT 3/4 a 1e-12 ; l'emploi nomme 3/4 comme exposant d'un objet certifie, c^(-3/4), est rejoue hors fenetre \u2014 le factoriel des mots ne fournit pas l'exposant nomme 3/4",
+  "t3_F3_regulier_consigne": [
+   {
+    "n": 3,
+    "forme": "F4",
+    "variante": "v",
+    "valeur": 0.75,
+    "note": "regularite du recensement S_n = 3^n (n <= 7, V539) \u2014 sans factoriel, sans emploi comme exposant"
+   },
+   {
+    "n": 4,
+    "forme": "F3",
+    "variante": "v",
+    "valeur": 0.75,
+    "note": "regularite du recensement S_n = 3^n (n <= 7, V539) \u2014 sans factoriel, sans emploi comme exposant"
+   }
+  ],
+  "t3_exposant_rejoue": {
+   "c_-3sur4": 1.0598169301594043,
+   "ancre_v541": 1.0598169301594043,
+   "fenetre": [
+    1.0600850000000002,
+    1.061949
+   ],
+   "hors_fenetre": true
+  },
+  "t3_rapports_factoriels_juges": 169,
+  "hits": [],
+  "jugement": "la grille factorielle (53 formes) et l'EGF aux cinq horloges nommees ne lisent ni la fenetre directe [1.060085 ; 1.061949] ni la fenetre log [0.058340 ; 0.060118] : la clause d'extension \u00ab factorial word combinatorics \u00bb est epuisee hors cible",
+  "checks": [
+   {
+    "name": "T0 : fenetre rejouee des jsons V533/V539 (ratio 1.061016949152542, dratio 0.000932 ; fenetre directe (1.0600850000000002, 1.061949) ; fenetre log (0.05834, 0.060118) aux litteraux bookes)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E1 (smoke, bornes reduites) : S_6 = 729 consigne (litteraux V539 n<=10 non juges aux bornes fumees)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E2 (smoke) : EGF(1) et mu non juges aux bornes fumees",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : E_false (1) \u2014 une forme factorielle de la grille tombe dans la fenetre (directe ou log) ? FAUX (53 formes evaluees, 0 hit(s)) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 (smoke) : E_false non active aux bornes fumees (EGF sur n<=6 consignee sans jugement)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T3 (smoke) : E_false non active \u2014 rapports n!/m! jugeables aux bornes fumees : FAUX ; c^(-3/4) = 1.059817 rejoue hors fenetre (ancre V541)",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 1.9
+ },
+ "pass": true,
+ "wall_time": 1.9
+}

@@ -1,0 +1,122 @@
+{
+ "status": "DERIVATION-CHERCHEE-COINCIDENCES-NOMMEES",
+ "verdict": "DERIVATION-CHERCHEE-COINCIDENCES-NOMMEES",
+ "data": {
+  "t0_tableau": {
+   "V548": {
+    "statut": "FACTORIELLE-HORS-FENETRE",
+    "pass": true,
+    "gardes": "6/6",
+    "conforme_booke": {
+     "pass": true,
+     "gardes": "6/6"
+    },
+    "wall_time_s": 52.1
+   },
+   "V549": {
+    "statut": "COMPTE-HORS-BARREAU",
+    "pass": false,
+    "gardes": "4/5",
+    "conforme_booke": {
+     "pass": false,
+     "gardes": "4/5"
+    },
+    "wall_time_s": 52.3
+   },
+   "V550": {
+    "statut": "PUISSANCE-MIXTE-HORS-FENETRE",
+    "pass": true,
+    "gardes": "4/4",
+    "conforme_booke": {
+     "pass": true,
+     "gardes": "4/4"
+    },
+    "wall_time_s": 0.0
+   },
+   "V551": {
+    "statut": "PAIRE-TROIS-DIX-LUE",
+    "pass": false,
+    "gardes": "4/5",
+    "conforme_booke": {
+     "pass": false,
+     "gardes": "4/5"
+    },
+    "wall_time_s": 29.8
+   },
+   "V552": {
+    "statut": "KAPPA-SANS-CANDIDAT",
+    "pass": true,
+    "gardes": "5/5",
+    "conforme_booke": {
+     "pass": true,
+     "gardes": "5/5"
+    },
+    "wall_time_s": 7.8
+   }
+  },
+  "t1_litporte": {
+   "lignes": [],
+   "attendu": 0
+  },
+  "t2_hits": [
+   "V551"
+  ],
+  "t2_hits_classe_derivation": [],
+  "verdict_vague": {
+   "enonces_juges": [
+    "combinatoire factorielle du recensement des mots (V548, clause \u00ab factorial word combinatorics \u00bb)",
+    "compte egal au barreau dans la famille des orbites (V549, clause \u00ab a count equal to the rung \u00bb)",
+    "produits mixtes A^p B^q sur bases nommees (V550, clause \u00ab an integer hop power \u00bb)",
+    "lecture de la paire de barreaux (3,10) sur horloges nommees (V551)",
+    "fourniture du rapport desertique x = M_X/M_P derriere le cinquieme pese (V552)"
+   ],
+   "hits": [
+    "V551"
+   ],
+   "regle_semantique_bookee": "une hit de classe lecture (V551) ne fait pas une derivation : la paire (3,10) lue sur deux familles d'horloges nommees par un seul objet certifie reste une convention declaree lue, pas fournie (V536) ; seule une hit de classe derivation (V548/V549/V550/V552) ferait rendre le statut de la piste hit (precedent V546)",
+   "rouges_bookees_consignees": {
+    "V549": "E_false (2) VRAIE \u2014 f_n = 2 (n >= 8) et g_10 = 6 sont des entiers de barreau non declares ; statut COMPTE-HORS-BARREAU inchange",
+    "V551": "E_false (1) VRAIE \u2014 n* = 3 sur douze horloges de la fenetre resolue ; statut PAIRE-TROIS-DIX-LUE rendu (lecture, pas fourniture)"
+   },
+   "conclusion": "les trois clauses d'extension pre-fixees (factoriel des mots, compte egal au barreau, puissances hop mixtes) sont epuisees hors cible par mesure ; la fourniture du rapport desertique reste sans candidat hors des dix cadran adoptes de V96 ; la paire (3,10) se lit sur deux familles d'horloges nommees par le seul objet certifie \u2014 lecture, pas fourniture, la paire reste convention declaree ; la fermeture du programme mecanisme (V547) tient, les clauses d'extension epuisees (DERIVATION-CHERCHEE-COINCIDENCES-NOMMEES)"
+  },
+  "checks": [
+   {
+    "name": "T0/E1 : 5 jsons officiels rejoues \u2014 pass et gardes conformes au booke exactement (rouges bookees V549 et V551 consignees, amendement inscrit a l'inscription) ? True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0/E2 : statuts dans les issues bookees exactement ? True",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : le litteral \u00ab remains the open door \u00bb compte 0 au papier (verifie, non modifie par cette experience) \u2014 attendu 0",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false (1) : une route du programme derivation subsiste ouverte apres la vague ? FAUX (les 5 enonces pre-fixes ont rendu leur statut final : {'V548': 'FACTORIELLE-HORS-FENETRE', 'V549': 'COMPTE-HORS-BARREAU', 'V550': 'PUISSANCE-MIXTE-HORS-FENETRE', 'V551': 'PAIRE-TROIS-DIX-LUE', 'V552': 'KAPPA-SANS-CANDIDAT'}) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false (2) : une porte rouverte par l'ordre auteur n'a pas ete jugee ? FAUX (5/5 pistes rejouees) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false (3) : le pli depend d'un hit absent ? FAUX (rendu de defaut booke + variante lecture bookee + variantes derivation bookees mot a mot a l'inscription) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "DERIVATION-CHERCHEE-COINCIDENCES-NOMMEES",
+  "verdict": "DERIVATION-CHERCHEE-COINCIDENCES-NOMMEES",
+  "smoke": false,
+  "duree_s": 0.0
+ },
+ "pass": true,
+ "wall_time": 0.0
+}

@@ -1,0 +1,91 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "e1_ancres": {
+   "n_star_0sur2_rejoue": 10,
+   "json_v469": 10,
+   "json_v543": {
+    "n_star_0sur2_rejoue": 10,
+    "json": 10,
+    "coef": "2.0881068659067221"
+   },
+   "coef": "2.0881068659067221"
+  },
+  "t1_table": {
+   "1/5": {
+    "valeur": "0.2",
+    "n_star": 10,
+    "coef": "2.08810686590672"
+   },
+   "g_obs": {
+    "valeur": "0.19999798836",
+    "n_star": 10,
+    "coef": "2.07656412541588"
+   },
+   "g_pred": {
+    "valeur": "0.1999979874244",
+    "n_star": 10,
+    "coef": "2.07655877081085"
+   },
+   "0.20013": {
+    "valeur": "0.20013",
+    "n_star": 10,
+    "coef": "2.97456013590364"
+   },
+   "c": {
+    "valeur": "0.9254625789845234",
+    "n_star": 3,
+    "coef": "1.71851385146852e-45"
+   }
+  },
+  "t1_g_pred_machine_consignee": {
+   "valeur": "0.19999798742436684",
+   "n_star": 10,
+   "note": "valeur machine D3 du json V469 \u2014 consignee hors liste figee, non jugee ; ecart a la formule figee : 3.317e-14"
+  },
+  "t2_n3": [
+   "c"
+  ],
+  "t2_n10": [
+   "0.20013",
+   "1/5",
+   "g_obs",
+   "g_pred"
+  ],
+  "reserve": "PAIRE-TROIS-DIX-LUE = LECTURE, PAS FOURNITURE : le barreau 3 est lu par la machine V206 sur la fenetre d'horloge resolue (c et sa grille +-1..3 sigma, c_requise, 0,90-1,10 \u2014 la zone morte consignee V206), le barreau 10 sur les quatre horloges du cinquieme (1/5, g_obs, g_pred, 0,20013) ; la paire reste convention declaree (V536, papier l. 1316) \u2014 un seul objet certifie la lit, aucune horloge exterieure unique ne la porte",
+  "checks": [
+   {
+    "name": "T0/E1 : ancres V543 rejouees \u2014 n_star(0,2) = 10 (json V469 10, json V543 10) ; coef_float64 rejoue a 1e-09",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0/E2 : n*(g_obs = 0.19999798836) = 10 reste 10 (tolerance V543 : l'entier lu exact)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false (1) (smoke) : non active \u2014 n*=3 ['c'] aux bornes fumees",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false (2) (smoke) : non active \u2014 hors 10 aux bornes fumees : aucune",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false (3) (smoke) : non active",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 8.0
+ },
+ "pass": true,
+ "wall_time": 8.0
+}

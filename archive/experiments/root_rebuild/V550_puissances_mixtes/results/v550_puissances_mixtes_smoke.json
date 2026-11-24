@@ -1,0 +1,61 @@
+{
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "data": {
+  "t0_base": {
+   "rho": 0.9780302704295726,
+   "c": 0.9254625789845234,
+   "sigma": 0.00803838109809,
+   "eta_root": 0.2,
+   "mu": 2.980526,
+   "L_16pi": 0.019894367886486918,
+   "q45": 0.022222222222222223,
+   "a10": 0.936950668089214,
+   "x": 0.00147433429711,
+   "E1": 19.083148141885122,
+   "fenetre": [
+    1.0600850000000002,
+    1.061949
+   ],
+   "c_requise_rejouee": 0.9240671752479537,
+   "ecart_sigma_rejoue": 0.17359263258883417,
+   "ancre_ecart": 0.17359263258883417
+  },
+  "t1_couples": 3,
+  "t1_evaluations": 432,
+  "t1_evaluations_officielles": 10368,
+  "t1_hits": [],
+  "t1_mono_base_exclus": "les mono-base A^p (et A^p B^0) sont exclus de la liste figee : deja juges V535/V541/V542/V533 (litteral consigne)",
+  "t1_amendement_denombrement": "le denombrement booke par le plan (2592) est un sous-compte : 72 x 12 x 12 = 10368 evaluations (sur-ensemble, aucun trou)",
+  "e_false2_reserve": "un hit eventuel de cette grille est un nombre sans dimension qui lit la fenetre de mesure ; aucun objet certifie de la base ne porte m_H ou m_B comme masse \u2014 le registre n'est jamais une derivation (precedent V541)",
+  "jugement": "les 432 produits mixtes A^p B^q sur les 9 bases certifiees (72 couples ordonnes, exposants jusqu'a +-6) ne lisent pas la fenetre directe : la clause d'extension \u00ab an integer hop power \u00bb en forme mixte est epuisee hors cible",
+  "checks": [
+   {
+    "name": "T0 : base de 9 valeurs lue des jsons V542/V469/V539/V533 aux litteraux bookees (rho a 1e-15 ; x et M_P/M_X^2 a V469 ; ecart_sigma V541 rejoue a 0.00e+00 de l'ancre)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : E_false (1) \u2014 un produit mixte A^p B^q (A != B, p,q dans {+-1..+-6}) tombe dans la fenetre directe ? FAUX (432 evaluations, 0 hit(s)) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : E_false (2) \u2014 un hit du registre calcule le ratio comme masse ? FAUX (bases portant une masse dans la liste figee : aucune) \u2014 la garde passe, meme en cas de hit",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T3 : E_false (3) \u2014 un exposant mixte egale l'exposant nomme 3/4 (4p=3q) sur un hit ? FAUX (0 hit(s) a exposant 3/4) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "smoke": true,
+  "duree_s": 0.0
+ },
+ "pass": true,
+ "wall_time": 0.0
+}

@@ -1,0 +1,93 @@
+{
+ "status": "COMPTE-HORS-BARREAU",
+ "verdict": "COMPTE-HORS-BARREAU",
+ "data": {
+  "S_n": {
+   "1": 3,
+   "2": 9,
+   "3": 27,
+   "4": 81,
+   "5": 243,
+   "6": 729,
+   "7": 2187,
+   "8": 6560,
+   "9": 19472,
+   "10": 55326,
+   "11": 169182,
+   "12": 419997
+  },
+  "mots_n": {
+   "1": 3,
+   "2": 9,
+   "3": 27,
+   "4": 81,
+   "5": 243,
+   "6": 729,
+   "7": 2187,
+   "8": 6561,
+   "9": 19683,
+   "10": 59049,
+   "11": 177147,
+   "12": 531441
+  },
+  "t1_comptes": {
+   "a_6": 130,
+   "b_6": 116,
+   "f_6": 3,
+   "a_8": 833,
+   "b_8": 810,
+   "f_8": 2,
+   "a_9": 2170,
+   "b_9": 2161,
+   "f_9": 2,
+   "a_10": 5556,
+   "b_10": 5512,
+   "f_10": 2,
+   "a_12": 35055,
+   "b_12": 34954,
+   "f_12": 2,
+   "g_10": 6,
+   "h_10": 202,
+   "r_10": 202,
+   "s_10": 11064
+  },
+  "t2_hit_10": [],
+  "t2_comptes_3_consignes": [
+   "f_6"
+  ],
+  "jugement": "aucun des %d comptes d'orbites de la famille certifiee des mots survivants ne vaut le barreau 10 ; le compte de mots constants fixes par la rotation porte le rung-3 declare a n=6 (3, tout survit a n<=7) puis 2 a partir de n=8 \u2014 le troisieme mot constant meurt au niveau 8, consigne ; la paire (3,10) ne sort pas de ces comptes : la clause d'extension \u00ab a count equal to the rung \u00bb est epuisee hors cible. ROUGE consigne (booke a l'inscription par la sonde) : f_n = 2 et g_10 = 6 sont des entiers de barreau non declares \u2014 un compte est un compte, rien n'est recompte pour esquiver la garde (precedent V546)",
+  "checks": [
+   {
+    "name": "T0 : S_8 = 6560, S_9 = 19472, S_10 = 55326 exacts vs litteraux json V539 (6560, 19472, 55326) ; mots_n = 3^n partout",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T1 : garde Burnside a_n = (1/n) somme_k fix(rot^k) exacte (division entiere verifiee a chaque niveau juge) ; 19 comptes recalcul\u00e9s (liste figee 19, amendement inscrit)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T2 : E_false (1) \u2014 un compte vaut 10 exactement ? FAUX (comptes egaux a 3 consign\u00e9s : ['f_6'] \u2014 composante rung-3 de la paire declaree, statut inchange) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T3 : E_false (2) \u2014 un compte de cette famille vaut un entier de barreau non declare {1,2,4,5,6,7,8,9,11,12} ? VRAI (comptes concernes : {'f_8': 2, 'f_9': 2, 'f_10': 2, 'f_12': 2, 'g_10': 6}) \u2014 ATTENDUE VRAIE par la sonde bookee a l'inscription : rouge consigne (precedent V546), statut inchange",
+    "pass": false,
+    "detail": ""
+   },
+   {
+    "name": "T4 : E_false (3) \u2014 la paire (3,10) sort de ces comptes ? FAUX (compte 10 : [] ; compte 3 : ['f_6']) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "COMPTE-HORS-BARREAU",
+  "verdict": "COMPTE-HORS-BARREAU",
+  "smoke": false,
+  "duree_s": 52.3
+ },
+ "pass": false,
+ "wall_time": 52.3
+}

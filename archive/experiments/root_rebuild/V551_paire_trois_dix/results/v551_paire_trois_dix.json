@@ -1,0 +1,172 @@
+{
+ "status": "PAIRE-TROIS-DIX-LUE",
+ "verdict": "PAIRE-TROIS-DIX-LUE",
+ "data": {
+  "e1_ancres": {
+   "n_star_0sur2_rejoue": 10,
+   "json_v469": 10,
+   "json_v543": {
+    "n_star_0sur2_rejoue": 10,
+    "json": 10,
+    "coef": "2.0881068659067221"
+   },
+   "coef": "2.0881068659067221"
+  },
+  "t1_table": {
+   "pi/2": {
+    "valeur": "1.5707963267948966",
+    "n_star": 102,
+    "coef": "2.30053847265898"
+   },
+   "pi/4": {
+    "valeur": "0.7853981633974483",
+    "n_star": null,
+    "coef": null
+   },
+   "3pi/4": {
+    "valeur": "2.356194490192345",
+    "n_star": null,
+    "coef": null
+   },
+   "1/5": {
+    "valeur": "0.2",
+    "n_star": 10,
+    "coef": "2.08810686590672"
+   },
+   "g_obs": {
+    "valeur": "0.19999798836",
+    "n_star": 10,
+    "coef": "2.07656412541588"
+   },
+   "g_pred": {
+    "valeur": "0.1999979874244",
+    "n_star": 10,
+    "coef": "2.07655877081085"
+   },
+   "c": {
+    "valeur": "0.9254625789845234",
+    "n_star": 3,
+    "coef": "1.71851385146852e-45"
+   },
+   "c-sigma": {
+    "valeur": "0.9174241978864335",
+    "n_star": 3,
+    "coef": "2.47476432062675e-45"
+   },
+   "c+sigma": {
+    "valeur": "0.9335009600826134",
+    "n_star": 3,
+    "coef": "9.49277600192525e-45"
+   },
+   "c-2sigma": {
+    "valeur": "0.9093858167883434",
+    "n_star": 3,
+    "coef": "8.28834567845328e-47"
+   },
+   "c+2sigma": {
+    "valeur": "0.9415393411807035",
+    "n_star": 3,
+    "coef": "1.42126738024598e-42"
+   },
+   "c-3sigma": {
+    "valeur": "0.9013474356902534",
+    "n_star": 3,
+    "coef": "1.85707830350844e-54"
+   },
+   "c+3sigma": {
+    "valeur": "0.9495777222787934",
+    "n_star": 3,
+    "coef": "1.00443168236562e-38"
+   },
+   "c_requise": {
+    "valeur": "0.9240671752479537",
+    "n_star": 3,
+    "coef": "1.09826017583308e-45"
+   },
+   "0.20013": {
+    "valeur": "0.20013",
+    "n_star": 10,
+    "coef": "2.97456013590364"
+   },
+   "0.90": {
+    "valeur": "0.9",
+    "n_star": 3,
+    "coef": "2.19762332674696e-55"
+   },
+   "0.99": {
+    "valeur": "0.99",
+    "n_star": 3,
+    "coef": "4.72058377993766e-35"
+   },
+   "1.01": {
+    "valeur": "1.01",
+    "n_star": 3,
+    "coef": "4.92474193796325e-35"
+   },
+   "1.10": {
+    "valeur": "1.1",
+    "n_star": 3,
+    "coef": "9.9017535476351e-22"
+   }
+  },
+  "t1_g_pred_machine_consignee": {
+   "valeur": "0.19999798742436684",
+   "n_star": 10,
+   "note": "valeur machine D3 du json V469 \u2014 consignee hors liste figee, non jugee ; ecart a la formule figee : 3.317e-14"
+  },
+  "t2_n3": [
+   "0.90",
+   "0.99",
+   "1.01",
+   "1.10",
+   "c",
+   "c+2sigma",
+   "c+3sigma",
+   "c+sigma",
+   "c-2sigma",
+   "c-3sigma",
+   "c-sigma",
+   "c_requise"
+  ],
+  "t2_n10": [
+   "0.20013",
+   "1/5",
+   "g_obs",
+   "g_pred"
+  ],
+  "reserve": "PAIRE-TROIS-DIX-LUE = LECTURE, PAS FOURNITURE : le barreau 3 est lu par la machine V206 sur la fenetre d'horloge resolue (c et sa grille +-1..3 sigma, c_requise, 0,90-1,10 \u2014 la zone morte consignee V206), le barreau 10 sur les quatre horloges du cinquieme (1/5, g_obs, g_pred, 0,20013) ; la paire reste convention declaree (V536, papier l. 1316) \u2014 un seul objet certifie la lit, aucune horloge exterieure unique ne la porte",
+  "checks": [
+   {
+    "name": "T0/E1 : ancres V543 rejouees \u2014 n_star(0,2) = 10 (json V469 10, json V543 10) ; coef_float64 rejoue a 1e-09",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "T0/E2 : n*(g_obs = 0.19999798836) = 10 reste 10 (tolerance V543 : l'entier lu exact)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false (1) : n* vaut 3 sur une horloge nommee ? VRAI (12 horloge(s) : ['0.90', '0.99', '1.01', '1.10', 'c', 'c+2sigma', 'c+3sigma', 'c+sigma', 'c-2sigma', 'c-3sigma', 'c-sigma', 'c_requise']) \u2014 ATTENDUE VRAIE par la sonde bookee : rouge consigne, la paire se lit",
+    "pass": false,
+    "detail": ""
+   },
+   {
+    "name": "E_false (2) : n* bouge hors 10 dans la fenetre d'horloge du barreau 10 {1/5, g_obs, g_pred, 0,20013} ? FAUX (horloges hors 10 : []) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "name": "E_false (3) : un objet certifie porte les deux barreaux sans horloge exterieure ? FAUX (aucune horloge ne lit 3 ET 10 ; la lecture de la paire exige deux familles nommees : n*=3 sur 12, n*=10 sur 4) \u2014 attendu FAUX, la garde passe si FAUX",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "status": "PAIRE-TROIS-DIX-LUE",
+  "verdict": "PAIRE-TROIS-DIX-LUE",
+  "smoke": false,
+  "duree_s": 29.8
+ },
+ "pass": false,
+ "wall_time": 29.8
+}

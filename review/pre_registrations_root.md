@@ -14576,3 +14576,294 @@ cacher).
 
 PRECEDENTS : V465 (porte laissee a l'auteur), V537 (tribunal de
 programme), V546 (tribunal de vague).
+
+## V548-V553 - programme derivation des coïncidences (vague ; booking
+2026-11-24, ordre auteur « cherche comment deriver les coïncidences » ;
+133e-138e experiences)
+
+QUESTIONS BOOKEES : le programme mecanisme m_H a ete clos par ordre
+(V547, PORTE-FERMEE-MECANISME-CLOS). Le nouvel ordre rouvre la porte
+POUR LA RECHERCHE SEULEMENT : attaquer les cinq enonces de derivation
+pre-fixes du corpus — les trois clauses d'extension specifiees par V546
+(factorial word combinatorics ; a count equal to the rung ; an integer
+hop power) plus la fourniture du rapport desertique x = M_X/M_P derriere
+le cinquieme pese (0,053σ, §10.5 papier l. 966-1000) et la lecture de la
+paire de barreaux (3,10) sur horloges nommees. Perimetre : ces cinq
+enonnes uniquement ; rien ici ne prejuge d'O1-O10 (precedent V547). Un
+hit n'est JAMAIS une derivation sans cadran : un hit de registre
+pre-fixe est une coïncidence nommee (precedent V533/V541), une lecture
+de la paire est une lecture, pas une fourniture.
+
+MESURE (liste figee par experience) :
+
+V548 `V548_factorielle_des_mots` (clause 1, factoriel des mots) : (1)
+recensement exact V126/V539 S_n n<=12 en flux (mots memmap, survivant
+si somme |projection de Cartan| > 1e-13, idiom V539 l. 112-158 recopie),
+garde S_8=6560, S_9=19472, S_10=55326 aux litteraux json V539 ; (2)
+grille factorielle n=3..11 x six formes F1=S_n/n!, F2=n!/S_n,
+F3=S_n/(n S_{n-1}), F4=S_{n+1}/((n+1) S_n), F5=S_n S_{n-2}/S_{n-1}^2,
+F6=1/F5, variantes {v, 1+v, 1/(1+v), v/(1-v) si |v|<1, ln|v|}, jugees
+en valeur directe (fenetre [1,060085 ; 1,061949] = SPLIT+-SIGMA,
+SPLIT/SIGMA rejoues du json V533 t0_ancres ratio 1,0610169491525423 /
+dratio 0,000932) et en ln (fenetre log [0,058340 ; 0,060118], litteraux
+json V539 t1) ; (3) EGF(z) = somme_{n=1..12} S_n z^n/n! aux horloges
+nommees z dans {1/(16pi), 3/(16pi), 1/45, 1/mu, x_MX_sur_MP} (mu = 2,980526
+litteral json V539 e2_mu ; x litteral json V469), hit si EGF(z),
+EGF(z)/3 ou EGF(z)/10 dans la fenetre log ; garde EGF(1) =
+19,083148141885122 au litteraux json V539 t1 a 1e-12 (preuve bout-en-bout
+: les scans tournent sur les objets certifies) ; (4) table hits +
+jugement au json. Duree attendue ~40 s (recensement officiel V539 :
+41,5 s).
+
+V549 `V549_compte_egal_barreau` (clause 2, un compte egal au barreau) :
+recensement flux modifie (V539 l. 112-158) conservant par niveau un
+tableau uint8 « survivant » indexe par l'indice du mot (indice en base
+3 ; l'enfant ecrit en 3*i+lam donne les chiffres a_1..a_n du mot, a_1 le
+plus significatif — la rotation agit sur les positions) ; 19 comptes
+recalculés : pour n dans {6,8,9,10,12}, a_n = orbites des survivants
+sous rotation cyclique (Burnside), b_n = orbites de taille exactement n,
+f_n = #{survivants fixes par la rotation} ; a n=10 seulement g_10 =
+#{fixes par rotation au carre}, h_10 = #{fixes par rotation puissance 5},
+r_10 = #{survivants palindromes}, s_10 = #{orbites de taille exactement
+5 sous la rotation au carre} = (S_10-g_10)/5 (l'ordre de rot^2 est 5).
+AMENDEMENT consigne a l'inscription (avant execution, precedent
+V541/V518) : le denombrement « 14 comptes » du plan est un glissement —
+la liste figee est a_6..a_12, b_6..b_12, f_6..f_12 sur {6,8,9,10,12}
+(15) plus g_10, h_10, r_10, s_10 (4) = 19 comptes ; sur-ensemble,
+aucun trou. Gardes : S_n aux litteraux V539 ; mots_n = 3^n ; identite
+de Burnside a_n = (1/n) somme_k fix(rot^k) exacte (division entiere) a
+chaque niveau. Hit : un compte egal a 10 exactement. Les comptes egaux
+a 3 sont consignés au json (composante rung-3 de la paire declaree) sans
+changer le statut.
+
+V550 `V550_puissances_mixtes` (clause 3 restante, puissances mixtes
+d'entiers sur bases nommees) : aucune nouvelle mesure d'objet — base
+figee a 9 valeurs lues des jsons en T0 (rho = 0,9780302704295726 json
+V542 e1_rho ; c = 0,92546257898452342 et sigma = 0,00803838109809 json
+V469 c_valeur_rejouee/sigma_c_V467 ; eta_root = 0,2 json V539 secteurs ;
+mu = 2,980526 json V539 e2_mu ; L = 1/(16pi) = 0,01989436788648691 ;
+q45 = 1/45 ; a10 = 55326/59049 litteraux json V539 S_n/mots_n ;
+x = 0,00147433429711 json V469 x_MX_sur_MP ; E1 = 19,083148141885122
+json V539 t1) ; pour tout couple ordonne (A,B), A != B (72 couples —
+les mono-base sont exclus, deja juges V535/V541/V542/V533, litteral
+consigne au json) et p, q dans {+-1..+-6} : valeur A^p B^q, hit dans la
+fenetre directe. AMENDEMENT consigne (avant execution) : le denombrement
+« 2592 evaluations » du plan est un sous-compte — {+-1..+-6} porte 12
+valeurs par exposant, 72 x 12 x 12 = 10368 evaluations ; sur-ensemble
+de la liste figee, aucun trou. Gardes T0 : rho a 1e-15 de 0,9780302704295726 ;
+ecart_sigma V541 rejoue ((c - 1,061017^(-4/3))/sigma) a 1e-6 de l'ancre
+0,17359263258883417 ; x et M_P_M_X_2 = 460053,207438 aux litteraux V469.
+
+V551 `V551_paire_trois_dix` (paire de barreaux (3,10) sur horloges
+nommees) : machine V206 rechargee (archive/experiments/scales_loopfactor/
+V206_clock_tension/V206_clock_tension.py, idiom V543 l. 98-104 :
+Fn_of(g,40) ; n,d,coef = reading(Fn,40) ; fallback nmax=120) ; 19
+horloges figees : pi/2, pi/4, 3pi/4, 1/5, g_obs = 0,19999798836,
+g_pred = (1/5)(1 - 1,0062878e-5), c, c+-sigma, c+-2sigma, c+-3sigma
+(c/sigma V469/V541), c_requise = 0,9240671752479537, 0,20013, 0,90,
+0,99, 1,01, 1,10 (grille V543) ; n* = premier croisement lu par
+V206.reading ; table complete consignee. Gardes : rejoue des ancres du
+json V543 (n_star_0sur2_rejoue = 10 = json V469 ; coef_float64 rejoue a
+1e-9) ; n*(g_obs) = 10 — sinon T0-GARDE-ECHEC. Hit : n* = 3 sur au
+moins une horloge de la liste ET n* = 10 a g_obs — la paire se lit sur
+un seul objet certifie.
+
+V552 `V552_kappa_desert` (fourniture du rapport desertique x = M_X/M_P
+derriere le cinquieme pese) : machine V96 recopiee (rencontres lineaires
+des trois equations, theta epingle a la racine selective V65, seuils
+dans le desert) ; garde T0 bloquante : theta_star = 1,73078 (json V96
+theta_check), breaking rejouee (40 racines de paires de poids, 8
+brisees->inchangees, dim 13 aux litteraux json), REJOUe des 10 solutions
+V96 par LP (linprog highs, n = 3..12) avec residu <= 5e-14 chacune et
+accord aux residus json a 1e-12 — AMENDEMENT consigne a l'inscription
+(avant execution, precedent V541/V518) : le litteral papier l. 296
+« residuals <= 2x10^-14 » est incoherent avec le json officiel V96 (residu
+maximal enregistre 4,974e-14 a n=10) ; la garde est bookee a <= 5e-14
+sur les valeurs rejouees, l'ecart litteral papier/json est consigne au
+json V552, physique inchangee ; x = exp(xs - Z_MAX) rejoue a 1e-9
+relatif du litteral V469 0,00147433429711 et c_derive = 1 - 16 pi x a
+0,0534 sigma de 0,92546257898452342 (ecart litteral V469 ecart_c_sigma
+0,0534058). AMENDEMENT consigne (avant execution, precedent
+V541/V518) : les champs breaking/theta_check du json V96 ne portent PAS
+d'entiers par classe de fragments (seuls 40, 8, 13, 8 — racines totales,
+racines inchangees, dimension d'algebre, racines de poids inchangees a
+theta*) ; l'ensemble candidat est BORNE aux seuls entiers certifies de
+ces deux champs : kappa_s = tout 6-uplet (kappa_1..kappa_6) sur
+l'alphabet {8, 13, 40} (729 candidats, construction mecanique — aucune
+invention), pour chaque n = 3..12 ; les 10 vecteurs kappa deja adoptes
+de V96 sont des inputs, pas des candidats — exclus, consignes (precedent
+V105 : « non obtenables depuis une algebre on-site »). Pour chaque
+candidat : les trois equations de rencontre sont lineaires en z0 (tous
+seuils sous M_X) — resolu par moindres carres exacts sur z0 unique ;
+hit si residu <= 1e-10 ET tous les seuils dans le desert (0 <= z <= xs)
+ET le rapport resultant satisfait |1 - 16 pi x - 0,92546257898452342|
+<= 0,00803838109809 (la fenetre du cinquieme, mappee sur x = M_X/M_P,
+x_res = exp(xs - Z_MAX) de la machine rejouee).
+
+V553 `V553_tribunal_derivation` (tribunal de vague) : squelette
+V546/V547 verbatim ; rejoue des 5 jsons officiels V548-V552 (statuts
+exactes bookees, gardes conformes au booke, durees consignees — jsons
+V538+ portant pass/wall_time) ; rejoue de la table des verdicts ; garde
+supplementaire : le litteral « remains the open door » compte 0 au
+papier (verifie, non modifie par cette experience) ; verdict unique :
+toutes pistes hors cible -> DERIVATION-CHERCHEE-COINCIDENCES-NOMMEES.
+
+SONDES D'ANCRAGE consignees a l'inscription (calculs de faits certifies
+avant l'execution des scripts bookes, precedent V541 qui a recompte
+c_requise avant de booker l'amendement ; les gardes restent formulees
+comme bookees, les rouges eventuels sont consignés, pas esquives) :
+(a) V206 sur les 19 horloges figees : n* = 10 aux quatre horloges du
+cinquieme {1/5, g_obs, g_pred, 0,20013} ; n* = 102 a pi/2 ; croisement
+absent sous nmax=120 a pi/4 et 3pi/4 ; n* = 3 aux DOUZE horloges de la
+fenetre resolue et de la grille {c, c+-sigma, c+-2sigma, c+-3sigma,
+c_requise, 0,90, 0,99, 1,01, 1,10}. La paire (3,10) se LIT sur deux
+familles d'horloges nommees par le seul objet certifie : V551 est
+attendu HIT `PAIRE-TROIS-DIX-LUE`, E_false (1) attendue VRAIE — rouge
+consigne (precedent V546 : verdict rendu avec garde presente).
+(b) recensement flux n<=12 rejoue en processus neuf : S_n conforme aux
+litteraux V539 (3, 9, 27, 81, 243, 729, 2187, 6560, 19472, 55326,
+169182, 419997) ; comptes de la sonde : a_6=130, b_6=116, f_6=3 ;
+a_8=833, b_8=810, f_8=2 ; a_9=2170, b_9=2161, f_9=2 ; a_10=5556,
+b_10=5512, f_10=2 ; a_12=35055, b_12=34954, f_12=2 ; g_10=6, h_10=202,
+r_10=202, s_10=11064. Aucun compte egal a 10 — V549 attendu
+`COMPTE-HORS-BARREAU`, E_false (1) et (3) attendues FAUSSES ; mais
+f_n = 2 pour n >= 8 et g_10 = 6 sont des entiers de barreau non declares
+— E_false (2) attendue VRAIE, rouge consigne (un compte est un compte ;
+rien n'est recompte pour esquiver la garde). Le compte f_6 = 3 est consigne
+(composante rung-3 de la paire declaree).
+(c) json V96 officiel : n_solutions = 10, residus enregistres
+<= 4,974e-14 (max a n=10), theta_check/breaking = {1,73078 ; 40, 8, 13, 8},
+tau_p = 1,882e+36 — d'ou les deux amendements ci-dessus.
+
+GARDES E_false (attendues FAUSSES, la garde passe si FAUX, sauf mention
+« attendue VRAIE » = rouge booke consigne) :
+
+V548 : (1) une forme factorielle tombe dans la fenetre (directe ou log) ;
+(2) l'EGF d'une horloge nommee lit la fenetre log ; (3) le factoriel
+fournit 3/4 comme exposant d'un objet certifie — litteral booke au json
+de garde : AUCUN RAPPORT n!/m! (n,m <= 12) NE VAUT 3/4 et AUCUNE FORME
+FACTORIELLE DE LA GRILLE (F1, F2 et leurs variantes — les formes portant
+n !) NE VAUT 3/4 a 1e-12.
+AMENDEMENT A L'INSCRIPTION (V548, consigne au premier smoke avant
+l'execution officielle, precedent V541/V518) : le litteral « AUCUNE
+FORME DE LA GRILLE » etait trop large — le smoke trouve F3(n=4) =
+S_4/(4 S_3) = 81/108 = 3/4 EXACT : regularite du recensement (S_n = 3^n
+pour n <= 7, deja certifie V539), sans factoriel et sans emploi comme
+exposant. La garde (3) est restreite aux formes portant n ! (F1, F2 et
+variantes) et rejointe par le rejoue de l'emploi de 3/4 comme exposant
+d'un objet certifie : c^(-3/4) = 1,0598169301594043 (ancre officielle
+V541 e2_c_-3sur4, reproduction a 1e-6) reste HORS de la fenetre directe
+— le factoriel ne fournit pas 3/4 comme exposant d'un objet certifie.
+Le F3(4) = 3/4 est consigne au json comme coincidence de recensement.
+Physique et attente (FAUX) inchangees.
+V549 : (1) un compte vaut 10 ; (2) un compte de cette famille vaut un
+entier de barreau non declare {1,2,4,5,6,7,8,9,11,12} — ATTENDUE VRAIE
+par la sonde (f_n=2, g_10=6) : rouge consigne, statut inchange ; (3) la
+paire (3,10) sort de ces comptes (exige un compte 10 — absent).
+V550 : (1) un produit mixte tombe dans la fenetre ; (2) un hit de
+registre calcule le ratio comme masse — passe meme en cas de hit : le
+registre n'est jamais une derivation, reserve au json ; (3) un exposant
+mixte egale l'exposant nomme 3/4 (4p = 3q) sur un hit.
+V551 : (1) n* vaut 3 sur une horloge nommee — ATTENDUE VRAIE par la
+sonde (douze horloges) : rouge consigne ; (2) n* bouge hors 10 dans la
+fenetre d'horloge du barreau 10 {1/5, g_obs, g_pred, 0,20013} ; (3) un
+objet certifie porte les deux barreaux sans horloge exterieure (exigerait
+une seule horloge lisant 3 ET 10).
+AMENDEMENT A L'INSCRIPTION (V551, consigne au premier smoke avant
+l'execution officielle, precedent V541/V518) : g_pred est FIGE a la
+formule du plan et du papier §10.5, (1/5)(1 - 1,0062878e-5) =
+0,1999979874244 ; la valeur machine de la derivation D3 du json V469
+(0,19999798742436683, eps complet 1,00628781659e-5) en differe d'environ
+1 ulp et la lecture de croisement est a la frontiere de feuille — la
+ligne machine est consignee a la table V551, hors liste figee, non
+jugee. Physique et garde (2) inchangees.
+V552 : (1) un kappa hors des dix adoptes ferme la rencontre dans la
+fenetre ; (2) le rapport desertique est fourni sans cadran ; (3) le
+cinquieme est derive.
+V553 : (1) une route du programme derivation subsiste ouverte apres la
+vague ; (2) une porte rouverte n'a pas ete jugee ; (3) le pli depend d'un
+hit absent.
+
+STATUTS BOOQUES (HIT en premier ; T0-GARDE-ECHEC si une garde T0/T1
+tombe) :
+V548 `FACTORIELLE-DANS-FENETRE` / `FACTORIELLE-HORS-FENETRE` (attendu).
+V549 `COMPTE-BARREAU-TROUVE` / `COMPTE-HORS-BARREAU` (attendu ; avec le
+rouge booke E_false (2), json pass = false attendu).
+V550 `PUISSANCE-MIXTE-DANS-FENETRE` / `PUISSANCE-MIXTE-HORS-FENETRE`
+(attendu).
+V551 `PAIRE-TROIS-DIX-LUE` (attendu par la sonde ; json pass = false
+attendu, rouge booke) / `PAIRE-TROIS-DIX-FERMEE`.
+V552 `KAPPA-NOMME-DANS-FENETRE` / `KAPPA-SANS-CANDIDAT` (attendu).
+V553 `DERIVATION-CHERCHEE-COINCIDENCES-NOMMEES` (toutes pistes hors
+cible ou lecture de paire — regle semantique bookee : la lecture (3,10)
+est une lecture, pas une derivation ; seule une hit de classe derivation
+V548/V549/V550/V552 ferait rendre le statut de la piste hit « sinon
+verdict de la piste hit » du plan).
+
+ANCRE A35 BOOKEE (texte exact a rendre au pli papier, avant execution) :
+dans doc/final_publication.md l. 844, remplacer la derniere phrase du
+paragraphe A34 — litteral actuel : « the mechanism that would compute
+the named exponent is closed by authorial order (PORTE-FERMEE-MECANISME-
+CLOS): the extension axiom left open at the two earlier folds is
+withdrawn, the verified clock-window correlation stands as the final
+statement of the mechanism program, and no open door remains in it. » —
+par le RENDU DE DEFAUT (toutes hors cible) :
+
+« the door was then reopened by a new authorial order, for the search
+alone: the three closure clauses of the map — factorial completions of
+the survivor word census, a count equal to the rung, mixed integer hop
+powers over the named constants — together with the supply of the desert
+ratio behind the weighed fifth and a read of the rung pair (3,10) on
+named clocks, are run to judgment against new verified families; every
+renewed route lands outside the measured window or without candidate,
+and the closure of the mechanism program stands, the extension clauses
+exhausted (CHERCHEE-COINCIDENCES-NOMMEES). »
+
+RENDU AVEC LE HIT BOOKE V551 (attendu par la sonde — la clause de
+lecture est inseree, la fermeture tient) :
+
+« the door was then reopened by a new authorial order, for the search
+alone: the three closure clauses of the map — factorial completions of
+the survivor word census, a count equal to the rung, mixed integer hop
+powers over the named constants — together with the supply of the desert
+ratio behind the weighed fifth and a read of the rung pair (3,10) on
+named clocks, are run to judgment against new verified families; every
+renewed route lands outside the measured window or without candidate,
+except the rung-pair read: the pair (3,10) is read on two named clock
+families by one verified object (PAIRE-TROIS-DIX-LUE) — the certified
+ladder reads rung 3 at the twelve clocks of the resolved window and rung
+10 at the four clocks of the fifth — a read, not a supply, the pair
+remaining a declared convention; and the closure of the mechanism
+program stands, the extension clauses exhausted (CHERCHEE-COINCIDENCES-
+NOMMEES). »
+
+Variantes hit de classe derivation, bookees mot a mot a l'avance
+(une par clause, meme structure, precedent contingences V546) : si V548/
+V549/V550 hit -> la clause rendue porte « lands at <ecart> — named
+coincidence under the pre-fixed registry, not a derivation » (precedent
+V533/V541) et V553 rend le statut de la piste hit ; si V552 hit -> « the
+desert ratio is supplied by the verified breaking sector: the weighed
+fifth is folded as a derivation » et V553 rend KAPPA-NOMME-DANS-FENETRE.
+Legende fig26 (l. 847, fin) : remplacer « the map is complete, the door
+closed by authorial order.* » par « the map is complete, the door closed
+by authorial order, the renewed search exhausted.* » — rendu identique
+dans le cas hit V551 : la lecture de la paire n'est pas une route de la
+carte des pistes.
+
+GREP PAPIER BOOKES (dans le pdf, par fragments a cause des cesures,
+precedent V537) : fragment « CHERCHEE-COINCIDENCES » >= 1 ; fragments
+« extension clauses » et « exhausted » >= 1 ; « remains the open door »
+== 0 (deja 0 au papier, verifie a l'inscription).
+
+Total corpus attendu : « 456 experiences (440 publication), 450 PASS +
+6 rouges. » -> « 462 experiences (446 publication), 454 PASS + 8
+rouges. » — deux rouges bookees par les sondes : V549 (E_false (2)
+VRAIE : f_n=2, g_10=6) et V551 (E_false (1) VRAIE : douze horloges a
+n* = 3 — HIT booke) ; ajuster si d'autres rouges : consigner, ne pas
+cacher.
+
+PRECEDENTS : V465/V537/V546 (plis d'extension), V547 (fermeture), V533
+(registry bornee = coïncidence nommee, pas derivation), V538-V545 (vague
+de pistes), V546 (verdict rendu avec garde presente), V96/V105 (couches
+de liaison, kappa adoptes = inputs), V543/V206 (machine d'horloge et
+croisee).
