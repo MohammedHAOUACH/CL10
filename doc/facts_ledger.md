@@ -7031,5 +7031,102 @@ la porte est close par ordre — aucune porte ouverte ne subsiste dans le
 programme. A34 rendue au pli. E_false 3/3 ; gardes 3/3 ; officiel
 0,0 s.
 
-Le corpus est a 456 experiences (440 publication), 450 PASS
-+ 6 rouges.
+
+**V548, cent-trentieme-troisieme compagnon (booking 2026-11-24, ordre
+auteur « cherche comment deriver les coïncidences » — programme
+derivation des coïncidences, clause 1/3 factorial word combinatorics)**
+— FACTORIELLE-HORS-FENETRE : recensement V126/V539 rejoue en flux
+(S_8=6560, S_9=19472, S_10=55326 aux litteraux ; mots_n = 3^n) ; grille
+factorielle 246 formes (n=3..11 x F1..F6 x variantes {v, 1+v, 1/(1+v),
+v/(1-v), ln|v|}), ZERO dans la fenetre directe [1,060085 ; 1,061949] ni
+dans la fenetre log [0,058340 ; 0,060118] ; EGF aux cinq horloges
+nommees {1/(16pi), 3/(16pi), 1/45, 1/mu, x} — EGF(1/16pi) = 0,06150
+manque la fenetre log, EGF(z), /3, /10 hors partout ; garde bout-en-bout
+EGF(1) = 19,083148141885122 reproduit a 1e-12. Amendement consigne a
+l'inscription (smoke) : F3(n=4) = S_4/(4 S_3) = 3/4 EXACT — regularite
+du recensement (S_n = 3^n pour n <= 7), sans factoriel ni emploi comme
+exposant, consignee ; la garde (3) est restree aux formes portant n! et
+rejointe par le rejoue c^(-3/4) = 1,059817 (ancre V541 exacte) hors
+fenetre — le factoriel ne fournit pas 3/4 comme exposant.
+E_false 3/3 ; gardes 6/6 ; officiel 52,1 s.
+
+**V549, cent-trentieme-quatrieme compagnon (meme ordre — clause 2/3 a
+count equal to the rung)** — COMPTE-HORS-BARREAU : recensement flux
+modifie (drapeaux uint8 par mot, base 3, a_1 plus significatif) ;
+19 comptes recalculés (amendement inscrit : le « 14 » du plan etait un
+glissement — a_n, b_n, f_n a n = 6, 8, 9, 10, 12 plus g_10, h_10, r_10,
+s_10) : a = 130, 833, 2170, 5556, 35055 ; b = 116, 810, 2161, 5512,
+34954 ; f = 3 (n=6) puis 2 (n >= 8 — le troisieme mot constant meurt au
+niveau 8) ; g_10 = 6, h_10 = 202, r_10 = 202, s_10 = 11064. AUCUN
+compte ne vaut 10 — la clause « a count equal to the rung » est epuisee
+hors cible ; le compte 3 (f_6) est consigne (composante rung-3 de la
+paire declaree). Garde Burnside a_n = (1/n) somme fix(rot^k) exacte a
+chaque niveau. ROUGE consigne (booke a l'inscription par la sonde) :
+E_false (2) VRAIE — f_n = 2 et g_10 = 6 sont des entiers de barreau non
+declares ; un compte est un compte, rien n'est recompte pour esquiver la
+garde (statut inchange, precedent V546). E_false 2/3 ; gardes 4/5 ;
+officiel 52,3 s.
+
+**V550, cent-trentieme-cinquieme compagnon (meme ordre — clause 3/3 an
+integer hop power, produits mixtes)** — PUISSANCE-MIXTE-HORS-FENETRE :
+base figee de 9 valeurs LUES des jsons certifies (rho, c, eta_root, mu,
+1/(16pi), 1/45, a10 = 55326/59049, x = M_X/M_P, E1) avec gardes
+d'ancrage (rho a 1e-15 ; ecart_sigma V541 rejoue a l'ancre 0,1736) ;
+72 couples ordonnes x p, q dans {+-1..+-6} = 10368 evaluations
+(amendement inscrit : le « 2592 » du plan etait un sous-compte), ZERO
+hit dans la fenetre directe ; mono-base exclus (deja juges V535/V541/
+V542/V533) ; aucun hit a exposant 3/4. E_false 3/3 ; gardes 4/4 ;
+officiel 0,0 s.
+
+**V551, cent-trentieme-sixieme compagnon (meme ordre — lecture de la
+paire de barreaux (3,10) sur horloges nommees)** — PAIRE-TROIS-DIX-LUE :
+machine V206 (Fn_of/reading, fallback nmax=120) sur 19 horloges figees ;
+n* = 3 sur les DOUZE horloges de la fenetre resolue et de sa grille
+{c, c+-sigma, c+-2sigma, c+-3sigma, c_requise, 0,90, 0,99, 1,01, 1,10}
+(zone morte consignee V206), n* = 10 sur les QUATRE horloges du
+cinquieme {1/5, g_obs, g_pred, 0,20013}, n* = 102 a pi/2, croisement
+absent sous 120 a pi/4 et 3pi/4 ; ancres V543/V469 rejouees (coef a
+1e-9) ; n*(g_obs) = 10. Amendement inscrit (smoke) : g_pred figee a la
+formule du plan (1/5)(1 - 1,0062878e-5) ; la valeur machine D3 du json
+V469 (1 ulp d'ecart, frontiere de feuille) consignee hors liste, n* = 10
+aussi. LA PAIRE SE LIT sur deux familles d'horloges nommees par un seul
+objet certifie — LECTURE, PAS FOURNITURE : la paire (3,10) reste
+convention declaree (V536, papier l. 1316). ROUGE consigne (booke) :
+E_false (1) VRAIE (n* = 3 sur douze horloges nommees). E_false 2/3 ;
+gardes 4/5 ; officiel 29,8 s.
+
+**V552, cent-trentieme-septieme compagnon (meme ordre — fourniture du
+rapport desertique x = M_X/M_P derriere le cinquieme pese)** —
+KAPPA-SANS-CANDIDAT : machinerie V96 recopiee ; gardes T0 — theta* =
+1,730784 rejoue, breaking rejouee (40 racines / 8 inchangees / dim 13 =
+json), 10 solutions rejouees par LP avec residus <= 4,441e-14 (amende-
+ment inscrit : le litteral papier l. 296 « <= 2x10^-14 » est incoherent
+avec le json officiel V96, max enregistre 4,974e-14 — garde bookee <=
+5e-14, ecart consigne) ; x = exp(xs - Z_MAX) rejoue au litteral V469 a
+1e-9 relatif, c_derive = 0,925891875 a 0,0534 sigma. Candidats (amen-
+dement inscrit : pas d'entiers par classe dans breaking/theta_check) :
+tout 6-uplet sur l'alphabet certifie {8, 13, 40} — 729 candidats x 10 n
+= 7290 resolutions lineaires exactes en z0, dix vecteurs adoptes exclus
+comme inputs (precedent V105) — meilleur residu 0,1153, ZERO rencontre
+fermee a 1e-10 : le rapport desertique n'est pas fourni sans cadran, le
+cinquieme pese n'est pas derive. E_false 3/3 ; gardes 5/5 ; officiel
+7,8 s.
+
+**V553, cent-trentieme-huitieme compagnon (meme ordre — tribunal de
+vague derivation)** — DERIVATION-CHERCHEE-COINCIDENCES-NOMMEES : les 5
+json officiels V548-V552 rejoues (statuts dans les issues bookees, pass
+et gardes conformes au booke — rouges bookees V549 et V551 consignees,
+wall_times consignees) ; litteral « remains the open door » = 0 au
+papier (verifie) ; regle semantique bookee a l'inscription : la lecture
+(3,10) est une lecture, pas une derivation — seule une hit de classe
+derivation eut rendu le statut de la piste (precedent V546). VERDICT DE
+VAGUE : les trois clauses d'extension pre-fixees (factoriel des mots,
+compte egal au barreau, puissances hop mixtes) epuisees hors cible par
+mesure ; la fourniture desertique sans candidat hors des dix cadran
+adoptes ; la paire (3,10) lue sur deux familles d'horloges nommees,
+convention declaree lue non fournie ; la fermeture V547 tient, clauses
+d'extension epuisees. Ancre A35 bookee avant le pli. E_false 3/3 ;
+gardes 6/6 ; officiel 0,0 s.
+
+Le corpus est a 462 experiences (446 publication), 454 PASS
++ 8 rouges.
