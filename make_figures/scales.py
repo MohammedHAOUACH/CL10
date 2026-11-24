@@ -3,8 +3,8 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .style import save
-from .style import C_FIT, C_GUT, C_ROOT, C_SU2, C_SU3, C_ZERO
+from .style import exp, save
+from .style import C_ALG, C_FIT, C_GUT, C_ROOT, C_SU2, C_SU3, C_ZERO
 
 
 def fig17_ladder():
@@ -45,6 +45,73 @@ def fig17_ladder():
                  "organise four scales over 30 decades — the algebra fixes neither the rung nor the scale\n"
                  r"(QCD is shown for reference only: it is not produced by the ladder)", fontsize=12.5)
     save(fig, "fig17_ladder_of_scales.png")
+
+def fig28_rung_ruler():
+    """Twelve measured masses on the loop-factor rung ruler (V532):
+    exactly one - the Higgs - lands in the verified rung-10 slot."""
+    import json
+    with open(exp("V532_barreau_dix_masses_reel",
+                           "results", "v532_barreau_dix_masses_reel.json")) as f:
+        d = json.load(f)["data"]
+    census = d["t1_census"]
+    fente = d["t2_fente"]
+    rung_mB = d["t0_ancres"]["rung_mB"]
+    lo, hi = fente["fente_GeV"]          # the verified slot, factor 1.60
+    from cl10 import u10pred as tp
+    import math
+    B16 = math.log10(1.0 / float(tp.LOOP))        # decades per rung: log10(16pi)
+    r_lo = math.log10(tp.M_PLANCK / hi) / B16     # heavier end of the slot
+    r_hi = math.log10(tp.M_PLANCK / lo) / B16
+
+    fig, ax = plt.subplots(figsize=(11.0, 4.4))
+    # the rung-10 slot of the carrier B, and the +-0.06 bands of the
+    # neighbouring integer rungs (verified tolerance width)
+    ax.axvspan(r_lo, r_hi, color=C_ZERO, alpha=0.16)
+    half = 0.5 * math.log10(hi / lo) / B16
+    for n in (11, 12, 13):
+        ax.axvspan(n - half, n + half, color="0.6", alpha=0.12)
+    ax.axvline(10, color=C_ZERO, lw=1.3, ls="--")
+    for n in (10, 11, 12, 13):
+        ax.text(n, 4.22, f"$n = {n}$", ha="center", fontsize=11,
+                color=C_ZERO if n == 10 else "0.4")
+    OFF = {"v": (0, 10), "m_t": (0, 10), "m_H": (0, 16),
+           "m_Z": (-10, -16), "m_W": (10, -4), "m_b": (0, 10),
+           "m_tau": (-12, 8), "m_c": (12, -16), "m_mu": (-12, 10),
+           "m_s": (12, -16), "m_e": (0, 10), "m_u": (0, 10)}
+    SYM = {"m_tau": r"$m_\tau$", "m_mu": r"$m_\mu$"}
+    for row in census:
+        r, m = row["barreau"], row["m_GeV"]
+        inm = r_lo <= r <= r_hi
+        ax.plot([r], [math.log10(m)], "*" if inm else "o",
+                ms=17 if inm else 9, color=C_ZERO if inm else C_ALG,
+                markeredgecolor="k", lw=0.5, zorder=5)
+        dx, dy = OFF[row["masse"]]
+        lab = SYM.get(row["masse"],
+                      f"${row['masse']}$" if row['masse'].startswith('m')
+                      else row['masse'])
+        ax.annotate(lab, xy=(r, math.log10(m)), xytext=(dx, dy),
+                    textcoords="offset points", ha="center", fontsize=10.5,
+                    color=C_ZERO if inm else "0.35")
+    ax.annotate(f"the rung-$10$ slot of $B$: $[{lo:.0f},\\,{hi:.0f}]$ GeV,\n"
+                f"factor {fente['facteur_couverture']:.2f} - exactly ONE of "
+                "twelve\nmasses lands in it: the Higgs, rung 9.986",
+                xy=(rung_mB, 1.83), xytext=(10.42, 1.52), fontsize=11,
+                color=C_ZERO,
+                arrowprops=dict(arrowstyle="->", color=C_ZERO, lw=1.2))
+    ax.set_xlim(9.55, 13.65)
+    ax.set_ylim(-3.9, 4.45)
+    ax.set_yticks([-3, -2, -1, 0, 1, 2, 3])
+    ax.set_yticklabels([r"$10^{-3}$", r"$10^{-2}$", r"$10^{-1}$", r"$1$",
+                        r"$10$", r"$10^2$", r"$10^3$"])
+    ax.set_xlabel("rung $n$ on the ruler $M_P/(16\\pi)^n$  "
+                  "(measured masses, PDG)")
+    ax.set_ylabel("mass [GeV]  (log)")
+    ax.set_title("The rung-10 ruler saturated: one measured mass on the "
+                 "carrier's rung\n"
+                 r"($m_Z$ misses by $0.006$, $m_W$ by $0.039$ - "
+                 r"the Higgs sits at $m_H/m_B = 1.061$)", fontsize=12.5)
+    fig.tight_layout()
+    save(fig, "fig28_rung_ruler.png")
 
 def fig18_residual_reduction():
     from cl10 import four_limits as fl

@@ -32,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _figures():
     """The (number, callable) pairs in paper order; the modules import after
     the card pin (and the engine picks its backend then)."""
-    from . import algebra, couplings, dynamics, residuals, scales
+    from . import algebra, clocks, couplings, dynamics, residuals, scales
     return [
         (1, dynamics.fig1_young),
         (3, algebra.fig3_one_object),
@@ -58,6 +58,9 @@ def _figures():
         (23, residuals.fig23_unification_cone),
         (24, residuals.fig24_family_forcing),
         (25, residuals.fig25_residual_attacks),
+        (26, clocks.fig26_clock_window),
+        (27, clocks.fig27_weighed_fifth),
+        (28, scales.fig28_rung_ruler),
     ]
 
 YOUNG = 1
