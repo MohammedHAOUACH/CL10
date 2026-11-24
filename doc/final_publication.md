@@ -50,7 +50,7 @@ The organising discipline of the paper is therefore a **provenance discipline**:
 **Table 1.** The seven criteria and the verdict of this paper.
 
 | criterion | requirement | verdict |
-|--------------------|------------------------|--------------------------------------------------------|
+|--------------------|-------------------------|--------------------------------------------------------|
 | **one object** | a single algebraic object, no added fields or structure | met for the internal space; the gravitational sector adds a symmetric tensor field $g_{\mu\nu}(x)$ and the value $G = 1$ (Sections 8–9) |
 | **kinematics** | spacetime, matter content, gauge group and statistics follow by representation theory | met (Sections 2–4) |
 | **dynamics** | the object yields a unitary, causal evolution | met (Section 5: exactly unitary, $\det U = 1$, front speed $= 1$) |
