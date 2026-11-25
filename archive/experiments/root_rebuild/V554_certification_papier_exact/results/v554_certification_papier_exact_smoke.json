@@ -1,0 +1,133 @@
+{
+ "t0_tableau": [
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.max_abs_anomaly",
+   "attendu": 2.220446049250313e-16,
+   "obtenu": 2.220446049250313e-16,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.u1_cubed",
+   "attendu": 2.220446049250313e-16,
+   "obtenu": 2.220446049250313e-16,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.su3_cubed",
+   "attendu": 0.0,
+   "obtenu": 0.0,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.su2_cubed",
+   "attendu": 0.0,
+   "obtenu": 0.0,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.grav2_su3",
+   "attendu": 0.0,
+   "obtenu": 0.0,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.grav2_su2",
+   "attendu": 0.0,
+   "obtenu": 0.0,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.grav2_u1",
+   "attendu": 0.0,
+   "obtenu": 0.0,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.u1_su3_sq",
+   "attendu": 0.0,
+   "obtenu": 0.0,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V11_anomaly",
+   "champ": "data.u1_su2_sq",
+   "attendu": 0.0,
+   "obtenu": 0.0,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V43_qca_spectrum",
+   "champ": "data.one_object.n_levels",
+   "attendu": 32,
+   "obtenu": 32,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V43_qca_spectrum",
+   "champ": "data.one_object.det_U_minus_1",
+   "attendu": 1.8984944158298135e-14,
+   "obtenu": 1.8984944158298135e-14,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V43_qca_spectrum",
+   "champ": "data.one_object.zero_point",
+   "attendu": 8.881784197001252e-16,
+   "obtenu": 8.881784197001252e-16,
+   "ok": true,
+   "officiel": true
+  }
+ ],
+ "n_litteraux": 12,
+ "t2_manuscrit": "NON-JUGE (smoke ; l'officiel tourne apres redaction du manuscrit, ordre consigne)",
+ "checks": [
+  {
+   "name": "T0/E1 : 12 litteraux bookes resolus dans les jsons officiels ? oui",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0/E2 : chaque certificat est officiel (pass=true ; exception consignee V549 rouge booke) ? oui",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T1 : valeurs rejouees aux litteraux (float 1e-9 relatif, 0.0 a 1e-15 absolu, int/bool/str exacts) ? oui",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false (1) : un litteral de la liste ne se resout dans aucun json officiel ? FAUX (attendu FAUX)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E_false (2) : un certificat a bouge (absent, non officiel ou divergent) ? FAUX (attendu FAUX)",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "status": "SMOKE-SANS-VERDICT",
+ "verdict": "SMOKE-SANS-VERDICT",
+ "smoke": true,
+ "duree_s": 0.0
+}

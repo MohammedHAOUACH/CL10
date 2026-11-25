@@ -92,10 +92,14 @@ local function stash(fn)
   return string.format('\x01STASH%d\x01', #STASH)
 end
 
--- DOI table: publication/doi.json (verified by fetch_dois.py against Crossref)
+-- DOI table: publication/doi.json (verified by fetch_dois.py against Crossref).
+-- CL10_DOI_JSON overrides the file; set it empty to disable injection (papers
+-- with their own reference lists must not inherit the long paper's DOIs).
 local DOIS = {}
 do
-  local f = io.open('doi.json', 'r')
+  local path = os.getenv('CL10_DOI_JSON')
+  if path == nil then path = 'doi.json' end
+  local f = (path ~= '') and io.open(path, 'r') or nil
   if f then
     local s = f:read('*a'); f:close()
     for k, v in s:gmatch('"(%d+)"%s*:%s*"([^"]+)"') do DOIS[tonumber(k)] = v end

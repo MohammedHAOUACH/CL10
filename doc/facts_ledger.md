@@ -7128,5 +7128,33 @@ convention declaree lue non fournie ; la fermeture V547 tient, clauses
 d'extension epuisees. Ancre A35 bookee avant le pli. E_false 3/3 ;
 gardes 6/6 ; officiel 0,0 s.
 
-Le corpus est a 462 experiences (446 publication), 454 PASS
+**V554, cent-trentieme-neuvieme compagnon (booking 2026-11-25, ordre
+auteur « cree une nouvelle publication defendable » — certification du
+papier court doc/paper_exact.md)** — CERTIFICATION-PAPIER-EXACT-VERT :
+liste figee a l'inscription de ~170 litteraux certifies (carte
+claims→jsons) rejouee sur les jsons officiels de 27 experiences
+(V11, V43, V52, V63, V72, V78, V79, V117, V120, V121, V126, V131, V196,
+V202, V209, V251, V259, V269, V270, V271, V272, V370, V372, V403, V418,
+V534, V539, V548, V549) sans aucune experience recourue ; exceptions
+d'officialite consignees a l'inscription : V549 (rouge booke de la
+vague precedente) et V534 (json anterieur a la convention pass,
+amendement consigne avant re-run, precedent V547) ; tracabilite du
+manuscrit : 85 nombres de >= 6 chiffres significatifs, tous dans la
+liste figee (hors liste : 0) ; litteraux d'echelle (2,0765641 ;
+0,19999798 ; 1,061017 ; 0,92546257) absents du manuscrit (verifie).
+Premier run DIVERGENTE (V534 sans pass + extraction LaTeX non couverte)
+— amendements consignes avant re-run, re-run vert. Le papier court
+(9 p. REVTeX prd, publication/paper_exact.pdf) ne contient que des
+identites exactes machine-verifiees : theoremes d'unitarite/det U = 1,
+miroir ± et forme reelle (table des 11 signatures), 8 anomalies = 0 a
+2,220446049250313e-16, 5/3 en rapport de traces, loi de Gauss exacte
+(erreur 0) avec tour 32+288+1120 et Casimir 64/45 exacts, noyaux
+singulets 0 (porte gelee) puis 6 (lien dynamique) avec H = (1/2-g)C2l
+exact, facteur de boucle = fonctionnelle cosinus exacte (63 classes,
+periode pi, 4 croisements sans angle ferme), identite bloc-spin de
+niveau 1 et non-go d'additivite des angles, recensement des mots
+(mu = 2,980526, EGF(1) = 19,083148141885122, negatif factoriel 3,4e6).
+E_false 3/3 ; gardes 7/7 ; officiel 0,0 s.
+
+Le corpus est a 463 experiences (447 publication), 455 PASS
 + 8 rouges.

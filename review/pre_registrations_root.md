@@ -14867,3 +14867,184 @@ PRECEDENTS : V465/V537/V546 (plis d'extension), V547 (fermeture), V533
 de pistes), V546 (verdict rendu avec garde presente), V96/V105 (couches
 de liaison, kappa adoptes = inputs), V543/V206 (machine d'horloge et
 croisee).
+
+## V554 - certification-papier-exact (booking 2026-11-25, ordre auteur
+« cree une nouvelle publication defendable » ; 139e experience ;
+reservations review/pre_registrations_root.md, V554 ; idiom copie de
+V553_tribunal_derivation).
+
+Le manuscrit doc/paper_exact.md (papier court « structure exacte »,
+cible Phys. Rev. D, pipeline publication/) ne doit contenir que des
+nombres certifies par les jsons officiels existants. V554 rejoue la
+liste figee des littéraux ci-dessous (carte complete :
+local://exact_claims_map.md) et, le manuscrit existant, verifie que
+tout nombre de 6 chiffres significatifs ou plus du manuscrit matche un
+littéral booke. Aucune experience ancienne n'est recourue : V554 lit
+les jsons officiels (pass=true requis pour chaque certificat).
+
+QUESTIONS BOOKEES : (1) chaque littéral booke est-il present, intact et
+officiel dans son json ? (2) le manuscrit contient-il un nombre de
+>= 6 chiffres significatifs hors liste ? (3) un certificat officiel a-t-il
+bouge (pass=false ou valeur divergente) ?
+
+MESURE (liste figee a l'inscription ; float a 1e-9 relatif, 1e-15
+absolu si le littéral vaut 0.0 ; int/bool/string exacts ; chemins
+relatifs a archive/experiments/) :
+- V11_anomaly : data.max_abs_anomaly = 2.220446049250313e-16 ;
+  data.u1_cubed = 2.220446049250313e-16 ; data.su3_cubed, su2_cubed,
+  grav2_su3, grav2_su2, grav2_u1, u1_su3_sq, u1_su2_sq = 0.0 (x7).
+- V43_qca_spectrum : data.one_object.n_levels = 32 ; det_U_minus_1 =
+  1.8984944158298135e-14 ; zero_point = 8.881784197001252e-16 ;
+  pairing_resid = 8.881784197001252e-16 ; commutes_with_pseudoscalar =
+  3.3465051065045716e-16 ; max_trace_T45 = 0.0.
+- V52_parameter_audit : data.spectral_mirror.mirror_resid =
+  5.551115123125783e-16 ; mirror_resid_all_g10 = 1.7763568394002505e-15 ;
+  commute_Uw = 3.3465051065045716e-16 ; data.cp_odd_theorem.max_cpodd_2rot
+  = 2.0293072715139053e-17 ; max_cpodd_3rot = 8.881784197001252e-16.
+- V63_bz_chirality : data.n_doubler_nodes = 12 ; max_M_node_gap =
+  7.407269242420975e-16 ; chirality_sum = -6.0 ; gap_q0_16 =
+  1.1102230246251514e-16.
+- V72_block_rg : data."factorized (R = I)".commutator_G_R = 0.0 ;
+  rows[0].level1_identity_dev = 2.220446049250313e-16 ;
+  rows[1].ratio_to_level1 = 4.592573973244149 ; data."non-factorized
+  ([G,R] != 0)".commutator_G_R = 0.27059805007309856.
+- V78_lambda_protection : data.trace_slope = 32.000000000000114 ;
+  traceless_max_S = 3.6415315207705135e-14 ; n_A = 50.
+- V79_gauged_bond_layer : data.link_algebra.k_TrTT = 32.0 ;
+  f_antisym_err, jacobi_err, L_commutator_err, adjoint_casimir_err =
+  0.0 (x4) ; adjoint_casimir = 64.0 ; data.spinor_casimir.value = 45.0 ;
+  .err = 0.0 ; data.gauss_algebra.err = 0.0 ; data.K.unitarity_probe_err
+  = 9.296485497502517e-16 ; data.K_gauss.single_site_Gauss_leak =
+  7.523474505615699 ; data.causality.radius_1 = true.
+- V117_real_form : data.T1.module_type = "real" ; J2 = 1.0 ;
+  intertwiner_nullity = 1 ; intertwiner_rank = 32 ;
+  J_commutates_with_h = 9.9909177351302e-16 ; _45 = 1.4708464947457413e-15 ;
+  _step = 7.386582113839282e-16 ; data.T2.roots_p_plus_q_10 : Cl(10,0)
+  type "real", Cl(8,2) type "quaternionic", compte real = 6,
+  quaternionic = 5.
+- V120_entangling_bond : data.regression.phi0_vs_implemented =
+  3.072762853257378e-16.
+- V121_three_axis_bond : data.structure.su2_err = 1.4601273973465145e-15 ;
+  radius1_fourier = 0.2716226746883185.
+- V126_loop_enumeration : data.sectors.count = 3 ; eigenvalues =
+  [-32.0, -12.0, 4.0] ; data.regression.word_decomposition_error =
+  7.351626287044711e-17 ; F10_v126 = 0.019186391026184534 ;
+  data.ladder.entropy_rate_mu = 2.980526 ; per_word_decay_r = 0.223168 ;
+  loop_factor = 0.019894367886486918.
+- V131_algebraic_closure : data.theorem_U_pi_2_equals_w.coefficient_on_h0_h9
+  = 1.0 ; max_other_coefficient = 6.123233995736769e-17 ;
+  ordering_shuffle_max_err = 9.797174393178828e-16 ;
+  data.quantized_step_pi_4.U4_minus_minusI = 2.48114158201048e-15 ;
+  U8_minus_I = 4.96228316402096e-15 ; max_phase_resid_k_pi4 =
+  1.7763568394002505e-15 ; shuffle_breaks_order8_max_err =
+  1.0000000000000009 ; data.doublers_repaired.exactly_gapless_nodes =
+  12 ; M_node_min_gap_pi_4 = 2.0816681711721765e-17 ; Gamma_gap_pi_4 =
+  1.1102230246251514e-16 ; data.loop_machinery_pi_4.odd_loop_max_Fn =
+  6.500849247751002e-15 ; even_decay_per_step = 0.9780302704295719 ;
+  even_crossing_first_n_below_1_over_16pi = 208.
+- V196_cell_definition : data.content.levels = 36 ; trY = 0.0 ; trY3 =
+  0.0 ; five_thirds = 1.6666666666666665 ; data.commutators.unitarity =
+  1.3322676295501878e-15 ; G_squared, G_U, G_45_max, spinor_block_diff =
+  0.0 (x4) ; data.full_cell_theorems.pairing = 8.881784197001252e-16 ;
+  det_phase = 7.037488538967629e-17 ; vacuum_sum = 1.3322676295501878e-15 ;
+  data.bloch_factorisation_err.M = 3.412665739753481e-16 ; .GAMMA =
+  6.661338156367404e-16 ; .R = 2.7755575615628914e-16.
+- V202_loop_angle_selection : data.phase_classes.classes = 63 ;
+  grouped_vs_census_error = 8.569533971325427e-16 ;
+  data.structure.pairing_pi_minus_eta_error = 1.0516761073109393e-17 ;
+  period_error = 3.0032400177848473e-16 ; data.crossings.n_roots_0_pi2 =
+  4 ; "pi_pairs_in_(0,pi/2]" = 0 ; data.selection.nearest_crossing =
+  0.1981004295290223 ; angle_gap_g10_to_crossing = 0.0018995704709777184 ;
+  data.named.F10_at_g10 = 0.019186391026184756 ; F10_at_eta0 =
+  0.2433744036366277 ; deficit_vs_loop = -0.03558679845178947 ;
+  interference_deficit_ratio = 0.9644132015482105.
+- V209_root_clock_degeneracy : data.open_branch.F_10_30dp =
+  0.019186391026184593 ; deficit = 0.9644132015482024 ;
+  data.float64_crossings."pi/2" = 102 ; "pi/4" = 208.
+- V251_gauged_two_particle_sector : data.tower.eigenvalues = [-32,-12,4] ;
+  multiplicities {"-32":32,"-12":288,"4":1120} ; integrality_defect =
+  9.237055564881302e-14 ; tl_gauss_comm = 0.0 ; c2_32 = 45.0 ; c2_45 =
+  64.0 ; c2_tot_per_sector 45.0/85.0/117.0 ; data.spectrum.dim = 1568.
+- V259_singlet_kernel_census : data.c2_spectrum.kernel_dim = 0 ;
+  first_nonzero = 44.99999999999993.
+- V269_dynamical_link_module : data.lambda_210 = 96.0 ; c2_adjoint =
+  64.0 ; sector_gram_defect = 1.7763568394002505e-15.
+- V270_neutral_composite_sector : data.kernel_dim = 6 ;
+  next_eigenvalue_above_kernel = 35.99999999999992 ; kernel_residual_max
+  = 2.103934600771746e-15 ; data.entropies_by_sector contient
+  3.80666248977032 et 5.3471075307174685.
+- V271_composite_dynamics : data.casimir_alpha_measured =
+  0.3000000000000001 ; casimir_identity_defect = 1.7763568394002505e-14 ;
+  gauss_defect = 7.698474841966662e-14 ; data.kernel_H_channel_spectrum
+  contient 19.199999999999996 et 28.80000000000003.
+- V272_dynamical_chain : data.chain_kernel_dim = 12 ; chain_gauss_defect
+  = 1.7599243851486652e-15.
+- V370_singlet_leakage : data.B_eigs = [-64.00000000000007,
+  -63.99999999999999] ; l_total = 8.780863294571945e-14 ; residue = 0.0.
+- V372_torus_singlet_tower_census : data.cluster_census.ker_ell1 = 2 ;
+  ker_ell2 = 6 ; data.torus.bonds = 12 ; adjacent_pairs = 24.
+- V403_fifth_division_scaffold : data.adjoint_table.basis_rank = 55 ;
+  antisym_defect_max = 3.861916815434377e-16.
+- V418_icosahedral_tensor_extension_tribunal : data.t0_iii_factor_devs
+  "C2rot_x_cartan0_bare" = 0.0 ; "C5rot_x_step@0.2_dressed" =
+  9.295854349305554e-16 ; "C3perm_x_step@fifth_twin_dressed" =
+  2.708290941765933e-16 ; data.t0_v.burnside_rank = 25 ;
+  data.absence_census.step_tensor_reconstruction_dev = 0.0.
+- V534_mot_exponentiation : data.t1.mult10_factoriel_pred =
+  0.016272321428571428 ; mult10_certifie = 55326 ; facteur_ecart =
+  3400006.6 ; croissance_10racine = 2.9805 ; seuil_factoriel_10racine =
+  0.6624.
+- V539_mots_ensembles : data.S_n.8 = 6560 ; .9 = 19472 ; .10 = 55326 ;
+  .12 = 419997 ; data.mots_n.10 = 59049 ; .12 = 531441 ; data.e2_mu =
+  2.980526 ; data.e3.E1 = 19.083148141885122 ; data.t1.a_E =
+  2.948805649363787.
+- V548_factorielle_des_mots : data.t1_grille_n_evalues = 246 ; data.hits
+  = [] ; data.e2_egf1.delta = 0.0.
+- V549_compte_egal_barreau : data.t1_comptes.a_10 = 5556 ; b_10 = 5512 ;
+  s_10 = 11064 ; g_10 = 6.
+
+GARDES E_false (3, attendu FAUX, passe si FAUX) : (1) un littéral de la
+liste ne se resout dans aucun json officiel (attendu FAUX — la liste a
+ete etablie par lecture directe des jsons le 2026-11-25) ; (2) un
+certificat a bouge : json officiel absent, pass=false, ou valeur
+divergente au-delà de la tolérence (attendu FAUX ; exception consignée :
+V549 officiel a pass=false pour la seule raison du rouge booke V549 —
+le certificat est officiel et ses champs sont jugés, la garde porte sur
+la presence et la valeur des littéraux, consigné a l'inscription ;
+AMENDEMENT consigne avant re-run : V534 officiel ne porte pas de champ
+pass — json anterieur a la convention racine, precedent V547 sur les
+jsons V533-V537 — ajoute aux exceptions d'officialite, champs juges
+comme V549) ;
+(3) le manuscrit doc/paper_exact.md contient un nombre de >= 6 chiffres
+significatifs (notation decimale ou exponentielle) absent de la liste
+figee a 1e-9 relatif près (attendu FAUX ; si le manuscrit n'existe pas
+encore au moment du run, la garde est consignee NON-JUGEE au smoke et
+JUGEE a l'officiel, qui tourne apres redaction — ordre consigne).
+
+STATUTS BOOQUES : CERTIFICATION-PAPIER-EXACT-VERT (tous littéraux
+rejoues, manuscrit traceable) / CERTIFICATION-DIVERGENTE (au moins un
+littéral absent, divergent, ou un nombre du manuscrit hors liste —
+alors le manuscrit ne part pas en soumission sans amendement consigne).
+
+ANCRE BOOKEE : le manuscrit ne contient AUCUN nombre d'échelle ni de
+contact phenomenologique (les litteraux V407 COEF_runtime, V206
+g_obs/coef_at_fifth, V428 targets sont explicitement HORS liste et
+HORS manuscrit) ; verifie par la garde (3) + grep booke : « 2.0765641 »,
+« 0.19999798 », « 1.061017 », « 0.92546257 » comptent 0 au manuscrit.
+
+GREPS BOOKES (manuscrit + pdf rendu) : « Nielsen–Ninomiya » >= 1 ;
+« anomaly » >= 1 ; « Gauss » >= 1 ; « not a derivation » == 0 (le
+papier court ne replie pas le récit du papier long — texte autonome) ;
+jetons de statut du corpus (regex [A-Z]{3,}(-[A-Z0-9*]{2,})+) == 0
+hors references ; V-tokens == 0 dans le corps (les noms de scripts
+n'apparaissent que dans le tableau de reproductibilite, precedent
+S10 : politique « pas de jetons de corpus dans le texte publie »).
+
+Total corpus attendu : « 462 experiences (446 publication), 454 PASS
++ 8 rouges. » -> « 463 experiences (447 publication), 455 PASS + 8
+rouges. » (V554 = 1 experience ; ajuster si rouge : consigner, ne pas
+cacher).
+
+PRECEDENTS : V553/V547 (tribunaux de rejoue), V548-V553 (vague
+precedente et ses rouges bookees), S10 (politique jetons effaces du
+texte publie).
