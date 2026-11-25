@@ -168,7 +168,8 @@ while i < len(lines):
         title = ln[2:].strip() if ln.startswith("# ") else ln.strip()
     elif ln == "## Abstract":
         i += 1
-        while i < len(lines) and not lines[i].startswith("**Keywords.**"):
+        while i < len(lines) and not lines[i].startswith("**Keywords.**") \
+                and not lines[i].startswith("## ") and lines[i].strip() != "---":
             if lines[i].strip():
                 abstract_lines.append(lines[i].strip())
             i += 1
@@ -176,7 +177,7 @@ while i < len(lines):
     elif ln.startswith("**Keywords.**"):
         keyword_line = ln[len("**Keywords.**"):].strip()
     i += 1
-assert title and abstract_lines and keyword_line, "metadata extraction failed"
+assert title and abstract_lines, "metadata extraction failed"
 
 # ---------------------------------------------------------------- body
 body = []
@@ -190,7 +191,7 @@ for ln in lines:
         in_abstract = True
         continue
     if in_abstract:
-        if ln.startswith("**Keywords.**"):
+        if ln.startswith("**Keywords.**") or ln.startswith("## ") or ln.strip() == "---":
             in_abstract = False
         continue
     if ln.startswith("**Mohammed Haouach**") or ln.startswith("*Independent researcher"):
@@ -504,8 +505,10 @@ title_plain = re.sub(r"\\(?:mathrm|mathbf|text|operatorname)\{([^{}]*)\}", r"\1"
 title_plain = re.sub(r"\\[a-zA-Z]+|[$&^_{}\\]", "", title_plain)
 yaml = ["---", "title: |", "  " + title_block,
         'titleplain: "%s"' % title_plain.replace('"', "'"),
-        "abstract: |", "  " + "\n\n  ".join(abstract_lines),
-        "keywords: |", "  " + keyword_line, "---", ""]
+        "abstract: |", "  " + "\n\n  ".join(abstract_lines)]
+if keyword_line:
+    yaml += ["keywords: |", "  " + keyword_line]
+yaml += ["---", ""]
 
 open(OUT, "w", encoding="utf-8").write("\n".join(yaml) + "\n" + body_text + "\n")
 
