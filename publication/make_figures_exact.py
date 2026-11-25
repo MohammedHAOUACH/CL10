@@ -79,11 +79,12 @@ def fig1():
     axa.set_yticklabels([r"$-3\pi/4$", r"$-\pi/4$", "0",
                          r"$\pi/4$", r"$3\pi/4$"])
     axa.set_xlim(0, 33)
-    axa.text(0.30, 0.94,
+    axa.text(0.5, -0.32,
              r"$\sum_k\omega_k = %.1e$, "
              r"$|\det U-1| = %.1e$, pairing resid. $%.1e$"
              % (oo["zero_point"], oo["det_U_minus_1"], oo["pairing_resid"]),
-             transform=axa.transAxes, fontsize=7.5, color="0.25")
+             transform=axa.transAxes, fontsize=7.5, color="0.25",
+             ha="center")
     axa.legend(handles=[plt.Line2D([], [], color=ANTI, lw=1.6,
                                    label=r"$\overline{\mathbf{16}}$ (16)"),
                         plt.Line2D([], [], color=MATTER, lw=1.6,
@@ -136,7 +137,8 @@ def fig2():
     axa.set_zlabel(r"$q_z/\pi$")
     for axc in (axa.xaxis, axa.yaxis, axa.zaxis):
         axc.set_ticklabels([])
-    axa.legend(loc="upper left", frameon=False, fontsize=7.5)
+    axa.legend(loc="upper center", frameon=False, fontsize=7.5, ncol=3,
+               bbox_to_anchor=(0.68, 1.10))
     axa.view_init(elev=18, azim=-58)
     panel_label(axa, "(a)")
 
@@ -148,10 +150,11 @@ def fig2():
     axb.set_ylabel("chiral charge")
     axb.set_ylim(-1.6, 1.6)
     axb.set_yticks([-1, 0, 1])
-    axb.text(0.03, 0.04,
+    axb.text(0.97, 0.93,
              "sum over nodes: $%d$; max node gap $%.1e$"
              % (int(v63["chirality_sum"]), v63["max_M_node_gap"]),
-             transform=axb.transAxes, fontsize=7.5, color="0.25")
+             transform=axb.transAxes, fontsize=7.5, color="0.25",
+             ha="right")
     panel_label(axb, "(b)")
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig2_brillouin_doublers.png"),
@@ -177,7 +180,7 @@ def fig3():
     axa.set_xlabel("doubler momenta (15 certified node momenta)")
     axa.set_ylabel("doubler mass")
     axa.text(0.02, 0.9, "mass range $[%.4f, %.4f]$"
-             % (v387["d32_min_abs_nonzero"], v387["d32_max_abs"]),
+             % (min(vals), max(vals)),
              transform=axa.transAxes, fontsize=7.5, color="0.25")
     panel_label(axa, "(a)")
 
@@ -246,10 +249,11 @@ def fig4():
         axb.text(str(e), m + 22, str(m), ha="center", fontsize=8)
     axb.set_xlabel(r"eigenvalue of $T\!\cdot\!L$")
     axb.set_ylabel("multiplicity")
-    axb.set_ylim(0, 1300)
-    axb.text(0.02, 0.55, "total Casimir per sector: 45, 85, 117\n"
+    axb.set_ylim(0, 1500)
+    axb.text(0.02, 0.97, "total Casimir per sector: 45, 85, 117\n"
              "gauge-invariant content: $1440 = 32\\oplus288\\oplus1120$",
-             transform=axb.transAxes, fontsize=7.5, color="0.25")
+             transform=axb.transAxes, fontsize=7.5, color="0.25",
+             va="top")
     panel_label(axb, "(b)")
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig4_gauged_bond_layer.png"),
@@ -346,13 +350,11 @@ def fig5():
     axb.axhline(LOOP, color=MATTER, lw=1.0, ls="--")
     axb.axvline(roots[0], color=MATTER, lw=0.9, ls=":")
     axb.axvline(0.2, color=GOLD, lw=0.9, ls=":")
-    axb.annotate(r"nearest crossing" "\n$%.6f$" % roots[0],
-                 (roots[0], LOOP), textcoords="offset points",
-                 xytext=(-52, 18), fontsize=7.5, color=MATTER)
-    axb.annotate(r"implemented $g=1/5$" "\ngap $%.4f$"
-                 % v202["selection"]["angle_gap_g10_to_crossing"],
-                 (0.2, F(0.2)), textcoords="offset points",
-                 xytext=(-8, -34), fontsize=7.5, color=GOLD)
+    axb.text(0.153, 0.011, r"nearest crossing" "\n$%.6f$" % roots[0],
+             fontsize=7.5, color=MATTER)
+    axb.text(0.212, 0.034, r"implemented $g=1/5$" "\ngap $%.4f$"
+             % v202["selection"]["angle_gap_g10_to_crossing"],
+             fontsize=7.5, color=GOLD)
     axb.set_xlabel(r"Wilson angle $\eta$")
     axb.set_ylabel(r"$F_{10}(\eta)$")
     panel_label(axb, "(b)")
