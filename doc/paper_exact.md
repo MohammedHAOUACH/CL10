@@ -7,7 +7,7 @@ An exactly unitary Clifford quantum cellular automaton with $\mathrm{Spin}(10)$ 
 
 ## Abstract
 
-A quantum cellular automaton is constructed on a cubic lattice whose cells carry the $36$-level module of the real Clifford algebra $\mathrm{Cl}(10,0)$ — the $32$-dimensional Dirac module plus two neutral singlet pairs — updated by a fixed order-eight product of $\mathrm{Spin}(10)$ plane rotations and swap-rotations. Every structural statement is an exact machine-verified identity of the construction. The step is exactly unitary with $\det U = 1$; its $32$ spinor levels are exactly $\pm$-paired, the pairing mechanism being the real (Majorana) form forced by $\mathrm{Cl}(10,0) \simeq M_{32}(\mathbb{R})$, with the Frobenius–Schur type tabulated over all eleven signatures $p+q=10$. The $\mathbf{16}$ Weyl module carries exactly one Standard Model generation: all eight gauge and mixed anomaly coefficients vanish at the machine floor, and the hypercharge normalization $5/3$ is a trace ratio. With one adjoint link per bond, the local Gauss constraint closes as an exact operator identity, the gauge-invariant content of one site with its six half-bonds is $1440$ states, $32\oplus288\oplus1120$, and composites with a dynamical link are born frozen: the composite Hamiltonian restricts to the neutral kernel as $(\tfrac12-g)\,C_{2,\ell}$ exactly. The loop factor is measured inside the automaton's own word algebra: the traced loop weight is an exact real cosine functional of the Wilson angle with $63$ even phase classes and period $\pi$, and an exact block-spin decimation proves that no single-particle renormalization can produce a loop factor — internal angles add, never divide. The negatives are stated with the same care: twelve exactly gapless doubler nodes with chiral sum $-6$, no light chiral mode known, and the singlet phases declared as inputs. No continuum limit is claimed.
+A quantum cellular automaton is constructed on a cubic lattice whose cells carry the $36$-level module of the real Clifford algebra $\mathrm{Cl}(10,0)$ — the $32$-dimensional Dirac module plus two neutral singlet pairs — updated by a fixed order-eight product of $\mathrm{Spin}(10)$ plane rotations and swap-rotations. Every structural statement is an exact machine-verified identity of the construction: the step is exactly unitary with $\det U = 1$; its $32$ spinor levels are exactly $\pm$-paired, the pairing mechanism being the real (Majorana) form forced by $\mathrm{Cl}(10,0) \simeq M_{32}(\mathbb{R})$; the $\mathbf{16}$ Weyl module carries exactly one Standard Model generation, with all eight anomaly coefficients vanishing at the machine floor and the hypercharge normalization $5/3$ a trace ratio; and with one adjoint link per bond the local Gauss constraint closes as an exact operator identity, composites with a dynamical link being born frozen. The loop factor is measured inside the automaton's own word algebra as an exact cosine functional of the Wilson angle with $63$ even phase classes, and an exact block-spin decimation proves that no single-particle renormalization can produce it — internal angles add, never divide. Twelve exactly gapless doubler nodes are displayed, not removed; no continuum limit is claimed.
 
 ---
 
@@ -58,11 +58,11 @@ The coefficients are the cubic sums over the $\mathbf{16}$ charges fixed by the 
 | $\mathrm{SU}(3)^3$ | $0.0$ |
 | $\mathrm{SU}(2)^3$ | $0.0$ |
 | $\mathrm{U}(1)^3$ | $2.220446049250313\times10^{-16}$ |
-| gravitation$^2\times\mathrm{U}(1)$ | $0.0$ |
-| $\mathrm{U}(1)\times\mathrm{SU}(3)^2$ | $0.0$ |
-| $\mathrm{U}(1)\times\mathrm{SU}(2)^2$ | $0.0$ |
-| gravitation$^2\times\mathrm{SU}(2)$ | $0.0$ |
-| gravitation$^2\times\mathrm{SU}(3)$ | $0.0$ |
+| gravitation$^2$ $\times$ $\mathrm{U}(1)$ | $0.0$ |
+| $\mathrm{U}(1)$ $\times$ $\mathrm{SU}(3)^2$ | $0.0$ |
+| $\mathrm{U}(1)$ $\times$ $\mathrm{SU}(2)^2$ | $0.0$ |
+| gravitation$^2$ $\times$ $\mathrm{SU}(2)$ | $0.0$ |
+| gravitation$^2$ $\times$ $\mathrm{SU}(3)$ | $0.0$ |
 
 The maximum absolute value over the eight is $2.220446049250313\times10^{-16}$: the cancellation is exact arithmetic, not a fit. The $\mathrm{U}(1)^3$ residue is the rounding floor of the charge table, not a physical anomaly.
 
@@ -82,7 +82,7 @@ The machine statement: $|\det U - 1| = 1.8984944158298135\times10^{-14}$ on the 
 
 **Theorem 5 (matter/antimatter mirror).** *$U$ preserves the $\mathbf{16}$ and $\overline{\mathbf{16}}$ and its $32$ eigenphases are exactly $\pm$-paired; the $0$-point vanishes.*
 
-At the closed clock the $32$ levels sit at the two algebraic values $\pm\pi/4$ ($10$ each) and $\pm3\pi/4$ ($6$ each); the pairing residual is $8.881784197001252\times10^{-16}$ and the zero-point $8.881784197001252\times10^{-16}$. The mirror holds for every $g$: the residual is $5.551115123125783\times10^{-16}$ at the closed clock and $1.7763568394002505\times10^{-15}$ uniformly in $g$.
+At the closed clock the $32$ levels sit at the two algebraic values $\pm\pi/4$ ($10$ each) and $\pm3\pi/4$ ($6$ each) (Fig. 1); the pairing residual is $8.881784197001252\times10^{-16}$ and the zero-point $8.881784197001252\times10^{-16}$. The mirror holds for every $g$: the residual is $5.551115123125783\times10^{-16}$ at the closed clock and $1.7763568394002505\times10^{-15}$ uniformly in $g$.
 
 The mechanism is the real form. The intertwiner between the $32$-dimensional module and its conjugate is unique (nullity $1$, rank $32$); it satisfies $Q h_a Q^\dagger = h_a^{*}$ to $9.9909177351302\times10^{-16}$ for the ten generators, $Q T_{ab} Q^\dagger = -T_{ab}^{*}$ to $1.4708464947457413\times10^{-15}$ for the $45$, and it commutes with the step to $7.386582113839282\times10^{-16}$. The associated antiunitary $\mathcal J$ has $\mathcal J^2 = +1$: the module is of real (Majorana) type [30]. This is the content of $\mathrm{Cl}(10,0)\simeq M_{32}(\mathbb R)$: $\mathrm{Spin}(10)$ lands in $\mathrm{SO}(32)$, and a real form of $\mathrm{U}(32)$ carries no CP-odd invariant — measured directly, the maximal CP-odd phase combination over two- and three-rotation products is $2.0293072715139053\times10^{-17}$ and $8.881784197001252\times10^{-16}$.
 
@@ -105,7 +105,7 @@ The mechanism is the real form. The intertwiner between the $32$-dimensional mod
 Six real, five quaternionic: the real type is periodic in $p-q \bmod 8$, and the choice $\mathrm{Cl}(10,0)$ is the real member whose Weyl split carries the Model. The absence of a CP phase is therefore a theorem of the signature, not an assumption — and it is also a limitation: the construction as stated cannot host a physical CKM phase without leaving the real form.
 
 ![The 32-level spectrum at the closed clock](figures/fig1_one_object_32spectrum.png)
-*(a) The $32$ spinor eigenphases of $U$ at the closed clock: the levels sit at $\pm\pi/4$ ($10$ each) and $\pm3\pi/4$ ($6$ each); the $16$ matter and $16$ antimatter levels are exactly $\pm$-paired and $\arg\det U = 0$. (b) The four singlet levels add at the two declared phases and preserve the pairing.*
+*(a) The $32$ spinor eigenphases of $U$ at the closed clock: the levels sit at $\pm\pi/4$ ($10$ each) and $\pm3\pi/4$ ($6$ each); the $16$ matter and $16$ antimatter levels are exactly $\pm$-paired and $\arg\det U = 0$. (b) The four algebraic eigenphase values with their certified multiplicities.*
 
 ### 4.3 The step quantizes itself
 
@@ -117,15 +117,15 @@ The ordering is load-bearing: five shuffled orderings of the $45$ factors break 
 
 ### 4.4 The doubling book
 
-The step transports with the doubling of a naive lattice fermion. Over the block Brillouin zone of the $\mathbf{16}$ sector the spectrum is gapless at $q=0$ to $1.1102230246251514\times10^{-16}$ and at exactly $12$ further node momenta, each with one exactly flat tangent axis (node gap $7.407269242420975\times10^{-16}$); the chiral sum over the nodes is $-6$. At the closed clock the $12$ nodes remain exactly gapless (minimum node gap $2.0816681711721765\times10^{-17}$) and the $\Gamma$ gap is $1.1102230246251514\times10^{-16}$.
+The step transports with the doubling of a naive lattice fermion. Over the block Brillouin zone of the $\mathbf{16}$ sector the spectrum is gapless at $q=0$ to $1.1102230246251514\times10^{-16}$ and at exactly $12$ further node momenta, each with one exactly flat tangent axis (node gap $7.407269242420975\times10^{-16}$); the chiral sum over the nodes is $-6$ (Fig. 2). At the closed clock the $12$ nodes remain exactly gapless (minimum node gap $2.0816681711721765\times10^{-17}$) and the $\Gamma$ gap is $1.1102230246251514\times10^{-16}$.
 
-This is the Nielsen–Ninomiya book [19–21], displayed rather than hidden: the construction contains no Wilson, overlap, or domain-wall term [22–25], and the doublers are not removed. A Wilson-type mass term can be put on the bond and gaps the doublers selectively, but it re-gaps the physical nodes too unless a node set is chosen by hand; the selection is an input, and no chiral light mode of the construction is known. Section 8 states the consequence.
+This is the Nielsen–Ninomiya book [19–21], displayed rather than hidden: the construction contains no Wilson, overlap, or domain-wall term [22–25], and the doublers are not removed. A Wilson-type mass term can be put on the bond and gaps the doublers selectively (Fig. 3), but it re-gaps the physical nodes too unless a node set is chosen by hand; the selection is an input, and no chiral light mode of the construction is known. Section 8 states the consequence.
 
 ![Brillouin-zone doublers](figures/fig2_brillouin_doublers.png)
 *(a) The gapless set of the $\mathbf{16}$-sector one-step spectrum over the block Brillouin zone: $\Gamma$ plus $12$ node momenta, each with one flat tangent axis. (b) The chiral charges at the nodes sum to $-6$.*
 
 ![Wilson selection on the bond](figures/fig3_wilson_mechanism.png)
-*(a) A Wilson-type bond term gaps the doubler nodes; the gap transfer to the physical nodes is shown. (b) Selecting a gapless node set is an input of the bond term, not a consequence of the module.*
+*(a) A Wilson-type bond term gaps the doubler momenta: the certified doubler masses at the $15$ node momenta. (b) For every bond weight $w$ the only gapless momentum is $\Gamma$ — the gapless node set is an input of the bond term, not a consequence of the module.*
 
 ### 4.5 Causality
 
@@ -137,7 +137,7 @@ Put one $\mathrm{Spin}(10)$ adjoint link degree of freedom (a $45$-dimensional l
 
 **Theorem 7 (exact Gauss closure).** *The local Gauss charges $Q_A$ close exactly: $[Q_A,Q_B] = \mathrm i f_{AB}{}^{C}Q_C$ with error $0$; the link algebra $[L_A,L_B]=\mathrm i f_{AB}{}^{C}L_C$ is exact (Jacobi and antisymmetry errors $0$); the adjoint Casimir is exactly $64$ and the spinor Casimir exactly $45$, both with error $0$.*
 
-The step built from these links is unitary to $9.296485497502517\times10^{-16}$ and preserves the causal radius. The gauge-invariant content of one site with its six half-bonds — the gauge-invariant factorization question of [33] — is $1440$ states, decomposing under the joint Casimir as $32\oplus288\oplus1120$ — the tower of the operator $T\!\cdot\!L$ on $32\otimes\mathbf{45}$, eigenvalues $-32,-12,4$ with multiplicities $32,288,1120$, integrality verified to $9.237055564881302\times10^{-14}$, and total Casimir per sector $45,85,117$.
+The step built from these links is unitary to $9.296485497502517\times10^{-16}$ and preserves the causal radius. The gauge-invariant content of one site with its six half-bonds — the gauge-invariant factorization question of [33] — is $1440$ states, decomposing under the joint Casimir as $32\oplus288\oplus1120$ — the tower of the operator $T\!\cdot\!L$ on $32\otimes\mathbf{45}$, eigenvalues $-32,-12,4$ with multiplicities $32,288,1120$, integrality verified to $9.237055564881302\times10^{-14}$, and total Casimir per sector $45,85,117$ (Fig. 4).
 
 ![Gauged bond layer](figures/fig4_gauged_bond_layer.png)
 *(a) The bond layer on the cell: one adjoint link per bond, matter on the sites. (b) The $T\!\cdot\!L$ tower $32\oplus288\oplus1120$ with Casimir labels $45,85,117$.*
@@ -162,7 +162,7 @@ The link operator of Section 5 acts on $32\otimes\mathbf{45}$; its Casimir $T\!\
 
 **Theorem 10.** *The traced loop weight $F_{10}(\eta)$ of the link operator is an exact real cosine functional of the Wilson angle $\eta$: it is built from $63$ even phase classes (grouped-vs-census error $8.569533971325427\times10^{-16}$), has period $\pi$ (error $3.0032400177848473\times10^{-16}$) and an exact pairing $F_{10}(\eta)=F_{10}(\pi-\eta)$ (error $1.0516761073109393\times10^{-17}$).*
 
-The structural consequence is a selection statement: $F_{10}(\eta)$ crosses $1/(16\pi)$ exactly $4$ times in $(0,\pi/2]$, and **none** of the closed or rational angles of the root is a crossing — the nearest crossing sits at $0.1981004295290223$, a distance $0.0018995704709777184$ from the implemented coupling. The loop factor is not selected by the angle algebra: at the closed clock the weight reads $0.019186391026184756$ and at the implemented coupling $0.2433744036366277$, with an interference deficit $-0.03558679845178947$ against the loop factor and a deficit ratio $0.9644132015482105$. The closed clock class is exactly phase-degenerate for the Cartan ratio that would fix the deficit: the ratio is $0/0$ on the whole closure class, and the deficit is a measurement on the open branch, $0.9644132015482024$, with the ladder crossing at length $208$ on the closed clock against $102$ at $\pi/2$.
+The structural consequence is a selection statement (Fig. 5): $F_{10}(\eta)$ crosses $1/(16\pi)$ exactly $4$ times in $(0,\pi/2]$, and **none** of the closed or rational angles of the root is a crossing — the nearest crossing sits at $0.1981004295290223$, a distance $0.0018995704709777184$ from the implemented coupling. The loop factor is not selected by the angle algebra: at the implemented coupling $g = 1/5$ the weight reads $0.019186391026184756$ and at zero angle $0.2433744036366277$, with an interference deficit $-0.03558679845178947$ against the loop factor and a deficit ratio $0.9644132015482105$. The closed clock class is exactly phase-degenerate for the Cartan ratio that would fix the deficit: the ratio is $0/0$ on the whole closure class, and the deficit is a measurement on the open branch, $0.9644132015482024$, with the ladder crossing at length $208$ on the closed clock against $102$ at $\pi/2$.
 
 ![Loop angle selection](figures/fig5_loop_selection.png)
 *(a) The exact cosine functional $F_{10}(\eta)$ with its $63$ even phase classes and its four crossings of $1/(16\pi)$ in $(0,\pi/2]$. (b) No closed or rational angle of the root is a crossing; the nearest crossing is $0.1981004295290223$.*
@@ -220,6 +220,8 @@ The object is finite and the claims are identities: a $36$-level Clifford cell a
 ## 10. Reproducibility
 
 Every number printed above is reproduced, before submission, by one certification script that replays the archived artifacts of the experiments listed below; the check list was fixed before the run, and the certification verdict is stored with the artifacts. The repository is organized as numbered experiment directories, each with its script, its pre-registration, and its result artifacts.
+
+**Table 4.** Claim-to-script map of this paper.
 
 | claim | script |
 |---|---|

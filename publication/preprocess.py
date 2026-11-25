@@ -10,6 +10,7 @@ Read-only on doc/. Writes build/publication_gen.md:
   - References ordered list -> .bibliography Div
 """
 import math
+import os
 import re
 import struct
 import sys
@@ -148,24 +149,29 @@ def xform(s):
 
 
 def png_ratio(path):
-    try:
-        with open("../doc/" + path, "rb") as fh:
-            fh.read(16)
-            w, h = struct.unpack(">II", fh.read(8))
-        return w / h
-    except OSError:
-        return 1.0
+    base = path.split("/")[-1]
+    for cand in ("../doc/" + path, "figures_extra/" + base, "build/" + path):
+        try:
+            with open(cand, "rb") as fh:
+                fh.read(16)
+                w, h = struct.unpack(">II", fh.read(8))
+            return w / h
+        except OSError:
+            continue
+    return 1.0
 
 
 # ---------------------------------------------------------------- metadata
 lines = text.split("\n")
 title = None
+title_line = None
 abstract_lines, keyword_line = [], None
 i = 0
 while i < len(lines):
     ln = lines[i]
     if title is None and ln.strip() and (ln.startswith("# ") or not ln.startswith(("#", "**", "*", "---"))):
         title = ln[2:].strip() if ln.startswith("# ") else ln.strip()
+        title_line = ln.strip()
     elif ln == "## Abstract":
         i += 1
         while i < len(lines) and not lines[i].startswith("**Keywords.**") \
@@ -184,8 +190,12 @@ body = []
 in_refs = False
 bib_open = False
 in_abstract = False
+title_skipped = False
 for ln in lines:
     if ln.startswith("# "):
+        continue
+    if not title_skipped and title_line and ln.strip() == title_line:
+        title_skipped = True
         continue
     if ln == "## Abstract":
         in_abstract = True
@@ -258,7 +268,8 @@ def _figdiv(m):
     # a caption opening with "(a)" parses as a fancy ordered list and the Div
     # handler then loses it: escape the opening parenthesis
     cap = re.sub(r"^\((\w+)\)", r"\\(\1)", cap)
-    cls = "figurewide" if _ratio(img) > 1.8 else "figure"
+    wide = float(os.environ.get("CL10_FIGWIDE", "1.8"))
+    cls = "figurewide" if _ratio(img) > wide else "figure"
     return ("::: {.%s id=fig:%s src=%s}\n\n%s\n\n:::" % (cls, num, img, cap))
 
 
@@ -469,25 +480,23 @@ body_text = xform(body_text)
 # where the paper put it
 figdiv_re = re.compile(
     r"::: \{\.figure(?:wide)? id=fig:(\d+) src=[^\n]*\}\n\n(?:.|\n)*?\n:::\n")
-divs = {}
-
-
-def grab(m):
-    divs[m.group(1)] = (m.group(0), m.start())
-    return ""
-
-
-body_text = figdiv_re.sub(grab, body_text)
+spans = [(m.group(1), m.group(0), m.start(), m.end())
+         for m in figdiv_re.finditer(body_text)]
+referenced = {n for n, _d, _s, _e in spans
+              if "\\ref{fig:%s}" % n in body_text}
+# remove only the referenced divs (right-to-left, so offsets stay valid);
+# an unreferenced div stays exactly where the paper put it
+for _n, _d, s, e in reversed(spans):
+    if _n in referenced:
+        body_text = body_text[:s] + body_text[e:]
 
 # descending: figures sharing one anchor paragraph end up in ascending
 # order at that anchor (each insert lands before the previous one)
-for num in sorted(divs, key=int, reverse=True):
-    div, orig = divs[num]
+for num in sorted(referenced, key=int, reverse=True):
+    div = next(d for n, d, _s, _e in spans if n == num)
     # the raw span may be singular ("``Fig.~\ref{fig:9}``") or plural
     # ("``Figs.~\ref{fig:7}, \ref{fig:8}``"): match the \ref itself
     pos = body_text.find("\\ref{fig:%s}" % num)
-    if pos == -1:
-        pos = min(orig, len(body_text))
     end = body_text.find("\n\n", pos)
     if end == -1:
         end = len(body_text)
