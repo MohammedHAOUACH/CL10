@@ -7156,5 +7156,44 @@ niveau 1 et non-go d'additivite des angles, recensement des mots
 (mu = 2,980526, EGF(1) = 19,083148141885122, negatif factoriel 3,4e6).
 E_false 3/3 ; gardes 7/7 ; officiel 0,0 s.
 
-Le corpus est a 463 experiences (447 publication), 455 PASS
-+ 8 rouges.
+## V555 - arithmetique-exacte (2026-11-25)
+
+Reponse a la condition M1 du rapport de relecture (publication/
+referee_report.md, revision majeure) : la frontiere exact / precision
+machine. L'arithmetique exacte est FOURNIE (option (a) du rapport) sur
+les enonces nommes. E1 : les 10 generateurs certifies ont des entrees
+exactement gaussiennes entieres (ecart 0) ; h_a^2 = I et {h_a,h_b} = 0
+verifies en entiers Python sur le modele combinatoire des monomes,
+identique aux matrices certifiees. E2 : les 8 coefficients d'anomalie
+(cl10.matter, Y rationnels de denominateur <= 6, accord flotte <= 1e-15)
+sont exactement 0 en Fraction. E3 : Tr Y^2(5) = 5/6 et rapport = 5/3
+exactement ; accord V196 five_thirds <= 1e-15. E4 : f_ABC entiers (720
+non nuls, 0 non entier), Jacobi exactement 0 sur 91 125 triples, casimir
+spineur exactement 45, casimir adjoint exactement 64 delta ; table (k,
+comptage) des 63 classes de phase consignee au json (63 classes,
+k_range [-160,20], 59049 mots = 3^10, conforme V202). Statut
+ARITHMETIQUE-EXACTE-TENUE. E_false 3/3 ; gardes 10/10 ; officiel 2,8 s.
+
+## V556 - census-ordres (2026-11-25) — ROUGE consigne, non cache
+
+Reponse a la condition M3 : l'ordre canonique des 45 facteurs recoit un
+census. Famille figee a l'inscription (299 ordres : canonique, 44
+rotations cyclicales, renversement, 44 transpositions adjacentes, 9
+renversements d'etapes, 200 melanges amores rng(556)). Resultat
+inattendu et consigne : la fermeture d'ordre 8 a pi/4 tient pour 79/299
+ordres (les 44 rotations — conjuguees du produit —, le renversement,
+les 7 transpositions de paires commutantes, 2 renversements d'etapes,
+24 des 200 melanges) et est detruite pour 220/299 (deviation >= 0,75).
+L'identite U(pi/2) = w est independante de l'ordre AU SIGNE PRES :
+U(pi/2) = +-w pour les 299 ordres (err4 <= 9,797174393178828e-16
+partout ; signe = parite du reordonnancement) — la phrase du papier
+court « the identity U(pi/2)=w itself fails at 9.797174393178828e-16 »
+etait fausse (9,8e-16 = plancher machine, l'identite tient) ; remplacee
+au pli par l'enonce du census. E_false(1) VRAI (un ordre non canonique
+ferme) et E_false(2) VRAI (U(pi/2)=w echoue au sens strict pour 142
+ordres) : ROUGE booke. E_false(3) FAUX (canonique rejoue V131 :
+err8 4,962e-15, errw 2,449e-16). Statut CENSUS-ORDRE-FAMILLE.
+E_false 1/3 ; gardes 3/7 ; officiel 1,3 s.
+
+Le corpus est a 465 experiences (449 publication), 456 PASS
++ 9 rouges.
