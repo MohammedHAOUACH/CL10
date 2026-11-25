@@ -826,6 +826,24 @@
   },
   {
    "exp": "V202_loop_angle_selection",
+   "champ": "data.crossings.eta_star",
+   "attendu": [
+    0.1981004295290223,
+    0.5778508619180092,
+    1.0048607861890555,
+    1.3473565810237371
+   ],
+   "obtenu": [
+    0.1981004295290223,
+    0.5778508619180092,
+    1.0048607861890555,
+    1.3473565810237371
+   ],
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V202_loop_angle_selection",
    "champ": "data.crossings.pi_pairs_in_(0,pi/2]",
    "attendu": 0,
    "obtenu": 0,
@@ -1459,14 +1477,14 @@
    "officiel": true
   }
  ],
- "n_litteraux": 169,
+ "n_litteraux": 170,
  "t2_manuscrit": {
-  "nombres_ge_6_chiffres": 79,
+  "nombres_ge_6_chiffres": 80,
   "hors_liste": []
  },
  "checks": [
   {
-   "name": "T0/E1 : 169 litteraux bookes resolus dans les jsons officiels ? oui",
+   "name": "T0/E1 : 170 litteraux bookes resolus dans les jsons officiels ? oui",
    "pass": true,
    "detail": ""
   },

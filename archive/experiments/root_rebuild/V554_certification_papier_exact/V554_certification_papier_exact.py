@@ -241,6 +241,12 @@ LITTERAUX = [
      ["data", "structure", "period_error"], 3.0032400177848473e-16, "float"),
     ("V202_loop_angle_selection", "scales_loopfactor/V202_loop_angle_selection/results/v202_loop_angle_selection.json",
      ["data", "crossings", "n_roots_0_pi2"], 4, "int"),
+    # AMENDEMENT consigne a l'inscription V555-V556 (relecture) : les
+    # quatre croisements eta_star entrent a la legende fig5 du manuscrit
+    ("V202_loop_angle_selection", "scales_loopfactor/V202_loop_angle_selection/results/v202_loop_angle_selection.json",
+     ["data", "crossings", "eta_star"],
+     [0.1981004295290223, 0.5778508619180092, 1.0048607861890555,
+      1.3473565810237371], "list_float"),
     ("V202_loop_angle_selection", "scales_loopfactor/V202_loop_angle_selection/results/v202_loop_angle_selection.json",
      ["data", "crossings", "pi_pairs_in_(0,pi/2]"], 0, "int"),
     ("V202_loop_angle_selection", "scales_loopfactor/V202_loop_angle_selection/results/v202_loop_angle_selection.json",

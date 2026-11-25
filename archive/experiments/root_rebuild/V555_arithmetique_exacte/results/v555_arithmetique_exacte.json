@@ -1,0 +1,181 @@
+{
+  "experiment": "V555_arithmetique_exacte",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "ARITHMETIQUE-EXACTE-TENUE",
+  "pass": true,
+  "smoke": false,
+  "data": {
+    "e1": {
+      "gaussian_entries_dev": 0.0,
+      "model_dev": 0.0,
+      "square_exact": true,
+      "anticommute_exact": true
+    },
+    "e2": {
+      "coefficients_exact": {
+        "su3_cubed": "0",
+        "su2_cubed": "0",
+        "u1_cubed": "0",
+        "grav2_su3": "0",
+        "grav2_su2": "0",
+        "grav2_u1": "0",
+        "u1_su3_sq": "0",
+        "u1_su2_sq": "0"
+      },
+      "all_zero_exact": true,
+      "float_floor_certifie": 2.220446049250313e-16
+    },
+    "e3": {
+      "trY2_5": "5/6",
+      "ratio_exact": "5/3",
+      "float_certifie": 1.6666666666666665
+    },
+    "e4": {
+      "f_nonzero": 720,
+      "f_noninteger": 0,
+      "jacobi_bad_triples": 0,
+      "spinor_casimir_exact": 45,
+      "adjoint_casimir_exact": 64
+    },
+    "e5": {
+      "half_eigenvalues": [
+        -16,
+        -6,
+        2
+      ],
+      "n": 10,
+      "classes": 63,
+      "k_range": [
+        -160,
+        20
+      ],
+      "words": 59049,
+      "table_k_count": {
+        "-160": 1,
+        "-150": 10,
+        "-142": 10,
+        "-140": 45,
+        "-132": 90,
+        "-130": 120,
+        "-124": 45,
+        "-122": 360,
+        "-120": 210,
+        "-114": 360,
+        "-112": 840,
+        "-110": 252,
+        "-106": 120,
+        "-104": 1260,
+        "-102": 1260,
+        "-100": 210,
+        "-96": 840,
+        "-94": 2520,
+        "-92": 1260,
+        "-90": 120,
+        "-88": 210,
+        "-86": 2520,
+        "-84": 3150,
+        "-82": 840,
+        "-80": 45,
+        "-78": 1260,
+        "-76": 4200,
+        "-74": 2520,
+        "-72": 360,
+        "-70": 262,
+        "-68": 3150,
+        "-66": 4200,
+        "-64": 1260,
+        "-62": 90,
+        "-60": 1261,
+        "-58": 4200,
+        "-56": 2520,
+        "-54": 360,
+        "-52": 220,
+        "-50": 2520,
+        "-48": 3150,
+        "-46": 840,
+        "-44": 45,
+        "-42": 840,
+        "-40": 2520,
+        "-38": 1260,
+        "-36": 120,
+        "-34": 120,
+        "-32": 1260,
+        "-30": 1260,
+        "-28": 210,
+        "-24": 360,
+        "-22": 840,
+        "-20": 252,
+        "-16": 45,
+        "-14": 360,
+        "-12": 210,
+        "-6": 90,
+        "-4": 120,
+        "2": 10,
+        "4": 45,
+        "12": 10,
+        "20": 1
+      },
+      "certifie": {
+        "classes": 63,
+        "k_range": [
+          -160,
+          20
+        ]
+      }
+    },
+    "checks": [
+      {
+        "name": "T0 : ancres V11/V196/V79/V202 presentes aux litteraux bookes ? VRAI",
+        "pass": true,
+        "detail": "ancre V11 2.220446049250313e-16"
+      },
+      {
+        "name": "E1a : entrees des 10 generateurs exactement gaussiennes entieres (ecart 0) et modele monomes identique ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E1b : h_a^2 = I et {h_a,h_b} = 0 exacts en Z[i] (entiers Python) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E2 : les 8 coefficients d'anomalie sont exactement 0 en arithmetique rationnelle exacte ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E3 : Tr Y^2(5) = 5/6 exactement, rapport = 5/3 exactement, accord flottant certifie <= 1e-15 ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E4 : f_ABC entiers exacts (720 non nuls, 0 non entiers), Jacobi exactement 0 (0/91125 triples en defaut), casimir spineur exactement 45 (attendu 45), casimir adjoint exactement 64 delta ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E5 : recensement exact des classes de phase : 63 classes, k_range [-160,20], somme des comptages = 3^10 ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(1) : un coefficient d'anomalie non nul en exact ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(2) : un objet certifie flotte devie du reseau exact de plus de 1e-12 ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "pire ecart 3.6e-15"
+      },
+      {
+        "name": "E_false(3) : le recensement exact diverge du recensement certifie ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "wall_time": 2.772
+}

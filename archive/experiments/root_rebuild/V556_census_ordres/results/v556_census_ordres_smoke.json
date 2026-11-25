@@ -1,0 +1,121 @@
+{
+  "experiment": "V556_census_ordres",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "T0-GARDE-ECHEC",
+  "pass": false,
+  "smoke": true,
+  "data": {
+    "census": {
+      "n_ordres": 8,
+      "familles": {
+        "canonique": 1,
+        "rotations": 3,
+        "renverse": 1,
+        "adjacentes": 0,
+        "etapes": 0,
+        "melanges": 3
+      },
+      "fermetures_pi4": [
+        "canonique",
+        "rotation_1",
+        "rotation_7",
+        "rotation_23",
+        "renverse"
+      ],
+      "err8_noncanonique_min": 4.009472572546955e-15,
+      "err8_noncanonique_max": 1.0307764064044145,
+      "errw_max_famille": 2.4492935982947064e-16,
+      "err8_canonique": 4.96228316402096e-15,
+      "errw_canonique": 2.4492935982947064e-16,
+      "table": [
+        {
+          "ordre": "canonique",
+          "err8": 4.96228316402096e-15,
+          "errw": 2.4492935982947064e-16,
+          "err4": 9.797174393178826e-16
+        },
+        {
+          "ordre": "rotation_1",
+          "err8": 4.671761455035774e-15,
+          "errw": 2.4492935982947064e-16,
+          "err4": 9.797174393178826e-16
+        },
+        {
+          "ordre": "rotation_7",
+          "err8": 4.009472572546955e-15,
+          "errw": 2.4492935982947064e-16,
+          "err4": 9.797174393178826e-16
+        },
+        {
+          "ordre": "rotation_23",
+          "err8": 6.416422371209987e-15,
+          "errw": 2.4492935982947064e-16,
+          "err4": 9.797174393178826e-16
+        },
+        {
+          "ordre": "renverse",
+          "err8": 4.465949582470772e-15,
+          "errw": 2.4492935982947064e-16,
+          "err4": 9.797174393178826e-16
+        },
+        {
+          "ordre": "melange_0",
+          "err8": 1.0307764064044145,
+          "errw": 2.4492935982947064e-16,
+          "err4": 9.797174393178826e-16
+        },
+        {
+          "ordre": "melange_1",
+          "err8": 1.0307764064044145,
+          "errw": 2.4492935982947064e-16,
+          "err4": 9.797174393178826e-16
+        },
+        {
+          "ordre": "melange_2",
+          "err8": 1.0307764064044145,
+          "errw": 2.4492935982947064e-16,
+          "err4": 9.797174393178826e-16
+        }
+      ]
+    },
+    "checks": [
+      {
+        "name": "T0 : ancres V131 presentes (U8_minus_I 4.962283164020960e-15, shuffle_w 9.797174393178828e-16, break 1.0000000000000009e+00) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T1 : le canonique rejoue les ancres V131 (err8 4.962e-15 <= 4.962e-15, errw 2.449e-16) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T2 : un seul ordre ferme a pi/4 (le canonique) sur 8 ordres ? FAUX (fermetures: canonique,rotation_1,rotation_7,rotation_23,renverse ; err8 non canonique min 4.009e-15 max 1.031e+00)",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "name": "T3 : U(pi/2) = w tient pour TOUTE la famille (errw max 2.449e-16 <= 1e-9) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(1) : un ordre non canonique ferme a pi/4 ? VRAI (attendu FAUX)",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "name": "E_false(2) : U(pi/2)=w echoue pour un ordre (errw > 1e-9) ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(3) : le canonique ne rejoue pas les ancres V131 ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "wall_time": 0.806
+}

@@ -1,0 +1,117 @@
+{
+  "experiment": "V555_arithmetique_exacte",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "SMOKE-SANS-VERDICT",
+  "pass": true,
+  "smoke": true,
+  "data": {
+    "e1": {
+      "gaussian_entries_dev": 0.0,
+      "model_dev": 0.0,
+      "square_exact": true,
+      "anticommute_exact": true
+    },
+    "e2": {
+      "coefficients_exact": {
+        "su3_cubed": "0",
+        "su2_cubed": "0",
+        "u1_cubed": "0",
+        "grav2_su3": "0",
+        "grav2_su2": "0",
+        "grav2_u1": "0",
+        "u1_su3_sq": "0",
+        "u1_su2_sq": "0"
+      },
+      "all_zero_exact": true,
+      "float_floor_certifie": 2.220446049250313e-16
+    },
+    "e3": {
+      "trY2_5": "5/6",
+      "ratio_exact": "5/3",
+      "float_certifie": 1.6666666666666665
+    },
+    "e4": {
+      "f_nonzero": 720,
+      "f_noninteger": 0,
+      "jacobi_bad_triples": 0,
+      "spinor_casimir_exact": 45,
+      "adjoint_casimir_exact": 64
+    },
+    "e5": {
+      "half_eigenvalues": [
+        -16,
+        -6,
+        2
+      ],
+      "n": 4,
+      "classes": 15,
+      "k_range": [
+        -64,
+        8
+      ],
+      "words": 81,
+      "table_k_count": null,
+      "certifie": {
+        "classes": 63,
+        "k_range": [
+          -160,
+          20
+        ]
+      }
+    },
+    "checks": [
+      {
+        "name": "T0 : ancres V11/V196/V79/V202 presentes aux litteraux bookes ? VRAI",
+        "pass": true,
+        "detail": "ancre V11 2.220446049250313e-16"
+      },
+      {
+        "name": "E1a : entrees des 10 generateurs exactement gaussiennes entieres (ecart 0) et modele monomes identique ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E1b : h_a^2 = I et {h_a,h_b} = 0 exacts en Z[i] (entiers Python) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E2 : les 8 coefficients d'anomalie sont exactement 0 en arithmetique rationnelle exacte ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E3 : Tr Y^2(5) = 5/6 exactement, rapport = 5/3 exactement, accord flottant certifie <= 1e-15 ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E4 : f_ABC entiers exacts (720 non nuls, 0 non entiers), Jacobi exactement 0 (0/91125 triples en defaut), casimir spineur exactement 45 (attendu 45), casimir adjoint exactement 64 delta ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E5 : recensement exact des classes de phase : 15 classes, k_range [-64,8], somme des comptages = 3^4 ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(1) : un coefficient d'anomalie non nul en exact ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(2) : un objet certifie flotte devie du reseau exact de plus de 1e-12 ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "pire ecart 3.6e-15"
+      },
+      {
+        "name": "E_false(3) : le recensement exact diverge du recensement certifie ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "wall_time": 2.737
+}

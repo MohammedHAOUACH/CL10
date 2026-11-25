@@ -15048,3 +15048,148 @@ cacher).
 PRECEDENTS : V553/V547 (tribunaux de rejoue), V548-V553 (vague
 precedente et ses rouges bookees), S10 (politique jetons effaces du
 texte publie).
+
+## V555-V556 - programme arithmetique-exacte-et-census-ordres (relecture ; booking 2026-11-25, ordre auteur « le jury a ajoute un fichier md de review, corrige les remarques pertinentes » ; 140e-141e experiences ; reservations review/pre_registrations_root.md, V555-V556)
+
+CONTEXTE. Le rapport publication/referee_report.md (verdict revision majeure)
+conditionne l'acceptation a trois corrections : (1) frontieres « identite
+exacte / verifie a la precision machine » propres partout, ou arithmetique
+exacte la ou c'est possible (Th 2, 3, 7, 10 nommes) ; (2) l'abstract ne doit
+ni suggerer un champ de jauge dynamique ni suggerer une deduction du facteur
+de boucle ; (3) l'ordre canonique des 45 facteurs, input central, doit
+recevoir un census d'ordres et une phrase sur son statut dans l'abstract.
+V555 repond a (1) par la mesure ; V556 repond a (3) par la mesure ; (2) est
+un pli de texte sans mesure nouvelle. Rien ici ne prejuge des autres
+questions Q1-Q10 du rapport, traitees au pli papier et en lettre de reponse.
+
+ANCRE T0 BOOKEES (litteraux json officiels, recopies, jamais retapes) :
+- V11 data.max_abs_anomaly = 2.220446049250313e-16 ;
+- V196 data.five_thirds = 1.6666666666666665 ;
+- V79 data.adjoint_casimir = 64.0, adjoint_casimir_err = 0.0,
+  jacobi_err = 0.0, casimir_levels = [45.0, 85.0, 117.0] ;
+- V202 data.phase_classes : classes = 63, nonzero = 58,
+  k_range = [-160, 20], grouped_vs_census_error = 8.569533971325427e-16 ;
+- V131 data.quantized_step_pi_4.U4_minus_minusI = 2.48114158201048e-15,
+  U8_minus_I = 4.96228316402096e-15 ;
+  data.theorem_U_pi_2_equals_w.ordering_shuffle_max_err =
+  9.797174393178828e-16 ; shuffle_breaks_order8_max_err =
+  1.0000000000000009.
+
+V555 arithmetique-exacte (dossier V555_arithmetique_exacte ; smoke
+V555_DEV_SMOKE=1 ; idiom V546/V547 chk/dump/allgreen_ok) :
+- E1 : les 10 generateurs certifies (cl10.clifford.generators, idiom
+  V131 l.131) ont des entrees exactement gaussiennes entieres (ecart 0) ;
+  relations h_a^2 = I et {h_a,h_b} = 0 verifiees en arithmetique exacte
+  Z[i] (entiers Python, aucun flottant).
+- E2 : les 8 coefficients d'anomalie de cl10.matter.SM_FIELDS en Fraction
+  (Y reconstruits comme rationnels exacts de denominateur <= 6, accord avec
+  la table flotte certifiee <= 1e-15 consigne) : tous exactement 0.
+- E3 : Tr Y^2 = 5/6 et Tr T^2 = 1/2 exactement (Fraction) ; rapport =
+  Fraction(5,3) exactement ; accord avec V196 five_thirds <= 1e-15.
+- E4 : algebre de lien en Z[i] exact : T_ab = i h_a h_b ; f_ABC entiers
+  exacts ; Jacobi exactement 0 ; casimir spineur exactement 45 I ; casimir
+  adjoint exactement 64 delta ; accord aux ancres V79.
+- E5 : recensement de phases exact (entiers) : les 3^10 mots classes par
+  k = somme des demi-valeurs propres de Cartan ([-16,-6,2] des eigenvalues
+  V202, demi-entiers exacts) : 63 classes, k_range [-160,20], somme des
+  comptages = 59049 ; table complete (k, comptage) consignee au json
+  (reponse Q6 du rapport).
+STATUTS BOOQUES : ARITHMETIQUE-EXACTE-TENUE (E1-E5 tous exacts) /
+ARITHMETIQUE-EXACTE-PARTIELLE (un objet certifie n'est pas sur un réseau
+exact — alors le pli papier garde la seule requalification M1(b), pas
+l'arithmetique exacte).
+E_false (3, attendu FAUX) : (1) un coefficient d'anomalie non nul en
+arithmetique exacte ; (2) un objet certifie flotte devie du reseau exact de
+plus de 1e-12 ; (3) le recensement exact diverge du recensement certifie.
+
+V556 census-ordres (dossier V556_census_ordres ; smoke V556_DEV_SMOKE=1) :
+- machinerie V131 recopiee : U_ordered(order, g) = prod (cos g I - i sin g T),
+  planes = [i h_a h_b, a<b lexicographique] (V131 l.132-134).
+- FAMILLE FIGEE (299 ordres) : canonique (1) ; rotations cyclicales (44) ;
+  renversement (1) ; transpositions adjacentes (44) ; renversements d'etapes
+  (9 blocs de 5 renverses en interne) ; melanges aleatoires amores rng(556)
+  (200).
+- pour chaque ordre : err8 = max|U(pi/4)^8 - I| ;
+  errw = max|U(pi/2) - w| (w pseudoscalaire des h certifies) ;
+  err4 = max|U(pi/2)^4 - I|.
+- gardes T0 : canonique rejoue V131 (err8 <= 4.96228316402096e-15 + 1e-6
+  relatif ; errw <= 1e-9).
+STATUTS BOOQUES : CENSUS-ORDRE-ISOLE (un seul ordre ferme a pi/4 — le
+canonique — et errw <= 1e-9 pour toute la famille : la fermeture d'ordre 8
+est portee par l'ordre seul, l'identite U(pi/2)=w est independante de
+l'ordre) / CENSUS-ORDRE-FAMILLE (au moins un ordre non canonique ferme a
+pi/4 — alors la phrase du papier sur le caractere porteur de l'ordre est
+amendee a l'inscription avant le pli).
+E_false (3, attendu FAUX) : (1) un ordre non canonique ferme a pi/4
+(err8 < 1e-9) ; (2) U(pi/2)=w echoue pour un ordre (errw > 1e-9) ; (3) le
+canonique ne rejoue pas les ancres V131.
+CORRECTION CONSIGNEE AVANT REJOUe : la phrase du papier court §4.3 « the
+identity U(pi/2)=w itself fails at 9.797174393178828e-16 under the same
+shuffles » est un enonce faux tel quel — 9,8e-16 est le plancher machine,
+l'identite TIENT sous les melanges (V131 ordering_shuffle_max_err le
+consigne deja) ; le census V556 generalise et le pli remplace la phrase.
+
+PLI PAPIER BOOQUE (doc/paper_exact.md, vague de relecture ; rendu complet
+booked ci-dessous, greps bookes) : titre (jauge gelee + poids de lien
+trace, pas « loop factor ») ; abstract en trois phrases (jauge gelee,
+ordre input, facteur de boucle non deduit) ; requalification M1 partout
+(« exact » reserve aux enonces demontres ou verifies en arithmetique
+exacte ; « machine-verified, deviation ... » ailleurs) ; phrase du census
+des 299 ordres en §4.3 + correction de la phrase U(pi/2)=w ; table des 12
+nœuds (momenta en unites de pi/2, chiralites, convention : signe du
+produit des deux pentes tangentes, V63) en §4.4 ; generation des 63
+classes de phases en §6.2 (Q6, table au json V555) ; doubleurs derives en
+§6.3 (Q7) ; clarification cellule icosaedrique V358 en §6.4 (Q8) ; rayon
+= support de Fourier degre 1, 0.2716 = amplitude des modes 2/3 en §8
+(Q9) ; §9 : « 63 simple subalgebras » remplace par les huit coefficients,
+phrase du facteur de boucle rendue honnete (M4) ; phrase Elitzur
+rhetorique (mineur 10) ; derivation en deux lignes de H|_ker (Q5) ;
+Table I valeurs compactes (mineur 2) ; Majorana 1928 (mineur 4) ;
+3,4x10^6 (mineur 7) ; legende fig5 : les quatre croisements eta_star ;
+balayage « certified » (mineur 9) ; phrase de programme en fin
+d'introduction (M7).
+AMENDEMENT V554 consigne AVANT rejoue (precedent V541/V518) : la liste
+LITTERAUX de V554 est etendue aux champs utilises au manuscrit replie :
+V202 data.crossings.eta_star (les quatre valeurs) et V556 json
+(err8_max famille, errw_max famille, compte des fermetures — entiers et
+flottants bookes) ; les valeurs exactes de V555 sont des entiers (0, 5/3
+en Fraction) — aucun nouveau litteraux >= 6 chiffres. Rejoue officiel de
+V554 apres le pli.
+GREPS PAPIER BOOKES (manuscrit + pdf rendu) : « frozen » >= 1 dans
+l'abstract ; fragments « census of 299 orderings » >= 1 ; « 1928 » >= 1 ;
+« 63 simple subalgebras » == 0 ; « 3400006 » == 0 ; « fails at
+9.797174393178828 » == 0 ; V-tokens == 0 dans le corps et jetons de
+statut == 0 (politique V554 inchangee).
+Total corpus attendu : « 463 experiences (447 publication), 455 PASS + 8
+rouges. » -> « 465 experiences (449 publication), 457 PASS + 8 rouges. »
+(2 experiences ; ajuster si rouge : consigner, ne pas cacher).
+PRECEDENTS bookes : V554 (certification et politique des jetons),
+V541/V518 (amendements consignes avant rejoue), V131 (les cinq melanges,
+remplaces par le census), V547/V553 (plis bookes).
+
+AMENDEMENT V555-V556 consigne apres rejoues officiels, AVANT le pli
+(precédent V541/V518) :
+- V555 officiel : ARITHMETIQUE-EXACTE-TENUE, gardes 10/10, 2,8 s.
+  L'option (a) du rapport est rendue : anomalies exactement 0 (Fraction),
+  5/3 exact, f_ABC entiers (720 non nuls) et Jacobi exactement 0,
+  casimirs exactement 45 et 64, recensement de phases exact (63 classes,
+  k_range [-160,20], 59049 mots, table (k, comptage) au json).
+- V556 officiel : CENSUS-ORDRE-FAMILLE, gardes 3/7 — ROUGE consigne,
+  non cache. Le recensement des 299 ordres contredit l'attente bookee
+  « ordre isole » et la phrase du papier basee sur cinq melanges :
+  fermetures a pi/4 = 79/299 (les 44 rotations cyclicales — conjuguees
+  du produit —, le renversement, les 7 transpositions de paires
+  commutantes, 2 renversements d'etapes, 24 des 200 melanges amores) ;
+  brisees = 220/299 (deviation >= 0.75). U(pi/2) = +-w pour les 299
+  ordres (err4 <= 9.797174393178828e-16 partout ; errw exactement 0 ou
+  2 — signe = parite du reordonnancement) : l'identite de V131 tient au
+  signe pres, la phrase du papier est remplacee par l'enonce du census.
+  E_false(1) VRAI (rouge booke) ; E_false(2) VRAI (rouge booke) ;
+  E_false(3) FAUX (conforme).
+- Total corpus ajuste : « 465 experiences (449 publication), 456 PASS +
+  9 rouges. » (V555 passe ; V556 rouge).
+- AMENDEMENT V554 : LITTERAUX etendu a V202 data.crossings.eta_star
+  (list_float [0.1981004295290223, 0.5778508619180092, 1.0048607861890555,
+  1.3473565810237371]) — les trois valeurs supplementaires entrent au
+  manuscrit (legende fig5, reponse mineur 6b). Rejoue officiel V554
+  apres le pli.
