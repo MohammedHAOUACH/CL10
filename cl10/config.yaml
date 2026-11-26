@@ -53,7 +53,7 @@ pool:
   # (run_validation.py --jobs) and the process pool inside the experiments
   # (cl10/parpool.py).
   # null = min(njobs_cap, cpu_count // 2); CL10_NJOBS overrides.
-  njobs: 1
+  njobs: 16
   njobs_cap: 8
 
 physics:

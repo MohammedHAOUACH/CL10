@@ -7284,5 +7284,30 @@ derivation - le plateau nomme l'extremite de la secante V557, il ne
 calcule pas le splitting ; 1/5 reste un input. E_false 4/4 ; gardes
 6/6 ; smoke 3,1 s ; officiel 4,5 s.
 
-Le corpus est a 468 experiences (452 publication), 459 PASS
+## V560 - ordre-exact-plateau-cartan (2026-11-26)
+
+Suite du programme derivation creative (ordre auteur « cherche encore
+la derivation, revolutionne, tu te rapproches »). V559 avait consigne
+l'ordre du zero de la charge de Cartan a pi/4 par fit float64 sur
+delta 0,05-0,09 : 8,63. V560 rejoue en mpmath dps50 (donnees entieres
+de Gauss certifiees V206, Pool(32)) sur delta {1e-3, 2e-3, 3e-3,
+4e-3} des deux cotes de pi/4 : pente 11,9787 sur 8 points - les
+rapports C10(2 delta)/C10(delta) convergent vers 2^12 quand delta
+-> 0 (pilote consigne a l'inscription : ordre apparent 11,991 pour
+1e-3 -> 2e-3, 11,366 pour 8e-3 -> 1,6e-2 - contamination par les
+termes d'ordre superieur aux grands deltas) ; le 8,63 de V559 etait
+un artefact du plancher machine (garde E5 rejoue le fit float64 a
+8,63 exact). Pairite verifiee (zero pair, extremum) <= 1e-8 relatif ;
+stabilite dps 50 vs 70 <= 1e-6 relatif ; C10(1/5) mpmath rejoue le
+float64 <= 1e-10 relatif. Statut ORDRE-DOUZE-CONVERGE : l'ordre du
+zero ELU a pi/4 est 12 - entier nomme (valeur propre -12 du tower de
+Casimir de T.L [-32, -12, 4] ; 12 fermions par generation ;
+288 = 24 x 12). Amendement consigne a l'inscription : le pilote
+grave d'abord parlait de rapports 16 (ordre 4), lecture fausse des
+exposants - les vrais rapports sont 4 070 / 3 994 / 3 697 / 2 640.
+Reserve bookee tenue : PAS une derivation - l'ordre nomme qualifie
+l'extremite de la secante V557, il ne calcule pas le splitting.
+E_false 4/4 ; gardes 4/4 ; smoke 15,3 s ; officiel 15,1 s.
+
+Le corpus est a 469 experiences (453 publication), 460 PASS
 + 9 rouges.

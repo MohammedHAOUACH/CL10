@@ -15351,3 +15351,41 @@ review/pre_registrations_root.md, V558)
 - PRECEDENTS : V558 (norme de Cartan exacte nulle a pi/4), V557
   (pente epinglee), V206 (machine), V209 (fermeture), V505 (periode
   complete, idiome grille - ici 1e-4 juge).
+
+## V560 - ordre-exact-plateau-cartan (booking 2026-11-26, ordre auteur
+« cherche encore la derivation, révolutionne, tu te rapproches » ;
+145e experience ; reservations review/pre_registrations_root.md, V560)
+
+- QUESTION. V559 consigne l'ordre du zero de la charge de Cartan a
+  pi/4 par fit float64 sur delta 0,05-0,09 : 8,63. PILOT consigne a
+  l'inscription (2026-11-26, mpmath dps60, ordre = log2 du rapport
+  C10(2 delta)/C10(delta)) : 11,991 pour delta 1e-3 -> 2e-3 ; 11,964
+  pour 2e-3 -> 4e-3 ; 11,852 pour 4e-3 -> 8e-3 ; 11,366 pour
+  8e-3 -> 1,6e-2 - convergence vers 12 quand delta -> 0 (les ordres
+  apparents plus bas aux grands deltas sont la contamination par les
+  termes d'ordre superieur ; le 8,63 de V559 etait un artefact du
+  plancher machine - amendement consigne : le pilote inscrit d'abord
+  parlait de rapports 16, lecture fausse, les vrais rapports sont
+  4 070 / 3 994 / 3 697 / 2 640). L'ordre est-il EXACTEMENT 12
+  (entier nomme : valeur propre -12 du tower de Casimir de T.L
+  ([-32, -12, 4]), 12 fermions par generation, 288 = 24 x 12) ?
+- MESURE (liste figee a l'inscription). C10 evaluee en mpmath dps50
+  (donnees certifiees V206 : PLANES et CARTAN entiers de Gauss exacts)
+  sur delta dans {1e-3, 2e-3, 3e-3, 4e-3} des deux cotes de pi/4
+  (8 points, fit log C10 vs log delta par moindres carres) ; deltas
+  {6e-3, 8e-3, 1,6e-2} consignes hors fit (contamination
+  superieure) ; Pool(32) sur les evaluations (forkserver, idiom
+  V557).
+- STATUT booke. ORDRE-DOUZE-CONVERGE si |pente - 12| <= 0,05 ET que
+  la pente stable par dps 50 -> 70 (<= 1e-6 relatif) ET pairite
+  verifiee (C10(pi/4 + delta) = C10(pi/4 - delta) <= 1e-8 relatif) ;
+  ORDRE-CONSIGNE-NON-ENTIER sinon (rouge consigne).
+- GARDES E_false bookees. (1) V559 rejoue : fit float64 sur
+  [0,05 ; 0,09] donne 8,63 +/- 0,02 ; (2) stabilite dps (50 vs 70)
+  <= 1e-6 relatif sur chaque point ; (3) pairite (zero pair - le
+  plateau est un extremum, pas un croisement) ; (4) C10(1/5) en mpmath
+  rejoue le float64 <= 1e-10 relatif.
+- RESERVE bookee : PAS une derivation - l'ordre nomme qualifie
+  l'extremite de la secante V557 ; il ne calcule pas le splitting.
+- PRECEDENTS : V559 (plateau unique, fit 8,63), V558 (zero exact a
+  pi/4), V206 (machine), V557 (pente epinglee).
