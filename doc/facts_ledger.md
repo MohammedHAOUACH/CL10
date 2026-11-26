@@ -7333,5 +7333,25 @@ derivation - le « 4 » de l'exposant recoit un role structurel, le
 splitting n'est pas calcule, l'horloge implantee 1/5 reste un input.
 E_false 4/4 ; gardes 4/4 ; smoke 38,1 s ; officiel 78,2 s.
 
-Le corpus est a 470 experiences (454 publication), 461 PASS
-+ 9 rouges.
+## V562 - graphe-paires-zero-45-plans (2026-11-26)
+
+Suite du programme derivation creative (ordre auteur « fais tout pour
+une derivation complete, ne t'arrete pas avant de finir, budget
+illimite »). FAIT NOUVEAU consigne a l'inscription : V206.PLANES
+compte 45 rotations de plans (pas 5) - la machine est definie sur le
+tore des 45 angles. Census mpmath dps50 (Pool(32), 332,2 s officiel)
+de la charge C10_10 a pi/4 par 1 + delta = 1.0 sur chaque paire de
+plans : 100 paires non nulles sur 990 ; degrees = 10 pour 20 sommets
+et 0 pour 25 sommets - le graphe des paires non nulles est un
+10-regulier sur 20 plans actifs (100 aretes) plus 25 plans isoles ;
+10 = le rang du root, 45 = 20 + 25. Il n'est pas le graphe de
+non-anti-commutation (630 aretes). Les 45 droites coordonnées
+restent a zero exact (<= 1e-40) jusqu'a delta = 1.0 ; la diagonale
+horloge s'en ecarte d'ordre 12 (11,9999). Statut GRAPHE-CONSIGNE :
+l'hypothese bookee « 10-regulier sur 45 sommets, 225 aretes » est
+Fausse - la regularite vit sur les 20 plans actifs (rouge consigne,
+degrees dans le json). Reserve bookee tenue : PAS une derivation.
+E_false 4/4 ; gardes 4/4 ; smoke 92,3 s ; officiel 332,2 s.
+
+Le corpus est a 471 experiences (455 publication), 461 PASS
++ 10 rouges.

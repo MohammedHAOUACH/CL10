@@ -15431,3 +15431,47 @@ review/pre_registrations_root.md, V561)
 - PRECEDENTS : V560 (ordre 12 au rung 10), V559 (plateau unique),
   V558 (zero exact a pi/4), V541 (exposant 3/4 nomme), V209 (classe
   de periode 4), V206 (machine).
+
+## V562 - graphe-paires-zero-45-plans (booking 2026-11-26, ordre auteur
+« fais tout pour une derivation complete, ne t'arrete pas avant de
+finir, budget illimite » ; 147e experience ; reservations
+review/pre_registrations_root.md, V562)
+
+- QUESTION. La charge de Cartan C10_10 est definie sur le tore des
+  45 angles de plans (V206.PLANES en a 45, pas 5 - fait consigne a
+  l'inscription, la machine V206 multiplie 45 rotations de plans).
+  Le zero elu a pi/4 par 1 (V558/V559) est traverse par les 45
+  droites coordonnées OU LA CHARGE RESTE EXACTEMENT NULLE jusqu'a
+  delta = 1.0 (pilote : <= 1e-49 a 0.1, 0.3, 1.0) et s'en ecarte
+  d'ordre 12 le long de la diagonale-horloge (V560/V561). Quelle
+  combinatoire organise les paires de plans qui preservent le zero ?
+- PILOT consigne a l'inscription (2026-11-26, mpmath dps50, delta =
+  1.0) : le sommet 0 a exactement 10 partenaires non nuls sur 44
+  (j dans {2, 6, 11, 15, 19, 23, 26, 32, 37, 41}) - 10 = le rang du
+  root ; les poids 3 et 4 (plans 0..k-1) donnent 11,3 et 0,0034 -
+  hors zero. Si tout sommet a degre 10 : graphe 10-regulier, 225
+  aretes.
+- MESURE (liste figee a l'inscription). Census des 990 paires {j <
+  j'} dans {0..44} x {0..44} : charge C10_10 a pi/4 par 1 + delta =
+  1.0 sur les deux plans (mpmath dps50, donnees entieres de Gauss
+  V206) ; arete = charge <= 1e-40 ; suite des degrees, nombre
+  d'aretes ; comparaison avec le graphe d'anti-commutation des plans
+  (norme float64 de P_j P_j' + P_j' P_j sur les matrices certifiees,
+  arete si != 0 a 1e-12) ; les 45 droites seules a delta = 1.0 ;
+  diagonale-horloge ordre 12 rejoue (V561, delta 1e-4 -> 2e-4) ;
+  Pool(32).
+- STATUT booke. GRAPHE-DIX-REGULIER-CARTAN si le graphe des paires
+  NON nulles est 10-regulier (45 sommets, 225 aretes) ET coincide
+  avec le graphe de non-anti-commutation des plans (norme de
+  P_j P_j' + P_j' P_j non nulle) ; GRAPHE-CONSIGNE sinon (rouge
+  consigne, degrees et aretes dans le json).
+- GARDES E_false bookees. (1) les 45 droites coordonnées a delta =
+  1.0 donnent charge <= 1e-40 ; (2) diagonale-horloge ordre 12 a
+  1e-4 -> 2e-4 (|ordre - 12| <= 0,02) ; (3) base pi/4 par 1 <=
+  1e-40 ; (4) stabilite dps 50 vs 70 sur une paire non nulle <=
+  1e-6 relatif.
+- RESERVE bookee : PAS une derivation - le graphe est une propriete
+  de la variete de zero de la charge au point elu ; il ne calcule
+  pas le splitting et 1/5 reste un input.
+- PRECEDENTS : V561 (ordre 12 classe 4), V560 (ordre 12), V559
+  (plateau unique), V558 (zero exact), V206 (machine, 45 plans).

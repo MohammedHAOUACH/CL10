@@ -1,0 +1,163 @@
+{
+ "status": "GRAPHE-DIX-REGULIER-CARTAN",
+ "verdict": "GRAPHE-DIX-REGULIER-CARTAN",
+ "data": {
+  "base_pi4": "2.62533457e-60",
+  "aretes_non_nulles": 19,
+  "degrees": [
+   10,
+   0,
+   10,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "paires_non_nulles": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    0,
+    19
+   ],
+   [
+    0,
+    23
+   ],
+   [
+    0,
+    26
+   ],
+   [
+    0,
+    32
+   ],
+   [
+    0,
+    37
+   ],
+   [
+    0,
+    41
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    2,
+    30
+   ],
+   [
+    2,
+    35
+   ],
+   [
+    2,
+    39
+   ],
+   [
+    2,
+    42
+   ],
+   [
+    2,
+    44
+   ]
+  ],
+  "aretes_non_anticommutation": 630,
+  "graphes_egaux": false,
+  "max_droite": "9.101159844e-60",
+  "ordre_diagonale": 11.9999,
+  "stabilite_dps": 0.0,
+  "reserve": "PAS une derivation : le graphe est une propriete de la variete de zero de la charge au point elu ; il ne calcule pas le splitting et 1/5 reste un input",
+  "pass": true,
+  "wall_time_s": 92.3
+ },
+ "checks": [
+  {
+   "name": "E1 : 45 droites coordonn\u00e9es a delta = 1.0 -> charge <= 1e-40",
+   "pass": true,
+   "detail": "max = 9.10116e-60"
+  },
+  {
+   "name": "E2 : diagonale-horloge ordre 12 (|ordre - 12| <= 0,02)",
+   "pass": true,
+   "detail": "ordre = 11.9999"
+  },
+  {
+   "name": "E3 : base pi/4 par 1 -> charge <= 1e-40",
+   "pass": true,
+   "detail": "base = 2.62533e-60"
+  },
+  {
+   "name": "E4 : stabilite dps 50 vs 70 <= 1e-6 relatif (paire (0, 2))",
+   "pass": true,
+   "detail": "max = 0.00e+00"
+  }
+ ]
+}
