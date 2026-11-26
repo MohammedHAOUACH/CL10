@@ -56,7 +56,7 @@ archived with a DOI (tag v1.4; Zenodo DOI ⟨to fill at deposit⟩).
 author. No conflicts of interest. No data other than the archived
 computational artifacts cited above. REVTeX 4.2 (`aps,prd,twocolumn`); the
 source archive contains the manuscript source, the figure files, and the
-compiled PDF (11 pp., 5 figures, 5 tables, 69 references).
+compiled PDF (12 pp., 5 figures, 5 tables, 69 references).
 
 Sincerely,
 Mohammed Haouach
