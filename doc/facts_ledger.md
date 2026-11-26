@@ -7239,5 +7239,27 @@ multiprocessing nouveau dans root_rebuild, consigne. E_false 3/3
 (pilot reproduit 0 hit (g, pi/4) ; ancres coef(1/5) et 3*DEF_CERT^10
 rejouees <= 1e-12) ; gardes 6/6 ; smoke 17,2 s ; officiel 271,3 s.
 
-Le corpus est a 466 experiences (450 publication), 457 PASS
+
+## V558 - lecture-fermeture-exacte (2026-11-26)
+
+Suite du programme derivation creative (ordre auteur « cherche encore
+la derivation, revolutionne, tu te rapproches »). FAIT NOUVEAU : le
+pas certifie a l'angle ferme pi/4 est calculable SANS VIRGULE -
+chaque facteur plan est (sqrt2/2)(I - iT) avec T entier de Gauss ;
+le produit des 45 facteurs est Q x 2^(-45/2) avec Q entier de Gauss
+exact (max |Q| = 4 194 304) et G_10 = pas^10 = 2^(-225) Q^10.
+Tr(C Q^10) = 0 EXACTEMENT dans les entiers de Gauss pour les 5
+generateurs de Cartan : la norme de Cartan du pas ferme est
+EXACTEMENT NULLE - le float64 V206 (3,46e-16) est le plancher
+machine. Le peigne spectral du pas est consigne generique (phases =
++-k*g ; multiplicite max de gap 14x a 1/5, 28x a pi/4) : non
+selectif, non juge. Pente V557 rejouee des deux ancres certifiees
+(<= 1e-9) ; PSLQ d'ordre 8 sur la base figee {ln(pente), 1, ln 2,
+ln 3, ln 5, 1/pi, ln(16 pi), sqrt2} hauteur 1e4 : MUET - aucune
+relation entiere non triviale, le meme verdict qu'au t1 de V533 sur
+le ratio. Statut PENTE-PSLQ-MUET (rouge booke consigne). Reserve
+bookee tenue : PAS une derivation (V541/V547). E_false 3/3 ; gardes
+5/5 ; officiel 2,0 s.
+
+Le corpus est a 467 experiences (451 publication), 458 PASS
 + 9 rouges.

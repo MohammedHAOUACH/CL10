@@ -15259,3 +15259,52 @@ review/pre_registrations_root.md, V557)
 - PRECEDENTS : V466/V467 (pente secante, horloge resolue), V533
   (fenetre du splitting), V541 (reserve PAS une derivation), V206
   (lecture float64), V209 (degenerecence pi/4).
+
+## V558 - lecture-fermeture-exacte-et-forme-de-pente (booking
+2026-11-26, ordre auteur « cherche encore la derivation, révolutionne,
+tu te rapproches » ; 143e experience ; reservations
+review/pre_registrations_root.md, V558)
+
+- FAIT NOUVEAU consigne a l'inscription (pilot 2026-11-26) : le pas
+  certifie est un produit de rotations planes d'entiers de frequence
+  (step(th) = prod cos(th) I - i sin(th) T_k) ; a l'angle ferme pi/4
+  toute matrice du produit est dans Q(sqrt2) (cos/sin(k pi/4) dans
+  {0, +-sqrt2/2, +-1}) - la LECTURE DE FERMETURE (coef(pi/4) =
+  2.7095258500787756 = 3*DEF_CERT^10, V209/V233) est un objet EXACT,
+  calculable en arithmetique entiere sans virgule. Le peigne spectral
+  du pas (gaps de phase multiplies, 14x a 1/5, 28x a pi/4) est
+  CONSIGNE generique (phases = +-k*g) : non selectif, non juge.
+- MESURE (liste figee a l'inscription). (1) Rejou exact (entiers +
+  sqrt2, representation a + b*sqrt2 + i(c + d*sqrt2), a,b,c,d dans
+  Fraction) du produit de rotations du pas a pi/4 et de ses puissances
+  G_10 = pas^10 ; trace de Cartan |Tr(C M)|/32 sommee sur la base de
+  Cartan (definition V206 verbatim) evaluee en dps80 a partir
+  d'entrees exactes ; le PAS SEUL est exact (secteur de lien :
+  projecteurs P float64 certifies, non exacts - consigne a
+  l'inscription, hors perimetre exact) ; cartan_norm(G_10) exact
+  rejoue contre le float64 V206 <= 1e-12. (2) Pente V557
+  (1.06153217251) rejouee depuis les deux ancres float64 certifiees
+  (coef(pi/4) 2.7095258500787756, coef(1/5) 2.088106865906787) ;
+  ln(pente) en float64 (les ancres ont 16 chiffres - le dps80 ne
+  vaut que pour le pas exact, amendement consigne).
+  (3) PSLQ d'ordre 8 sur la base figee {ln(pente), 1, ln 2, ln 3,
+  ln 5, 1/pi, ln(16 pi), sqrt2} hauteur 10 000 (precedent V533 t1 :
+  PSLQ du ratio muet a 1e4 - ici c'est la PENTE, objet distinct).
+- STATUT booke. PENTE-FORME-NOMMEE si le PSLQ trouve une relation
+  entiere non triviale (max |coef| <= 1e4, coefficient de ln(pente)
+  non nul, residu <= 1e-13 - plancher des ancres float64, amendement
+  consigne) ; PENTE-PSLQ-MUET sinon (rouge consigne, precedent
+  V533 t1).
+- GARDES E_false bookees. (1) le rejou exact de coef(pi/4) tombe a
+  <= 1e-12 de l'ancre float64 (sinon la machine exacte est fausse -
+  la mesure 2 ne vaut rien) ; (2) le PSLQ ne rend pas la relation
+  triviale 0=0 (coefficient directeur non nul exige) ; (3) le peigne
+  generique est consigne sans statut (14x a 1/5, 28x a pi/4 -
+  multiplicites consignees au json, jamais jugees).
+- RESERVE bookee : PAS une derivation - meme une forme nommee de la
+  pente serait une coincidence nommee de plus tant que le mecanisme
+  de l'exposant reste clos (V547) ; la reserve V541 « PAS une
+  derivation » s'applique.
+- PRECEDENTS : V557 (pente epinglee), V533 t1 (PSLQ muet du ratio),
+  V209/V233 (ancre de fermeture), V206 (machine de lecture), V555
+  (arithmetique exacte tenue).

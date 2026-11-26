@@ -1,18 +1,18 @@
 {
-  "n": 467,
-  "n_pass": 457,
+  "n": 468,
+  "n_pass": 458,
   "n_inconclusive": 0,
   "n_no_verdict": 1,
   "n_failed": 9,
   "pass": false,
-  "backend_parent": "numpy",
+  "backend_parent": "cupy",
   "backend_requested": "auto",
   "n_backend_reported": 69,
   "n_backend_gpu": 69,
   "hard_tier": false,
   "hard_tier_inconclusive": [],
   "hard_tier_n": 234,
-  "n_untiered": 176,
+  "n_untiered": 177,
   "untiered": [
     "V100_vertex_correction",
     "V101_bond_current_ground_state",
@@ -156,6 +156,7 @@
     "V553_tribunal_derivation",
     "V554_certification_papier_exact",
     "V557_pente_derivee_paire_horloges",
+    "V558_lecture_fermeture_exacte",
     "V64_desert",
     "V65_wilson",
     "V66_dm_identity",
@@ -2063761,10 +2063762,10 @@
       "pass": true,
       "inconclusive": false,
       "status": "FENETRE-EPINGLEE-PAIRES-NOMMEES",
-      "returncode": 0,
+      "returncode": null,
       "crashed": false,
       "stale": false,
-      "wall_time": 100.285,
+      "wall_time": null,
       "backend": null,
       "verdict": {
         "status": "FENETRE-EPINGLEE-PAIRES-NOMMEES",
@@ -2063920,6 +2063921,91 @@
             "name": "E2 : pilot reproduit - 0 hit parmi les paires (g, pi/4) de la grille (booke 0)",
             "pass": true,
             "detail": "hits (g, pi/4) = 0"
+          }
+        ],
+        "pass": true,
+        "inconclusive": false,
+        "wall_time": null,
+        "tier": null
+      }
+    },
+    {
+      "id": "V558_lecture_fermeture_exacte",
+      "dir": "V558_lecture_fermeture_exacte",
+      "tier": null,
+      "property": null,
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "PENTE-PSLQ-MUET",
+      "returncode": 0,
+      "crashed": false,
+      "stale": false,
+      "wall_time": 3.52,
+      "backend": null,
+      "verdict": {
+        "status": "PENTE-PSLQ-MUET",
+        "verdict": "PENTE-PSLQ-MUET",
+        "data": {
+          "tr_C_Q10": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "cartan_norm_float64": 3.4585691076662856e-16,
+          "peigne_multiplicite_max": {
+            "1/5": 14,
+            "pi/4": 28
+          },
+          "ln_pente": "0.059713310232676654",
+          "pslq_relation": [],
+          "pslq_residu": null,
+          "reserve": "PAS une derivation : une forme nommee de la pente serait une coincidence nommee de plus tant que le mecanisme de l'exposant reste clos (V547) ; reserve V541 applicable",
+          "pass": true,
+          "wall_time_s": 3.3
+        },
+        "checks": [
+          {
+            "name": "E0 : Q = prod(I - i T) est entier de Gauss exact (max |Q| = 4194304)",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "E0 bis : Tr(C Q^10) = 0 exactement dans les entiers de Gauss pour les 5 generateurs de Cartan (norme de Cartan du pas ferme EXACTEMENT NULLE ; float64 V206 = plancher machine)",
+            "pass": true,
+            "detail": "Tr = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]"
+          },
+          {
+            "name": "E4 : peigne consigne generique (14x a 1/5, 28x a pi/4 booke pilot)",
+            "pass": true,
+            "detail": "{'1/5': 14, 'pi/4': 28}"
+          },
+          {
+            "name": "E1 : pente V557 rejouee des ancres <= 1e-9 (1.06153217251)",
+            "pass": true,
+            "detail": "recalculee 1.0615321725054412"
+          },
+          {
+            "name": "E2 : PSLQ {ln(pente),1,ln2,ln3,ln5,1/pi,ln(16pi),sqrt2} hauteur 1e4 - relation non triviale ? False (residu None)",
+            "pass": true,
+            "detail": "relation = []"
           }
         ],
         "pass": true,
