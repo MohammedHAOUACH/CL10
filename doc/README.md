@@ -10,7 +10,8 @@ Back to the [CL10 README](../README.md).
 
 | file | what it is |
 |---|---|
-| `final_publication.md` | **the consolidated paper**: the whole theory in one manuscript (1374 lines, 75 pp compiled, 66 pp in the journal layout, 25 figures, 8 tables, 69 references). Every claim, number and provenance label lives here. |
+| `final_publication.md` | **the consolidated paper**: the whole theory in one manuscript (1432 lines, 90 pp compiled, 80 pp in the journal layout, 25 figures, 8 tables, 69 references). Every claim, number and provenance label lives here. |
+| `paper_exact.md` | **the short exact-identities paper**: the machine-checked theorems in one REVTeX manuscript (319 lines, 11 pp compiled as `publication/paper_exact.pdf`). Its exact-arithmetic layer is formalized in Lean — [`../LEAN/README.md`](../LEAN/README.md), 64 theorems, no `sorry`. |
 | `facts_ledger.md` | the facts ledger: the exact constructions, the numerical protocol, the reproducibility statement, the reading map of the code. |
 | `api.md` | the API reference of the 44 `cl10` modules — signatures, returned keys, provenance vocabulary, the runner contract. Regenerated from the live modules, never from memory. |
 | `figures/` | the 25 PNGs, every one computed by [`make_figures`](../make_figures/README.md). |
@@ -23,6 +24,8 @@ Back to the [CL10 README](../README.md).
 doc/final_publication.md
    ├─ review/tools/build_pdfs.sh ────> doc/final_publication.pdf
    └─ publication/build.sh ──────────> publication/publication.pdf (the REVTeX 4.2 two-column build)
+doc/paper_exact.md
+   └─ publication/build.sh (explicit source) ──> publication/paper_exact.pdf
 
 cl10/ + archive/experiments/ ── make_figures ──> doc/figures/*.png ──(embedded by the builds above)
 cl10/ ── introspection ───────────────> doc/api.md
@@ -35,6 +38,7 @@ Edit the manuscript, then regenerate.
 ```bash
 ./review/tools/build_pdfs.sh           # fit_tables -> pandoc -> fix_tables -> xelatex x2 -> doc/final_publication.pdf
 bash publication/build.sh              # the REVTeX build of the manuscript -> publication/publication.pdf
+bash publication/build.sh ../doc/paper_exact.md build/paper_exact_gen.md   # the short paper -> publication/paper_exact.pdf
 python3 -m make_figures                # the 25 figures -> doc/figures/  (./run_figures.sh adds the card check)
 ```
 

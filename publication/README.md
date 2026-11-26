@@ -13,13 +13,17 @@ carries that era's four paper PDFs + the source archive. Back to the
 
 ```bash
 bash publication/build.sh        # -> publication/publication.pdf
+bash publication/build.sh ../doc/paper_exact.md build/paper_exact_gen.md   # -> publication/paper_exact.pdf
 ```
 
-Current artifact: 79 pp., 27 figures, 17 table divs, 69 references, REVTeX 4.2
+Current artifact: 80 pp., 27 figures, 17 table divs, 69 references, REVTeX 4.2
 `aps,prd,twocolumn`. The build is clean: 0 errors, 0 undefined references, all
 floats placed in ascending order within two pages of their first textual
 reference; the remaining overfull hboxes are the dense display-math paragraphs.
-This directory builds only the consolidated paper.
+This directory builds the consolidated paper and, with an explicit source
+argument, the short exact-identities paper (`doc/paper_exact.md` ->
+`paper_exact.pdf`, 11 pp.); the short paper's exact-identity layer is
+formalized in Lean (`../LEAN/`, 64 theorems, no `sorry`).
 
 ## The pipeline
 
@@ -46,7 +50,8 @@ doc/final_publication.md
 | `template.tex` | the REVTeX 4.2 document template |
 | `fetch_dois.py` | resolves + verifies every reference against Crossref (title similarity, year, volume/page) -> `doi.json`; re-run it when the bibliography changes |
 | `doi.json` | the verified `{"<ref number>": "<doi>"}` map consumed by `filter.lua` |
-| `publication.pdf` | the committed compiled paper |
+| `publication.pdf` | the committed compiled consolidated paper |
+| `paper_exact.pdf` | the committed short exact-identities paper (built with the explicit-source command above) |
 | `build/` | git-ignored scratch: intermediates + the figure copies; safe to delete, `build.sh` regenerates everything |
 
 ## Prerequisites

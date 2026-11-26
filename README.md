@@ -183,7 +183,7 @@ CL10/
 │   ├── young/                # the Young double-slit as a single-electron measurement (Fig. 1)
 │   ├── hydrogen/             # the 3-D hydrogen atom + the CL10 photon (Fig. 2): the levels are the real Rydberg eigenstates (an INPUT), the photon is the CL10 free massless field; the video/stills are `python -m simulation.hydrogen`, the Fig. 2 panels are the V62 product
 │   └── blackhole/            # the black-hole visualization (`python -m simulation.blackhole`)
-+-- run_validation.py # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 330), writes the hard-tier verdict
+├── run_validation.py # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 465), writes the hard-tier verdict
 ├── run_figures.sh            # the 25 figures on the pinned GPU card (aborts if the card is too full for cupy)
 └── results/
     ├── README.md               # what is tracked (the verdicts) and what is regenerable (the logs)
@@ -256,7 +256,7 @@ h = cl10.clifford.generators() # the 10 Cl(10) generators (10 x 32x32)
 ```bash
 cd CL10
 source .venv/bin/activate        # GPU (cupy) if installed, else CPU
-python3 run_validation.py # incremental gate: re-runs only new or changed experiments (--full re-runs all 330), prints the verdict; live progress bar
+python3 run_validation.py # incremental gate: re-runs only new or changed experiments (--full re-runs all 465), prints the verdict; live progress bar
                                  # on a terminal (--no-bar for plain output)
 python3 run_validation.py V142_frame_averaging V141_regular_link_quintet_coupling
                                  # single experiments by exact directory name (the summary still folds every
@@ -283,8 +283,8 @@ python3 -m pytest tests/         # the engine invariants as an executable guard 
 
 The paper states the **seven criteria** a unification claim must meet (with the
 paper's own verdict on each), the **ten open problems** (O1–O10) and the
-**ten falsifiers** (F1–F10). `run_validation.py` gates the **345** experiments
-of `archive/experiments/` (17 categories — the 342 of the publication line-up, which include the root-rebuild, elected-theory, module-tribunal, carrier, cubond and mu-supply arcs (the mu-supply programme V389–V411, the O2/O4 exact-contact dossiers V412–V413, the fifth-clock tribunals V414–V415, the Weyl-product rung tribunal V416, the exact spectral naming tribunal V417, the icosahedral tensor-extension tribunal V418, the golden-cell constant archaeology V419, the golden-cell derivation tribunal V420, the golden-cell superstructure closure V421, the golden-cell string-data tribunal V422, and the golden-cell ladder-completion census V423, the parity-mix × golden-cell tensor-ladder crossing V424, the triple-habitat certified-ladder crossing V425, the corpus-wide constant archaeology with its non-coincidence tribunal V426–V427, and the icosahedral theorem-pinned period census V428, and the Gerstenhaber rigidity tribunal of the golden-cell closure V429, and the icosahedral character-idempotent input ladder V430 and the coupled-sum habitat ladder V431 of the certified external-input campaign, and the theorem-pinned Verlinde census V432 with the measured-constants census V433) and the four `beyond_step` lattice-sum measurements, and the 3 of the `alt_step` exploration line-up, catalogued in [archive/experiments/README.md](archive/experiments/README.md)): by default it re-runs only the experiments that are new or changed since the last gate and folds the rest from their verdict JSONs (`--full` re-executes every one), and
+**ten falsifiers** (F1–F10). `run_validation.py` gates the **465** experiments
+of `archive/experiments/` (17 categories — the 449 of the publication line-up, which include the root-rebuild, elected-theory, module-tribunal, carrier, cubond and mu-supply arcs (the mu-supply programme V389–V411, the O2/O4 exact-contact dossiers V412–V413, the fifth-clock tribunals V414–V415, the Weyl-product rung tribunal V416, the exact spectral naming tribunal V417, the icosahedral tensor-extension tribunal V418, the golden-cell constant archaeology V419, the golden-cell derivation tribunal V420, the golden-cell superstructure closure V421, the golden-cell string-data tribunal V422, and the golden-cell ladder-completion census V423, the parity-mix × golden-cell tensor-ladder crossing V424, the triple-habitat certified-ladder crossing V425, the corpus-wide constant archaeology with its non-coincidence tribunal V426–V427, and the icosahedral theorem-pinned period census V428, and the Gerstenhaber rigidity tribunal of the golden-cell closure V429, and the icosahedral character-idempotent input ladder V430 and the coupled-sum habitat ladder V431 of the certified external-input campaign, and the theorem-pinned Verlinde census V432 with the measured-constants census V433) and the four `beyond_step` lattice-sum measurements, and the 3 of the `alt_step` exploration line-up, catalogued in [archive/experiments/README.md](archive/experiments/README.md)): by default it re-runs only the experiments that are new or changed since the last gate and folds the rest from their verdict JSONs (`--full` re-executes every one), and
 writes
 
 > **hard-tier verdict** = every tier 0–3 check PASS — the single object, the
@@ -397,3 +397,7 @@ the pipeline has **not** been independently re-executed by a second party;
 independent re-execution is invited. The published runs used one RTX 3090 with
 CuPy; `CL10_BACKEND=numpy` runs the same suite on the CPU core, and
 `CL10_ANGLE=implemented|half` re-runs it at the reference angles.
+
+The exact-identity layer of the short paper is additionally formalized in
+Lean ([`LEAN/`](LEAN/README.md): 64 theorems and lemmas over the certified
+integer data, `lake build` green, no `sorry`).
