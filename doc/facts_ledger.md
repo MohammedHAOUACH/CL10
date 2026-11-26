@@ -7214,5 +7214,30 @@ machine (theoreme 8, tour 32+288+1120, bloc-spin, census 299 ordres,
 croisements) ne sont pas formalises. Aucune experience nouvelle :
 corpus inchange.
 
-Le corpus est a 465 experiences (449 publication), 456 PASS
+## V557 - pente-derivee-paire-horloges (2026-11-26)
+
+Programme derivation creative (ordre auteur « trouve comment dériver,
+creatif intuitif comme un grand physicien sans tricher, utilise les
+32 threads »). Le splitting mesure 1.0610169491525423 +/- 0.000932
+(V533 t0) est a 0,55 sigma de la pente secante certifiee de la
+lecture V206 entre les deux horloges nommees {1/5, pi/4} (V466 :
+1.06153217251) - objet de la construction (table d'entiers de
+classes de phase + horloges), independant des masses. Question :
+cette pente est-elle epinglee par la famille des paires d'horloges
+nommees ? Grille pi*p/q reduite q <= 64, g dans [0.05, 1.55]
+(626 horloges ; 1 sans lecture consignee : pi*14/57) plus 1/5 et
+pi/4 = 627 lectures ; pentes secantes sur toutes les paires :
+196 251 paires ; fenetre +/- 0.000932 : 15 hits (0,0076 %), dont la
+paire adoptee (pente rejouee <= 1e-9, ecart 0,553 sigma consigne).
+La fenetre est donc RARE - la pente n'est pas generique du splitting
+- mais n'elit pas la paire adoptee : 14 paires concurrentes (ex.
+pi*1/59 - pi*3/38 a 1.061369338534). Statut FENETRE-EPINGLEE-
+PAIRES-NOMMEES (seuil booke 16). Reserve bookee tenue : PAS une
+derivation (precedent V541) - la pente rencontre le splitting, le
+mecanisme de l'exposant nomme reste clos (V547). Pool(32) : idiom
+multiprocessing nouveau dans root_rebuild, consigne. E_false 3/3
+(pilot reproduit 0 hit (g, pi/4) ; ancres coef(1/5) et 3*DEF_CERT^10
+rejouees <= 1e-12) ; gardes 6/6 ; smoke 17,2 s ; officiel 271,3 s.
+
+Le corpus est a 466 experiences (450 publication), 457 PASS
 + 9 rouges.

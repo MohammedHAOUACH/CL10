@@ -15208,3 +15208,54 @@ AMENDEMENT V555-V556 consigne apres rejoues officiels, AVANT le pli
   publication/publication.pdf 79 p. (etait 78 p.), build propre 0 erreur
   0 ref non definie ; publication/README.md « Current artifact » 73 ->
   79 pp. (ligne deja perimee a 78 p. au commit precedent).
+
+## V557 - pente-derivee-paire-horloges (booking 2026-11-26, ordre auteur
+« trouve comment dériver, créatif intuitif comme un grand physicien sans
+tricher, utilise les 32 threads » ; 142e experience ; reservations
+review/pre_registrations_root.md, V557)
+
+- CIBLE. Le splitting mesure 1.0610169491525423 +/- 0.000932 (V533 t0)
+  est a 0,55 sigma de la pente secante certifiee de la lecture V206
+  entre les deux horloges nommees {1/5, pi/4} : (coef_pi4 - coef_fifth)/
+  (pi/4 - 1/5) = (2.7095258500787756 - 2.088106865906787)/0.5853981633974
+  = 1.06153217251 (V466, rejouee V467). Cette pente est un objet pur de
+  la construction (table d'entiers de classes de phase + horloges),
+  independant des masses. PILOT consigne a l'inscription (2026-11-26,
+  32 threads, 202 s) : sur la grille pi*p/q reduite q <= 64, g dans
+  [0.05, 1.55] (626 horloges), la pente secante (g, pi/4) ne compte
+  AUCUN hit dans la fenetre 1 sigma (0/626 ; 1 horloge sans lecture) ;
+  s(1/5, pi/4) = 1.0615321725055975, ecart 0,553 sigma.
+- MESURE (liste figee a l'inscription). Grille = horloges pi*p/q reduites
+  q <= 64, g dans [0.05, 1.55] (626) PLUS 1/5 et pi/4 = 628 lectures.
+  coef(g) verbatim V206 (Fn_of/reading, nmax 40, fallback 120, sans
+  lecture consignee) ; coef(pi/4) = 2.7095258500787756 = 3*DEF_CERT^10
+  (V209/V233, ancre figee, pas de recalcul float64 a pi/4 ou la lecture
+  n'existe pas - degenerecence V209) ; coef(1/5) recalcule et rejoue
+  contre l'ancre V233 2.088106865906787 <= 1e-12. Pentes secantes sur
+  TOUTES les paires (g1, g2), g1 < g2, des 628 lectures : 196 878
+  paires ; hits |s - 1.0610169491525423| <= 0.000932. Pool(32) sur les
+  lectures coef (idiom multiprocessing nouveau dans root_rebuild,
+  consigne).
+- STATUT booke. FENETRE-EPINGLEE-PAIRES-NOMMEES si hits <= 16 (la
+  fenetre distingue la paire adoptee dans la famille des paires
+  nommees) ; CONSIGNEE-MULTIPLICITE-PAIRES sinon. Rouge booke possible
+  (multiplicite inconnue a l'inscription) : consigner, ne pas cacher.
+- GARDES E_false bookees. (1) s(1/5, pi/4) rejouee = 1.06153217251
+  <= 1e-9 et dans la fenetre (ecart 0,553 sigma consigne) ; (2) pilot
+  reproduit : 0 hit parmi les pentes (g, pi/4) de la grille ; (3)
+  coef(1/5) rejoue <= 1e-12 ; (4) coef(pi/4) = 3*DEF_CERT^10 rejoue
+  <= 1e-12 ; (5) toute horloge sans lecture est consignee (jamais
+  comptee hit).
+- RESERVE bookee : PAS une derivation. La pente est un objet de la
+  construction ; sa rencontre avec le splitting mesure reste une
+  correlation (precedent V541 « ACCORD-SOUS-1SIGMA... PAS une
+  derivation »). L'epinglage consigne que la fenetre est rare dans la
+  famille des paires nommees ; il ne certifie pas que le splitting est
+  derive. Si la paire adoptee etait la seule hit : porte ouverte
+  consigner (la paire {1/5, pi/4} est choisie, pas elue par la
+  structure).
+- SMOKE : grille q <= 16 (38 horloges, pi/4 exclu - amendement consigne
+  a l'inscription : compte 60 ecrit d'abord, 38 verifie par denombrement).
+- PRECEDENTS : V466/V467 (pente secante, horloge resolue), V533
+  (fenetre du splitting), V541 (reserve PAS une derivation), V206
+  (lecture float64), V209 (degenerecence pi/4).
