@@ -1,0 +1,157 @@
+{
+ "status": "FENETRE-EPINGLEE-PAIRES-NOMMEES",
+ "verdict": "FENETRE-EPINGLEE-PAIRES-NOMMEES",
+ "data": {
+  "horloges_sans_lecture": [
+   "pi*14/57"
+  ],
+  "s_adoptee": "1.0615321725055398",
+  "ecart_sigma": 0.5528147564350576,
+  "n_lectures": 627,
+  "n_paires": 196251,
+  "n_hits": 15,
+  "hits": [
+   {
+    "paire": [
+     "pi*1/59",
+     "pi*3/38"
+    ],
+    "pente": "1.0613693385342686"
+   },
+   {
+    "paire": [
+     "pi*1/58",
+     "pi*3/38"
+    ],
+    "pente": "1.060102733992324"
+   },
+   {
+    "paire": [
+     "pi*1/46",
+     "pi*13/27"
+    ],
+    "pente": "1.061133323581825"
+   },
+   {
+    "paire": [
+     "pi*1/27",
+     "pi*25/53"
+    ],
+    "pente": "1.0604367458218384"
+   },
+   {
+    "paire": [
+     "pi*2/51",
+     "pi*25/53"
+    ],
+    "pente": "1.0610484593083345"
+   },
+   {
+    "paire": [
+     "pi*1/23",
+     "pi*25/53"
+    ],
+    "pente": "1.0604474952442895"
+   },
+   {
+    "paire": [
+     "pi*2/33",
+     "pi*15/34"
+    ],
+    "pente": "1.0611320380278906"
+   },
+   {
+    "paire": [
+     "1/5",
+     "pi/4"
+    ],
+    "pente": "1.0615321725055398"
+   },
+   {
+    "paire": [
+     "pi*3/32",
+     "pi*16/41"
+    ],
+    "pente": "1.061252067846168"
+   },
+   {
+    "paire": [
+     "pi*7/45",
+     "pi*11/28"
+    ],
+    "pente": "1.0616358211654224"
+   },
+   {
+    "paire": [
+     "pi*12/55",
+     "pi*23/59"
+    ],
+    "pente": "1.0604638794335086"
+   },
+   {
+    "paire": [
+     "pi*14/53",
+     "pi*27/55"
+    ],
+    "pente": "1.0602870987020419"
+   },
+   {
+    "paire": [
+     "pi*16/57",
+     "pi*23/50"
+    ],
+    "pente": "1.061784074036316"
+   },
+   {
+    "paire": [
+     "pi*11/32",
+     "pi*29/60"
+    ],
+    "pente": "1.0612477592027196"
+   },
+   {
+    "paire": [
+     "pi*13/36",
+     "pi*26/55"
+    ],
+    "pente": "1.061204632870808"
+   }
+  ],
+  "reserve": "PAS une derivation : la pente est un objet de la construction, sa rencontre avec le splitting mesure reste une correlation (V541) ; paire adoptee choisie, pas elue",
+  "seuil_hits": 16,
+  "pass": true,
+  "wall_time_s": 99.8
+ },
+ "checks": [
+  {
+   "name": "T0 : 3*DEF_CERT^10 = coef(pi/4) ancre rejoue <= 1e-12 (2.7095258500787756)",
+   "pass": true,
+   "detail": "DEF_CERT = 0.9898678167368703"
+  },
+  {
+   "name": "T0 : grille pi*p/q reduite q <= 64 dans [0.05, 1.55] = 626 horloges (booke 626)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E3 : coef(1/5) recalcule rejoue l'ancre V233 <= 1e-12 (2.088106865906787)",
+   "pass": true,
+   "detail": "recalcule = 2.0881068659067292"
+  },
+  {
+   "name": "E1 : s(1/5, pi/4) rejoue la pente V466 <= 1e-9 (1.06153217251)",
+   "pass": true,
+   "detail": "recalculee = 1.0615321725055398"
+  },
+  {
+   "name": "E1 bis : s(1/5, pi/4) dans la fenetre 1 sigma du splitting (ecart 0.553 sigma consigne)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E2 : pilot reproduit - 0 hit parmi les paires (g, pi/4) de la grille (booke 0)",
+   "pass": true,
+   "detail": "hits (g, pi/4) = 0"
+  }
+ ]
+}

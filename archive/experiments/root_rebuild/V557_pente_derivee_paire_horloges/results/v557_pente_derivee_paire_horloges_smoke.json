@@ -1,0 +1,57 @@
+{
+ "status": "FENETRE-EPINGLEE-PAIRES-NOMMEES",
+ "verdict": "FENETRE-EPINGLEE-PAIRES-NOMMEES",
+ "data": {
+  "horloges_sans_lecture": [],
+  "s_adoptee": "1.0615321725055975",
+  "ecart_sigma": 0.5528147564970014,
+  "n_lectures": 40,
+  "n_paires": 780,
+  "n_hits": 1,
+  "hits": [
+   {
+    "paire": [
+     "1/5",
+     "pi/4"
+    ],
+    "pente": "1.0615321725055975"
+   }
+  ],
+  "reserve": "PAS une derivation : la pente est un objet de la construction, sa rencontre avec le splitting mesure reste une correlation (V541) ; paire adoptee choisie, pas elue",
+  "seuil_hits": 16,
+  "pass": true,
+  "wall_time_s": 17.1
+ },
+ "checks": [
+  {
+   "name": "T0 : 3*DEF_CERT^10 = coef(pi/4) ancre rejoue <= 1e-12 (2.7095258500787756)",
+   "pass": true,
+   "detail": "DEF_CERT = 0.9898678167368703"
+  },
+  {
+   "name": "T0 : grille pi*p/q reduite q <= 16 dans [0.05, 1.55] = 38 horloges (booke 38)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E3 : coef(1/5) recalcule rejoue l'ancre V233 <= 1e-12 (2.088106865906787)",
+   "pass": true,
+   "detail": "recalcule = 2.0881068659066955"
+  },
+  {
+   "name": "E1 : s(1/5, pi/4) rejoue la pente V466 <= 1e-9 (1.06153217251)",
+   "pass": true,
+   "detail": "recalculee = 1.0615321725055975"
+  },
+  {
+   "name": "E1 bis : s(1/5, pi/4) dans la fenetre 1 sigma du splitting (ecart 0.553 sigma consigne)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E2 : pilot reproduit - 0 hit parmi les paires (g, pi/4) de la grille (booke 0)",
+   "pass": true,
+   "detail": "hits (g, pi/4) = 0"
+  }
+ ]
+}
