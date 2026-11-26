@@ -15193,3 +15193,18 @@ AMENDEMENT V555-V556 consigne apres rejoues officiels, AVANT le pli
   1.3473565810237371]) — les trois valeurs supplementaires entrent au
   manuscrit (legende fig5, reponse mineur 6b). Rejoue officiel V554
   apres le pli.
+- AMENDEMENT consigne au pli (ordre auteur « corrige aussi publication
+  final et les autres publications et fichiers md », 2026-11-26) : le pli
+  du census s'etend au papier long doc/final_publication.md — §5.2 l. 276
+  (confirmation U(pi/2) = +-w sur les 299 ordres, defaut <= 9,8e-16),
+  l. 282 (« five shuffled orderings break it » remplace par l'enonce du
+  census 79/220), annexe A l. 1337 (« specific to it » remplace par
+  « carried by the ordering, not by the canonical choice alone : 79 des
+  299, echoue pour les 220 autres »). Le papier long ne citait pas la
+  phrase fausse du papier court (0 hit « 9.797174393178828 ») ; aucune
+  autre correction M1-M7/Q1-Q10 ne le touchait (jauge deja « born
+  frozen », facteur de boucle deja honnete, pas de « 63 simple
+  subalgebras », pas de ref Majorana, « certified » = 2). Rebuild
+  publication/publication.pdf 79 p. (etait 78 p.), build propre 0 erreur
+  0 ref non definie ; publication/README.md « Current artifact » 73 ->
+  79 pp. (ligne deja perimee a 78 p. au commit precedent).
