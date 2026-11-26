@@ -1,6 +1,6 @@
 {
-  "n": 469,
-  "n_pass": 459,
+  "n": 470,
+  "n_pass": 460,
   "n_inconclusive": 0,
   "n_no_verdict": 1,
   "n_failed": 9,
@@ -12,7 +12,7 @@
   "hard_tier": false,
   "hard_tier_inconclusive": [],
   "hard_tier_n": 234,
-  "n_untiered": 178,
+  "n_untiered": 179,
   "untiered": [
     "V100_vertex_correction",
     "V101_bond_current_ground_state",
@@ -158,6 +158,7 @@
     "V557_pente_derivee_paire_horloges",
     "V558_lecture_fermeture_exacte",
     "V559_plateau_cartan_fermeture",
+    "V560_ordre_exact_plateau",
     "V64_desert",
     "V65_wilson",
     "V66_dm_identity",
@@ -2064024,10 +2064025,10 @@
       "pass": true,
       "inconclusive": false,
       "status": "PLATEAU-CARTAN-UNIQUE",
-      "returncode": 0,
+      "returncode": null,
       "crashed": false,
       "stale": false,
-      "wall_time": 9.219,
+      "wall_time": null,
       "backend": null,
       "verdict": {
         "status": "PLATEAU-CARTAN-UNIQUE",
@@ -2064158,6 +2064159,118 @@
           "residual": "the CP phase (which makes eps_CP nonzero, an O(1) input) and the 2-digit ratio 1.11.  Provenances: the 16pi and the loop counts are numbers of the root; eps_CP and D are QFT loop factors at g_0 = 1/2^3; the 28/79 sphaleron is an input of the SM sector (a root number only conditional on V23)"
         },
         "wall_time": 0.0
+      }
+    },
+    {
+      "id": "V560_ordre_exact_plateau",
+      "dir": "V560_ordre_exact_plateau",
+      "tier": null,
+      "property": null,
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "ORDRE-DOUZE-CONVERGE",
+      "returncode": null,
+      "crashed": false,
+      "stale": false,
+      "wall_time": null,
+      "backend": null,
+      "verdict": {
+        "status": "ORDRE-DOUZE-CONVERGE",
+        "verdict": "ORDRE-DOUZE-CONVERGE",
+        "data": {
+          "points": [
+            [
+              "0.0010000000000000009",
+              "1.995831177e-28"
+            ],
+            [
+              "-0.0010000000000000009",
+              "1.995831177e-28"
+            ],
+            [
+              "0.0020000000000000018",
+              "8.123853966e-25"
+            ],
+            [
+              "-0.0020000000000000018",
+              "8.123853966e-25"
+            ],
+            [
+              "0.0030000000000000027",
+              "1.043063899e-22"
+            ],
+            [
+              "-0.0030000000000000027",
+              "1.043063899e-22"
+            ],
+            [
+              "0.0040000000000000036",
+              "3.24481069e-21"
+            ],
+            [
+              "-0.0040000000000000036",
+              "3.24481069e-21"
+            ],
+            [
+              "0.006000000000000005",
+              "4.035504899e-19"
+            ],
+            [
+              "-0.006000000000000005",
+              "4.035504899e-19"
+            ],
+            [
+              "0.008000000000000007",
+              "1.199688823e-17"
+            ],
+            [
+              "-0.008000000000000007",
+              "1.199688823e-17"
+            ],
+            [
+              "0.016000000000000014",
+              "3.166624184e-14"
+            ],
+            [
+              "-0.016000000000000014",
+              "3.166624184e-14"
+            ]
+          ],
+          "pente_fit": 11.9787,
+          "n_points_fit": 8,
+          "stabilite_dps": 0.0,
+          "parite": 7.345784164921134e-13,
+          "reserve": "PAS une derivation : l'ordre nomme (12 = valeur propre -12 du tower de Casimir de T.L, 12 fermions par generation) qualifie l'extremite de la secante V557 ; il ne calcule pas le splitting",
+          "pass": true,
+          "wall_time_s": 160.1
+        },
+        "checks": [
+          {
+            "name": "E2 : stabilite dps 50 vs 70 <= 1e-6 relatif (4 points)",
+            "pass": true,
+            "detail": "max = 0.00e+00"
+          },
+          {
+            "name": "E3 : pairite C10(pi/4 + delta) = C10(pi/4 - delta) <= 1e-8 relatif (zero pair, extremum)",
+            "pass": true,
+            "detail": "max = 7.35e-13"
+          },
+          {
+            "name": "E4 : C10(1/5) mpmath rejoue le float64 <= 1e-10 relatif",
+            "pass": true,
+            "detail": "mp = 1.570180607069e+00 f64 = 1.570180607069e+00"
+          },
+          {
+            "name": "E5 : V559 rejoue - fit float64 [0,05 ; 0,09] = 8,63 +/- 0,02 (artefact du plancher machine)",
+            "pass": true,
+            "detail": "pente = 8.631"
+          }
+        ],
+        "pass": true,
+        "inconclusive": false,
+        "wall_time": null,
+        "tier": null
       }
     },
     {

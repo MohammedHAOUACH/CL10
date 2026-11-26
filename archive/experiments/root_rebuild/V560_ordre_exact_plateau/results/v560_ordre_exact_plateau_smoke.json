@@ -1,0 +1,61 @@
+{
+ "status": "ORDRE-DOUZE-CONVERGE",
+ "verdict": "ORDRE-DOUZE-CONVERGE",
+ "data": {
+  "points": [
+   [
+    "0.0010000000000000009",
+    "1.995831177e-28"
+   ],
+   [
+    "-0.0010000000000000009",
+    "1.995831177e-28"
+   ],
+   [
+    "0.0040000000000000036",
+    "3.24481069e-21"
+   ],
+   [
+    "-0.0040000000000000036",
+    "3.24481069e-21"
+   ],
+   [
+    "0.008000000000000007",
+    "1.199688823e-17"
+   ],
+   [
+    "-0.008000000000000007",
+    "1.199688823e-17"
+   ]
+  ],
+  "pente_fit": 11.9773,
+  "n_points_fit": 4,
+  "stabilite_dps": 5.251129148233953e-12,
+  "parite": 5.304826729403114e-12,
+  "reserve": "PAS une derivation : l'ordre nomme (12 = valeur propre -12 du tower de Casimir de T.L, 12 fermions par generation) qualifie l'extremite de la secante V557 ; il ne calcule pas le splitting",
+  "pass": true,
+  "wall_time_s": 15.3
+ },
+ "checks": [
+  {
+   "name": "E2 : stabilite dps 50 vs 70 <= 1e-6 relatif (4 points)",
+   "pass": true,
+   "detail": "max = 5.25e-12"
+  },
+  {
+   "name": "E3 : pairite C10(pi/4 + delta) = C10(pi/4 - delta) <= 1e-8 relatif (zero pair, extremum)",
+   "pass": true,
+   "detail": "max = 5.30e-12"
+  },
+  {
+   "name": "E4 : C10(1/5) mpmath rejoue le float64 <= 1e-10 relatif",
+   "pass": true,
+   "detail": "mp = 1.570180607069e+00 f64 = 1.570180607069e+00"
+  },
+  {
+   "name": "E5 : V559 rejoue - fit float64 [0,05 ; 0,09] = 8,63 +/- 0,02 (artefact du plancher machine)",
+   "pass": true,
+   "detail": "pente = 8.631"
+  }
+ ]
+}
