@@ -974,3 +974,32 @@ def fig9_tangent_algebra():
                  "velocities commute", fontsize=14.5)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     save(fig, "fig9_tangent_algebra.png")
+
+
+def fig30_phase_classes():
+    """V555: the exact integer census behind the 63 even phase classes —
+    the 3^10 length-10 words sorted by the Cartan half-eigenvalue sum."""
+    import json
+    with open(exp("V555_arithmetique_exacte",
+                  "results", "v555_arithmetique_exacte.json")) as f:
+        e5 = json.load(f)["data"]["e5"]
+    tab = {int(k): int(v) for k, v in e5["table_k_count"].items()}
+    ks = sorted(tab)
+    counts = [tab[k] for k in ks]
+    fig, ax = plt.subplots(figsize=(8.6, 3.9))
+    ax.bar(ks, counts, width=1.7, color=C_ROOT, alpha=0.85, lw=0)
+    ax.set_yscale("log")
+    ax.set_xlabel(r"class index $k$ (sum of the Cartan half-eigenvalues "
+                  r"$\{-16,-6,2\}$ along the word)")
+    ax.set_ylabel("words with index $k$ (log, exact integers)")
+    ax.set_title("The exact phase-class census: %d classes over "
+                 "$k\\in[%d,\\,%d]$, $\\sum$ counts $= 59049 = 3^{10}$, "
+                 "no float" % (e5["classes"], e5["k_range"][0],
+                               e5["k_range"][1]), fontsize=12.5)
+    ax.annotate("the same census certifies the 63 even phase classes\n"
+                "of the clock filter (V202): integer arithmetic, "
+                "agreement exact",
+                xy=(0.985, 0.94), xycoords="axes fraction", ha="right",
+                va="top", fontsize=10, color="0.25")
+    fig.tight_layout()
+    save(fig, "fig30_phase_classes.png")

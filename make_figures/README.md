@@ -1,4 +1,4 @@
-# make_figures — the 25 publication figures, one command
+# make_figures — the 27 publication figures, one command
 
 Every figure in `doc/final_publication.md` is **computed from the construction**;
 none contains hand-entered data. This package is the single entry point.
@@ -10,7 +10,7 @@ after regenerating, rebuild the PDFs with
 [CL10 README](../README.md).
 
 ```bash
-python3 -m make_figures                # all 25 figures -> doc/figures/
+python3 -m make_figures                # all 27 figures -> doc/figures/
 python3 -m make_figures --only 7 12    # a subset, by paper number
 python3 -m make_figures --fast         # skip the two slow GPU figures (1, 2)
 python3 -m make_figures --cpu          # force the numpy backend

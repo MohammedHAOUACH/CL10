@@ -1,8 +1,8 @@
-"""CL10 publication figures: 25 figures, all computed from the construction.
+"""CL10 publication figures: 27 figures, all computed from the construction.
 
 One command regenerates everything:
 
-    .venv/bin/python -m make_figures            # all 25, GPU if cupy is there
+    .venv/bin/python -m make_figures            # all 27, GPU if cupy is there
     .venv/bin/python -m make_figures --only 7 12 19   # a subset
     .venv/bin/python -m make_figures --cpu      # force the numpy backend
     .venv/bin/python -m make_figures --fast     # skip the two slow GPU figures
@@ -61,6 +61,8 @@ def _figures():
         (26, clocks.fig26_clock_window),
         (27, clocks.fig27_weighed_fifth),
         (28, scales.fig28_rung_ruler),
+        (29, clocks.fig29_census_ordres),
+        (30, residuals.fig30_phase_classes),
     ]
 
 YOUNG = 1

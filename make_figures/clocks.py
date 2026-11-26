@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .style import exp, save
-from .style import C_ALG, C_FIT, C_GUT, C_SU2, C_SU3, C_ZERO
+from .style import C_ALG, C_FIT, C_GUT, C_ROOT, C_SU2, C_SU3, C_ZERO
 
 
 def _load(name, fn):
@@ -245,3 +245,55 @@ def fig27_weighed_fifth():
     fig.subplots_adjust(left=0.07, right=0.98, top=0.80, bottom=0.12,
                         wspace=0.17)
     save(fig, "fig27_weighed_fifth.png", tight=False)
+
+
+def fig29_census_ordres():
+    """The census of 299 orderings of the 45 factors (V556): the order-8
+    closure at pi/4 is carried by the ordering (79 hold, 220 break), while
+    U(pi/2) = +-w holds for every one of them."""
+    cen = _load("V556_census_ordres", "v556_census_ordres.json")["census"]
+    table = cen["table"]
+    FAM = [("canonique", "canonique"), ("rotation", "rotations"),
+           ("renverse", "reversal"), ("adjacent", "adjacent"),
+           ("etape", "stages"), ("melange", "shuffles")]
+    import re
+    fig, (axA, axB) = plt.subplots(
+        1, 2, figsize=(11.5, 4.4), gridspec_kw={"width_ratios": [1.25, 1.0]})
+    rng = np.random.default_rng(556)
+    for slot, (pref, _lab) in enumerate(FAM):
+        rows = [e for e in table
+                if re.sub(r"_?\d+$", "", e["ordre"]) == pref]
+        xs = slot + rng.uniform(-0.26, 0.26, len(rows))
+        ys8 = [e["err8"] for e in rows]
+        closed = [(x, y) for x, y in zip(xs, ys8) if y < 1e-9]
+        broke = [(x, y) for x, y in zip(xs, ys8) if y >= 1e-9]
+        axA.plot([p[0] for p in closed], [p[1] for p in closed],
+                 "o", ms=5, color=C_SU3, mec="none")
+        axA.plot([p[0] for p in broke], [p[1] for p in broke],
+                 "o", ms=5, color=C_ZERO, mec="none")
+        axB.plot(xs, [e["err4"] for e in rows], "o", ms=5, color=C_ALG,
+                 mec="none")
+        axB.plot(xs, [e["errw"] / 2.0 for e in rows], "s", ms=4.5,
+                 mfc="none", mec=C_ROOT, mew=1.1)
+    axA.axhline(1e-9, color="0.3", ls="--", lw=1.1)
+    axA.text(5.32, 3e-10, r"$10^{-9}$", fontsize=10, color="0.3", ha="right")
+    axA.set_ylim(1e-17, 4e0)
+    axB.set_ylim(1e-17, 3.2)
+    for ax in (axA, axB):
+        ax.set_xticks(range(6))
+        ax.set_xticklabels([lab for _p, lab in FAM], fontsize=10.5)
+        ax.set_xlim(-0.7, 5.7)
+    axA.set_ylabel(r"closure defect $\max\,|U(\pi/4)^8 - I|$ (log)")
+    axA.set_title("(a) the order-8 closure at $\\pi/4$: held by 79 orderings,\n"
+                  "     destroyed by 220 (green closes, red breaks)",
+                  fontsize=12)
+    axB.axhline(1e-15, color="0.3", ls=":", lw=1.0)
+    axB.set_ylabel("defect (log) / sign of $U(\\pi/2)$")
+    axB.set_title("(b) every ordering: $U(\\pi/2)^4 = I$ to machine floor\n"
+                  "     ($\\leq 9.8\\times10^{-16}$) and $U(\\pi/2) = \\pm w$ "
+                  "(sign $=$ parity)", fontsize=12)
+    fig.suptitle("The ordering carries the quantization: a census of 299 "
+                 "orderings of the 45 factors", fontsize=13.5, y=0.975)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.80, bottom=0.12,
+                        wspace=0.16)
+    save(fig, "fig29_census_ordres.png", tight=False)
