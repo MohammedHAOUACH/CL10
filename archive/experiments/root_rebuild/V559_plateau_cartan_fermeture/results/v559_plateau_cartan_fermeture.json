@@ -1,0 +1,77 @@
+{
+ "status": "PLATEAU-CARTAN-UNIQUE",
+ "verdict": "PLATEAU-CARTAN-UNIQUE",
+ "data": {
+  "n_points": 62832,
+  "min_hors_plateau": "np.float64(1.1078051249096705e-15)",
+  "plateaux": [
+   {
+    "centre": "0.7853981633974483",
+    "largeur": 0.08439980263654778
+   },
+   {
+    "centre": "3.9269908169872414",
+    "largeur": 0.08439980263654778
+   }
+  ],
+  "n_runs_total": 8,
+  "ordre_zero_pi4": 8.631,
+  "ordre_zero_pts": [
+   [
+    "0.05",
+    "np.float64(9.572895531883174e-10)"
+   ],
+   [
+    "0.06",
+    "np.float64(4.0106146702309525e-09)"
+   ],
+   [
+    "0.07",
+    "np.float64(9.704342961158742e-09)"
+   ],
+   [
+    "0.08",
+    "np.float64(6.039193624698957e-08)"
+   ],
+   [
+    "0.09",
+    "np.float64(1.4204835371844915e-07)"
+   ]
+  ],
+  "reserve": "PAS une derivation : le plateau elit l'angle de fermeture (pi/4 mod pi, miroir 5 pi/4) ; 1/5 reste un input ; la pente V557 garde sa reserve V541 ; le plateau nomme l'extremite de la secante, ne calcule pas le splitting",
+  "pass": true,
+  "wall_time_s": 8.9
+ },
+ "checks": [
+  {
+   "name": "T0 : grille periode complete [0 ; 2pi) = 62832 points (booke 62832)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E1 : plateaux exactement {pi/4, 5 pi/4} (miroir) et 6 autres angles fermes ponctuels",
+   "pass": true,
+   "detail": "centres = [0.25, 1.25]"
+  },
+  {
+   "name": "E2 : ordre du zero consigne par fit log-log (booke ~9 ; obtenu 8.63) - consigne, non juge",
+   "pass": true,
+   "detail": "pente = 8.631"
+  },
+  {
+   "name": "E3 : symetrie C10(g) = C10(g + pi) sur 64 points <= 1e-12",
+   "pass": true,
+   "detail": "max ecart = 2.20e-13"
+  },
+  {
+   "name": "E4 : C10(1/5) >= 1e-2 (l'horloge implantee n'est pas sur le plateau)",
+   "pass": true,
+   "detail": "C10(1/5) = 1.570e+00"
+  },
+  {
+   "name": "T0-V558 : Tr(C step(pi/4)^10) au plancher machine (5/5 generateurs <= 1e-13)",
+   "pass": true,
+   "detail": "max = 2.28e-15"
+  }
+ ]
+}

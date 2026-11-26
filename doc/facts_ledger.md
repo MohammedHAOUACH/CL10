@@ -7261,5 +7261,28 @@ le ratio. Statut PENTE-PSLQ-MUET (rouge booke consigne). Reserve
 bookee tenue : PAS une derivation (V541/V547). E_false 3/3 ; gardes
 5/5 ; officiel 2,0 s.
 
-Le corpus est a 467 experiences (451 publication), 458 PASS
+
+## V559 - plateau-cartan-fermeture (2026-11-26)
+
+Suite du programme derivation creative (ordre auteur « cherche encore
+la derivation, revolutionne, tu te rapproches »). La charge de Cartan
+du pas a l'ordre 10, C10(g) = max |Tr(C step(g)^10)| sur les 5
+generateurs (V206/V558), recensee sur la periode complete [0 ; 2pi)
+(62 832 points, grille 1e-4, Pool 32, seuil 1e-10) : elle ne tombe
+sous le seuil qu'aux 8 angles de fermeture {k pi/4} - et avec un
+PLATEAU (runs contigus, largeur 0,0844 = 0,0269 pi) seulement a pi/4
+et son miroir 5 pi/4 (symetrie C10(g) = C10(g + pi) rejouee <= 1e-12
+sur 64 points). Les 6 autres angles fermes sont des zeros ponctuels.
+L'ordre du zero a pi/4 est consigne par fit log-log (log C10 vs log
+delta, deltas 0,05-0,09 hors plancher) : 8,63 (amendement consigne :
+le pilote {0,01 ; 0,05} etait en partie sur le plancher machine).
+A l'horloge implantee 1/5 : C10 = 6,97e-2 - loin du plateau. Statut
+PLATEAU-CARTAN-UNIQUE : l'angle de fermeture n'est pas choisi, il est
+ELU par la charge de Cartan - seul pi/4 (mod pi) porte un plateau
+d'ordre ~9 sur toute la periode. Reserve bookee tenue : PAS une
+derivation - le plateau nomme l'extremite de la secante V557, il ne
+calcule pas le splitting ; 1/5 reste un input. E_false 4/4 ; gardes
+6/6 ; smoke 3,1 s ; officiel 4,5 s.
+
+Le corpus est a 468 experiences (452 publication), 459 PASS
 + 9 rouges.

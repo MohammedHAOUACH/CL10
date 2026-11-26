@@ -15308,3 +15308,46 @@ review/pre_registrations_root.md, V558)
 - PRECEDENTS : V557 (pente epinglee), V533 t1 (PSLQ muet du ratio),
   V209/V233 (ancre de fermeture), V206 (machine de lecture), V555
   (arithmetique exacte tenue).
+
+## V559 - plateau-cartan-fermeture (booking 2026-11-26, ordre auteur
+« cherche encore la derivation, révolutionne, tu te rapproches » ;
+144e experience ; reservations review/pre_registrations_root.md, V559)
+
+- FAIT NOUVEAU consigne a l'inscription (pilot 2026-11-26, 32 threads,
+  4,7 s) : la charge de Cartan du pas a l'ordre 10,
+  C10(g) = max |Tr(C step(g)^10)| sur les 5 generateurs (definition
+  V206/V558), scannee sur la periode complete [0 ; 2pi) en grille 1e-4
+  (62 832 points), ne tombe sous 1e-10 QU'AUX 8 angles de fermeture
+  {k pi/4} - et avec un PLATEAU de largeur 0,0844 (0,0269 pi) seulement
+  a pi/4 et 5 pi/4 (miroir par C10(g) = C10(g + pi), a verifier garde).
+  Les autres angles fermes (0, pi/2, pi, 3 pi/2, 3 pi/4, 7 pi/4) sont
+  des zeros ponctuels. Decroissance en loi de puissance d'ordre ~9
+  (fit numerique 8,7 entre delta 0,02 et 0,05 - consigne, non juge).
+  A l'horloge implantee 1/5 : C10 = 6,97e-2 - loin du plateau.
+- MESURE (liste figee a l'inscription). (1) Recensement C10 sur
+  [0 ; 2pi) grille 1e-4 (62 832 points, Pool 32, seuil 1e-10,
+  plateaux = runs contigus sous le seuil, largeur >= 0,05) ; (2) ordre
+  du zero a pi/4 par fit log-log (log C10 vs log delta) sur delta dans
+  {0,05 ; 0,09} (5 points hors plancher machine - amendement consigne
+  a l'inscription : le pilote {0,01 ; 0,05} etait en partie SUR le
+  plancher 1e-13, deltas releves) consigne ; (3) symetrie C10(g) =
+  C10(g + pi) rejouee sur 64 points <= 1e-12 ; (4) C10(1/5) rejouee
+  >= 1e-2 (l'horloge implantee n'est pas sur le plateau).
+- STATUT booke. PLATEAU-CARTAN-UNIQUE si les plateaux (largeur >=
+  0,05 a seuil 1e-10) sont exactement {pi/4, 5 pi/4} et les 6 autres
+  angles fermes ponctuels ; PLATEAU-CARTAN-CENSUS sinon (multiplicite
+  inattendue, rouge consigne).
+- GARDES E_false bookees. (1) V558 rejoue : Tr(C step(pi/4)^10) = 0
+  exact (5/5 generateurs) ; (2) la symetrie pi ne cree pas de faux
+  plateau (miroir consigne, pas compte comme plateau independant -
+  5 pi/4 = pi/4 + pi consigne comme miroir) ; (3) C10(1/5) >= 1e-2 ;
+  (4) aucun point de la grille hors angles fermes (a 1e-3 pres) ne
+  descend sous 1e-10 hors des deux plateaux.
+- RESERVE bookee : PAS une derivation - le plateau elit l'angle de
+  fermeture (le clock ferme n'est pas choisi, il est elu par la charge
+  de Cartan) ; l'horloge implantee 1/5 reste un input ; la pente
+  V557 (0,553 sigma) garde sa reserve V541. Le plateau ne calcule pas
+  le splitting, il nomme l'extremite de la secante.
+- PRECEDENTS : V558 (norme de Cartan exacte nulle a pi/4), V557
+  (pente epinglee), V206 (machine), V209 (fermeture), V505 (periode
+  complete, idiome grille - ici 1e-4 juge).
