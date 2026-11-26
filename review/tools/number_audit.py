@@ -78,6 +78,11 @@ DERIVED = {
     r"8.2\times10^{-11}": r"the unwashed delta_B_0param = 6.8134e-10 (V55) times the booked washout kappa_f = 0.12: 8.18e-11",
     r"8.0\times10^{3}": r"the V296 ledger gap: eps_CP = 4.857e-6 (V55 eta_cp/structure/eps_CP) over eta_B = 6.1e-10: 7.96e3",
     r"7.3\times10^{-14}": r"V370 total first-order leakage on the FIRST cached eigenbasis, recorded in experiments/dynamics_spectrum/V370_singlet_leakage/run_notes.md (the artifact stores the rebuilt-basis value 8.78e-14)",
+    r"524.86": r"boundary-slice curvature -34524.8594 (facts_ledger l.6360, the O2 dossier replay); printed rounded to -34 524.86",
+    r"1.36\times10^{12}": r"1 361 653 052 500 mixed-quanta motifs certified by meet-in-the-middle (V489_treillis_quanta_mixtes, facts_ledger l.5773); printed to three digits",
+    r"2.46\times10^{13}": r"lambda_B^-1 = 2.4619e+13, the inverse-target scan grid (facts_ledger l.6346, the O7 supply census); printed to three digits",
+    r"4.97\times10^{-6}": r"relative miss 4.97e-06 of alpha = (-5+4sqrt6)/6 at clock pi*13/144 (facts_ledger l.6047/6087, the O8 clock-side scan)",
+    r"5.2832": r"2pi - 1 at the quantized slope v2 = 2pi exactly (V526-quater/V529 conjoined battery, facts_ledger l.6694-6697): 5.283185307, printed to five digits",
 }
 
 # a number whose own sentence cites a source is backed by that source: the

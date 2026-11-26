@@ -106,10 +106,12 @@ def fig28_rung_ruler():
     ax.set_xlabel("rung $n$ on the ruler $M_P/(16\\pi)^n$  "
                   "(measured masses, PDG)")
     ax.set_ylabel("mass [GeV]  (log)")
+    rz = {row["masse"]: row["barreau"] for row in census}
     ax.set_title("The rung-10 ruler saturated: one measured mass on the "
                  "carrier's rung\n"
-                 r"($m_Z$ misses by $0.006$, $m_W$ by $0.039$ - "
-                 r"the Higgs sits at $m_H/m_B = 1.061$)", fontsize=12.5)
+                 f"($m_Z$ at rung {rz['m_Z']:.3f}, $m_W$ at "
+                 f"{rz['m_W']:.3f} - the Higgs sits at $m_H/m_B = 1.061$)",
+                 fontsize=12.5)
     fig.tight_layout()
     save(fig, "fig28_rung_ruler.png")
 
