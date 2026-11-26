@@ -7195,5 +7195,24 @@ ordres) : ROUGE booke. E_false(3) FAUX (canonique rejoue V131 :
 err8 4,962e-15, errw 2,449e-16). Statut CENSUS-ORDRE-FAMILLE.
 E_false 1/3 ; gardes 3/7 ; officiel 1,3 s.
 
+## LEAN - formalisation Lean des identites du papier court (2026-11-26)
+
+Port Lean des identites exactes de `doc/paper_exact.md` (`LEAN/`,
+toolchain 4.36.0 + mathlib v4.36.0, `lake build` vert, 64 theoremes et
+lemmas, 0 `sorry`). Couches : relations Cl(10,0), `w`, `U(pi/2) = w`,
+ordre 8, unitarite, `det U2 = 1` (Clifford/Step) ; anomalies non
+triviales = 0, `Tr Y^2(5) = 5/6`, `5/3`, `20/12` (Matter) ; table
+`f_ABC` certifiee V555 (720 entiers), antisymetrie, Jacobi 45^4 defaut
+0, casimir adjoint `64 delta`, spineur `45` (Link) ; `S_n` table 4,
+`EGF(1) = 3046952831/159667200`, ancre mu, negatif-factoriel
+4015339776/1181, min-polynome `x^3 + 40x^2 + 208x - 1536` de `T.L`
+(Words) ; coefficient `3/10`, echelle `0, 96/5, 144/5`, singulet `-64`
+(Composite) ; 63 classes de phase, 59 049 mots, periode et parite
+(Loop). Frontiere consignee dans `LEAN/README.md` : les 42 preuves
+`native_decide` sont des tests compilés (pas le noyau) ; les enonces
+machine (theoreme 8, tour 32+288+1120, bloc-spin, census 299 ordres,
+croisements) ne sont pas formalises. Aucune experience nouvelle :
+corpus inchange.
+
 Le corpus est a 465 experiences (449 publication), 456 PASS
 + 9 rouges.

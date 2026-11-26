@@ -27,7 +27,7 @@ The novelty claim is itemized with the prior work named for everything that is *
 
 Why this object matters for physics is one sentence, since the paper itself develops no phenomenology: it is a finite, causal, machine-checkable substrate on which a phenomenological program could be built without ever leaving certified identities — the declared singlet phases are where masses would enter — and Section 8 states exactly what such a program would have to supply.
 
-A note on method, since every number is machine-checked: each quantity below was computed by a numbered, publicly archived script whose output artifacts are stored in the repository; by *certified* we mean computed once, archived as a machine-readable artifact, and replayed by a single certification script against those artifacts before submission (Section 10). Each check is pre-registered: the quantities and their acceptance tests are fixed before the computation is run; this paper reports the outcome. Where a statement is an identity of a structure whose data are integers or rationals — the anomaly bookkeeping, the trace normalization, the link algebra, the phase census — it is additionally verified in exact arithmetic, with zero deviation; elsewhere the printed machine deviation is the honest floor, and the word "exact" marks the identity, not the numerics.
+A note on method, since every number is machine-checked: each quantity below was computed by a numbered, publicly archived script whose output artifacts are stored in the repository; by *certified* we mean computed once, archived as a machine-readable artifact, and replayed by a single certification script against those artifacts before submission (Section 10). Each check is pre-registered: the quantities and their acceptance tests are fixed before the computation is run; this paper reports the outcome. Where a statement is an identity of a structure whose data are integers or rationals — the anomaly bookkeeping, the trace normalization, the link algebra, the phase census — it is additionally verified in exact arithmetic, with zero deviation; elsewhere the printed machine deviation is the honest floor, and the word "exact" marks the identity, not the numerics. This exact-arithmetic layer is additionally formalized in Lean (`LEAN/`: 64 theorems and lemmas over the certified integer data, `lake build` green, no `sorry`), so the identities of Sections 3–6 are re-checked by the Lean kernel or its compiled evaluator; the machine-precision statements remain archived measurements.
 
 ## 2. The construction
 
@@ -276,6 +276,7 @@ Every number printed above is reproduced, before submission, by one certificatio
 | orbit census | `V549_compte_egal_barreau` |
 | order census ($299$ re-orderings) | `V556_census_ordres` |
 | exact-arithmetic verification (Th. 2, 3, 7, 10) | `V555_arithmetique_exacte` |
+| Lean formalization of the exact identities | `LEAN/` (64 theorems, `lake build`) |
 | tangent algebra, non-abelian cost | `V120_entangling_bond`, `V121_three_axis_bond` |
 | certification of this paper's numbers | `V554_certification_papier_exact` |
 
