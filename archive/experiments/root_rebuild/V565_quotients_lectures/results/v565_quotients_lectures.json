@@ -1,0 +1,48 @@
+{
+ "quotient_ancres": 1.297599224598238,
+ "n_lectures": 626,
+ "n_paires": 195625,
+ "n_hits": 8,
+ "hits_top3": [
+  [
+   0.3665191429188092,
+   1.5103810834566314,
+   1.061035330175163
+  ],
+  [
+   0.25750759455654043,
+   1.335176877775662,
+   1.0611172597482916
+  ],
+  [
+   1.218168579963389,
+   1.4024967203525862,
+   1.0606827424246028
+  ]
+ ],
+ "checks": [
+  {
+   "name": "E1 : coef(1/5) et coef(pi/4) rejoues <= 1e-12 (ancres V233/V557)",
+   "pass": true,
+   "detail": "coef(1/5) = 2.0881068659066884 ; coef(pi/4) = 2.7095258500787756"
+  },
+  {
+   "name": "E2 : quotient des ancres coef(pi/4)/coef(1/5) = 1.297599 hors fenetre (ecart relatif 0.2230)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E3 : compte de paires == C(626, 2) = 195625",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E4 : 1/0,0844 != 12 strict et 12520/100 / 11800/100 == 313/295 strict (consignes V564 rejouees)",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "status": "QUOTIENTS-DANS-FENETRE",
+ "duree_s": 228.4,
+ "smoke": false
+}

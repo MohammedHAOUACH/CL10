@@ -15518,3 +15518,100 @@ review/pre_registrations_root.md, V563)
 - PRECEDENTS : V562 (graphe K_10,10, 45 plans), V561 (ordre 12
   classe 4), V541 (exposant 3/4, entier de boucle 3), V206
   (machine), V126 (generateurs racine).
+
+## V564 - splitting-rationnel-313-295 (booking 2026-11-26, ordre
+auteur « fait ce qui reste a mesurer » ; 149e experience ;
+reservations review/pre_registrations_root.md, V564)
+
+- QUESTION. Le programme mecanisme est clos (V547) et la chaine
+  3/4 est ancre dans la structure (V559-V563) ; il reste deux
+  grandeurs MESUREES : la valeur du splitting m_H/m_B et
+  l'horloge implantee 1/5. « Fais ce qui reste a mesurer » : on ne
+  derive pas ces grandeurs (theoreme V309/V326 pour l'horloge ;
+  chaine m_H <- m_B declaree pour le splitting, V533 t3), on les
+  MESURE exactement - quelle est leur forme exacte, et les candidats
+  certifies les atteignent-ils ?
+- PILOTES consignes a l'inscription (mpmath dps50, deja verifies) :
+  (P1) le ratio certifie V533 t0_ancres.ratio = 1,0610169491525423
+  est EXACTEMENT rationnel : Fraction strict = 313/295 ; et
+  313/295 == rung_mH/rung_mB = 9,9861/10,0012 exactement en
+  Fraction (les lectures de barreau, tolerance 0,06 consigne V532) ;
+  (P2) c_requise = (313/295)^(-4/3) = 0,92406723429378017... en
+  mpmath exact rationnel ; l'ancre V541 (0,9240671752479537, float
+  du ratio float64) en differe a 5,9e-8 - amendement consigne : la
+  valeur exacte rationnelle est la bonne, l'ecart sigma recompte
+  0,17358528710150288 (l'ancre V541 0,17359263258883417 reposait
+  sur le float64) ; (P3) 1/5 = Fraction(1,5) exact ; c_resolu =
+  0,92546257898452342 +/- 0,00803838109809 (V467, rejoue).
+- MESURE (liste figee) : rejouer les jsons OFFICIELS V533 (ratio,
+  rungs, dratio, t2_candidats), V541 (c_requise, ecart_sigma,
+  sigma), V467 (c_resolu) ; Fraction strict du ratio ; egalite
+  exacte ratio == rung_mH/rung_mB en Fractions (les deux floats64
+  se lisent 99861/10000 et 100012/100000 exactement) ; c_requise
+  exacte mpmath ; ecart sigma recompte ; candidats certifies V533
+  t2 (e^(3/16pi), 1+3/16pi, (1+1/45)^3, c^(-3/4), 1+3/16pi+
+  3/(16pi)^2, etc.) et V557 (pente secante 1,06153217251) evalues
+  contre 313/295 en mpmath : AUCUN n'egale 313/295 (ecarts
+  consigns) ; structure V559-V563 (largeur 0,0844, ordre 12, 100
+  aretes, 20+25) evaluee contre 313/295 : 1/0,0844 = 11,8483
+  (1,2 % de 12, non egal), 12/11,3125 = 1,0608 (non egal) -
+  consignes, non jugees.
+- VERDICTS boques : SPLITTING-RATIONNEL-313-295 (tout passe : le
+  reste a mesurer a une FORME EXACTE - rationnel 313/295 issu des
+  lectures de barreau, horloge 1/5 exacte, et aucun objet certifie
+  n'atteint la valeur) ou MESURE-HORS-CADRE (rouge consigne : une
+  garde tombe).
+- GARDES E_false bookees. (1) ratio == Fraction(313,295) strict et
+  == rung_mH/rung_mB strict en Fractions ; (2) c_requise exacte
+  mpmath a 5,9e-8 de l'ancre float V541, ecart sigma recompte
+  0,173585... ; (3) 1/5 exact, c_resolu rejoue == l'ancre V467 ;
+  (4) les 7+1 candidats certifies tous != 313/295 (ecarts > 1e-4
+  relatifs consigns).
+- RESERVE bookee : PAS une derivation - la forme exacte du datum
+  n'est pas une cause ; le rationnel 313/295 est la lecture des
+  masses au barreau (datum), pas un objet de la construction.
+- PRECEDENTS : V533 (ratio, t3 chaine declaree), V541 (3/4,
+  c_requise), V467/V469 (fenetre d'horloge), V557 (pente secante),
+  V558 (PSLQ muet), V560-V563 (structure du zero elu).
+
+## V565 - quotients-lectures-313-295 (booking 2026-11-26, ordre
+auteur « fait ce qui reste a mesurer » + « utilise les 32 threads du
+cpu » ; 150e experience ; reservations
+review/pre_registrations_root.md, V565 ; idiom lectures V206 +
+Pool(32) copie de V557)
+
+- QUESTION. V564 certifie : le reste a mesurer a une forme exacte —
+  splitting = 313/295 (datum decimal 125,20/118,00), horloge = 1/5.
+  Aucun objet certifie n'atteint 313/295 (8 candidats V533 t2 +
+  pente V557, ecarts > 1e-4). Mesure 32 threads : la TABLE des
+  lectures certifiees V206 (grille pi*p/q reduite q <= 64 + les deux
+  horloges adoptees, 627 lectures comme V557) contient-elle une PAIRE
+  de lectures dont le QUOTIENT tombe dans la fenetre certifiee du
+  datum, +/- 0,000932 ? (V557 jugeait les pentes secantes =
+  differences ; ici les quotients — le datum est un ratio de masses,
+  un quotient est la forme naturelle.)
+- PILOTES consignes a l'inscription : (P1) lectures rejouees ==
+  V557 : coef(1/5) = 2,088106865906787 et coef(pi/4) = 2,70952585007
+  87756 <= 1e-12 ; (P2) le quotient des deux ancres 2,7095258500787756
+  / 2,088106865906787 = 1,297598... n'est PAS dans la fenetre
+  (ecart 0,2366 relatif) — le quotient des horloges adoptees n'est pas
+  le datum ; (P3) smoke q <= 16, officiel q <= 64, Pool(32) sur les
+  lectures coef.
+- MESURE (liste figee) : grille + lectures (Pool 32) ; sur toutes les
+  paires (i < j) de lectures non None : quotient q_ij = c_i/c_j ;
+  hits |q_ij - 313/295| <= 0,000932 ; consigner le compte de hits,
+  les 3 plus proches, et le compte global de paires. Statut booke :
+  QUOTIENTS-HORS-FENETRE si 0 hit, QUOTIENTS-DANS-FENETRE si >= 1
+  hit (les deux statuts sont verts — la mesure est jugee par ses
+  gardes, le compte est consigne).
+- GARDES E_false bookees. (1) coef(1/5) et coef(pi/4) rejoues
+  <= 1e-12 ; (2) quotient des ancres hors fenetre (0,2366 relatif) ;
+  (3) le compte de paires == C(n_lect, 2) avec n_lect rejoue ;
+  (4) 1/0,0844 != 12 strict (consigne V564 rejouee, garde de
+  cohérence de la chaine).
+- RESERVE bookee : PAS une derivation — un hit eventuel serait une
+  coincidence de table (precedent V557 : 15 hits de pentes, la
+  fenetre est rare mais n'elit rien) ; zero hit = la table ne produit
+  pas le datum en forme de quotient.
+- PRECEDENTS : V557 (grille + pentes secantes + Pool 32), V564
+  (313/295 exact), V533 (fenetre), V206/V209 (machine, ancres).

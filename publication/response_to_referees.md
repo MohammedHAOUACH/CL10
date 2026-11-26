@@ -159,5 +159,5 @@ rejouabilité.
 7/7 sur le manuscrit replié (littéraux étendus aux quatre croisements,
 amendement consigné à l'inscription ; paragraphe « l'angle de fermeture
 élu par la charge de Cartan » ajouté sans nombre ≥ 6 chiffres nouveau) ;
-corpus 472 expériences (456 publication), 462 PASS + 10 rouges (V556
+corpus 473 expériences (457 publication), 463 PASS + 10 rouges (V556
 rouge consigné, non caché).

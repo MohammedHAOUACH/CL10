@@ -7371,5 +7371,56 @@ CYCLE-UN-CORDES-TROIS. Reserve bookee tenue : PAS une derivation -
 combinatoire du zero au point elu, splitting non calcule, 1/5 reste
 un input. E_false 5/5 ; gardes 5/5 ; smoke 1,9 s ; officiel 1,9 s.
 
-Le corpus est a 472 experiences (456 publication), 462 PASS
+
+
+## V564 - splitting-rationnel-313-295 (2026-11-26)
+
+Suite du programme derivation creative (ordre auteur « fait ce qui
+reste a mesurer »). Les deux grandeurs restantes MESUREES ont une
+FORME EXACTE certifiee, et rien de la structure ne les produit.
+(1) Le splitting : le float64 certifie V533 (1,0610169491525423) est
+EXACTEMENT float(313/295), et 313/295 == 12520/100 / 11800/100 en
+Fractions strictes — le datum decimal exact (m_H = 125,20 mesuree,
+m_B = 118,00 declaree, F7) ; le Fraction strict du float64 est
+2389197768418585/2251799813685248 (denom 2^51, artefact de base 2,
+consigned) ; limit_denominator(1e6) = 313/295. (2) L'horloge :
+1/5 = Fraction(1,5) exact ; c_resolu rejoue == 0,92546257898452342
+(V467) ; c_requise exacte = (313/295)^(-4/3) = 0,92406723429378017
+en mpmath dps50 — l'ancre V541 (0,9240671752479537) en differe a
+5,9e-8 (float64) ; ecart sigma recompte sur la valeur exacte
+0,17358528710150288 (amendement consigne a l'inscription :
+l'ancre 0,17359263258883417 reposait sur le float64 ; meme
+discriminee). (3) Aucun objet certifie n'atteint 313/295 : les 8
+candidats V533 t2 + la pente secante V557 (1,06153217251) sont tous
+a > 1e-4 relatif (min 1,4e-4 : 1+3/16pi+3/(16pi)^2) ; la structure
+du zero elu non plus (1/0,0844 = 11,8483, 1,2 % de 12 ; 12/11,3125
+= 1,060773) — consignes, non juges. Statut SPLITTING-RATIONNEL-
+313-295. Reserve bookee tenue : PAS une derivation — la forme
+exacte du datum n'est pas une cause ; 313/295 est la lecture des
+masses au barreau, pas un objet de la construction. E_false 4/4 ;
+gardes 4/4 (+ T0 5/5) ; smoke 0,0 s ; officiel 0,0 s.
+
+
+## V565 - quotients-lectures-313-295 (2026-11-26)
+
+Suite du programme derivation creative (ordre auteur « fait ce qui
+reste a mesurer » + « utilise les 32 threads du cpu »). V564 certifie
+la forme exacte du datum (313/295) ; V565 demande si la TABLE des
+lectures certifiees V206 produit le datum en forme de QUOTIENT (le
+datum est un ratio de masses — V557 jugeait les differences/pentes,
+ici les quotients). Grille pi*p/q reduite q <= 64 + les deux horloges
+adoptees = 628 horloges, Pool(32) : 626 lectures non None (2 sans
+lecture, consignes) ; C(626,2) = 195 625 paires ; fenetre certifiee
++/- 0,000932 autour de 313/295 : 8 hits (0,0041 %), dont le plus
+proche a 1,8e-05 (1,510381 / 0,366519 = 1,061035330 — 0,02 sigma).
+Le quotient des deux horloges adoptees coef(pi/4)/coef(1/5) =
+1,297599 est HORS fenetre (0,2230 relatif) — la paire elue ne se lit
+pas en quotient du datum. Statut QUOTIENTS-DANS-FENETRE : la fenetre
+est RARE (8/195 625) mais n'elit rien — 8 paires concurrentes, aucune
+ne reproduit 313/295 exactement (le datum reste le quotient decimal
+des masses, V564). Reserve bookee tenue : PAS une derivation (un hit
+de table est une coincidence, precedent V557). E_false 4/4 ; gardes
+4/4 ; smoke 19,3 s ; officiel 228,4 s (Pool 32).
+
+Le corpus est a 474 experiences (458 publication), 464 PASS
 + 10 rouges.

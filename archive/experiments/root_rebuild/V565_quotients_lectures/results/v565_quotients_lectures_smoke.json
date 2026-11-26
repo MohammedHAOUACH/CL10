@@ -1,0 +1,32 @@
+{
+ "quotient_ancres": 1.297599224598238,
+ "n_lectures": 39,
+ "n_paires": 741,
+ "n_hits": 0,
+ "hits_top3": [],
+ "checks": [
+  {
+   "name": "E1 : coef(1/5) et coef(pi/4) rejoues <= 1e-12 (ancres V233/V557)",
+   "pass": true,
+   "detail": "coef(1/5) = 2.0881068659066884 ; coef(pi/4) = 2.7095258500787756"
+  },
+  {
+   "name": "E2 : quotient des ancres coef(pi/4)/coef(1/5) = 1.297599 hors fenetre (ecart relatif 0.2230)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E3 : compte de paires == C(39, 2) = 741",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E4 : 1/0,0844 != 12 strict et 12520/100 / 11800/100 == 313/295 strict (consignes V564 rejouees)",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "status": "QUOTIENTS-HORS-FENETRE",
+ "duree_s": 19.3,
+ "smoke": true
+}

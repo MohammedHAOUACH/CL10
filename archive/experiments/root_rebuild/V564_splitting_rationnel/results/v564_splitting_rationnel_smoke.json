@@ -1,0 +1,72 @@
+{
+ "ratio_exact": "2389197768418585/2251799813685248",
+ "c_requise_exacte": "0.9240672342937801733270287",
+ "ecart_sigma_exact": "0.1735852871015004",
+ "ecarts_candidats_rel": {
+  "e^(3/16pi)": 0.00045527156549520767,
+  "1+3/16pi": 0.0012572364217252397,
+  "(1+1/45)^3": 0.006731325878594249,
+  "(1+3/16pi)(1+1/45)": 0.02093750798722045,
+  "c^(-3/4)": 0.0011309424920127795,
+  "c^(-1)": 0.018401261980830672,
+  "1+1/(4ln45)": 0.004389233226837061,
+  "1+3/16pi+3/(16pi)^2": 0.00013849840255591054,
+  "pente V557 {1/5,pi/4}": 0.00048559389920127793
+ },
+ "consignes_structure_non_jugees": {
+  "1/0,0844 (largeur plateau)": 11.848341232227488,
+  "12/11,3125 (ordre sur pente brute V559)": 1.0607734806629834,
+  "100/45 (aretes sur plans)": 2.2222222222222223,
+  "20/45 (actifs sur plans)": 0.4444444444444444
+ },
+ "checks": [
+  {
+   "name": "T0 : json officiel V533 present avec statut SPLITTING-COINCIDENCE-NOMMEE",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0 : json officiel V541 present avec statut HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0 : json officiel V467 present avec statut C-PINCE-RESOLU-GRAVITE-NOMMEE-MORTE",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T0 : statut V533 = SPLITTING-COINCIDENCE-NOMMEE",
+   "pass": true,
+   "detail": "SPLITTING-COINCIDENCE-NOMMEE"
+  },
+  {
+   "name": "T0 : statut V541 = HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+   "pass": true,
+   "detail": "HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA"
+  },
+  {
+   "name": "E1 : float64 du ratio == float(313/295) strict == 12520/100 / 11800/100 strict (datum decimal exact) ; Fraction strict = 2389197768418585/2251799813685248 (denom 2^51, float64) ; limit_denominator(1e6) = 313/295",
+   "pass": true,
+   "detail": "masses exactes = 313/295"
+  },
+  {
+   "name": "E2 : c_requise exacte = (313/295)^(-4/3) a 5,9e-8 de l'ancre float V541 ; ecart sigma recompte 0,1735852871 (amendement consigne : l'ancre 0,1735926326 etait sur le float64)",
+   "pass": true,
+   "detail": "c_req_exact = 0.9240672342937801733270287 ; ecart = 0.1735852871015004 ; json V541 rejoue"
+  },
+  {
+   "name": "E3 : horloge implantee 1/5 exacte (Fraction(1,5)) ; c_resolu rejoue == 0,92546257898452342 (V467) ; sigma == 0,00803838109809 (V541)",
+   "pass": true,
+   "detail": "c_resolu = 0.9254625789845234"
+  },
+  {
+   "name": "E4 : les 8 candidats V533 t2 + la pente V557 sont tous != 313/295 (ecarts relatifs > 1e-6, min 0.0001385)",
+   "pass": true,
+   "detail": "1+3/16pi+3/(16pi)^2: 0.0001385; e^(3/16pi): 0.0004553; pente V557 {1/5,pi/4}: 0.0004856"
+  }
+ ],
+ "status": "SPLITTING-RATIONNEL-313-295",
+ "duree_s": 0.0,
+ "smoke": true
+}
