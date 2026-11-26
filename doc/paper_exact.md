@@ -144,6 +144,8 @@ A node is a gapless momentum of the $\mathbf{16}$-sector one-step spectrum over 
 
 This is the Nielsen–Ninomiya book [19–21], displayed rather than hidden: the construction contains no Wilson, overlap, or domain-wall term [22–25], and the doublers are not removed. A Wilson-type mass term can be put on the bond and gaps the doublers selectively (Fig. 3), but it re-gaps the physical nodes too unless a node set is chosen by hand; the selection is an input, and no chiral light mode of the construction is known. Section 8 states the consequence.
 
+**The measured remainder.** The two measured quantities of the phenomenological reading have an exact form, certified on the archived verdicts: the mass splitting is exactly the declared decimal datum, $125.20/118.00 = 313/295$ (the certified float64 equals ${\rm fl}(313/295)$ bit for bit), and the implemented clock is exactly $1/5$; the clock value reproducing the datum at the exponent $3/4$ is $0.92406723429378017$, at $0.17\sigma$ of the resolved window. No certified object of the construction produces the datum: the named candidate forms and the secant slope of the named clock pair miss $313/295$ by more than $10^{-4}$ relative, and the quotient table of the certified readings — $195625$ pairs of the clock grid — meets the measured window $8$ times, the closest at $1.8\times10^{-5}$, none reproducing it exactly. The datum has an exact form and no supplier.
+
 ![Brillouin-zone doublers](figures/fig2_brillouin_doublers.png)
 *(a) The gapless set of the $\mathbf{16}$-sector one-step spectrum over the block Brillouin zone: $\Gamma$ plus $12$ node momenta, each with one flat tangent axis. (b) The chiral charges at the nodes sum to $-6$.*
 

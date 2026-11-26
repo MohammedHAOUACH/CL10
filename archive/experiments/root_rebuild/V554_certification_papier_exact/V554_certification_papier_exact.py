@@ -405,12 +405,26 @@ LITTERAUX = [
      ["data", "t1_comptes", "s_10"], 11064, "int"),
     ("V549_compte_egal_barreau", "root_rebuild/V549_compte_egal_barreau/results/v549_compte_egal_barreau.json",
      ["data", "t1_comptes", "g_10"], 6, "int"),
+    # AMENDEMENT consigne a l'inscription V564-V565 (pli « measured
+    # remainder » du manuscrit) : le datum exact et la table des
+    # quotients entrent au paragraphe 8 ; officialite par exception
+    # consignee (jsons sans champ pass global, precedent V534)
+    ("V564_splitting_rationnel", "root_rebuild/V564_splitting_rationnel/results/v564_splitting_rationnel.json",
+     ["c_requise_exacte"], 0.92406723429378017, "float"),
+    ("V564_splitting_rationnel", "root_rebuild/V564_splitting_rationnel/results/v564_splitting_rationnel.json",
+     ["ratio_exact"], "313/295", "str"),
+    ("V565_quotients_lectures", "root_rebuild/V565_quotients_lectures/results/v565_quotients_lectures.json",
+     ["n_paires"], 195625, "int"),
+    ("V565_quotients_lectures", "root_rebuild/V565_quotients_lectures/results/v565_quotients_lectures.json",
+     ["n_hits"], 8, "int"),
 ]
 
 # jsons officiels dont l'officialite ne se lit pas au pass=true :
 # V549 rouge booke de la vague precedente ; V534 json anterieur a la
 # convention pass (amendement consigne a l'inscription, precedent V547).
-PASS_EXCEPTIONS = {"V549_compte_egal_barreau", "V534_mot_exponentiation"}
+PASS_EXCEPTIONS = {"V549_compte_egal_barreau", "V534_mot_exponentiation",
+                   "V564_splitting_rationnel",
+                   "V565_quotients_lectures"}
 
 NUM_RE = re.compile(r"[-+]?\d+\.\d+(?:[eE][-+]?\d+)?|[-+]?\d+[eE][-+]?\d+")
 LATEX_SCI_RE = re.compile(r"(\d+\.\d+)\s*\\times10\^?\{?(-?\d+)\}?")

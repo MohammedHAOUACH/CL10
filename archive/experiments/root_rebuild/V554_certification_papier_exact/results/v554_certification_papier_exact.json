@@ -1475,16 +1475,48 @@
    "obtenu": 6,
    "ok": true,
    "officiel": true
+  },
+  {
+   "exp": "V564_splitting_rationnel",
+   "champ": "c_requise_exacte",
+   "attendu": 0.9240672342937801,
+   "obtenu": 0.9240672342937801,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V564_splitting_rationnel",
+   "champ": "ratio_exact",
+   "attendu": "313/295",
+   "obtenu": "313/295",
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V565_quotients_lectures",
+   "champ": "n_paires",
+   "attendu": 195625,
+   "obtenu": 195625,
+   "ok": true,
+   "officiel": true
+  },
+  {
+   "exp": "V565_quotients_lectures",
+   "champ": "n_hits",
+   "attendu": 8,
+   "obtenu": 8,
+   "ok": true,
+   "officiel": true
   }
  ],
- "n_litteraux": 170,
+ "n_litteraux": 174,
  "t2_manuscrit": {
-  "nombres_ge_6_chiffres": 80,
+  "nombres_ge_6_chiffres": 81,
   "hors_liste": []
  },
  "checks": [
   {
-   "name": "T0/E1 : 170 litteraux bookes resolus dans les jsons officiels ? oui",
+   "name": "T0/E1 : 174 litteraux bookes resolus dans les jsons officiels ? oui",
    "pass": true,
    "detail": ""
   },

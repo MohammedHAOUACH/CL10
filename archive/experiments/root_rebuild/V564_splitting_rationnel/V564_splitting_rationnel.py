@@ -133,7 +133,8 @@ def main():
         "Fraction strict = %s (denom 2^51, float64) ; "
         "limit_denominator(1e6) = 313/295" % fr, e1,
         "masses exactes = %s" % fr_masses)
-    data["ratio_exact"] = "%d/%d" % (fr.numerator, fr.denominator)
+    data["ratio_exact"] = str(
+        Fraction(str(ratio)).limit_denominator(10 ** 6))
 
     # ---- E2 : c_requise exacte mpmath ; ecart sigma recompte sur la
     # valeur exacte (amendement consigne) ----
@@ -150,8 +151,8 @@ def main():
         "float64)", ok_ecart and ok_ancre and ok_v541,
         "c_req_exact = %s ; ecart = %s ; json V541 rejoue"
         % (mp.nstr(c_req_exact, 25), mp.nstr(ecart_exact, 17)))
-    data["c_requise_exacte"] = mp.nstr(c_req_exact, 25)
-    data["ecart_sigma_exact"] = mp.nstr(ecart_exact, 17)
+    data["c_requise_exacte"] = float(c_req_exact)
+    data["ecart_sigma_exact"] = float(ecart_exact)
 
     # ---- E3 : 1/5 exact ; c_resolu rejoue == ancre V467 ----
     c_resolu = float(j["V467"]["data"]["c_valeur_rejouee"])

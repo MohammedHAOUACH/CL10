@@ -7422,5 +7422,18 @@ des masses, V564). Reserve bookee tenue : PAS une derivation (un hit
 de table est une coincidence, precedent V557). E_false 4/4 ; gardes
 4/4 ; smoke 19,3 s ; officiel 228,4 s (Pool 32).
 
-Le corpus est a 474 experiences (458 publication), 464 PASS
-+ 10 rouges.
+
+
+## V554 (re-execute) - certification-papier-exact (2026-11-26)
+
+Re-run de la certification apres le pli « the measured remainder » du
+manuscrit court (paragraphe 8, donnees V564/V565). AMENDEMENT consigne
+a l'inscription : 4 litteraux entrent dans la liste figee —
+V564 c_requise_exacte (float 0,92406723429378017) et ratio_exact
+(str "313/295"), V565 n_paires (int 195 625) et n_hits (int 8) ;
+officialite de V564/V565 par exception consignee (jsons sans champ
+pass global, precedent V534). Le manuscrit est passe de 319 a 323
+lignes (paragraphes « elected zero » S8 et « measured remainder ») ;
+tracabilite : 81 nombres >= 6 chiffres, 0 hors liste. Statut
+CERTIFICATION-PAPIER-EXACT-VERT ; gardes 7/7 ; officiel 0,0 s. Le
+corpus est a 474 experiences (458 publication), 464 PASS + 10 rouges.

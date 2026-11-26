@@ -157,7 +157,9 @@ rejouabilité.
 
 `publication/paper_exact.pdf` : 12 p., 5 figures, 5 tables ; V554 VERT
 7/7 sur le manuscrit replié (littéraux étendus aux quatre croisements,
-amendement consigné à l'inscription ; paragraphe « l'angle de fermeture
-élu par la charge de Cartan » ajouté sans nombre ≥ 6 chiffres nouveau) ;
-corpus 473 expériences (457 publication), 463 PASS + 10 rouges (V556
+amendement consigné à l'inscription ; paragraphes « l'angle de fermeture
+élu par la charge de Cartan » puis « the measured remainder » ajoutés —
+ce dernier avec 4 litteraux bookés V564/V565 et exception d'officialité
+consignée, jsons sans champ pass global, precedent V534) ;
+corpus 474 expériences (458 publication), 464 PASS + 10 rouges (V556
 rouge consigné, non caché).
