@@ -157,5 +157,5 @@ rejouabilité.
 
 `publication/paper_exact.pdf` : 11 p., 5 figures, 5 tables ; V554 VERT
 7/7 sur le manuscrit replié (littéraux étendus aux quatre croisements,
-amendement consigné à l'inscription) ; corpus 471 expériences
-(455 publication), 461 PASS + 10 rouges (V556 rouge consigné, non caché).
+amendement consigné à l'inscription) ; corpus 472 expériences
+(456 publication), 462 PASS + 10 rouges (V556 rouge consigné, non caché).

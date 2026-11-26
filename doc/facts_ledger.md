@@ -7353,5 +7353,23 @@ Fausse - la regularite vit sur les 20 plans actifs (rouge consigne,
 degrees dans le json). Reserve bookee tenue : PAS une derivation.
 E_false 4/4 ; gardes 4/4 ; smoke 92,3 s ; officiel 332,2 s.
 
-Le corpus est a 471 experiences (455 publication), 461 PASS
+## V563 - cycle-un-cordes-trois (2026-11-26)
+
+Suite du programme derivation creative (ordre auteur « fais tout pour
+une derivation complete, ne t'arrete pas avant de finir, budget
+illimite »). Identification combinatoire du graphe K_10,10 de V562
+(json officiel rejoue, aucune mesure mpmath nouvelle) : les 45 plans
+sont les bivecteurs 1j H_a H_b des 10 directions Clifford (formule
+rejouee element par element <= 1e-12). Les trois classes sont
+nommees : A = le CYCLE HAMILTONIEN d'etape 1 {(0,1),(1,2),...,(8,9),
+(0,9)} ; B = les 10 CORDES D'ETAPE 3 modulo 10 {(0,3),(1,4),...,(2,9)}
+(orbite par translation de 1) ; C = les 25 cordes restantes (etapes
+2, 4, 5). Le zero de Cartan est rompu exactement sur A x B. Le « 3 »
+de l'exposant 3/4 (entier de boucle, V541) apparait comme le pas des
+cordes B ; le cycle d'etape 1 porte les 10 directions. Statut
+CYCLE-UN-CORDES-TROIS. Reserve bookee tenue : PAS une derivation -
+combinatoire du zero au point elu, splitting non calcule, 1/5 reste
+un input. E_false 5/5 ; gardes 5/5 ; smoke 1,9 s ; officiel 1,9 s.
+
+Le corpus est a 472 experiences (456 publication), 462 PASS
 + 10 rouges.

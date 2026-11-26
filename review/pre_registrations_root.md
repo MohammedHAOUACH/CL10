@@ -15475,3 +15475,46 @@ review/pre_registrations_root.md, V562)
   pas le splitting et 1/5 reste un input.
 - PRECEDENTS : V561 (ordre 12 classe 4), V560 (ordre 12), V559
   (plateau unique), V558 (zero exact), V206 (machine, 45 plans).
+
+## V563 - cycle-un-cycle-trois (booking 2026-11-26, ordre auteur
+« fais tout pour une derivation complete, ne t'arrete pas avant de
+finir, budget illimite » ; 148e experience ; reservations
+review/pre_registrations_root.md, V563)
+
+- QUESTION. V562 consigne : le graphe des paires de plans qui
+  rompent le zero de Cartan a pi/4 (delta = 1.0) est K_10,10 sur 20
+  plans actifs + 25 isoles. Les 45 plans sont les bivecteurs
+  1j H_a H_b des 10 directions Clifford (V206 l.102, ordre
+  lexicographique a < b). Que sont les trois classes A (10), B (10),
+  C (25) dans les paires de directions ?
+- PILOT consigne a l'inscription (2026-11-26, decodage du json
+  officiel V562) : A = {(0,1),(1,2),...,(8,9),(0,9)} = le CYCLE
+  HAMILTONIEN d'etape 1 sur les 10 directions ; B = {(0,3),(1,4),
+  (2,5),(3,6),(4,7),(5,8),(6,9),(0,7),(1,8),(2,9)} = les 10 CORDES
+  D'ETAPE 3 modulo 10 ; C = les 25 cordes restantes (etapes 2, 4,
+  5). Le zero est preserve sur les droites et les paires hors A x B,
+  rompu exactement sur A x B. Le « 3 » de l'exposant 3/4 (entier de
+  boucle, V541) apparait comme le pas des cordes B.
+- MESURE (liste figee a l'inscription). Identification purement
+  combinatoire sur donnees certifiees + json officiel V562 (aucune
+  mesure mpmath nouvelle) : (a) reconstuire la table des 45 plans
+  1j H_a H_b (a < b, ordre lexicographique) depuis les generateurs
+  certifies et verifier que la formule reproduit V206.PLANES element
+  par element (float64, <= 1e-12) ; (b) decoder les classes A, B, C
+  du json V562 en paires de directions ; (c) tester A == cycle
+  d'etape 1, B == cordes d'etape 3 mod 10, C == complementaire (25)
+  ; (d) verifier dans le json V562 que le graphe est biparti complet
+  A x B (100 aretes, 0 triangle, degrees 10/0).
+- STATUT booke. CYCLE-UN-CORDES-TROIS si (a) a (d) tiennent ;
+  COMBINATOIRE-CONSIGNE sinon (rouge consigne).
+- GARDES E_false bookees. (1) la formule des bivecteurs reproduit
+  les 45 matrices PLANES a 1e-12 ; (2) |A| = |B| = 10, |C| = 25 et
+  A + B + C partitionne les 45 plans ; (3) A est un cycle hamiltonien
+  (degre 2 dans A, connexe) ; (4) B est stable par translation de 1
+  modulo 10 (les 10 cordes d'etape 3 forment une orbite du cycle).
+- RESERVE bookee : PAS une derivation - la combinatoire du zero est
+  une propriete de la structure au point elu ; le splitting n'est
+  pas calcule et 1/5 reste un input.
+- PRECEDENTS : V562 (graphe K_10,10, 45 plans), V561 (ordre 12
+  classe 4), V541 (exposant 3/4, entier de boucle 3), V206
+  (machine), V126 (generateurs racine).
