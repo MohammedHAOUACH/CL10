@@ -1,0 +1,13 @@
+name = "CL10"
+version = "0.1.0"
+defaultTargets = ["CL10"]
+
+[[lean_lib]]
+name = "CL10"
+roots = ["CL10"]
+module = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"

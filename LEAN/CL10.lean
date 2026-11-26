@@ -1,0 +1,12 @@
+/-
+CL10 formalization root: imports every layer. The paper anchors and the
+theorem-by-theorem map live in `LEAN/README.md`.
+-/
+import CL10.Basic
+import CL10.Clifford
+import CL10.Step
+import CL10.Matter
+import CL10.Link
+import CL10.Words
+import CL10.Composite
+import CL10.Loop
