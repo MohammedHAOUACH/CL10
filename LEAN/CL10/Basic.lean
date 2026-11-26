@@ -79,10 +79,10 @@ lemma one_perm (i : Fin 32) : (1 : MonMat).perm i = i := rfl
 
 lemma one_phase (i : Fin 32) : (1 : MonMat).phase i = 0 := rfl
 
-lemma neg_perm (M : MonMat) (i : Fin 32) : (MonMat.neg M).perm i = M.perm i := rfl
+lemma neg_perm (M : MonMat) (i : Fin 32) : (-M).perm i = M.perm i := rfl
 
 lemma neg_phase (M : MonMat) (i : Fin 32) :
-    (MonMat.neg M).phase i = M.phase i + 2 := rfl
+    (-M).phase i = M.phase i + 2 := rfl
 
 /-- `Φ` is multiplicative. -/
 lemma ite_zero_comm {α : Type} [Zero α] {c d : Prop} [Decidable c] [Decidable d]
@@ -116,7 +116,7 @@ theorem Φ_one : Φ (1 : MonMat) = 1 := by
 theorem Φ_neg (M : MonMat) : Φ (MonMat.neg M) = -Φ M := by
   funext i
   funext j
-  simp only [Φ, neg_perm, neg_phase, Matrix.neg_apply]
+  simp only [Φ, MonMat.neg, neg_perm, neg_phase, Matrix.neg_apply]
   by_cases h : M.perm i = j
   · simp [h, iPow_neg_two]
   · simp [h]

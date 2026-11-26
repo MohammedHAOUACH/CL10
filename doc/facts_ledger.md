@@ -7437,3 +7437,44 @@ lignes (paragraphes « elected zero » S8 et « measured remainder ») ;
 tracabilite : 81 nombres >= 6 chiffres, 0 hors liste. Statut
 CERTIFICATION-PAPIER-EXACT-VERT ; gardes 7/7 ; officiel 0,0 s. Le
 corpus est a 474 experiences (458 publication), 464 PASS + 10 rouges.
+
+## LEAN (suite) - module Orders.lean + audit native_decide (2026-11-26)
+
+Prolongement de l'entree LEAN ci-dessus. Nouveau module `CL10/Orders.lean`
+(49 theoremes et lemmes, 0 `sorry`) : la couche ordre des 45 facteurs.
+Donnees `pairs45` (45 codes, prouve `length = 45` et `Nodup` par
+`decide`) ; `reorder sigma` pour toute permutation de `Fin 45` ;
+lemmes de monoid `MonMat` (`mul_one_M`, `one_mul_M`, `mul_assoc_M`,
+négatifs) et plis `foldFac`/`prodOrd` ; dichotomie commutation /
+anti-commutation de toute paire de facteurs (`comm_anti_census`,
+`factor_comm_or_anti`) ; dichotomie des transpositions adjacentes
+(`swap_adj_dichotomy` : echanger deux facteurs adjacents ne change le
+produit que par le signe) ; cloture de la fermeture reachable par
+transpositions adjacentes (`reachable_reorderList`, `reorder_reachable`)
+et theoreme central `prod_perm_w_or_negw` : pour TOUTE permutation des
+45 facteurs (45! ordres, pas seulement les 299 recenses), le produit
+ordonne vaut exactement `wMon` ou `-wMon` ; `census_sign_parity` : sur
+le recensement V556, le signe est la parite des inversions
+anti-commuantes (`native_decide`) ; `phase_mul` : additivite des phases
+sous composition (contenu structurel du theoreme 11).
+
+Audit noyau `native_decide` -> `decide` (40 sites de preuve, 8 modules ;
+chaque sonde < 60 s, budget 10 min/site jamais atteint) : `decide` seul
+ne reduit en AUCUN site (0/40) — reduction bloquee sur `Rat.inv`/
+`Rat.normalize`/projections `Rat.num` cote arithmetique, et sur le
+`DecidableEq` des fonctions `Fin 32 -> Fin 32` et des plis `List` cote
+couche monomiale ; `unfold` + `decide` sur les sommes d'anomalie 0/6 ;
+`norm_num` (noyau-sûr) ferme 4/17 sites arithmetiques (3 Composite,
+1 Words), 0/8 Matter. Decision assumee : `native_decide` reste le
+controleur de la couche monomiale ; frontiere consignee dans
+`LEAN/README.md`.
+
+Compte Lean : 113 theoremes et lemmes (97 theoremes + 16 lemmes) contre
+64 avant Orders.lean ; `lake build` complet vert (0 erreur, 38 warnings
+de style, 0 `sorry`). Mentions mises a jour (64 -> 113) : `README.md`
+(3), `doc/README.md` (1), `doc/paper_exact.md` table de provenance (1),
+`LEAN/README.md` (carte + compte). Pli papier : le recensement 4.3 enonce
+desormais l'independance d'ordre formalisee (`prod_perm_w_or_negw`,
+`census_sign_parity`) — enonce exact, plus seulement l'echantillon de 299.
+Aucune experience Python nouvelle : corpus inchange (474 experiences,
+464 PASS + 10 rouges).

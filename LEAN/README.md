@@ -7,6 +7,8 @@ identité est vérifiée par le noyau Lean (`decide` / `native_decide` /
 règles exactes), pas par un flottant. Les données embarquées (tables
 `f_ABC`, comptages de survivants, classes de phase) sont les entiers
 certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
+Compte : 113 théorèmes et lemmes (97 théorèmes, 16 lemmes), `lake build`
+vert, zéro `sorry`.
 
 ## Construction
 
@@ -30,6 +32,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | §6.1 : survivants `S_n` (table 4), EGF(1) exact, ancre `μ`, négatif-factoriel, min-polynôme de `T·L` | `CL10/Words.lean` | `S_free`, `egf1_val`, `egf1_anchor`, `mu_anchor`, `neg_factoriel`, `minpoly_roots`, `minpoly_distinct` | V539/V534/V548 |
 | Théorème 9 : `H|ker = (1/2 − g) C₂,ℓ|ker`, coefficient `0.3`, échelle `0, 19.2, 28.8`, `W†(J·L)W = −64 I₂` | `CL10/Composite.lean` | `coeff_3_10`, `ladder_values`, `ladder_restriction`, `singlet_pair_value` | V269/V271 |
 | §6.2 : poids de boucle = fonctionnelle cosinus, 63 classes de phase, `3^10 = 59049` mots, période, parité | `CL10/Loop.lean` | `kTable_card`, `kTable_total`, `kTable_range`, `kTable_nonempty`, `cosine_period`, `cosine_even` | V202/V555 E5 |
+| §4.3 : indépendance d'ordre de `U(π/2)` — tout permutation des 45 facteurs donne `±w`, signe = parité des inversions anti-commuantes | `CL10/Orders.lean` | `prod_perm_w_or_negw`, `census_sign_parity`, `swap_adj_dichotomy`, `phase_mul` | V556 |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
@@ -41,13 +44,27 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
   flottant à 0 par V79 ; la formalisation porte sur l'algèbre `f`.
 - L'ordre canonique des 45 facteurs est une donnée du modèle
   (`pairs45`, `Data.lean`) ; le recensement de V556 (299 ordres) est un
-  fait d'archive, pas un théorème Lean.
+  fait d'archive. Son énoncé exact — le produit ordonné vaut `±w` pour
+  TOUTE permutation (`prod_perm_w_or_negw`, 45! ordres) et le signe est
+  la parité des inversions anti-commuantes sur le recensement
+  (`census_sign_parity`) — est, lui, un théorème Lean (`Orders.lean`).
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
 noyau Lean. Les preuves `native_decide` (42 occurrences) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
 consigné ici, pas caché.
+
+**Audit `native_decide` → `decide` (sondage complet, chaque sonde < 60 s,
+bien sous le budget 10 min/site).** `decide` seul ne réduit en AUCUN des
+40 sites de preuve : la réduction coince sur `Rat.inv`/`Rat.normalize`
+et les projections `Rat.num` côté arithmétique (Composite, Matter,
+Words), et sur le `DecidableEq` des fonctions `Fin 32 → Fin 32` et des
+plis `List` côté couche monomiale (Clifford, Link, Loop, Step, Orders) ;
+`unfold` + `decide` sur les sommes d'anomalie ne change rien (0/6).
+`norm_num` (noyau-sûr) ferme 4 des 17 sites arithmétiques (3 Composite,
+1 Words), 0/8 dans Matter. Conclusion assumée : `native_decide` reste
+le contrôleur de la couche monomiale ; la frontière ci-dessus s'applique.
 
 ## Désambiguïsation des données
 

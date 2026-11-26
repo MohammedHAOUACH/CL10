@@ -64,7 +64,7 @@ Every headline number carries a provenance class — *algebraic*, *conventional*
 
 The work is published as **one consolidated paper**: [`doc/final_publication.md`](doc/final_publication.md) · [PDF](doc/final_publication.pdf) — the full construction, its measured consequences, the parameter audit and the open problems, in a single unified text — plus a REVTeX two-column journal build, [`publication/publication.pdf`](publication/publication.pdf).
 
-A short exact-identities paper states the machine-checked theorems: [`doc/paper_exact.md`](doc/paper_exact.md) · [PDF](publication/paper_exact.pdf). Its exact-arithmetic layer is formalized in Lean — [`LEAN/`](LEAN/README.md), 64 theorems and lemmas, `lake build` green, no `sorry`.
+A short exact-identities paper states the machine-checked theorems: [`doc/paper_exact.md`](doc/paper_exact.md) · [PDF](publication/paper_exact.pdf). Its exact-arithmetic layer is formalized in Lean — [`LEAN/`](LEAN/README.md), 113 theorems and lemmas, `lake build` green, no `sorry`.
 
 The compiled PDF (`review/tools/build_pdfs.sh`) is an asset of the [v1.2 GitHub release](https://github.com/MohammedHAOUACH/CL10/releases/tag/v1.2); the [Zenodo archive](https://zenodo.org/records/23321228) holds the v1.0.2-era snapshot.
 
@@ -106,7 +106,7 @@ CL10/
 │   ├── build.sh              # preprocess -> pandoc -> pdflatex x3 -> publication.pdf
 │   ├── preprocess.py / filter.lua / template.tex / fetch_dois.py / doi.json
 │   └── publication.pdf
-├── LEAN/                   # the Lean formalization of the exact paper's identities (64 theorems, no sorry; see LEAN/README.md)
+├── LEAN/                   # the Lean formalization of the exact paper's identities (113 theorems and lemmas, no sorry; see LEAN/README.md)
 │   ├── CL10.lean / CL10/   # Basic (monomial layer), Clifford, Step, Matter, Link, Words, Composite, Loop
 │   └── export_data.py      # reads the certified data out of cl10/ into Data.lean
 ├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 25 (see make_figures/README.md)
@@ -399,5 +399,5 @@ CuPy; `CL10_BACKEND=numpy` runs the same suite on the CPU core, and
 `CL10_ANGLE=implemented|half` re-runs it at the reference angles.
 
 The exact-identity layer of the short paper is additionally formalized in
-Lean ([`LEAN/`](LEAN/README.md): 64 theorems and lemmas over the certified
+Lean ([`LEAN/`](LEAN/README.md): 113 theorems and lemmas over the certified
 integer data, `lake build` green, no `sorry`).
