@@ -7309,5 +7309,29 @@ Reserve bookee tenue : PAS une derivation - l'ordre nomme qualifie
 l'extremite de la secante V557, il ne calcule pas le splitting.
 E_false 4/4 ; gardes 4/4 ; smoke 15,3 s ; officiel 15,1 s.
 
-Le corpus est a 469 experiences (453 publication), 460 PASS
+## V561 - ordre-douze-classe-quatre (2026-11-26)
+
+Suite du programme derivation creative (ordre auteur « fais tout pour
+une derivation complete, ne t'arrete pas avant de finir, budget
+illimite »). V560 certifie l'ordre 12 du zero de la charge de Cartan
+a pi/4 au rung 10 ; V561 demande si cet ordre est une propriete de
+la classe de periode 4 du filtre d'horloge. Mesure mpmath dps50
+(donnees V206 entieres de Gauss, Pool(32)), ordre = log2 du rapport
+C(2e-4)/C(1e-4) : n dans {2, 6, 10, 14, 18, 26, 62} (classe 2 mod 4)
+-> 12,0000 ; 12,0000 ; 11,9999 ; 11,9998 ; 11,9997 ; 11,9994 ;
+11,9965 ; controles n dans {1, 3, 4, 8, 12} -> -0,0007 ; 0,0021 ;
+1,0 ; 0,9998 ; 0,9996. L'ordre 12 du zero a pi/4 est donc ELU par la
+classe de periode 4 (le « 4 » de l'exposant 3/4 nomme a V541, classe
+du centre w V209), non par le seul rung 10 ; 12 = 3 x 4 avec les deux
+facteurs nommes. PILOT consigne a l'inscription : la derive aux
+grands deltas (11,63 a n = 62 sur 1e-3 -> 2e-3) est contamination
+par les termes d'ordre superieur ; dps50 est propre (rejette dps100
+au chiffre pres) ; le coefficient direct du zero n'est pas nomme
+dans Q(racine 2) (PSLQ muet, 5 branches) - consigne, piste close.
+Statut ORDRE-DOUZE-CLASSE-DE-QUATRE. Reserve bookee tenue : PAS une
+derivation - le « 4 » de l'exposant recoit un role structurel, le
+splitting n'est pas calcule, l'horloge implantee 1/5 reste un input.
+E_false 4/4 ; gardes 4/4 ; smoke 38,1 s ; officiel 78,2 s.
+
+Le corpus est a 470 experiences (454 publication), 461 PASS
 + 9 rouges.

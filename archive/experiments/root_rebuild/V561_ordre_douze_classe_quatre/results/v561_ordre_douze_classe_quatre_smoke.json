@@ -1,0 +1,74 @@
+{
+ "status": "ORDRE-DOUZE-CLASSE-DE-QUATRE",
+ "verdict": "ORDRE-DOUZE-CLASSE-DE-QUATRE",
+ "data": {
+  "points": [
+   [
+    2,
+    "9.999999999998899e-05",
+    "3.199997248e-43"
+   ],
+   [
+    2,
+    "0.00019999999999997797",
+    "1.310715491e-39"
+   ],
+   [
+    10,
+    "9.999999999998899e-05",
+    "1.99995828e-40"
+   ],
+   [
+    10,
+    "0.00019999999999997797",
+    "8.19131648e-37"
+   ],
+   [
+    4,
+    "9.999999999998899e-05",
+    "0.06399935958"
+   ],
+   [
+    4,
+    "0.00019999999999997797",
+    "0.1279948767"
+   ]
+  ],
+  "ordres": {
+   "2": 12.0,
+   "10": 11.9999,
+   "4": 1.0
+  },
+  "parite_n10": 3.67384903635493e-12,
+  "stabilite_dps": 0.0,
+  "zero_pi4": {
+   "2": 1.3029438238021768e-60,
+   "10": 6.514719119010882e-60
+  },
+  "reserve": "PAS une derivation : l'ordre elu par la classe de periode 4 nomme le \u00ab 4 \u00bb de l'exposant 3/4 comme role structurel (12 = 3 x 4) ; le splitting n'est pas calcule, 1/5 reste un input",
+  "pass": true,
+  "wall_time_s": 38.1
+ },
+ "checks": [
+  {
+   "name": "E1 : V560 rejoue - fit n=10 delta {1e-3..4e-3} = 11,9787 +/- 0,02",
+   "pass": true,
+   "detail": "pente = 11.9787"
+  },
+  {
+   "name": "E2 : pairite C10_10(pi/4 + delta) = C10_10(pi/4 - delta) <= 1e-8 relatif",
+   "pass": true,
+   "detail": "max = 3.67e-12"
+  },
+  {
+   "name": "E3 : stabilite dps 50 vs 70 <= 1e-6 relatif (n=10, 2e-4)",
+   "pass": true,
+   "detail": "max = 0.00e+00"
+  },
+  {
+   "name": "E4 : C10_n(pi/4) <= 1e-38 pour tout n congru a 2 modulo 4",
+   "pass": true,
+   "detail": "max = 6.51e-60"
+  }
+ ]
+}

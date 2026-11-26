@@ -15389,3 +15389,45 @@ review/pre_registrations_root.md, V558)
   l'extremite de la secante V557 ; il ne calcule pas le splitting.
 - PRECEDENTS : V559 (plateau unique, fit 8,63), V558 (zero exact a
   pi/4), V206 (machine), V557 (pente epinglee).
+
+## V561 - ordre-douze-classe-quatre (booking 2026-11-26, ordre auteur
+« fais tout pour une derivation complete, ne t'arrete pas avant de
+finir, budget illimite » ; 146e experience ; reservations
+review/pre_registrations_root.md, V561)
+
+- QUESTION. V560 certifie l'ordre 12 du zero de la charge de Cartan
+  a pi/4 au rung 10. Cet ordre est-il une propriete de la CLASSE DE
+  PERIODE 4 du filtre d'horloge (le « 4 » de l'exposant 3/4 nomme a
+  V541, classe du centre w V209) - donc 12 = 3 x 4 avec les deux
+  facteurs nommes - ou une propriete du seul rung 10 ?
+- PILOT consigne a l'inscription (2026-11-26, mpmath dps50/60,
+  ordre = log2 du rapport C(2 delta)/C(delta) a delta = 1e-4 -> 2e-4)
+  : n = 2 -> 4 096,0 (12,000) ; n = 10 -> 4 095,8 (11,9999) ; n = 26
+  -> 4 094,3 (11,9994) ; n = 62 -> 4 086,2 (11,9963) - ordre 12 pour
+  tout n congru a 2 modulo 4 ; et pour n congru a 0 modulo 4 ou n
+  impair, ordre 0 a 3 (pilotes a 1e-3 -> 2e-3 : n = 1, 3, 4, 5, 7,
+  8, 9, 11, 12 tous < 4). La derivee apparente aux grands deltas
+  (11,63 a n = 62 sur 1e-3 -> 2e-3) est la contamination par les
+  termes d'ordre superieur, les coefficients croissant avec n.
+- MESURE (liste figee a l'inscription). C10_n(pi/4 + delta) =
+  max_k |Tr(C_k U(pi/4+delta)^n)| en mpmath dps50 (donnees certifiees
+  V206 : PLANES et CARTAN entiers de Gauss exacts), pour n dans
+  {2, 6, 10, 14, 18, 26, 62} (classe 2 mod 4) et n dans {1, 3, 4, 8,
+  12} (controles), delta dans {1e-4, 2e-4} (ordre = log2 du rapport)
+  et delta = 4e-4 consigne ; pairite a n = 10 ; Pool(32) sur les
+  evaluations (forkserver, idiom V557/V560).
+- STATUT booke. ORDRE-DOUZE-CLASSE-DE-QUATRE si |ordre_n - 12| <=
+  0,02 pour tout n congru a 2 modulo 4 ET max(controles) <= 4 ;
+  ORDRE-CONSIGNE-NON-NOMME sinon (rouge consigne).
+- GARDES E_false bookees. (1) V560 rejoue : fit float64 dps50 sur
+  delta {1e-3, 2e-3, 3e-3, 4e-3} a n = 10 donne 11,9787 +/- 0,02 ;
+  (2) pairite a n = 10 (<= 1e-8 relatif) ; (3) stabilite dps 50 vs 70
+  a n = 10 delta 2e-4 (<= 1e-6 relatif) ; (4) C10_n(pi/4) <= 1e-38
+  pour tout n congru a 2 modulo 4 (zero numerique au point elu).
+- RESERVE bookee : PAS une derivation - l'ordre elu par la classe 4
+  nomme le « 4 » de l'exposant 3/4 comme role structurel (12 = 3 x
+  4) ; il ne calcule pas le splitting et l'horloge implantee 1/5
+  reste un input.
+- PRECEDENTS : V560 (ordre 12 au rung 10), V559 (plateau unique),
+  V558 (zero exact a pi/4), V541 (exposant 3/4 nomme), V209 (classe
+  de periode 4), V206 (machine).

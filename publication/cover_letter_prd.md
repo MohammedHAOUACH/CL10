@@ -40,7 +40,7 @@ Doublers are displayed, not hidden: twelve exactly gapless nodes with chirality
 sum −6, tabulated with the counting convention.
 
 **Verification and reproducibility.** Every printed number is produced by a
-numbered, publicly archived script (469 experiments, 453 in the publication
+numbered, publicly archived script (470 experiments, 454 in the publication
 line-up), each pre-registered before execution, and the whole set is replayed
 by a single certification script before submission (verdict stored with the
 artifacts). Where a statement is an identity of integer or rational data —
