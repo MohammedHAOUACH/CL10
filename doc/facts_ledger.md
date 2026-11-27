@@ -7734,3 +7734,33 @@ clees `wilson` (`oh_order`, `doubler_orbit_size`, `doubler_stabilizer_order`,
 `m_star_is_one_oh_orbit`, `wilson_amp_*`, `symmetry_companion`) et `order_floor`
 (`block_layout_class`, `witness_*`, `cadj_le_block_transitions_violations`) +
 assertions ; artefacts persistes `LEAN/bz_residuals.py` / `bz_residuals.json`.
+
+## Soumission — plume éditoriale de `doc/paper_exact.md` (2026-11-27)
+
+Audit de publiquabilité du papier court : build LaTeX **sans référence ni
+citation non résolue**, 0 placeholder (grep TODO/TBD/XXX), 35 références, V554
+VERT gardes 7/7, `lake build` 190 énoncés / 0 `sorry`, aucune figure ni table
+rejetée après les références. Quatre corvées éditoriales appliquées :
+- **mots-clés** : ligne `**Keywords.**` ajoutée après le résumé (le canal
+  `publication/preprocess.py:184` était déjà prévu) ; le gabarit
+  `publication/template.tex` les rend désormais visibles dans le résumé, car
+  REVTeX 4.2 en style `aps` **n'imprime pas** `\keywords` (test minimal
+  `pdflatex` + `pdftotext` : zéro occurrence du mot-clé témoin).
+- **dos de papier** avant `## References` : « Data and code availability »
+  (dépôt public, release v1.2, Zenodo 23321228, script de certification V554,
+  190 théorèmes Lean sur Mathlib `v4.36.0`), « Funding », « Competing
+  interests », « Author contribution » — titres non numérotés (`{-}`).
+- **bibliographie** : 35 -> 39 entrées, avec les rivaux directs que le papier ne
+  citait pas — A. Connes & J. Lott, *CMP* **124**, 731 (1989) ; A. Connes,
+  J. Cresson & I. Peytchev, *JGP* **11**, 431 (1994) ; A. Connes, *XVII Winter
+  School on NCG* (1999), arXiv:hep-th/9907017 ; E. Witten, *NP* **B195**, 109
+  (1982). Citations insérées : reformulation en géométrie non commutative en §1
+  (après le paragraphe de nouveauté), et précision après le Théorème 2 que le
+  contrôle est perturbatif — l'anomalie globale `SU(2)` n'est pas traitée.
+- 348 -> **371 lignes**, pdf **14 -> 15 p**, V554 VERT gardes 7/7 ;
+  `doc/README.md` aligné (371 lignes, 15 p, dos de papier mentionné).
+
+Reste à la main de l'auteur : l'adresse de rattachement (« Independent
+researcher » sans adresse, `publication/template.tex:25`) et, à l'épreuve, le
+placement des floats (3 avertissements LaTeX « float is stuck » : LaTeX repousse
+tables et figures, aucune ne finit après les références).

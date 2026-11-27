@@ -8,6 +8,7 @@ An exactly unitary Clifford quantum cellular automaton with $\mathrm{Spin}(10)$ 
 ## Abstract
 
 A quantum cellular automaton is constructed on a cubic lattice whose cells carry the $36$-level module of the real Clifford algebra $\mathrm{Cl}(10,0)$ — the $32$-dimensional Dirac module plus two neutral singlet pairs — updated by a fixed order-eight product of $\mathrm{Spin}(10)$ plane rotations and swap-rotations; the ordering of the $45$ factors is an input of the model, and a census of $299$ re-orderings finds the order-eight closure destroyed in $220$ of them. The structural identities are verified in exact integer or rational arithmetic where the algebra allows — the eight anomaly coefficients of one Standard Model generation vanish exactly, the hypercharge normalization $5/3$ is an exact trace ratio, the Gauss constraint of an adjoint bond layer closes with integer structure constants and exact Casimirs $45$ and $64$ — and at machine precision elsewhere, every deviation printed: the step is unitary with $\det U = 1$; its $32$ spinor levels are $\pm$-paired, the mechanism being the real (Majorana) form forced by $\mathrm{Cl}(10,0) \simeq M_{32}(\mathbb{R})$; and with one adjoint link per bond the local Gauss constraint closes as an operator identity, but the composites it allows are born frozen at Casimir values, so the bond layer supplies kinematics, not forces. The traced bond weight is an exact cosine functional of the Wilson angle with $63$ even phase classes; the loop factor $1/(16\pi)$ is not derived from it — its deficit against the weight is named, not closed — and an exact block-spin decimation proves that no single-particle renormalization can produce it, internal angles adding, never dividing; twelve exactly gapless doubler nodes are displayed, not removed, and no continuum limit is claimed.
+**Keywords.** quantum cellular automaton; Clifford algebra $\mathrm{Cl}(10,0)$; $\mathrm{Spin}(10)$; anomaly cancellation; fermion doubling; exactly unitary lattice dynamics
 
 ---
 
@@ -24,6 +25,7 @@ This paper presents such an object and keeps the claim deliberately narrow. A cu
 **(iii) It states the negatives.** The lattice spectrum doubles: twelve exactly gapless doubler nodes with chiral sum $-6$, the Nielsen–Ninomiya book displayed rather than hidden [19–21]; no Wilson, overlap, or domain-wall term is present in the construction [22–25], and no light chiral mode of the construction is known. The singlet phases that would carry mass scales are declared inputs. No number in this paper is a mass, a mixing angle, or a coupling measured from nature; the phenomenological program of this construction is not developed here.
 
 The novelty claim is itemized with the prior work named for everything that is **not** new. The $\mathbf{16}$ kinematics, the $5/3$, and anomaly cancellation from Clifford algebras are due to [1–6]; the theorems of Section 3 are their algebra, and what is added is that the *same* module is the internal state of an exactly unitary automaton that updates it, with a fixed order-eight update whose quantization is proved (Section 4). The adjoint bond layer with an exact Gauss law is standard lattice gauge machinery [8,9,26,27]; what is measured here is its exact content on this module — the tower $32\oplus288\oplus1120$, the empty singlet kernel under a frozen gate, and the exactly frozen composites under a dynamical link. The cosine-functional structure of the traced loop weight and the additive-angle no-go are, to our knowledge, new statements about this class of automata.
+The noncommutative-geometry reformulation of the same generation data [36–38] reaches the gauge and Higgs sector from a spectral triple rather than from an update; what this paper adds is the update — a fixed order-eight unitary product that carries the module and preserves the matter/antimatter split exactly.
 
 Why this object matters for physics is one sentence, since the paper itself develops no phenomenology: it is a finite, causal, machine-checkable substrate on which a phenomenological program could be built without ever leaving certified identities — the declared singlet phases are where masses would enter — and Section 8 states exactly what such a program would have to supply.
 
@@ -52,6 +54,7 @@ with the $45$ factors in one canonical order and $g$ a single real coupling (imp
 This is the Clifford bookkeeping of [1–6]; it is stated here because the automaton's internal state *is* this module, and the update preserves the split exactly: $[U,w]=0$ to $3.3465051065045716\times10^{-16}$ at the closed clock and to the same bound at the implemented coupling.
 
 **Theorem 2 (anomaly cancellation).** *All eight gauge and mixed anomaly coefficients of the $\mathbf{16}$ vanish.*
+The check is of the perturbative triangle and mixed coefficients; the global $\mathrm{SU}(2)$ anomaly [39] is not addressed.
 
 The coefficients are the cubic sums over the $\mathbf{16}$ charges fixed by the $\mathrm{SU}(5)$ embedding, with Dynkin indices $T(\mathbf 3)=T(\mathbf 2)=\tfrac12$. The charges are rationals of denominator at most $6$; evaluated in exact rational arithmetic on the archived charge table, every one of the eight coefficients is exactly $0$, and the float table agrees with the rational table to $2.2\times10^{-16}$:
 
@@ -309,6 +312,22 @@ A deliberate audit separates what the kernel checks itself from what rests on a 
 
 A further hardening pass moves part of that boundary onto the kernel and closes the one exact claim that had no formal counterpart. The anomaly bookkeeping and the $5/3$ trace ratio are re-derived as *integer* computations: the hypercharge is lifted to $y_6 = 6Y$, so the five non-trivial anomaly coefficients and $\mathrm{Tr}\,Y^2$ become integer sums the kernel discharges by `decide` — no `Rat.inv`, no compiled block. The sign rule behind the ordering theorem is shown to be a decidable statement on the factor *codes* — two factors anticommute exactly when their generator pairs share one of the ten generators, which the kernel decides directly, so the compiled factor-pair census certifies a kernel-decidable rule rather than an opaque sample; it reproduces the certified counts ($720$ anticommuting ordered pairs of the $990$, and the $7$ commuting adjacent transpositions of the V556 census). The eleven-signature Frobenius–Schur classification of Table 2 — the mechanism behind the absent CP phase, real for $p - q \equiv 0, 2 \pmod 8$ and quaternionic for $4, 6$, six and five signatures respectively — is proved by `decide`, and the tower $32 \oplus 288 \oplus 1120$ is given an exact-integer footing (its multiplicities partition $32 \cdot 45 = 1440$ and the sector Casimirs are distinct integers).
 
+## Data and code availability {-}
+
+The code, the numbered experiment scripts with their pre-registrations, and every artifact quoted here are public: the repository (`github.com/MohammedHAOUACH/CL10`) and its v1.2 release (the compiled PDFs), with the v1.0.2-era snapshot archived as Zenodo record 23321228. Every number printed above is replayed before submission by one certification script (`V554_certification_papier_exact`, guards 7/7), and the exact-identity layer is formalized in 190 Lean theorems and lemmas over Mathlib `v4.36.0`, with no `sorry` (`LEAN/`).
+
+## Funding {-}
+
+No external funding was received for this work.
+
+## Competing interests {-}
+
+The author declares no competing interests.
+
+## Author contribution {-}
+
+Single author: theory, code, proofs, computations, and their certification.
+
 ## References
 
 1. H. Georgi and S. L. Glashow, "Unity of all elementary particles," *Phys. Rev. Lett.* **32**, 438 (1974).
@@ -346,3 +365,7 @@ A further hardening pass moves part of that boundary onto the kernel and closes 
 33. H. Casini, M. Huerta, and J. A. Rosabal, "Remarks on entanglement entropy for gauge fields," *Phys. Rev. D* **89**, 085012 (2014).
 34. G. Pólya, "Über die Zählung der gerichteten Bäume," *Acta Math.* **68**, 145 (1937).
 35. P. Flajolet and R. Sedgewick, *Analytic Combinatorics* (Cambridge University Press, 2009).
+36. A. Connes and J. Lott, "Particle models and noncommutative geometry," *Commun. Math. Phys.* **124**, 731 (1989).
+37. A. Connes, J. Cresson, and I. Peytchev, "The action principle in noncommutative geometry," *J. Geom. Phys.* **11**, 431 (1994).
+38. A. Connes, "Noncommutative geometry and particle physics," in *Proceedings of the XVII Winter School on Noncommutative Geometry and Physics* (World Scientific, Singapore, 1999), arXiv:hep-th/9907017.
+39. E. Witten, "An SU(2) anomaly," *Nucl. Phys. B* **195**, 109 (1982).
