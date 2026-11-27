@@ -1,0 +1,31 @@
+{
+  "gpu": true,
+  "device": "GPU 0 (cupy)",
+  "threads": "32",
+  "n_orderings": 4006,
+  "n_random": 4000,
+  "err8_canonique": 4.8867655767170405e-15,
+  "errw_canonique": 0.0,
+  "n_closures_pi4": 537,
+  "err8_noncanonique_min": 3.3463711833916177e-15,
+  "half_angle_all_pm_w": true,
+  "comm_w_clock": 3.3847663151590415e-16,
+  "canon_commuting_adjacent": 7,
+  "comm_adj_random_min": 7,
+  "comm_adj_random_max": 38,
+  "comm_adj_random_mean": 27.92609238451935,
+  "closures_sample": [
+    "canonique",
+    "roll_1",
+    "roll_7",
+    "roll_23",
+    "roll_30",
+    "renverse",
+    "melange_2",
+    "melange_28",
+    "melange_29",
+    "melange_36",
+    "melange_51",
+    "melange_60"
+  ]
+}

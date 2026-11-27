@@ -7,7 +7,7 @@ identité est vérifiée par le noyau Lean (`decide` / `native_decide` /
 règles exactes), pas par un flottant. Les données embarquées (tables
 `f_ABC`, comptages de survivants, classes de phase) sont les entiers
 certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
-Compte : 138 théorèmes et lemmes (122 théorèmes, 16 lemmes), `lake build`
+Compte : 161 théorèmes et lemmes (145 théorèmes, 16 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -34,6 +34,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | §6.2 : poids de boucle = fonctionnelle cosinus, 63 classes de phase, `3^10 = 59049` mots, période, parité | `CL10/Loop.lean` | `kTable_card`, `kTable_total`, `kTable_range`, `kTable_nonempty`, `cosine_period`, `cosine_even` | V202/V555 E5 |
 | §4.3 : indépendance d'ordre de `U(π/2)` — tout permutation des 45 facteurs donne `±w`, signe = parité des inversions anti-commuantes | `CL10/Orders.lean` | `prod_perm_w_or_negw`, `census_sign_parity`, `swap_adj_dichotomy`, `phase_mul` | V556 |
 | Renforcement noyau : anomalies & `5/3` sur entiers, critère « générateurs partagés » (loi de signe du théorème d'ordre), classification mod-8 des 11 signatures (Table 2), pied exact-entier de la tour | `CL10/Precision.lean` | `anom_*_int`, `trY2_5_*`, `ratio_53_int`, `shared_dichotomy`, `antiCodePairs_val`, `adjacent_commuting_count`, `fs_*`, `tower_*` | V117/V555/V556 |
+| §8 : les cinq ouvertures (chiralité, masse, doublement, CP, ordre) reçoivent un pied exact-entier au noyau | `CL10/Openings.lean` | `w_comm_biv`, `w_anti_gen`, `w_comm_U2`, `singlet_Y0`/`anom_*_singlet`, `doubler_chiral_sum`/`_not_evaded`/`_is_Mpoint`, `cp_forbidden_10_0`/`cl10_not_cp_capable`/`h_cp_capable`, `order_origin_half_angle`/`canonical_sign_structure` | Table 3 / V556 / `order_census.json` (GPU 0 + 32 threads) |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 

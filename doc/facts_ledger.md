@@ -7518,3 +7518,41 @@ Annexe B de `doc/final_publication.md`, carte+audit+compte de `LEAN/README.md`.
 Enonce du papier 4.3 : l'independance d'ordre formalisee sur les 45! ordres.
 Aucune experience Python nouvelle : corpus inchange (474 experiences,
 464 PASS + 10 rouges). `paper_exact.pdf` 12 p. reconstruit, V554 VERT gardes 7/7.
+
+## LEAN (suite 3) - module Openings.lean : les cinq ouvertures au noyau + cens d'ordre GPU (2026-11-27)
+
+Prolongement des entrees LEAN. Nouveau module `CL10/Openings.lean` (23 theoremes,
+0 `sorry`) qui donne un **pied exact-entier / decidable** aux cinq ouvertures de la
+Section 8 (masses, chiralite, doublement, CP, origine de l'ordre), sans pretendre
+les resoudre phenomenologiquement.
+
+1. Chiralite. Le pseudoscalaire `wMon` (element de volume, `w^2 = -1`, repartit
+   32 = 16 + 16bar) **commute avec tout bivecteur** `biv p` de la couche interne
+   `Spin(10)` et **anti-commute avec tout generateur** `h a` : la graduation de Weyl
+   est un invariant PROUVE du pas interne (`native_decide`, pas le flottant 3e-16).
+2. Masse. Le champ porteur de masse est le singulet de jauge certifie `(0,0,0,1)`
+   (`nu_R`) : Y = 0, reps triviales, contribution **nulle** aux cinq coefficients
+   d'anomalie (`decide`) -> la couche exacte est structurellement aveugle au secteur
+   de masse (d'ou : masse = input declare, pas derive).
+3. Doublement. La table Table 3 est un tableau D'ENTIERS : 12 noeuds M (une
+   composante nulle, momenta en unites pi/2), chiralites 3x(+1) + 9x(-1),
+   somme **-6** != 0 (`decide`) -> theoreme Nielsen-Ninomiya **satisfait, non evite**.
+4. CP. L'obstruction est la signature reelle de Frobenius-Schur de Cl(10,0)
+   (residu `p-q = 10 = 2 mod 8`) : `fsReal 10 0 = true` (`decide`). Les signatures
+   quaternioniques (candidates a heberger une phase) sont au nombre de 5 ; cible
+   minimale Cl(0,2) = H quaternionique (`fsReal 0 2 = false`).
+5. Ordre. Ni lisable du demi-angle (tous les 45! donnent +-w, Orders.lean) ni isole
+   par la fermeture ordre-8 a pi/4. Cens GPU (companion `LEAN/census_order.py`,
+   GPU 0 cupy + 32 threads, archive `LEAN/order_census.json`) : sur 4000 melanges
+   aleatoires, **537 ferment** (compatible avec les 79 survivants sur 299 du papier).
+   L'ordre canonique est plutot epingle par le **MINIMUM global** de paires adjacentes
+   commutantes = **7** (aucun ordre du cens ne descend sous 7 ; moy 27,9, max 38) --
+   invariant decidable sur les codes des facteurs.
+
+Reprise de l'audit noyau : `lake build` complet VERT (18276 jobs, 0 erreur,
+0 `sorry`). Compte Lean : 64 -> 113 (Orders) -> 138 (Precision) -> **161**
+(145 theoremes + 16 lemmes) apres Openings. Mentions 138 -> 161 mises a jour :
+`README.md` (3), `doc/README.md`, ligne methode + table + **nouveau paragraphe §8**
+de `doc/paper_exact.md`, Annexe B de `doc/final_publication.md`, carte+compte de
+`LEAN/README.md`. Aucune experience Python nouvelle : corpus inchange. `paper_exact.pdf`
+reconstruit, V554 VERT gardes.

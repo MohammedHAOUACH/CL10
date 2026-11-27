@@ -12,3 +12,4 @@ import CL10.Composite
 import CL10.Loop
 import CL10.Orders
 import CL10.Precision
+import CL10.Openings
