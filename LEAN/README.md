@@ -7,7 +7,7 @@ identité est vérifiée par le noyau Lean (`decide` / `native_decide` /
 règles exactes), pas par un flottant. Les données embarquées (tables
 `f_ABC`, comptages de survivants, classes de phase) sont les entiers
 certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
-Compte : 113 théorèmes et lemmes (97 théorèmes, 16 lemmes), `lake build`
+Compte : 138 théorèmes et lemmes (122 théorèmes, 16 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -33,6 +33,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | Théorème 9 : `H|ker = (1/2 − g) C₂,ℓ|ker`, coefficient `0.3`, échelle `0, 19.2, 28.8`, `W†(J·L)W = −64 I₂` | `CL10/Composite.lean` | `coeff_3_10`, `ladder_values`, `ladder_restriction`, `singlet_pair_value` | V269/V271 |
 | §6.2 : poids de boucle = fonctionnelle cosinus, 63 classes de phase, `3^10 = 59049` mots, période, parité | `CL10/Loop.lean` | `kTable_card`, `kTable_total`, `kTable_range`, `kTable_nonempty`, `cosine_period`, `cosine_even` | V202/V555 E5 |
 | §4.3 : indépendance d'ordre de `U(π/2)` — tout permutation des 45 facteurs donne `±w`, signe = parité des inversions anti-commuantes | `CL10/Orders.lean` | `prod_perm_w_or_negw`, `census_sign_parity`, `swap_adj_dichotomy`, `phase_mul` | V556 |
+| Renforcement noyau : anomalies & `5/3` sur entiers, critère « générateurs partagés » (loi de signe du théorème d'ordre), classification mod-8 des 11 signatures (Table 2), pied exact-entier de la tour | `CL10/Precision.lean` | `anom_*_int`, `trY2_5_*`, `ratio_53_int`, `shared_dichotomy`, `antiCodePairs_val`, `adjacent_commuting_count`, `fs_*`, `tower_*` | V117/V555/V556 |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
@@ -65,6 +66,23 @@ plis `List` côté couche monomiale (Clifford, Link, Loop, Step, Orders) ;
 `norm_num` (noyau-sûr) ferme 4 des 17 sites arithmétiques (3 Composite,
 1 Words), 0/8 dans Matter. Conclusion assumée : `native_decide` reste
 le contrôleur de la couche monomiale ; la frontière ci-dessus s'applique.
+
+**Renforcement noyau (`Precision.lean`).** Ce module déplace une partie de
+la frontière vers le noyau : l'hypercharge est relevée en entier `y6 = 6·Y`, si
+bien que les cinq coefficients d'anomalie non triviaux et `Tr Y²` (donc `5/3`)
+deviennent des sommes entières closes par `decide` (ni `Rat.inv`, ni bloc
+compilé) ; la loi de signe du théorème d'ordre est décidée directement sur les
+*codes* des facteurs — deux facteurs anti-commutent ssi leurs paires de
+générateurs partagent l'un des dix générateurs (`decide`, et elle reproduit
+`720` paires anti-commuantes ordonnées sur `990` et les `7` transpositions
+adjacentes commutantes du recensement V556) ; la classification de
+Frobenius–Schur des onze signatures (`fs_*`, Table 2 : réelle si
+`p − q ≡ 0, 2 mod 8`, quaternionique si `4, 6` ; six et cinq signatures) est
+prouvée par `decide` — seul énoncé exact du papier sans pendant Lean avant cela ;
+la tour `32 ⊕ 288 ⊕ 1120` reçoit un pied exact-entier (les multiplités partitent
+`32·45 = 1440`, les Casimirs de secteur sont des entiers distincts). Le module est
+`decide` / `norm_num` / `native_decide` sur entiers certifiés, `lake build` vert,
+zéro `sorry`.
 
 ## Désambiguïsation des données
 

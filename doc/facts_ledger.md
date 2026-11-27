@@ -7478,3 +7478,43 @@ desormais l'independance d'ordre formalisee (`prod_perm_w_or_negw`,
 `census_sign_parity`) — enonce exact, plus seulement l'echantillon de 299.
 Aucune experience Python nouvelle : corpus inchange (474 experiences,
 464 PASS + 10 rouges).
+
+## LEAN (suite 2) - module Precision.lean : noyau + frontieres exactes (2026-11-27)
+
+Prolongement des entrees LEAN. Nouveau module `CL10/Precision.lean` (25
+theoremes, 0 `sorry`) qui deplace une partie de la frontiere du code
+compile (`native_decide`) vers le noyau (`decide`/`norm_num`), et ferme le
+seul enonce exact du papier sans pendant Lean.
+
+1. Anomalies et `5/3` sur ENTIERS. L'hypercharge est relevee en `y6 = 6*Y`
+   (denominateur 6 efface) ; les cinq coefficients d'anomalie non triviaux
+   et `Tr Y^2` deviennent des sommes d'entiers closes par `decide` — ni
+   `Rat.inv`, ni `Rat.num`, ni bloc compile. Theoremes `anom_u1_cubed_int`,
+   `anom_grav_u1_int`, `anom_u1_su3_sq_int`, `anom_u1_su2_sq_int`,
+   `trY2_5_int`/`_kernel`, `ratio_53_int`, `ratio_20_12_kernel`.
+2. Loi de signe du theoreme d'ordre decidee sur les CODES des facteurs.
+   `pairs45` = codes `10*a+b` (a<b) ; `shared p q` = nb de generateurs
+   partages ; `shared_dichotomy` (p!=q => 0 ou 1 partage) ; la loi « anti-
+   commute ssi partage exactement 1 » est un `decide` sur entiers, et
+   reproduit `antiCodePairs_val = 720` (paires anti-commuantes ordonnees sur
+   990) et `adjacent_commuting_count = 7` (les 7 transpositions adjacentes
+   commutantes du recensement V556, 37 anti-commuantes). Donc le census
+   compilé `comm_anti_census` certifie une regle decidable au noyau.
+3. Classification de Frobenius-Schur des 11 signatures (Table 2, Th. 5) —
+   seul enonce exact sans pendant Lean avant. Residu `p-q mod 8` en entier
+   (`Int`, donc les signatures negatives gardent leur residu) : reelle si
+   `0,2`, quaternionique si `4,6` ; `fs_count_real = 6`, `fs_count_quat = 5`,
+   `fs_table`, `fs_periodic`, `residue_in_range`, `sigs_sum10` — tous `decide`.
+4. Pied exact-entier de la tour `32 + 288 + 1120` (Sec. 5 / Th. 8) :
+   multiplites qui partitent `32*45 = 1440` (`tower_partition`,
+   `tower_count`), valeurs propres et Casimirs de secteur distincts
+   (`tower_distinct`). Structure = algebre entiere `f` de `Link.lean`.
+
+Reprise de l'audit noyau : `lake build` complet VERT (18274 jobs, 0 erreur,
+0 `sorry`). Compte Lean : 64 (avant Orders) -> 113 (apres Orders) -> 138
+(122 theoremes + 16 lemmes) apres Precision. Mentions 113 -> 138 mises a jour :
+`README.md` (3), `doc/README.md`, table + section 10.1 de `doc/paper_exact.md`,
+Annexe B de `doc/final_publication.md`, carte+audit+compte de `LEAN/README.md`.
+Enonce du papier 4.3 : l'independance d'ordre formalisee sur les 45! ordres.
+Aucune experience Python nouvelle : corpus inchange (474 experiences,
+464 PASS + 10 rouges). `paper_exact.pdf` 12 p. reconstruit, V554 VERT gardes 7/7.

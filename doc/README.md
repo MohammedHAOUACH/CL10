@@ -11,7 +11,7 @@ Back to the [CL10 README](../README.md).
 | file | what it is |
 |---|---|
 | `final_publication.md` | **the consolidated paper**: the whole theory in one manuscript (1437 lines, 90 pp compiled, 80 pp in the journal layout, 25 figures, 8 tables, 69 references). Every claim, number and provenance label lives here. |
-| `paper_exact.md` | **the short exact-identities paper**: the machine-checked theorems in one REVTeX manuscript (323 lines, 12 pp compiled as `publication/paper_exact.pdf`). Its exact-arithmetic layer is formalized in Lean — [`../LEAN/README.md`](../LEAN/README.md), 113 theorems and lemmas, no `sorry`. |
+| `paper_exact.md` | **the short exact-identities paper**: the machine-checked theorems in one REVTeX manuscript (323 lines, 12 pp compiled as `publication/paper_exact.pdf`). Its exact-arithmetic layer is formalized in Lean — [`../LEAN/README.md`](../LEAN/README.md), 138 theorems and lemmas, no `sorry`. |
 | `facts_ledger.md` | the facts ledger: the exact constructions, the numerical protocol, the reproducibility statement, the reading map of the code. |
 | `api.md` | the API reference of the 44 `cl10` modules — signatures, returned keys, provenance vocabulary, the runner contract. Regenerated from the live modules, never from memory. |
 | `figures/` | the 25 PNGs, every one computed by [`make_figures`](../make_figures/README.md). |
