@@ -3,7 +3,7 @@
 Every figure in `doc/final_publication.md` is **computed from the construction**;
 none contains hand-entered data. This package is the single entry point.
 
-The figures are cited by number — 1-30 in [doc/final_publication.md](../doc/final_publication.md), 31-33 in the short exact-identities paper [doc/paper_exact.md](../doc/paper_exact.md) — and
+The figures are cited by number — 1-30 in [doc/final_publication.md](../doc/final_publication.md), 31-33 in the short exact-identities paper [doc/paper_exact.md](../doc/paper_exact.md), which typesets those three under its own numbers 6, 7, 8 — and
 after regenerating, rebuild the PDFs with
 `review/tools/build_pdfs.sh` or the REVTeX build
 ([publication/README.md](../publication/README.md)). Back to the
@@ -34,7 +34,7 @@ python3 -m make_figures --cpu          # force the numpy backend
    | `dynamics.py` | 1, 12 — the Young double-slit (the Tonomura flow), the 3+1 gravity sector: geodesic + 2-route Kretschmann |
    | `residuals.py` | 7–11, 14–16, 23–25 — doubler cones, isotropy search, tangent velocity algebra, gauged bond layer, vertex correction + ground state, loop selection, the portal dilemma, neutrino protection, the fragment hull, the family count, the named-gap tests |
    | `scales.py` | 17, 18 — the ladder of scales, the loop-integer scan |
-   | `openings.py` | 31, 32, 33 — the ordering outlier and its block junctions, the kernel map of the formalization, the charge table and its unique bare-mass carrier (the short paper's three figures, parsed from `LEAN/`) |
+   | `openings.py` | 31, 32, 33 — the ordering outlier and its block junctions, the kernel map of the formalization, the charge table and its unique bare-mass carrier (the short paper's three figures, parsed from `LEAN/`; each is drawn at the full text width and written twice, once here and once as the short paper's renumbered copy `fig7`, `fig8`, `fig6` in `publication/figures_extra/`) |
 
 3. **Fig. 1 (young)** runs the `simulation/young` QCA (wave + collapse,
    GPU through the same backend switch). It is the slowest figure (~15 min

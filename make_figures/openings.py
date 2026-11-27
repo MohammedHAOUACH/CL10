@@ -100,7 +100,7 @@ def fig31_order_outlier():
     junc_78 = int(junction[np.flatnonzero(firstg[junction] == 8)[0]])
 
     fig, (axA, axB) = plt.subplots(
-        2, 1, figsize=(5.9, 5.9), height_ratios=[1.0, 1.35],
+        2, 1, figsize=(7.8, 3.8), height_ratios=[0.8, 1.1],
         gridspec_kw={"hspace": 0.62})
 
     # (a) the canonical ordering as 45 codes in nine blocks, with the eight
@@ -119,15 +119,13 @@ def fig31_order_outlier():
     axA.set_xticks([s + 0.5 for s in starts])
     axA.set_xticklabels([str(firstg[s]) for s in starts], fontsize=9)
     axA.set_xlim(0, 45)
-    axA.set_ylim(-0.9, 1.05)
+    axA.set_ylim(-0.85, 1.05)
     axA.set_yticks([])
     axA.grid(False)
-    axA.set_xlabel("the canonical order: 45 factor codes $10a+b$,\n"
-                   "grouped by their first generator $a$", fontsize=11)
-    axA.set_title("(a)  8 block junctions, 7 of them disjoint:\n"
-                  "     the commuting-adjacency count is 7", fontsize=12)
-    axA.annotate("the junction $79\\,\\vert\\,89$\nshares generator 9",
-                 xy=(junc_78, -0.30), xytext=(junc_78 - 8.5, -0.62),
+    axA.set_title("(a)  8 block junctions, 7 of them disjoint: the "
+                  "commuting-adjacency count is 7", fontsize=11.5)
+    axA.annotate("the junction $79\\,\\vert\\,89$ shares generator 9",
+                 xy=(junc_78, -0.30), xytext=(junc_78 - 9.0, -0.60),
                  fontsize=9, color=C_ZERO, ha="center", va="center",
                  arrowprops=dict(arrowstyle="->", lw=1.0, color=C_ZERO))
 
@@ -150,17 +148,16 @@ def fig31_order_outlier():
                 label="ceiling of the layout class: 8")
     axB.axvline(float(dc.mean()), color=C_SU2, lw=1.3, ls=":",
                 label="draw mean: %.1f" % float(dc.mean()))
-    axB.set_xlabel("$N_{adj}$ = adjacent factor pairs that commute\n"
-                   "(codes sharing no generator)", fontsize=11)
+    axB.set_xlabel("$N_{adj}$ = adjacent factor pairs that commute (codes "
+                   "sharing no generator)", fontsize=10.5)
     axB.set_ylabel("number of draws", fontsize=10)
     axB.set_xlim(-0.5, 41)
     axB.set_ylim(0, 1.62 * cnt[cnt > 0].max())
     axB.xaxis.set_major_locator(MaxNLocator(integer=True))
     axB.tick_params(labelsize=10)
     axB.legend(fontsize=9, loc="upper left", framealpha=0.95)
-    axB.set_title("(b)  no draw comes near it: the canonical value sits\n"
-                  "%.1f$\\sigma$ below the mean of the random ensemble"
-                  % abs(zscore), fontsize=12)
+    axB.set_title("(b)  no draw comes near it: %.1f$\\sigma$ below the mean "
+                  "of the random ensemble" % abs(zscore), fontsize=11.5)
     axB.text(0.985, 0.97,
              "draws: $%s$, min %d, $\\sigma$ %.2f\nlayout class: modal 7 "
              "(%.0f%%), ceiling 8\none bounded swap drops to %d"
@@ -169,7 +166,7 @@ def fig31_order_outlier():
                 of["structured_min"]),
              transform=axB.transAxes, fontsize=9.5, ha="right", va="top",
              color=C_GUT, bbox=dict(fc="white", ec="none", alpha=0.75, pad=2.5))
-    save(fig, "fig31_order_outlier.png")
+    save(fig, "fig31_order_outlier.png", also="fig7_order_outlier.png")
 
 
 # ---------------------------------------------------------------------------
@@ -241,9 +238,9 @@ def fig32_kernel_map():
         assert name in engines, (sect, name)
         led.append((sect, name, engines[name]))
 
-    fig, (axA, axB) = plt.subplots(2, 1, figsize=(5.9, 5.9),
-                                   height_ratios=[1.25, 1.0],
-                                   gridspec_kw={"hspace": 0.52})
+    fig, (axA, axB) = plt.subplots(2, 1, figsize=(7.8, 3.6),
+                                   height_ratios=[1.15, 1.0],
+                                   gridspec_kw={"hspace": 0.62})
     mods = [m for m, d in rows if d]
     y = np.arange(len(mods))[::-1]
     left = np.zeros(len(mods))
@@ -257,12 +254,13 @@ def fig32_kernel_map():
     axA.set_yticklabels(mods, fontsize=9.5)
     for yy, tot in zip(y, left):
         axA.text(tot + 0.6, yy, "%d" % tot, fontsize=9, va="center")
-    axA.set_xlim(0, max(left) + 9)
+    axA.set_xlim(0, max(left) + 26)
     axA.set_xlabel("declarations (`theorem` + `lemma`), by module")
     axA.set_title("(a)  %d declarations, %d `sorry`:\n"
                   "     %d closed by the kernel, %d by the compiled evaluator"
-                  % (total, sorry, n_ker, n_cmp), fontsize=12)
-    axA.legend(fontsize=8.8, loc="upper right", framealpha=0.95)
+                  % (total, sorry, n_ker, n_cmp), fontsize=11.5)
+    axA.legend(fontsize=7, loc="lower right", framealpha=0.95,
+               handlelength=1.4, labelspacing=0.5, borderpad=0.55)
     axA.tick_params(axis="x", labelsize=9.5)
 
     yy = np.arange(len(led))[::-1]
@@ -278,9 +276,9 @@ def fig32_kernel_map():
     axB.set_ylim(-0.9, len(led) - 0.1)
     axB.set_xticks([])
     axB.set_yticks([])
-    axB.set_title("(b)  the five open problems: the exact statement,\n"
-                  "     and the engine that discharges it", fontsize=12)
-    save(fig, "fig32_kernel_map.png")
+    axB.set_title("(b)  the five open problems: the exact statement and the "
+                  "engine that discharges it", fontsize=11.5)
+    save(fig, "fig32_kernel_map.png", also="fig8_kernel_map.png")
 
 
 # ---------------------------------------------------------------------------
@@ -329,9 +327,9 @@ def fig33_charge_singlet():
     assert [i for i, (a, b, Y, _n) in enumerate(fields)
             if a == 0 and b == 0 and Y == 0] == [5]
 
-    fig, (axA, axB) = plt.subplots(2, 1, figsize=(5.9, 5.9),
-                                   height_ratios=[1.1, 1.0],
-                                   gridspec_kw={"hspace": 0.62})
+    fig, (axA, axB) = plt.subplots(2, 1, figsize=(7.8, 3.6),
+                                   height_ratios=[1.0, 1.0],
+                                   gridspec_kw={"hspace": 0.75})
     col = {1: C_SU3, -1: C_SU2, 0: C_GUT}
     for i in range(6):
         axA.scatter([y6[i]], [su2[i]], s=40 + 24 * mult[i], c=col[su3[i]],
@@ -343,8 +341,8 @@ def fig33_charge_singlet():
                 edgecolor=C_ZERO, lw=1.8, zorder=2)
     axA.annotate("the only field with $Y=0$ and trivial representations:\n"
                  "the bare-mass carrier - and that uniqueness is a `decide`",
-                 xy=(y6[5] - 0.15, su2[5] - 0.10), xytext=(0.4, -0.74),
-                 fontsize=9.2, color=C_ZERO, ha="center", va="center",
+                 xy=(y6[5] - 0.15, su2[5] + 0.18), xytext=(1.0, 2.10),
+                 fontsize=9, color=C_ZERO, ha="center", va="center",
                  arrowprops=dict(arrowstyle="->", lw=1.0, color=C_ZERO))
     for yy in (0, 1):
         axA.axhline(yy, color="0.6", lw=0.8, ls=":")
@@ -353,12 +351,12 @@ def fig33_charge_singlet():
     axA.set_yticks([0, 1])
     axA.set_yticklabels(["singlet", "doublet"], fontsize=10)
     axA.set_xlim(-5.4, 7.6)
-    axA.set_ylim(-1.02, 1.5)
+    axA.set_ylim(-1.02, 2.62)
     axA.set_xlabel("the exact integer hypercharge $y_6=6Y$   "
                    "(marker: SU(3) sign,  area: multiplicity)",
                    fontsize=10.5)
     axA.set_title("(a)  the six chiral fields of the $\\mathbf{16}$",
-                  fontsize=12)
+                  fontsize=11.5)
 
     thm = charge_theorems()
     assert thm, "no anomaly theorem parsed"
@@ -381,10 +379,9 @@ def fig33_charge_singlet():
     axB.set_yticklabels([r[0] for r in ANOMALY_ROWS], fontsize=10.5)
     axB.grid(axis="y", alpha=0.25)
     axB.tick_params(axis="y", length=0)
-    axB.set_title("(b)  the exact zeros proved twice: once compiled,\n"
-                  "     once discharged by the kernel on scaled integers",
-                  fontsize=12)
-    axB.text(0.5, 0.98, "every coefficient is exactly $0$",
-             transform=axB.transAxes, fontsize=9.5, color=C_OPEN, va="top",
+    axB.set_title("(b)  the exact zeros proved twice: compiled and kernel",
+                  fontsize=11)
+    axB.text(0.5, 0.02, "every coefficient is exactly $0$",
+             transform=axB.transAxes, fontsize=9.5, color=C_OPEN, va="bottom",
              ha="center")
-    save(fig, "fig33_charge_singlet.png")
+    save(fig, "fig33_charge_singlet.png", also="fig6_charge_singlet.png")

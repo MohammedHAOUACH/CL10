@@ -47,16 +47,30 @@ C_FIT = "#c0392b"     # fitted coefficients
 C_OPEN = "#7f8c8d"    # open residuals
 
 
-def save(fig, name, tight=True):
+def save(fig, name, tight=True, also=None):
     """``bbox_inches='tight'`` crops the outer margins - except for figures
     with 3D axes, where mplot3d draws its scene outside the axes bbox and
     matplotlib computes a wrong tight box (the panel shrinks and a white
     band opens above the titles).  Those figures place everything
-    themselves (subplots_adjust) and save with tight=False."""
+    themselves (subplots_adjust) and save with tight=False.
+
+    ``also`` writes the same rendering a second time under the *short*
+    paper's own figure number: ``publication/figures_extra/`` holds the
+    five renumbered copies the exact-identities paper builds with, and
+    ``publication/build.sh`` overlays them on ``doc/figures``."""
     path = os.path.join(OUT, name)
     if tight:
         fig.savefig(path, bbox_inches="tight", facecolor="white")
     else:
         fig.savefig(path, facecolor="white")
+    if also is not None:
+        extra = os.path.join(ROOT, "publication", "figures_extra")
+        os.makedirs(extra, exist_ok=True)
+        second = os.path.join(extra, also)
+        if tight:
+            fig.savefig(second, bbox_inches="tight", facecolor="white")
+        else:
+            fig.savefig(second, facecolor="white")
+        print("  wrote", second)
     plt.close(fig)
     print("  wrote", path)

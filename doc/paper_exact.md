@@ -247,9 +247,9 @@ The discipline of this paper is that its theorems are identities; the following 
 
 **Masses.** The singlet phases are declared. No mass, mixing angle, or coupling of nature is computed here; the loop-factor structure of Section 6 is a measurement of what the automaton's own trace does, and its deficit against $1/(16\pi)$ is named, not closed.
 
-The carrier is unique in the certified charge table (Fig. 33), and the exact zeros of the anomaly bookkeeping are proved twice: once by the compiled evaluator on the rationals, once by the kernel on the integer-lifted sums.
+The carrier is unique in the certified charge table (Fig. 6), and the exact zeros of the anomaly bookkeeping are proved twice: once by the compiled evaluator on the rationals, once by the kernel on the integer-lifted sums.
 
-![The charge table of the 16 and its unique bare-mass carrier](figures/fig33_charge_singlet.png)
+![The charge table of the 16 and its unique bare-mass carrier](figures/fig6_charge_singlet.png)
 *(a) The certified charge table of the $\mathbf{16}$: the integer hypercharge $y_6 = 6Y$, the $\mathrm{SU}(2)$ flag, the colour marker and the multiplicity. Exactly one field has $Y = 0$ and trivial representations — the singlet that can carry a bare mass. (b) The same exact zeros, proved twice: on the rationals in the compiled evaluator, and on the integer-lifted sums in the proof kernel; the $\mathrm{tr}\,Y^2 = 5/6$ of the $\bar 5$ gives the normalization $5/3$.*
 
 **Forces from the bond layer.** The Gauss law is exact and the composites are exactly frozen (Section 5): the bond layer supplies a constructible gauge field and a Casimir ladder, not an interaction that binds.
@@ -274,9 +274,9 @@ The carrier is unique in the certified charge table (Fig. 33), and the exact zer
 
 The ordering count is now bracketed at both ends by decided facts: a commuting adjacency can sit only where the first generator of the factor code changes, which is checked over the $299$ archived orderings; its floor is attained at $0$ by an ordering whose consecutive pairs always share a generator — a Hamiltonian path of the generator-intersection graph; and over the block-contiguous class — the nine blocks of the lexicographic list in any order, lexicographic interiors, $9! = 362\,880$ layouts — the ceiling is $8$, attained by $14\,833$ layouts, while the canonical value $7$ is the class's *modal* value ($148\,328$ layouts). The count brackets the canonical ordering and never selects it. On the mass side the datum is additionally proved not of ladder type: no power $b^k$ of an integer $b\le 45$ with $k\le 12$ equals $313/295$.
 
-The residual of the ordering is measured, not argued (Fig. 31): the canonical value is an outlier of the ensemble of orderings, and the count itself selects no ordering.
+The residual of the ordering is measured, not argued (Fig. 7): the canonical value is an outlier of the ensemble of orderings, and the count itself selects no ordering.
 
-![The canonical ordering as nine blocks, and the commuting-adjacency census](figures/fig31_order_outlier.png)
+![The canonical ordering as nine blocks, and the commuting-adjacency census](figures/fig7_order_outlier.png)
 *(a) The lexicographic list of the $45$ factor codes, grouped by their first generator: eight block junctions, seven of them between disjoint generator pairs, so the commuting-adjacency count is $7$ — an identity decided in the proof kernel (Appendix A.2). (b) The same count over $20\,000$ random orderings (mean $28.0$, floor $15$) and over the $9!$ block-contiguous layouts (modal $7$, ceiling $8$): the canonical value sits $6.6\sigma$ below the draw mean, and one bounded swap drops it to $6$.*
 
 ## 9. Conclusion
@@ -295,10 +295,7 @@ This appendix collects everything of the implementation that Sections 1–8 stat
 |---|---|
 | module, cell, Bloch factorization, $5/3$ | `V196_cell_definition` |
 | anomalies (Table 1) | `V11_anomaly` |
-| spectrum, pairing, $\det U$ | `V43_qca_spectrum` |
-| mirror over all $g$, CP-odd vanishing | `V52_parameter_audit` |
-| real form, Frobenius–Schur (Table 2) | `V117_real_form` |
-| $\Lambda$-protection slope | `V78_lambda_protection` |
+| spectrum, pairing, $\det U$; mirror over all $g$, CP-odd vanishing; $\Lambda$-protection slope | `V43_qca_spectrum`, `V52_parameter_audit`, `V78_lambda_protection` |
 | doubling census | `V63_bz_chirality` |
 | order-8 closure, shuffles, loop machinery | `V131_algebraic_closure` |
 | Gauss closure, Casimirs, causality | `V79_gauged_bond_layer` |
@@ -307,22 +304,16 @@ This appendix collects everything of the implementation that Sections 1–8 stat
 | dynamical link module | `V269_dynamical_link_module` |
 | neutral kernel $6$ | `V270_neutral_composite_sector` |
 | frozen composites | `V271_composite_dynamics` |
-| chain kernel $12$ | `V272_dynamical_chain` |
-| $W^\dagger(\mathbf J\!\cdot\!\mathbf L)W=-64I$ | `V370_singlet_leakage` |
-| torus channel tower | `V372_torus_singlet_tower_census` |
-| word enumeration, $\mu$, $r$ | `V126_loop_enumeration` |
+| chain kernel $12$; $W^\dagger(\mathbf J\!\cdot\!\mathbf L)W=-64I$; torus channel tower | `V272_dynamical_chain`, `V370_singlet_leakage`, `V372_torus_singlet_tower_census` |
+| word enumeration, $\mu$, $r$; survivors to $n=12$, EGF | `V126_loop_enumeration`, `V539_mots_ensembles` |
 | cosine functional, crossings | `V202_loop_angle_selection` |
 | phase degeneracy | `V209_root_clock_degeneracy` |
 | block-spin identity and no-go | `V72_block_rg` |
-| tensor factorization, Burnside $25$ | `V418_icosahedral_tensor_extension_tribunal` |
-| fifth-division scaffold | `V403_fifth_division_scaffold` |
-| survivors to $n=12$, EGF | `V539_mots_ensembles` |
-| factorial negative | `V534_mot_exponentiation`, `V548_factorielle_des_mots` |
-| orbit census | `V549_compte_egal_barreau` |
+| tensor factorization, Burnside $25$; fifth-division scaffold | `V418_icosahedral_tensor_extension_tribunal`, `V403_fifth_division_scaffold` |
+| factorial negative; orbit census | `V534_mot_exponentiation`, `V548_factorielle_des_mots`, `V549_compte_egal_barreau` |
 | order census ($299$ re-orderings) | `V556_census_ordres` |
 | exact-arithmetic verification (Th. 2, 3, 7, 10) | `V555_arithmetique_exacte` |
-| Lean formalization of the exact identities | `LEAN/` (190 theorems and lemmas, `lake build`) |
-| GPU companions of the formalization (order census, the five residuals) | `LEAN/census_order.py`, `LEAN/bz_residuals.py` |
+| Lean formalization of the exact identities, and its GPU companions (the order census and the five residuals) | `LEAN/` (190 theorems and lemmas, `lake build`), `LEAN/census_order.py`, `LEAN/bz_residuals.py` |
 | tangent algebra, non-abelian cost | `V120_entangling_bond`, `V121_three_axis_bond` |
 | certification of this paper's numbers | `V554_certification_papier_exact` |
 
@@ -352,21 +343,21 @@ A further hardening pass moves part of that boundary onto the kernel and closes 
 | 10 cosine traced weight, $63$ classes | exact integer census, measured crossings | `V126`, `V202` |
 | 11 additive-angle no-go | algebra on the decimation recursion, tested on $4$ gates | `V72` |
 
-The audit of that boundary is countable (Fig. 32): the declarations of the formalization, and what closes each of them. The figure files carry the companion paper's figure numbering and the typesetter renumbers the figures locally, so a textual cite names the file number while the printed manuscript shows the local one: this figure is printed as number 8, and the two figures of Section 8 as numbers 6 and 7.
+The audit of that boundary is countable (Fig. 8): the declarations of the formalization, and what closes each of them. This figure and the two of Section 8 are rendered for this paper at its own figure numbers by `make_figures/openings.py`, which writes each render twice: once under the companion paper's numbering in `doc/figures/` (its numbers 31, 32, 33) and once as the renumbered copy this paper's build overlays in `publication/figures_extra/` (Figs. 6-8).
 
-![The declaration census of the formalization, by engine](figures/fig32_kernel_map.png)
+![The declaration census of the formalization, by engine](figures/fig8_kernel_map.png)
 *(a) Every module's declarations, split by what discharges them: the kernel (`decide`, `norm_num`), the compiled evaluator (`native_decide`), an ordinary tactic or term. (b) The five open items of Section 8, each with the exact statement the formalization proves for it, and that statement's engine.*
 
 ### A.3 The certified names {-}
 
-The identifiers below are the ones the formalization and the companions attach to the statements quoted in Sections 1–8; they are gathered here so that the main text carries physics only. In the formalization, *kernel* means the proof is discharged by the kernel itself (`decide`, `norm_num`), *compiled* means it runs through the compiled evaluator (`native_decide`); the census of both over the $190$ declarations is Fig. 32.
+The identifiers below are the ones the formalization and the companions attach to the statements quoted in Sections 1–8; they are gathered here so that the main text carries physics only. In the formalization, *kernel* means the proof is discharged by the kernel itself (`decide`, `norm_num`), *compiled* means it runs through the compiled evaluator (`native_decide`); the census of both over the $190$ declarations is Fig. 8.
 
 - `singlet_is_unique_bare`, `singlet_is_unique_bare_int` — the charge table admits exactly one field with $Y=0$ and trivial representations (*kernel*).
 - `singlet_Y0`, `singlet_trivial`, `anom*_singlet` — that singlet's contribution to each non-trivial anomaly coefficient is zero (*kernel*).
 - `w_comm_biv`, `w_anti_gen`, `w_comm_U2` — the Weyl $\mathbf{16}/\overline{\mathbf{16}}$ grading survives the internal layer and the clock factor (*kernel*).
 - `doubler_chiral_sum`, `doubler_pos`, `doubler_neg`, `doubler_count`, `doubler_not_evaded`, `doubler_is_Mpoint` — the node book of Table 3: twelve nodes, their charges, the sum $-6$, the obstruction not evaded (*kernel*).
 - `doubler_one_orbit`, `doubler_closed_under_oh`, `oh_order_48`, `doubler_orbit_is_12`, `doubler_stabilizer_is_4` — the twelve nodes are one octahedral orbit, with a stabilizer of order $4$ (*kernel*).
-- `wilson_amp_is_two`, `wilson_amp_zero_only_at_gamma` — the Wilson amplitude is $2$ on the whole star and $0$ only at $\Gamma$ (*kernel*).
+- `wilson_amp_zero_only_at_gamma`, `wilson_amp_is_two` — the Wilson amplitude is $2$ on the whole star and $0$ only at $\Gamma$ (*kernel*).
 - `fsReal 10 0`, `cp_forbidden_10_0`, `cl10_not_cp_capable`, `h_cp_capable`, `cp_capable_count` — the real Frobenius–Schur type forbids a CP-odd invariant; five quaternionic signatures (*kernel*).
 - `cpPhaseCount`, `cp_phase_count_two_flavor`, `cp_phase_count_three`, `cp_phase_count_rank1` — the phase count $(n_L-1)(n_N-1)$: $1$, $2$, and $0$ in the rank-$1$ case (*kernel*).
 - `prod_perm_w_or_negw`, `census_sign_parity` — every ordered product of the $45$ factors is $\pm w$, and the sign is the parity of the re-ordering (*compiled*, then *kernel*).

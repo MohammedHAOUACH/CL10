@@ -11,11 +11,11 @@ Back to the [CL10 README](../README.md).
 | file | what it is |
 |---|---|
 | `final_publication.md` | **the consolidated paper**: the whole theory in one manuscript (1438 lines, 90 pp compiled, 80 pp in the journal layout, 25 figures, 8 tables, 69 references). Every claim, number and provenance label lives here. |
-| `paper_exact.md` | **the short exact-identities paper**: the machine-checked theorems in one REVTeX manuscript (441 lines, 17 pp compiled as `publication/paper_exact.pdf`, 8 figures, 6 tables; Sections 1–8 carry physics only and the implementation lives in **Appendix A**: the claim-to-script map, the formalized layer with the statement-to-engine table, the index of certified names). Its exact-arithmetic layer is formalized in Lean — [`../LEAN/README.md`](../LEAN/README.md), 190 theorems and lemmas, no `sorry`; the five open items of its Section 8 carry derived answers and GPU-measured named residuals (`../LEAN/bz_residuals.py`). |
+| `paper_exact.md` | **the short exact-identities paper**: the machine-checked theorems in one REVTeX manuscript (431 lines, 18 pp compiled as `publication/paper_exact.pdf`, 8 figures, 6 tables; Sections 1–8 carry physics only and the implementation lives in **Appendix A**: the claim-to-script map, the formalized layer with the statement-to-engine table, the index of certified names). Its exact-arithmetic layer is formalized in Lean — [`../LEAN/README.md`](../LEAN/README.md), 190 theorems and lemmas, no `sorry`; the five open items of its Section 8 carry derived answers and GPU-measured named residuals (`../LEAN/bz_residuals.py`). |
 | `facts_ledger.md` | the facts ledger: the exact constructions, the numerical protocol, the reproducibility statement, the reading map of the code. |
 | `referee_report_paper_exact.md` | the single-referee report of this short paper (summary, reproduced arithmetic checks, eleven major and eleven editorial points, recommendation, and the disposition of every point in the corrected manuscript). |
 | `api.md` | the API reference of the 44 `cl10` modules — signatures, returned keys, provenance vocabulary, the runner contract. Regenerated from the live modules, never from memory. |
-| `figures/` | the 25 PNGs, every one computed by [`make_figures`](../make_figures/README.md). |
+| `figures/` | the 33 PNGs, every one computed by [`make_figures`](../make_figures/README.md): 1-30 cited by the consolidated paper, 31-33 by the short paper, whose build overlays its five renumbered copies from [`../publication/figures_extra`](../publication/figures_extra). |
 | `*.pdf` | the compiled paper. |
 | `*.tex`, `*.aux`, `*.log`, `*.out` | LaTeX intermediates of the build, **git-ignored**, safe to delete. |
 

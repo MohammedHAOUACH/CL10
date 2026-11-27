@@ -7893,3 +7893,60 @@ point dans le manuscrit corrigé).
   (441 lignes, 17 p, 6 tables, rapport indexé), V554 **VERT gardes 7/7**. Flottants
   restants : Table 5 « too large » (préexistant) et Table 6 posée en float différé ;
   rien n'est perdu du texte. `LEAN/` intact, donc `lake build` inchangé.
+
+## Mise en page — figures pleine largeur et flotteurs de `paper_exact` (2026-11-27)
+
+Demande : finaliser l'agencement du papier court, page par page (17 pages rendues en
+PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait maintenant
+**18 p** (les trois figures de l'annexe occupent désormais toute la largeur du texte).
+
+- **Figures illisibles (le défaut principal).** `fig31/32/33` étaient dessinées carrées
+  (`figsize=(5.9, 5.9)`, ratios 1.09 / 1.09 / 1.26) : sous le seuil `ratio > 1.8` de
+  `preprocess.py` (`CL10_FIGWIDE`), elles tombaient en **une colonne** (246 pt), donc
+  leur texte interne 8-12 pt s'imprimait à **4-6 pt**. Redessinées à la largeur cible
+  du papier (`figsize=(7.8, 3.6-3.8)`, ratios mesurés **2.04 / 2.08 / 2.16**, échelle
+  d'impression 0.90-0.97) → flottants `figurewide` pleine largeur, texte interne
+  imprimé à sa taille de dessin. Chirurgie du texte pour dégager les collisions dues
+  à l'aspect neuf : titres et labels d'axe ramenés à une ligne, l'annotation
+  « the junction 79|89 shares generator 9 » rentrée dans l'axe (`ylim -0.85`, sous les
+  marqueurs de jonction, au-dessus des graduations), légende de la carte des moteurs
+  compactée en bas à droite avec `xlim` +26 (aucune étiquette de barre — `52`, `49`,
+  `25` — n'est plus masquée), annotation rouge du tableau de charges remontée dans la
+  bande au-dessus de la ligne `doublet` (`ylim 2.62`).
+- **Double numérotation des figures, close.** `make_figures/style.save(..., also=)`
+  écrit le **même rendu** sous le numéro propre au papier court dans
+  `publication/figures_extra/` (`fig6_charge_singlet`, `fig7_order_outlier`,
+  `fig8_kernel_map`) — la convention déjà utilisée pour les cinq copies renumérotées
+  `fig1-5` que `publication/build.sh` superpose à `doc/figures`. Le corps cite donc
+  **Fig. 6 / Fig. 7 / Fig. 8** et ces renvois se résolvent d'eux-mêmes (`\label{fig:6}`,
+  `fig:7`, `fig:8` existent). Cela annule la note « Jury » d'hier : son « ?? » venait
+  de ce que les **fichiers** portaient encore 31/32/33 quand les renvois avaient été
+  réécrits en 6/7/8 ; avec les fichiers renumérotés, plus aucun « ?? » dans le PDF
+  (vérifié par `pdftotext`, 0 occurrence) et la phrase de convention d'A.2 devient une
+  note de provenance (le double rendu, pas un tour de numérotation).
+- **Table 5 qui occupait seule une page.** Le flotteur dépassait le budget de page de
+  48 pt et s'étirait sur la page 13 sans texte. Fusion de huit lignes voisines
+  (32 → **23** lignes de données ; chaque énoncé et chaque nom de script conservés,
+  séparés par virgule : spectre + miroir + pente Λ, noyau de chaîne + `W†(J·L)W` +
+  tour de tore, mots + survivants, facteurielle + recensement d'orbites, Burnside +
+  échelle de cinquième division, Lean + ses compagnons GPU) → **0** avertissement
+  « too large » au log, la page **14** porte tableau **et** texte.
+- **Débordement de la puce A.3.** `\texttt{wilson_amp_is_two}, \texttt{wilson_amp_zero_only_at_gamma}`
+  débordait la colonne de **13,96 pt** (deux mots `typewriter` sans point de coupe) ; l'ordre
+  inversé (le long d'abord) le supprime : overfull max du log ramené à **4,87 pt**.
+- **Test non concluant, révoqué.** Rétrograder les quatre titres de fin de document
+  (`##` → `###`) pour les faire tenir en tête courante : REVTeX 4.2 les imprime aussi
+  centrés et hors colonne, **aucune page gagnée** ; niveau d'origine rétabli. La page
+  de flotteurs de fin (renvois [36]-[39] sur la page 18) vient de ce style de titres
+  de back matter, partagé avec le papier long — hors périmètre ici.
+- Docs alignés : `doc/README.md` (431 lignes, **18 p**, 8 figures, 6 tables ; le
+  compte des PNG de `doc/figures/` corrigé de 25 à **33** et la surcouche
+  `publication/figures_extra` écrite) ; `make_figures/README.md` (le double rendu et
+  la numérotation propre au papier court).
+- Vérification après la dernière édition : `FORCE=1 ./run_figures.sh --only 31 32 33`
+  (GPU1 saturé à 701 MiB libres, portique à 2048 MiB ; ces trois figures ne lisent que
+  des artefacts et `LEAN/`, aucun calcul GPU) puis `publication/build.sh` `rc=0` :
+  PDF **18 p**, **0** référence non résolue, **0** « ?? », **0** « too large »,
+  overfull max 4,87 pt, Figs. 1-8 et Tables I-VI imprimées, aucune page réduite à un
+  seul flotteur. `doc/final_publication.md` ne cite aucun des trois fichiers
+  renumérotés : le papier long est intact. `LEAN/` intact, donc `lake build` inchangé.
