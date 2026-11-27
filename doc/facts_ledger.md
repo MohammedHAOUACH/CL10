@@ -7797,3 +7797,34 @@ ordre, §10.1) — le pipeline `publication/preprocess.py:257` les convertit en 
 floats mono-colonne. PDF **15 -> 16 p**, `pdftotext` : 8 figures placées p4, 6, 8, 10,
 12, 14, aucune après les références ; **0 référence non résolue** ; V554 VERT gardes
 7/7. `LEAN/` intact (aucun énoncé ajouté) donc `lake build` inchangé.
+
+## Soumission — le code hors du texte courant, dans l'annexe A (2026-11-27)
+
+Demande de l'auteur : les sections 1-8 du papier court doivent rester de la
+physique, les références au code partent en annexe. Vérifié : **110 spans de code**
+(backticks) dans le corps avant, **0** après ; `## 10. Reproducibility` devient
+**`## Appendix A. The certified layer: scripts, proofs, companions`** — le pipeline
+`publication/preprocess.py:236-241` reconnaît le préfixe `Appendix A.`, émet
+`\appendix` et le titre s'imprime « Appendix A: The certified layer… » ; trois
+sous-titres non numérotés (`{-}`) **A.1 The claim-to-script map**, **A.2 The
+formalized layer**, **A.3 The certified names** ; la Table 5 (claim→script) reste
+dans l'annexe, avec ses 32 lignes de scripts.
+- Corps épuré : les 12 lignes qui portaient les identifiants Lean et les clés des
+  compagnons (`singlet_is_unique_bare`, `w_comm_biv`, `cp_phase_count_*`,
+  `doubler_*`, `block_boundaries_val`, `ratio_not_an_integer_power`, clés
+  `mass_ratio` / `cp_carrier` / `light_mode` / `wilson`) sont réécrites en prose,
+  avec pour seuls renvois « (Appendix A) », « (Appendix A.1) », « (Appendix A.2) ».
+- **A.3 The certified names** : index en **liste** de 19 entrées, pas en table. La
+  Table 6 que j'avais d'abord écrite était un float `table*` de 19 lignes : LaTeX
+  l'a perdue au sens propre (« Float too large for page by 48 pt », float collé,
+  texte absent du `pdftotext`). Une liste est du texte courant, elle ne peut pas
+  être perdue.
+- Piège relevé : `Φ_mul` dans un span de code → `! LaTeX Error: Unicode character Φ`
+  en `\texttt` ; `build.sh` alors n'imprime pas sa ligne `OK:` et ne copie pas le
+  pdf, si bien que le pdf suivi restait l'ancien et que les contrôles `pdftotext`
+  semblaient muets. L'entrée est réécrite sans `Φ` en corps de code (`$\Phi$` en
+  mode math passe). Build **rc=0**, `OK:` présent, **0 `! LaTeX Error`**.
+- PDF **16 -> 17 p** ; le corps (sections 1-9) ne contient plus aucun identifiant de
+  code ; annexe pages 11-13, références pages 16-17, **0 référence non résolue** ;
+  floats : 1 « too large » (Table 5, préexistant) et 4 collés ; V554 VERT gardes
+  7/7. `doc/README.md` aligné (413 lignes, 17 p, annexe mentionnée).
