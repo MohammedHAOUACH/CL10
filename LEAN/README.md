@@ -7,7 +7,7 @@ identité est vérifiée par le noyau Lean (`decide` / `native_decide` /
 règles exactes), pas par un flottant. Les données embarquées (tables
 `f_ABC`, comptages de survivants, classes de phase) sont les entiers
 certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
-Compte : 161 théorèmes et lemmes (145 théorèmes, 16 lemmes), `lake build`
+Compte : 190 théorèmes et lemmes (174 théorèmes, 16 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -34,7 +34,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | §6.2 : poids de boucle = fonctionnelle cosinus, 63 classes de phase, `3^10 = 59049` mots, période, parité | `CL10/Loop.lean` | `kTable_card`, `kTable_total`, `kTable_range`, `kTable_nonempty`, `cosine_period`, `cosine_even` | V202/V555 E5 |
 | §4.3 : indépendance d'ordre de `U(π/2)` — tout permutation des 45 facteurs donne `±w`, signe = parité des inversions anti-commuantes | `CL10/Orders.lean` | `prod_perm_w_or_negw`, `census_sign_parity`, `swap_adj_dichotomy`, `phase_mul` | V556 |
 | Renforcement noyau : anomalies & `5/3` sur entiers, critère « générateurs partagés » (loi de signe du théorème d'ordre), classification mod-8 des 11 signatures (Table 2), pied exact-entier de la tour | `CL10/Precision.lean` | `anom_*_int`, `trY2_5_*`, `ratio_53_int`, `shared_dichotomy`, `antiCodePairs_val`, `adjacent_commuting_count`, `fs_*`, `tower_*` | V117/V555/V556 |
-| §8 : les cinq ouvertures (chiralité, masse, doublement, CP, ordre) reçoivent un pied exact-entier au noyau | `CL10/Openings.lean` | `w_comm_biv`, `w_anti_gen`, `w_comm_U2`, `singlet_Y0`/`anom_*_singlet`, `doubler_chiral_sum`/`_not_evaded`/`_is_Mpoint`, `cp_forbidden_10_0`/`cl10_not_cp_capable`/`h_cp_capable`, `order_origin_half_angle`/`canonical_sign_structure` | Table 3 / V556 / `order_census.json` (GPU 0 + 32 threads) |
+| §8 : les cinq ouvertures (chiralité, masse, doublement, CP, ordre) — pied exact-entier au noyau, **réponses dérivées** et résiduels nommés | `CL10/Openings.lean` | `w_comm_biv`, `w_anti_gen`, `w_comm_U2`, `singlet_Y0`/`anom_*_singlet`/`singlet_is_unique_bare`/`_int`/`ratio_not_an_integer_power`, `doubler_chiral_sum`/`_not_evaded`/`_is_Mpoint`/`doubler_one_orbit`/`doubler_closed_under_oh`/`oh_order_48`/`doubler_orbit_is_12`/`doubler_stabilizer_is_4`/`wilson_amp_is_two`/`wilson_amp_zero_only_at_gamma`, `cp_forbidden_10_0`/`cl10_not_cp_capable`/`h_cp_capable`/`cpPhaseCount`/`cp_phase_count_*`, `order_origin_half_angle`/`canonical_sign_structure`/`block_boundary_positions_val`/`block_boundary_anticommits_one`/`block_boundaries_val`/`canonical_cadj_is_block_floor`/`cadjOf`/`blockTransitions`/`shared_pos_of_same_first`/`commute_only_at_block_change`/`cadj_le_blockTransitions_census`/`cadj_witness_zero`/`block_layout_ceiling_val`/`block_layout_modal` | Table 3 / V556 / `order_census.json` + `bz_residuals.json` (GPU 0 + 32 threads) |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
@@ -84,6 +84,67 @@ la tour `32 ⊕ 288 ⊕ 1120` reçoit un pied exact-entier (les multiplités par
 `32·45 = 1440`, les Casimirs de secteur sont des entiers distincts). Le module est
 `decide` / `norm_num` / `native_decide` sur entiers certifiés, `lake build` vert,
 zéro `sorry`.
+
+**Réponses des cinq ouvertures (`Openings.lean`).** Le module ne donne plus
+seulement un pied aux cinq ouvertures, il énonce ce qui en est dérivé. Masse :
+`singlet_is_unique_bare` (et `_int`, `decide` sur la table entière relevée
+`y6 = 6Y`) décide qu'un seul des six champs de la table a `Y = 0` *et* des
+représentations non abéliennes triviales — une masse bare invariante de jauge ne
+peut vivre que sur le singulet `(0,0,0,1)` ; l'opérateur effectif est le
+`16 × 10 × 16̄ → 1` `0`-paramètre, hors-diagonal (Dirac), couplant le singulet
+inerte. CP : le comptage des phases est décidé — `cpPhaseCount nL nN =
+max (nL-1) 0 * max (nN-1) 0` (fidèle à `cl10.four_limits._irreducible_phases`),
+`cp_phase_count_two_flavor : = 1`, `cp_phase_count_three : = 2` ; la valeur
+(l'angle CKM) reste nommée. Ordre : ce que le critère « 7 paires adjacentes
+commutantes » *est* — `firstGen`, `blockBoundaryPositions`, `blockBoundaries` et
+les trois décisions `block_boundary_positions_val : = 8`,
+`block_boundary_anticommits_one : = 1` (la jonction `{7,9} | {8,9}` est la seule
+frontière qui anti-commute), `block_boundaries_val : = 7`, reliées au compte de
+`canonical_sign_structure` par `canonical_cadj_is_block_floor`. Sur les neuf
+enonces ajoutes, un seul site `native_decide` (la version `Rat` de
+`singlet_is_unique_bare`, le noyau passant par la version entiere `_int`) ; les
+huit theoremes restants sont `decide`.
+
+**Décisions ajoutées (ordre, doublement, masse, CP).** Le compte d'adjacence
+commutante est encadré des deux côtés : une adjacency ne peut commuter qu'au
+saut du premier générateur du code de facteur (`commute_only_at_block_change`,
+et `cadj_le_blockTransitions_census` sur les 299 ordres archivés) ; sa planche
+est atteinte (`cadj_witness_zero : = 0`, chemin hamiltonien du graphe
+d'intersection des générateurs, certifié permutation par
+`cadj_witness_is_permutation`) ; et sur la classe des `9! = 362880` dispositions
+contiguës par blocs (les neuf blocs dans l'ordre voulu, intérieurs lex), le
+plafond est `8` (14833 dispositions) tandis que la valeur canonique `7` en est
+le *mode* (148328 dispositions ; `block_layout_ceiling_val`,
+`block_layout_ceiling_attainments`, `block_layout_modal`). Le compte encadre
+l'ordre canonique sans jamais le sélectionner. Doublement : les douze nœuds de
+Table 3 forment une seule orbite octaédrique (`doubler_one_orbit`, fermée par
+`doubler_closed_under_oh`), le groupe est d'ordre 48 avec stabilisateur
+`48/12 = 4` (`oh_order_48`, `doubler_orbit_is_12`, `doubler_stabilizer_is_4`) —
+les deux axes tangents plats de Table 3 — et l'amplitude Wilson
+`sum_j(1-cos q_j)` vaut `2` sur toute l'étoile et `0` en `Gamma` seul
+(`wilson_amp_is_two`, `wilson_amp_zero_only_at_gamma`) : le gapage identique des
+douze est combinatoire, pas numérique. Masse : `313/295` n'est la puissance
+d'aucun entier `<= 45` (`ratio_not_an_integer_power`). CP : le cas de rang `1`
+est décidé (`cp_phase_count_rank1 : = 0`). Sur ces vingt enonces, trois sont
+`decide` noyau (`wilson_amp_is_two`, `wilson_amp_zero_only_at_gamma`,
+`cp_phase_count_rank1`), les autres sont fermes par le recenseur compile
+`native_decide` — meme regle d'audit que le reste du module.
+
+**Compagnons GPU (artefacts persistés).** `census_order.py` →
+`order_census.json` : fermeture ordre-8 isolée (`err8` non canonique min
+`3.3e-15`), insensibilité du demi-angle, `cadj_canonical = 7`,
+`cadj_random_min = 16`, `cadj_attain_canonical = 1`. `bz_residuals.py` →
+`bz_residuals.json` : mode léger = `Gamma` (gap `9.0e-17`, dispersion `delta^2/4`,
+exposant mesuré `2.00`, little group octaédrique d'ordre `48`, grille gapless
+`Gamma` + `39` points à une composante nulle et deux de module égal) ; Wilson :
+`W(0) = I` à `1.1e-15`, les `12` noeuds de la Table 3 gapés *identiquement* (écart
+`2e-15`), grille réduite à `Gamma` ; CP : `max |Im Tr| = 0` sur `45^2` et `45^3`,
+porteur = flux de Peierls épinglé à `4.0e-4` / `1.0e-4` rad ; masse : `6510`
+candidats de phases, meilleur écart `3.9e-3` → `313/295` non reproduit ; ordre :
+`7` n'est PAS un plancher (une transposition adjacente donne `6`, la descente
+atteint `0`), moyenne aléatoire `28.0`, écart-type `3.2`, min `15` → le `7`
+canonique est un *outlier* à `6.6 σ`. Ce que le noyau ne dérive pas reste input :
+valeurs de masse, jeu de noeuds survivant, valeur CKM, unicité de l'ordre.
 
 ## Désambiguïsation des données
 

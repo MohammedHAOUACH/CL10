@@ -7556,3 +7556,181 @@ Reprise de l'audit noyau : `lake build` complet VERT (18276 jobs, 0 erreur,
 de `doc/paper_exact.md`, Annexe B de `doc/final_publication.md`, carte+compte de
 `LEAN/README.md`. Aucune experience Python nouvelle : corpus inchange. `paper_exact.pdf`
 reconstruit, V554 VERT gardes.
+
+## LEAN (suite 4) - reponses des cinq ouvertures + compagnon GPU `bz_residuals.py` (2026-11-27)
+
+Prolongement de l'entree LEAN (suite 3) : les cinq ouvertures recoivent leurs
+**reponses derivees** (partie A, noyau) et leurs **residuels mesures** (partie B,
+GPU 0 cupy + 32 threads).
+
+A. Noyau (`CL10/Openings.lean`, 9 nouveaux enonces, 0 `sorry`).
+1. Masse. `singlet_is_unique_bare` (`native_decide` sur la table `Rat`
+   `smFields`) et `singlet_is_unique_bare_int` (`decide` sur la table entiere
+   relevee `y6 = 6Y` de `Precision.lean`) : **un seul** des six champs de la table
+   a la fois `Y = 0`, `su3 = 0`, `su2 = 0` -> une masse bare invariante de jauge
+   ne peut vivre que sur le singulet `(0,0,0,1)` (l'opérateur effectif reste le
+   `16 . 10-Higgs . 16bar -> 1` `0`-parametre hors-diagonal de
+   `cl10.matter.mass_generation`, Dirac, couplant le `N` sterile : seesaw).
+2. CP. `cpPhaseCount nL nN = max (nL-1) 0 * max (nN-1) 0` (fidèle à
+   `cl10.four_limits._irreducible_phases`) avec `cp_phase_count_two_flavor : = 1`
+   et `cp_phase_count_three : = 2` : le **comptage** des phases CP est derive ;
+   la **valeur** (angle CKM) reste nommee (forme reelle, `cp_forbidden_10_0`).
+3. Ordre. Ce que le critère « 7 paires adjacentes commutantes » **est** :
+   defs `firstGen`, `blockBoundaryPositions`, `blockBoundaries` + trois decisions
+   `block_boundary_positions_val : = 8` (les neuf blocs `9+8+...+1` codes de
+   `pairs45` sont adjacents dans l'ordre), `block_boundary_anticommits_one : = 1`
+   (la seule frontiere qui anti-commute est la jonction `{7,9} | {8,9}`, generateur
+   `9` partage), `block_boundaries_val : = 7`, et `block_boundaries_are_boundaries`
+   (`blockBoundaries = 8 - 1`) ; `canonical_cadj_is_block_floor` relie le compte de
+   `canonical_sign_structure` (`Precision.adjacent_commuting_count`) a cette
+   identite, desormais close par le noyau et non par le recensement compile.
+Compte : **161 -> 170** theoremes et lemmes (154 theoremes + 16 lemmes),
+`lake build` VERT (18276 jobs, 0 erreur, 0 `sorry`).
+
+B. Correction du recensement d'ordre (`LEAN/census_order.py` regenere,
+`LEAN/order_census.json`). Le `comm_adj_random_min: 7` public de la version
+precedente **mélangeait** rolls + renverse (quasi-canoniques) avec les melanges
+aleatoires. Desormais trois statistiques separees : `cadj_canonical = 7`,
+`cadj_near_canonical_min = 7`, `cadj_random_min = 16` (`cadj_random_max = 38`,
+`cadj_random_mean = 27.95`), `cadj_attain_canonical = 1`. Atteigneurs de `7` dans
+la famille structuree (verifie combinatoirement sur les codes) : les rotations
+cycliques qui coupent la liste sur une frontiere commutante (`roll_3, 6, 10, 15,
+21, 28, 36` sur `44`), les `7` transpositions de paires commutantes (`echange_7,
+15, 22, 28, 33, 38, 43`) et le `renverse` — la famille qui preserve la fermeture
+ordre-8 (V556), d'ou l'intersection avec `closures`.
+**CORRECTION (mesuree, pas supposee)** : `7` n'est **pas** un minimum global du
+compte. Une transposition adjacente au droit d'une frontiere (`echange_37`) donne
+`6` ; une descente par swaps depuis un tirage aleatoire atteint `0` — ordre dont
+les facteurs consecutifs partagent toujours un generateur, chemin hamiltonien du
+graphe triangular `T(10)` des paires partageant un generateur. Sur 20000 tirages
+grades : moyenne `28.005`, ecart-type `3.196`, min `15`, max `38` -> le `7`
+canonique est un **outlier a 6.57 sigma vers le bas**, pas un plancher. L'enonce
+correct est l'identite `cadj = frontieres de bloc (8 - 1 = 7)` ; l'unicite de
+l'ordre reste une **evidence de recensement**, pas une preuve.
+
+C. Nouveau compagnon `LEAN/bz_residuals.py` -> `LEAN/bz_residuals.json`
+(GPU 0, `OMP_NUM_THREADS=32`, horloge fermee `g = pi/4`, bloc `16` de
+`cl10.supercell.sectors`, grille `pi/4` de `512` points ; assertions internes).
+1. `light_mode` (chiralite). Gap a `Gamma` = `9.020562075079419e-17` ;
+   `gap(delta,0,0) = delta^2/4` (exposant mesure `1.9999937`, coefficient `0.25`
+   constant a `1e-4` sur quatre decades de `delta`) -> le mode leger **est**
+   `Gamma`, et il est **quadratiquement plat** : pas de vitesse de Fermi, donc pas
+   de charge a deux axes (convention V63) assignable a `Gamma` ; little group
+   octaedrique d'ordre `48`, un seul invariant quadratique -> isotropie forcee.
+   Grille gapless : `40` points = `Gamma` + `39` a exactement une composante nulle
+   et deux de module egal (grille **nendale**), les `12` noeuds `M` de Table 3
+   etant le sous-ensemble a axe tangent plat et charge (somme `-6`).
+2. `wilson` (doublement). Facteur `W(q) = exp(-i w sum_j(1-cos q_j) D)` de
+   `V65_wilson`, `D` = combinaison de Cartan dont l'identification `X`/`Y` est
+   celle de `V387_cubond_doubler_masses` (`X_coef`, `Y_coef`, `theta`);
+   `|W(0)-I| = 1.11e-15`, `W` unitaire a `2.22e-15`, couche interne fermee. Pour
+   `w` de `0.1` a `1.0` : les **12** noeuds de Table 3 acquierent un gap non nul,
+   avec un ecart inter-noeuds `<= 2.1e-15` -> gapes **identiquement** (une seule
+   orbite `O_h`, une seule amplitude invariante `sum(1-cos) = 2`) ; `Gamma`
+   conserve a chaque poids ; sur la grille, l'ensemble gapless tombe de `40` a
+   `1` (`Gamma` seul, `w = 1`). Lecture : le jeu de noeuds qui survit avec un mode
+   chiral leger est un **input** du terme de liaison.
+3. `cp_carrier` (CP). `max |Im Tr|` sur les `45^2` produits a deux rotations et
+   les `45^3` a trois = **`0.0` exact** (plancher float64) a `g = pi/4` ; fuite
+   miroir `3.35e-16`. Porteur : le **flux de Peierls** de la couche de liaison,
+   valeur epinglee par `V125` — `Phi = 4.005e-4 rad` (y atmospherique,
+   `J = 1.001e-4`) et `1.023e-4 rad` (hors equilibre, `J = 2.557e-5`), flux max
+   disponible `0.25`. La valeur CKM reste nommee.
+4. `mass_ratio` (masse). Datum `313/295` ; scan GPU du plan des deux phases
+   singulets declarees (`loop^3`, `loop^10`) et des ancres naturelles de la
+   construction (`loop^+-k`, `g = pi/4`, `1/5`, `1/45`, `1/(16pi)`, `2/pi`) sous
+   les formes `r^(1/m)`, `m in {1,2,3,4,6,7,12}` -> `6510` candidats, meilleur
+   ecart relatif `3.892e-3` (`phaseA = 1/45`, `phaseB = loop`, `r^(1/2)`) :
+   **non reproduit** a `1e-4`; les formes nommees de `V564` manquent aussi
+   (`1.385e-4` pour `1+3/16pi+3/(16pi)^2`). La relation masse<->phases est un
+   input.
+5. `order_floor` (ordre) : `canonical_cadj = 7` (identite de bloc),
+   `structured_min = 6` (`echange_37`), `random_min = 15` / moy `28.005` /
+   sd `3.196`, `search_min = 0` (64 departes, descente parallelisee 32 threads).
+
+D. Fold papier/docs. `doc/paper_exact.md` : §2 (nouveau paragraphe « What the
+exact layer fixes about mass »), §4.2 (« The measured CP bookkeeping » : comptage
+derive, `max|Im Tr| = 0`, flux epingle), §4.4 (grille gapless `40`, `Gamma` plat
+quadratique expo `2.00`, Wilson gape les `12` identiquement et laisse `Gamma`
+seul), §8 : la puce « Kernel footings... » remplacee par « **Answers and named
+residuals for the five open items** » (reponse derivee + residuel nomme pour
+chacune des cinq), table §10 `161 -> 170` + ligne compagnons GPU.
+`paper_exact.pdf` reconstruit : **12 -> 14 pages**, V554 VERT gardes `7/7`.
+Mentions `161 -> 170` propagees : `README.md` (3), `doc/README.md` (ligne
+`paper_exact.md`, `323 -> 345` lignes, `12 -> 14` p), Annexe B de
+`doc/final_publication.md` (+ paragraphes reponses/residuels), compte + carte +
+prose de `LEAN/README.md`.
+
+E. Artefacts persistes (regenerables) : `LEAN/census_order.py` +
+`LEAN/order_census.json`, `LEAN/bz_residuals.py` + `LEAN/bz_residuals.json`
+(`cd LEAN && OMP_NUM_THREADS=32 CUDA_VISIBLE_DEVICES=0 ../.venv/bin/python
+<script>` ; `bz_residuals.py` ~35 s, `census_order.py` ~10 s). Corpus Python
+d'archives inchange (aucune experience nouvelle ; les deux compagnons sont dans
+`LEAN/`, hors archive).
+
+## LEAN (suite 5) - caracterisation combinatoire de l'ordre + decisions de doublement, masse, CP (2026-11-27)
+
+Prolongement de l'entree (suite 4) : **20 enonces de plus** dans
+`CL10/Openings.lean` (compte **170 -> 190** = 174 theoremes + 16 lemmes,
+`lake build` VERT 18276 jobs, 0 `sorry`), et les mesures concordantes dans
+`LEAN/bz_residuals.py` -> `LEAN/bz_residuals.json` (GPU 0 cupy + 32 threads, ~38 s).
+
+1. Ordre : le compte d'adjacence commutante est **encadre**, pas planche.
+   - `shared_pos_of_same_first` / `commute_only_at_block_change` (les 2025 paires
+     de codes de `pairs45`, `native_decide`) : deux codes de meme premier
+     generateur partagent ce generateur -> les rotations anti-commutent ; une
+     adjacency ne peut commuter **qu'au saut du premier generateur**. Somme :
+     `cadjOf sigma <= blockTransitions sigma` pour tout ordre, decide sur les 299
+     ordres archives (`cadj_le_blockTransitions_census`) ; 0 violation sur 20000
+     tirages GPU.
+   - planche **atteinte** : temoin de 45 codes (`cadjFloorWitness`, certifie
+     permutation par `cadj_witness_is_permutation`) avec
+     `cadj_witness_zero : = 0` et `cadj_witness_transitions : = 28` — chemin
+     hamiltonien du graphe d'intersection des generateurs de `T(10)`. Donc 7 n'est
+     PAS un minimum (mesure : `order_floor.witness_all_adjacent_share_generator`).
+   - **plafond** de la classe contigue par blocs (les neuf blocs de `pairs45` dans
+     l'ordre voulu, interieurs lex, `List.permutations (List.range 9)` = 362880
+     dispositions) : `block_layout_count : = 362880`,
+     `block_layout_ceiling_val : = 8` (14833 dispositions a 8),
+     `block_layout_ceiling_attainments : = 14833`,
+     `block_layout_modal : = 148328` dispositions a **7** = la valeur canonique
+     (le *mode* de la classe, 40,9 %), `canonical_layout_below_ceiling`.
+     Distribution mesuree identique cote GPU :
+     {0:9, 1:56, 2:532, 3:3192, 4:15470, 5:54376, 6:126084, 7:148328, 8:14833}.
+     Le compte encadre l'ordre canonique sans jamais le selectionner.
+2. Doublement : le gapage **identique** des douze noeuds devient combinatoire.
+   - `wilsonAmp` = nombre de composantes non nulles (car `cos(±pi/2) = 0` et
+     `cos 0 = 1` exactement) ; `wilson_amp_is_two : = 2` sur les douze (`decide`) ;
+     `wilson_amp_zero_only_at_gamma` : seul `Gamma` a amplitude 0, d'ou `W(0) = I`
+     et le mode leger garde a tout poids de liaison.
+   - symetrie octaedrique du groupe de liaison : `ohSwap`/`ohCycle`/`ohNeg`
+     engendrent `oh_order_48 : = 48` images d'un point generique, une orbite de `M`
+     = 12 points (`doubler_orbit_is_12`), donc stabilisateur `48/12 = 4`
+     (`doubler_stabilizer_is_4`) = `C2v` : les **deux axes tangents plats** de
+     Table 3 (le petit groupe 4 mesure par V63). `doubler_closed_under_oh` et
+     `doubler_one_orbit` : les douze de Table 3 font **une seule orbite** — un terme
+     de liaison qui gappe l'un gappe les douze a la fois.
+   - mesure GPU concordante : ordre 48, orbite generique 48, orbite M 12,
+     stabilisateur 4, amplitude 2.000000000000 (ecart 0.0), amplitude 0 a `Gamma`.
+3. Masse : `ratio313_295` n'est la puissance d'aucun entier `b <= 45` pour
+   `k <= 12` (`ratio_not_an_integer_power`, 598 comparaisons `Rat`,
+   `native_decide`) : le datum 313/295 n'est ni un barreau ni une puissance de
+   boucle des donnees entieres — le noyau constate « residuel nomme ».
+4. CP : `cp_phase_count_rank1 : = 0` (un seul `N` lourd, colonne de rang 1 : pas de
+   mineur `2x2`, donc pas de phase invariante de rephazage) — miroir de la cle
+   Python `rank1_cp_phases` de `cl10.four_limits.cp_phase_reduction`.
+
+Frontiere inchangee : valeurs de masse, jeu de noeuds survivant, valeur CKM,
+unicite de l'ordre (evidence de recensement, desormais encadree), fermeture ordre-8.
+
+Folding : `doc/paper_exact.md` (§4.2 cas de rang 1 ; §4.4 orbite octaedrique +
+amplitude 2 decidees ; §8 encadrement du compte et `ratio_not_an_integer_power` ;
+table §10 `170 -> 190` ; 345 -> 348 lignes, pdf 14 p, V554 VERT gardes 7/7) ;
+Annexe B de `doc/final_publication.md` (1437 -> 1438 lignes, `170 -> 190` +
+paragraphe « five further kernel decisions ») ; `README.md` (3 mentions),
+`doc/README.md` (170 -> 190, 348 lignes) ; `LEAN/README.md` (compte 190, carte
+Openings enrichie, paragraphe « Decisions ajoutees »). Compagnon GPU etendu :
+clees `wilson` (`oh_order`, `doubler_orbit_size`, `doubler_stabilizer_order`,
+`m_star_is_one_oh_orbit`, `wilson_amp_*`, `symmetry_companion`) et `order_floor`
+(`block_layout_class`, `witness_*`, `cadj_le_block_transitions_violations`) +
+assertions ; artefacts persistes `LEAN/bz_residuals.py` / `bz_residuals.json`.

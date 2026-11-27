@@ -74,17 +74,36 @@ Uc = prod(F4, list(range(45)))
 comm_w = float(np.abs(Uc @ w32 - w32 @ Uc).max())
 log("[U_horloge, w] = %.3e (chiralite preservee exactement)" % comm_w)
 
-# commuting-adjacency: canonical vs random (numpy, integer combinatorics)
+# commuting-adjacency: THREE distinct statistics.  The single
+# `comm_adj_random_min` of the first version mixed the near-canonical family
+# (rolls, reversal) into the random slice, so the reported "min 7" was the
+# near-canonical minimum, not the random one: a cyclic roll keeps 43 of the 44
+# adjacencies of the canonical order, so it sits near the canonical value.
+def comm_table():
+    """Commutation of the 45 plane factors, pair by pair (order-independent
+    predicate: two factors commute iff they share no Clifford generator)."""
+    C = np.zeros((45, 45), dtype=bool)
+    for i in range(45):
+        for j in range(i + 1, 45):
+            C[i, j] = C[j, i] = (np.abs(planes[i] @ planes[j]
+                                        - planes[j] @ planes[i]).max() < 1e-9)
+    return C
+CT = comm_table()
 def comm_adj(order):
-    c = 0
-    for i in range(44):
-        P, Q = planes[order[i]], planes[order[i+1]]
-        if np.abs(P @ Q - Q @ P).max() < 1e-9:
-            c += 1
-    return c
-ca = [comm_adj(o) for (_n, o) in fam]
-log("comm-adjacent canonique=%d ; aleatoires min=%d max=%d moy=%.2f"
-    % (ca[0], min(ca[1:]), max(ca[1:]), float(np.mean(ca[1:]))))
+    return int(sum(CT[order[i], order[i + 1]] for i in range(44)))
+cadj = {name: comm_adj(o) for (name, o) in fam}
+canon_cadj = cadj["canonique"]
+near_names = ["roll_%d" % r for r in (1, 7, 23, 30)] + ["renverse"]
+near = [cadj[n] for n in near_names]
+rand = [cadj["melange_%d" % j] for j in range(N_RAND)]
+cadj_near_min = min(near)
+cadj_rand_min, cadj_rand_max = min(rand), max(rand)
+cadj_rand_mean = float(np.mean(rand))
+cadj_attain = sum(1 for n, c in cadj.items() if n != "canonique" and c == canon_cadj)
+log("comm-adjacent: canonique=%d (%d frontieres de bloc) ; quasi-canoniques min=%d ;"
+    " aleatoires min=%d max=%d moy=%.2f ; atteigneurs =%d hors canonique"
+    % (canon_cadj, canon_cadj, cadj_near_min, cadj_rand_min, cadj_rand_max,
+       cadj_rand_mean, cadj_attain))
 
 summary = {
     "gpu": bool(GPU), "device": "GPU 0 (cupy)" if GPU else "numpy CPU",
@@ -94,10 +113,17 @@ summary = {
     "n_closures_pi4": len(closes), "closures": [c[0] for c in closes],
     "err8_noncanonique_min": float(min_nc), "half_angle_all_pm_w": bool(half_ok),
     "comm_w_clock": comm_w,
-    "canon_commuting_adjacent": int(ca[0]),
-    "comm_adj_random_min": int(min(ca[1:])), "comm_adj_random_max": int(max(ca[1:])),
-    "comm_adj_random_mean": float(np.mean(ca[1:])),
+    "cadj_canonical": int(canon_cadj),
+    "cadj_near_canonical_min": int(cadj_near_min),
+    "cadj_random_min": int(cadj_rand_min), "cadj_random_max": int(cadj_rand_max),
+    "cadj_random_mean": cadj_rand_mean,
+    "cadj_attain_canonical": int(cadj_attain),
+    "cadj_near_canonical_names": near_names,
 }
+here = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(here, "order_census.json"), "w") as f:
+    json.dump(summary, f, indent=2, ensure_ascii=False)
 with open("/tmp/gpu_openings.json", "w") as f:
     json.dump(summary, f, indent=2, ensure_ascii=False)
-log("gpu=%s ; json -> /tmp/gpu_openings.json" % GPU)
+log("gpu=%s ; json -> %s/order_census.json (+ /tmp/gpu_openings.json)"
+    % (GPU, here))

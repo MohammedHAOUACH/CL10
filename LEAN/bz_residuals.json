@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "backend": "cupy (GPU 0)",
+    "threads": "32",
+    "clock_g10": 0.7853981633974483,
+    "sector": "the 16 block of cl10.supercell.sectors (the Weyl half)",
+    "purpose": "what GPU 0 + 32 threads pins of the five residuals the Lean kernel hands back (CL10/Openings.lean)"
+  },
+  "light_mode": {
+    "clock_g10": 0.7853981633974483,
+    "gamma_gap": 9.020562075079419e-17,
+    "gamma_gapless": true,
+    "slope_probe_ladder": {
+      "1e-02": [
+        0.0024999791658906543,
+        0.002499979165898661,
+        -0.0024999791658134596
+      ],
+      "1e-03": [
+        -6.227659925734698e-13,
+        0.0002499999677899073,
+        -0.00024999996817604567
+      ],
+      "1e-04": [
+        2.4999888391080443e-05,
+        2.4999887616333223e-05,
+        2.4999887715537674e-05
+      ]
+    },
+    "slopes_axes_at_1e-4": [
+      2.4999888391080443e-05,
+      2.4999887616333223e-05,
+      2.4999887715537674e-05
+    ],
+    "flat_axes_at_gamma": [],
+    "gamma_gap_vs_delta": {
+      "1e-01": 0.002497919958647289,
+      "3e-02": 0.00022498312739302595,
+      "1e-02": 2.499979165887006e-05,
+      "3e-03": 2.249998301186836e-06,
+      "1e-03": 2.499999671723447e-07,
+      "3e-04": 2.249998931613814e-08
+    },
+    "dispersion_exponent": 1.9999937052967163,
+    "linear": false,
+    "velocity": 2.4999888391080443e-05,
+    "propagative": false,
+    "light_mode_reading": "the light mode is Gamma itself: exactly gapless at q=0 (gap 9.0e-17), and the gap along a axis grows like |q|^2.00, so the mode is quadratically flat (no Fermi velocity); the node stars of the zone are gapless too, and no isolated linear chiral mode of the zone is measured",
+    "chirality": null,
+    "chirality_convention": "sign of the product of the two non-flat tangent slopes (V63_bz_chirality), assignable where those slopes are linear",
+    "chirality_status": "not assignable at Gamma: the gap is quadratically flat (exponent 2.00), so there is no Fermi velocity and no two-axis charge; the node charges of the M star (chiral sum -6) are the certified book",
+    "little_group_gamma_order": 48,
+    "quadratic_invariants_at_gamma": 1,
+    "isotropy_forced": true,
+    "bz_grid_points": 512,
+    "bz_grid_spacing": 0.7853981633974483,
+    "gapless_grid_count": 40,
+    "gapless_off_gamma": 39,
+    "M_star_all_gapless": true,
+    "off_gamma_one_vanishing_component": true,
+    "off_gamma_equal_momenta_pairs": true,
+    "gapless_set_reading": "the gapless set of the closed-clock 16-sector spectrum on the pi/4 grid is Gamma plus 39 grid points, every one of them with exactly one vanishing component and the other two of equal magnitude: a nodal grid, not 12 isolated points. The 12 M-star nodes of the paper's Table 3 are the subset with a flat tangent axis and a chiral charge (chiral sum -6, largest measured node gap 5.7e-16)",
+    "M_node_gaps": {
+      "1.5708,1.5708,0": 4.891920202254605e-16,
+      "1.5708,0,1.5708": 2.515349040166381e-17,
+      "0,1.5708,1.5708": 4.5428071027142667e-17,
+      "1.5708,-1.5708,0": 6.938893903907228e-18,
+      "1.5708,0,-1.5708": 3.330669073875478e-16,
+      "0,1.5708,-1.5708": 5.442694905877241e-17,
+      "-1.5708,1.5708,0": 2.7352853537237586e-17,
+      "-1.5708,0,1.5708": 2.64111649217469e-16,
+      "0,-1.5708,1.5708": 5.724587470723482e-16,
+      "-1.5708,-1.5708,0": 1.387778780781447e-17,
+      "-1.5708,0,-1.5708": 2.5326962749261393e-16,
+      "0,-1.5708,-1.5708": 8.586881206085204e-17
+    },
+    "internal_32_levels_min_abs_phase": 0.785398163397446,
+    "residual": "the grading is proven in the kernel (w_comm_biv, w_anti_gen, w_comm_U2); what stays empirical is which gapless mode is the physical fermion — the measurement pins Gamma as the light mode and its velocity, not the selection"
+  },
+  "wilson": {
+    "cartan_offdiag_max": 2.348690892320364e-13,
+    "D_provenance": "the certified X/Y Cartan identification of V387_cubond_doubler_masses (X_coef, Y_coef, theta)",
+    "W0_identity_err": 1.1102230246251565e-15,
+    "W_unitarity_err": 2.220446049250313e-15,
+    "gapless_grid_without_wilson": 40,
+    "off_gamma_gapless_without_wilson": 39,
+    "gapless_grid_with_wilson_w_1": 1,
+    "gapless_momenta_with_wilson_w_1": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "off_gamma_grid_points_gapped_by_w_1": 39,
+    "table3_nodes": 12,
+    "doublers_gapped": 12,
+    "doublers_gapped_check": true,
+    "oh_order": 48,
+    "generic_orbit_size": 48,
+    "doubler_orbit_size": 12,
+    "doubler_stabilizer_order": 4,
+    "m_star_is_one_oh_orbit": true,
+    "wilson_amp_on_doublers": 1.9999999999999998,
+    "wilson_amp_spread": 0.0,
+    "wilson_amp_at_gamma": 0.0,
+    "symmetry_companion": "oh_order_48, doubler_orbit_is_12, doubler_stabilizer_is_4, doubler_one_orbit, wilson_amp_is_two, wilson_amp_zero_only_at_gamma (CL10/Openings.lean): the identical gapping of the twelve is combinatorial (one orbit, one amplitude 2), not numeric",
+    "coeff_sweep": {
+      "0.1": {
+        "node_gap_min": 0.0062591401503353,
+        "node_gap_spread": 1.3877787807814457e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "0.2": {
+        "node_gap_min": 0.012518280300679096,
+        "node_gap_spread": 1.0998146837692957e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "0.3": {
+        "node_gap_min": 0.018777420451022292,
+        "node_gap_spread": 1.141448047192739e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "0.4": {
+        "node_gap_min": 0.02503656060136626,
+        "node_gap_spread": 1.1171619185290638e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "0.5": {
+        "node_gap_min": 0.03129570075170977,
+        "node_gap_spread": 1.0547118733938987e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "0.6": {
+        "node_gap_min": 0.037554840902053306,
+        "node_gap_spread": 9.575673587391975e-16,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "0.7": {
+        "node_gap_min": 0.043813981052396755,
+        "node_gap_spread": 1.5612511283791264e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "0.8": {
+        "node_gap_min": 0.05007312120273964,
+        "node_gap_spread": 1.887379141862766e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "0.9": {
+        "node_gap_min": 0.010303261207136651,
+        "node_gap_spread": 1.4988010832439613e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      },
+      "1.0": {
+        "node_gap_min": 0.002620548467351308,
+        "node_gap_spread": 2.06735670249536e-15,
+        "gamma_gap": 0.0,
+        "gamma_kept": true
+      }
+    },
+    "gapped_identically": true,
+    "gamma_gap_kept": true,
+    "node_set_reading": "a uniform w gaps the 12 nodes with one identical amplitude (one O_h star, one invariant amplitude sum_j(1-cos q_j) = 2 on it), and W(0)=I keeps Gamma: the node set that survives with one chiral light mode is chosen by hand -> input"
+  },
+  "cp_carrier": {
+    "step_cpodd": 0.0,
+    "step_cpodd_provenance": "the theorem of cl10.parameter_audit.cp_odd_theorem and cl10.baryogenesis: every CP-odd (T-odd) scalar invariant of the 0-parameter step vanishes",
+    "step_cpodd_measured_max_2rot": 0.0,
+    "step_cpodd_measured_max_3rot": 0.0,
+    "step_mirror_leak": 3.3465051065045716e-16,
+    "cp_capable_signature": "Cl(10,0) is real FS-typed (fsReal 10 0 = true): no CP-odd invariant on the module itself",
+    "flux_carrier": "the bond-layer Peierls flux (V125_cp_flux_washout)",
+    "flux_values_rad": {
+      "atmospheric y": 0.00040050284884485135,
+      "out-of-equilibrium y": 0.00010228878169646385
+    },
+    "flux_J_values": {
+      "atmospheric y": 0.00010012570953447647,
+      "out-of-equilibrium y": 2.557219537952238e-05
+    },
+    "flux_max_available": 0.24999999999999992,
+    "flux_holonomy_real_at_zero": true,
+    "value_status": "named: the flux pins the CP-odd CARRIER (the step carries zero, proven) and the flux that costs the measured Delta B; the CKM phase value itself stays an input",
+    "mirror_breaking_classes_worst": {
+      "kappa_antisym": 1.4862561614213061,
+      "kappa_sym": 1.499903659383666,
+      "dressing_antisym": 0.6470069788158406,
+      "dressing_sym": 0.7274854586568331,
+      "both": 0.8236170605645228
+    },
+    "residual": "which flux the bond takes is an input of the bond layer"
+  },
+  "mass_ratio": {
+    "datum": "313/295",
+    "datum_value": 1.0610169491525423,
+    "datum_provenance": "125.20/118.00 (V532/V533/V535/V564): the certified float64 equals fl(313/295) bit for bit",
+    "plane": "the two declared singlet phases of cl10.cell (loop^rung_A, loop^rung_B) and the natural anchors of the construction (the clock, 1/45, 1/(16pi), loop^k)",
+    "backend": "cupy",
+    "n_anchors": 31,
+    "n_forms": 7,
+    "n_candidates": 6510,
+    "best_phase": "phaseA=1/45 phaseB=loop^1 forme=r^(1/2)",
+    "best_ratio": 1.0568872793616029,
+    "ratio_dev_vs_313_295": 0.003892180793377416,
+    "reproduced": false,
+    "declared_candidates_min_dev": 0.00013849840255591054,
+    "declared_candidates_best": "1+3/16pi+3/(16pi)^2",
+    "declared_candidates_reproduced": false,
+    "v564_verdict": "no certified form of the construction reproduces 313/295 at 1e-4 relative (V564: SPLITTING-COINCIDENCE-NOMMEE)",
+    "residual": "the mass<->phase relation is an input: the certified phases loop^3 / loop^10 give loop^-7, not 313/295"
+  },
+  "order_floor": {
+    "canonical_cadj": 7,
+    "block_boundary_identity": "blockBoundaries = 8 boundary positions - 1 anticommuting junction = 7 (decided in CL10/Openings.lean)",
+    "structured_min": 6,
+    "structured_min_witness": "echange_37",
+    "attainers_at_canonical": [
+      "canonique",
+      "echange_15",
+      "echange_22",
+      "echange_28",
+      "echange_33",
+      "echange_38",
+      "echange_39",
+      "echange_43",
+      "echange_7",
+      "renverse",
+      "roll_10",
+      "roll_15",
+      "roll_21",
+      "roll_28",
+      "roll_3",
+      "roll_36"
+    ],
+    "n_attainers_at_canonical": 17,
+    "random_min": 15,
+    "random_max": 39,
+    "random_mean": 28.0051,
+    "random_std": 3.196165513549009,
+    "canonical_z_in_random_ensemble": -6.571968789149478,
+    "n_random": 20000,
+    "search_min": 0,
+    "search_min_witness": [
+      22,
+      23,
+      16,
+      15,
+      13,
+      40,
+      44,
+      29,
+      43,
+      41,
+      26,
+      2,
+      5,
+      1,
+      3,
+      8,
+      0,
+      10,
+      27,
+      25,
+      19,
+      35,
+      39,
+      20,
+      21,
+      6,
+      14,
+      11,
+      18,
+      31,
+      30,
+      32,
+      34,
+      24,
+      33,
+      7,
+      37,
+      42,
+      28,
+      17,
+      9,
+      12,
+      4,
+      38,
+      36
+    ],
+    "witness_all_adjacent_share_generator": true,
+    "witness_block_transitions": 28,
+    "cadj_le_block_transitions_violations": 0,
+    "block_layout_class": {
+      "layouts": 362880,
+      "ceiling": 8,
+      "ceiling_attainments": 14833,
+      "canonical_value_attainments": 148328,
+      "modal_value": 7,
+      "modal_attainments": 148328,
+      "distribution": {
+        "0": 9,
+        "1": 56,
+        "2": 532,
+        "3": 3192,
+        "4": 15470,
+        "5": 54376,
+        "6": 126084,
+        "7": 148328,
+        "8": 14833
+      },
+      "reading": "blocks in any order with lexicographic interiors: the ceiling of the commuting-adjacency count is 8 (attained by 14833 of the 362880 layouts) and the canonical lexicographic layout sits at 7, the MODAL value of the class (148328 layouts, 41%). The count therefore selects no ordering; what is derived is the identity cadj = block boundaries (CL10/Openings.lean)"
+    },
+    "search_starts": 64,
+    "threads": 32,
+    "structured_family": {
+      "rolls_min": 7,
+      "swaps_min": 6,
+      "reversal": 7
+    },
+    "reading": "the canonical value 7 is the block-boundary value (the identity proved in CL10/Openings.lean), not a floor of the count: one adjacent transposition across a block boundary drops it to 6, and swap descent from a random start reaches 0 - an ordering whose consecutive factors always share a generator, a Hamiltonian path of the generator-sharing triangular graph T(10). What the search does show is that 7 is a strong low outlier of the random ensemble (mean 28.01, sd 3.20, min 15 over 20000 draws, 6.6 sd below the mean): the lexicographic grouping is a rare low-value ordering, and the uniqueness of the ordering stays census evidence, not a proof"
+  }
+}
