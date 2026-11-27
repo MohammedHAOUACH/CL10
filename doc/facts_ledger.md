@@ -7828,3 +7828,68 @@ dans l'annexe, avec ses 32 lignes de scripts.
   code ; annexe pages 11-13, références pages 16-17, **0 référence non résolue** ;
   floats : 1 « too large » (Table 5, préexistant) et 4 collés ; V554 VERT gardes
   7/7. `doc/README.md` aligné (413 lignes, 17 p, annexe mentionnée).
+
+## Jury — relecture de `paper_exact` comme un rapporteur, puis correction (2026-11-27)
+
+Demande : prendre le rôle d'un relecteur de grand journal, review du papier court,
+puis corriger. Rapport écrit dans **`doc/referee_report_paper_exact.md`** (résumé,
+contrôles d'arithmétique reproduits par le rapporteur, onze points majeurs, onze
+points éditoriaux, recommandation *minor revision*, et la disposition de chaque
+point dans le manuscrit corrigé).
+- **Contrôles reproduits (aucun calcul neuf)** : `3^10/10! = 0.01627`,
+  `S_10/10! = 0.01525`, `mu = 55326^{1/10} = 2.980526`,
+  `E(1)/somme = 2.85e-5`, somme de Burnside `5512*10 + 40*5 + 2*2 + 2 = 55326` (les
+  tailles d'orbite sont forcées par `a_10 = 5556`, `b_10 = 5512`, `g_10 = 6`, et
+  `s_10 = (S_10 - g_10)/5 = 11064`, définition lue dans le script V549), ratio de
+  déficit `0.964413`, `125.20/118.00 = 313/295`, `(28.0-7)/3.2 = 6.56 sigma`,
+  `1+44+1+44+9+200 = 299` et fermetures `1+44+1+7+2+24 = 79`, `1568 = 128+1440`,
+  `45^3 = 91125`, `36*8 = 288`. Le compte **190** `theorem`+`lemma` est le bon, y
+  compris `Φ_mul`, `Φ_one`, `Φ_neg` (un `grep` ASCII ne rend que 187 noms).
+- **Le papier est arithmétiquement cohérent** ; les défauts trouvés sont d'énoncé et
+  d'agencement. Corrections appliquées : vocabulaire *certified* / *measured* /
+  *exact* défini en un paragraphe et les nombres de la nature déclarés en entrée
+  (§1 contredisait §2 et §4.2 avec « no number … measured from nature ») ; genre et
+  dimension (« three spatial dimensions and discrete time », existence-et-identité)
+  en §1 et en Conventions ; réconciliation du recensement d'ordre corrigée —
+  `537/4000 = 13.4 %` correspond aux `24/200 = 12 %` des mélanges aléatoires de
+  §4.3, **pas** aux `79/299 = 26 %` fermetures (qui incluent les conjuguées
+  structurées) ; « five kinds of input … 48 paramètres réels et un ordre » ;
+  doublement reformulé (douze noeuds, pas les huit du fermion naive ; l'obstruction
+  Nielsen–Ninomiya est *rencontrée* car son hypothèse — un mode chiral, tous
+  partenaires massés — tombe, indice net `-6`) ; groupe de site `C_{2v}` d'ordre 4 à
+  la place du compte d'axes plats (le papier disait « un axe plat » et « deux axes
+  plats » au même endroit) ; le négatif factoriel de §7 cesse d'être tautologique
+  (`0.01627` et `0.01525` contre `1/(16 pi) = 0.019894`, ratios 0.82 et 0.77) ;
+  lettres de Burnside définies + somme de contrôle ; hypothèse du théorème 11
+  énoncée (complément de Schur de la fibre une particule) et les quatre portes
+  étiquetées comme tests ; le choix `Cl(10,0)` devient une entrée justifiée par une
+  compatibilité (six signatures sont réelles, et le `32` complexe se scinde en
+  `16 + 16bar` en toute dimension paire — ce n'est pas un théorème d'unicité) ;
+  Table 1 : colonne de valeurs *exactes* + plancher flottant en légende + les cinq
+  coefficients non triviaux nommés ; Table 4 : fenêtre `8 <= n <= 12` ; §4.3 coupé
+  en deux, §8 : cinq items = cinq paragraphes ; §6.4 compressé ; titre raccourci ;
+  abstract réécrit (~250 mots) avec le taux de survie `79/299` ; « elected » ->
+  « selected » ; mot-clé « lattice gauge theory » ; **Table 6** ajoutée en A.2, les
+  onze énoncés numérotés avec leur moteur (noyau / compilé / mesuré) et leur script.
+- Résidus machine : **tous** les mantisses `x.xx…×10^-n` ramenés à **4 chiffres
+  significatifs** (0 occurrence de plus de 10 décimales restante dans le fichier) ;
+  précision complète conservée seulement où les chiffres font le message
+  (`0.3000000000000001`, `44.99999999999993`, pente `32.000000000000114`).
+- **Deux erreurs du relecteur, corrigées avant de conclure.** (1) J'avais diagnostiqué
+  des renvois de figures cassés (le corps cite « Fig. 31/32/33 », le PDF imprime
+  Figs. 6/7/8) : en fait `preprocess.py` étiquette chaque figure d'après le **numéro
+  du fichier** et `\ref` imprime le numéro local — les renvois étaient donc bons. Ma
+  réécriture en « Fig. 6/7/8 » a produit quatre « ?? » (références `fig:6/7/8`
+  inexistantes) ; renvoyés rétablis en 31/32/33, et la **convention de double
+  numérotation est désormais écrite** en A.2 (une phrase qui écrit « Figs. 6 and 7 »
+  est mangée par le convertisseur de renvois : « number 8 » en toutes lettres).
+  (2) Ma « preuve » que `11064` était incohérent avec `55326` : je lisais une
+  quantité d'orbites sous `rot^2` (ordre 5) comme si elle comptait les orbites de
+  `rot` ; la définition est dans `V549_compte_egal_barreau.py`.
+- Vérification après la dernière édition : `publication/build.sh` `rc=0` + ligne
+  `OK:`, **0 `! LaTeX Error`**, **0 référence non résolue**, PDF **17 p**, Figs. 1-8
+  et Tables I-VI imprimées, tous les renvois de figures résolus sur les numéros
+  locaux, corps (sections 1-9) **0 span de code**, `doc/README.md` aligné
+  (441 lignes, 17 p, 6 tables, rapport indexé), V554 **VERT gardes 7/7**. Flottants
+  restants : Table 5 « too large » (préexistant) et Table 6 posée en float différé ;
+  rien n'est perdu du texte. `LEAN/` intact, donc `lake build` inchangé.
