@@ -7764,3 +7764,36 @@ Reste à la main de l'auteur : l'adresse de rattachement (« Independent
 researcher » sans adresse, `publication/template.tex:25`) et, à l'épreuve, le
 placement des floats (3 avertissements LaTeX « float is stuck » : LaTeX repousse
 tables et figures, aucune ne finit après les références).
+
+## Figures — les trois figures de preuves du `paper_exact` (2026-11-27)
+
+Nouvelles figures du pipeline `make_figures`, module **`make_figures/openings.py`**,
+numéros **31, 32, 33** (les 1-30 restent au papier long) :
+- **fig31 `order_outlier`** — bandeau des 45 codes `10a+b` de `CL10/Data.lean:pairs45`
+  en neuf blocs, jonctions marquées commutantes (7 verts) / anticommutante (1 rouge,
+  $79\\,\\vert\\,89$ qui partage le générateur 9) ; histogramme de $N_{adj}$ sur les
+  **20 000** tirages de `bz_residuals` (graine 20261127, recalculés depuis les codes
+  seuls : min 15, moy 28,005, $\sigma$ 3,196, donc **6,6 $\sigma$**) et courbe de la
+  classe des $9!$ dispositions de bloc (modal 7, plafond 8).
+- **fig32 `kernel_map`** — recensement des **190** déclarations (`theorem`+`lemma`)
+  par module, segmenté par moteur : **81** noyau (`decide`, `norm_num`), **65** compilé
+  (`native_decide`), 44 tactique/terme ordinaire, **0 `sorry`** ; panneau (b) les cinq
+  ouvertures avec l'énoncé exact qui les décharge (`w_comm_biv`,
+  `singlet_is_unique_bare`, `doubler_chiral_sum`, `cp_phase_count_two_flavor`,
+  `block_boundaries_val`) et son moteur.
+- **fig33 `charge_singlet`** — table des charges `smFields` lue dans
+  `CL10/Matter.lean` (entiers exacts, $y_6=6Y$ en abscisse, drapeau SU(2), marqueur
+  SU(3), aire = multiplicité) avec le singulet $(0,0,0,1)$ cerclé ; panneau (b) les
+  zéros exacts prouvés **deux fois** — `native_decide` sur les rationnels, `decide` sur
+  les sommes relevées aux entiers — plus $\mathrm{tr}\,Y^2=5/6$ et le ratio $5/3$.
+
+Chaque figure **recalcule et asserte** les statistiques de l'artefact qu'elle affiche
+(le script ne contient aucune donnée saisie à la main ; `pairs45`, `smFields` et le
+recensement des déclarations sont **parsés depuis les sources Lean**). Rendu :
+`.venv/bin/python -m make_figures --only 31 32 33 --cpu` (1,8 s, aucun GPU requis).
+Pliure : trois blocs image+légende italique dans `doc/paper_exact.md` (§8 Masses, §8
+ordre, §10.1) — le pipeline `publication/preprocess.py:257` les convertit en floats
+`fig:33`, `fig:31`, `fig:32`, numérotés **FIG. 6, 7, 8** ; ratios 1,09-1,21 < 1,8 donc
+floats mono-colonne. PDF **15 -> 16 p**, `pdftotext` : 8 figures placées p4, 6, 8, 10,
+12, 14, aucune après les références ; **0 référence non résolue** ; V554 VERT gardes
+7/7. `LEAN/` intact (aucun énoncé ajouté) donc `lake build` inchangé.
