@@ -8115,4 +8115,25 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   déficit contre la porte, et le census d'absence de V418 (`step_tensor_reconstruction_dev = 0.0`,
   aucune donnée intriquée cellule × `32` certifiée dans les données), restent l'aveu que le mécanisme
   manquant est une extension **non tensorielle**.
+- **Les deux papiers, l'un après l'autre.** Le papier court (`doc/paper_exact.md`) portait la phrase
+  d'héritage en fin de §6.3 et son bullet d'index A.3. Le papier consolidé (`doc/final_publication.md`)
+  portait déjà l'héritage **mesuré** — Section 14, paragraphe de la cellule dorée : la factorisation
+  des fonctionnelles de trace (`9,3e-16` relatif), les `48` porteurs du cinquième à `μ_O(10) = 1`
+  exactement, « the rung-$10$ screening is inherited exactly from the verified $32$ leaf, missing the
+  door by $5.34\times10^{-4}$ », et `K^5 = I` avec `μ_K(20) = 1` sous tout champ `C5` de face certifié
+  (plis V418/V421). Ce qui y entre aujourd'hui est la clause **noyau** : la table certifiée sur les
+  `120` éléments tombe dans `{0, 1}` avec composante `√5` nulle, `1` ssi `O^10 = I`, `0` ssi `3` divise
+  l'ordre (`heritage_mu_law`, `heritage_mu_rational`, `LEAN/CL10/Loop.lean`) — donc aucune extension
+  tensorielle certifiée ne déplace la lecture du dixième rung autrement que par `1` ou `0`.
+- **Artefacts recompilés.** `publication/publication.pdf` : `81` p. (contre `80`) ;
+  `doc/final_publication.pdf` : `91` p. (contre `90`) ; `publication/paper_exact.pdf` : `19` p. ;
+  `review/tools/number_audit.py doc/final_publication.md` : **PASS** — `1009` décimaux, `989` adossés
+  aux artefacts, `12` bibliographie, `10` dérivés, `0` inexpliqué ; `fit_tables.py` idempotent
+  (`doc/final_publication.md` reste à `1438` lignes).
+- **Comptes stale des README de build, corrigés.** `publication/README.md` annonçait la couche Lean à
+  `64 theorems` (le chiffre de la toute première séance de formalisation) et `paper_exact.pdf` à
+  `12` p. : désormais `245 theorems and lemmas` et `19` p., et l'artefact du journal à `81` p. ;
+  `doc/README.md` passe à `91` p. compilé / `81` p. en mise en page journal. Constat sans suite ici :
+  le build rend `30` figure divs et `23` table divs là où ce README annonce `27` et `17` — dérive
+  antérieure à la séance, conventions de comptage non tranchées.
 

@@ -16,14 +16,14 @@ bash publication/build.sh        # -> publication/publication.pdf
 bash publication/build.sh ../doc/paper_exact.md build/paper_exact_gen.md   # -> publication/paper_exact.pdf
 ```
 
-Current artifact: 80 pp., 27 figures, 17 table divs, 69 references, REVTeX 4.2
+Current artifact: 81 pp., 27 figures, 17 table divs, 69 references, REVTeX 4.2
 `aps,prd,twocolumn`. The build is clean: 0 errors, 0 undefined references, all
 floats placed in ascending order within two pages of their first textual
 reference; the remaining overfull hboxes are the dense display-math paragraphs.
 This directory builds the consolidated paper and, with an explicit source
 argument, the short exact-identities paper (`doc/paper_exact.md` ->
-`paper_exact.pdf`, 12 pp.); the short paper's exact-identity layer is
-formalized in Lean (`../LEAN/`, 64 theorems, no `sorry`).
+`paper_exact.pdf`, 19 pp.); the short paper's exact-identity layer is
+formalized in Lean (`../LEAN/`, 245 theorems and lemmas, no `sorry`).
 
 ## The pipeline
 
