@@ -222,6 +222,7 @@ OPENINGS_LEDGER = [
     ("doubling", "doubler_chiral_sum"),
     ("CP phases", "cp_phase_count_two_flavor"),
     ("ordering", "block_boundaries_val"),
+    ("loop factor", "haar_classSum_vanishes"),
 ]
 
 
@@ -231,7 +232,7 @@ def fig32_kernel_map():
     n_ker = sum(1 for _m, d in rows for _n, _k, e in d if e == "kernel")
     n_cmp = sum(1 for _m, d in rows for _n, _k, e in d if e == "compiled")
     assert sorry == 0, sorry
-    assert total == 190, total
+    assert total == 221, total
     engines = {name: e for _m, d in rows for name, _k, e in d}
     led = []
     for sect, name in OPENINGS_LEDGER:
@@ -276,8 +277,8 @@ def fig32_kernel_map():
     axB.set_ylim(-0.9, len(led) - 0.1)
     axB.set_xticks([])
     axB.set_yticks([])
-    axB.set_title("(b)  the five open problems: the exact statement and the "
-                  "engine that discharges it", fontsize=11.5)
+    axB.set_title("(b)  the five open problems and the loop factor: the exact "
+                  "statement and the engine that discharges it", fontsize=11.5)
     save(fig, "fig32_kernel_map.png", also="fig8_kernel_map.png")
 
 

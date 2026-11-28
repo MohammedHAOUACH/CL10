@@ -192,6 +192,84 @@ theorem doubler_closed_under_oh :
 theorem doubler_one_orbit :
     ∀ t ∈ doublerMom, ∀ u ∈ doublerMom, u ∈ ohOrbit t := by native_decide
 
+/-- The block Brillouin-zone grid the measurement sweeps (`LEAN/loop_weight_residuals.py`):
+`pi/4` spacing over the half-open zone `-4 .. 3` in units of `pi/4`, so the
+`Gamma`, `X`, `M` and `R` momenta are all grid nodes. -/
+def bzGrid : List (Int × Int × Int) :=
+  let vals := (List.range 8).map fun k => (k : Int) - 4
+  ((vals.map fun x => vals.map fun y => vals.map fun z => (x, y, z))).flatten.flatten
+
+theorem bzGrid_card : bzGrid.length = 8 * 8 * 8 ∧ bzGrid.length = 512 := by native_decide
+
+/-- The gapless set the measurement finds on the block-zone grid, tabulated as
+measured (`nodes_measured` of `LEAN/loop_weight_residuals.json`): the nodes with
+exactly one vanishing component and the other two of equal magnitude, the shells
+`m = 1, 2, 3` in full and the magnitude-`4` shell once per axis, because `+4` lies
+outside the half-open zone (`+pi = -pi` there): those three are the `R` corners.
+The theorems below are the arithmetic *rule* the table satisfies. -/
+def nodalNodes : List (Int × Int × Int) :=
+  [(-1, -1, 0), (-1, 0, -1), (-1, 0, 1), (-1, 1, 0), (0, -1, -1), (0, -1, 1),
+   (0, 1, -1), (0, 1, 1), (1, -1, 0), (1, 0, -1), (1, 0, 1), (1, 1, 0),
+   (-2, -2, 0), (-2, 0, -2), (-2, 0, 2), (-2, 2, 0), (0, -2, -2), (0, -2, 2),
+   (0, 2, -2), (0, 2, 2), (2, -2, 0), (2, 0, -2), (2, 0, 2), (2, 2, 0),
+   (-3, -3, 0), (-3, 0, -3), (-3, 0, 3), (-3, 3, 0), (0, -3, -3), (0, -3, 3),
+   (0, 3, -3), (0, 3, 3), (3, -3, 0), (3, 0, -3), (3, 0, 3), (3, 3, 0),
+   (-4, -4, 0), (-4, 0, -4), (0, -4, -4)]
+
+/-- The gap magnitude in units of `pi/4`. -/
+def nodalMag (t : Int × Int × Int) : Nat :=
+  max (Int.natAbs t.1) (max (Int.natAbs t.2.1) (Int.natAbs t.2.2))
+
+/-- The measured gapless count: the zone centre `Gamma` plus exactly `39` nodes.
+The Bloch spectrum of the `16` sector at the closed clock puts its gap below the
+`1e-9` window at precisely these nodes (`gapless_count = 40`,
+`gapless_off_gamma = 39`). -/
+theorem nodal_gapless_count : 1 + nodalNodes.length = 40 := by native_decide
+
+theorem nodalNodes_card : nodalNodes.length = 39 := by native_decide
+theorem nodalNodes_nodup : nodalNodes.Nodup := by native_decide
+theorem nodalNodes_in_grid : ∀ u ∈ nodalNodes, u ∈ bzGrid := by native_decide
+theorem nodalNodes_no_gamma : (0, 0, 0) ∉ nodalNodes := by native_decide
+
+/-- Every gapless node is arithmetically nodal: one vanishing component and two
+components of equal nonzero magnitude. The flat axis of the tangent cone is the
+vanishing component (measured `flat_axes = 1` at all `36` nodes of magnitude
+`<= 3`), which is why the per-node chiral sign is *measured*, not decided here. -/
+theorem nodal_shape : ∀ u ∈ nodalNodes,
+    (u.1 = 0 ∨ u.2.1 = 0 ∨ u.2.2 = 0)
+      ∧ (u.1 * u.1 = u.2.1 * u.2.1 ∨ u.1 * u.1 = u.2.2 * u.2.2
+        ∨ u.2.1 * u.2.1 = u.2.2 * u.2.2) := by native_decide
+
+/-- The magnitude histogram is `12 / 12 / 12 / 3` (`magnitude_histogram_units_pi4`):
+twelve nodes on each of the three `X`-type shells, twelve `M`-type nodes, and the
+three `R` corners. -/
+theorem nodal_mag_histogram :
+    ((nodalNodes.filter fun u => nodalMag u = 1).length = 12)
+      ∧ ((nodalNodes.filter fun u => nodalMag u = 2).length = 12)
+      ∧ ((nodalNodes.filter fun u => nodalMag u = 3).length = 12)
+      ∧ ((nodalNodes.filter fun u => nodalMag u = 4).length = 3) := by native_decide
+
+theorem nodal_R_corners :
+    (nodalNodes.filter fun u => nodalMag u = 4) = [(-4, -4, 0), (-4, 0, -4), (0, -4, -4)] := by
+  native_decide
+
+/-- The `M` shell of the measured grid *is* Table 3: the twelve nodes of
+magnitude `2` are the twelve doubler momenta, doubled from units of `pi/2` to
+units of `pi/4` (`M_slice_count = 12`, `M_slice_is_table3_momenta = true`). -/
+theorem nodal_M_slice_count :
+    (nodalNodes.filter fun u => nodalMag u = 2).length = 12 := by native_decide
+
+theorem nodal_M_slice_is_table3 :
+    ∀ t ∈ doublerMom, ∃ u ∈ nodalNodes, nodalMag u = 2 ∧ u.1 = 2 * t.1
+      ∧ u.2.1 = 2 * t.2.1 ∧ u.2.2 = 2 * t.2.2 := by native_decide
+
+/- What the grid does *not* decide: the tangent-cone chiral book over the
+measured nodes is numeric, and its convention is not the Table-3 book - the
+measurement records `-3` over the `37` assignable nodes and `-2` on the `M` shell,
+against the certified `-6` of `doublerChir.sum`. The charge book the doubling
+theorem needs stays the integer table above; the grid only says *where* the modes
+are massless, and the `12` `M`-shell nodes are exactly Table 3. -/
+
 /-! ## 4. CP - the obstruction is a theorem of the signature
 
 The paper states "the absence of a CP phase is a theorem of the signature":

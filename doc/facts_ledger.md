@@ -7950,3 +7950,52 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   overfull max 4,87 pt, Figs. 1-8 et Tables I-VI imprimées, aucune page réduite à un
   seul flotteur. `doc/final_publication.md` ne cite aucun des trois fichiers
   renumérotés : le papier long est intact. `LEAN/` intact, donc `lake build` inchangé.
+
+## Boucle et grille nodale — le noyau élargi, compagnon GPU 0 (2026-11-28)
+
+- **`LEAN/Loop.lean` (facteur de boucle au noyau).** La table close `kTable` (63 classes,
+  59049 mots, comptes tous positifs) porte les énoncés exacts du §6 : aucune fréquence nulle
+  (`kTable_no_zero_frequency`, `kTable_frequencies_nonzero`), toutes paires — c'est la loi de
+  période `π` (`cos_period_pi`) — et le poids d'une classe est une constante fois un cosinus, donc
+  sa moyenne plate sur le tore angulaire est exactement nulle, classe par classe
+  (`integral_cos_class_vanishes`, `haar_class_vanishes`) et pour la fonctionnelle certifiée entière
+  (`integral_listSum`, `sum_map_integral_zero`, `haar_classSum_vanishes`) ; les conditions
+  d'intégrabilité sont fermées par continuité (`intervalIntegrable_oneClass`,
+  `intervalIntegrable_listSum`). La cible est hors de portée du rationnel par loi :
+  `1/(16π)` n'est aucun rationnel (`loop_target_not_rational`, transcendance de `π`) ; la
+  multiplicité qui normalise le déficit est le `16` certifié de la table de charges
+  (`loop_sixteen_certified`, `16 = 2^4`).
+- **`LEAN/Openings.lean` (grille nodale décidée sur les entiers du tore).** Zone de bloc balayée
+  `8^3 = 512` noeuds au pas `π/4` (`bzGrid_card`) ; ensemble gapless mesuré = centre de zone plus
+  `39` noeuds (`nodal_gapless_count`, `nodalNodes_card`, `nodalNodes_nodup`, `nodalNodes_in_grid`,
+  `nodalNodes_no_gamma`) ; chaque noeud est arithmétiquement nodal — une composante nulle, deux de
+  module égal (`nodal_shape`) ; coquilles `12/12/12/3` (`nodal_mag_histogram`), trois coins `R`
+  (`nodal_R_corners`) ; coquille `M` exactement les douze moments doubleurs de la Table 3
+  (`nodal_M_slice_count`, `nodal_M_slice_is_table3`). Le cône tangent reste numérique : la parité
+  chirale d'un noeud est un calcul de pentes, sa convention n'est pas le livre de charges de la
+  Table 3, et le noyau n'en dit rien.
+- **Compagnon `LEAN/loop_weight_residuals.py` → `loop_weight_residuals.json`** (GPU 0 cupy,
+  32 threads, 19 s ; tables lues dans `LEAN/`, aucun nombre saisi à la main) : `63` classes /
+  `59049` mots / multiplicités du `16` `[6,3,3,2,1,1]` ; moyenne plate du poids certifié sur
+  `32768` angles = `-3.914e-17`, pic `1.000`, rms `0.142041` (= `7,14 × 1/(16π)`, pas un douzième),
+  période `π` reproduite à `3.775e-14`, couplage `F(η) = F(π-η)` à `5.185e-14` ; secteur `π` :
+  `16 · 1/(16π) = 1/π`, obstruction rationnelle `>= 1e-7` pour dénominateurs `<= 1e6` ; grille
+  `512` points à `π/4` à l'heure fermée `g = π/4` : gapless `40` = `Gamma` (`9.02e-17`) + `39`,
+  histogramme `12/12/12/3`, coquille `M` `12` = moments de la Table 3 (comparaison en unités `π/2`),
+  chiralité du cône tangent assignable sur `37` des `39` noeuds (`17` `+` / `20` `-`, somme `-3`),
+  `-2` sur la coquille `M` — convention distincte du livre `-6`, donc consignée comme mesure et non
+  comme accord.
+- **Le plancher de la moyenne plate, énoncé exact.** L'alternative que laisse le no-go du théorème 11
+  (trace sur champs internes fluctuants) a maintenant un pied noyau : la trace *non pondérée* est la
+  moyenne du tore, elle annule exactement le poids certifié, donc le facteur ne peut venir que d'une
+  trace *pondérée* — l'échelle de fluctuation du poids lui-même est son rms `0.142041`, `7,14` fois
+  la cible.
+- **Recensement et figures.** Compte Lean **221** énoncés (`205` théorèmes, `16` lemmes), `0` `sorry`,
+  `lake build` vert ; répartition du recensement de la fig. 8 : noyau `91`, compilé `79`, tactique ou
+  terme `51`. `make_figures --only 32` regénérée depuis les sources `LEAN/` (le portique
+  `assert total == 221` et la ligne « loop factor » du panneau (b) ajoutés) ; `doc/figures/fig32_kernel_map.png`
+  et sa surcouche `publication/figures_extra/fig8_kernel_map.png` réécrites.
+- **Ce que la séance ne dérive pas.** Le jeu de noeuds physique, les valeurs de masse, la valeur CKM,
+  l'unicité de l'ordre canonique : toujours input. La parité chirale du cône tangent et sa somme
+  (`-3`) sont une mesure à convention annoncée, pas un livre de charges.
+

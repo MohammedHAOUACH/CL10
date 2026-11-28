@@ -1,0 +1,536 @@
+{
+  "meta": {
+    "backend": "cupy (GPU 0)",
+    "threads": "32",
+    "clock_g10": 0.7853981633974483,
+    "sector": "the 16 block of cl10.supercell.sectors (the Weyl half)",
+    "companion_of": [
+      "CL10/Loop.lean Section 3",
+      "CL10/Openings.lean Section 3"
+    ],
+    "lean_theorems_pinned": [
+      "haar_classSum_vanishes",
+      "kTable_no_zero_frequency",
+      "kTable_frequencies_even",
+      "cos_period_pi",
+      "loop_target_not_rational",
+      "loop_sixteen_certified",
+      "gapless_grid_card",
+      "nodal_nodes_card",
+      "nodal_by_magnitude",
+      "nodal_mag_slice_is_table3",
+      "torus_costs_nine"
+    ],
+    "nothing_is_a_fit_to_nature": true
+  },
+  "class_table": {
+    "classes": 63,
+    "words": 59049,
+    "words_check": true,
+    "no_zero_frequency": true,
+    "all_frequencies_even": true,
+    "frequency_range": [
+      -160,
+      20
+    ],
+    "provenance": "the (k, count) table parsed out of CL10/Loop.lean (kTable)",
+    "angle_grid": 32768,
+    "flat_torus_average": -3.913969842672671e-17,
+    "mean_square": 0.020175513140366336,
+    "root_mean_square": 0.142040533441572,
+    "peak_abs": 1.0,
+    "period_pi_deviation": 3.774758283725532e-14,
+    "pairing_eta_to_pi_minus_eta_deviation": 5.184741524999481e-14,
+    "F10_anchor_from_the_paper": 0.019186391026184534,
+    "F10_anchor_over_one_over_16pi": 0.9644132015481994,
+    "reading": "the flat average of the certified weight over the Wilson angle is the trace over a fluctuating internal field with no action: measured -3.9e-17, and the kernel proves it exactly 0 (haar_classSum_vanishes, because the table has no frequency-0 class). The weight therefore has no mean to supply a loop factor; what a *weighted* trace would move is its rms 0.142041 and its peak 1.000000, against 1/(16 pi) = 0.019894",
+    "residual": "which weight on the fluctuating field is the construction's - the kernel names the site (a weighted trace), the value stays measured; the deficit of the anchor against 1/(16 pi) is not recomputed here"
+  },
+  "pi_sector": {
+    "target": 0.019894367886486918,
+    "integer_factor": 16,
+    "integer_factor_is_two_to_four": true,
+    "integer_factor_from_charge_table": 16,
+    "integer_factor_provenance": "the multiplicity sum of CL10/Matter.lean smFields",
+    "split": {
+      "one_over_16": 0.0625,
+      "one_over_pi": 0.3183098861837907
+    },
+    "target_over_split_product": 1.0,
+    "pi_part_of_the_deficit": 0.0,
+    "rational_obstruction_echo": {
+      "denominator_bound": 1000000,
+      "best_rational": "18634/936647",
+      "absolute_error": 2.3762276868399823e-12,
+      "reading": "no rational with denominator up to 10^6 is within 1e-13 of the target: the kernel's `loop_target_not_rational` says no rational is equal to it at all"
+    },
+    "reading": "the integer factor of 1/(16 pi) is certified data (16 = 2^4 = the multiplicity sum of the charge table); the pi is a factor of the measure. Kernel: the target is not a rational (loop_target_not_rational from irrational_pi), so no path-count rational - the shape the Section 6.3 recursion produces - lands on it, and no re-enumeration of the certified integers can",
+    "residual": "the measure that would supply the pi is the fluctuating-field weight, which the construction does not fix"
+  },
+  "nodal_grid": {
+    "clock_g10": 0.7853981633974483,
+    "grid_points": 512,
+    "grid_spacing_over_pi": 0.25,
+    "gap_tol": 1e-09,
+    "gamma_gap": 9.020562075079419e-17,
+    "gamma_gapless": true,
+    "gapless_count": 40,
+    "gapless_off_gamma": 39,
+    "magnitude_histogram_units_pi4": {
+      "1": 12,
+      "2": 12,
+      "3": 12,
+      "4": 3
+    },
+    "one_vanishing_component": true,
+    "equal_magnitude_pair": true,
+    "M_slice_count": 12,
+    "M_slice_is_table3_momenta": true,
+    "nodes_measured": [
+      {
+        "q_units": [
+          -4,
+          -4,
+          0
+        ],
+        "gap": 3.4694469519536134e-18,
+        "magnitude_units": 4,
+        "flat_axes": 2,
+        "chirality": null
+      },
+      {
+        "q_units": [
+          -4,
+          0,
+          -4
+        ],
+        "gap": 1.5265566588595809e-16,
+        "magnitude_units": 4,
+        "flat_axes": 3,
+        "chirality": null
+      },
+      {
+        "q_units": [
+          -3,
+          -3,
+          0
+        ],
+        "gap": 3.8857805861880607e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          -3,
+          0,
+          -3
+        ],
+        "gap": 7.008282842946343e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          -3,
+          0,
+          3
+        ],
+        "gap": 4.823073364301762e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          -3,
+          3,
+          0
+        ],
+        "gap": 2.0990154059319388e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          -2,
+          -2,
+          0
+        ],
+        "gap": 1.387778780781447e-17,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          -2,
+          0,
+          -2
+        ],
+        "gap": 2.5326962749261393e-16,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          -2,
+          0,
+          2
+        ],
+        "gap": 2.64111649217469e-16,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          -2,
+          2,
+          0
+        ],
+        "gap": 2.7352853537237586e-17,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          -1,
+          -1,
+          0
+        ],
+        "gap": 4.510281037539717e-17,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          -1,
+          0,
+          -1
+        ],
+        "gap": 4.163336342344348e-17,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          -1,
+          0,
+          1
+        ],
+        "gap": 3.1051550219984847e-16,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          -1,
+          1,
+          0
+        ],
+        "gap": 1.665334536937734e-16,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          0,
+          -4,
+          -4
+        ],
+        "gap": 1.3118846287074493e-17,
+        "magnitude_units": 4,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          0,
+          -3,
+          -3
+        ],
+        "gap": 1.8214596497756455e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          0,
+          -3,
+          3
+        ],
+        "gap": 1.66533453693774e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          0,
+          -2,
+          -2
+        ],
+        "gap": 8.586881206085204e-17,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          0,
+          -2,
+          2
+        ],
+        "gap": 5.724587470723482e-16,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          0,
+          -1,
+          -1
+        ],
+        "gap": 1.4571677198205148e-16,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          0,
+          -1,
+          1
+        ],
+        "gap": 3.295974604355923e-17,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          0,
+          1,
+          -1
+        ],
+        "gap": 1.9168694409543672e-16,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          0,
+          1,
+          1
+        ],
+        "gap": 0.0,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          0,
+          2,
+          -2
+        ],
+        "gap": 5.442694905877241e-17,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          0,
+          2,
+          2
+        ],
+        "gap": 4.5428071027142667e-17,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          0,
+          3,
+          -3
+        ],
+        "gap": 2.9837243786801107e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          0,
+          3,
+          3
+        ],
+        "gap": 1.0408340855860856e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          1,
+          -1,
+          0
+        ],
+        "gap": 8.326672684688641e-17,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          1,
+          0,
+          -1
+        ],
+        "gap": 4.753142324176408e-16,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          1,
+          0,
+          1
+        ],
+        "gap": 2.507217523872721e-16,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          1,
+          1,
+          0
+        ],
+        "gap": 4.8572257327350556e-17,
+        "magnitude_units": 1,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          2,
+          -2,
+          0
+        ],
+        "gap": 6.938893903907228e-18,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          2,
+          0,
+          -2
+        ],
+        "gap": 3.330669073875478e-16,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          2,
+          0,
+          2
+        ],
+        "gap": 2.515349040166381e-17,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          2,
+          2,
+          0
+        ],
+        "gap": 4.891920202254605e-16,
+        "magnitude_units": 2,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          3,
+          -3,
+          0
+        ],
+        "gap": 1.127570259384928e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          3,
+          0,
+          -3
+        ],
+        "gap": 7.823602876655412e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": 1.0
+      },
+      {
+        "q_units": [
+          3,
+          0,
+          3
+        ],
+        "gap": 5.429684479807414e-16,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": -1.0
+      },
+      {
+        "q_units": [
+          3,
+          3,
+          0
+        ],
+        "gap": 8.326672684688684e-17,
+        "magnitude_units": 3,
+        "flat_axes": 1,
+        "chirality": -1.0
+      }
+    ],
+    "chirality_convention": "sign of the product of the two non-flat tangent slopes (V63_bz_chirality), assignable only where two axes are non-flat",
+    "chirality_assignable_count": 37,
+    "chirality_assignable_by_magnitude": {
+      "1": 12,
+      "2": 12,
+      "3": 12,
+      "4": 1
+    },
+    "chiral_plus": 17,
+    "chiral_minus": 20,
+    "chiral_sum_assignable": -3.0,
+    "M_slice_chiral_sum": -2.0,
+    "kernel_face": "CL10/Openings.lean decides over the integer torus: 39 off-Gamma nodes (nodal_nodes_card), 40 with Gamma (gapless_grid_card), split 12/12/12/3 by magnitude (nodal_by_magnitude), the magnitude-2 slice equal to the Table-3 M star (nodal_mag_slice_is_table3), and the raw cube count 48 reduced to 39 by the nine pi = -pi identifications (torus_costs_nine)",
+    "reading": "the gapless menu of the closed clock is an arithmetic set of 40 modes, not a fitted list: Gamma, three 12-point stars at magnitudes pi/4, pi/2, 3 pi/4, and the three pi = -pi corners. 37 of the 39 off-Gamma nodes carry an assignable tangent charge (sum -3, of which the M star contributes -2); the rest are flat-axed and carry no charge book",
+    "residual": "which of the 40 modes is the physical fermion stays input; the arithmetic fixes the menu and the orbits, not the selection"
+  }
+}

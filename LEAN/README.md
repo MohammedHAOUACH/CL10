@@ -7,7 +7,7 @@ identité est vérifiée par le noyau Lean (`decide` / `native_decide` /
 règles exactes), pas par un flottant. Les données embarquées (tables
 `f_ABC`, comptages de survivants, classes de phase) sont les entiers
 certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
-Compte : 190 théorèmes et lemmes (174 théorèmes, 16 lemmes), `lake build`
+Compte : 221 théorèmes et lemmes (205 théorèmes, 16 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -31,10 +31,10 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | Théorème 7 : algèbre de lien exacte — `f_ABC` entiers (720 non nuls), antisymétrie, Jacobi défaut 0, Casimir adjoint `64 δ`, Casimir spineur `45` | `CL10/Link.lean` | `f_nonzero_count`, `f_antisym`, `jacobi`, `adjoint_casimir`, `biv_sq`, `spinor_casimir` | V79/V555 E4 |
 | §6.1 : survivants `S_n` (table 4), EGF(1) exact, ancre `μ`, négatif-factoriel, min-polynôme de `T·L` | `CL10/Words.lean` | `S_free`, `egf1_val`, `egf1_anchor`, `mu_anchor`, `neg_factoriel`, `minpoly_roots`, `minpoly_distinct` | V539/V534/V548 |
 | Théorème 9 : `H|ker = (1/2 − g) C₂,ℓ|ker`, coefficient `0.3`, échelle `0, 19.2, 28.8`, `W†(J·L)W = −64 I₂` | `CL10/Composite.lean` | `coeff_3_10`, `ladder_values`, `ladder_restriction`, `singlet_pair_value` | V269/V271 |
-| §6.2 : poids de boucle = fonctionnelle cosinus, 63 classes de phase, `3^10 = 59049` mots, période, parité | `CL10/Loop.lean` | `kTable_card`, `kTable_total`, `kTable_range`, `kTable_nonempty`, `cosine_period`, `cosine_even` | V202/V555 E5 |
+| §6.2 : poids de boucle = fonctionnelle cosinus, 63 classes de phase, `3^10 = 59049` mots, période, parité ; §6.3 : moyenne plate nulle du poids certifié, cible `1/(16π)` non rationnelle, multiplicité `16 = 2^4` certifiée | `CL10/Loop.lean` | `kTable_card`, `kTable_total`, `kTable_range`, `kTable_nonempty`, `cosine_period`, `cosine_even`, `cos_period_pi`, `integral_cos_class_vanishes`, `haar_class_vanishes`, `intervalIntegrable_oneClass`, `intervalIntegrable_listSum`, `integral_listSum`, `haar_classSum_vanishes`, `loop_target_not_rational`, `loop_sixteen_certified` | V202/V555 E5 + `LEAN/loop_weight_residuals.json` |
 | §4.3 : indépendance d'ordre de `U(π/2)` — tout permutation des 45 facteurs donne `±w`, signe = parité des inversions anti-commuantes | `CL10/Orders.lean` | `prod_perm_w_or_negw`, `census_sign_parity`, `swap_adj_dichotomy`, `phase_mul` | V556 |
 | Renforcement noyau : anomalies & `5/3` sur entiers, critère « générateurs partagés » (loi de signe du théorème d'ordre), classification mod-8 des 11 signatures (Table 2), pied exact-entier de la tour | `CL10/Precision.lean` | `anom_*_int`, `trY2_5_*`, `ratio_53_int`, `shared_dichotomy`, `antiCodePairs_val`, `adjacent_commuting_count`, `fs_*`, `tower_*` | V117/V555/V556 |
-| §8 : les cinq ouvertures (chiralité, masse, doublement, CP, ordre) — pied exact-entier au noyau, **réponses dérivées** et résiduels nommés | `CL10/Openings.lean` | `w_comm_biv`, `w_anti_gen`, `w_comm_U2`, `singlet_Y0`/`anom_*_singlet`/`singlet_is_unique_bare`/`_int`/`ratio_not_an_integer_power`, `doubler_chiral_sum`/`_not_evaded`/`_is_Mpoint`/`doubler_one_orbit`/`doubler_closed_under_oh`/`oh_order_48`/`doubler_orbit_is_12`/`doubler_stabilizer_is_4`/`wilson_amp_is_two`/`wilson_amp_zero_only_at_gamma`, `cp_forbidden_10_0`/`cl10_not_cp_capable`/`h_cp_capable`/`cpPhaseCount`/`cp_phase_count_*`, `order_origin_half_angle`/`canonical_sign_structure`/`block_boundary_positions_val`/`block_boundary_anticommits_one`/`block_boundaries_val`/`canonical_cadj_is_block_floor`/`cadjOf`/`blockTransitions`/`shared_pos_of_same_first`/`commute_only_at_block_change`/`cadj_le_blockTransitions_census`/`cadj_witness_zero`/`block_layout_ceiling_val`/`block_layout_modal` | Table 3 / V556 / `order_census.json` + `bz_residuals.json` (GPU 0 + 32 threads) |
+| §8 : les cinq ouvertures (chiralité, masse, doublement, CP, ordre) — pied exact-entier au noyau, **réponses dérivées** et résiduels nommés ; grille nodale des `40` modes gapless (entiers du tore, pas `π/4`) | `CL10/Openings.lean` | `w_comm_biv`, `w_anti_gen`, `w_comm_U2`, `singlet_Y0`/`anom_*_singlet`/`singlet_is_unique_bare`/`_int`/`ratio_not_an_integer_power`, `doubler_chiral_sum`/`_not_evaded`/`_is_Mpoint`/`doubler_one_orbit`/`doubler_closed_under_oh`/`oh_order_48`/`doubler_orbit_is_12`/`doubler_stabilizer_is_4`/`wilson_amp_is_two`/`wilson_amp_zero_only_at_gamma`, `cp_forbidden_10_0`/`cl10_not_cp_capable`/`h_cp_capable`/`cpPhaseCount`/`cp_phase_count_*`, `order_origin_half_angle`/`canonical_sign_structure`/`block_boundary_positions_val`/`block_boundary_anticommits_one`/`block_boundaries_val`/`canonical_cadj_is_block_floor`/`cadjOf`/`blockTransitions`/`shared_pos_of_same_first`/`commute_only_at_block_change`/`cadj_le_blockTransitions_census`/`cadj_witness_zero`/`block_layout_ceiling_val`/`block_layout_modal`, `bzGrid_card`, `nodal_gapless_count`, `nodalNodes_card`, `nodalNodes_nodup`, `nodalNodes_in_grid`, `nodal_shape`, `nodal_mag_histogram`, `nodal_R_corners`, `nodal_M_slice_count`, `nodal_M_slice_is_table3` | Table 3 / V556 / `order_census.json` + `bz_residuals.json` (GPU 0 + 32 threads) |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
@@ -52,7 +52,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
   (`census_sign_parity`) — est, lui, un théorème Lean (`Orders.lean`).
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-noyau Lean. Les preuves `native_decide` (42 occurrences) évaluent la
+noyau Lean. Les preuves `native_decide` (87 occurrences) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
 consigné ici, pas caché.
@@ -143,7 +143,16 @@ porteur = flux de Peierls épinglé à `4.0e-4` / `1.0e-4` rad ; masse : `6510`
 candidats de phases, meilleur écart `3.9e-3` → `313/295` non reproduit ; ordre :
 `7` n'est PAS un plancher (une transposition adjacente donne `6`, la descente
 atteint `0`), moyenne aléatoire `28.0`, écart-type `3.2`, min `15` → le `7`
-canonique est un *outlier* à `6.6 σ`. Ce que le noyau ne dérive pas reste input :
+canonique est un *outlier* à `6.6 σ`. `loop_weight_residuals.py` →
+`loop_weight_residuals.json` : table des `63` classes et multiplicités du `16` relues
+dans `LEAN/` (aucun nombre V-numéro saisi à la main) ; moyenne plate du poids certifié sur
+`32768` angles = `-3.9e-17`, pic `1.000`, rms `0.142041` (= `7.14 × 1/(16π)`), période `π` à
+`3.8e-14`, couplage `F(η)=F(π-η)` à `5.2e-14` ; secteur `π` : cible `1/(16π)`, `16·cible = 1/π`,
+obstruction rationnelle `>= 1e-7` sur dénominateurs `<= 1e6` ; grille nodale `512` points à `π/4`
+(heure fermée `g = π/4`) : gapless `40` = `Gamma` (`9.0e-17`) + `39`, histogramme `12/12/12/3`,
+coquille `M` = `12` moments de la Table 3, chiralité du cône tangent assignable sur `37` noeuds
+(somme `-3`, `-2` sur la coquille `M` — convention distincte du livre `-6`). Ce que le noyau ne
+dérive pas reste input :
 valeurs de masse, jeu de noeuds survivant, valeur CKM, unicité de l'ordre.
 
 ## Désambiguïsation des données
