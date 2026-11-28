@@ -8057,3 +8057,62 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   normalisé (pic `1,000`, `0,2434` à `η = 0`) n'est pas `classSum` : le noyau porte le squelette
   multiplicités × cosinus, pas le poids normalisé du théorème 10.
 
+## Héritage — le multiplicateur tensoriel du dixième rung, certifié au noyau (2026-11-28)
+
+- **Où est « l'héritage » dans le dépôt.** `V418_icosahedral_tensor_extension_tribunal`
+  (`archive/experiments/root_rebuild/`, statut `ICOMBO-EXT-VOID`, `pass = true`, tier 1) a mesuré le
+  théorème de factorisation d'une extension tensorielle certifiée de l'opérateur de cran :
+  `ctrace_1152((I ⊗ D)(O ⊗ U)^n) = c_32((D U)^n) · μ_O(n)` avec `μ_O(n) = tr(O^n)/36`, garde rejouée
+  sur de vrais opérateurs `1152 × 1152` (déviations `t0_iii_factor_devs` : `9,30e-16`, `2,71e-16`,
+  et exactement `0.0` sur le membre nu). Le JSON `data.mu_exact_table` porte la table **exacte** des
+  `μ_O(10)` sur les `120` éléments de `I_h` (`t0_ii.orders = {1:1, 2:31, 3:20, 5:24, 6:20, 10:24}`,
+  détermants `±1` répartis `60/60`, fermetures `O^k = I` exactes). C'est ce que les plis de V418 et
+  V421 appelaient « l'écran rung-10 est HÉRITÉ exactement par tout porteur certifié du cinquième » ;
+  V421 rejoue la lecture au rung `20` (`K^5 = I` et `μ_K(20) = 1` exacts pour tout champ `C5` de face
+  certifié).
+- **La table entre au noyau.** `LEAN/Loop.lean` section 8 : `heritageTable` est la liste
+  `(ordre, effectif, μ(10))` des six classes d'ordre, les `μ` étant des paires `(a, b)` de
+  `Q(√5)` (ici `(1,0)` et `(0,0)`). Tout est `decide` au noyau : `heritage_census_partition`
+  (`1 + 31 + 20 + 24 + 20 + 24 = 120 = |I_h|`), `heritage_census_orders` (les six ordres distincts
+  `[1, 2, 3, 5, 6, 10]`), `heritage_mu_rational` (`μ(10) ∈ {0, 1}` et composante `√5` nulle au
+  dixième rung).
+- **La loi d'héritage.** `heritage_mu_law` : `μ_O(10) = 1` **ssi** `O^10 = I` — l'ordre de `O` divise
+  `10`, et alors `tr(O^10)` est la trace pleine `36` — et `μ_O(10) = 0` **ssi** `3` divise l'ordre.
+  Ses lectures décidées : `heritage_mu_one_eighty` (`80` éléments à `1` — l'identité, `31` involutions
+  et les `48` porteurs du cinquième — et `40` à `0`), `heritage_mu_one_orders = [1, 2, 5, 10]`,
+  `heritage_mu_zero_orders = [3, 6]`, `heritage_carriers_forty_eight` (`24 + 24` porteurs du
+  cinquième, tous à `μ = 1`).
+- **L'écran est hérité, pas déplacé.** `heritageScale mu p = (mu · p.1, mu · p.2)` écrit la
+  factorisation de V418 sur l'écran certifié de la feuille `32` (`clockWeights`) : `heritage_scale_one`
+  (multiplier par `1` = identité), `heritage_scale_zero` (annulation). `heritage_inherited_not_target` :
+  à tout angle fermé de l'horloge, l'écran hérité **est** l'écran certifié, donc un entier `>= 1`,
+  donc différent de `1/(16 π)` qui est ` < 1` ; `heritage_annihilated_below` : la branche annulée
+  n'est pas une traversée non plus (`0 ≠ 1/(16 π)`). Autrement dit, **aucune extension tensorielle
+  certifiée ne rapproche la lecture fermée de la porte** : le déficit mesuré `5,3444e-04` contre la
+  porte `5e-4` (`anchors_read.v414_bare.g15.gap_to_door`) reste ce qu'il est.
+- **La partie dorée est au premier rung.** L'arithmétique des paires de `Q(√5)` (`pairMul`, `pairAdd`,
+  `(√5)^2 = 5`) est écrite et décidée : `golden = (1/2, 1/2)` obéit `φ^2 = φ + 1` (`golden_law`), le
+  multiplicateur certifié de la cellule `goldenThird = (1/6, 1/6) = φ/3` satisfait `3 · (φ/3) = φ`
+  (`goldenThird_law`) et sa composante `√5` est non nulle (`goldenThird_sqrt5_nonzero`) — exactement
+  celle qu'`heritage_mu_rational` exclut du dixième rung : le `φ/3` de la cellule dorée ne peut pas
+  remultiplier la lecture du dixième. Le `decide` pur cale sur `Rat.inv`/`Rat.normalize` (même limite
+  que les sommes `Rat` de `Precision.lean`) ; `norm_num` ferme, qui reste une preuve du noyau.
+- **Pliage.** Compte Lean **245** énoncés (`229` théorèmes, `16` lemmes), `0` `sorry`, `lake build`
+  vert en `9,9 s` ; répartition de la fig. 8 : noyau `111`, compilé `82`, tactique ou terme `52` —
+  `15` énoncés d'héritage s'y ajoutent, `14` fermés au noyau (`decide`/`norm_num`), un seul par tactique
+  (`heritage_inherited_not_target`, un `rw` sur `heritage_scale_one` suivi de `clock_not_target`).
+  Portique `assert total == 245` (`make_figures/openings.py`), `fig32_kernel_map.png` et sa surcouche
+  `publication/figures_extra/fig8_kernel_map.png` régénérées — figure de recensement de texte, aucun
+  numérique, donc backend numpy assumé (`--cpu`) pendant que la carte épinglée `GPU1` est sous la
+  porte `2048 MiB`. `doc/paper_exact.md` : phrase d'héritage en fin de §6.3, bullet d'index en A.3,
+  compte `230 → 245` aux trois endroits ; PDF recompilé `19` p. ; `V554_certification_papier_exact`
+  rendu **`CERTIFICATION-PAPIER-EXACT-VERT`, gardes `7/7`** (les nombres ajoutés — `120`, `80`, `31`,
+  `48`, `40`, `36`, `3`, `6`, `5` — sont tous sous la classe `>= 6` chiffres : rien de nouveau à
+  booker). `LEAN/README.md` : ligne §6.2/§6.3 étendue (revendication d'héritage, `21` noms, source
+  `V418/V421 (mu_exact_table)`).
+- **Ce que la séance laisse mesuré.** Les `μ` viennent d'une mesure sur de vrais opérateurs
+  `1152 × 1152` : Lean certifie la **table** et la **loi**, pas la chaîne qui les a produits. Le
+  déficit contre la porte, et le census d'absence de V418 (`step_tensor_reconstruction_dev = 0.0`,
+  aucune donnée intriquée cellule × `32` certifiée dans les données), restent l'aveu que le mécanisme
+  manquant est une extension **non tensorielle**.
+

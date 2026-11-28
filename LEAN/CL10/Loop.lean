@@ -442,3 +442,130 @@ theorem clock_not_target (n : Int) (hn : n ∈ [0, 1, 2, 3, 4, 5, 6, 7]) :
     linarith [Real.pi_gt_three]
   rw [hval]
   exact (ht.trans_le ha).ne'
+
+/-! ## 8. The heritage: the certified multiplicator of a tensor extension
+
+V418 measured the factorization law of a *certified* tensor extension of the screen operator:
+for a cell carrier `O` on the `36`-dimensional face factor,
+`ctrace_1152 ((I ⊗ D) (O ⊗ U)^n) = c_32 ((D U)^n) * mu_O(n)` with `mu_O(n) = tr(O^n) / 36`, the
+guard checked on genuine `1152 x 1152` operators. The multiplicator at the **tenth** rung is
+certified exactly on all `120` elements of the icosahedral group `I_h` — the six order classes
+`1, 2, 3, 5, 6, 10` carrying `1, 31, 20, 24, 20, 24` elements, closures `O^k = I` exact, dets
+`±1` — as a pair `(a, b)` over `Q(sqrt 5)` denoting `a + b * sqrt 5`. It lands in
+`{(0, 0), (1, 0)}`: an integer, never the golden section.
+
+The law is arithmetic. `mu_O(10) = 1` **exactly when `O^10 = I`**, i.e. when the order of `O`
+divides `10` — then `tr(O^10)` is the full trace `36` — and `mu_O(10) = 0` exactly on the
+orders divisible by `3`. The `80` elements with `O^10 = I` — the identity, the `31`
+involutions and the `48` carriers of the fifth (orders `5` and `10`) — therefore **inherit the
+tenth-rung screen verbatim**, and the `40` elements of orders `3` and `6` annihilate it; no
+certified tensor extension *moves* the screen by any other amount. V421
+repeats the reading at rung `20` for every certified face `C5` field (`K^5 = I` and
+`mu_K(20) = 1`, both exact). The cell's own golden multiplicator `phi / 3`, certified as the
+pair `(1/6, 1/6)`, carries the nonvanishing `sqrt 5` component — and it lives at the **first**
+rung: `sqrt 5` is absent from the tenth, which is why the golden structure cannot move the
+inherited screen. What stays measured: the certified deficit against the door, `5.3444e-4`
+against the gate `5e-4`, which inheritance by `1` does not close. -/
+
+/-- The certified multiplicator table of V418 at the tenth rung, by order class of `I_h`:
+`(order, number of elements, mu(10))`, the pair `(a, b)` denoting `a + b * sqrt 5`. Face
+rotations and face permutations agree class by class. -/
+def heritageTable : List (Nat × Nat × (Int × Int)) :=
+  [(1, 1, (1, 0)), (2, 31, (1, 0)), (3, 20, (0, 0)),
+   (5, 24, (1, 0)), (6, 20, (0, 0)), (10, 24, (1, 0))]
+
+/-- The census is the group: the six classes carry `120 = |I_h|` elements over six distinct
+orders. -/
+theorem heritage_census_partition : (heritageTable.map fun c => c.2.1).sum = 120 := by decide
+
+theorem heritage_census_orders :
+    (heritageTable.map Prod.fst) = [1, 2, 3, 5, 6, 10] ∧
+      (heritageTable.map Prod.fst).Nodup := by decide
+
+/-- The multiplicator at the tenth rung is an exact integer with vanishing `sqrt 5` component:
+the value set is `{0, 1}` and the golden section never reaches this rung. -/
+theorem heritage_mu_rational :
+    heritageTable.all (fun c => c.2.2.2 = 0 ∧ (c.2.2.1 = 0 ∨ c.2.2.1 = 1)) = true := by decide
+
+/-- **The inheritance law.** `mu_O(10) = 1` exactly when `O^10 = I` — the order of `O` divides
+`10` — and `mu_O(10) = 0` exactly when the order is divisible by `3`. -/
+theorem heritage_mu_law :
+    ∀ c ∈ heritageTable, (c.2.2.1 = 1 ↔ c.1 ∣ 10) ∧ (c.2.2.1 = 0 ↔ 3 ∣ c.1) := by decide
+
+/-- Eighty elements satisfy `O^10 = I` (order dividing `10`): the identity, the `31`
+involutions and the `48` carriers of the fifth. The `40` elements of orders `3` and `6`
+annihilate the screen. -/
+theorem heritage_mu_one_eighty :
+    ((heritageTable.filter fun c => c.2.2.1 = 1).map fun c => c.2.1).sum = 80 ∧
+      ((heritageTable.filter fun c => c.2.2.1 = 0).map fun c => c.2.1).sum = 40 := by decide
+
+/-- The `48` carriers of the fifth — orders `5` and `10`, the nontrivial inheritors — carry
+`24 + 24` elements, all with `mu(10) = 1`. -/
+theorem heritage_carriers_forty_eight :
+    ((heritageTable.filter fun c => c.1 ∈ [5, 10]).map fun c => c.2.1).sum = 48 ∧
+      (heritageTable.filter fun c => c.1 ∈ [5, 10]).all (fun c => c.2.2.1 = 1) = true := by
+  decide
+
+theorem heritage_mu_one_orders :
+    (heritageTable.filter fun c => c.2.2.1 = 1).map Prod.fst = [1, 2, 5, 10] := by decide
+
+theorem heritage_mu_zero_orders :
+    (heritageTable.filter fun c => c.2.2.1 = 0).map Prod.fst = [3, 6] := by decide
+
+/-- The certified screen of a tensor extension with multiplicator `mu`: V418's factorization
+theorem, as an exact scaling of the certified screen of the `32` sheet. -/
+def heritageScale (mu : Int) (p : Int × Int) : Int × Int := (mu * p.1, mu * p.2)
+
+/-- A carrier of the fifth multiplies the tenth-rung screen by `1`: the extension **inherits
+the certified screen verbatim**, it does not move it. -/
+theorem heritage_scale_one (p : Int × Int) : heritageScale 1 p = p := by
+  obtain ⟨a, b⟩ := p
+  simp [heritageScale]
+
+/-- An element of order divisible by `3` leaves no loop content at the tenth rung: the screen
+is annihilated, not inherited. -/
+theorem heritage_scale_zero (p : Int × Int) : heritageScale 0 p = (0, 0) := by
+  obtain ⟨a, b⟩ := p
+  simp [heritageScale]
+
+/-- Inheritance by `1` opens no door: at every closed clock angle the inherited screen **is**
+the certified screen, an integer at least `1`, while `1 / (16 pi)` is below `1`. -/
+theorem heritage_inherited_not_target (n : Int) (hn : n ∈ [0, 1, 2, 3, 4, 5, 6, 7]) :
+    clockValue (heritageScale 1 (clockWeights n)) ≠ 1 / (16 * Real.pi) := by
+  rw [heritage_scale_one]
+  exact clock_not_target n hn
+
+/-- The annihilated branch is no crossing either: a zero screen sits below the target, not at
+it. -/
+theorem heritage_annihilated_below (p : Int × Int) :
+    clockValue (heritageScale 0 p) = 0 ∧ 0 ≠ (1 : Real) / (16 * Real.pi) := by
+  obtain ⟨a, b⟩ := p
+  refine ⟨by simp [heritageScale, clockValue], ?_⟩
+  exact ne_of_lt (by positivity : (0 : Real) < 1 / (16 * Real.pi))
+
+/-- The pair ring `Q + Q * sqrt 5` the icosahedral certificates run in: `(a, b)` is
+`a + b * sqrt 5`, so `(sqrt 5)^2 = 5` is the only rule. -/
+def pairMul (p q : Rat × Rat) : Rat × Rat :=
+  (p.1 * q.1 + 5 * (p.2 * q.2), p.1 * q.2 + p.2 * q.1)
+def pairAdd (p q : Rat × Rat) : Rat × Rat := (p.1 + q.1, p.2 + q.2)
+def pairOne : Rat × Rat := (1, 0)
+def pairOfRat (q : Rat) : Rat × Rat := (q, 0)
+
+/-- The golden ratio in the pair ring: `(1 + sqrt 5) / 2` is the pair `(1/2, 1/2)`, and it
+obeys its own law `phi^2 = phi + 1`, discharged by `norm_num` on the rationals. -/
+def golden : Rat × Rat := (1 / 2, 1 / 2)
+
+theorem golden_law : pairMul golden golden = pairAdd golden pairOne := by
+  apply Prod.ext <;> simp only [golden, pairOne, pairMul, pairAdd] <;> norm_num
+
+/-- The cell's certified multiplicator at the **first** rung is `phi / 3`, the pair
+`(1/6, 1/6)`: `3 * (phi / 3) = phi`, and its `sqrt 5` component is exactly the one
+`heritage_mu_rational` excludes at the tenth rung. -/
+def goldenThird : Rat × Rat := (1 / 6, 1 / 6)
+
+theorem goldenThird_law : pairMul (pairOfRat 3) goldenThird = golden := by
+  apply Prod.ext <;> simp only [golden, goldenThird, pairOfRat, pairMul] <;> norm_num
+
+theorem goldenThird_sqrt5_nonzero : goldenThird.2 ≠ 0 := by
+  simp only [goldenThird]
+  norm_num
