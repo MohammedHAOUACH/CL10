@@ -7962,7 +7962,8 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   (`integral_listSum`, `sum_map_integral_zero`, `haar_classSum_vanishes`) ; les conditions
   d'intégrabilité sont fermées par continuité (`intervalIntegrable_oneClass`,
   `intervalIntegrable_listSum`). La cible est hors de portée du rationnel par loi :
-  `1/(16π)` n'est aucun rationnel (`loop_target_not_rational`, transcendance de `π`) ; la
+  `1/(16π)` n'est aucun rationnel (`loop_target_not_rational`, irrationalité de `π` —
+  `irrational_pi` de Mathlib ; la transcendance de `π` est plus fort que ce que le noyau utilise) ; la
   multiplicité qui normalise le déficit est le `16` certifié de la table de charges
   (`loop_sixteen_certified`, `16 = 2^4`).
 - **`LEAN/Openings.lean` (grille nodale décidée sur les entiers du tore).** Zone de bloc balayée
@@ -7998,4 +7999,61 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
 - **Ce que la séance ne dérive pas.** Le jeu de noeuds physique, les valeurs de masse, la valeur CKM,
   l'unicité de l'ordre canonique : toujours input. La parité chirale du cône tangent et sa somme
   (`-3`) sont une mesure à convention annoncée, pas un livre de charges.
+
+## Boucle (suite) — classe fermée de l'horloge : le poids certifié est un entier exact (2026-11-28)
+
+- **`LEAN/Loop.lean` section 7.** Aux huit angles fermés `n · π/4`, la somme de classes certifiée
+  (`classSum`) prend une valeur **entière exacte**. Le mécanisme est arithmétique : les `63` fréquences
+  certifiées sont toutes paires (`kTable_frequencies_even`), donc `n · freq` est toujours un résidu
+  *pair* modulo `8`, et `cos(m π/4)` y vaut `1`, `0` ou `-1` — jamais `± √2/2`. La table de lookup du
+  résidu (`clockCosR`, `clockCos`) est soudée au cosinus réel par `clockCos_eq` : `m = m % 8 + 8 ·
+  (m / 8)` fermé par `omega`, période `Real.cos_add_int_mul_two_pi`, puis les huit valeurs closes
+  (`Real.cos_pi_div_four`, `Real.cos_pi_sub`, `Real.cos_add`, `Real.cos_two_pi_sub`). La somme des
+  lookup **est** la somme de classes (`clockValue_add`, `clockValue_sum`, `clockWeights_value`) ; le
+  coefficient de `√2` s'annule aux huit angles (`clock_class_integer_part`, compilé) et les valeurs
+  sont `(59049,0), (237,0), (1,0), (237,0), (59049,0), (237,0), (1,0), (237,0)` (`clock_class_values`,
+  compilé).
+- **Les entiers sont les comptes certifiés, pas des réglages.** `59049` à `η = 0` est exactement le
+  compte de mots `3^10` de `kTable_total` ; `1` à `π/2` et `3 π/2` est le déséquilibre des deux classes
+  de fréquences modulo `4` — `29525` mots aux fréquences `≡ 0 [4]`, `29524` aux `≡ 2 [4]`, somme
+  `59049`, différence `1` — calculé ce matin depuis la table close ; `237` aux multiples impairs de
+  `π/4` est le même déséquilibre modulo `8`.
+- **Aucun angle fermé de l'horloge ne traverse la cible.** La partie entière est `>= 1`
+  (`clock_class_ge_one`, compilé) et `1/(16 π) < 1` car `π > 3` (`Real.pi_gt_three`), donc
+  `clockValue (clockWeights n) ≠ 1/(16 π)` aux huit angles (`clock_not_target`) : pendant noyau de
+  l'assertion de sélection du §6.3 (« none of the closed or rational angles of the root is a crossing »),
+  qui ne restait que mesurée.
+- **Coût de la preuve.** Le seul point sensible est la réécriture vers `classSum` : `rw [← cosClasses,
+  ← classSum]` + `ring_nf` y faisait exploser la réduction (dépliage `Real.cos`/`Real.pi` sur la chaîne
+  des `63` classes — plus de `400 s` sans finir) ; un `simp only` à ensemble clos (`classSum`,
+  `cosClasses`, `List.map_map`, `Int.cast_mul`, `mul_assoc`, `mul_left_comm`) suivi de `rfl` ferme le
+  même but, et le module entier s'élabore en `4 s`.
+- **Recensement, figures, PDF.** Compte Lean **230** énoncés (`214` théorèmes, `16` lemmes), `0`
+  `sorry`, `lake build` vert en `9,3 s` ; répartition de la fig. 8 : noyau `97`, compilé `82`, tactique
+  ou terme `51` ; portique `assert total == 230` (`make_figures/openings.py`) et
+  `fig32_kernel_map.png` (+ sa surcouche `publication/figures_extra/fig8_kernel_map.png`) régénérés.
+  `doc/paper_exact.md` : parenthèse noyau au §6.3, phrase sur la classe fermée dans la troisième passe
+  de l'annexe A, bullet d'index en A.2, et attribution corrigée — `1/(16 π)` non rationnel vient de
+  l'irrationalité de `π` (`irrational_pi`), pas de sa transcendance, aux deux endroits du texte et du
+  ledger. `publication/paper_exact.pdf` recompilé : `19` p., `8` figures, `6` tables.
+- **Garde `V554` remise au vert, et pourquoi.** `V554_certification_papier_exact` rendu ce matin donnait
+  `CERTIFICATION-DIVERGENTE (gardes 5/7)` : le T2 (tracabilite du manuscrit) relevait `0.142041` comme
+  nombre `>= 6` chiffres hors de la liste figee — ce rms vient du compagnon `LEAN/` (mesure), pas d'une
+  experience numerotee d'`archive/experiments/`, et la liste figee de `V554` ne couvre que ces dernieres.
+  Le manuscrit affiche desormais `0.1420` (quatre chiffres, au niveau de `1.000` et `7.14` de la meme
+  phrase) aux deux endroits ; la valeur complete `0.142040533441572` reste dans
+  `LEAN/loop_weight_residuals.json` (`root_mean_square`) et dans `LEAN/README.md`. Re-execution :
+  **`CERTIFICATION-PAPIER-EXACT-VERT`, gardes `7/7`**, `174` litteraux rejoues, `38` nombres `>= 6`
+  chiffres tous traces.
+- **Reproductibilité des compagnons revérifiée.** `census_order.py` (GPU 0, `10 s`) réécrit
+  `LEAN/order_census.json` **octet pour octet identique** au fichier commis : `cadj_canonical = 7` (les
+  `7` frontières de bloc), `cadj_near_canonical_min = 7`, `cadj_random_min = 16`, max `38`, moyenne
+  `27,95`, `cadj_attain_canonical = 1` (le seul retournement). `bz_residuals.py` (GPU 0, `38 s`)
+  réécrit `LEAN/bz_residuals.json` identique aussi, portiques internes compris : structurels min `6`
+  (`echange_37`, `17` atteigneurs à `7`), `20000` aléatoires min `15`, moyenne `28,01`, écart `3,20`,
+  descente min `0`.
+- **Ce que la séance n'ajoute pas.** Les traversées de `1/(16 π)` restent mesurées (`4` dans
+  `(0, π/2]`) ; la classe fermée n'en contient aucune, ce n'est pas une dérivation du facteur. `F_10`
+  normalisé (pic `1,000`, `0,2434` à `η = 0`) n'est pas `classSum` : le noyau porte le squelette
+  multiplicités × cosinus, pas le poids normalisé du théorème 10.
 

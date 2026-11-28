@@ -273,3 +273,172 @@ theorem haar_classSum_vanishes :
       integral_listSum classFunctions classFunctions_integrable,
       sum_map_integral_zero classFunctions classFunctions_integral_zero]
   simp
+
+/-! ## 7. The closed clock class: exact integer values, and no crossing
+
+The eight closed angles `n · pi/4` are the clock class of the root. Because every
+certified class frequency is *even* (`kTable_frequencies_even`), the product `n * freq` is
+always an even residue mod `8`, where `cos (m pi/4)` is `1`, `0` or `-1`: the traced weight
+therefore takes an **exact integer** value at every closed angle. Those integers are `59049`
+at `eta = 0` — the total word count `3^10` of `kTable_total` —, `237` at the odd multiples of
+`pi/4`, and `1` at `pi/2` and `3 pi/2` (the near-balance of the two even residue classes of
+certified frequencies). The loop target is below `1`, so **no closed angle of the clock
+crosses it**: the selection statement of Theorem 10, at the clock class, without a float. -/
+
+/-- The cosine factor at the closed clock angle, by the residue `r = m % 8`, as an exact
+element of `Z + Z · (sqrt 2 / 2)`. -/
+def clockCosR (r : Int) : Int × Int :=
+  match r.toNat with
+  | 0 => (1, 0)
+  | 1 => (0, 1)
+  | 2 => (0, 0)
+  | 3 => (0, -1)
+  | 4 => (-1, 0)
+  | 5 => (0, -1)
+  | 6 => (0, 0)
+  | 7 => (0, 1)
+  | _ => (0, 0)
+
+/-- `cos (m pi/4)` as an exact element of `Z + Z · (sqrt 2 / 2)`, by the residue of `m`
+modulo `8`. -/
+def clockCos (m : Int) : Int × Int := clockCosR (m % 8)
+
+/-- A clock value: `a + b · sqrt 2 / 2`, the exact shape of `cos (m pi/4)`. -/
+noncomputable def clockValue (p : Int × Int) : Real :=
+  (p.1 : Real) + (p.2 : Real) * (Real.sqrt 2 / 2)
+
+/-- The eight closed values of the cosine factor, exactly. -/
+theorem clockCos_closed :
+    clockValue (clockCos 0) = 1 ∧ clockValue (clockCos 1) = Real.sqrt 2 / 2 ∧
+      clockValue (clockCos 2) = 0 ∧ clockValue (clockCos 3) = -(Real.sqrt 2 / 2) ∧
+        clockValue (clockCos 4) = -1 ∧ clockValue (clockCos 5) = -(Real.sqrt 2 / 2) ∧
+          clockValue (clockCos 6) = 0 ∧ clockValue (clockCos 7) = Real.sqrt 2 / 2 := by
+  simp [clockCos, clockCosR, clockValue]
+
+/-- `cos (m pi/4)` is exactly the clock lookup at the residue of `m` modulo `8`: the period
+step of the cosine is an exact integer identity on the residue, not a float approximation. -/
+theorem clockCos_eq (m : Int) :
+    Real.cos ((m : Real) * (Real.pi / 4)) = clockValue (clockCos m) := by
+  have key : (m : Real) * (Real.pi / 4)
+      = ((m % 8 : Int) : Real) * (Real.pi / 4) + ((m / 8 : Int) : Real) * (2 * Real.pi) := by
+    conv_lhs => rw [show (m : Int) = m % 8 + 8 * (m / 8) from by omega]
+    push_cast
+    ring
+  rw [key, Real.cos_add_int_mul_two_pi]
+  obtain h0|h1|h2|h3|h4|h5|h6|h7 := (by
+    omega : (m % 8 : Int) = 0 ∨ (m % 8 : Int) = 1 ∨ (m % 8 : Int) = 2 ∨ (m % 8 : Int) = 3 ∨
+      (m % 8 : Int) = 4 ∨ (m % 8 : Int) = 5 ∨ (m % 8 : Int) = 6 ∨ (m % 8 : Int) = 7)
+  · simp only [clockCos, clockCosR, clockValue]
+    rw [h0]
+    rw [show ((0 : Int) : Real) * (Real.pi / 4) = 0 by ring, Real.cos_zero]
+    simp
+  · simp only [clockCos, clockCosR, clockValue]
+    rw [h1]
+    rw [show ((1 : Int) : Real) * (Real.pi / 4) = Real.pi / 4 by ring, Real.cos_pi_div_four]
+    simp
+  · simp only [clockCos, clockCosR, clockValue]
+    rw [h2]
+    rw [show ((2 : Int) : Real) * (Real.pi / 4) = Real.pi / 2 by ring, Real.cos_pi_div_two]
+    simp
+  · simp only [clockCos, clockCosR, clockValue]
+    rw [h3]
+    rw [show ((3 : Int) : Real) * (Real.pi / 4) = Real.pi - Real.pi / 4 by ring,
+        Real.cos_pi_sub, Real.cos_pi_div_four]
+    simp
+  · simp only [clockCos, clockCosR, clockValue]
+    rw [h4]
+    rw [show ((4 : Int) : Real) * (Real.pi / 4) = Real.pi by ring, Real.cos_pi]
+    simp
+  · simp only [clockCos, clockCosR, clockValue]
+    rw [h5]
+    rw [show ((5 : Int) : Real) * (Real.pi / 4) = Real.pi + Real.pi / 4 by ring,
+        Real.cos_add, Real.cos_pi, Real.sin_pi, Real.cos_pi_div_four, Real.sin_pi_div_four]
+    simp
+  · simp only [clockCos, clockCosR, clockValue]
+    rw [h6]
+    rw [show ((6 : Int) : Real) * (Real.pi / 4) = 2 * Real.pi - Real.pi / 2 by ring,
+        Real.cos_two_pi_sub, Real.cos_pi_div_two]
+    simp
+  · simp only [clockCos, clockCosR, clockValue]
+    rw [h7]
+    rw [show ((7 : Int) : Real) * (Real.pi / 4) = 2 * Real.pi - Real.pi / 4 by ring,
+        Real.cos_two_pi_sub, Real.cos_pi_div_four]
+    simp
+
+/-- The certified weight at the closed clock angle `n · pi/4`, by class: the exact clock
+lookup of each class frequency, scaled by the class multiplicity. -/
+def clockPairs (n : Int) : List (Int × Int) :=
+  kTable.map fun e => ((e.snd : Int) * (clockCos (n * e.fst)).1,
+                       (e.snd : Int) * (clockCos (n * e.fst)).2)
+
+/-- The certified traced weight at the closed clock angle `n · pi/4`, exactly. -/
+def clockWeights (n : Int) : Int × Int := (clockPairs n).sum
+
+theorem clockValue_add (p q : Int × Int) :
+    clockValue (p + q) = clockValue p + clockValue q := by
+  simp [clockValue]
+  ring
+
+theorem clockValue_sum (l : List (Int × Int)) :
+    clockValue l.sum = (l.map clockValue).sum := by
+  induction l with
+  | nil => simp [clockValue]
+  | cons a as ih =>
+      simp only [List.map_cons, List.sum_cons, ← ih, clockValue_add]
+
+/-- The exact clock value *is* the certified traced weight at that angle: the sum of the
+clock lookups equals the certified class sum, without a float. -/
+theorem clockWeights_value (n : Int) :
+    clockValue (clockWeights n) = classSum ((n : Real) * (Real.pi / 4)) := by
+  have hfun : (fun e : Int × Nat => clockValue ((e.snd : Int) * (clockCos (n * e.fst)).1,
+                                                 (e.snd : Int) * (clockCos (n * e.fst)).2))
+            = (fun e : Int × Nat =>
+                (e.snd : Real) * Real.cos (((n * e.fst : Int) : Real) * (Real.pi / 4))) := by
+    funext p
+    obtain ⟨a, b⟩ := p
+    rw [clockCos_eq]
+    simp [clockValue, Int.cast_mul, mul_add, mul_assoc]
+  have hsum : clockValue (clockWeights n)
+      = (kTable.map fun e => (e.snd : Real) *
+          Real.cos (((n * e.fst : Int) : Real) * (Real.pi / 4))).sum := by
+    simp only [clockWeights, clockValue_sum, clockPairs, List.map_map, ← hfun]
+    rfl
+  have hclass : (kTable.map fun e => (e.snd : Real) *
+        Real.cos (((n * e.fst : Int) : Real) * (Real.pi / 4))).sum
+      = classSum ((n : Real) * (Real.pi / 4)) := by
+    simp only [classSum, cosClasses, List.map_map, Int.cast_mul, mul_assoc, mul_left_comm]
+    rfl
+  rw [hsum, hclass]
+
+/-- The `sqrt 2` coefficient vanishes at each of the eight closed clock angles: the
+even-frequency mechanism (`kTable_frequencies_even`), decided on the certified table. -/
+theorem clock_class_integer_part :
+    ∀ n ∈ [0, 1, 2, 3, 4, 5, 6, 7], (clockWeights n).2 = 0 := by native_decide
+
+/-- The closed clock values, exactly: the total word count `59049 = 3^10` at `eta = 0`, `237`
+at the odd multiples of `pi/4`, and `1` at `pi/2` and `3 pi/2` (the near-balance of the two
+even residue classes of certified frequencies). -/
+theorem clock_class_values :
+    clockWeights 0 = (59049, 0) ∧ clockWeights 1 = (237, 0) ∧ clockWeights 2 = (1, 0) ∧
+      clockWeights 3 = (237, 0) ∧ clockWeights 4 = (59049, 0) ∧
+        clockWeights 5 = (237, 0) ∧ clockWeights 6 = (1, 0) ∧ clockWeights 7 = (237, 0) := by
+  native_decide
+
+theorem clock_class_ge_one :
+    ∀ n ∈ [0, 1, 2, 3, 4, 5, 6, 7], (1 : Int) ≤ (clockWeights n).1 := by native_decide
+
+/-- No closed clock angle crosses the loop factor: there the certified weight is an exact
+integer at least `1`, while `1 / (16 pi) < 1` because `pi > 3`. The crossings of Theorem 10
+live strictly inside the open branch, at angles the clock never takes. -/
+theorem clock_not_target (n : Int) (hn : n ∈ [0, 1, 2, 3, 4, 5, 6, 7]) :
+    clockValue (clockWeights n) ≠ 1 / (16 * Real.pi) := by
+  have ha : (1 : Real) ≤ ((clockWeights n).1 : Real) := by
+    exact_mod_cast clock_class_ge_one n hn
+  have hb : (clockWeights n).2 = 0 := clock_class_integer_part n hn
+  have hval : clockValue (clockWeights n) = ((clockWeights n).1 : Real) := by
+    simp [clockValue, hb]
+  have ht : 1 / (16 * Real.pi) < 1 := by
+    refine (div_lt_one (by positivity)).mpr ?_
+    linarith [Real.pi_gt_three]
+  rw [hval]
+  exact (ht.trans_le ha).ne'
