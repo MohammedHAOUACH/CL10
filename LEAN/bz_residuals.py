@@ -398,22 +398,22 @@ wilson_out = {
                                         for q in gapless_w1],
     "off_gamma_grid_points_gapped_by_w_1": off_gapped,
     "table3_nodes": 12,
-    "doublers_gapped": int(12 - sweep["1.0"]["nodes_gapless"]),
-    "doublers_gapped_check": bool(
+    "face_shell_gapped": int(12 - sweep["1.0"]["nodes_gapless"]),
+    "face_shell_gapped_check": bool(
         all(v["nodes_gapless"] == 0 for v in sweep.values())
         and len(gapless_w1) <= 1
         and all(q == SC.GAMMA for q in gapless_w1)),
     "oh_order": int(len(OH)),
     "generic_orbit_size": int(len(GEN_ORBIT)),
-    "doubler_orbit_size": int(len(M_ORBIT)),
-    "doubler_stabilizer_order": int(M_STAB),
+    "face_shell_orbit_size": int(len(M_ORBIT)),
+    "face_shell_stabilizer_order": int(M_STAB),
     "m_star_is_one_oh_orbit": bool(sorted(M_ORBIT) == sorted(M_UNITS)),
-    "wilson_amp_on_doublers": float(AMP[0]),
+    "wilson_amp_on_face_shell": float(AMP[0]),
     "wilson_amp_spread": float(max(AMP) - min(AMP)),
     "wilson_amp_at_gamma": float(sum(1.0 - math.cos(v) for v in SC.GAMMA)),
     "symmetry_companion": (
-        "oh_order_48, doubler_orbit_is_12, doubler_stabilizer_is_4, "
-        "doubler_one_orbit, wilson_amp_is_two, wilson_amp_zero_only_at_gamma "
+        "oh_order_48, shell_orbit_is_12, shell_stabilizer_is_4, "
+        "shell_one_orbit, wilson_amp_is_two, wilson_amp_zero_only_at_gamma "
         "(CL10/Openings.lean): the identical gapping of the twelve is "
         "combinatorial (one orbit, one amplitude 2), not numeric"),
     "coeff_sweep": {k: {"node_gap_min": v["node_gap_min"],
@@ -733,16 +733,16 @@ summary = {
 }
 assert light_mode["gamma_gap"] < 1e-12, light_mode["gamma_gap"]
 assert wilson_out["gamma_gap_kept"] is True
-assert wilson_out["doublers_gapped"] == 12 and wilson_out["doublers_gapped_check"]
+assert wilson_out["face_shell_gapped"] == 12 and wilson_out["face_shell_gapped_check"]
 assert cp_carrier["step_cpodd"] == 0.0
 assert maxJ2 < 1e-12 and maxJ3 < 1e-12, (maxJ2, maxJ3)
 assert (order_floor["canonical_cadj"] == 7 and order_floor["random_min"] > 7
         and order_floor["search_min"] < 7), order_floor
 assert (wilson_out["oh_order"] == 48 and wilson_out["generic_orbit_size"] == 48
-        and wilson_out["doubler_orbit_size"] == 12
-        and wilson_out["doubler_stabilizer_order"] == 4
+        and wilson_out["face_shell_orbit_size"] == 12
+        and wilson_out["face_shell_stabilizer_order"] == 4
         and wilson_out["m_star_is_one_oh_orbit"] is True
-        and abs(wilson_out["wilson_amp_on_doublers"] - 2.0) < 1e-12
+        and abs(wilson_out["wilson_amp_on_face_shell"] - 2.0) < 1e-12
         and wilson_out["wilson_amp_spread"] < 1e-12
         and wilson_out["wilson_amp_at_gamma"] == 0.0), wilson_out
 assert (order_floor["block_layout_class"]["ceiling"] == 8

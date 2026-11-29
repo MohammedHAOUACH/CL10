@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Numerical shadow of the certified limits of `doc/paper_exact.md` Section 8,
 measured on the objects the Lean module `CL10/Limits.lean` decides: the node
-moments of the twelve doubler `M`-points, the little groups and invariant rings
+moments of the twelve face-shell `M`-points, the little groups and invariant rings
 of those same nodes, and the trace census of the certified Clifford words.
 Every number below is an exact-integer / exact-complex measurement, so each
 block is guarded by internal assertions; a value that moves fails the script,
@@ -23,8 +23,8 @@ except Exception as e:
 T0 = time.time()
 def log(m): print("[%6.1fs] %s" % (time.time() - T0, m), flush=True)
 
-# The twelve doubler momenta of Table 3, in units of pi/2 (the certified table
-# of CL10/Openings.lean: `def doublerMom`). Cross-checked against that source.
+# The twelve face-diagonal node momenta of Table 3, in units of pi/2 (the certified
+# table of CL10/Openings.lean: `def faceShell`). Cross-checked against that source.
 NODES = [(1, 1, 0), (1, 0, 1), (0, 1, 1), (1, -1, 0), (1, 0, -1), (0, 1, -1),
          (-1, 1, 0), (-1, 0, 1), (0, -1, 1), (-1, -1, 0), (-1, 0, -1),
          (0, -1, -1)]
@@ -37,9 +37,9 @@ here = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------------------------------------- 1. node moments (integers)
 def lean_nodes():
-    """The twelve triples of `def doublerMom` in CL10/Openings.lean."""
+    """The twelve triples of `def faceShell` in CL10/Openings.lean."""
     src = open(os.path.join(here, "CL10", "Openings.lean")).read()
-    i = src.index("def doublerMom")
+    i = src.index("def faceShell")
     blk = src[i:src.index("]", i)]
     return {tuple(int(x) for x in m) for m in re.findall(r"\((-?\d+),\s*(-?\d+),\s*(-?\d+)\)", blk)}
 
@@ -110,7 +110,7 @@ def little_group_census(dmax=None):
         q = np.array(t, float) * (np.pi / 2.0)     # units of pi/2 -> momentum
         lg = C.little_group(q, group)
         counts = C.molien_counts(lg, dmax)
-        assert len(lg) == 4, (t, len(lg))           # = doubler_stabilizer_is_4
+        assert len(lg) == 4, (t, len(lg))           # = shell_stabilizer_is_4
         # the node's own little group pins a direction (1 linear invariant) and
         # leaves the quadratic form free (3 quadratic invariants): anisotropic
         # velocities at the node are required by symmetry, not tuned
@@ -160,7 +160,7 @@ def cp_word_census(max_len=4):
 
 
 def main():
-    log("node moments (12 doubler M-points)")
+    log("node moments (12 face-shell M-points)")
     nm = node_moments()
     log("little groups of the twelve nodes (cubic group, 48 elements)")
     lg = little_group_census()

@@ -8377,3 +8377,102 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `loop_weight_residuals.py` n'en ont pas non plus) — le JSON reste l'artefact,
   le script son propre pré-enregistrement, et `archive/` n'est pas touché par la
   séance (vérifié au `git status`).
+
+## Relecture du papier exact et pliage du noyau à une seule version (2026-11-29)
+
+- **Portée.** Relire `doc/paper_exact.md` entier, supprimer les restes de la
+  version précédente (le vocabulaire « doubler », les listes dupliquées, les
+  citations d'énoncés renommés), mettre les figures du papier court à jour et
+  plier `LEAN/` pour ne garder que la version courante de la théorie. Aucun
+  nombre mesuré n'est re-valeur : `1.110e-16`, `7.407e-16`, `2.082e-17`,
+  `9.0e-17`, `2e-15`, `40`, `7.523474505615699`, `0.2716226746883185` restent
+  tels quels.
+- **Une seule liste certifiée des douze directions.** `Openings.lean` :
+  `def doublerMom`/`def doublerChir` deviennent `def faceShell`/`def faceChir`
+  (les moments de nœuds de la table 3 *sont* la coquille des diagonales de face
+  de l'étoile de saut) ; les énoncés `doubler_*` deviennent `shell_chiral_sum`,
+  `shell_chir_pos`/`_neg`, `shell_chir_not_evaded`, `shell_count`,
+  `shell_is_Mpoint`, `shell_orbit_is_12`, `shell_stabilizer_is_4`,
+  `shell_closed_under_oh`, `shell_one_orbit`, et `doublerMom_nodup` devient
+  `faceShell_nodup` dans `Limits.lean`. `Remedy.lean` supprime sa copie
+  `def starFace` **et** le théorème-pont `starFace_is_doublerTable` : la
+  coquille des faces n'est plus *égale* à la table des nœuds, elle **est** la
+  liste certifiée (`faceShell_card12`, `faceShell_multiplicity_book`).
+- **La multiplicité quaternionique non dupliquée.** Les quatre lemmes-alias
+  `J_sq`, `J_anti_gen`, `J_comm_biv`, `J_comm_U2` de `Remedy.lean` sont
+  supprimés : les quatre faits sont certifiés où l'élément vit (`w_sq`,
+  `w_anti_gen`, `w_comm_biv`, `w_comm_U2` dans `Clifford.lean`/`Openings.lean`)
+  et `def J : MonMat := wMon` porte un docstring qui les cite. Le papier §8 (CP)
+  et A.3 citent désormais ces noms-là, plus `def J`.
+- **Deux incohérences de fond corrigées (et non des mots).**
+  1. *La coquille du transport.* `sum_j (1 - cos q_j)` est l'amplitude du
+     **facteur de liaison** (Wilson), pas l'étoile du pas certifié : chaque
+     étape décale d'un bloc le long de son axe (`cl10/supercell.py`
+     `bond_layer`, deux étapes composées = diagonale de face), et les moments de
+     nœuds mesurés `(±1,±1,0)` plus la forme de la grille nodale (une composante
+     nulle, deux de même module, `nodal_shape`) sont la signature de la coquille
+     des faces. L'en-tête de `Remedy.lean`, son bloc 1, la puce `starAx`, le
+     docstring de `hopLenSq_values` et l'en-tête de `LEAN/remedy_residuals.py`
+     disent maintenant : un pas de cellule marche sur **deux** coquilles (axes
+     `1`, faces `2`), le rayon `√2` est celui du pas certifié, `1` n'étant que
+     ce qu'une transport d'axes seuls aurait.
+  2. *L'attribution de `96` et `40`.* Ces moments quartiques sont ceux du
+     **jeu de nœuds** de la table 3 (`node_moment4_*` de `Limits.lean`, somme
+     sur les douze diagonales de face), non de la coquille des axes : §8 disait
+     « the quartic moment of the *axes alone* is 96 » et la puce **Multiplicity**
+     opposait « the axis-only value 96 » à `axial_star_anisotropy`. §8 énonce
+     désormais les deux faits séparément : l'excès du jeu de nœuds (`24` sur
+     la loi `72` qu'il fixe sur lui-même, `node_quartic_not_isotropic`) et
+     l'anisotropie propre de la coquille des axes, facteur `3` (`2`, `1`, `2/3`,
+     `axial_star_anisotropy`) ; la puce ne dit plus « direction-independent »
+     mais « the same on the four non-coplanar directions tested ».
+- **Autres corrections du papier.** « the twelve nodes carry a single certified
+  structure and $|q| = 1$ each » → la structure certifiée unique est
+  amplitude de Wilson `2`, **norme au carré `2`**, |charge| `1` (la norme `1`
+  était fausse, `node_structure_homogeneous` certifie `2`) ; §4.4 s'ouvre sur
+  « the step transports **on the face shell** of its jump star » et non plus sur
+  une multiplicité vague, et oppose les huit **coins de zone** du fermion
+  naïf ; « the doublers are not removed » / « gaps the doublers » /
+  « removing the doublers by hand » (A.2 et §6.3) passent à la coquille des
+  faces ; les alt-textes et légendes des figures 2 et 3 sont réécrits ; A.1,
+  A.3 et la disponibilité portent le compte **lu** `275`.
+- **Figures mises à jour.** Fig. 2 du papier court : `fig2_brillouin_doublers.png`
+  devient `fig2_face_shell_nodes.png` (`publication/make_figures_exact.py`,
+  l'ancienne surcouche supprimée) ; la légende nomme la liste certifiée.
+  Fig. 3 : les barres ne sont plus « doubler momenta (15 certified node
+  momenta) » mais les **quinze sites gapless de la famille de liaison** à
+  `w = 1` — trois `X`, huit demi-coins `(±π/2,±π/2,±π/2)`, trois `M`, un `R`
+  (`V387_cubond_doubler_masses`, relu dans l'artefat) — et la légende distingue
+  ce jeu des douze directions de la table 3, qui gapent identiquement (spread
+  `2e-15`). Fig. 32/8 régénérées : titre rendu « 275 declarations, 0 `sorry`:
+  132 closed by the kernel, 91 by the compiled evaluator », barre `Remedy 10`,
+  rangée (b) « multiplicity / `shell_chiral_sum` / kernel ».
+- **Compagnons alignés sur les noms certifiés.** `remedy_residuals.py` relit les
+  douze triplets à `def faceShell` (dans `CL10/Openings.lean`) et le livret à
+  `def faceChir`, clés internes `shell_chiral_sum`/`shell_chir_pos`/
+  `shell_chir_neg`/`shell_count`/`chirality_book_read_from_lean` ;
+  `limits_residuals.py` relit `def faceShell` ; `bz_residuals.py` rend
+  `face_shell_gapped`, `face_shell_orbit_size`, `face_shell_stabilizer_order`,
+  `wilson_amp_on_face_shell` et cite `shell_orbit_is_12`, `shell_stabilizer_is_4`,
+  `shell_one_orbit`. Deux exécutions consécutives de `remedy_residuals.py`
+  écrivent le JSON **octet pour octet** identique (`cmp` silencieux) ;
+  `limits_residuals.py` et `bz_residuals.py` rendus verts sur leurs propres
+  `assert` (`face_shell_gapped == 12`, orbit `12`, stabilisateur `4`,
+  amplitude `2`).
+- **Comptes et gardes rendus.** Recensement **lu** : `275` déclarations
+  (`258` théorèmes + `17` lemmes), `0` `sorry`, dont `Remedy` `10`, `Limits`
+  `20`, `Openings` `64` ; répartition `132` noyau / `91` évaluateur compilé /
+  `52` tactique ou terme ; portique `assert total == 275`. Six mentions du
+  compte propagées à la valeur lue (`LEAN/README.md` ligne de compte, lignes de
+  carte §8/Openings, §8/Remedy, §8/Limits, puce de frontière, paragraphes des
+  compagnons ; `doc/README.md` ; `publication/README.md` ; `doc/paper_exact.md`
+  A.1, A.3, disponibilité). `lake build` « Build completed successfully », exit
+  `0`, somme `sorry` `0`. `V554_certification_papier_exact` :
+  **`CERTIFICATION-PAPIER-EXACT-VERT`, gardes `7/7`**. `number_audit` sur le
+  papier consolidé : **PASS**, exit `0` (`1009` décimaux, `989` adossés, `12`
+  bibliographie, `10` dérivés, `0` inexpliqué). `doc/paper_exact.md` `445`
+  lignes, `publication/paper_exact.pdf` `21` p. ; le consolidé reste à `1438`
+  lignes, `81` p. (mise en page journal) et `91` p. (version longue). Gardes de
+  texte : `grep -in "doubling\|doubler"` ne rend plus que le mot-clé
+  « fermion doubling » de l'abstract ; `grep "starFace\|doublerMom\|doublerChir\|J_sq\|J_anti_gen\|J_comm_biv\|J_comm_U2\|280"`
+  **vide** dans le manuscrit.

@@ -23,7 +23,7 @@ reference; the remaining overfull hboxes are the dense display-math paragraphs.
 This directory builds the consolidated paper and, with an explicit source
 argument, the short exact-identities paper (`doc/paper_exact.md` ->
 `paper_exact.pdf`, 21 pp.; the short paper's exact-identity layer is
-formalized in Lean (`../LEAN/`, 280 theorems and lemmas, no `sorry`).
+formalized in Lean (`../LEAN/`, 275 theorems and lemmas, no `sorry`).
 
 ## The pipeline
 

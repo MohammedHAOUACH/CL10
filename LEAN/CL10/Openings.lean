@@ -111,63 +111,69 @@ theorem ratio_not_an_integer_power :
       ≠ ratio313_295 := by
   native_decide
 
-/-! ## 3. Doubling - the Nielsen-Ninomiya charge book is a nonzero integer
+/-! ## 3. Multiplicity - the Nielsen-Ninomiya charge book is a nonzero integer
 
-The paper's Table 3 lists the twelve gapless doubler nodes (the `M`-point
-momenta, in units of `pi/2`, each with exactly one vanishing component) and
-their chiral charges: three `+1`, nine `-1`, sum `-6`. The charge book is an
-exact integer table; the nonzero sum is the displayed Nielsen-Ninomiya book -
-the theorem is *satisfied, not evaded*. What stays empirical: no Wilson/overlap
-term removes the doublers, and the light chiral mode is not known. The *reason*
-it is not knowable from this table is decided in `CL10.Limits`: the twelve nodes
-carry one certified structure (`node_structure_homogeneous`,
+The paper's Table 3 lists the twelve face-diagonal node momenta (the `M`-point
+momenta, in units of `pi/2`, each with exactly one vanishing component) - the
+face shell of the jump star, one certified list `faceShell` - and their chiral
+charges: three `+1`, nine `-1`, sum `-6`. The charge book is an exact integer
+table; the nonzero sum is the displayed Nielsen-Ninomiya book - the theorem is
+*satisfied, not evaded*. What stays empirical: which term gaps them is an input
+of the bond layer (the axis-shell amplitude is `2` on the whole shell,
+`wilson_amp_is_two`), and the light chiral mode is not selectable from this
+table. The *reason* it is not selectable is decided in `CL10.Limits`: the twelve
+nodes carry one certified structure (`node_structure_homogeneous`,
 `node_charge_magnitude_homogeneous`), and their quartic moment is anisotropic
 (`node_quartic_not_isotropic`) - so the gapped node set is an input, not an
 unfitted number. -/
 
-/-- The twelve doubler chiral charges, in the order of Table 3. -/
-def doublerChir : List Int :=
+/-- The chiral book of the twelve face-shell directions, in the order of Table 3. -/
+def faceChir : List Int :=
   [1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1]
 
-/-- The twelve doubler momenta in units of `pi/2` (Table 3), each an `M`-point. -/
-def doublerMom : List (Int × Int × Int) :=
+/-- The twelve face-diagonal node momenta in units of `pi/2` (Table 3), each an
+`M`-point: the face shell of the jump star, which `CL10.Remedy` adds to the
+transport at the declared weight `2`. -/
+def faceShell : List (Int × Int × Int) :=
   [(1, 1, 0), (1, 0, 1), (0, 1, 1), (1, -1, 0), (1, 0, -1), (0, 1, -1),
    (-1, 1, 0), (-1, 0, 1), (0, -1, 1), (-1, -1, 0), (-1, 0, -1), (0, -1, -1)]
 
-/-- The chiral sum over the doublers is exactly `-6` (three `+1`, nine `-1`). -/
-theorem doubler_chiral_sum : doublerChir.sum = -6 := by decide
-theorem doubler_pos : (doublerChir.filter (· > 0)).length = 3 := by decide
-theorem doubler_neg : (doublerChir.filter (· < 0)).length = 9 := by decide
+/-- The chiral sum over the twelve face-shell directions is exactly `-6` (three
+`+1`, nine `-1`). -/
+theorem shell_chiral_sum : faceChir.sum = -6 := by decide
+theorem shell_chir_pos : (faceChir.filter (· > 0)).length = 3 := by decide
+theorem shell_chir_neg : (faceChir.filter (· < 0)).length = 9 := by decide
 
 /-- The charge book is *not* evaded: the chiral sum is nonzero, exactly the
 Nielsen-Ninomiya obstruction (a single chiral species would need it to vanish). -/
-theorem doubler_not_evaded : doublerChir.sum ≠ 0 := by decide
+theorem shell_chir_not_evaded : faceChir.sum ≠ 0 := by decide
 
-/-- There are exactly twelve doublers, and each node is an `M`-point: two
-nonzero components (`(±1)^2 + (±1)^2 = 2`) and exactly one vanishing component. -/
-theorem doubler_count : doublerChir.length = 12 ∧ doublerMom.length = 12 := by
+/-- There are exactly twelve face-shell directions, and each is an `M`-point:
+two nonzero components (`(±1)^2 + (±1)^2 = 2`) and exactly one vanishing
+component. -/
+theorem shell_count : faceChir.length = 12 ∧ faceShell.length = 12 := by
   decide
-theorem doubler_is_Mpoint :
-    ∀ t ∈ doublerMom, t.1 * t.1 + t.2.1 * t.2.1 + t.2.2 * t.2.2 = 2
+theorem shell_is_Mpoint :
+    ∀ t ∈ faceShell, t.1 * t.1 + t.2.1 * t.2.1 + t.2.2 * t.2.2 = 2
       ∧ (t.1 = 0 ∨ t.2.1 = 0 ∨ t.2.2 = 0) := by decide
 
-/-- The Wilson bond factor's amplitude at a doubler momentum, in units of
+/-- The Wilson bond factor's amplitude at a face-shell momentum, in units of
 `pi/2`: `sum_j (1 - cos q_j)`. Since `cos(±pi/2) = 0` and `cos 0 = 1` hold
 *exactly*, the amplitude is an integer count of the nonzero components. -/
 def wilsonAmp (t : Int × Int × Int) : Nat :=
   (if t.1 = 0 then 0 else 1) + (if t.2.1 = 0 then 0 else 1)
     + (if t.2.2 = 0 then 0 else 1)
 
-/-- All twelve doublers carry the *same* Wilson amplitude `2` (two nonzero
-components each, by `doubler_is_Mpoint`): the measured coincidence of the twelve
-gaps over the bond-weight sweep (spread `2e-15`) is combinatorial, not numeric -
-and the surviving-node set is an input, not a consequence. -/
-theorem wilson_amp_is_two : ∀ t ∈ doublerMom, wilsonAmp t = 2 := by decide
+/-- All twelve face-shell directions carry the *same* Wilson amplitude `2` (two
+nonzero components each, by `shell_is_Mpoint`): the measured coincidence of the
+twelve gaps over the bond-weight sweep (spread `2e-15`) is combinatorial, not
+numeric - and the surviving-node set is an input, not a consequence. -/
+theorem wilson_amp_is_two : ∀ t ∈ faceShell, wilsonAmp t = 2 := by decide
 
 /-- Only the block-zone centre has amplitude `0`: at `Γ` the Wilson factor is the
 identity, which is why the light mode's gap survives every bond weight. -/
 theorem wilson_amp_zero_only_at_gamma :
-    (doublerMom.filter fun t => wilsonAmp t = 0).length = 0
+    (faceShell.filter fun t => wilsonAmp t = 0).length = 0
       ∧ wilsonAmp (0, 0, 0) = 0 := by decide
 
 /-- The octahedral bond symmetry as signed axis permutations, generated by two
@@ -186,16 +192,16 @@ def ohOrbit (t : Int × Int × Int) : List (Int × Int × Int) :=
   (List.range 6).foldr (fun _ acc => (ohStep acc).dedup) [t]
 
 theorem oh_order_48 : (ohOrbit (1, 2, 3)).length = 48 := by native_decide
-theorem doubler_orbit_is_12 : (ohOrbit (1, 1, 0)).length = 12 := by native_decide
-theorem doubler_stabilizer_is_4 :
+theorem shell_orbit_is_12 : (ohOrbit (1, 1, 0)).length = 12 := by native_decide
+theorem shell_stabilizer_is_4 :
     (ohOrbit (1, 2, 3)).length = (ohOrbit (1, 1, 0)).length * 4 := by native_decide
 
 /-- The twelve Table-3 nodes are *one* octahedral orbit, closed under the bond
 symmetry: any bond-weight term that gaps one of them gaps all twelve at once. -/
-theorem doubler_closed_under_oh :
-    ∀ t ∈ doublerMom, ∀ u ∈ ohOrbit t, u ∈ doublerMom := by native_decide
-theorem doubler_one_orbit :
-    ∀ t ∈ doublerMom, ∀ u ∈ doublerMom, u ∈ ohOrbit t := by native_decide
+theorem shell_closed_under_oh :
+    ∀ t ∈ faceShell, ∀ u ∈ ohOrbit t, u ∈ faceShell := by native_decide
+theorem shell_one_orbit :
+    ∀ t ∈ faceShell, ∀ u ∈ faceShell, u ∈ ohOrbit t := by native_decide
 
 /-- The block Brillouin-zone grid the measurement sweeps (`LEAN/loop_weight_residuals.py`):
 `pi/4` spacing over the half-open zone `-4 .. 3` in units of `pi/4`, so the
@@ -259,19 +265,19 @@ theorem nodal_R_corners :
   native_decide
 
 /-- The `M` shell of the measured grid *is* Table 3: the twelve nodes of
-magnitude `2` are the twelve doubler momenta, doubled from units of `pi/2` to
+magnitude `2` are the twelve face-shell momenta, doubled from units of `pi/2` to
 units of `pi/4` (`M_slice_count = 12`, `M_slice_is_table3_momenta = true`). -/
 theorem nodal_M_slice_count :
     (nodalNodes.filter fun u => nodalMag u = 2).length = 12 := by native_decide
 
 theorem nodal_M_slice_is_table3 :
-    ∀ t ∈ doublerMom, ∃ u ∈ nodalNodes, nodalMag u = 2 ∧ u.1 = 2 * t.1
+    ∀ t ∈ faceShell, ∃ u ∈ nodalNodes, nodalMag u = 2 ∧ u.1 = 2 * t.1
       ∧ u.2.1 = 2 * t.2.1 ∧ u.2.2 = 2 * t.2.2 := by native_decide
 
 /- What the grid does *not* decide: the tangent-cone chiral book over the
 measured nodes is numeric, and its convention is not the Table-3 book - the
 measurement records `-3` over the `37` assignable nodes and `-2` on the `M` shell,
-against the certified `-6` of `doublerChir.sum`. The charge book the doubling
+against the certified `-6` of `faceChir.sum`. The charge book the doubling
 theorem needs stays the integer table above; the grid only says *where* the modes
 are massless, and the `12` `M`-shell nodes are exactly Table 3. -/
 

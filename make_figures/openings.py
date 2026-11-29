@@ -220,7 +220,7 @@ def census():
 OPENINGS_LEDGER = [
     ("chirality", "w_comm_biv"),
     ("mass carrier", "singlet_is_unique_bare"),
-    ("doubling", "doubler_chiral_sum"),
+    ("multiplicity", "shell_chiral_sum"),
     ("CP phases", "cp_phase_count_two_flavor"),
     ("ordering", "block_boundaries_val"),
     ("loop factor", "haar_classSum_vanishes"),
@@ -233,7 +233,7 @@ def fig32_kernel_map():
     n_ker = sum(1 for _m, d in rows for _n, _k, e in d if e == "kernel")
     n_cmp = sum(1 for _m, d in rows for _n, _k, e in d if e == "compiled")
     assert sorry == 0, sorry
-    assert total == 280, total
+    assert total == 275, total
     engines = {name: e for _m, d in rows for name, _k, e in d}
     led = []
     for sect, name in OPENINGS_LEDGER:

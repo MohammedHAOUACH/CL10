@@ -2,23 +2,26 @@
 The one remedy, stated as exact data of the construction, in two coupled
 pieces:
 
-* the `Oh`-improved **jump star**. The certified transport jumps along the
-three axes alone - `sum_j (1 - cos q_j)` is what produces the twelve doubler
-nodes and the quartic anisotropy - so its quartic moment is anisotropic: the
-normalized moment `sum_v w_v (v.e)^4 / |v|^4 / (e.e)^2` is `2`, `1`, `2/3`
-along an axis, a face diagonal and a body diagonal (ratio `3`). Adding the
-face-diagonal shell at the exact rational weight `2` (the face:axis ratio)
-kills the only `Oh`-invariant anisotropic quartic at degree 4: the same
-normalized moment becomes `6` on all four non-coplanar test directions. The
-price is locality: the face shell jumps at squared length `2`, a causal radius
-`sqrt 2` where the certified step has `1` - stated in integers
-(`hopLenSq_values`) and measured, not discussed.
-* the certified **quaternionic multiplicity**. The complex unit `J = wMon` is
-already certified (`w_sq`: `J^2 = -1`; `w_anti_gen`: it anticommuting with the
-ten generators; `w_comm_biv` / `w_comm_U2`: it commutes with the whole
-`Spin(10)` layer and with the clock). It is an *external* complex structure on
-a layer of the same real dimension (`32^2 = 16^2 * 4 = 1024`), and it is inert
-to the step: so it can carry no phase at the hop. The CP phase therefore has
+* the `Oh`-improved **jump star**. One cell step moves along two shells: the
+axes shell at squared jump length `1` (a stage moves one block along its own
+axis) and the face-diagonal shell at squared length `2` (two axis stages
+composed) - the shell the twelve node momenta of Table 3 live on. On the axes
+shell alone the normalized quartic moment `sum_v w_v (v.e)^4 / |v|^4 / (e.e)^2`
+is anisotropic by a factor `3`: `2`, `1`, `2/3` along an axis, a face diagonal
+and a body diagonal (`axial_star_anisotropy`). Adding the face shell at the
+exact rational weight `2` (the face:axis ratio) kills the only `Oh`-invariant
+anisotropic quartic at degree 4: the same normalized moment becomes `6` on all
+four non-coplanar test directions. The price is locality: the face shell jumps
+at squared length `2`, a causal radius `sqrt 2` where the axes shell alone would
+give `1` - stated in integers (`hopLenSq_values`) and measured, not discussed.
+* the certified **quaternionic multiplicity**. The complex unit is the
+certified pseudoscalar itself (`def J : MonMat := wMon`); its four facts are
+certified where that element lives (`w_sq`: `J^2 = -1`; `w_anti_gen`:
+anticommuting with the ten generators; `w_comm_biv` / `w_comm_U2`: commuting
+with the whole `Spin(10)` layer and with the clock), and this module adds no
+duplicate proof of them. It is an *external* complex structure on a layer of
+the same real dimension (`32^2 = 16^2 * 4 = 1024`), and it is inert to the
+step: so it can carry no phase at the hop. The CP phase therefore has
 no seat on the certified word group either (`no_imaginary_word_trace`,
 `Limits.lean`) - the remedy *locates* the seat of the phase outside the
 certified word group instead of asserting one.
@@ -43,21 +46,18 @@ set_option maxHeartbeats 8000000
 
 A jump star is a finite list of integer displacement vectors with declared
 integer weights; the transport it defines has Fourier hopping amplitude
-`Delta_star(q) = sum_mu w_mu (1 - cos (q . u_mu))`. The certified step uses the
-axis shell alone; the improved star adds the shell of the face diagonals -
-which *is* the certified doubler table of `Openings.lean` (`doublerMom`) - at
-weight `2`, and leaves the corner shell empty. -/
+`Delta_star(q) = sum_mu w_mu (1 - cos (q . u_mu))`. One cell step of the
+certified automaton moves on both of its inner shells: a stage shifts the
+signal one block along its own axis (the axes shell, carried at weight `1`),
+and two axis stages composed shift it along a face diagonal - one certified
+list of those twelve displacements, the node momenta `faceShell` of
+`Openings.lean` (the directions of Table 3), carried at the declared weight
+`2`. The corner shell is carried at weight `0`. -/
 
-/-- The axis shell of the jump star: the six signed lattice axes. Their squared
-jump length is `1`: the causal radius of the certified step. -/
+/-- The axes shell of the jump star: the six signed lattice axes. Their squared
+jump length is `1`: the causal radius an axes-only transport would have. -/
 def starAx : List (Int × Int × Int) :=
   [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
-
-/-- The face-diagonal shell of the improved star: the twelve `(±1,±1,0)` and
-permutations, in the order of the certified doubler table `doublerMom`. -/
-def starFace : List (Int × Int × Int) :=
-  [(1, 1, 0), (1, 0, 1), (0, 1, 1), (1, -1, 0), (1, 0, -1), (0, 1, -1),
-   (-1, 1, 0), (-1, 0, 1), (0, -1, 1), (-1, -1, 0), (-1, 0, -1), (0, -1, -1)]
 
 /-- The corner (body-diagonal) shell: the eight `(±1,±1,±1)`, carried at weight
 `0` by the improved star. -/
@@ -65,18 +65,14 @@ def starCoin : List (Int × Int × Int) :=
   [(1, 1, 1), (1, 1, -1), (1, -1, 1), (-1, 1, 1),
    (1, -1, -1), (-1, 1, -1), (-1, -1, 1), (-1, -1, -1)]
 
-/-- The face shell of the improved star *is* the certified doubler table: the
-remedy changes the star, not the book of the twelve nodes. -/
-theorem starFace_is_doublerTable : starFace = doublerMom := by decide
-
 /-- The locality cost, exactly: the three shells jump at squared length `1`,
-`2` and `3`. The face shell therefore steps at causal radius `sqrt 2` where the
-certified step has radius `1` - a property of the certified gate measured in
-Section 4.5, paid here in integers. -/
+`2` and `3`. The face shell therefore steps at causal radius `sqrt 2` where an
+axes-only transport would have `1` - the causal radius is a property of the
+certified gate measured in Section 4.5, paid here in integers. -/
 theorem hopLenSq_values :
     (starAx.map (fun v => v.1 * v.1 + v.2.1 * v.2.1 + v.2.2 * v.2.2)).all
         (· = 1) = true
-      ∧ (starFace.map (fun v => v.1 * v.1 + v.2.1 * v.2.1 + v.2.2 * v.2.2)).all
+      ∧ (faceShell.map (fun v => v.1 * v.1 + v.2.1 * v.2.1 + v.2.2 * v.2.2)).all
         (· = 2) = true
       ∧ (starCoin.map (fun v => v.1 * v.1 + v.2.1 * v.2.1 + v.2.2 * v.2.2)).all
         (· = 3) = true := by decide
@@ -100,7 +96,7 @@ def wquart (w : Int) (v e : Int × Int × Int) : Rat :=
 def moment4 (wAx wFace wCoin : Int) (e : Int × Int × Int) : Rat :=
   let d := e.1 * e.1 + e.2.1 * e.2.1 + e.2.2 * e.2.2
   ((starAx.map (fun v => wquart wAx v e)).sum
-    + (starFace.map (fun v => wquart wFace v e)).sum
+    + (faceShell.map (fun v => wquart wFace v e)).sum
     + (starCoin.map (fun v => wquart wCoin v e)).sum) / (d * d : Rat)
 
 /-- The certified transport (axes only) along an axis: `2`. -/
@@ -158,8 +154,8 @@ theorem star_degree2_isotropic :
       ∧ (starAx.map (fun v => v.1 * v.2.1)).sum = 0
       ∧ (starAx.map (fun v => v.1 * v.2.2)).sum = 0
       ∧ (starAx.map (fun v => v.2.1 * v.2.2)).sum = 0
-      ∧ (starFace.map (fun v => v.1 * v.1)).sum = 8
-      ∧ (starFace.map (fun v => v.1 * v.2.1)).sum = 0 := by decide
+      ∧ (faceShell.map (fun v => v.1 * v.1)).sum = 8
+      ∧ (faceShell.map (fun v => v.1 * v.2.1)).sum = 0 := by decide
 
 /-- The weight that cancels the anisotropic quartic: writing the star moment as
 `A (e.e)^2 + B sum e_i^4`, the anisotropic coefficient is
@@ -171,21 +167,22 @@ theorem w_face_ratio_is_two : (18 : Int) * 1 - 9 * 2 - 16 * 0 = 0 := by decide
 
 /-! ## 2. The multiplicity book of the same twelve directions
 
-The twelve nodes are not doublers to be removed: they are the shell on which
-the remedy jumps. Their book is therefore kept as the multiplicity book of the
-construction - twelve jump directions, the certified chiral charge book of
-Table 3, and the certified Weyl-half multiplicity `16 = 2^4` side by side. -/
+The twelve face-diagonal directions are not doubling to be removed: they are
+the shell on which the transport jumps. Their book is therefore kept as the
+multiplicity book of the construction - twelve jump directions, the certified
+chiral charge book of Table 3 (`faceChir`), and the certified Weyl-half
+multiplicity `16 = 2^4` side by side. -/
 
 /-- The face shell has twelve jump directions, `4 × 3` in integer arithmetic:
 the multiplicity of directions of the improved transport. -/
-theorem starFace_card12 : starFace.length = 12 ∧ 12 = 4 * 3 := by decide
+theorem faceShell_card12 : faceShell.length = 12 ∧ 12 = 4 * 3 := by decide
 
 /-- The certified charge book of Table 3 read on that shell: three `+1`, nine
 `-1`, sum `-6`. It is the book of the multiplicity, not a residual to evaporate
-(the Nielsen-Ninomiya obstruction is met, not evaded - `doubler_not_evaded`). -/
-theorem doubler_book_is_multiplicity_book :
-    (doublerChir.filter (· > 0)).length = 3
-      ∧ (doublerChir.filter (· < 0)).length = 9 ∧ doublerChir.sum = -6 := by
+(the Nielsen-Ninomiya obstruction is met, not evaded - `shell_chir_not_evaded`). -/
+theorem faceShell_multiplicity_book :
+    (faceChir.filter (· > 0)).length = 3
+      ∧ (faceChir.filter (· < 0)).length = 9 ∧ faceChir.sum = -6 := by
   decide
 
 /-- The certified multiplicity of Weyl half-states is `16 = 2 · 2 · 2 · 2`
@@ -204,23 +201,14 @@ the multiplicity does not supply the CP phase - and the multiplicity's real
 dimension is unchanged (`32^2 = 16^2 · 4`), so passing the multiplicity to the
 quaternions changes the scalar ring, not the level count or unitarity. -/
 
-/-- The certified complex structure of the module: `J = w`. -/
+/-- The certified complex structure of the module: the pseudoscalar itself,
+`J = w`. Its four certified facts live with the element and are not restated
+here: `w_sq` (`J^2 = -1`), `w_anti_gen` (anticommuting with every generator -
+an *external* complex structure), `w_comm_biv` and `w_comm_U2` (commuting with
+every bivector and with the whole half-angle product - *inert* to the internal
+layer and to the clock). An inert intertwiner of that kind carries no phase at
+the hop. -/
 def J : MonMat := wMon
-
-/-- `J^2 = -1` (`w_sq`). -/
-lemma J_sq : J * J = -1 := w_sq
-
-/-- `J` anticommutes with every certified generator (`w_anti_gen`): it is
-external to the Clifford grading, not a function of the generators. -/
-lemma J_anti_gen (a : Fin 10) : J * h a = -(h a * J) := w_anti_gen a
-
-/-- `J` commutes with every bivector of the internal layer (`w_comm_biv`): it
-is inert to the whole `Spin(10)` factor of the step. -/
-lemma J_comm_biv (p : Fin 45) : J * biv p = biv p * J := w_comm_biv p
-
-/-- `J` commutes with the whole half-angle product (`w_comm_U2`): inert to the
-clock. An inert intertwiner carries no phase at the hop. -/
-lemma J_comm_U2 : J * U2 = U2 * J := w_comm_U2
 
 /-- The quaternionic multiplicity layer `M₁₆(ℍ)` has the same real dimension as
 the certified real layer `M₃₂(ℝ)`: `1024`. The change of scalar ring moves
@@ -232,6 +220,6 @@ ten - the degenerate case of the certified word census
 `no_imaginary_word_trace` (`Limits.lean`: over all `1024` square-free words of
 the ten generators no trace has an imaginary part). The seat of the CP phase is
 therefore outside the certified word group, not in a longer word - and not on
-`J`, which is inert (`J_comm_U2`). -/
+`J`, which is inert (`w_comm_U2`). -/
 theorem no_phase_on_words :
     ∀ a ∈ List.finRange 10, (Φ (h a)).trace.im = 0 := by native_decide

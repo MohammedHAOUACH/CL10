@@ -157,7 +157,7 @@ def fig2():
              ha="right")
     panel_label(axb, "(b)")
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig2_brillouin_doublers.png"),
+    fig.savefig(os.path.join(OUT, "fig2_face_shell_nodes.png"),
                 bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -177,8 +177,9 @@ def fig3():
     axa.bar(range(len(keys)), vals, width=0.7, color=BLUE)
     axa.set_xticks(range(len(keys)))
     axa.set_xticklabels([""] * len(keys))
-    axa.set_xlabel("doubler momenta (15 certified node momenta)")
-    axa.set_ylabel("doubler mass")
+    axa.set_xlabel("bond-family gapless sites at $w=1$\n"
+                   "(3 $X$, 8 half-corner, 3 $M$, 1 $R$)")
+    axa.set_ylabel(r"Wilson mass at $w=1$")
     axa.text(0.02, 0.9, "mass range $[%.4f, %.4f]$"
              % (min(vals), max(vals)),
              transform=axa.transAxes, fontsize=7.5, color="0.25")

@@ -8,8 +8,8 @@ unfitted number.
 
 Five blocks over the limits the paper states as inputs:
 
-* the doubler node lattice is isotropic at degree 2 (`Σ t tᵀ = 8 · I`) but its
-  quartic moment is `96` along a body diagonal where the axis-calibrated
+* the face-shell node lattice is isotropic at degree 2 (`Σ t tᵀ = 8 · I`) but
+  its quartic moment is `96` along a body diagonal where the axis-calibrated
   isotropic law gives `72` - the rotational invariance of the infrared is
   beaten at degree 4 by the certified node table alone, which is the exact
   reason no continuous limit is claimed;
@@ -48,35 +48,35 @@ i.e. `72` along a body diagonal, while the certified table gives `96`. The
 anisotropy is therefore an exact integer fact about the construction's node
 set - not a tuning residual to be pushed down. -/
 
-/-- The twelve certified doubler momenta are twelve *distinct* nodes (Table 3
+/-- The twelve certified face-shell momenta are twelve *distinct* nodes (Table 3
 has no repetition). -/
-theorem doublerMom_nodup : doublerMom.Nodup := by decide
+theorem faceShell_nodup : faceShell.Nodup := by decide
 
 /-- The second moment of the node table is `8 · I`: diagonal entries `8` each,
 every cross term exactly `0`. The node lattice is isotropic at degree 2. -/
 theorem node_moment2_isotropic :
-    (doublerMom.map fun t => t.1 * t.1).sum = 8
-      ∧ (doublerMom.map fun t => t.2.1 * t.2.1).sum = 8
-      ∧ (doublerMom.map fun t => t.2.2 * t.2.2).sum = 8
-      ∧ (doublerMom.map fun t => t.1 * t.2.1).sum = 0
-      ∧ (doublerMom.map fun t => t.1 * t.2.2).sum = 0
-      ∧ (doublerMom.map fun t => t.2.1 * t.2.2).sum = 0 := by decide
+    (faceShell.map fun t => t.1 * t.1).sum = 8
+      ∧ (faceShell.map fun t => t.2.1 * t.2.1).sum = 8
+      ∧ (faceShell.map fun t => t.2.2 * t.2.2).sum = 8
+      ∧ (faceShell.map fun t => t.1 * t.2.1).sum = 0
+      ∧ (faceShell.map fun t => t.1 * t.2.2).sum = 0
+      ∧ (faceShell.map fun t => t.2.1 * t.2.2).sum = 0 := by decide
 
 /-- The fourth moment along a lattice axis, `8` - the calibration of the
 isotropic law. -/
 theorem node_moment4_axis :
-    (doublerMom.map fun t => t.1 * t.1 * t.1 * t.1).sum = 8 := by decide
+    (faceShell.map fun t => t.1 * t.1 * t.1 * t.1).sum = 8 := by decide
 
 /-- The fourth moment along a face diagonal `e = (1,1,0)`: `40`, where the
 axis-calibrated isotropic law `8 · (e·e)² = 8 · 4` gives `32`. -/
 theorem node_moment4_face_diagonal :
-    (doublerMom.map fun t =>
+    (faceShell.map fun t =>
       let s := t.1 + t.2.1; s * s * s * s).sum = 40 := by decide
 
 /-- The fourth moment along a body diagonal `e = (1,1,1)`: `96`, where the same
 law gives `8 · 3² = 72`. -/
 theorem node_moment4_body_diagonal :
-    (doublerMom.map fun t =>
+    (faceShell.map fun t =>
       let s := t.1 + t.2.1 + t.2.2; s * s * s * s).sum = 96 := by decide
 
 /-- The gap is an exact integer, not a fit: `96 ≠ 72`, an excess of `24` in the
@@ -86,30 +86,31 @@ construction claims no continuous limit. -/
 theorem node_quartic_not_isotropic : (96 : Int) ≠ 8 * (3 : Int) * (3 : Int) := by
   decide
 
-/-! ## 2. No light chiral mode known - the twelve nodes are one certified
+/-! ## 2. No light chiral mode selectable - the twelve nodes are one certified
 structure (`decide`)
 
-Twelve distinct nodes (`doublerMom_nodup`) carry *one* structure: the Wilson
+Twelve distinct nodes (`faceShell_nodup`) carry *one* structure: the Wilson
 bond amplitude is `2` at each of them and the squared momentum norm is `2` at
 each of them, and the chiral charge magnitude is `1` at each. A bond factor
 that is a class function of the certified data therefore has a single class -
-no certified coupling gaps a *subset* of the doublers. Which node (if any) is
-the light chiral mode is an input; that is the exact content of the paper's
-"the light chiral mode is not known", and it is a theorem about the certified
-data rather than an assertion about the model. -/
+no certified coupling gaps a *subset* of the twelve face-shell directions.
+Which one (if any) is the light chiral mode is an input; that is the exact
+content of the paper's "the light chiral mode is not selectable from the
+certified data", and it is a theorem about the certified data rather than an
+assertion about the model. -/
 
 /-- The twelve nodes form a single certified structure: `(Wilson amplitude,
 squared norm)` takes exactly one value over them (`(2, 2)`). -/
 theorem node_structure_homogeneous :
-    ((doublerMom.map fun t =>
+    ((faceShell.map fun t =>
         (wilsonAmp t, t.1 * t.1 + t.2.1 * t.2.1 + t.2.2 * t.2.2)).eraseDups.length
       = 1) := by decide
 
 /-- The chiral charge *magnitude* does not separate the nodes either: `|q| = 1`
 at all twelve (the sign is the only distinguishing datum, and it is what makes
-the Nielsen-Ninomiya book nonzero - `doubler_chiral_sum`). -/
+the Nielsen-Ninomiya book nonzero - `shell_chiral_sum`). -/
 theorem node_charge_magnitude_homogeneous :
-    ((doublerChir.map Int.natAbs).eraseDups.length = 1) := by decide
+    ((faceChir.map Int.natAbs).eraseDups.length = 1) := by decide
 
 /-! ## 3. No CP - the trace census of the certified monomial word basis
 (the compiled evaluator)

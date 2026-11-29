@@ -485,11 +485,11 @@
     "grid_points": 512,
     "grid_spacing": "pi/4",
     "gapless_nodes_certified": 39,
-    "doubler_chiral_sum": -6,
-    "doubler_pos": 3,
-    "doubler_neg": 9,
-    "doubler_count": 12,
-    "doubler_book_read_from_lean": [
+    "shell_chiral_sum": -6,
+    "shell_chir_pos": 3,
+    "shell_chir_neg": 9,
+    "shell_count": 12,
+    "chirality_book_read_from_lean": [
       1,
       1,
       -1,

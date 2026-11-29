@@ -4,9 +4,11 @@
 the one remedy, measured on the objects the proof kernel decides.
 
 The remedy has two coupled pieces. (i) The **jump star** of the transport: the
-certified step jumps on the three axes alone (`|v|^2 = 1`), which is what makes
-the twelve face-diagonal nodes and the quartic anisotropy; adding the face
-shell - the certified doubler table `doublerMom` - at the declared weight `2`
+certified cell step moves on two shells: the axes shell (`|v|^2 = 1`, one block
+along a stage's axis) and the face-diagonal shell (`|v|^2 = 2`, two axis stages
+composed), which is where the twelve face-diagonal nodes live; carrying the face
+shell - the certified twelve-direction list `faceShell` of `Openings.lean` - at
+the declared weight `2`
 equalises the normalized quartic moment on four non-coplanar directions and
 costs locality (`|v|^2 = 2`, causal radius `sqrt 2`). (ii) The **quaternionic
 multiplicity**: the certified complex unit `J = w` is inert to the whole
@@ -21,7 +23,7 @@ Five blocks, each guarded by internal assertions on the *exact* quantities
   normalized quartic moments (`2`, `1`, `2/3` for the axes-only certified
   transport against `6` on all four improved directions), degree-2 isotropy,
   the `|v|^2` spectrum `[1, 2, 3]`, and the face shell cross-checked against
-  `def starFace` in the Lean source.
+  `def faceShell` in the Lean source.
 - `band_quartic_anisotropy` - the same anisotropy *measured* on the certified
   16-sector band along normalized directions: the quadratic part is removed
   (the paper's exponent `2.00` at Gamma), the quartic coefficient is regressed
@@ -29,7 +31,7 @@ Five blocks, each guarded by internal assertions on the *exact* quantities
   two runs write the same bytes.
 - `multiplicity_book` - Gamma is the light mode (`gap1(Gamma) < 1e-9`), the
   certified axial transport's gapless count on the `pi/4` grid reproduces the
-  published `40` (Gamma plus 39), the chiral book read from `def doublerChir`
+  published `40` (Gamma plus 39), the chiral book read from `def faceChir`
   gives 12 nodes / 3 `+1` / 9 `-1` / sum `-6`, and the improved transport's
   model factor `Delta_star` has exactly one zero on that grid (Gamma).
 - `locality_cost` - the exact Fourier coefficient mass of the transport by
@@ -127,19 +129,19 @@ def dot(u, e):
     return sum(int(a) * int(b) for a, b in zip(u, e))
 
 
-def lean_star_face():
-    """The twelve triples of `def starFace` in `CL10/Remedy.lean`."""
-    src = open(os.path.join(HERE, "CL10", "Remedy.lean")).read()
-    i = src.index("def starFace")
+def lean_face_shell():
+    """The twelve triples of `def faceShell` in `CL10/Openings.lean`."""
+    src = open(os.path.join(HERE, "CL10", "Openings.lean")).read()
+    i = src.index("def faceShell")
     blk = src[i:src.index("]", i)]
     return [tuple(int(x) for x in m)
             for m in re.findall(r"\((-?\d+),\s*(-?\d+),\s*(-?\d+)\)", blk)]
 
 
-def lean_doubler_chir():
-    """The twelve chiral charges of `def doublerChir` in `CL10/Openings.lean`."""
+def lean_face_chir():
+    """The twelve chiral charges of `def faceChir` in `CL10/Openings.lean`."""
     src = open(os.path.join(HERE, "CL10", "Openings.lean")).read()
-    i = src.index("def doublerChir")
+    i = src.index("def faceChir")
     blk = src[i:src.index("]", i)]
     return [int(m) for m in re.findall(r"-?\d+", blk)]
 
@@ -175,7 +177,7 @@ def shell_second_moment(shell):
 
 
 def star_moments():
-    face_lean = lean_star_face()
+    face_lean = lean_face_shell()
     assert len(face_lean) == 12 == len(STAR_FACE)
     assert set(face_lean) == {tuple(v) for v in STAR_FACE}, face_lean
     assert len(STAR_IMPROVED) == 26 and len(STAR_AX) + len(STAR_FACE) \
@@ -380,7 +382,7 @@ def multiplicity_book():
     assert SC.GAMMA in gapless
     nodes = [q for q in gapless if q != SC.GAMMA]
     assert len(nodes) == 39, len(nodes)
-    book = lean_doubler_chir()
+    book = lean_face_chir()
     assert len(book) == 12, book
     assert sum(1 for c in book if c > 0) == 3
     assert sum(1 for c in book if c < 0) == 9
@@ -392,9 +394,9 @@ def multiplicity_book():
             "grid_points": len(GRID),
             "grid_spacing": "pi/4",
             "gapless_nodes_certified": len(nodes),
-            "doubler_chiral_sum": -6,
-            "doubler_pos": 3, "doubler_neg": 9, "doubler_count": 12,
-            "doubler_book_read_from_lean": book,
+            "shell_chiral_sum": -6,
+            "shell_chir_pos": 3, "shell_chir_neg": 9, "shell_count": 12,
+            "chirality_book_read_from_lean": book,
             "model_directions_with_weight": sum(1 for _u, w in STAR_IMPROVED
                                                 if int(w) != 0),
             "gapless_model_count": 1,
