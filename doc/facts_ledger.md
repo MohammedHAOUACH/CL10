@@ -8630,3 +8630,96 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `grep -c "^## \|^### "` reste `28` (aucune section ajoutée ni renumérotée) ;
   `git status` ne montre aucun chemin sous `LEAN/`, `doc/final_publication.md`,
   `doc/figures/` ni `publication/figures_extra/`.
+
+## Relire le papier court : duplications fermées, quatre nombres définis, réponses imprimées (2026-11-29)
+
+- **Portée.** Relire `doc/paper_exact.md` (`447` lignes avant la session) et fermer
+  ce que cette relecture laisse voir : les cinq limites de §8 énoncées deux fois
+  (trois paragraphes gras doublant cinq items italiques), trois paragraphes de §4.4
+  non coupés, quatre nombres dont la provenance existait sans jamais être dite
+  (`0.6624`, `0.223168`, `0.17σ`, les entropies de canal), deux provenances dues
+  dans la Table 5 (`V387`, `V117` cités en §1–§9 et Table 6), et un fait
+  sous-estimé : le poids `2` de la coquille de faces était présenté comme un datum
+  libre alors que le noyau prouve qu'il est l'unique solution de l'équilibre de
+  degré quatre au poids déclaré des coins `0`. Prose seule, plus un addendum du
+  rapport de relecture ; aucun `LEAN/`, aucun `LITTERAUX`, aucune figure, aucun
+  consolidé touchés.
+- **§8 — un seul jeu étiqueté.** Les deux paragraphes gras dédoublés partent
+  (`**Multiplicity.**`, `**Masses.**`) et l'item `*CP.*` italique part aussi, son
+  residuel étant rapporté au paragraphe gras `**CP.**` qui reste ; les quatre items
+  restants passent en gras (`**Masses.**`, `**Chirality.**`, `**Multiplicity.**`,
+  `**Ordering.**` au lieu d'italiques) et le titre devient « **The five open
+  items.** ». L'équilibre des poids est imprimé dans le paragraphe d'ouverture,
+  d'après `LEAN/CL10/Remedy.lean:160-166` : `B = 2 w_ax − w_face − (16/9) w_coin`,
+  donc l'isotropie de degré quatre est l'entier
+  `18 w_ax − 9 w_face − 16 w_coin = 0`, qui au poids des coins `0` force
+  `w_face = 2 w_ax` (`w_face_ratio_is_two`) ; c'est §2 qui le dit aussi, le ratio
+  n'étant plus un datum libre. La ligne « The residual of the ordering is measured,
+  not argued (Fig. 7) » part — ses deux revendications étaient déjà en `**Ordering.**`
+  et dans le paragraphe du recensement — et l'ancre `(Fig. 7)` est reportée sur
+  « The count brackets the canonical ordering and never selects it ».
+- **§4.4 — six coupures et la réponse de symétrie.** Six paragraphes à une seule
+  revendication (aucun texte déplacé) ; la réponse est imprimée à côté de la
+  Table 3 : les douze directions forment un orbite du groupe `O_h` de `48` éléments
+  à groupe de site de Klein (`oh_order_48`, `shell_stabilizer_is_4`), les deux seuls
+  caractères `{±1}` admissibles de cet orbite donnent une somme `±12` ou `0`, et le
+  livre imprimé — trois `+1`, neuf `-1`, somme `-6` — n'est aucun des deux, parce que
+  l'équivariance `O_h` du pas est mesurée rompue hors de `Γ`
+  (`cl10/supercell.py:cubic_equivariance` : exacte à `Γ` `1.1e-16`, rompue `1.40e-1`
+  sur `M`, `1.46e-1` en `R`, `1.07e-1` ailleurs) et que la charge y est un signe de
+  pente (`LEAN/bz_residuals.py:chirality_convention`). §8 `**Chirality.**` dit en
+  outre que aucune des deux sommes n'est un caractère du groupe.
+- **Les quatre nombres définis à la première occurrence.** §7 : le seuil est lu
+  depuis l'artefacte, `3/(10!)^{1/10} = 0.6624`
+  (`archive/experiments/root_rebuild/V534_mot_exponentiation/V534_mot_exponentiation.py:104`,
+  `seuil_factoriel_10racine`), comparé à la racine dixième du taux certifié
+  `2.980526` — facteur `4.5` — contre le `4.529` que la loi `3^n/n!` mettrait entre
+  ses deux racines ; le rapport de queue `2.8e-5` est dit séparement. §6.1 : `μ =
+  S_n^{1/n} = 2.980526` et `r = 0.223168` sont les deux définitions de
+  `V126_loop_enumeration` (`entropy_rate_mu`, `per_word_decay_r = round(r_word, 6)`
+  avec `r_word = (sum(norms)/surviving)**(1/n)`, acceptance `0 < mu * r_word < 1`),
+  le facteur d'échelle étant le produit `(mu r)^n` ; `0.223168` reste le littéral
+  consigné. Th. 8 : les entropies de canal sont `ln 1`, `ln 45`, `ln 210`
+  (`V270_neutral_composite_sector` → `entropies_by_sector`, `ln 45 =
+  3.8066624897703196`, `ln 210 = 5.3471075307174685`). §4.4 : `sigma` est l'écart du
+  recensement d'horloge archivé, `V541_horloge_splitting` →
+  `data.t1.ecart_sigma = 0.17359263258883417` (imprimé `0.17359`) rejoué par
+  `V564_splitting_rationnel` → `ecart_sigma_exact = 0.1735852871015004` ;
+  `0.92406723429378017` garde sa pleine précision.
+- **Table 5, §2, §6.4, §9.** Deux lignes de provenance fermées sans renumérotation
+  (`archive/experiments/baryogenesis/V117_real_form` pour la forme réelle, son
+  unicité et la phase CP absente de Th. 5 ;
+  `archive/experiments/root_rebuild/V387_cubond_doubler_masses` pour la sélection de
+  liaison de Wilson sur les douze nœuds avec `Γ` survivant, Fig. 3). §2 gagne un bloc
+  **Notation** — aucun tableau, aucune figure, aucun nombre de plus de quatre
+  chiffres — et dit le rapport `2` comme datum et comme unique poids d'annulation ;
+  §6.4 dit ce que §6 attend de l'extension tensorielle, la valeur exacte du
+  multiplicateur au dixième rung, donc une consistance certifiée et non un
+  mécanisme proposé ; §9 nomme le sens de la charge chirale (partage de Weyl interne
+  plus les douze charges de pente linéaire, `Γ` ne portant aucune charge à deux axes)
+  et conditionne l'ouverture de CP à la signature d'entrée de §4.2.
+- **Le rapport de relecture, addendum seulement.** Ses onze points majeurs, ses onze
+  points éditoriaux et leur tableau de disposition restent le témoignage du tour
+  qu'ils décrivent (`17` pp, `190` déclarations) et ne sont pas réécrits ; une
+  section datée y répond aux trois questions que ce lecteur pose — le livre de la
+  Table 3 n'est pas un caractère du groupe (`oh_order_48`, `shell_stabilizer_is_4`,
+  `cl10/supercell.py:cubic_equivariance`), la chirality vit dans le partage de Weyl
+  prouvé et dans les douze charges de norme `1` pendant que `Γ` est plat au second
+  ordre (`node_charge_magnitude_homogeneous`, `light_mode.chirality_status`,
+  `dispersion_exponent = 1.9999937052967163`), et le poids `2` est forcé par
+  `18 w_ax − 9 w_face − 16 w_coin = 0` à `w_coin = 0` (`w_face_ratio_is_two`,
+  `quartIso_improved`), seul le poids de liaison de Wilson étant balayé quelque part
+  (`bz_residuals.json:wilson.coeff_sweep`, `w = 0.1` à `1.0`).
+- **Gardes rendues.** `bash publication/build.sh ../doc/paper_exact.md
+  build/paper_exact_gen.md` → `publication/paper_exact.pdf`, `Pages: 22` (inchangé),
+  exit `0`, zéro ligne `! ` dans le journal LaTeX. V554 papier-exact relu → `statut
+  CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`, exit `0` ; son `t2_manuscrit` donne
+  `hors_liste: []` et `nombres_ge_6_chiffres` passe de `31` à `32` : la comparaison
+  imprimée en §7 énonce deux fois la racine dixième certifiée `2.980526`, le texte de
+  la comparaison étant gardé tel quel ; `LITTERAUX` reste inchangé, aucun nombre
+  nouveau consigné. `wc -l doc/paper_exact.md` = `447 → 455` (les six coupures de
+  §4.4 et les deux lignes de Table 5 pèsent plus que les huit lignes de §8
+  supprimées) ; `grep -c "^## \|^### "` reste `28`, `^\*\*Table` reste `6`, `^!\[`
+  reste `8` ; `git status` ne montre aucun chemin sous `LEAN/`,
+  `doc/final_publication.md`, `doc/figures/` ni `publication/figures_extra/`, et
+  `archive/` n'apparaît que par le JSON des résultats de `V554`.

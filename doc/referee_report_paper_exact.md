@@ -88,3 +88,57 @@ The practice of printing every deviation and naming every input; the refusal to 
 | m9–m10 | complex state space vs real intertwiner stated in §2; keyword added | §2, keywords |
 
 Verification after the last edit: `publication/build.sh` returns 0 with its `OK:` line; the LaTeX log has **no error** and **no undefined reference**; the PDF is 17 pp, prints Figs. 1–8 and Tables I–VI, and all textual figure cites resolve to the local numbers (1, 2, 3, 4, 5, 6, 7, 8); Sections 1–9 carry no source identifier (all of them are in Appendix A.3, as before); the pre-submission certification replay `V554_certification_papier_exact` returns `CERTIFICATION-PAPIER-EXACT-VERT` with guards 7/7. Two float warnings remain, both placement only: Table 5 is 48 pt taller than a page's reserved float group (pre-existing), and the new Table 6 is placed as a deferred float; nothing is dropped from the text.
+
+## Addendum — three reader questions, answered in place (2026-11-29)
+
+The eleven major points, the eleven editorial points and their disposition above are
+the record of the round they were written for; they are not rewritten here. This
+addendum answers the three questions a reader of this report puts to the manuscript
+as it now stands, and gives the provenance each answer rests on.
+
+**Is the Table-3 charge book compatible with the octahedral symmetry?** It is not a
+book of symmetry at all, and Section 4.4 now says so beside the table. The twelve
+directions are one orbit of the $48$-element octahedral signed-permutation group with
+a Klein four-group site group (`oh_order_48`, `shell_stabilizer_is_4`,
+`LEAN/CL10/Openings.lean`), and the only admissible $\{\pm1\}$ characters of that
+orbit are the trivial one and inversion parity: an equivariant sign book would be
+constant (sum $\pm12$) or opposite on $\pm q$ pairs (sum $0$). The printed book is
+three $+1$ and nine $-1$ for a sum of $-6$ — neither. Nor is equivariance expected:
+the step's octahedral equivariance is *measured broken* off $\Gamma$
+(`cl10/supercell.py:cubic_equivariance` — exact at $\Gamma$ at $1.1\times10^{-16}$,
+broken at $1.40\times10^{-1}$ on the $M$ momenta, $1.46\times10^{-1}$ at $R$,
+$1.07\times10^{-1}$ generically), and the charge is a slope sign at those momenta:
+`LEAN/bz_residuals.py` prints `chirality_convention` as "sign of the product of the
+two non-flat tangent slopes (V63_bz_chirality), assignable where those slopes are
+linear".
+
+**In what sense is there a chiral fermion?** Two senses, kept apart in the text. The
+proven one is the internal Weyl split $\mathbf{16}/\overline{\mathbf{16}}$ of
+Theorem 1. The measured one is the twelve node charges of magnitude $1$ on the face
+shell (`node_charge_magnitude_homogeneous`, `LEAN/CL10/Limits.lean`) — a two-dimensional book of signs, not an index. The light point $\Gamma$ carries no two-axis
+charge of its own: `LEAN/bz_residuals.json` → `light_mode.chirality_status` reads
+"not assignable at Gamma: the gap is quadratically flat (exponent 2.00), so there is
+no Fermi velocity and no two-axis charge; the node charges of the M star (chiral sum
+-6) are the certified book", and its `dispersion_exponent` is
+$1.9999937052967163$.
+
+**Is the face-shell weight $2$ swept or forced?** Forced, and the balance is now
+printed in Sections 2 and 8. For the star's quartic moment written
+$A\,(e\!\cdot\!e)^2 + B\sum_i e_i^4$, the anisotropic coefficient is
+$B = 2\,w_{\rm ax} - w_{\rm face} - \tfrac{16}{9}\,w_{\rm coin}$, so degree-four
+isotropy is the integer balance $18\,w_{\rm ax} - 9\,w_{\rm face} - 16\,w_{\rm coin} = 0$;
+at the declared corner weight $0$ that forces $w_{\rm face} = 2\,w_{\rm ax}$, and
+`w_face_ratio_is_two` decides $18\cdot 1 - 9\cdot 2 - 16\cdot 0 = 0$
+(`LEAN/CL10/Remedy.lean:160-166`), with `quartIso_improved` measuring the
+cancellation on the four non-coplanar directions. What the construction declares is
+the corner weight and the shell list, not the ratio. The only weight swept anywhere
+in the repository is the Wilson bond weight (`LEAN/bz_residuals.json` →
+`wilson.coeff_sweep`, $w = 0.1$ to $1.0$), which is an input of the bond term and not
+a property of the module.
+
+**What the manuscript reads now** (measured, not assumed): `wc -l doc/paper_exact.md`
+= `455` lines, and the build prints `Pages: 22` for
+`publication/paper_exact.pdf`; the `17` pp and `190` declarations quoted in this
+report's header are those of the round above. Guards after the last edit:
+`V554_certification_papier_exact` → `statut CERTIFICATION-PAPIER-EXACT-VERT (gardes
+7/7)`, exit `0`, with `t2_manuscrit` `hors_liste: []` and `nombres_ge_6_chiffres: 32`.
