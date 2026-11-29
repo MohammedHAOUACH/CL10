@@ -15,7 +15,8 @@ Back to the [CL10 README](../README.md).
 | `facts_ledger.md` | the facts ledger: the exact constructions, the numerical protocol, the reproducibility statement, the reading map of the code. |
 | `referee_report_paper_exact.md` | the single-referee report of this short paper (summary, reproduced arithmetic checks, eleven major and eleven editorial points, recommendation, and the disposition of every point in the corrected manuscript; a dated addendum answers the three reader questions in place). |
 | `api.md` | the API reference of the 44 `cl10` modules — signatures, returned keys, provenance vocabulary, the runner contract. Regenerated from the live modules, never from memory. |
-| `figures/` | the 33 PNGs, every one computed by [`make_figures`](../make_figures/README.md): 1-30 cited by the consolidated paper, 31-33 by the short paper, whose build overlays its eight copies from [`../publication/figures_extra`](../publication/figures_extra) — seven renumbered from these PNGs, one generated for that paper alone. |
+| `figures/` | the 33 PNGs, every one computed by [`make_figures`](../make_figures/README.md): 1-30 cited by the consolidated paper, 31-33 by the short paper, whose build also copies its eight figures from [`../publication/figures_extra`](../publication/figures_extra) |
+| `figures_extra` | the short paper's eight figures, under its own numbers: five drawn by [`../publication/make_figures_exact.py`](../publication/make_figures_exact.py) from the certified run artifacts, three renumbered copies of figs 31-33 (the `also=` argument of `save()`); `publication/build.sh` copies them into `build/figures` beside `doc/figures`, whose names they do not collide with |
 | `*.pdf` | the compiled paper. |
 | `*.tex`, `*.aux`, `*.log`, `*.out` | LaTeX intermediates of the build, **git-ignored**, safe to delete. |
 

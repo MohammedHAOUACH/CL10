@@ -55,9 +55,11 @@ def save(fig, name, tight=True, also=None):
     themselves (subplots_adjust) and save with tight=False.
 
     ``also`` writes the same rendering a second time under the *short*
-    paper's own figure number: ``publication/figures_extra/`` holds the
-    five renumbered copies the exact-identities paper builds with, and
-    ``publication/build.sh`` overlays them on ``doc/figures``."""
+    paper's own figure number: ``publication/figures_extra/`` holds those
+    three renumbered copies beside the five that
+    ``publication/make_figures_exact.py`` draws there, and
+    ``publication/build.sh`` copies the directory into ``build/figures``
+    after ``doc/figures`` (no basename collides)."""
     path = os.path.join(OUT, name)
     if tight:
         fig.savefig(path, bbox_inches="tight", facecolor="white")

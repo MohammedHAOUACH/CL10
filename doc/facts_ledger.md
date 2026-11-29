@@ -8809,3 +8809,43 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   reste `6`, `^!\[` reste `8`, `wc -l doc/paper_exact.md` reste `454` ;
   `git status` ne montre rien sous `LEAN/`, `doc/final_publication.md`,
   `doc/figures/` ni `publication/figures_extra/`.
+
+## Rendre `publication/` compatible avec le papier court (2026-11-29)
+
+- **Ce qui n'était pas décrit.** `publication/README.md` s'ouvrait sur « `doc/final_publication.md`
+  est **la seule** source » et ne chiffrait que l'artefat consolidé (`81 pp.`, `27 figures`,
+  `17 table divs`, `69 references`) ; le papier court n'apparaissait qu'en note de bas de
+  paragraphe, et la section « Checks after a build » ne nommait que `build/publication.log`
+  sans dire quel garde lire pour `paper_exact`.
+- **Ce que la description corrigée rend lisible.** La page documente maintenant les deux
+  manuscrits, nomme `<base>` le nom de sortie (dérivé du nom du manuscrit, donc
+  `doi_<base>.json` choisi pour la carte DOI), met les deux artefacts côte à côte —
+  consolidé `81 pp.` / papier court `22 pp.`, `8 figures`, `6 tables`, `39 references`, carte
+  `doi_paper_exact.json` (`22` DOI sur `39`) — et rend la section de contrôle par papier :
+  log propre à chacun (`build/publication.log`, `build/paper_exact.log`), `number_audit.py`
+  appelé **avec** le manuscrit en argument, et la garde propre au papier court.
+- **Ce que `number_audit.py` dit du papier court, lu à l'instant.**
+  `python3 review/tools/number_audit.py doc/paper_exact.md` →
+  `127 decimal tokens -> 125 artefact-backed, 2 bibliography, 0 xrefs, 0 identifiers,
+  0 derived, 0 unexplained`, `PASS`, exit `0`. L'outil n'était donc pas consolidé-only :
+  c'est ce que la page devait dire.
+- **La provenance des huit figures du papier court, rétablie d'après le code.**
+  `publication/figures_extra/` porte huit PNG sous les numéros du papier court : cinq que
+  `python publication/make_figures_exact.py` dessine pour lui seul (chaque quantité tracée
+  est assertée contre le JSON de l'expérience qui la produit — V43, V63, V131, V202, V251,
+  V387), trois copies renommées des fig. 31–33 du papier consolidé (l'argument `also=` de
+  `save()` dans `make_figures/style.py` : `fig6_charge_singlet`, `fig7_order_outlier`,
+  `fig8_kernel_map`). **Aucun** de ces huit noms n'existe dans `doc/figures/`, donc le
+  `cp figures_extra/*.png` de `build.sh` les **ajoute** à `build/figures/` au lieu de
+  recouvrir quoi que ce soit. La page du dépôt annonçait « seven renumbered from these PNGs,
+  one generated for that paper alone », et la docstring de `save()` « the five renumbered
+  copies » : les deux sont passées à `3 + 5`, et `make_figures/style.py` dit maintenant la
+  vérité sur le recouvrement.
+- **Gardes rendues.** `python -m py_compile make_figures/style.py` → `0`.
+  `python publication/make_figures_exact.py` → cinq figures, exit `0`, et `git status` ne
+  montre **aucun** delta dans `publication/figures_extra/` (les PNG régénérés sont octet pour
+  octet les archivés). Reconstruction du papier court → `Pages: 22`, exit `0`, zéro ligne
+  `! `, zéro référence ou citation indéfinie, `22` liens `doi.org`, `42` PNG dans
+  `build/figures/`. V554 papier-exact → `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`,
+  `t2_manuscrit` `hors_liste: []`. `doc/README.md` et `publication/README.md` sont les deux
+  seules pages touchées, plus la docstring de `save()` ; `doc/paper_exact.md` n'a pas bougé.

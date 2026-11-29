@@ -1,14 +1,20 @@
 # publication — the journal build
 
-One manuscript source, one command, one PDF. `doc/final_publication.md` is the
-**only** source of the paper; nothing in this directory edits it.
+One manuscript source, one command, one PDF. Two manuscripts build here, each
+read-only and edited outside this directory: `doc/final_publication.md` (the
+consolidated paper) and `doc/paper_exact.md` (the short exact-identities
+paper). Nothing in this directory edits either source.
 
-The consolidated paper builds here; the standalone compiled PDF builds through
+The consolidated paper builds here; its standalone compiled PDF builds through
 `review/tools/build_pdfs.sh`. Both compiled PDFs are the assets of the
 [v1.2 GitHub release](https://github.com/MohammedHAOUACH/CL10/releases/tag/v1.2);
 the archived [Zenodo snapshot](https://zenodo.org/records/23321228) (v1.0.2
 era, cite [10.5281/zenodo.23321106](https://doi.org/10.5281/zenodo.23321106))
-carries that era's four paper PDFs + the source archive. Back to the
+carries that era's four paper PDFs + the source archive. The short paper's PDF
+is the committed `paper_exact.pdf`, and its numbers carry their own experiment
+guard, `archive/experiments/root_rebuild/V554_certification_papier_exact/`
+`V554_certification_papier_exact.py` (`CERTIFICATION-PAPIER-EXACT-VERT`,
+guards 7/7). Back to the
 [CL10 README](../README.md).
 
 ```bash
@@ -16,31 +22,40 @@ bash publication/build.sh        # -> publication/publication.pdf
 bash publication/build.sh ../doc/paper_exact.md build/paper_exact_gen.md   # -> publication/paper_exact.pdf
 ```
 
-Current artifact: 81 pp., 27 figures, 17 table divs, 69 references, REVTeX 4.2
-`aps,prd,twocolumn`. The build is clean: 0 errors, 0 undefined references, all
-floats placed in ascending order within two pages of their first textual
-reference; the remaining overfull hboxes are the dense display-math paragraphs.
-This directory builds the consolidated paper and, with an explicit source
-argument, the short exact-identities paper (`doc/paper_exact.md` ->
-`paper_exact.pdf`, 22 pp.; the short paper's exact-identity layer is
-formalized in Lean (`../LEAN/`, 275 theorems and lemmas, no `sorry`).
+The source's basename fixes the artifact names and picks the paper's own
+verified DOI map (`doi_<base>.json` when one exists, else `doi.json`).
+
+| manuscript | PDF | pages | figures | tables | references | DOI map |
+|---|---|---|---|---|---|---|
+| `doc/final_publication.md` | `publication.pdf` | 81 | 27 | 17 divs | 69 | `doi.json` |
+| `doc/paper_exact.md` | `paper_exact.pdf` | 22 | 8 | 6 | 39 | `doi_paper_exact.json` (`22` of `39`) |
 
 ## The pipeline
 
+The same pipeline runs on either manuscript; `<base>` below is the
+manuscript's basename (`publication` for `doc/final_publication.md`,
+`paper_exact` for `doc/paper_exact.md`).
+
 ```
-doc/final_publication.md
-  └─ preprocess.py     manuscript -> build/publication_gen.md
+doc/<manuscript>.md
+  └─ preprocess.py     manuscript -> build/<base>_gen.md
                        (Divs around figures / tables / the bibliography)
-  └─ pandoc            build/publication_gen.md
+  └─ pandoc            build/<base>_gen.md
        --lua-filter=filter.lua    Divs -> \figure / \figure* / \table* /
                                   thebibliography; injects the verified DOIs
                                   from the paper's own DOI map (doi.json, or
                                   doi_<base>.json when one exists, e.g.
                                   doi_paper_exact.json) as doi.org links
        --template=template.tex    revtex4-2, aps/prd, twocolumn
-  └─ pdflatex x3       build/publication.tex -> build/publication.pdf
-  └─ cp                -> publication/publication.pdf   (the committed artifact)
+  └─ pdflatex x3       build/<base>.tex -> build/<base>.pdf
+  └─ cp                -> publication/<base>.pdf   (the committed artifact)
 ```
+
+Both papers are REVTeX 4.2 `aps,prd,twocolumn`. Both builds are clean: 0
+errors, 0 undefined references, all floats placed in ascending order within
+two pages of their first textual reference; the remaining overfull hboxes are
+the dense display-math paragraphs. The short paper's exact-identity layer is
+formalized in Lean (`../LEAN/`, 275 theorems and lemmas, no `sorry`).
 
 ## Files
 
@@ -68,6 +83,19 @@ The figures live in `doc/figures/` and are generated from the construction
 by `python -m make_figures` (see `make_figures/README.md`). Regenerate the
 figures first, then rebuild the PDF — `build.sh` copies them into `build/`.
 
+The short paper has eight figures under its own numbers, all in
+`publication/figures_extra/`. Five are drawn for that paper alone by
+`python publication/make_figures_exact.py` (`fig1_one_object_32spectrum` …
+`fig5_loop_selection`), each drawn quantity asserted against the JSON of the
+experiment that produced it (V43, V63, V131, V202, V251, V387), so the script
+fails loudly if an artifact and a drawn number disagree. Three are renumbered
+second copies of the consolidated paper's figs 31–33, written by the same
+`save()` through its `also=` argument (`fig6_charge_singlet`,
+`fig7_order_outlier`, `fig8_kernel_map`). None of the eight basenames exists
+in `doc/figures/`, so `build.sh`'s `cp figures_extra/*.png` **adds** them to
+`build/figures/` rather than replacing anything; the consolidated build copies
+them too and simply never references them.
+
 In the manuscript each figure is an image line followed by its italic caption
 line, and every figure is cited in the prose (`(Fig. 7)` / `(Figs. 13, 14)`).
 `preprocess.py` binds each pair into a `{.figure}` / `{.figurewide}` Div (the
@@ -94,7 +122,21 @@ the bug this group exists to prevent.
 
 ## Checks after a build
 
-`build.sh` prints pages + page size. For the full clean-build claim, grep
-`build/publication.log` for `!`, `undefined`, `Overfull`. Then
-`python3 review/tools/number_audit.py` re-traces every decimal the manuscript
-prints to the artefact that produces it — a build is only clean if that passes.
+`build.sh` prints pages + page size. For the full clean-build claim, grep the
+paper's own log — `build/publication.log` or `build/paper_exact.log` — for
+`!`, `undefined`, `Overfull`. Then `python3 review/tools/number_audit.py
+[manuscript]` re-traces every decimal the manuscript prints to the artefact
+that produces it (it takes the manuscript as its argument; run it on
+`doc/final_publication.md` and on `doc/paper_exact.md` respectively) — a build
+is only clean if that passes. On `doc/paper_exact.md` it reports
+`127 decimal tokens -> 125 artefact-backed, 2 bibliography, ... 0 unexplained`
+and `PASS`.
+
+The short paper carries one guard the consolidated paper does not:
+`archive/experiments/root_rebuild/V554_certification_papier_exact/V554_certification_papier_exact.py`
+replays the literal list frozen at its registration against the official
+experiment JSONs, then checks that every number of >= 6 significant digits in
+`doc/paper_exact.md` matches a booked literal (the bibliography and the
+reproducibility table are excluded from that scan). Its verdict is
+`CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`; the divergent verdict is
+`CERTIFICATION-DIVERGENTE`.
