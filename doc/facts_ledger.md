@@ -8371,3 +8371,9 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   change le transport et la multiplicité, il ne re-dérive ni `Matter.lean`, ni
   `Link.lean`, ni `Words.lean`/`Loop.lean`, et le rayon `√2` est payé comme
   donnée, non démontré optimal.
+- **Rang d'archive, consigné.** Le compagnon `LEAN/remedy_residuals.py` ne reçoit
+  **aucun** rang `archive/experiments/` : c'est la convention des compagnons
+  `LEAN/*.py` (`census_order.py`, `bz_residuals.py`, `limits_residuals.py`,
+  `loop_weight_residuals.py` n'en ont pas non plus) — le JSON reste l'artefact,
+  le script son propre pré-enregistrement, et `archive/` n'est pas touché par la
+  séance (vérifié au `git status`).
