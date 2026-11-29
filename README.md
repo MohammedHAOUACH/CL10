@@ -106,7 +106,7 @@ CL10/
 │   ├── build.sh              # preprocess -> pandoc -> pdflatex x3 -> publication.pdf
 │   ├── preprocess.py / filter.lua / template.tex / fetch_dois.py / doi.json
 │   └── publication.pdf
-├── LEAN/                   # the Lean formalization of the exact paper's identities (322 theorems and lemmas, no sorry; see LEAN/README.md)
+├── LEAN/                   # the Lean formalization of the exact paper's identities (356 theorems and lemmas, no sorry; see LEAN/README.md)
 │   ├── CL10.lean / CL10/   # Basic (monomial layer), Clifford, Step, Matter, Link, Words, Composite, Loop
 │   └── export_data.py      # reads the certified data out of cl10/ into Data.lean
 ├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 25 (see make_figures/README.md)
@@ -399,5 +399,5 @@ CuPy; `CL10_BACKEND=numpy` runs the same suite on the CPU core, and
 `CL10_ANGLE=implemented|half` re-runs it at the reference angles.
 
 The exact-identity layer of the short paper is additionally formalized in
-Lean ([`LEAN/`](LEAN/README.md): 322 theorems and lemmas over the certified
+Lean ([`LEAN/`](LEAN/README.md): 356 theorems and lemmas over the certified
 integer data, `lake build` green, no `sorry`).

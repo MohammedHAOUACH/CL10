@@ -616,3 +616,35 @@ Theorem 11 (additive-angle no-go); angle division is unavailable because the
 phases live in `Fin 4` by construction. -/
 theorem phase_mul (M N : MonMat) :
     (M * N).phase = fun i => M.phase i + N.phase (M.perm i) := rfl
+
+/-! ## The census counts as booked data (Section 4.3 and Section 8's ordering)
+
+The `299` and the `79` are `Data.census` and `Data.closed`, read off the V556
+artefact by `LEAN/export_data.py`; the bucket composition the paper prints
+(`1 + 44 + 1 + 44 + 9 + 200` and its `79` survivors) is computed from the same
+frozen family, not typed. The closure-rate comparison of Section 8's ordering item
+is arithmetic between booked counts. -/
+
+/-- The census lengths are the printed ones: `299` re-orderings of the `45` factors,
+`79` of them closing at order eight at the quarter clock. -/
+theorem orderCensus_lengths : census.length = 299 ∧ closed.length = 79 := by
+  set_option maxRecDepth 100000 in decide
+
+/-- The partition the paper prints: the census splits as canonical, rotations,
+reversal, adjacent transpositions, stage reversals and shuffles
+(`1 + 44 + 1 + 44 + 9 + 200`), the closures as
+(`1 + 44 + 1 + 7 + 2 + 24`), and `220` destroyed plus `79` preserved is the total. -/
+theorem orderCensus_partition :
+    220 + 79 = 299 ∧ censusComposition = [1, 44, 1, 44, 9, 200] ∧
+      closedComposition = [1, 44, 1, 7, 2, 24] ∧
+        censusComposition.sum = 299 ∧ closedComposition.sum = 79 := by decide
+
+/-- The closure-rate comparison of the ordering item, as rational arithmetic rather
+than as percentages: the shuffle survival rate of the Section 4.3 census
+(`24 / 200 = 3/25`, `12 %`), the GPU census of `4000` random re-orderings closing
+`537` (`537/4000 = 13.425 %`), and the `79/299` of all closures (`26 %`) — the
+middle rate strictly between the other two, so the random census is neither the
+shuffle rate nor the structured one. -/
+theorem closure_rates_rat :
+    (24 : Rat) / 200 = 3 / 25 ∧ (537 : Rat) / 4000 = 13425 / 100000 ∧
+      (24 : Rat) / 200 < 537 / 4000 ∧ (537 : Rat) / 4000 < 79 / 299 := by norm_num

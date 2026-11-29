@@ -11,6 +11,7 @@ The counts are the certified integers of V539; every check below is a
 in the paper are stated as rational inequalities against the exact value.
 -/
 import Mathlib
+import CL10.Data
 
 /-- The certified survivor counts `S_1, ... , S_12` (V539, Table 4). -/
 def Slist : List Nat :=
@@ -145,3 +146,101 @@ the graph. -/
 theorem tower_matches_precision :
     (List.zip momentLambdas towerMults).reverse = [(-32, 32), (-12, 288), (4, 1120)] := by
   decide
+
+/-! ## 5. The certified value books (the integers of Section 6.1)
+
+The per-level counts are no longer printed in this module: they are read from
+`Data.wordBook`, the exporter's copy of V539's `S_n`/`mots_n` tables, cross-checked
+by `LEAN/export_data.py` against the independent V126 enumeration for `n = 2..10`.
+Everything below is a kernel `decide` over those booked integers, with `norm_num`
+where a rational bracket is the content. The *survivor predicate* itself stays a
+certified fact of V539's run — its Cartan test is a `1e-13` threshold on
+`complex128`, and the smallest true nonzero at `n = 8, 9` is `1.10e-13` / `1.19e-13`,
+a knife-edge within twenty per cent of the cut. An exact zero test would need the
+angle layer `Q [i] (c, s) / (c^2 + s^2 - 1)` for `CL10_ANGLE = 1/5` (`cos (1/5)` is
+transcendental) and ~1e9 rational operations: outside the build budget, so the
+kernel inherits the predicate and says so. -/
+
+/-- The free word count on every booked level is `3^n` (`mots n = 3 ^ n`, V539
+`mots_n`, V126 `census.words`): twelve rows, decided from the book. -/
+theorem word_words_pow : wordBook.all (fun r => r.2.1 = 3 ^ r.1) = true := by decide
+
+/-- The book is the twelve levels `n = 1..12` in order, its survivor column *is*
+`Slist`, and `S n` reads it back at every level. This is what makes `S 11 = 169182`
+and `S 12 = 419997` derived from the certified book rather than printed: the two
+levels beyond V126's `n = 10` come from V539's artefact, and the kernel checks them
+against the same list the paper's Table 4 quotes. -/
+theorem S_book_matches_Slist :
+    wordBook.map Prod.fst = (List.range 12).map (· + 1) ∧
+      wordBook.map (fun r => r.2.2) = Slist ∧
+        wordBook.all (fun r => S r.1 = r.2.2) = true := by decide
+
+/-- The annihilation deficit `mots n - S n` per booked level (the book's second
+column is `3^n` by `word_words_pow`): free up to `n = 7`, then `1` at `n = 8` — the
+first dead word — `211`, `3723`, `7965`, `111444`. The collapse of the *distinct*
+products per level (`3, 6, 10, 15, 21, 27, 32, 36, 39` at `n = 1..9` in V539's own
+run) is what the deficit measures. -/
+theorem S_deficit_values :
+    wordBook.map (fun r => r.2.1 - r.2.2) =
+      [0, 0, 0, 0, 0, 0, 0, 1, 211, 3723, 7965, 111444] := by decide
+
+/-- The factorial-completion negative, as a booked census: `246` factorial-shaped
+forms scanned (`V548 t1_grille`, `t1_grille_n_evalues`), **zero** exact hits — the
+`246` forms of Section 6.2 as a decided list property, not a prose count. -/
+theorem factorialGrid_neg :
+    factorialGrid.length = 246 ∧ factorialGrid.all (fun r => !r.2.2.2) = true := by
+  set_option maxRecDepth 100000 in decide
+
+/-- The orbit-count book of the certified survivor family (`V549 t1_comptes`): the
+`n` column, `a_10 = 5556`, `b_10 = 5512`, and the extras' `g_10 = 6`. V549's own
+verdict is `COMPTE-HORS-BARREAU` with `pass = False` — no count equals its rung —
+so these are booked integers under a failing rung clause, not a passing guard. -/
+theorem burnside_values :
+    burnsideBook.map Prod.fst = [6, 8, 9, 10, 12] ∧
+      (burnsideBook.getD 3 (0, 0, 0, 0)).2.1 = 5556 ∧
+        (burnsideBook.getD 3 (0, 0, 0, 0)).2.2.1 = 5512 ∧
+          (orbitExtras.getD 0 (0, 0, 0, 0)).1 = 6 := by decide
+
+/-- The booked rotation-fixed count `g_10` of V549's orbit extras. -/
+def g10 : Nat := (orbitExtras.getD 0 (0, 0, 0, 0)).1
+
+/-- The arithmetic V549's own guard protects (`assert (S_10 - g_10) % 5 == 0`,
+`s_10 = (S_10 - g_10) / 5`, script lines 262-283): divisibility by the rotation
+order and the orbit count `s_10 = 11064`, decided over the certified `S 10` and the
+booked `g 10`. -/
+theorem orbit_count_derived :
+    5 ∣ S 10 - g10 ∧ (S 10 - g10) / 5 = 11064 := by decide
+
+/-- The reading count of the quotient scan is booked (`V565 n_lectures = 626`) and
+its pair count is the exact binomial `Nat.choose 626 2 = 195625` (`V565 n_paires`,
+and its own check `E3`) — the product is derived here, not carried in the book. -/
+theorem quotient_pairs_choose :
+    quotientBook = [626] ∧ Nat.choose 626 2 = 195625 := by
+  refine ⟨by decide, ?_⟩
+  set_option maxRecDepth 4000 in decide
+
+/-- The booked hit count of the same scan (`V565 n_hits = 8`). -/
+theorem quotient_hits_eight : quotientHits = 8 := by decide
+
+/-- The printed growth anchor `mu = 2.981` brackets the certified `S_10`:
+`(298/100)^10 < 55326 < (299/100)^10`. A rational bracket of the printed one-decimal
+anchor — the anchor's own 10th power is what the inequality decides, so the decimal
+stays a *reported* rounding of `S_10^(1/10)`, not a derived constant. -/
+theorem mu_bracket_rat :
+    (298 / 100 : Rat) ^ 10 < 55326 ∧ (55326 : Rat) < (299 / 100) ^ 10 := by norm_num
+
+/-- The loop factor as printed by V126 (`data.ladder.loop_factor`, the float rounding
+of `1 / (16 * pi)`) in exact decimals: the denominator form of the `17` digits. -/
+def factorialTarget : Rat := 19894367886486918 / 10 ^ 18
+
+/-- The paper's "ratios `0.82` and `0.77`" (Section 6.2) as decided rational facts:
+with the factorial-completion multiplicity `3^10 / 10!` and the certified survivor
+count `S_10 / 10!`, both fall strictly below the loop target and their ratios are
+`< 41/50` and `< 39/50`. The target itself stays the companion's number
+(`V126`); the comparison is arithmetic. -/
+theorem factorial_completion_rat :
+    ((3 ^ 10 : Rat) / Nat.factorial 10) < factorialTarget ∧
+      ((55326 : Rat) / Nat.factorial 10) < factorialTarget ∧
+        ((3 ^ 10 : Rat) / Nat.factorial 10) / factorialTarget < 41 / 50 ∧
+          ((55326 : Rat) / Nat.factorial 10) / factorialTarget < 39 / 50 := by
+  norm_num [factorialTarget]

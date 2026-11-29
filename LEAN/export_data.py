@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Regenerate CL10/Data.lean from the certified companion and the official
-V556 census JSON. Run from the repository root:
+"""Regenerate CL10/Data.lean from the certified companion, the official
+V556 census JSON and the archived result JSONs that carry the certified
+integer books (V539/V126/V548/V549/V565/V372/V259/V270/V272/V403/V418/V78/
+V117/V43/V196/V126). Run from the repository root:
 
     .venv/bin/python LEAN/export_data.py
 """
+import glob
 import json
 import os
 import numpy as np
@@ -48,12 +51,222 @@ def family():
     return fam
 
 
+def archive_json(family):
+    """The official (non-smoke) results JSON of an archived family.
+
+    The family directories sit under different parents
+    (`root_rebuild`, `scales_loopfactor`, `dynamics_spectrum`, …), so the
+    lookup is a glob over the parent; the results file always carries the
+    lowercased family name, which is what separates `v403_run1_SCAFFOLD-BROKEN.json`
+    from the official `v403_fifth_division_scaffold.json`.
+    """
+    hits = sorted(glob.glob(os.path.join(
+        ROOT, "archive/experiments/*", family, "results",
+        family.lower() + ".json")))
+    if len(hits) != 1:
+        print("no single certified artefact for %s: %s"
+              % (family, [os.path.relpath(h, ROOT) for h in hits]))
+        raise SystemExit(1)
+    path = os.path.relpath(hits[0], ROOT)
+    assert "smoke" not in path, path
+    return json.load(open(hits[0]))
+
+
+def field(doc, *keys):
+    cur = doc
+    for k in keys:
+        cur = cur[k]
+    return cur
+
+
+def ln(xs):
+    return "[" + ", ".join(map(str, xs)) + "]"
+
+
+def ll(xss):
+    return "[\n  " + ",\n  ".join(ln(x) for x in xss) + "\n  ]"
+
+
+def lrows(rows):
+    """The multi-line list layout over pre-formatted row strings."""
+    return "[\n  " + ",\n  ".join(rows) + "\n  ]"
+
+
+def lean_tuple(t):
+    return "(" + ", ".join("true" if x is True else
+                           "false" if x is False else str(x) for x in t) + ")"
+
+
+def value_books():
+    """The certified integer books, read from the archived result JSONs.
+
+    Returns a list of (doc-comment, name, Lean type, Lean value) pairs, in
+    emission order. Never a float, never re-typed by hand: every number is
+    read off the artefact that the certification script `V554` books.
+    """
+    v539 = archive_json("V539_mots_ensembles")["data"]
+    v126 = archive_json("V126_loop_enumeration")["data"]
+    v548 = archive_json("V548_factorielle_des_mots")["data"]
+    v549 = archive_json("V549_compte_egal_barreau")["data"]
+    v565 = archive_json("V565_quotients_lectures")
+    v372 = archive_json("V372_torus_singlet_tower_census")["data"]
+    counts = [archive_json(f) for f in
+              ("V259_singlet_kernel_census", "V270_neutral_composite_sector",
+               "V272_dynamical_chain")]
+    ranks = [archive_json(f) for f in
+             ("V403_fifth_division_scaffold",
+              "V418_icosahedral_tensor_extension_tribunal",
+              "V78_lambda_protection", "V117_real_form", "V43_qca_spectrum",
+              "V196_cell_definition")]
+
+    # the word book: V539's per-level counts, cross-checked against V126's
+    # independent enumeration for n = 2..10
+    levels = list(range(1, 13))
+    srow = {n: int(v539["S_n"][str(n)]) for n in levels}
+    mrow = {n: int(v539["mots_n"][str(n)]) for n in levels}
+    cen = {int(r["n"]): r for r in v126["census"]}
+    for n in range(2, 11):
+        assert mrow[n] == 3 ** n == cen[n]["words"], n
+        assert srow[n] == cen[n]["surviving"], n
+    assert field(v126, "sectors", "count") == 3
+    word = [(n, mrow[n], srow[n]) for n in levels]
+
+    # the factorial-completion grid: (n, form 1..6, variant, hit)
+    FORMS = ["v", "1+v", "1/(1+v)", "ln|v|", "v/(1-v)"]
+    grid = v548["t1_grille"]
+    assert len(grid) == int(v548["t1_grille_n_evalues"]) == 246
+    assert not any(r["hit"] for r in grid)
+    grows = []
+    for r in grid:
+        assert r["forme"] in ("F1", "F2", "F3", "F4", "F5", "F6"), r
+        assert r["variante"] in FORMS, r
+        grows.append((int(r["n"]), int(r["forme"][1:]),
+                      FORMS.index(r["variante"]), bool(r["hit"])))
+
+    # the Burnside-style orbit counts of the certified survivor family
+    tc = v549["t1_comptes"]
+    burn = [(n, int(tc["a_%d" % n]), int(tc["b_%d" % n]),
+             int(tc["f_%d" % n])) for n in (6, 8, 9, 10, 12)]
+    extras = [(int(tc["g_10"]), int(tc["h_10"]), int(tc["r_10"]),
+               int(tc["s_10"]))]
+
+    torus, cluster = v372["torus"], v372["cluster_census"]
+    kdims = (int(field(counts[0], "data", "c2_spectrum", "kernel_dim")),
+             int(field(counts[1], "data", "kernel_dim")),
+             int(field(counts[2], "data", "chain_kernel_dim")))
+    rank = [int(field(ranks[0], "data", "adjoint_table", "basis_rank")),
+            int(field(ranks[1], "data", "t0_v", "burnside_rank")),
+            int(field(ranks[2], "data", "n_A")),
+            int(field(ranks[3], "data", "T1", "intertwiner_rank")),
+            int(field(ranks[3], "data", "T1", "intertwiner_nullity")),
+            int(field(ranks[4], "data", "one_object", "n_levels")),
+            int(field(ranks[5], "data", "content", "levels")),
+            int(field(v126, "sectors", "count"))]
+
+    return [
+        ("""The word book: the certified free-word and survivor counts per
+level, `n = 1..12`, as `(n, 3^n, S_n)`. Source: the `S_n`/`mots_n` tables of
+V539 (`v539_mots_ensembles.json`), cross-checked by this exporter against the
+independent V126 enumeration (`v126_loop_enumeration.json`, `data.census`,
+`n = 2..10`). The survivor predicate is V539's float-thresholded Cartan test on
+`complex128`, so the exact zero test is *certified through that run*, not proved
+over the angle layer (which carries the transcendental `cos(1/5)`, `sin(1/5)` of
+`CL10_ANGLE = 1/5`).""",
+         "wordBook", "List (Nat × Nat × Nat)",
+         lrows([lean_tuple(t) for t in word])),
+        ("""The factorial-completion grid: the 246 factorial-shaped forms
+`(n, form 1..6, variant, hit)` scanned by V548 (`t1_grille`,
+`t1_grille_n_evalues = 246`), variant index into the frozen order
+`v, 1+v, 1/(1+v), ln|v|, v/(1-v)`. Every booked row has `hit = false`; the
+exporter asserts both the row count and the emptiness of the hit set.""",
+         "factorialGrid", "List (Nat × Nat × Nat × Bool)",
+         lrows([lean_tuple(t) for t in grows])),
+        ("""The orbit-count book of the certified survivor family:
+`(n, a_n, b_n, f_n)` for `n` in `{6, 8, 9, 10, 12}`, from V549
+(`t1_comptes`). V549's own verdict is `COMPTE-HORS-BARREAU` with
+`pass = False` (no count equals its rung); the integers are booked by V554
+and are what this book carries.""",
+         "burnsideBook", "List (Nat × Nat × Nat × Nat)",
+         lrows([lean_tuple(t) for t in burn])),
+        ("""The orbit extras at `n = 10` booked by V549:
+`(g_10, h_10, r_10, s_10)`; the script's own guard is
+`assert (S_10 - g_10) % 5 == 0` with `s_10 = (S_10 - g_10) / 5`
+(script lines 262-283), which `CL10.Words.orbit_count_derived` re-decides over
+the certified `S 10`.""",
+         "orbitExtras", "List (Nat × Nat × Nat × Nat)",
+         lrows([lean_tuple(t) for t in extras])),
+        ("""The reading-count book: the `n_lectures = 626` readings of V565
+(`n_paires = 195625 = Nat.choose 626 2` is derived in the kernel, not booked
+here as a list).""",
+         "quotientBook", "List Nat", ln([int(v565["n_lectures"])])),
+        ("The booked `n_hits` of the same V565 pair scan.",
+         "quotientHits", "Nat", str(int(v565["n_hits"]))),
+        ("""The torus composite book: `(sites, bonds, adjacent_pairs,
+bond_orbits)` from V372 (`data.torus`) — the 8-site cube with its 12 bonds.""",
+         "torusBook", "List (Nat × Nat × Nat × Nat)",
+         lrows([lean_tuple((int(torus["sites"]), int(torus["bonds"]),
+                         int(torus["adjacent_pairs"]),
+                         int(torus["bond_orbits"]))) ])),
+        ("""The singlet-cluster census of the same V372 artefact:
+`(ker_ell1, ker_ell2, dim_ell1_fiber, dim_ell2_fiber)`.""",
+         "clusterCensus", "List (Nat × Nat × Nat × Nat)",
+         lrows([lean_tuple((int(cluster["ker_ell1"]), int(cluster["ker_ell2"]),
+                         int(cluster["dim_ell1_fiber"]),
+                         int(cluster["dim_ell2_fiber"]))) ])),
+        ("""The kernel-dimension book: `V259` `c2_spectrum.kernel_dim`,
+`V270` `kernel_dim`, `V272` `chain_kernel_dim`. The `0` is a *measured*
+emptiness over the `6^3` grid of V259, not a proved one.""",
+         "kernelDims", "List (Nat × Nat × Nat)",
+         lrows([lean_tuple(kdims)])),
+        ("""The rank book: `V403` `adjoint_table.basis_rank`, `V418`
+`t0_v.burnside_rank`, `V78` `n_A` (the size of the traceless-Hermitian
+perturbation sample), `V117` `T1.intertwiner_rank` and
+`T1.intertwiner_nullity`, `V43` `one_object.n_levels`, `V196`
+`content.levels`, `V126` `sectors.count`. All eight are ranks or counts taken
+by `numpy.linalg.matrix_rank` or by enumeration; the kernel ties each to its
+exact shape, not to the measurement.""",
+         "rankBook", "List Nat", ln(rank)),
+    ]
+
+
+BUCKETS = ("canonique", "rotation", "renverse", "adjacent", "etape", "melange")
+
+
+def bucket(name):
+    if name == "canonique":
+        return "canonique"
+    for tag in BUCKETS[1:]:
+        if name.startswith(tag):
+            return tag
+    raise AssertionError(name)
+
+
+def composition_books(fam, closed_names):
+    """The V556 census split by family bucket, and the same split for the
+    orderings that keep the order-eight closure at the quarter clock."""
+    tags = [bucket(n) for n, _p in fam]
+    comp = [tags.count(t) for t in BUCKETS]
+    ctags = [bucket(n) for n, _p in fam if n in closed_names]
+    ccomp = [ctags.count(t) for t in BUCKETS]
+    assert sum(comp) == len(fam) == 299 and sum(ccomp) == len(closed_names) == 79
+    return [
+        ("""The V556 ordering census split by family bucket — canonical, the 44
+nontrivial cyclic rotations, reversal, the 44 adjacent transpositions, the 9
+stage reversals, the 200 seeded shuffles. Computed from the frozen family
+above, never typed.""",
+         "censusComposition", "List Nat", ln(comp)),
+        ("""The same buckets restricted to the `79` orderings that keep the
+order-eight closure at the quarter clock (`data.fermetures_pi4`): `1` canonical,
+`44` rotations, `1` reversal, `7` transpositions of commuting factor pairs, `2`
+stage reversals, `24` of the `200` shuffles.""",
+         "closedComposition", "List Nat", ln(ccomp)),
+    ]
+
+
 def main():
     hdata = generator_data()
     fam = family()
-    cen = json.load(open(os.path.join(
-        ROOT, "archive/experiments/root_rebuild/V556_census_ordres/"
-             "results/v556_census_ordres.json")))["data"]["census"]
+    cen = archive_json("V556_census_ordres")["data"]["census"]
     closed_names = set(cen["fermetures_pi4"])
     pairs = [(a, b) for a in range(10) for b in range(a + 1, 10)]
 
@@ -64,19 +277,21 @@ def main():
     closed = [encode(p) for n, p in fam if n in closed_names]
     assert len(census) == 299 and len(closed) == 79
 
-    def ln(xs):
-        return "[" + ", ".join(map(str, xs)) + "]"
-
-    def ll(xss):
-        return "[\n  " + ",\n  ".join(ln(x) for x in xss) + "\n  ]"
-
-    head = HEAD
-    arms = "".join("  | \u27e8%d, _\u27e9 => %s\n"
-                   % (a, ln([q + r * 100 for q, r in hdata[a]]))
-                   for a in range(10))
+    hblock = ("def hdataAll : List (List Nat) :=\n  [\n"
+              + ",\n".join("  " + ln([q + r * 100 for q, r in hdata[a]])
+                           for a in range(10))
+              + "\n  ]\n\n"
+              + "def hdata (a : Fin 10) : List Nat := (hdataAll.getD a.val [])\n")
     tail = TAIL % (ln([10 * a + b for a, b in pairs]), ll(census), ll(closed))
+    books = ("\n/-! ## The certified value books\n\n"
+             "Integers read off the archived result JSONs by "
+             "`LEAN/export_data.py`,\nnever re-typed; each book names its "
+             "artefact in its own doc-comment.\n-/") + "\n" + "\n".join(
+        "/--\n%s\n-/\ndef %s : %s := %s\n" % (doc, name, ty, val)
+        for doc, name, ty, val
+        in value_books() + composition_books(fam, closed_names))
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
-        fh.write(head + arms + tail)
+        fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")
 
 
@@ -85,15 +300,18 @@ Raw data for the CL10 formalization, copied from the certified companion
 (`cl10/clifford.py`) and the official V556 census JSON. Generated by
 `LEAN/export_data.py`, never re-typed by hand.
 -/
+module
 import Mathlib
+
+@[expose] public section
+
+set_option maxRecDepth 60000
 
 /-! ## The ten Clifford generators as monomial data
 
 `hdata a ! i = (sigma i, phase i)`: the generator `h_a` has its only nonzero
 entry on row `i` at column `sigma i`, equal to `i ^ phase i`, phases in
 `{1, i, -1, -i}` (Gaussian integers). -/
-def hdata : Fin 10 → List (Nat × Nat) := fun a =>
-  match a with
 """
 
 TAIL = """

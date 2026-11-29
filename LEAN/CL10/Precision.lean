@@ -9,6 +9,7 @@ Everything here is a decidable computation on certified integers, so the kernel
 - not a float, not compiled code - closes it. The docstrings state which proofs
 are kernel (`decide`, `norm_num`).
 -/
+import CL10.Data
 import CL10.Link
 import CL10.Matter
 
@@ -196,3 +197,43 @@ theorem tower_distinct :
 
 /-- Exact-integer consistency: `32 + 288 + 1120 = 1440` (paper Section 5). -/
 theorem tower_count : 32 + 288 + 1120 = 1440 := by decide
+
+/-! ## The printed deviations, bracketed (the books of `Data.lean`)
+
+The tower of Section 5 is a measurement on floats; what the kernel can own is the
+*arithmetic of the printed numbers*: that the printed Casimir roundings are within
+`1e-13` of the integers they are read as, that the truncated link module counts to
+`256`, and that the booked kernel dimensions decompose as the paper's channel split
+says. The spectrum itself — the eigenvectors, the `6^3` grid emptiness — stays
+`measured`, not derived; the certified datum is the artefact named in each comment.
+-/
+
+/-- The rounding brackets of the printed tower deviations: `44.99999999999993` is
+`45` and `35.99999999999992` is `36`, each to within `1e-13`, and the printed
+eigenvalue floor `9.237e-14` sits below `1e-13` (paper Section 5, Sections 5's tower
+and the neutral composite). These are exact rational proximity facts about the
+decimals the paper prints (`V259 c2_spectrum`, `V270`); the smallest *nonzero*
+Casimir being `45` is still a spectral reading. -/
+theorem casimir_rounding_brackets :
+    |((4499999999999993 : Rat) / 10 ^ 14) - 45| < 1 / 10 ^ 13 ∧
+      |((3599999999999992 : Rat) / 10 ^ 14) - 36| < 1 / 10 ^ 13 ∧
+        (9237 : Rat) / 10 ^ 17 < 1 / 10 ^ 13 := by norm_num
+
+/-- The truncated link module of the neutral channel book is `1 + 45 + 210 = 256`,
+a power of two — the module the entropy table of Section 5 reads (`V555`, `V79` for
+which sector carries which dimension). -/
+theorem link_module_256 : 1 + 45 + 210 = 256 ∧ 256 = 2 ^ 8 := by decide
+
+/-- The kernel-dimension book `Data.kernelDims = (0, 6, 12)`: `V259
+c2_spectrum.kernel_dim`, `V270 kernel_dim`, `V272 chain_kernel_dim`. The `0` is a
+*measured* emptiness — V259 finds no singlet kernel on its `6^3` grid — not a proved
+one; the two nonzero dimensions are counts. -/
+theorem kernel_dim_book :
+    kernelDims.getD 0 (0, 0, 0) = (0, 6, 12) ∧ kernelDims.length = 1 := by decide
+
+/-- The neutral kernel split of Section 5's channel book, `{0, 64, 96} x 2`: three
+Casimir values times two components is the booked `6` of `V270`, and the chain book
+`12` is twice that split. -/
+theorem neutral_kernel_split :
+    3 * 2 = 6 ∧ (kernelDims.getD 0 (0, 0, 0)).2.1 = 6 ∧
+      (kernelDims.getD 0 (0, 0, 0)).2.2 = 12 := by decide

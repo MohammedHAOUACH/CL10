@@ -9,6 +9,7 @@ each that is an exact identity into the proof kernel, and states precisely what
 stays empirical.
 -/
 import CL10.Clifford
+import CL10.Data
 import CL10.Link
 import CL10.Matter
 import CL10.Precision
@@ -617,3 +618,36 @@ theorem block_layout_modal :
     (blockLayoutCadjs.filter fun c => c = 7).length = 148328 := by native_decide
 theorem canonical_layout_below_ceiling :
     cadjOf pairs45 = 7 ∧ cadjOf pairs45 < blockLayoutCeiling := by native_decide
+
+/-! ## The torus and cluster books (Section 7's composite tower)
+
+`V372`'s torus and cluster censuses are integer books (`data.torus`,
+`data.cluster_census`), and their arithmetic closes: the bond-pair count, the bond
+count from the orbits, and the two fiber dimensions as products of the `45` link
+generators with the word layers. Which channels bind (`ell = 1` pure phase,
+`ell = 2` binding) is the physics the artefact certifies; the kernel owns the
+products. -/
+
+/-- The torus book: `2` orientations per bond times `12` bonds gives the `24`
+adjacent pairs, and `8` sites times `3` bond orbits over `2` recovers the `12` bonds
+— the three orbits being the three coordinate directions of the cube. -/
+theorem torus_book_counts :
+    2 * 12 = 24 ∧ 8 * 3 / 2 = 12 ∧
+      torusBook.getD 0 (0, 0, 0, 0) = (8, 12, 24, 3) := by decide
+
+/-- The cluster fiber arithmetic: the `ell = 1` fiber is `45 x 1024 = 46080`, the
+`ell = 2` fiber `45 x 46080 = 2073600`, and the word layer `1024 = 2^10` — the
+`45` link generators tensored with the bond-word layers, exactly as the census
+prints them. -/
+theorem cluster_fiber_arith :
+    45 * 1024 = 46080 ∧ 45 * 46080 = 2073600 ∧ 1024 = 2 ^ 10 := by
+  set_option maxRecDepth 4000000 in decide
+
+/-- The booked cluster kernel dimensions (`ker_ell1 = 2`, `ker_ell2 = 6`) with the
+ordering the tower needs (`2 < 6`: the `ell = 1` channel alone cannot bind), and the
+`bond_orbits = 3` tie to the three coordinate directions. -/
+theorem cluster_kernel_dims :
+    clusterCensus.getD 0 (0, 0, 0, 0) = (2, 6, 46080, 2073600) ∧
+      (clusterCensus.getD 0 (0, 0, 0, 0)).1 <
+        (clusterCensus.getD 0 (0, 0, 0, 0)).2.1 ∧
+        (torusBook.getD 0 (0, 0, 0, 0)).2.2.2 = 3 := by decide

@@ -422,3 +422,379 @@ def closed : List (List Nat) := [
   [37, 26, 5, 3, 19, 59, 36, 78, 29, 9, 47, 57, 16, 49, 13, 67, 18, 2, 38, 8, 58, 24, 45, 79, 4, 27, 14, 12, 68, 25, 56, 1, 23, 69, 46, 39, 15, 7, 34, 35, 89, 28, 6, 17, 48],
   [78, 15, 59, 6, 46, 89, 67, 29, 25, 45, 5, 7, 47, 1, 34, 12, 4, 16, 24, 57, 56, 3, 27, 8, 48, 37, 18, 9, 58, 36, 23, 39, 28, 2, 13, 38, 35, 49, 17, 69, 79, 19, 14, 68, 26]
   ]
+
+/-! ## The certified value books
+
+Integers read off the archived result JSONs by `LEAN/export_data.py`,
+never re-typed; each book names its artefact in its own doc-comment.
+-/
+/--
+The word book: the certified free-word and survivor counts per
+level, `n = 1..12`, as `(n, 3^n, S_n)`. Source: the `S_n`/`mots_n` tables of
+V539 (`v539_mots_ensembles.json`), cross-checked by this exporter against the
+independent V126 enumeration (`v126_loop_enumeration.json`, `data.census`,
+`n = 2..10`). The survivor predicate is V539's float-thresholded Cartan test on
+`complex128`, so the exact zero test is *certified through that run*, not proved
+over the angle layer (which carries the transcendental `cos(1/5)`, `sin(1/5)` of
+`CL10_ANGLE = 1/5`).
+-/
+def wordBook : List (Nat × Nat × Nat) := [
+  (1, 3, 3),
+  (2, 9, 9),
+  (3, 27, 27),
+  (4, 81, 81),
+  (5, 243, 243),
+  (6, 729, 729),
+  (7, 2187, 2187),
+  (8, 6561, 6560),
+  (9, 19683, 19472),
+  (10, 59049, 55326),
+  (11, 177147, 169182),
+  (12, 531441, 419997)
+  ]
+
+/--
+The factorial-completion grid: the 246 factorial-shaped forms
+`(n, form 1..6, variant, hit)` scanned by V548 (`t1_grille`,
+`t1_grille_n_evalues = 246`), variant index into the frozen order
+`v, 1+v, 1/(1+v), ln|v|, v/(1-v)`. Every booked row has `hit = false`; the
+exporter asserts both the row count and the emptiness of the hit set.
+-/
+def factorialGrid : List (Nat × Nat × Nat × Bool) := [
+  (3, 1, 0, false),
+  (3, 1, 1, false),
+  (3, 1, 2, false),
+  (3, 1, 3, false),
+  (3, 2, 0, false),
+  (3, 2, 1, false),
+  (3, 2, 2, false),
+  (3, 2, 4, false),
+  (3, 2, 3, false),
+  (3, 3, 0, false),
+  (3, 3, 1, false),
+  (3, 3, 2, false),
+  (3, 3, 3, false),
+  (3, 4, 0, false),
+  (3, 4, 1, false),
+  (3, 4, 2, false),
+  (3, 4, 4, false),
+  (3, 4, 3, false),
+  (3, 5, 0, false),
+  (3, 5, 1, false),
+  (3, 5, 2, false),
+  (3, 5, 3, false),
+  (3, 6, 0, false),
+  (3, 6, 1, false),
+  (3, 6, 2, false),
+  (3, 6, 3, false),
+  (4, 1, 0, false),
+  (4, 1, 1, false),
+  (4, 1, 2, false),
+  (4, 1, 3, false),
+  (4, 2, 0, false),
+  (4, 2, 1, false),
+  (4, 2, 2, false),
+  (4, 2, 4, false),
+  (4, 2, 3, false),
+  (4, 3, 0, false),
+  (4, 3, 1, false),
+  (4, 3, 2, false),
+  (4, 3, 4, false),
+  (4, 3, 3, false),
+  (4, 4, 0, false),
+  (4, 4, 1, false),
+  (4, 4, 2, false),
+  (4, 4, 4, false),
+  (4, 4, 3, false),
+  (4, 5, 0, false),
+  (4, 5, 1, false),
+  (4, 5, 2, false),
+  (4, 5, 3, false),
+  (4, 6, 0, false),
+  (4, 6, 1, false),
+  (4, 6, 2, false),
+  (4, 6, 3, false),
+  (5, 1, 0, false),
+  (5, 1, 1, false),
+  (5, 1, 2, false),
+  (5, 1, 3, false),
+  (5, 2, 0, false),
+  (5, 2, 1, false),
+  (5, 2, 2, false),
+  (5, 2, 4, false),
+  (5, 2, 3, false),
+  (5, 3, 0, false),
+  (5, 3, 1, false),
+  (5, 3, 2, false),
+  (5, 3, 4, false),
+  (5, 3, 3, false),
+  (5, 4, 0, false),
+  (5, 4, 1, false),
+  (5, 4, 2, false),
+  (5, 4, 4, false),
+  (5, 4, 3, false),
+  (5, 5, 0, false),
+  (5, 5, 1, false),
+  (5, 5, 2, false),
+  (5, 5, 3, false),
+  (5, 6, 0, false),
+  (5, 6, 1, false),
+  (5, 6, 2, false),
+  (5, 6, 3, false),
+  (6, 1, 0, false),
+  (6, 1, 1, false),
+  (6, 1, 2, false),
+  (6, 1, 3, false),
+  (6, 2, 0, false),
+  (6, 2, 1, false),
+  (6, 2, 2, false),
+  (6, 2, 4, false),
+  (6, 2, 3, false),
+  (6, 3, 0, false),
+  (6, 3, 1, false),
+  (6, 3, 2, false),
+  (6, 3, 4, false),
+  (6, 3, 3, false),
+  (6, 4, 0, false),
+  (6, 4, 1, false),
+  (6, 4, 2, false),
+  (6, 4, 4, false),
+  (6, 4, 3, false),
+  (6, 5, 0, false),
+  (6, 5, 1, false),
+  (6, 5, 2, false),
+  (6, 5, 3, false),
+  (6, 6, 0, false),
+  (6, 6, 1, false),
+  (6, 6, 2, false),
+  (6, 6, 3, false),
+  (7, 1, 0, false),
+  (7, 1, 1, false),
+  (7, 1, 2, false),
+  (7, 1, 4, false),
+  (7, 1, 3, false),
+  (7, 2, 0, false),
+  (7, 2, 1, false),
+  (7, 2, 2, false),
+  (7, 2, 3, false),
+  (7, 3, 0, false),
+  (7, 3, 1, false),
+  (7, 3, 2, false),
+  (7, 3, 4, false),
+  (7, 3, 3, false),
+  (7, 4, 0, false),
+  (7, 4, 1, false),
+  (7, 4, 2, false),
+  (7, 4, 4, false),
+  (7, 4, 3, false),
+  (7, 5, 0, false),
+  (7, 5, 1, false),
+  (7, 5, 2, false),
+  (7, 5, 3, false),
+  (7, 6, 0, false),
+  (7, 6, 1, false),
+  (7, 6, 2, false),
+  (7, 6, 3, false),
+  (8, 1, 0, false),
+  (8, 1, 1, false),
+  (8, 1, 2, false),
+  (8, 1, 4, false),
+  (8, 1, 3, false),
+  (8, 2, 0, false),
+  (8, 2, 1, false),
+  (8, 2, 2, false),
+  (8, 2, 3, false),
+  (8, 3, 0, false),
+  (8, 3, 1, false),
+  (8, 3, 2, false),
+  (8, 3, 4, false),
+  (8, 3, 3, false),
+  (8, 4, 0, false),
+  (8, 4, 1, false),
+  (8, 4, 2, false),
+  (8, 4, 4, false),
+  (8, 4, 3, false),
+  (8, 5, 0, false),
+  (8, 5, 1, false),
+  (8, 5, 2, false),
+  (8, 5, 4, false),
+  (8, 5, 3, false),
+  (8, 6, 0, false),
+  (8, 6, 1, false),
+  (8, 6, 2, false),
+  (8, 6, 3, false),
+  (9, 1, 0, false),
+  (9, 1, 1, false),
+  (9, 1, 2, false),
+  (9, 1, 4, false),
+  (9, 1, 3, false),
+  (9, 2, 0, false),
+  (9, 2, 1, false),
+  (9, 2, 2, false),
+  (9, 2, 3, false),
+  (9, 3, 0, false),
+  (9, 3, 1, false),
+  (9, 3, 2, false),
+  (9, 3, 4, false),
+  (9, 3, 3, false),
+  (9, 4, 0, false),
+  (9, 4, 1, false),
+  (9, 4, 2, false),
+  (9, 4, 4, false),
+  (9, 4, 3, false),
+  (9, 5, 0, false),
+  (9, 5, 1, false),
+  (9, 5, 2, false),
+  (9, 5, 4, false),
+  (9, 5, 3, false),
+  (9, 6, 0, false),
+  (9, 6, 1, false),
+  (9, 6, 2, false),
+  (9, 6, 3, false),
+  (10, 1, 0, false),
+  (10, 1, 1, false),
+  (10, 1, 2, false),
+  (10, 1, 4, false),
+  (10, 1, 3, false),
+  (10, 2, 0, false),
+  (10, 2, 1, false),
+  (10, 2, 2, false),
+  (10, 2, 3, false),
+  (10, 3, 0, false),
+  (10, 3, 1, false),
+  (10, 3, 2, false),
+  (10, 3, 4, false),
+  (10, 3, 3, false),
+  (10, 4, 0, false),
+  (10, 4, 1, false),
+  (10, 4, 2, false),
+  (10, 4, 4, false),
+  (10, 4, 3, false),
+  (10, 5, 0, false),
+  (10, 5, 1, false),
+  (10, 5, 2, false),
+  (10, 5, 4, false),
+  (10, 5, 3, false),
+  (10, 6, 0, false),
+  (10, 6, 1, false),
+  (10, 6, 2, false),
+  (10, 6, 3, false),
+  (11, 1, 0, false),
+  (11, 1, 1, false),
+  (11, 1, 2, false),
+  (11, 1, 4, false),
+  (11, 1, 3, false),
+  (11, 2, 0, false),
+  (11, 2, 1, false),
+  (11, 2, 2, false),
+  (11, 2, 3, false),
+  (11, 3, 0, false),
+  (11, 3, 1, false),
+  (11, 3, 2, false),
+  (11, 3, 4, false),
+  (11, 3, 3, false),
+  (11, 4, 0, false),
+  (11, 4, 1, false),
+  (11, 4, 2, false),
+  (11, 4, 4, false),
+  (11, 4, 3, false),
+  (11, 5, 0, false),
+  (11, 5, 1, false),
+  (11, 5, 2, false),
+  (11, 5, 3, false),
+  (11, 6, 0, false),
+  (11, 6, 1, false),
+  (11, 6, 2, false),
+  (11, 6, 4, false),
+  (11, 6, 3, false)
+  ]
+
+/--
+The orbit-count book of the certified survivor family:
+`(n, a_n, b_n, f_n)` for `n` in `{6, 8, 9, 10, 12}`, from V549
+(`t1_comptes`). V549's own verdict is `COMPTE-HORS-BARREAU` with
+`pass = False` (no count equals its rung); the integers are booked by V554
+and are what this book carries.
+-/
+def burnsideBook : List (Nat × Nat × Nat × Nat) := [
+  (6, 130, 116, 3),
+  (8, 833, 810, 2),
+  (9, 2170, 2161, 2),
+  (10, 5556, 5512, 2),
+  (12, 35055, 34954, 2)
+  ]
+
+/--
+The orbit extras at `n = 10` booked by V549:
+`(g_10, h_10, r_10, s_10)`; the script's own guard is
+`assert (S_10 - g_10) % 5 == 0` with `s_10 = (S_10 - g_10) / 5`
+(script lines 262-283), which `CL10.Words.orbit_count_derived` re-decides over
+the certified `S 10`.
+-/
+def orbitExtras : List (Nat × Nat × Nat × Nat) := [
+  (6, 202, 202, 11064)
+  ]
+
+/--
+The reading-count book: the `n_lectures = 626` readings of V565
+(`n_paires = 195625 = Nat.choose 626 2` is derived in the kernel, not booked
+here as a list).
+-/
+def quotientBook : List Nat := [626]
+
+/--
+The booked `n_hits` of the same V565 pair scan.
+-/
+def quotientHits : Nat := 8
+
+/--
+The torus composite book: `(sites, bonds, adjacent_pairs,
+bond_orbits)` from V372 (`data.torus`) — the 8-site cube with its 12 bonds.
+-/
+def torusBook : List (Nat × Nat × Nat × Nat) := [
+  (8, 12, 24, 3)
+  ]
+
+/--
+The singlet-cluster census of the same V372 artefact:
+`(ker_ell1, ker_ell2, dim_ell1_fiber, dim_ell2_fiber)`.
+-/
+def clusterCensus : List (Nat × Nat × Nat × Nat) := [
+  (2, 6, 46080, 2073600)
+  ]
+
+/--
+The kernel-dimension book: `V259` `c2_spectrum.kernel_dim`,
+`V270` `kernel_dim`, `V272` `chain_kernel_dim`. The `0` is a *measured*
+emptiness over the `6^3` grid of V259, not a proved one.
+-/
+def kernelDims : List (Nat × Nat × Nat) := [
+  (0, 6, 12)
+  ]
+
+/--
+The rank book: `V403` `adjoint_table.basis_rank`, `V418`
+`t0_v.burnside_rank`, `V78` `n_A` (the size of the traceless-Hermitian
+perturbation sample), `V117` `T1.intertwiner_rank` and
+`T1.intertwiner_nullity`, `V43` `one_object.n_levels`, `V196`
+`content.levels`, `V126` `sectors.count`. All eight are ranks or counts taken
+by `numpy.linalg.matrix_rank` or by enumeration; the kernel ties each to its
+exact shape, not to the measurement.
+-/
+def rankBook : List Nat := [55, 25, 50, 32, 1, 32, 36, 3]
+
+/--
+The V556 ordering census split by family bucket — canonical, the 44
+nontrivial cyclic rotations, reversal, the 44 adjacent transpositions, the 9
+stage reversals, the 200 seeded shuffles. Computed from the frozen family
+above, never typed.
+-/
+def censusComposition : List Nat := [1, 44, 1, 44, 9, 200]
+
+/--
+The same buckets restricted to the `79` orderings that keep the
+order-eight closure at the quarter clock (`data.fermetures_pi4`): `1` canonical,
+`44` rotations, `1` reversal, `7` transpositions of commuting factor pairs, `2`
+stage reversals, `24` of the `200` shuffles.
+-/
+def closedComposition : List Nat := [1, 44, 1, 7, 2, 24]

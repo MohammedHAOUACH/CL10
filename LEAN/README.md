@@ -7,7 +7,12 @@ identité est vérifiée par le noyau Lean (`decide` / `native_decide` /
 règles exactes), pas par un flottant. Les données embarquées (tables
 `f_ABC`, comptages de survivants, classes de phase) sont les entiers
 certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
-Compte : 322 théorèmes et lemmes (305 théorèmes, 17 lemmes), `lake build`
+Les **livres de valeurs** (livre des mots V539/V126, grille factorielle
+V548, orbites V549, lectures V565, tore et amas V372, noyaux
+V259/V270/V272, rangs V403/V418/V78/V117/V43/V196) sont importés comme
+*données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
+porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
+Compte : 356 théorèmes et lemmes (337 théorèmes, 19 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -54,6 +59,16 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | §4.4 : platitude quadratique de `Γ` **par construction** des poids améliorés `(1,2,0)` — aucun terme linéaire (moments premiers pondérés nuls), forme quadratique isotrope (second moments égaux `1·2 + 2·8 = 18`, termes croisés nuls) : l'exposant `2` de la dispersion n'est pas une pente ajustée | `CL10/Remedy.lean` | `imp_linear_sum_vanishes`, `imp_quadratic_form_value` | V555 ; `remedy_residuals.py` |
 | §8 : **l'ombre des six « ne fait pas »** — la *raison* de chaque limite est décidée : moments entiers du jeu de nœuds de la coquille des faces (`Σ t tᵀ = 8·I` au degré 2, quartique `96` le long de la grande diagonale contre `72` pour la loi isotrope calibrée sur l'axe, écart `24` → pas de limite continue) ; les douze directions portent une **structure certifiée unique** (amplitude de Wilson `2`, norme `2`, |charge| `1`) → le mode chiral léger n'est pas sélectionnable ; traces des `1024` mots du groupe monomial (`32` à l'identité seule, `0` ailleurs, aucune partie imaginaire) → pas d'invariant CP-odd à un mot ; livret des barreaux `3`/`10` apparié + parité B = la partition des barreaux ; coût de liaison `96/5 < 144/5` strictement positif → cinématique seule | `CL10/Limits.lean` | `faceShell_nodup`, `node_moment2_isotropic`, `node_moment4_axis`/`_face_diagonal`/`_body_diagonal`, `node_quartic_not_isotropic`, `node_structure_homogeneous`, `node_charge_magnitude_homogeneous`, `Φ_diag`, `subsets_card`, `trace_h_zero`, `trace_h_pair`, `basisTrace_zero_off_identity`, `no_imaginary_word_trace`, `massBook_pairing`, `rung_book_two_rungs`, `rung_decade_gap`, `bParity_involution`, `grading_matches_rungs`, `ladder_cost_positive` | table 3 (les douze directions `faceShell`/`faceChir`, `Openings.lean`) ; `cl10/cell.py` + config `cell` (`rung_A = 3`, `rung_B = 10`) ; `cl10/continuum.py` (petits groupes d'ordre `4`, compteurs de Molien, degré `4`) ; V269 (échelle de canaux `{0, 64, 96}`) ; compagnon `LEAN/limits_residuals.py` (GPU 0, 32 threads) |
 | Théorème 11 (loi de phase de la décimation) : le déterminant du bloc « conservé + supprimé » du fibré à une particule se factorise par le complément de Schur du bloc conservé — la loi est énoncée **avec son hypothèse** (`A` inversible, et `det A ≠ 0` dans la forme quotient), donc l'additivité des angles est la multiplicativité des déterminants ; les quatre portes `V72` réalisent la loi sur flottants (leurs valeurs restent mesurées) | `CL10/Limits.lean` | `schur_phase_law`, `schur_quotient` | V72 ; Mathlib `Matrix.det_fromBlocks₁₁` |
+| Passe de valeurs — livre des mots (§6.1) : le triplet `(n, 3^n, S_n)` de V539 est une **table** importée, croisée avec l'énumération indépendante de V126 ; le compte libre est `3^n` à chaque niveau relou, la colonne des survivants est celle de la table 4, et le déficit `mots n − S n` est décidé (`0` jusqu'à `n = 7`, puis `1, 211, 3723, 7965, 111444`) — le prédicat de survie (seuil de Cartan `1e-13` de V539 sur `complex128`) reste un fait certifié de la mesure, pas un théorème | `CL10/Words.lean` | `word_words_pow`, `S_book_matches_Slist`, `S_deficit_values` | V539 + V126 |
+| Passe de valeurs — négatifs du §7 : `246` formes factorielles et leurs `0` succès (propriété de liste sur la grille certifiée), le livret d'orbites de V549 avec sa propre garde `5 ∣ S_10 − g_10` et `s_10 = (S_10 − g_10)/5` re-décidées (verdict d'archive `COMPTE-HORS-BARREAU`), `195625 = Nat.choose 626 2` paires lues sur `626` lectures avec `8` touches, l'ancre `μ` encadrée par `(298/100)^10 < S_10 < (299/100)^10`, les rapports `0.82`/`0.77` en inégalités rationnelles contre le facteur imprimé | `CL10/Words.lean` | `factorialGrid_neg`, `burnside_values`, `g10`, `orbit_count_derived`, `quotient_pairs_choose`, `quotient_hits_eight`, `mu_bracket_rat`, `factorialTarget`, `factorial_completion_rat` | V548/V549/V565 |
+| Passe de valeurs — secteurs de `T·L` : exactement trois secteurs distincts, et le compte certifié des secteurs vaut `3` | `CL10/Loop.lean` | `sectorEigs`, `sector_count_three` | V565 |
+| Passe de valeurs — positions de croisement (§6.2) : les quatre abscisses certifiées sont des décimales exactes **dans** `(0, π/2)` (bornes grossières de `π` seulement) et ne sont égales à aucun poids d'horloge fermé (`1`, `237`, `59049`), à la cible imprimée, au couplage `1/5` ni à l'angle fermé `π/4` — l'intervalle est noyau, le recensement d'égalités est compilé, la séparation d'avec `π/4` est une tactique ordinaire | `CL10/Loop.lean` | `crossingAbscissae`, `crossing_Ioo`, `crossings_in_interval`, `clockClassWeights`, `targetDecimal`, `quarterPi_ne_crossing`, `crossings_ne_closed_angles` | V202 |
+| Passe de valeurs — facteur de boucle encadré, jamais calculé : `1/64 < 1/(16π) < 1/48`, la même réciproque entre les bornes de `π` à vingt chiffres que prouve l'arbre épinglé, les dix-sept chiffres imprimés à `1e-17` de l'exact, et marge `> 3/1000` sur les deux complétions factorielles — les chiffres restent le float64 de V126 | `CL10/Loop.lean` | `loop_factor_pi_bracket`, `loop_factor_pi_bracket_d20`, `loop_factor_rounded`, `loop_factor_vs_rats` | V126 |
+| Passe de valeurs — tailles de module : `32` = cardinalité du module spineur = nombre de niveaux de l'objet unique (V43), `32 + 2·2 = 36` pour le module cellule (V196), et le rang certifié `32` / nullité `1` de l'intertwineur de la forme réelle (V117) reliés à la même cardinalité — les rangs restent des mesures `numpy.linalg.matrix_rank` ; le noyau décide la **forme** exacte | `CL10/Step.lean` | `module_dim_32`, `cell_levels_36`, `real_form_book_rank` | V43/V196/V117 |
+| Passe de valeurs — les lectures imprimées du §5 : les arrondis de Casimir à `1e-13` près de `45` et `36` (et le plancher `1e-13` des valeurs propres de la tour), le module de lien tronqué `1 + 45 + 210 = 256 = 2^8`, les dimensions de noyau `(0, 6, 12)` et leur répartition de canal `3 × 2` ; le `0` de la grille `6^3` reste la mesure de V259 | `CL10/Precision.lean` | `casimir_rounding_brackets`, `link_module_256`, `kernel_dim_book`, `neutral_kernel_split` | V259/V270/V272 |
+| Passe de valeurs — tore et amas (§5, théorème 8/9) : `2·12 = 24` paires adjacentes, `8·3/2 = 12` liaisons dont les `3` orbites sont les directions de coordonnées, fibrés `45·1024 = 46080` et `45·46080 = 2073600` avec la couche de mots `1024 = 2^10`, noyaux de canal `2 < 6` (le canal `ℓ = 1` seul ne peut pas lier) | `CL10/Openings.lean` | `torus_book_counts`, `cluster_fiber_arith`, `cluster_kernel_dims` | V372 |
+| Passe de valeurs — recensements d'ordre (§4.3 et §8) : `census.length = 299`, `closed.length = 79`, et les compositions imprimées `[1,44,1,44,9,200]` / `[1,44,1,7,2,24]` sont **lues** sur la même famille gelée (la partition `[220,79]` est décidée en arithmétique `Nat`), le taux de clôture est comparé en rationnels (`24/200 < 537/4000 < 79/299`, fractions réduites) | `CL10/Orders.lean` | `orderCensus_lengths`, `censusComposition`, `closedComposition`, `orderCensus_partition`, `closure_rates_rat` | V556 |
+| Passe de valeurs — livrets de la table 1 et de l'échafaudage adjoint : les `6` lignes de la table de charges relues, et le rang certifié `55` de la base adjointe (V403) confronté à sa forme exacte `Nat.choose 11 2 = 55` | `CL10/Matter.lean`, `CL10/Link.lean`, `CL10/Composite.lean` | `charge_book_count`, `adjoint_basis_rank_fiftyfive` | V196/V403 |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
@@ -74,11 +89,22 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 - L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre, le **facteur de boucle**, et l'unité du réseau (convention déclarée, sans énoncé Lean — un théorème sur « aucune longueur physique » parlerait des unités, pas des entiers).
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-noyau Lean. Les preuves `native_decide` (101 occurrences, dont trois sites
+noyau Lean. Les preuves `native_decide` (114 sites de preuve, dont trois
 dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
 consigné ici, pas caché.
+
+**Sondage du site compilé ajouté par la passe de valeurs**
+(`crossings_ne_closed_angles`, `Loop.lean`) : `decide` seul ne réduit pas —
+sonde de 3,7 s bloquée sur `Rat.mul … (10 ^ 16).inv`, c'est-à-dire
+`Rat.inv`/`Rat.normalize`, le même plafond que sur les 40 sites du sondage
+ci-dessous ; `native_decide` ferme le recensement d'égalités en moins d'une
+seconde, très sous le budget de 10 min. Le site reste compilé, et le sondage
+est consigné ici. Aucun autre énoncé de la passe de valeurs ne demande
+`native_decide` : les livres sont fermés par `decide`, les encadrements de
+`1/(16π)` par `positivity` + `linarith` sur les bornes de `π`, les ratios de
+clôture par `norm_num`.
 
 **Audit `native_decide` → `decide` (sondage complet, chaque sonde < 60 s,
 bien sous le budget 10 min/site).** `decide` seul ne réduit en AUCUN des

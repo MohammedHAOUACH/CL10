@@ -13,6 +13,7 @@ lexicographic indexing of `pairs45`; every theorem below is a
 `CL10.Basic`.
 -/
 import CL10.Clifford
+import CL10.Data
 import Mathlib
 
 /-- The certified sparse structure-constant rows: `fRows A B` lists the
@@ -111,3 +112,14 @@ theorem spinor_casimir :
     (Finset.univ : Finset (Fin 45)).sum
       (fun p => if biv p * biv p = 1 then 1 else 0) = 45 := by
   native_decide
+
+/-! ## The adjoint scaffold's basis rank -/
+
+/-- The fifth-division scaffold's adjoint basis has rank `55` (`V403
+adjoint_table.basis_rank`, booked as `rankBook`'s first entry) and its exact shape is
+the binomial of the eleven directions: `Nat.choose 11 2 = 55` bivector generators —
+the same `55` the `11`-direction adjacency of Section 7 counts. The `55` itself comes
+from `numpy.linalg.matrix_rank` (float, `V403` script lines 223-226): the binomial
+identity checks the **shape** of the booked rank, not the measurement. -/
+theorem adjoint_basis_rank_fiftyfive :
+    Nat.choose 11 2 = 55 ∧ rankBook.getD 0 0 = 55 := by decide

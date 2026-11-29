@@ -16,6 +16,7 @@ fields, decided rather than argued.
 -/
 import Mathlib
 import CL10.Matter
+import CL10.Data
 
 /-- The certified phase-class table: `(k, count)` with `k` the integer
 frequency and `count` the number of words in the class (63 classes,
@@ -626,3 +627,154 @@ theorem goldenThird_law : pairMul (pairOfRat 3) goldenThird = golden := by
 theorem goldenThird_sqrt5_nonzero : goldenThird.2 ≠ 0 := by
   simp only [goldenThird]
   norm_num
+
+/-! ## 9c. The value books at the loop layer
+
+Three printed numbers move onto derived ground here: the sector count of the
+`T . L` eigenspaces, the four crossing *positions* of Theorem 10, and the coarse
+bracket of the loop factor. The crossing abscissae themselves are certified
+decimals (`V202 crossings.eta_star`, booked as `list_float`): the scan that finds
+them is a float root-finder, so the kernel owns their **interval** and their
+**distinctness from every certified angle or class value**, not their digits. The
+loop factor is `1 / (16 * pi)`, and `pi` is the one constant here with no rational
+shadow: Mathlib's pinned tree carries `Real.pi_gt_three`, `Real.pi_lt_four` and the
+twenty-digit `Real.pi_gt_d20` / `Real.pi_lt_d20`, which is what the brackets below
+quote. -/
+
+/-- The three `T . L` Casimir eigenspaces of the loop sector: the same triple as
+`Precision.towerEigs`, `Words.minpoly_roots` and `V126 sectors.eigenvalues`, read
+here as a list so that the booked sector count (`V126 sectors.count`, the last
+entry of `Data.rankBook`) has something to be counted. -/
+def sectorEigs : List Int := [-32, -12, 4]
+
+/-- The three sectors are exactly three, distinct, and the booked count is `3`
+(`V126 sectors.count` and `sectors.eigenvalues`, booked as `rankBook`'s last entry
+and this list): the triple is the `T·L` eigenspace reading of the link operator, and
+what is decided here is its distinctness and its count, not the reading. Paper
+Section 6.2 prints the same triple as the tower of Table 5. -/
+theorem sector_count_three :
+    sectorEigs.length = 3 ∧ sectorEigs.Nodup ∧ rankBook.getD 7 0 = 3 := by decide
+
+/-- The four certified crossing abscissae of `F_10` with `1 / (16 * pi)` inside
+`(0, pi/2]` (`V202 crossings.eta_star`), as exact decimals of the printed floats:
+the booked numerator over `10 ^ 16`. -/
+def crossingAbscissae : List Rat :=
+  [1981004295290223 / 10 ^ 16, 5778508619180092 / 10 ^ 16,
+    10048607861890555 / 10 ^ 16, 13473565810237371 / 10 ^ 16]
+
+/-- A certified decimal inside the open half-period: positive, and `2 x <= 27/10`
+puts it below `pi/2` with `Real.pi_gt_three` alone (`2.7 < 3 < pi`). -/
+lemma crossing_Ioo {x : ℝ} (h0 : 0 < x) (hb : (2 : ℝ) * x ≤ 27 / 10) :
+    0 < x ∧ x < Real.pi / 2 := by
+  refine ⟨h0, ?_⟩
+  have h2 : (27 / 10 : ℝ) < 3 := by norm_num
+  have h3 : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  linarith
+
+/-- The count and the interval of Theorem 10's crossings, decided: there are four
+certified abscissae and each lies strictly inside `(0, pi/2)` — the open branch the
+paper draws in Fig. 5. -/
+theorem crossings_in_interval :
+    List.length crossingAbscissae = 4 ∧
+      ∀ x ∈ crossingAbscissae, 0 < (x : ℝ) ∧ (x : ℝ) < Real.pi / 2 := by
+  refine ⟨by decide, ?_⟩
+  rw [crossingAbscissae]
+  intro x hx
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hx
+  rcases hx with rfl | rfl | rfl | rfl
+  · exact crossing_Ioo (by norm_num) (by norm_num)
+  · exact crossing_Ioo (by norm_num) (by norm_num)
+  · exact crossing_Ioo (by norm_num) (by norm_num)
+  · exact crossing_Ioo (by norm_num) (by norm_num)
+
+/-- The certified weights of the closed clock angles (`clock_class_values`:
+`59049 = 3^10` at `eta = 0`, `237` at the odd multiples of `pi/4`, `1` at `pi/2`). -/
+def clockClassWeights : List Rat := [1, 237, 59049]
+
+/-- The loop factor as V126 prints it, in the same denominator form as the crossing
+decimals, for the equality tests below. -/
+def targetDecimal : Rat := 19894367886486918 / 10 ^ 18
+
+/-- A certified decimal is never the closed angle `pi/4`, the only clock angle
+strictly inside `(0, pi/2)`: either `4 x < 3 < pi` or `4 < 4 x` and `pi <= 4`, so the
+coarse `pi` bounds separate all four abscissae from it. -/
+lemma quarterPi_ne_crossing {x : ℝ} (hb : (4 : ℝ) * x < 3 ∨ (4 : ℝ) < 4 * x) :
+    x ≠ Real.pi / 4 := by
+  rcases hb with h | h
+  · have h2 : (3 : ℝ) < Real.pi := Real.pi_gt_three
+    linarith
+  · have h2 : Real.pi ≤ (4 : ℝ) := Real.pi_le_four
+    linarith
+
+/-- "None of the closed or rational angles of the root is a crossing" (Section 6.2),
+on the booked decimals: no abscissa equals a closed clock weight (`1`, `237`,
+`59049`), the printed target, or the declared coupling angle `1 / 5`; and no abscissa
+is the closed angle `pi / 4`. The *certified* half of the paper's sentence
+(`clock_class_values`, `clock_not_target`) is unchanged: the kernel adds the
+positions. -/
+theorem crossings_ne_closed_angles :
+    crossingAbscissae.all (fun x =>
+        (clockClassWeights.all (fun w => !w == x)) && !(x == targetDecimal) &&
+          !(x == (1 / 5 : Rat))) = true ∧
+      ∀ x ∈ crossingAbscissae, (x : ℝ) ≠ Real.pi / 4 := by
+  refine ⟨by native_decide, ?_⟩
+  rw [crossingAbscissae]
+  intro x hx
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hx
+  rcases hx with rfl | rfl | rfl | rfl
+  · exact quarterPi_ne_crossing (by left; norm_num)
+  · exact quarterPi_ne_crossing (by left; norm_num)
+  · exact quarterPi_ne_crossing (by right; norm_num)
+  · exact quarterPi_ne_crossing (by right; norm_num)
+
+/-- The coarse bracket of the loop factor: `1/64 < 1/(16 pi) < 1/48`, from
+`Real.pi_lt_four` and `Real.pi_gt_three` — exact, and deliberately weaker than the
+seventeen digits the paper prints (those stay the companion's float, `V126`). -/
+theorem loop_factor_pi_bracket :
+    (1 : ℝ) / 64 < 1 / (16 * Real.pi) ∧ 1 / (16 * Real.pi) < 1 / 48 := by
+  have hπ : (0 : ℝ) < 16 * Real.pi := by positivity
+  refine ⟨?_, ?_⟩
+  · refine (one_div_lt_one_div (by positivity : (0 : ℝ) < 64) hπ).mpr ?_
+    linarith [Real.pi_lt_four]
+  · refine (one_div_lt_one_div hπ (by positivity : (0 : ℝ) < 48)).mpr ?_
+    linarith [Real.pi_gt_three]
+
+/-- The same bracket at the twenty-digit `pi` bounds the pinned Mathlib proves
+(`Real.pi_gt_d20`, `Real.pi_lt_d20`): the decimal bounds exist in the tree, so the
+coarse bracket above is not the limit of what is provable about `1/(16 pi)`. -/
+theorem loop_factor_pi_bracket_d20 :
+    1 / (16 * (3.14159265358979323847 : ℝ)) < 1 / (16 * Real.pi) ∧
+      1 / (16 * Real.pi) < 1 / (16 * (3.14159265358979323846 : ℝ)) := by
+  have hπ : (0 : ℝ) < 16 * Real.pi := by positivity
+  have hlo : (0 : ℝ) < 16 * (3.14159265358979323847 : ℝ) := by positivity
+  have hhi : (0 : ℝ) < 16 * (3.14159265358979323846 : ℝ) := by positivity
+  refine ⟨(one_div_lt_one_div hlo hπ).mpr ?_, (one_div_lt_one_div hπ hhi).mpr ?_⟩
+  · linarith [Real.pi_lt_d20]
+  · linarith [Real.pi_gt_d20]
+
+/-- The printed seventeen digits of the loop factor sit within `1e-17` of the exact
+`1 / (16 * pi)`: a rational bracket around the *reported* decimal, proved from the
+twenty-digit bounds above. The digits are the companion's float64 rounding
+(`V126 ladder.loop_factor`); the bracket is the kernel's. -/
+theorem loop_factor_rounded :
+    (19894367886486918 : ℝ) / 10 ^ 18 - 1 / 10 ^ 17 < 1 / (16 * Real.pi) ∧
+      1 / (16 * Real.pi) <
+        (19894367886486918 : ℝ) / 10 ^ 18 + 1 / 10 ^ 17 := by
+  have h₁ := (loop_factor_pi_bracket_d20).1
+  have h₂ := (loop_factor_pi_bracket_d20).2
+  refine ⟨?_, ?_⟩
+  · have h3 : (19894367886486918 : ℝ) / 10 ^ 18 - 1 / 10 ^ 17 <
+      1 / (16 * (3.14159265358979323847 : ℝ)) := by norm_num
+    linarith
+  · have h4 : 1 / (16 * (3.14159265358979323846 : ℝ)) <
+      (19894367886486918 : ℝ) / 10 ^ 18 + 1 / 10 ^ 17 := by norm_num
+    linarith
+
+/-- The loop target against the two completion multiplicities: the printed target
+exceeds `3^10 / 10!` and `S_10 / 10!` by more than `3/1000` each — the margin in
+which the ratios `0.82` and `0.77` of Section 6.2 live, decided over the same
+decimal. -/
+theorem loop_factor_vs_rats :
+    targetDecimal - (3 ^ 10 : Rat) / Nat.factorial 10 > 3 / 1000 ∧
+      targetDecimal - (55326 : Rat) / Nat.factorial 10 > 3 / 1000 := by
+  norm_num [targetDecimal]

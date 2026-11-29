@@ -8,6 +8,7 @@ rationals: each field is `(su3 sign, su2 flag, hypercharge, multiplicity)`.
 Every check below is `decide` on rational arithmetic — no floats.
 -/
 import Mathlib
+import CL10.Data
 
 /-- The six chiral fields of the `16`: `(su3 sign, su2 flag, Y, n)`. -/
 def smFields : List (Int × Int × Rat × Nat) :=
@@ -152,3 +153,9 @@ theorem witten_su2_even : wittenDoublets % 2 = 0 := by decide
 and `2` is even. -/
 theorem witten_doublet_species_two : (smFields.filter (·.2.1 = 1)).length = 2 := by
   decide
+
+/-- The charge book is the six rows of the certified `Table 1`
+(`smFields.length = 6`, `V555 E2`): the row count of the table is a decided fact
+about the data, while which row carries which multiplicity is the certified reading
+the Witten doublet counts above already use. -/
+theorem charge_book_count : smFields.length = 6 := by decide

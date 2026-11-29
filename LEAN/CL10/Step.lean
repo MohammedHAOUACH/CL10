@@ -9,6 +9,7 @@ Everything is exact: the step is the certified monomial matrix `U2`
 `native_decide` computations in the monomial layer, not floats.
 -/
 import CL10.Clifford
+import CL10.Data
 import CL10.Link
 open Matrix
 open scoped Kronecker
@@ -512,3 +513,33 @@ theorem det_cell_step (A : Matrix (Fin 32) (Fin 32) ℂ) (hA : A.det = 1)
     (θA θB : ℝ) :
     (Matrix.fromBlocks A 0 0 (phaseDiag θA θB)).det = 1 := by
   rw [Matrix.det_fromBlocks_zero₂₁, phaseDiag_det θA θB, hA, mul_one]
+
+/-! ## The module sizes the paper prints (the books of `Data.lean`)
+
+The `32` of the one-object spectrum, the `36` of the cell module and the real-form
+`32 / 1` are booked counts (`V43 one_object.n_levels`, `V196 content.levels`,
+`V117 T1.intertwiner_rank` / `intertwiner_nullity`, all entries of `Data.rankBook`).
+What the kernel adds is their exact shape: the cardinality of the module they are
+read on. The constructions themselves — the `36 x 36` cell matrix, the perturbation
+census behind `Q h Q† = h*` at `1.0e-15` (`v117_real_form.json`) — stay `measured`,
+not derived; the certified datum is the artefact named here. -/
+
+/-- The one-object module has `32` levels: the cardinality of the spinor module the
+step acts on, tied to the booked `V43` level count. That count is a spectral reading
+— the number of levels the eigendecomposition of the built one-object matrix reports —
+and what this theorem decides is its equality to the exact cardinality, not the
+reading. -/
+theorem module_dim_32 : Fintype.card (Fin 32) = 32 ∧ rankBook.getD 5 0 = 32 := by decide
+
+/-- The cell module is the `32` spinor levels plus the two neutral singlet pairs of
+the declared step: `32 + 2 * 2 = 36`, tied to the booked `V196` level count (the
+`36`-level matrix and its determinant phase stay `V43`). -/
+theorem cell_levels_36 : 32 + 2 * 2 = 36 ∧ rankBook.getD 6 0 = 36 := by decide
+
+/-- The real-form book: the intertwiner that implements `Q h Q† = h*` has rank `32`
+— exactly the cardinality of the module it acts on — and nullity `1` (`V117`). The
+`32` is a `numpy.linalg.matrix_rank` reading on a float basis; the equality to the
+module cardinality is the exact check of its **shape**, not of the measurement. -/
+theorem real_form_book_rank :
+    rankBook.getD 3 0 = 32 ∧ rankBook.getD 4 0 = 1 ∧ Fintype.card (Fin 32) = 32 := by
+  decide

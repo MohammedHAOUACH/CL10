@@ -9282,3 +9282,139 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   (était `467`), `28` titres, `6` tables, `8` figures — les trois compteurs
   d'attentes sont intacts. `bash -n publication/build.sh` et
   `python -m py_compile make_figures/openings.py` → `0`.
+
+## Les livres de valeurs des artefacts entrent dans le noyau : livre des mots, grille factorielle, orbites, lectures, tore et amas, noyaux et rangs (2026-11-29)
+
+- **Ce qui a été importé.** Douze livres nouveaux dans `CL10/Data.lean`, tous écrits
+  par `LEAN/export_data.py` (fonction `value_books()`, jamais ressaisis à la main) :
+  `wordBook` (les douze niveaux `(n, 3^n, S_n)` de
+  `V539_mots_ensembles/data.mots_n`+`S_n`, avec la croisée demandée contre
+  `V126_loop_enumeration/data.census` — le recoupement lève une `AssertionError` si
+  les `surviving` de V126 diffèrent des `S_n` de V539 sur `n = 2..10`),
+  `factorialGrid` (les `246` formes de `V548_factorielle_des_mots/data.grille`
+  avec leur drapeau de succès), `burnsideBook` + `orbitExtras`
+  (`V549_compte_egal_barreau/data.t1_comptes` : `a_10 = 5556`, `b_10 = 5512`,
+  `f_10 = 2`, `g_10 = 6`, `h_10 = 202`, `r_10 = 202`, `s_10 = 11064`), `quotientBook`
+  + `quotientHits` (`V565_quotients_lectures` : `626` lectures, `8` touches),
+  `torusBook` + `clusterCensus` (`V372_torus_singlet_tower_census/data.torus` et
+  `data.cluster_census` : `8/12/24/3` et `2 < 6`, `46080`, `2073600`), `kernelDims`
+  (`V259 c2_spectrum.kernel_dim`, `V270 kernel_dim`, `V272 chain_kernel_dim` =
+  `(0, 6, 12)`) et `rankBook` (`V403 adjoint_table.basis_rank = 55`,
+  `V418 t0_v.burnside_rank = 25`, `V78 n_A = 50`, `V117 T1.intertwiner_rank = 32` et
+  `nullity = 1`, `V43 one_object.n_levels = 32`, `V196 content.levels = 36`,
+  `V126 sectors.count = 3`). Le nom de chaque livre est un nom d'artefact ; `V126`
+  est le seul de ces sept à ne pas porter le nom du répertoire d'archive — le
+  `V126_loop_enumeration` de `archive/experiments/scales_loopfactor/` est désigné par
+  son propre nom de script. La composition du recensement V556 passe de *saisie* à
+  *lecture* : `censusComposition = [1, 44, 1, 44, 9, 200]` et
+  `closedComposition = [1, 44, 1, 7, 2, 24]` sont calculés par `bucket(name)` sur la
+  famille gelée du `family()` de l'exporteur (le même chemin de code que l'expérience),
+  avec l'assertion `sum = 299` / `sum = 79`. `Data.lean` régénéré de bout en bout : la
+  région déjà générée est byte-identique, seules les tables nouvelles s'ajoutent
+  (`hdataAll`/`hdata`/`pairs45`/`census`/`closed` inchangés), et l'exporter est
+  idempotent (deux relances, même fichier).
+- **Ce qui a été déplacé vers le noyau.** Trente-quatre déclarations de plus,
+  `322 → 356` (`337` théorèmes, `19` lemmes), zéro `sorry` (les quatorze modules à
+  `0`), `lake build` vert : `Build completed successfully (18280 jobs)` en
+  `10 min 48 s`. Le recensement que la figure 32 imprime passe de `153/113/56`
+  (noyau / compilé / tactique ordinaire) à `183/114/59`, et sa ligne de titre relue
+  est « (a) 356 declarations, 0 `sorry`: 183 closed by the kernel, 114 by the
+  compiled evaluator » ; les barres par module relues : `Loop 63`, `Openings 71`,
+  `Orders 52`, `Step 28`, `Precision 29`, `Words 22`, `Matter 15`, `Clifford 16`,
+  `Basic 13`, `Limits 22`, `Remedy 12`, `Link 7`, `Composite 5`. Répartition des
+  trente-quatre : `CL10/Words.lean` `12 → 22` (dix théorèmes : `word_words_pow`,
+  `S_book_matches_Slist`, `S_deficit_values`, `factorialGrid_neg`, `burnside_values`,
+  `orbit_count_derived`, `quotient_pairs_choose`, `quotient_hits_eight`,
+  `mu_bracket_rat`, `factorial_completion_rat` + deux `def` `g10`, `factorialTarget`),
+  `CL10/Loop.lean` `54 → 63` (neuf énoncés : `sector_count_three`, `crossing_Ioo`,
+  `crossings_in_interval`, `quarterPi_ne_crossing`, `crossings_ne_closed_angles`,
+  `loop_factor_pi_bracket`, `loop_factor_pi_bracket_d20`, `loop_factor_rounded`,
+  `loop_factor_vs_rats` + quatre `def` `sectorEigs`, `crossingAbscissae`,
+  `clockClassWeights`, `targetDecimal`), `CL10/Step.lean` `25 → 28`,
+  `CL10/Precision.lean` `25 → 29`, `CL10/Openings.lean` `69 → 71` (`torus_book_counts`,
+  `cluster_fiber_arith`, `cluster_kernel_dims` — le nombre d'ouvertures jugées reste
+  `6`), `CL10/Orders.lean` `49 → 52`, `CL10/Matter.lean` `14 → 15`
+  (`charge_book_count`), `CL10/Link.lean` `6 → 7` (`adjoint_basis_rank_fiftyfive`).
+  `CL10/Composite.lean` ne bouge pas (son rang de `55` est porté par `Link`). Les
+  arêtes d'import directes ajoutées sont six : `CL10/Loop.lean`, `CL10/Step.lean`,
+  `CL10/Precision.lean`, `CL10/Openings.lean`, `CL10/Matter.lean` et
+  `CL10/Link.lean` → `import CL10.Data` (le module les lit, il doit les nommer) ;
+  `Basic`, `Words` et `Orders` les importaient déjà. Cet héritage n'était pas
+  invisible : `Data.lean` est un module en mode `@[expose] public section`, donc ses
+  noms résolvent sans qualification là où il est importé transitivement — c'est ainsi
+  que `pairs45` est nu dans `Orders.lean` depuis le passe précédente — et le build
+  vert ne prouvait donc rien sur les arêtes : elles sont écrites à la main ici.
+  Le livre des survivants de `Words.lean` (`Slist`, déjà là) est maintenant *relié* à
+  la table par `S_book_matches_Slist` plutôt que parallèle à elle.
+- **Ce qui est encadré, jamais calculé.** Le facteur de boucle :
+  `1/64 < 1/(16π) < 1/48` (`Real.pi_lt_four`, `Real.pi_gt_three`), la même réciproque
+  entre les bornes de `π` à vingt chiffres que l'arbre épinglé prouve
+  (`Real.pi_gt_d20`, `Real.pi_lt_d20`) — vérifié présentes dans Mathlib `v4.36.0`
+  avant de les nommer —, les dix-sept chiffres imprimés à `10^{-17}` de l'exact
+  (`loop_factor_rounded`), et la marge `> 3/1000` sur les deux complétions
+  factorielles (`loop_factor_vs_rats`, `norm_num`). L'ancre `μ` :
+  `(298/100)^10 < S 10 < (299/100)^10`, donc `2.980526` est bien l'arrondi de la
+  racine dixième de la table (`mu_bracket_rat`). Les arrondis de Casimir :
+  `|4499999999999993/10^14 − 45| < 1/10^13`,
+  `|3599999999999992/10^14 − 36| < 1/10^13` et `9237/10^17 < 1/10^13`
+  (`casimir_rounding_brackets`). Les taux de clôture : `24/200 = 3/25`,
+  `537/4000 = 13425/100000` et `24/200 < 537/4000 < 79/299` (`closure_rates_rat`).
+  Les ratios `0.82`/`0.77` de la section 7 sont deux inégalités rationnelles contre
+  le facteur imprimé (`factorial_completion_rat`). Aucune de ces écritures
+  n'introduit de décimale à six chiffres et plus : la garde V554 compte toujours
+  `nombres_ge_6_chiffres = 32` et `hors_liste = []`.
+- **Ce qui reste mesuré, et ses couteaux.** Le prédicat de survie est le seuil de
+  Cartan `1e-13` de V539 sur `complex128` (`V539_mots_ensembles.py`, lignes `115` et
+  `140`) ; le verdict d'archive est `MOTS-ENSEMBLES-HORS-FENETRE` et le noyau ne
+  relance pas l'énumération : il relit la table et décide les déficits
+  `mots n − S n` (`0` jusqu'à `n = 7`, puis `1`, `211`, `3723`, `7965`, `111444`).
+  V549 est `COMPTE-HORS-BARREAU` : ce n'est pas un compte faux, c'est la clause
+  d'extension qui est épuisée — son `jugement` dit qu'aucun compte d'orbites de la
+  famille ne vaut le barreau `10` et que le compte de mots constants fixes porte le
+  barreau déclaré `3` à `n = 6` (`f_6 = 3`) ; le noyau relit ses comptes et
+  re-décide sa propre garde `5 ∣ S 10 − g 10` avec `(S 10 − g 10)/5 = 11064`
+  (`orbit_count_derived`). Les quatre abscisses de croisement de `F_10` restent un
+  relevé flottant (`V202 crossings.eta_star`) : le noyau décide leur intervalle
+  (`crossings_in_interval`, sur la seule borne grossière de `π`) et leur non-identité
+  à tout poids d'horloge fermé, à la cible imprimée, au couplage `1/5` et à `π/4` ;
+  le recensement d'égalités lui-même est `native_decide` — sondé, `decide` seul ne
+  réduit pas (sonde `3,7 s`, bloqué sur `Rat.mul … (10 ^ 16).inv`, le plafond
+  `Rat.inv`/`Rat.normalize` déjà consigné pour les quarante sites audités). Les rangs
+  (`55`, `25`, `50`, `32`, `1`, `32`, `36`, `3`) sont des lectures
+  `numpy.linalg.matrix_rank` ou des dénombrements : ce que le noyau décide est leur
+  **forme** exacte (`Nat.choose 11 2 = 55`, `32 + 2·2 = 36`,
+  `Fintype.card (Fin 32) = 32`), pas la mesure. Le `0` des dimensions de noyau reste
+  la vidange mesurée de la grille `6^3` par V259 ; le module de lien tronqué
+  `1 + 45 + 210 = 256 = 2^8` est une somme, pas un rang.
+- **Ce que les gardes ont refusé ou validé.** `lake build` vert (`18280` travaux) et
+  `grep -c sorry LEAN/CL10/*.lean` partout à `0` ; `lake env lean
+  LEAN/scratch_values.lean` imprime les livres (`(246, 0)` pour la grille
+  factorielle, `(6, 11064)` pour `g_10`/`s_10`, `([626], 8, 195625)` pour le scan de
+  paires, `(299, 79, [1,44,1,44,9,200], [1,44,1,7,2,24])` pour le recensement,
+  `[(8,12,24,3)]` et `[(2,6,46080,2073600)]` pour le tore et l'amas) puis le fichier
+  est supprimé ; `V554_certification_papier_exact.py` →
+  `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)` avec `174` littéraux bookes rejoués ;
+  `review/tools/number_audit.py` → `PASS` sur les deux manuscrits (`127` décimales
+  `125` adossées / `2` bibliographie / `0` inexpliqué pour le court — la phrase
+  nouvelle sur le couteau de V539 a été réécrite sans décimale, parce qu'aucun
+  artefact ne porte `1.10e-13` / `1.19e-13` — et `1009` / `989` / `12` / `10` / `0`
+  pour le long) ; structure du papier court relue et inchangée dans ses trois
+  compteurs d'attente (`28` titres, `6` tables, `8` figures, `39` références) avec
+  `478` lignes (était `470`), et pour le long `30` figures, `8` tables, `69`
+  références, `1442` lignes (était `1440`). PDF refaits et relus :
+  `publication/paper_exact.pdf` `26` pages (était `25`), `publication/publication.pdf`
+  `82` (inchangé), `doc/final_publication.pdf` `93` (était `92`), `0` ligne
+  `^! ` et `0` `undefined` dans les journaux, `fit_tables.py` laisse les deux
+  manuscrits byte identiques (`md5sum -c` OK). Figures : le jeu reste à `33` PNG ;
+  seule `fig32_kernel_map.png` (et son jumeau `publication/figures_extra/fig8_kernel_map.png`)
+  a été refaite, relue avec le nouveau compte — la carte des moteurs par module est la
+  seule à consommer le recensement des sources ; `run_figures.sh` refuse la carte
+  épinglée (`701` MiB libres sur GPU1 contre la porte de `2048`), donc les figures du
+  run de validation ne sont **pas** régénérées en numpy : c'est délibéré, leur
+  provenance GPU est intacte. Le compte `356` est propagé à ses dix occurrences
+  imprimées (papier court `4`, papier long `1`, `README.md` racine `2`,
+  `doc/README.md` `1`, `publication/README.md` `1`, `LEAN/README.md` `1`, avec la
+  répartition `(337, 19)`) ; `LEAN/README.md` consigne les sites `native_decide` à
+  `114` (un de plus : `crossings_ne_closed_angles`) avec le résultat du sondage ;
+  `doc/README.md` porte `478` lignes / `26` pp et `1442` lignes / `93` pp,
+  `publication/README.md` `26` pages pour le papier court. `git diff --check` vide.
