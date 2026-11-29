@@ -8476,3 +8476,77 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   texte : `grep -in "doubling\|doubler"` ne rend plus que le mot-clé
   « fermion doubling » de l'abstract ; `grep "starFace\|doublerMom\|doublerChir\|J_sq\|J_anti_gen\|J_comm_biv\|J_comm_U2\|280"`
   **vide** dans le manuscrit.
+
+## Relire le papier consolidé à la même voix unique (2026-11-29)
+
+- **Portée.** Relire `doc/final_publication.md` entier (1438 lignes) et le ra-
+  mener à la seule version de la théorie, comme le papier court et le noyau Lean
+  y ont été menés la même journée. Le §14 portait déjà la clause du remède et les
+  faits de groupe (`2048` éléments d'ordres `{1,2,4}`, donc `Oh` et `I_h` absents
+  de la couche interne ; `Oh` premier degré anisotrope `4`, `I_h` degré `6`) :
+  non touchés, avec leurs nombres mesurés.
+- **Appendice B, là où le texte était périmé.** Le compte de la formalisation
+  `190 theorems and lemmas` → `275` (lu : 258 théorèmes + 17 lemmes, `lake build`
+  vert, `0 sorry`). L'inventaire des compagnons GPU passait de deux à cinq :
+  `LEAN/census_order.py`, `LEAN/bz_residuals.py`, `LEAN/loop_weight_residuals.py`,
+  `LEAN/limits_residuals.py`, `LEAN/remedy_residuals.py`, archiveurs
+  `LEAN/order_census.json`, `LEAN/bz_residuals.json`,
+  `LEAN/loop_weight_residuals.json`, `LEAN/limits_residuals.json`,
+  `LEAN/remedy_residuals.json`. Trois noms de théorèmes morts —
+  `doubler_one_orbit`, `doubler_closed_under_oh`, `doubler_stabilizer_is_4` —
+  rendus par les noms certifiés vivants `shell_one_orbit`,
+  `shell_closed_under_oh`, `shell_stabilizer_is_4` (tous deux dans
+  `CL10/Openings.lean`).
+- **Deux références qui traversaient les papiers.** « the twelve **Table-3**
+  doubler nodes » et « the five open items of **Section 8** » désignaient le
+  papier court : le consolidé a sa propre Table 3 (courbure) et sa propre
+  Section 8 (gravité). Devenus « the twelve doubler nodes of Section 6 » et « the
+  five open items of the exact-identities layer — masses, chirality,
+  multiplicity, CP, and the ordering ». Le même §6.6 mesurant une vitesse nulle
+  et deux vitesses non nulles par nœud (`(0, 0.14189, 0.14189)`), « the **two**
+  flat tangent axes » devient « **one** exactly flat tangent axis at each node »,
+  conformément à la convention de charge à deux axes non plats. « the doubler
+  charge book is an integer table of nonzero sum » devient le livret des douze
+  directions de coquille de face, table entière de somme `-6`.
+- **Appendice B, les deux couches qu'il taisait.** La raison décidée de chaque
+  limite (`CL10/Limits.lean`) et le remède certifié (`CL10/Remedy.lean`) sont
+  énoncés dans la prose existante, sans marque d'amendement : réseau des douze
+  nœuds isotrope au degré 2 (`8 δ_ij`) et `96` contre la loi `72` fixée par son
+  propre moment axial le long d'une grande diagonale (excès exact `24`), douze
+  nœuds à structure certifiée unique (une amplitude de Wilson, une norme au carré,
+  une grandeur de charge), recensement des traces des `1024` mots de la base
+  monomiale (seul l'identité a une trace non nulle, aucune imaginaire), échelon
+  de liaison strictement positif et croissant ; coquille de face au poids
+  déclaré `2` égalant le moment quartique normalisé de l'étoile à `6` sur quatre
+  directions non coplanaires là où les trois axes seuls donnent `2`, `1` et
+  `2/3`, au coût certifié d'un carré de saut `2` (coquille des faces) et `3`
+  (coins) ; `J = w` anticommute avec les dix génératrices et commute avec la
+  couche `Spin(10)` interne et l'horloge, donc la multiplicité quaternionique
+  `M_16(H)` sur la forme réelle `M_32(R)` — même dimension réelle `1024` — ne
+  porte aucune phase à l'étape. Ce que le remède laisse empirique est rappelé
+  dans la même phrase que les cinq ouvertures, les valeurs de nature, le principe
+  de sélection de l'ordonnancement, le facteur de boucle et l'unité du réseau.
+- **Contrôle des noms, pas à la main.** Les 33 identifiants Lean entre accents
+  graves cités par le consolidé résolvent tous dans `LEAN/CL10/*.lean` ; seuls
+  `native_decide` et `norm_num` sont des noms de tactique. Le même contrôle ne
+  trouve donc plus aucun nom de la version précédente dans le manuscrit.
+- **Vocabulaire conservé parce que mesuré sous ce nom par le consolidé
+  lui-même.** « doubler » pour les nœuds `M`, les cônes et le réseau en lignes de
+  sa §6.6 (fig. 5, 7, 24 avec « the 12 doubler nodes: ONE cubic orbit of 12 »),
+  la table de chiralité des huit coins `{0,π}³` de sa §6.3, les `15` sites
+  gapless de la famille de liaisons de sa §6.4, et l'anisotropie `0.296` /
+  `8.0e-15` de ses contacts SME. Aucun de ces nombres n'est re-valeur.
+- **Comptes propagés à la valeur lue.** `doc/README.md` : le consolidé passe de
+  `91 pp compiled` à `92` (l'Appendice B fait une page de prose de plus ; la mise
+  en page journaux reste à `81 pp`), de `25 figures` à `30` figures comptées dans
+  le manuscrit, et les copies de `publication/figures_extra` de « five » à huit
+  — sept renumérotées depuis `doc/figures/`, une propre au papier court ;
+  `limits_residuals.py` rejoint la liste des compagnons du papier court.
+- **Gardes rendues.** `wc -l doc/final_publication.md` = `1438` (aucune ligne
+  ajoutée ni ôtée) ; `bash publication/build.sh` → `publication/publication.pdf`,
+  `Pages: 81`, exit `0` ; `bash review/tools/build_pdfs.sh` →
+  `doc/final_publication.pdf`, `92 pages`, exit `0` ;
+  `review/tools/number_audit.py doc/final_publication.md` → `PASS`, exit `0`
+  (`1009` jetons décimaux → `989` adossés à un artefact, `12` bibliographie,
+  `10` dérivés, `0` inexpliquée) ; `doc/paper_exact.md` et `LEAN/` non touchés,
+  donc V554 et le recensement `275 / 0 sorry` restent tels que lus le matin.
