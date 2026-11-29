@@ -9649,4 +9649,26 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `lake env lean CL10/Words.lean` isolé compile contre l'olean **daté** de `CL10.Data` :
   après régénération de `Data.lean`, il faut `lake build CL10.Data` d'abord (`18250`
   sous-travaux, `8.8 s`), sinon `letterRows.getD` tombe comme identifiant inconnu.
-@@BUILD@@
+- **Vérification.** `lake build` vert : `Build completed successfully (18280 jobs)` en
+  `1020 s` (`real 17m0.432s`) ; le bloc `CL10.Step` (les quatre sites `native_decide` sur
+  `79 × 48` et `220 × 56`) en est le tail d'environ `13 min`, et un pic de `5.4 GB` de RSS
+  pour `Step.lean` sur `6 GB` de mémoire disponible. Les deux premiers lancements de la
+  passe ont été tués par la fenêtre de la sonde (`1500 s`, `1900 s`) avant d'écrire leurs
+  oleans ; le troisième a repris sur les oleans existants et rendu. `sorry` relu à `0` dans
+  les quatorze modules. Recensement des déclarations re-compté à la main (`354` théorèmes,
+  `20` lemmes, total `374`) ; `make_figures/openings.py` asserte le compte frais avant de
+  rendre `fig32_kernel_map.png` et son jumeau
+  `publication/figures_extra/fig8_kernel_map.png` (répartition `190` noyau / `121` compilés /
+  `63` autres). Gardes relues **après** la dernière édition des manuscrits :
+  `V554_certification_papier_exact` → `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)` ;
+  `review/tools/number_audit.py` → `PASS`, `0 unexplained` sur le manuscrit consolidé
+  (`1009` jetons décimaux, `989` adossés aux artefacts, `10` dérivés, `12` bibliographie).
+  PDF refaits : `publication/paper_exact.pdf` `27` pages, `0` ligne `^! ` et `0` `undefined`
+  dans son journal (le `fig8_kernel_map` du papier court porte la carte fraîche) ;
+  `doc/final_publication.pdf` rendu à `93` pages mais ne différant que de son horodatage —
+  son markdown est inchangé — donc laissé à l'état suivi antérieur ;
+  `publication/publication.pdf` `82` pages inchangé, sa source aussi. Ossature du papier
+  court : `28` titres, `6` tableaux, `8` images, `479` lignes (contre `478`, la ligne
+  d'index ajoutée à l'annexe A). `git diff --check` vide. `LEAN/sector_letters.py` passe
+  `ruff check` ; le dépôt n'aligne pas `ruff format` (les `7` fichiers `LEAN/*.py` y
+  échouent déjà, nouveau compagnon compris).
