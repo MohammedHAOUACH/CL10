@@ -1,0 +1,414 @@
+{
+  "gpu": true,
+  "device": "GPU 0 (cupy)",
+  "threads": "32",
+  "lean_module": "CL10/Limits.lean",
+  "node_moments": {
+    "nodes": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1,
+        0
+      ],
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        0,
+        -1,
+        -1
+      ]
+    ],
+    "sum_t_i_sq": 8,
+    "sum_cross": 0,
+    "moment2_matrix": [
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        8
+      ]
+    ],
+    "moment4_axis": 8,
+    "moment4_face": 40,
+    "moment4_body": 96,
+    "moment4_by_direction": {
+      "axes": {
+        "[1, 0, 0]": 8,
+        "[0, 1, 0]": 8,
+        "[0, 0, 1]": 8
+      },
+      "face_diagonals": {
+        "[1, 1, 0]": 40,
+        "[1, -1, 0]": 40,
+        "[1, 0, 1]": 40,
+        "[1, 0, -1]": 40,
+        "[0, 1, 1]": 40,
+        "[0, 1, -1]": 40
+      },
+      "body_diagonals": {
+        "[1, 1, 1]": 96,
+        "[1, 1, -1]": 96,
+        "[1, -1, 1]": 96,
+        "[-1, 1, 1]": 96
+      }
+    },
+    "isotropic_law_predictions": {
+      "face": 32,
+      "body": 72
+    },
+    "quartic_anisotropy_vs_isotropic": 0.33333333333333326,
+    "lean_moment4_checks": {
+      "node_moment4_axis": 8,
+      "node_moment4_face_diagonal": 40,
+      "node_moment4_body_diagonal": 96,
+      "node_quartic_not_isotropic": [
+        96,
+        72,
+        24
+      ]
+    },
+    "nodes_match_lean": true
+  },
+  "little_group_census": {
+    "group_order": 48,
+    "nodes": 12,
+    "lattice_group_molien": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      3,
+      0,
+      4
+    ],
+    "lattice_first_aniso_degree": 4,
+    "lattice_isotropy_forced": true,
+    "node_order": 4,
+    "node_quadratic_invariants": 3,
+    "node_isotropy_forced": false,
+    "node_first_aniso_degree": 1,
+    "per_node": [
+      {
+        "node": [
+          1,
+          1,
+          0
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          1,
+          0,
+          1
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          0,
+          1,
+          1
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          1,
+          -1,
+          0
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          1,
+          0,
+          -1
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          0,
+          1,
+          -1
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          -1,
+          1,
+          0
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          -1,
+          0,
+          1
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          0,
+          -1,
+          1
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          -1,
+          -1,
+          0
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          -1,
+          0,
+          -1
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      },
+      {
+        "node": [
+          0,
+          -1,
+          -1
+        ],
+        "order": 4,
+        "molien": [
+          1,
+          3,
+          3,
+          6,
+          6,
+          10,
+          10,
+          15
+        ],
+        "first_aniso_degree": 1,
+        "isotropy_forced": false,
+        "quadratic_invariants": 3
+      }
+    ]
+  },
+  "cp_word_census": {
+    "words_tested": 11110,
+    "max_length": 4,
+    "nonzero_trace_words": 290,
+    "with_imaginary_trace": 0,
+    "max_abs_imag_trace": 0.0,
+    "identity_words_per_length": 10,
+    "basis_words_certified": 1024,
+    "basis_nonzero_trace": 1,
+    "basis_imaginary_traces": 0
+  }
+}

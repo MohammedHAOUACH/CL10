@@ -8137,3 +8137,113 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   le build rend `30` figure divs et `23` table divs là où ce README annonce `27` et `17` — dérive
   antérieure à la séance, conventions de comptage non tranchées.
 
+
+## Limites — l'ombre entière des six « ne fait pas », certifiée au noyau (2026-11-29)
+
+- **Où sont les limites.** Le papier court les énonce en §8 (`doc/paper_exact.md`, « What the
+  construction does not do » : doublement, masses, forces de la couche de liaison, liens
+  non abéliens, CP, unité du réseau — « *the following are not identities of the construction* ») ;
+  le papier consolidé les reprend en §14 « Open problems » (`doc/final_publication.md`, le
+  paragraphe des dix portes). Jusqu'ici la limite était **assertive** ; elle ne l'est plus : sa
+  **raison structurelle** est décidée en arithmétique entière ou rationnelle.
+- **Le module.** `LEAN/CL10/Limits.lean`, `20` déclarations (`19` théorèmes + `1` lemme
+  `Φ_diag`), dont `14` fermées au noyau (`decide`) et `6` par l'évaluateur compilé
+  (`native_decide`) ; `lake env lean` muet, `lake build` vert (`18278` jobs), `0` `sorry`.
+  Le compte du dépôt passe à **`265` énoncés** (`248` théorèmes, `17` lemmes) ; occurrences de
+  `native_decide` : `97`.
+- **Pourquoi aucune limite continue (moments entiers du jeu de nœuds).** `doublerMom_nodup` (les
+  douze nœuds sont douze points distincts), `node_moment2_isotropic` : `Σ t tᵀ = 8·I`
+  (diagonales `8`, trois termes croisés exactement `0`) — le réseau des nœuds est isotrope au
+  degré 2. Puis le degré 4 bat cette isotropie : `node_moment4_axis` `8` (la calibration),
+  `node_moment4_face_diagonal` `40` là où la loi isotrope `8·(e·e)²` donne `32`,
+  `node_moment4_body_diagonal` `96` là où elle donne `72`, et `node_quartic_not_isotropic`
+  (`96 ≠ 8·3·3`, écart entier `24` ; faces, écart `8`). Autrement dit l'invariance rotationnelle
+  du conduit infrarouge est battue **par les seules données certifiées de la table 3**, sans
+  aucun ajustement — c'est la forme exacte de la limite « pas de limite continue ».
+- **Pourquoi le nœud léger n'est pas sélectionnable.** `node_structure_homogeneous` : sur les
+  douze nœuds, le couple (amplitude de Wilson, norme carrée) ne prend **qu'une** valeur `(2, 2)` ;
+  `node_charge_magnitude_homogeneous` : `|q| = 1` partout. Douze points distincts, **une seule
+  structure certifiée** : toute liaison fonction de classe de ces données a une seule classe,
+  donc aucun facteur de liaison certifié ne gappe un sous-ensemble des doubleurs. Le nœud qui
+  survit est un **input** — et c'est désormais un théorème sur les données, pas une phrase du
+  papier (l'assertion de §3 de `Openings.lean` pointe maintenant `Limits.lean`).
+- **Le recensement des mots (CP).** Sur la couche monomiale de `Basic.lean`, `subsets_card`
+  (`1024 = 2^10` mots sans répétition des dix génératrices certifiées, `1023` non vides),
+  `trace_h_zero` (`tr h_a = 0`), `trace_h_pair` (`tr (h_a h_b) = 32` ssi `a = b`, sinon `0`),
+  `basisTrace_zero_off_identity` (`1023` produits, trace nulle partout — seule l'identité porte
+  `32`), `no_imaginary_word_trace` (aucune partie imaginaire sur les `1024` traces), et le lemme
+  `Φ_diag` (une matrice monomiale n'est diagonale que sur les points fixes de sa permutation) :
+  la forme réelle (`fsReal 10 0`) interdit l'invariant CP-odd **au niveau des mots**, pas
+  seulement au niveau du type de Frobenius–Schur.
+- **Le livret des barreaux, sa parité, et le coût de la liaison.** `massBook_pairing` : le livret
+  `(3,±1), (10,±1)` est apparié (tout niveau a son conjugué) et la masse ne dépend que du barreau
+  ⇒ **dégénérescence forcée** à l'intérieur d'un barreau ; `rung_book_two_rungs` (deux barreaux
+  certifiés, jamais une hiérarchie à trois niveaux — le résiduel O6 reste nommé) ;
+  `rung_decade_gap` (`10 − 3 = 7` décades de barreau) ; `bParity_involution` (`c² = 1`, impair sur
+  exactement deux niveaux) et `grading_matches_rungs` : la parité qui rend `B` stable **est** la
+  partition des barreaux (`+1` sur `3`, `-1` sur `10`) — stabilité et masse la même donnée.
+  Côté liaison, `ladder_cost_positive` : `96/5 > 0` et `144/5 > 96/5` (échelle de canaux
+  `(3/10)·{0,64,96}` de V269) — coût strictement positif et croissant : une échelle, pas une
+  direction liante (« kinematics, not forces »). Cet énoncé est `native_decide` parce que la
+  comparaison `Rat` reste le point d'acharnement du noyau (comme dans `Composite.lean` et
+  `Precision.lean`) ; il n'est pas promis « au noyau ».
+- **Compagnon GPU 0 / 32 threads.** `LEAN/limits_residuals.py` → `LEAN/limits_residuals.json`,
+  mêmes conventions que `census_order.py` (`CUDA_VISIBLE_DEVICES=0`, `OMP_NUM_THREADS=32`, clés
+  `"gpu": true`, `"device": "GPU 0 (cupy)"`, `"threads": "32"`), ~1 s, **deux exécutions consécutives
+  identiques octet pour octet** (`cmp` silencieux). Trois blocs gardés par `assert` internes :
+  `node_moments` (`sum_t_i_sq = 8`, `sum_cross = 0`, `moment4_axis = 8`, `moment4_face = 40`,
+  `moment4_body = 96`, `quartic_anisotropy_vs_isotropic = 0,3333`, et `nodes_match_lean = true`
+  — les douze triplets sont relus depuis `def doublerMom` et comparés comme ensembles) ;
+  `little_group_census` via `cl10.continuum` (`cubic_group`, `little_group`, `molien_counts`,
+  `first_anisotropic_degree`, `isotropy_forced`) : les douze petits groupes sont d'**ordre 4**
+  (contre-épreuve de `doubler_stabilizer_is_4`) avec **trois invariants quadratiques** chacun
+  (donc isotropie **non forcée** au nœud : des vitesses anisotropes sont requises par symétrie) ;
+  le groupe cubique lui-même, lui, force l'isotropie au Γ (`molien [0,1,0,2,0,3,0,4]`) et son
+  premier invariant anisotrope est au **degré 4** — le jumeau mesuré de `node_quartic_not_isotropic` ;
+  `cp_word_census` : `11110` mots de longueur `≤ 4` **avec répétition** sur les dix génératrices
+  (`words_tested = 11110`, `290` traces non nulles — `h_a h_a = 1` donne `32` — et
+  `with_imaginary_trace = 0`, `max_abs_imag_trace = 0.0` exact).
+- **Un écart mesuré, consigné plutôt que forcé.** On attendait `first_anisotropic_degree = 4`
+  pour chaque nœud ; la mesure donne `1` pour le petit groupe **du nœud** (ordre 4, trois
+  invariants quadratiques : le nœud épingle déjà une direction), le degré `4` étant celui du
+  **groupe du réseau**. Le JSON consigne les deux (`node_first_aniso_degree = 1`,
+  `lattice_first_aniso_degree = 4`) et les assertions du script verrouillent l'un et l'autre ;
+  le papier consolidé cite le degré 4 **du groupe cubique**, comme `cl10/continuum.py` le
+  documente — aucune des deux affirmations n'est glissée sous l'autre.
+- **Pliage des comptes et des gardes.** `make_figures/openings.py` : `"Limits"` ajouté à `MODS`
+  (avant `"Link"`), portique `assert total == 265` ; fig. 32 `doc/figures/fig32_kernel_map.png`
+  et sa surcouche `publication/figures_extra/fig8_kernel_map.png` régénérées — titre rendu
+  « 265 declarations, 0 `sorry`: 125 closed by the kernel, 88 by the compiled evaluator », panneau
+  (b) laissé à ses six rangées (la figure ne porte pas les limites, le ledger oui) ; **backend
+  numpy assumé** (`-m make_figures --only 32 --cpu`) pendant que la carte épinglée `GPU1` n'avait
+  que `701 MiB` libres sous la porte `2048 MiB` — figure de recensement de texte, donc produits
+  identiques aux deux backend. Six mentions du compte propagées à la valeur **lue** :
+  `LEAN/README.md` (ligne 10, `245 → 265`, `248` théorèmes / `17` lemmes, rangée de carte
+  papier→module pour `CL10/Limits.lean`, puce de frontière assumée, `native_decide` `87 → 97`
+  occurrences), `doc/README.md`, `publication/README.md`, `doc/paper_exact.md` (trois fois, dont
+  « over the $265$ declarations is Fig. 8 »).
+- **Les deux papiers.** Papier court : **une** phrase après l'aveu de §8 (« the following are not
+  identities… ») donnant la raison décidée de chaque limite avec ses noms d'énoncés ; deux puces
+  en A.3 (les `20` noms de `Limits.lean` avec l'étiquette *kernel*/*compiled*, puis le compagnon
+  `LEAN/limits_residuals.py` et ses trois clés) ; ligne A.1 complétée du compagnon ; le nom
+  `Φ_diag` passe en mode math (`$\Phi\_diag$`) parce que `pdflatex` refuse `U+03A6` en `\texttt`.
+  Manuscrit `441 → 443` lignes, `publication/paper_exact.pdf` `19 → 20` p. (valeurs lues,
+  propagées dans les deux README) ; `V554_certification_papier_exact` rendu
+  **`CERTIFICATION-PAPIER-EXACT-VERT`, gardes `7/7`** — les nombres ajoutés (`12`, `96`, `72`,
+  `24`, `40`, `32`, `8`, `1024`, `32`, `3`, `10`, `7`, `5`) sont tous sous la classe `>= 6`
+  chiffres, la liste figée de V554 n'est pas touchée. Papier consolidé : **une** clause au
+  paragraphe des dix portes (§14) — le seuil « pas de limite continue » a une raison entière
+  (`96` contre `72`, isotropie au degré 2, `Σ t tᵀ = 8·I`) en écho au census mesuré des petits
+  groupes d'ordre `4` et au degré `4` du groupe cubique.
+- **Artefacts recompilés.** `publication/publication.pdf` `81` p., `doc/final_publication.pdf`
+  `91` p. (tenu — le texte ajouté ne déplace pas la pagination), `doc/final_publication.md`
+  reste à `1438` lignes (`fit_tables.py` idempotent) ;
+  `review/tools/number_audit.py doc/final_publication.md` : **PASS**, exit `0` — `1009` décimaux,
+  `989` adossés aux artefacts, `12` bibliographie, `10` dérivés, `0` inexpliqué (les entiers
+  ajoutés ne sont pas des décimaux distinctifs).
+- **Ce que la séance laisse input.** Les **valeurs** de nature (les masses en GeV, et le résiduel
+  O6 d'une hiérarchie à trois niveaux que deux barreaux certifiés ne peuvent pas fournir), le
+  **principe de sélection** de l'ordre, le **facteur de boucle**, et l'**unité du réseau**
+  (convention déclarée, sans énoncé Lean : un théorème sur « aucune longueur physique » parlerait
+  des unités, pas des entiers certifiés). S'y ajoute le **choix du nœud léger**, désormais
+  prouvé sous-déterminé par les données plutôt que déclaré inconnu.

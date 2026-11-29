@@ -118,7 +118,12 @@ momenta, in units of `pi/2`, each with exactly one vanishing component) and
 their chiral charges: three `+1`, nine `-1`, sum `-6`. The charge book is an
 exact integer table; the nonzero sum is the displayed Nielsen-Ninomiya book -
 the theorem is *satisfied, not evaded*. What stays empirical: no Wilson/overlap
-term removes the doublers, and the light chiral mode is not known. -/
+term removes the doublers, and the light chiral mode is not known. The *reason*
+it is not knowable from this table is decided in `CL10.Limits`: the twelve nodes
+carry one certified structure (`node_structure_homogeneous`,
+`node_charge_magnitude_homogeneous`), and their quartic moment is anisotropic
+(`node_quartic_not_isotropic`) - so the gapped node set is an input, not an
+unfitted number. -/
 
 /-- The twelve doubler chiral charges, in the order of Table 3. -/
 def doublerChir : List Int :=
