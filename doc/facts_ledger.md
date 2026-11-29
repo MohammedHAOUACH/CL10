@@ -8550,3 +8550,83 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   (`1009` jetons décimaux → `989` adossés à un artefact, `12` bibliographie,
   `10` dérivés, `0` inexpliquée) ; `doc/paper_exact.md` et `LEAN/` non touchés,
   donc V554 et le recensement `275 / 0 sorry` restent tels que lus le matin.
+
+## Relire le papier court : cohérence interne et quartique mesuré imprimé (2026-11-29)
+
+- **Portée.** Relire `doc/paper_exact.md` entier (`445` lignes) et fermer les
+  neuf faiblesses que cette relecture laisse voir, après les deux comptes déjà
+  réparés le même matin (`f259d5b3`). Prose seule : aucun `LEAN/`, aucun
+  consolidé, aucune figure, aucun script touchés.
+- **La précision annoncée contre la précision imprimée.** La note de méthode
+  promettait « quatre chiffres significatifs » là où la prose imprime `17`
+  chiffres, et imprimait le même rapport de déficit deux fois avec deux
+  dernières chiffres différentes — `0.9644132015482105` (lecture des sommes de
+  mots à `g = 1/5`) et `0.9644132015482024` (mesure directe sur la branche
+  ouverte), écart mesuré `8e-15`. La note dit maintenant ce qui est lu à la
+  précision de l'artefacte (croisements, valeurs de contrôle, constantes
+  certifiées, valeurs de recensement) et ce qui est calculé depuis deux telles
+  lectures (quatre chiffres). Les six valeurs *calculées* de §6.2 et §6.3
+  passent à cinq chiffres au plus — `-0.03559`, `0.9644` deux fois, `0.2434`,
+  `0.019186`, `4.593` — et les deux lectures du poids du rung `10` sont
+  rapprochées dans la phrase : `0.019186391026184534` du recensement de §6.1
+  reste consigné, écart `2e-16`. Les valeurs d'artefacte restent à pleine
+  précision, donc `grep 0.9644132015482` → `0` et
+  `grep 0.019186391026184534` → `2`.
+- **Les deux coquilles qui sautent, la troisième qui ne saute pas.** L'abstract
+  disait « deux coquilles » contre la coquille des coins de §4.5 (« the corner
+  shell at squared length `3` carried at weight `0` »). L'abstract nomme
+  maintenant cette troisième coquille et dit qu'elle ne saute pas ; le rayon
+  causal `\sqrt 2` reste le plus grand saut *parmi celles qui sautent*.
+- **Le quartique de la bande, mesuré puis imprimé.** L'isotropie de degré quatre
+  reposait sur une identité des poids *déclarés* ; le quartique mesuré n'était
+  jamais imprimé. Il l'est, lu dans `LEAN/remedy_residuals.json` →
+  `.band_quartic_anisotropy` (relu, jamais re-dérivé) : ajustement
+  `a δ² + b δ⁴` à deux coefficients libres sur une échelle de cinq marches
+  d'`δ`, à horloge fermée, coquille consignée « axes only ». Le coefficient
+  quartique le long d'une diagonale de corps vaut `0.1111` de sa valeur axiale,
+  le long de `(2,1,0)` il vaut `0.6000` ; le long des six diagonales de face il
+  tombe à `5e-7` au plus de la valeur axiale, avec un coefficient quadratique à
+  `1e-11` au plus du `0.25` lu sur un axe — ces gaps-là sont au plancher machine
+  (les faces sont des lignes nodales de la zone certifiée), leurs fits sont
+  marqués « floor-dominated » et exclus du résumé de l'artefacte. La phrase dit
+  que le poids qui rétablit l'isotropie de degré quatre de l'étoile de saut est
+  un déclaré, pas un ajusté.
+- **Quatre comptes rendus en prose.** §2 : les `48` paramètres paramètrent la
+  *généralité* de la famille, la porte certifiée en étant le membre de poids `1`
+  — `cl10/sm_qca.py:gut_qca_step` passe un seul angle aux `45` rotations de plan
+  (c'est ce qui fait chaque facteur de l'horloge fermée `(1/\sqrt2)(I - i T_{ab})`)
+  — le transport est les six étages de `cl10/supercell.py:STAGES`
+  `(True,0),(False,1),(True,2),(False,0),(True,1),(False,2)` au seul angle `g`,
+  et les deux phases sont `cl10/cell.py:phase_A, phase_B`. §4.4 : les `40`
+  momenta gapless sont un compte de la grille balayée — `8^3 = 512` nœuds à pas
+  `\pi/4`, théorème `bzGrid_card` — et non de la zone ; le livre de charges est
+  une convention de signe bidimensionnelle (un axe exactement plat partout), il
+  somme les douze momenta `M` exacts là où la somme du cône tangent de §8 court
+  sur les `37` des `39` nœuds où les deux pentes sont assignables : le `-6`/`-3`
+  est une différence d'ensembles énoncée, plus une contradiction muette. §4.3 :
+  la sélection de l'angle de fermeture est revendiquée (sur `62 832` angles de la
+  pleine période, le plateau contigu ne survit qu'à `\pi/4` et `5\pi/4`) et
+  bornée — l'ordonnancement des `45` facteurs reste non sélectionné par les `79`
+  fermetures. §8 CP : le nombre de signatures quaternioniques susceptibles de
+  porter la phase est décidé (`5` sur `11`, minimum `Cl(0,2) ≅ H`, noms
+  `cp_capable_count` / `cl10_not_cp_capable`, Table 2), l'extension qui
+  l'hébergerait reste non construite.
+- **Densité.** L'abstract est deux paragraphes ; l'ouverture de §8 est un
+  paragraphe de neuf phrases là où une phrase de `350` mots tenait une seule
+  ligne source, chaque nom de théorème et chaque nombre de la phrase d'avant
+  étant conservés ; l'intro de l'Appendice A dit la forme propre des cinq
+  compagnons `LEAN/` — script et un JSON côte à côte, les assertions du script
+  étant l'acceptance (sortie `0`), sans répertoire numéroté.
+- **Gardes rendues.** `bash publication/build.sh ../doc/paper_exact.md
+  build/paper_exact_gen.md` → `publication/paper_exact.pdf`, `Pages: 22`
+  (l'ouverture de §8 tient une page de plus que `21` ; propagé dans
+  `doc/README.md` et `publication/README.md`), exit `0`, zéro ligne `! ` dans le
+  journal LaTeX. V554 papier-exact relu → `statut
+  CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`, exit `0`, et son `t2_manuscrit`
+  descend de `nombres_ge_6_chiffres: 36` à `31` avec `hors_liste: []` : les
+  jetons arrondis quittent l'ensemble des `≥ 6` chiffres, `LITTERAUX` reste
+  inchangé (aucun nouveau nombre consigné). `wc -l doc/paper_exact.md` = `447`
+  — les deux lignes gagnées sont la coupure du paragraphe de l'abstract ;
+  `grep -c "^## \|^### "` reste `28` (aucune section ajoutée ni renumérotée) ;
+  `git status` ne montre aucun chemin sous `LEAN/`, `doc/final_publication.md`,
+  `doc/figures/` ni `publication/figures_extra/`.
