@@ -784,6 +784,82 @@ exact shape, not to the measurement.
 def rankBook : List Nat := [55, 25, 50, 32, 1, 32, 36, 3]
 
 /--
+The exact phase-class census of V555 E5: the `(index, count)` table
+`data.e5.table_k_count` of `v555_arithmetique_exacte.json` — the `63` even phase
+classes of the `3^10 = 59049` certified link words, with the number of words in each
+class — emitted in the string-sorted index order, which is the order of the
+certified `CL10.Loop.kTable` literal (the artefact's own dict order is enumeration
+order, the same rows written differently). The exporter asserts the `63` rows and
+the count-sum `59049`; `CL10.Loop.kTable_matches_indexCensus` decides that the two
+tables are the same rows.
+-/
+def indexCensus : List (Int × Nat) := [
+  (-100, 210),
+  (-102, 1260),
+  (-104, 1260),
+  (-106, 120),
+  (-110, 252),
+  (-112, 840),
+  (-114, 360),
+  (-12, 210),
+  (-120, 210),
+  (-122, 360),
+  (-124, 45),
+  (-130, 120),
+  (-132, 90),
+  (-14, 360),
+  (-140, 45),
+  (-142, 10),
+  (-150, 10),
+  (-16, 45),
+  (-160, 1),
+  (-20, 252),
+  (-22, 840),
+  (-24, 360),
+  (-28, 210),
+  (-30, 1260),
+  (-32, 1260),
+  (-34, 120),
+  (-36, 120),
+  (-38, 1260),
+  (-4, 120),
+  (-40, 2520),
+  (-42, 840),
+  (-44, 45),
+  (-46, 840),
+  (-48, 3150),
+  (-50, 2520),
+  (-52, 220),
+  (-54, 360),
+  (-56, 2520),
+  (-58, 4200),
+  (-6, 90),
+  (-60, 1261),
+  (-62, 90),
+  (-64, 1260),
+  (-66, 4200),
+  (-68, 3150),
+  (-70, 262),
+  (-72, 360),
+  (-74, 2520),
+  (-76, 4200),
+  (-78, 1260),
+  (-80, 45),
+  (-82, 840),
+  (-84, 3150),
+  (-86, 2520),
+  (-88, 210),
+  (-90, 120),
+  (-92, 1260),
+  (-94, 2520),
+  (-96, 840),
+  (12, 10),
+  (2, 10),
+  (20, 1),
+  (4, 45)
+  ]
+
+/--
 The V556 ordering census split by family bucket — canonical, the 44
 nontrivial cyclic rotations, reversal, the 44 adjacent transpositions, the 9
 stage reversals, the 200 seeded shuffles. Computed from the frozen family

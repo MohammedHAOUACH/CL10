@@ -37,6 +37,16 @@ theorem kTable_range :
     (kTable.map (fun e => e.fst)).foldl max 0 = 20 := by
   native_decide
 
+/-- The kernel's certified table **is** the exact `(index, count)` census of V555
+E5 (`archive/experiments/root_rebuild/V555_arithmetique_exacte/results/
+v555_arithmetique_exacte.json`, `data.e5.table_k_count`, booked as
+`CL10.Data.indexCensus`): the same `63` rows in the same order, row for row. The
+artefact writes its dict in enumeration order, the kernel literal in the
+string-sorted index order, and this equality is what certifies that the two orders
+describe one table — it decides in the kernel, so the tie is not a float reading and
+not a set comparison. -/
+theorem kTable_matches_indexCensus : kTable = indexCensus := by decide
+
 /-! ### The exact traced weight at the two rational angles
 
 At `eta = 0` and at `eta = pi / 2` every cosine of the certified functional is `1`,
@@ -657,7 +667,17 @@ theorem sector_count_three :
 
 /-- The four certified crossing abscissae of `F_10` with `1 / (16 * pi)` inside
 `(0, pi/2]` (`V202 crossings.eta_star`), as exact decimals of the printed floats:
-the booked numerator over `10 ^ 16`. -/
+the booked numerator over `10 ^ 16`. **Why the count itself is not a kernel
+theorem:** "crosses exactly four times" (`V202 crossings.n_roots_0_pi2 = 4`) is the
+verdict of a float root-scan of the *traced* weight, whose class coefficients are the
+float groupings of `V202 phase_classes` (`grouped_vs_census_error = 8.570e-16`, and
+`nonzero = 58` is booked without its indices). The only exact certified object at this
+layer is the `(index, count)` census (`V555 e5.table_k_count`, `Data.indexCensus`), and
+the counts-as-coefficients functional built from it — `classSum`, the sums the theorems
+below do speak of — is a **different object**: a `1e-3` grid scan of it against
+`1 / (16 pi)` in `(0, pi/2)` finds six above-target windows, not four. So the kernel
+owns the four *positions* (their interval, their distinctness from every certified
+angle) and never restates the four as a root count. -/
 def crossingAbscissae : List Rat :=
   [1981004295290223 / 10 ^ 16, 5778508619180092 / 10 ^ 16,
     10048607861890555 / 10 ^ 16, 13473565810237371 / 10 ^ 16]
@@ -738,6 +758,17 @@ theorem loop_factor_pi_bracket :
     linarith [Real.pi_lt_four]
   · refine (one_div_lt_one_div hπ (by positivity : (0 : ℝ) < 48)).mpr ?_
     linarith [Real.pi_gt_three]
+
+/-- The twenty-digit bracket lies strictly **inside** the coarse one: its tight
+lower endpoint `1 / (16 · 3.14159265358979323847)` — the upper `pi` bound
+`Real.pi_lt_d20` — still beats `1/64`, and its tight upper endpoint
+`1 / (16 · 3.14159265358979323846)` — the lower bound `Real.pi_gt_d20` — stays under
+`1/48`. The directions are forced by the reciprocal being decreasing in `pi`, as in
+`loop_factor_pi_bracket_d20`; both halves are rational inequalities, no `Real.pi`. -/
+theorem loop_factor_bracket_nested :
+    (1 : ℝ) / 64 < 1 / (16 * (3.14159265358979323847 : ℝ)) ∧
+      1 / (16 * (3.14159265358979323846 : ℝ)) < (1 : ℝ) / 48 := by
+  constructor <;> norm_num
 
 /-- The same bracket at the twenty-digit `pi` bounds the pinned Mathlib proves
 (`Real.pi_gt_d20`, `Real.pi_lt_d20`): the decimal bounds exist in the tree, so the

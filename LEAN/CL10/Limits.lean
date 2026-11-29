@@ -259,7 +259,13 @@ hypothesis is what the referee's question M8 was about, and it is stated here ra
 than absorbed into a tactic. What stays measured is the *content* of the four gates:
 their angles, commutators and the `1/(16 pi)` target are floats of `V72`
 (`alpha_dir`, `commutator_G_R`, `target_16pi_pow_p`), so the gates *realize* the law,
-they do not establish it.
+they do not establish it. **Why that realization cannot be a theorem here:** the
+artefact `v72_block_rg.json` exports, under its two gate keys
+`factorized (R = I)` and `non-factorized ([G,R] != 0)`, only float rows — `p`, `L`,
+`alpha_dir` (of order `1e-17`), `ratio_to_level1`, `level1_identity_dev`,
+`target_16pi_pow_p` — and **no block entries at all**. With no exported blocks there is
+no exact matrix to plug into the law below, so the four nontrivial decimation steps (the
+`p = 2..5` rows of each branch) stay a measured realization of a proved identity.
 -/
 
 /-- The decimation phase law: for a block matrix whose *kept* block `A` is invertible,

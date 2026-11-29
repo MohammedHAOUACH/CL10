@@ -9418,3 +9418,170 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `114` (un de plus : `crossings_ne_closed_angles`) avec le résultat du sondage ;
   `doc/README.md` porte `478` lignes / `26` pp et `1442` lignes / `93` pp,
   `publication/README.md` `26` pages pour le papier court. `git diff --check` vide.
+
+## Faire passer au noyau tout ce que la passe des livres rendait énonçable : recensement exact de clôture, rang de la forme adjointe, liaison du recensement `(index, count)` (2026-11-29)
+
+- **Ce qui est devenu théorème sur les livres archivés eux-mêmes.** Le recensement
+  V556 n'était énoncé que sur deux échantillons (`closure_order_eight` sur l'ordre
+  canonique, `closure_not_selecting` sur le témoin `closed.getD 1`). Cinq énoncés le
+  disent maintenant sur les `299` ordres gelés, via deux prédicats booléens
+  (`closes8`, `orderEight`) branchés sur `powers8` (les trois puissances `Q²`, `Q⁴`, `Q⁸`
+  partagées : `48` multiplications denses `32 × 32` par ligne, contre `≈ 52` pour la
+  chaîne naïve `qEighth (qProd o)`, qui recalcule son argument) :
+  `closure_order_eight_closed79` (clôture **sans unité Gaussienne** `Q^8 = 2^180 • 1` sur
+  les `79` lignes fermées — la sondeure ne trouve aucune ligne manquante, et jamais
+  d'unité `± i` à quelque puissance que ce soit), `closure_order_eight_count = 78` et
+  `closure_order_four_count = 1` — **la coupure d'ordre du famille certifiée est donc
+  `78` / `1`** : `78` des `79` ont l'ordre exact `8` pour le pas normalisé
+  `2^(-45/2) Q`, et une seule ferme en avance à l'ordre `4`, la ligne d'indice **`56`**
+  de `Data.closed` (second des `24` mélangeurs amortis qui ferment, `55 ≤ 56 ≤ 78` dans
+  l'ordre de la famille gelée), seule à `Q^4 = +2^90 • 1` donc `S^4 = I` ; les `59` autres
+  sont à `Q^4 = -(2^90) • 1` (donc `S^4 = -I ≠ I`, `S^8 = I`), `19` n'ont aucun scalaire
+  unitaire en `2^90`, et `Q^2` n'est le scalaire `2^45 • 1` d'aucune ligne — c'est aussi
+  ce qui fait que les deux conjonctions `≠` de `closure_order_eight` et
+  `closure_not_selecting` tiennent, la ligne canonique et son témoin tombant dans le
+  groupe des `59` ; `closure_destroyed_count = 220` (`decide` noyau sur les deux livres,
+  disjoints) et `closure_destroyed_not_closed` (`Q^8 ≠ 2^180 • 1` sur **les `220`**
+  détruits), l'exact pendant du critère flottant du papier (déviation `≥ 0,75`) — le
+  commentaire dit que l'ensemble détruit est *défini* comme census-moins-closed, donc
+  ces énoncés parlent de la famille certifiée de `299`, pas de l'échantillon GPU de
+  `4000` dont le papier tire son compte.
+- **Le rang réservé `55` est maintenant le rang de la *forme*.** `CL10/Link.lean`
+  `bivectorPairs` = les `55` paires `i < j` des onze directions (produit des `11 × 11`
+  ordonnées puis filtre ; `bivectorPairs.length = 55 ∧ bivectorPairs.Nodup` fermé par
+  `decide`, ce qui garde au théorème `adjoint_basis_rank_fiftyfive` son nom — cité par
+  `LEAN/README.md` et l'annexe A.3 — et sa route `decide`, la conjonction étant étendue à
+  `Nat.choose 11 2 = 55 ∧ rankBook.getD 0 0 = 55 ∧ …`). `adjoint_bivectors_independent`
+  énonce que les `55` générateurs `Λ²` sont **`ℚ`-indépendants** dans le `ℚ`-module libre
+  des `121` paires ordonnées des onze directions (`Finsupp (Fin 11 × Fin 11) ℚ`), chaque
+  générateur y étant le vecteur de coordonnée `fun₀ | p => 1` : la preuve transporte
+  `Finsupp.linearIndependent_single_one ℚ (Fin 11 × Fin 11)` le long de `Subtype.val`
+  (injectif), c'est-à-dire les `55` paires comme sous-ensemble des `121` indices de la
+  base libre — un terme, ni `decide` ni `native_decide`. Le nombre `55` reste la lecture
+  `numpy.linalg.matrix_rank` de `V403` et l'identité des onze directions une lecture
+  certifiée : ce que le théorème ajoute est que la forme fournit `55` générateurs
+  `ℚ`-indépendants, donc que le rang réservé n'est pas un accident de tolérance flottante.
+- **La table du noyau *est* le recensement exact de V555.** L'exporteur
+  `LEAN/export_data.py` (`value_books()`) importe un livre de plus, `Data.indexCensus :
+  List (Int × Nat)`, lu dans `archive/experiments/root_rebuild/V555_arithmetique_exacte/
+  results/v555_arithmetique_exacte.json` à `data.e5.table_k_count` (`63` clés, somme des
+  comptes `59049`, les deux assertés par l'exporteur) ; il est émis **en ordre trié-par-
+  `str` des clés** (`-100, -102, -104, -106, -110, -112, -114, -12, -120, …`), qui est
+  l'ordre du littéral `CL10.Loop.kTable`, alors que le dictionnaire de l'artefact est en
+  ordre d'énumération (`-160, -150, -142, -140, -132, …`) — les deux jeux de lignes sont
+  égaux, `63` chacun. `theorem kTable_matches_indexCensus : kTable = indexCensus := by
+  decide` ferme l'égalité **rangée par rangée** dans le noyau : c'est la liaison
+  inter-artefacts (V555 E5 ↔ la table certifiée du noyau), et le fait que `decide` réduise
+  est lui-même la preuve que les deux ordres disent une seule table. Le littéral `kTable`
+  n'a pas été réordonné ; `Data.lean` régénéré est purement additif (`+76` lignes, `0`
+  suppression, `hdataAll`/`pairs45`/`census`/`closed` byte-identiques) et l'exporteur est
+  idempotent (deux relances, même `md5`).
+- **La forme du déficit, et son emboîtement.** `CL10/Words.lean` `zeroClassWitness` =
+  `[-160, -132, -84, -70, -52]` et `deficit_shape_is_five_classes` (`decide`) décident que
+  ces cinq classes de la table certifiée portent `1 + 90 + 3150 + 262 + 220 = 3723` mots,
+  soit `59049 - 55326`, le déficit d'annihilation à `n = 10` du livre des mots. Le
+  commentaire le dit platement : l'*identité* des classes de poids qui s'annulent n'est
+  certifiée nulle part (`V202 phase_classes` livre `classes = 63` et `nonzero = 58`, jamais
+  les indices) et `18` sous-ensembles de cinq classes de la table somment à `3723` — vérifié
+  en énumérant les `C(63,5) = 7 028 847` sous-ensembles de cinq classes — donc c'est un contrôle de **forme**, pas le prédicat de
+  survie (qui reste le seuil `1e-13` de V539 sur `complex128`). `CL10/Loop.lean`
+  `loop_factor_bracket_nested` (`norm_num`, deux inégalités rationnelles, aucun `Real.pi`)
+  ferme ce qui reliait sans être énoncé : l'encadrement à vingt décimales est
+  strictement **dans** l'encadrement grossier, `1/64 < 1/(16 · 3.14159265358979323847)` et
+  `1/(16 · 3.14159265358979323846) < 1/48` ; les sens sont forcés par la décroissance de
+  l'inverse, comme dans `loop_factor_pi_bracket_d20`, `…47` étant la borne haute de `π`
+  (`Real.pi_lt_d20`) et `…46` la borne basse (`Real.pi_gt_d20`).
+- **Trois choses restent mesurées, et la raison est écrite dans la source.** (a) Le compte
+  « croise exactement `4` fois » (`V202 crossings.n_roots_0_pi2 = 4`) : verdict d'un
+  racine-sonde **flottant** du poids *tracé*, dont les coefficients de classes sont les
+  regroupements flottants de `V202 phase_classes` (`grouped_vs_census_error = 8.570e-16`) ;
+  le seul objet exact de cette couche est le recensement `(index, count)` de V555, et la
+  fonctionnelle « comptes comme coefficients » construite dessus (`classSum`) est un
+  **autre objet** — une grille de `1e-3` en `(0, π/2)` y trouve **six** fenêtres
+  au-dessus de `1/(16π)`, pas quatre (relue cette passe) — donc aucun énoncé du noyau ne
+  redit le `4` comme compte de racines ; ce qui tient, c'est ce que le noyau dit déjà de
+  `classSum` (valeurs aux classes d'horloge, positions des abscisses certifiées).
+  (b) Les rangs `25` / `50` / `32` / `1` / `32` : `V418 t0_v`, `V78`, `V117 T1` et
+  `V43 one_object` stockent les lectures `numpy.linalg.matrix_rank` et les déviations
+  flottantes, **jamais les matrices** — pas de théorème de rang sur `ℚ` disponible (contrairement
+  à la forme adjointe, reconstruisible). (c) La réalisation de la loi de décimation sur les
+  quatre portes de `V72` : `v72_block_rg.json` n'exporte, sous ses deux clés de porte
+  `factorized (R = I)` et `non-factorized ([G,R] != 0)`, que des lignes flottantes
+  (`p`, `L`, `alpha_dir` de l'ordre de `1e-17`, `ratio_to_level1`, `level1_identity_dev`,
+  `target_16pi_pow_p`) **sans aucune entrée de bloc** — rien à brancher dans
+  `schur_phase_law`.
+- **Ce que la sondeure a lu avant d'énoncer** (interprétées, `cd LEAN && lake env lean
+  /tmp/probe_*.lean`, le seuil de coût du plan porte sur le build compilé) : `79` lignes en
+  puissances partagées en `2 min 52 s`, avec les indices des lignes manquantes vides
+  (toutes ferment), la liste des indices à `Q^4 = +2^90 • 1` réduite à `[56]`, `59` lignes
+  à `Q^4 = -(2^90) • 1`, `0` à `Q^2 = 2^45 • 1` et le compte d'ordre `8` à `78` ; côté
+  détruit, `(220, true)` pour les `64` premières puis `true` pour les `220`, le tout en
+  `11 min 13 s` (`64 + 220 = 284` lignes, `≈ 2,4 s` par ligne sous charge mémoire). Les
+  noms de Mathlib utilisés pour le rang (`Finsupp.linearIndependent_single_one`,
+  `LinearIndependent.comp` dont l'argument nommé est `f`, `Subtype.coe_injective`) sont
+  vérifiés par `#check` sur l'épinglé `v4.36.0` : `Finsupp.total_apply`,
+  `Finsupp.basisSingleSingle`, `List.attachIndex` et `Pi.linearIndependent_iff` **n'existent
+  pas** dans cette goupille, d'où la route par transport le long de `Subtype.val` plutôt
+  que l'extraction de coordonnée dans `Finsupp.total`.
+- **Ce que le noyau exige de la forme des définitions.** Trois frictions de cette
+  passe, toutes réglées côté source et non dans l'énoncé : (a) `List.filter` et
+  `List.all` de cette goupille prennent un prédicat `α -> Bool` et la notation par point
+  refuse le `.` en début de ligne — `(liste)\n  .filter f` échoue à l'élaboration
+  (`Function expected`), `(liste).filter\n  f` passe ; (b) le test `i < j` des paires de
+  directions doit être rendu en `Bool` (`if p.1 < p.2 then true else false`) : passé en
+  `Prop`, l'instance `Decidable` se résout par `Classical`, la réduction noyau fige et
+  `decide` s'arrête ; (c) les onze directions sont partagées par un `def` (`dirsEleven`) :
+  inlinées aux deux places du `List.product`, la réduction noyau dépasse sa profondeur de
+  récursion **fixe** — l'option `maxRecDepth`, même à `30000`, n'y change rien — et
+  `decide` s'arrête ; partagées, la même conjonction tombe en secondes. Le compte `220`
+  sur les deux livres exige pour la même raison `set_option maxRecDepth 200000 in decide`,
+  la convention du dépôt (`Words.lean:212`, `Orders.lean:631`, `Openings.lean:644`).
+- **Ce que le noyau gagne en comptes.** `356 → 365` déclarations
+  (`346` théorèmes, `19` lemmes), zéro `sorry` (les quatorze modules à `0`), `lake build`
+  vert : `18280` jobs — le même compte qu'à la passe précédente, aucun module de plus —,
+  `993` s d'horloge sur trente-deux cœurs avec le cache Mathlib déjà construit, dont
+  `≈ 13` min pour `CL10.Step` seul : ses quatre sites `native_decide` évaluent
+  `79 × 48` et `220 × 56` multiplications denses de tables d'entiers de Gauss.
+  Le recensement que la figure 32 imprime passe de `183/114/59` (noyau /
+  compilé / tactique ordinaire) à `187/118/60`, et sa ligne de titre relue est
+  « (a) 365 declarations, 0 `sorry`: 187 closed by the kernel, 118 by the compiled
+  evaluator » ; les barres par module bougent aux quatre modules touchés : `Step 28 → 33`,
+  `Link 7 → 8`, `Loop 63 → 65`, `Words 22 → 23` (les onze autres inchangés). Les sept
+  `def` (`closes8`, `orderEight`, `powers8`, `dirsEleven`, `bivectorPairs`,
+  `zeroClassWitness`) et le livre `indexCensus` sont hors compte, le recensement ne comptant
+  que `theorem` et `lemma`, comme d'habitude. Répartition des neuf théorèmes :
+  cinq dans `Step.lean` (les quatre sites `native_decide` de clôture, plus le compte `220`
+  fermé par `decide`), un dans `Link.lean` (`adjoint_bivectors_independent`, terme), deux dans
+  `Loop.lean` (`kTable_matches_indexCensus` et `loop_factor_bracket_nested`, tous deux
+  noyau) et un dans `Words.lean` (`deficit_shape_is_five_classes`, noyau).
+- **Propagations.** Le compte `365` est posé à ses onze occurrences imprimées (papier court
+  `4`, papier long `1`, `README.md` racine `3` — dont le jeton périmé `190` de la ligne de
+  résumé, mis à jour lui aussi —, `doc/README.md` `1`, `publication/README.md` `1`,
+  `LEAN/README.md` `1`, avec la répartition `(346, 19)`) ; `LEAN/README.md` consigne les
+  sites `native_decide` à `118` (quatre de plus : `closure_order_eight_closed79`,
+  `closure_order_eight_count`, `closure_order_four_count`, `closure_destroyed_not_closed`)
+  avec les sondeures ci-dessus, et ses trois paragraphes nouveaux nomment les trois objets
+  non démontrables et leur raison. L'annexe A.3 du papier court reçoit les noms dans les
+  puces qui en parlaient déjà (clôture, `kTable`, livre des mots, facteur de boucle,
+  tailles de module, recensements et rang) ; la ligne de titre de la figure 32 et son
+  jumeau sont relus, `make_figures/openings.py` asserte le compte frais (jamais la
+  répartition). PDF refaits et relus : `publication/paper_exact.pdf` `27` pages (était
+  `26`, le texte ajouté à l'annexe A.3 déplace une page), `doc/final_publication.pdf` `93`
+  et `publication/publication.pdf` `82` inchangés, `0` ligne `^! ` et `0` `undefined` dans
+  les journaux, `fit_tables.py` laisse les deux manuscrits byte-identiques (`md5sum -c`
+  OK). Figures : le jeu reste à `33` PNG, seules `fig32_kernel_map.png` et sa copie
+  `publication/figures_extra/fig8_kernel_map.png` refaites (`FORCE=1 --only 32 --cpu`, la
+  carte épinglée GPU1 restant sous la porte de mémoire). Gardes relues après la dernière
+  édition : `V554_certification_papier_exact` → `CERTIFICATION-PAPIER-EXACT-VERT
+  (gardes 7/7)` avec `nombres_ge_6_chiffres = 32` et `hors_liste = []` (aucune décimale
+  nouvelle d'au moins six chiffres) ; `review/tools/number_audit.py` → `PASS`, `0
+  unexplained` sur les deux manuscrits ; l'ossature imprimée des deux manuscrits est inchangée (papier court `28` titres,
+  `6` tableaux, `8` images, `39` références, `478` lignes) ; `git diff --check` vide.
+- **Contrôle d'échelle dans l'idiome de la passe précédente, puis effacé.**
+  `LEAN/scratch_values.lean` (hors `CL10/`, donc hors du recensement des modules) imprimait
+  `(63, [-160, -132, -84, -70, -52], true)` pour `(indexCensus.length, zeroClassWitness,
+  bivectorPairs.length == 55)` et `#print kTable_matches_indexCensus` rendait la
+  décision noyau de l'égalité des deux tables ; `cd LEAN && lake env lean
+  scratch_values.lean` puis `rm`. Les prédicats de clôture ne sont **pas** évalués là :
+  `closed.all closes8` est une sondeure interprétée de `≈ 3 min`, et son contenu est déjà
+  un théorème `native_decide` du build.

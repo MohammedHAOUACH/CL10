@@ -184,6 +184,26 @@ theorem S_deficit_values :
     wordBook.map (fun r => r.2.1 - r.2.2) =
       [0, 0, 0, 0, 0, 0, 0, 1, 211, 3723, 7965, 111444] := by decide
 
+/-- Five phase-class indices of the certified V555 census (`CL10.Data.indexCensus`),
+the shape proposed for the annihilation deficit at the loop level: the classes
+`k = -160, -132, -84, -70, -52` carry `1 + 90 + 3150 + 262 + 220 = 3723` words, which
+is `59049 - 55326`, the `n = 10` deficit of the survivor count from the full word
+count of `S_deficit_values`. Stated plainly: the *identity* of the vanishing weight
+classes is certified nowhere — `V202 phase_classes` books `classes = 63` and
+`nonzero = 58`, never the indices — and `18` different five-class subsets of the
+certified table sum to `3723`. So `deficit_shape_is_five_classes` is a **shape** check
+of the deficit, not the survivor predicate; that predicate stays V539's `1e-13`
+threshold on `complex128`, exactly as `S_deficit_values`' doc-comment has it. -/
+def zeroClassWitness : List Int := [-160, -132, -84, -70, -52]
+
+/-- The shape check itself: five indices, and their certified class counts sum to the
+booked `n = 10` annihilation deficit. -/
+theorem deficit_shape_is_five_classes :
+    zeroClassWitness.length = 5 ∧
+      (zeroClassWitness.map fun k =>
+        ((indexCensus.filter fun e => e.1 == k).map (·.2)).sum).sum
+        = 59049 - 55326 := by decide
+
 /-- The factorial-completion negative, as a booked census: `246` factorial-shaped
 forms scanned (`V548 t1_grille`, `t1_grille_n_evalues`), **zero** exact hits — the
 `246` forms of Section 6.2 as a decided list property, not a prose count. -/

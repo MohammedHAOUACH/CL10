@@ -9,10 +9,11 @@ règles exactes), pas par un flottant. Les données embarquées (tables
 certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
 Les **livres de valeurs** (livre des mots V539/V126, grille factorielle
 V548, orbites V549, lectures V565, tore et amas V372, noyaux
-V259/V270/V272, rangs V403/V418/V78/V117/V43/V196) sont importés comme
+V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
+`(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 356 théorèmes et lemmes (337 théorèmes, 19 lemmes), `lake build`
+Compte : 365 théorèmes et lemmes (346 théorèmes, 19 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -69,6 +70,11 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | Passe de valeurs — tore et amas (§5, théorème 8/9) : `2·12 = 24` paires adjacentes, `8·3/2 = 12` liaisons dont les `3` orbites sont les directions de coordonnées, fibrés `45·1024 = 46080` et `45·46080 = 2073600` avec la couche de mots `1024 = 2^10`, noyaux de canal `2 < 6` (le canal `ℓ = 1` seul ne peut pas lier) | `CL10/Openings.lean` | `torus_book_counts`, `cluster_fiber_arith`, `cluster_kernel_dims` | V372 |
 | Passe de valeurs — recensements d'ordre (§4.3 et §8) : `census.length = 299`, `closed.length = 79`, et les compositions imprimées `[1,44,1,44,9,200]` / `[1,44,1,7,2,24]` sont **lues** sur la même famille gelée (la partition `[220,79]` est décidée en arithmétique `Nat`), le taux de clôture est comparé en rationnels (`24/200 < 537/4000 < 79/299`, fractions réduites) | `CL10/Orders.lean` | `orderCensus_lengths`, `censusComposition`, `closedComposition`, `orderCensus_partition`, `closure_rates_rat` | V556 |
 | Passe de valeurs — livrets de la table 1 et de l'échafaudage adjoint : les `6` lignes de la table de charges relues, et le rang certifié `55` de la base adjointe (V403) confronté à sa forme exacte `Nat.choose 11 2 = 55` | `CL10/Matter.lean`, `CL10/Link.lean`, `CL10/Composite.lean` | `charge_book_count`, `adjoint_basis_rank_fiftyfive` | V196/V403 |
+| §4.3 — le recensement V556 **en tant que famille certifiée** : clôture sans unité `Q^8 = 2^180 • 1` sur les `79` ordres fermés, coupure d'ordre `78` / `1` (la ligne d'indice `56` de `closed`, seule à `Q^4 = +2^90 • 1`, donc `S^4 = I`), et aucun des `220` détruits ne ferme | `CL10/Step.lean` | `closure_order_eight_closed79`, `closure_order_eight_count`, `closure_order_four_count`, `closure_destroyed_count`, `closure_destroyed_not_closed` (prédicats `closes8`, `orderEight`, puissances partagées `powers8`) | V556 (`Data.closed`, `Data.census`) |
+| §7 — le rang réservé `55` est le rang de la **forme** : les `55` paires `i < j` des onze directions sont `ℚ`-indépendantes dans le `ℚ`-module libre des `121` paires ordonnées | `CL10/Link.lean` | `adjoint_bivectors_independent` (+ `dirsEleven`, `bivectorPairs` ; `adjoint_basis_rank_fiftyfive` étendue) | V403 `adjoint_table.basis_rank` |
+| §6.2 — la table du noyau **est** le recensement `(index, count)` exact de V555, rangée par rangée | `CL10/Loop.lean` | `kTable_matches_indexCensus` (livre `Data.indexCensus`) | V555 `e5.table_k_count` |
+| §6.1 — le déficit `3723` à `n = 10` a une **forme** certifiée : cinq classes du recensement portent `1 + 90 + 3150 + 262 + 220` mots, soit `59049 − 55326` | `CL10/Words.lean` | `deficit_shape_is_five_classes` (+ `zeroClassWitness`) | V539 + V555 (`V202` pour `nonzero = 58`) |
+| §6.2 — l'encadrement à vingt décimales du facteur de boucle est strictement **dans** l'encadrement grossier | `CL10/Loop.lean` | `loop_factor_bracket_nested` | V126 (les dix-sept chiffres) + `Real.pi_gt_d20`/`Real.pi_lt_d20` |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
@@ -89,7 +95,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 - L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre, le **facteur de boucle**, et l'unité du réseau (convention déclarée, sans énoncé Lean — un théorème sur « aucune longueur physique » parlerait des unités, pas des entiers).
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-noyau Lean. Les preuves `native_decide` (114 sites de preuve, dont trois
+noyau Lean. Les preuves `native_decide` (118 sites de preuve, dont trois
 dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -105,6 +111,75 @@ est consigné ici. Aucun autre énoncé de la passe de valeurs ne demande
 `native_decide` : les livres sont fermés par `decide`, les encadrements de
 `1/(16π)` par `positivity` + `linarith` sur les bornes de `π`, les ratios de
 clôture par `norm_num`.
+
+**Passe du recensement de clôture (`Step.lean`).** Cinq énoncés et trois
+définitions de plus : `powers8` (les trois puissances partagées d'un ordre — `48`
+multiplications denses `32 × 32` par ligne du recensement, contre `≈ 52` pour la chaîne
+naïve `qEighth (qProd o)`, qui recalcule son argument deux fois), `closes8` (clôture
+exacte sans unité Gaussienne, `Q^8 = 2^180 • 1`) et `orderEight` (la conjonction du
+théorème `closure_order_eight`, donc l'ordre exact `8` du pas `2^(-45/2) Q`). Les énoncés
+parlent sur les livres archivés eux-mêmes : `closure_order_eight_closed79` décide la
+clôture sur **les `79`** ordres fermés de `Data.closed`, `closure_order_eight_count`
+décide `78` et `closure_order_four_count` décide `1` — la ligne d'indice `56` de
+`closed`, second des `24` mélangeurs amortis qui ferment, la seule à `Q^4 = +2^90 • 1`,
+donc `S^4 = I` : ordre `4` (les `59` autres sont à `Q^4 = -(2^90) • 1`, soit `S^4 = -I`,
+et `Q^2` n'est jamais le scalaire `2^45 • 1`) —, `closure_destroyed_count` décide `220`
+par `decide` sur les deux livres (le compte est exactement census-moins-closed, les
+livres sont disjoints) et `closure_destroyed_not_closed` décide qu'aucun des `220`
+détruits ne ferme (`Q^8 ≠ 2^180 • 1`), l'exact pendant du critère flottant du papier
+(déviation `≥ 0.75`). Les sondeures qui ont fixé ces énoncés sont interprétées
+(`cd LEAN && lake env lean /tmp/probe_*.lean`) : les `79` lignes en puissances partagées
+en `2 min 52 s`, les `284` lignes du côté détruit (les `64` premières puis les `220`) en
+`11 min 13 s` — le seuil de coût porte sur le build compilé, pas sur ces sondeures. Les
+quatre sites de clôture sont `native_decide`, le compte `220` est `decide` noyau : la
+frontière ci-dessus s'applique à quatre sites de plus (`114 → 118`).
+
+**Passe forme du rang, recensement `(index, count)` et emboîtement de l'encadrement.**
+`Link.lean` : `dirsEleven` (les onze directions de la charpente, une seule liste) et
+`bivectorPairs` (les `55` paires `i < j` de leur produit, longueur et
+`Nodup` fermés par `decide` — le test est la comparaison `Fin` rendue en `Bool`, car ce
+`List.filter` prend `α → Bool`, et les onze directions sont partagées par un `def` :
+inlinées, la réduction noyau dépasse la profondeur de récursion et `decide` s'arrête ;
+c'est ce qui garde au théorème `adjoint_basis_rank_fiftyfive` son nom — cité par
+`LEAN/README.md` et l'annexe A.3 — et sa route `decide`) et `adjoint_bivectors_independent` — les `55` générateurs `Λ²` sont
+`ℚ`-indépendants dans le `ℚ`-module libre des `121` paires ordonnées
+(`Finsupp.linearIndependent_single_one` transporté le long de `Subtype.val`), donc le
+rang réservé est celui de la *forme* et non d'une tolérance de flottant ; la preuve est
+un terme, ni `decide` ni `native_decide`. `Loop.lean` : `kTable_matches_indexCensus`
+ferme par `decide` que la table du noyau est rangée par rangée le recensement exact
+`V555 e5.table_k_count` (livré en `Data.indexCensus` par `export_data.py`, qui asserte
+`63` lignes et la somme `59049` ; l'artefact écrit son dictionnaire en ordre
+d'énumération, le littéral `kTable` en ordre trié-par-`str` des clés — l'égalité décidée
+est ce qui certifie que les deux ordres disent une seule table), et
+`loop_factor_bracket_nested` ferme par `norm_num` que l'encadrement à vingt décimales
+est strictement *dans* l'encadrement grossier (deux inégalités rationnelles, aucun
+`Real.pi`). `Words.lean` : `zeroClassWitness` et `deficit_shape_is_five_classes`
+(`decide`) donnent la **forme** du déficit `3723` à `n = 10` — cinq classes de phase du
+recensement certifié portent `1 + 90 + 3150 + 262 + 220` mots — et le commentaire dit
+pourquoi ce n'est pas le prédicat de survie : l'identité des classes qui s'annulent
+n'est certifiée nulle part (`V202 phase_classes` livre `classes = 63` et `nonzero = 58`,
+jamais les indices) et `18` sous-ensembles de cinq classes de la table certifiée somment
+à `3723`.
+
+**Ce qui reste mesuré, et pourquoi (commentaires, aucune preuve nouvelle).** Le compte
+« croise exactement `4` fois » (`V202 crossings.n_roots_0_pi2 = 4`) est le verdict d'un
+racine-sonde flottant du poids *tracé*, dont les coefficients de classes sont les
+regroupements flottants de `V202 phase_classes` (`grouped_vs_census_error = 8.570e-16`) ;
+le seul objet exact de cette couche est le recensement `(index, count)` de `V555`, et la
+fonctionnelle « comptes comme coefficients » construite sur lui — `classSum`, dont le
+noyau parle par ailleurs — est un **autre objet** : une grille de `1e-3` en `(0, π/2)` y
+trouve six fenêtres au-dessus de `1/(16π)`, pas quatre. Le noyau possède donc les quatre
+*abscisses* (leur intervalle, leur distance à tout angle certifié) et ne redit jamais le
+`4` comme compte de racines. Les rangs `25` / `50` / `32` / `1` / `32` (`V418 t0_v`,
+`V78`, `V117 T1`, `V43 one_object`) n'ont pas de théorème de rang sur `ℚ` : ces artefacts
+stockent la lecture `numpy.linalg.matrix_rank` et ses déviations flottantes, jamais les
+matrices dont le rang a été pris — contrairement à la forme adjointe ci-dessus, qui est
+reconstruisible. La réalisation de la loi de décimation sur les quatre portes reste
+mesurée : `v72_block_rg.json` n'exporte, sous ses deux clés de porte
+`factorized (R = I)` et `non-factorized ([G,R] != 0)`, que des lignes flottantes
+(`p`, `L`, `alpha_dir` de l'ordre de `1e-17`, `ratio_to_level1`, `level1_identity_dev`,
+`target_16pi_pow_p`) **sans aucune entrée de bloc** — sans bloc exporté, rien à brancher
+dans `schur_phase_law`.
 
 **Audit `native_decide` → `decide` (sondage complet, chaque sonde < 60 s,
 bien sous le budget 10 min/site).** `decide` seul ne réduit en AUCUN des

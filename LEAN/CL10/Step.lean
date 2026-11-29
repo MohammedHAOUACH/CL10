@@ -236,7 +236,10 @@ def qEighth (A : GiTab) : GiTab := qMul (qFourth A) (qFourth A)
 /-- The quarter-clock step has exact order `8` at the canonical order: `Q^8 =
 2^180 • 1` closes `2^(-45/2) Q`, while neither its square nor its fourth power is
 the matching scalar identity — so the order is neither `2` nor `4` (nor `1`,
-`2^(-45/2)` being irrational). -/
+`2^(-45/2)` being irrational). This is the canonical instance of
+`closure_order_eight_count`; the reason its `qFourth Qcan ≠ qScalar (2 ^ 90)` conjunct
+holds is measured by the census below: the canonical row lies in the `59`-row group
+with `Q^4 = -(2^90) • 1`, so the normalized step has `S^4 = -I ≠ I`. -/
 theorem closure_order_eight :
     qEighth Qcan = qScalar (2 ^ 180) ∧ qFourth Qcan ≠ qScalar (2 ^ 90)
       ∧ qSq Qcan ≠ qScalar (2 ^ 45) := by
@@ -247,10 +250,93 @@ theorem closure_witness_ne_canonical : closed.getD 1 pairs45 ≠ pairs45 := by d
 
 /-- Closure does not select the canonical order: a certified non-canonical
 re-ordering from the archived `79` closes at the quarter clock with the same exact
-order `8`. -/
+order `8`. This is the witness instance of `closure_order_eight_count`; the reason
+its `qFourth Qwit ≠ qScalar (2 ^ 90)` conjunct holds is measured by the census below:
+this row lies in the `59`-row group with `Q^4 = -(2^90) • 1`, so the normalized step
+has `S^4 = -I ≠ I` while `S^8 = I`. -/
 theorem closure_not_selecting :
     qEighth Qwit = qScalar (2 ^ 180) ∧ qFourth Qwit ≠ qScalar (2 ^ 90)
       ∧ qSq Qwit ≠ qScalar (2 ^ 45) := by
+  native_decide
+
+/-! ### The exact closure census of the whole archived family
+
+`closure_order_eight` and `closure_not_selecting` are two sampled instances. The
+archived V556 books themselves — `Data.closed` (the `79` orderings that close at the
+quarter clock) and `Data.census` (the `299` of the frozen family) — decide the same
+facts for **every** ordering of the certified family: the closure is the exact
+unit-free `Q^8 = 2^180 • 1`, `78` of the `79` closed orderings have exact order `8`
+and exactly one closes early at order `4`, and none of the `220` destroyed orderings
+closes at all.
+
+The normalization is what makes the `Q^4` reading an order statement: the published
+step is `S = 2^(-45/2) Q`, so `S^4 = 2^(-90) • Q^4`. `Q^4 = -(2^90) • 1` gives
+`S^4 = -I ≠ I` with `S^8 = I` — exact order `8` — while `Q^4 = +(2^90) • 1` gives
+`S^4 = I`, an order-`4` step. -/
+
+/-- `Q^2`, `Q^4`, `Q^8` of an ordering, each multiplied once and shared. The naive
+`qEighth (qProd o)` recomputes its argument (`qFourth = qMul (qSq A) (qSq A)`,
+`qEighth = qMul (qFourth A) (qFourth A)`) and costs `≈ 52` dense `32 × 32`
+multiplications per ordering; the predicates over the whole archived list run on
+these three shared powers instead, `48` multiplications for the whole census row. -/
+def powers8 (o : List Nat) : GiTab × GiTab × GiTab :=
+  let p := qProd o
+  let s := qMul p p
+  let f := qMul s s
+  (s, f, qMul f f)
+
+/-- Closure of the quarter clock at this ordering: `Q^8 = 2^180 • 1`. -/
+def closes8 (o : List Nat) : Bool := (powers8 o).2.2 == qScalar (2 ^ 180)
+
+/-- Exact order `8` for the step `2^(-45/2) Q`: the eighth power closes and neither
+the square nor the fourth power is the matching scalar identity — the predicate of
+`closure_order_eight`, now run over the whole archived list. -/
+def orderEight (o : List Nat) : Bool :=
+  let p := powers8 o
+  p.2.2 == qScalar (2 ^ 180) && p.2.1 != qScalar (2 ^ 90) && p.1 != qScalar (2 ^ 45)
+
+/-- Every one of the archived `79` closed orderings satisfies the exact closure at
+the quarter clock, with no Gaussian unit in front of the scalar: `Q^8 = 2^180 • 1`
+on all `79` rows. This is the general form of `closure_order_eight` and
+`closure_not_selecting`, which are its canonical and witness instances. -/
+theorem closure_order_eight_closed79 : closed.all closes8 = true := by
+  native_decide
+
+/-- `78` of the `79` closed orderings have exact order `8` for the normalized step:
+`78` rows in a certified family of permutations of the same `45` quarter-clock
+factors, one permutation per row. -/
+theorem closure_order_eight_count : (closed.filter orderEight).length = 78 := by
+  native_decide
+
+/-- Exactly one of the `79` closed orderings closes early, at order `4`: the row at
+index `56` of `Data.closed`, the second of the `24` seeded shuffles that close (the
+order-`4` index printed by the interpreted census probe, `closed` filtered by
+`qFourth (qProd o) = qScalar (2 ^ 90)` — a single index, `56`). The split is a
+property of the certified family: each ordering permutes the `45` plane factors, and
+this permutation makes the product close at the half clock. -/
+theorem closure_order_four_count :
+    (closed.filter (fun o => closes8 o && !orderEight o)).length = 1 := by
+  native_decide
+
+/-- The destroyed half of the frozen family is `299 - 79 = 220` orderings: the two
+books are disjoint, and this count is exactly the census minus the closed list. The
+`decide` is kernel arithmetic on the two books (`299 × 79` rows of `45` codes compared
+by list equality), which needs the same raised recursion depth the other book-reading
+`decide`s of the kernel use. -/
+theorem closure_destroyed_count :
+    (census.filter (fun o => !closed.contains o)).length = 220 := by
+  set_option maxRecDepth 200000 in decide
+
+/-- None of the `220` destroyed orderings closes at the quarter clock, in the same
+exact unit-free form as the closed side: `Q^8 ≠ 2^180 • 1` on every one of them. This
+is the exact counterpart of the paper's float criterion for the destroyed rows
+(deviation `≥ 0.75` on the closure residual). The destroyed set is *defined* as
+census-minus-closed, so the theorem speaks about the certified family of `299`
+orderings; the paper's destroyed count is a reading of the `4000`-ordering GPU
+sample, not of this list. -/
+theorem closure_destroyed_not_closed :
+    (census.filter (fun o => !closed.contains o)).all
+      (fun o => qEighth (qProd o) != qScalar (2 ^ 180)) = true := by
   native_decide
 
 /-! ## The eigenphase mirror of Theorem 5 as decided trace data (§4.2)
@@ -522,7 +608,16 @@ The `32` of the one-object spectrum, the `36` of the cell module and the real-fo
 What the kernel adds is their exact shape: the cardinality of the module they are
 read on. The constructions themselves — the `36 x 36` cell matrix, the perturbation
 census behind `Q h Q† = h*` at `1.0e-15` (`v117_real_form.json`) — stay `measured`,
-not derived; the certified datum is the artefact named here. -/
+not derived; the certified datum is the artefact named here.
+
+**No rank-over-`ℚ` theorem is available for these numbers**, and the reason is in the
+artefacts, not in the kernel: `V418 t0_v`, `V78`, `V117 T1` and `V43 one_object` store
+the rank *readings* (`numpy.linalg.matrix_rank`) and their float deviations, never the
+matrices they were read from — there is no exported integer matrix whose rank could be
+taken. The adjoint case is the exception precisely because its shape is reconstructible:
+`CL10.Link.adjoint_bivectors_independent` proves the `55` `Λ²`-generators of the eleven
+directions ℚ-independent in the free module on their ordered pairs, which is a statement
+about a shape, not about a float reading. -/
 
 /-- The one-object module has `32` levels: the cardinality of the spinor module the
 step acts on, tied to the booked `V43` level count. That count is a spectral reading
@@ -539,7 +634,9 @@ theorem cell_levels_36 : 32 + 2 * 2 = 36 ∧ rankBook.getD 6 0 = 36 := by decide
 /-- The real-form book: the intertwiner that implements `Q h Q† = h*` has rank `32`
 — exactly the cardinality of the module it acts on — and nullity `1` (`V117`). The
 `32` is a `numpy.linalg.matrix_rank` reading on a float basis; the equality to the
-module cardinality is the exact check of its **shape**, not of the measurement. -/
+module cardinality is the exact check of its **shape**, not of the measurement — and no
+rank-over-`ℚ` theorem is available for `32 / 1`, because `V117` books the reading and the
+float deviation, never the intertwiner matrix itself (see the section above). -/
 theorem real_form_book_rank :
     rankBook.getD 3 0 = 32 ∧ rankBook.getD 4 0 = 1 ∧ Fintype.card (Fin 32) = 32 := by
   decide

@@ -115,11 +115,39 @@ theorem spinor_casimir :
 
 /-! ## The adjoint scaffold's basis rank -/
 
+/-- The eleven scaffold directions as a list, the indices of the adjoint shape. -/
+def dirsEleven : List (Fin 11) := List.ofFn (n := 11) (id : Fin 11 → Fin 11)
+
+/-- The ordered pairs of the eleven scaffold directions, kept in the strict half:
+the `11 · 10 / 2` index pairs `i < j` of the bivector generators `e_i ∧ e_j`. The test
+is the `Fin` comparison as a Bool (this `List.filter` takes `α → Bool`) and the eleven
+directions are shared as `dirsEleven`, so that the kernel can reduce the whole list. -/
+def bivectorPairs : List (Fin 11 × Fin 11) :=
+  (List.product dirsEleven dirsEleven).filter
+    fun p => if p.1 < p.2 then true else false
+
 /-- The fifth-division scaffold's adjoint basis has rank `55` (`V403
 adjoint_table.basis_rank`, booked as `rankBook`'s first entry) and its exact shape is
 the binomial of the eleven directions: `Nat.choose 11 2 = 55` bivector generators —
-the same `55` the `11`-direction adjacency of Section 7 counts. The `55` itself comes
+the same `55` the `11`-direction adjacency of Section 7 counts, spelled out as the
+`55` distinct `i < j` pairs of `bivectorPairs`. The `55` itself comes
 from `numpy.linalg.matrix_rank` (float, `V403` script lines 223-226): the binomial
 identity checks the **shape** of the booked rank, not the measurement. -/
 theorem adjoint_basis_rank_fiftyfive :
-    Nat.choose 11 2 = 55 ∧ rankBook.getD 0 0 = 55 := by decide
+    Nat.choose 11 2 = 55 ∧ rankBook.getD 0 0 = 55 ∧ bivectorPairs.length = 55
+      ∧ bivectorPairs.Nodup := by decide
+
+/-- The `55` bivector generators of the scaffold's shape are ℚ-independent. The
+ambient module is the free ℚ-module on the `121` ordered pairs of the eleven
+directions, `Finsupp (Fin 11 × Fin 11) ℚ`, and the `55` pairs with `i < j` are
+indices of that basis, so each generator is a coordinate vector `fun₀ | p => 1` of
+it. What this adds to the count above is that the **shape** (`Λ²` of the eleven
+directions) supplies `55` ℚ-independent generators: the booked rank is the rank of
+the shape, not the accident of a float tolerance. The number `55` itself remains the
+`numpy.linalg.matrix_rank` reading of `V403`, and the identity of the eleven
+directions is a certified reading, not a Lean computation. -/
+theorem adjoint_bivectors_independent :
+    LinearIndependent ℚ (fun p : { p : Fin 11 × Fin 11 // p ∈ bivectorPairs } =>
+      Finsupp.single (α := Fin 11 × Fin 11) p.val (1 : ℚ)) :=
+  (Finsupp.linearIndependent_single_one ℚ (Fin 11 × Fin 11)).comp
+    Subtype.val Subtype.coe_injective

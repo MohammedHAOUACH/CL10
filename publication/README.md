@@ -28,7 +28,7 @@ verified DOI map (`doi_<base>.json` when one exists, else `doi.json`).
 | manuscript | PDF | pages | figures | tables | references | DOI map |
 |---|---|---|---|---|---|---|
 | `doc/final_publication.md` | `publication.pdf` | 82 | 27 | 17 divs | 69 | `doi.json` |
-| `doc/paper_exact.md` | `paper_exact.pdf` | 26 | 8 | 6 | 39 | `doi_paper_exact.json` (`22` of `39`) |
+| `doc/paper_exact.md` | `paper_exact.pdf` | 27 | 8 | 6 | 39 | `doi_paper_exact.json` (`22` of `39`) |
 
 ## The pipeline
 
@@ -55,7 +55,7 @@ Both papers are REVTeX 4.2 `aps,prd,twocolumn`. Both builds are clean: 0
 errors, 0 undefined references, all floats placed in ascending order within
 two pages of their first textual reference; the remaining overfull hboxes are
 the dense display-math paragraphs. The short paper's exact-identity layer is
-formalized in Lean (`../LEAN/`, 356 theorems and lemmas, no `sorry`).
+formalized in Lean (`../LEAN/`, 365 theorems and lemmas, no `sorry`).
 
 ## Files
 

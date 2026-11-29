@@ -110,6 +110,7 @@ def value_books():
     v549 = archive_json("V549_compte_egal_barreau")["data"]
     v565 = archive_json("V565_quotients_lectures")
     v372 = archive_json("V372_torus_singlet_tower_census")["data"]
+    v555 = archive_json("V555_arithmetique_exacte")["data"]
     counts = [archive_json(f) for f in
               ("V259_singlet_kernel_census", "V270_neutral_composite_sector",
                "V272_dynamical_chain")]
@@ -151,6 +152,14 @@ def value_books():
                int(tc["s_10"]))]
 
     torus, cluster = v372["torus"], v372["cluster_census"]
+
+    # the exact phase-class census of V555 E5: the `(index, count)` table,
+    # emitted in the *string-sorted key order* so that it is row-for-row the
+    # certified `CL10.Loop.kTable` literal (the artefact's own dict order is
+    # enumeration order, the same 63 rows written differently)
+    icen = {int(k): int(v) for k, v in v555["e5"]["table_k_count"].items()}
+    irows = [(k, icen[k]) for k in sorted(icen, key=str)]
+    assert len(irows) == 63 and sum(c for _k, c in irows) == 59049
     kdims = (int(field(counts[0], "data", "c2_spectrum", "kernel_dim")),
              int(field(counts[1], "data", "kernel_dim")),
              int(field(counts[2], "data", "chain_kernel_dim")))
@@ -226,6 +235,16 @@ perturbation sample), `V117` `T1.intertwiner_rank` and
 by `numpy.linalg.matrix_rank` or by enumeration; the kernel ties each to its
 exact shape, not to the measurement.""",
          "rankBook", "List Nat", ln(rank)),
+        ("""The exact phase-class census of V555 E5: the `(index, count)` table
+`data.e5.table_k_count` of `v555_arithmetique_exacte.json` — the `63` even phase
+classes of the `3^10 = 59049` certified link words, with the number of words in each
+class — emitted in the string-sorted index order, which is the order of the
+certified `CL10.Loop.kTable` literal (the artefact's own dict order is enumeration
+order, the same rows written differently). The exporter asserts the `63` rows and
+the count-sum `59049`; `CL10.Loop.kTable_matches_indexCensus` decides that the two
+tables are the same rows.""",
+         "indexCensus", "List (Int × Nat)",
+         lrows([lean_tuple(t) for t in irows])),
     ]
 
 
