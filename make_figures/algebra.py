@@ -34,7 +34,8 @@ def fig3_one_object():
              + r"$|\det U - 1| = $" + f"{sm['det_U_minus_1']:.1e}"
              + r"  (SL(32), O1)" + "\n"
              + r"$\pm$ mirror residual $= $" + f"{sm['mirror_resid']:.1e}"
-             + r"      smallest level  $\omega_{\min} = $" + f"{sm['omega_min']:.4f}",
+             + r"      smallest level  $\omega_{\min} = $" + f"{sm['omega_min']:.4f}" + "\n"
+             + r"the four classes $\pm\pi/4$ ($10$ each), $\pm3\pi/4$ ($6$ each): decided arithmetic (LEAN/Step)",
              ha="center", va="bottom", fontsize=10.5,
              bbox=dict(boxstyle="round", fc="#f2f2f2", ec="#888", alpha=0.95))
     from matplotlib.lines import Line2D

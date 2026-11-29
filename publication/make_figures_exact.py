@@ -105,6 +105,7 @@ def fig1():
                          for u in units])
     axb.set_ylabel("multiplicity")
     axb.set_ylim(0, 12)
+    axb.set_title("decided arithmetic\n(LEAN/Step)", fontsize=7.5, color="0.25")
     panel_label(axb, "(b)")
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig1_one_object_32spectrum.png"),

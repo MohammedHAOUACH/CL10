@@ -9088,3 +9088,39 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   intact (le bloc `V72` n'a pas été écrit), aucun fichier nouveau sous `LEAN/`,
   `LEAN/CL10.lean`, `LEAN/lakefile.toml`, `LEAN/lean-toolchain`,
   `LEAN/order_census.json` et `doc/final_publication.md` intacts.
+
+- **Passe d'impression des chiffres (même jour).** La table 6 du manuscrit — « quels
+  théorèmes ferment comment » — portait encore `measured` aux lignes 1, 3, 4, 5, 8
+  et 10 ; elles sont réécrites avec les moteurs et les modules nouveaux
+  (`LEAN/Clifford`, `LEAN/Matter`, `LEAN/Step`, `LEAN/Composite`), la ligne 11
+  restant `V72` (le bloc `V72` n'a pas de données exactes) et les lignes 2, 6, 7, 9
+  inchangées. Les chiffres d'audit des passes précédentes de A.2 (`40` sites de
+  preuve, `4` sur `17` sites arithmétiques, `990` couples de facteurs) ne bougent
+  pas : ils comptent ce que `decide` et `norm_num` sauraient fermer, pas le recensement
+  des déclarations. Un quatrième paragraphe d'A.2 nomme les seize noms nouveaux, dit
+  ce qui reste mesuré (le recensement `1568` sur la grille `6³`, le spectre de la
+  chaîne neutre, la matrice `36` niveaux et sa phase de déterminant, les quatre
+  traversées de `1/(16π)`) et porte la direction d'hypercharge comme déclarée.
+- **Figures refaites.** La légende de la figure 1 du papier court dit maintenant que
+  les multiplicités sont de l'arithmétique décidée (`mirror_pairing`,
+  `phase_multiplicities`) ; `publication/make_figures_exact.py` titre son panneau (b)
+  « decided arithmetic (LEAN/Step) » ; l'encadré de `make_figures/algebra.py` ajoute
+  la ligne des quatre classes `±π/4` (dix chacune) et `±3π/4` (six chacune).
+  `python -m make_figures --only 3` écrit `doc/figures/fig3_one_object_32spectrum.png`
+  (`178398` octets) — c'est la figure 3 du papier long, dont le texte courant
+  `doc/final_publication.md` n'est pas touché, seule sa figure change ;
+  `python publication/make_figures_exact.py` réécrit les cinq figures du papier court
+  dans `publication/figures_extra/` et une seule diffère
+  (`fig1_one_object_32spectrum.png`), les quatre autres ressort octet pour octet
+  identiques.
+- **Gardes relues après cette passe.** `bash publication/build.sh
+  ../doc/paper_exact.md build/paper_exact_gen.md` → `OK:
+  /home/yo/Desktop/code/CL10/publication/paper_exact.pdf`, `Pages: 24` (inchangé),
+  `figure divs: 8`, `table divs: 6`, `grep -c '^! '` → `0`, `grep -ci undefined` →
+  `0` ; `review/tools/number_audit.py doc/paper_exact.md` → `PASS` (`127` décimales,
+  `125` adossées à un artefact, `2` bibliographie) ;
+  `V554_certification_papier_exact` → `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`
+  avec `t2_manuscrit = {"nombres_ge_6_chiffres": 32, "hors_liste": []}` ; structure
+  `wc -l` = `467`, headings/tables/figures `28/6/8` ; `python -m py_compile
+  make_figures/algebra.py publication/make_figures_exact.py` → `0` ; le compte
+  `465 → 467` lignes n'a qu'une occurrence, dans `doc/README.md`.
