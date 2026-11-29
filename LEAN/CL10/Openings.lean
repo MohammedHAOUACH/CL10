@@ -203,6 +203,107 @@ theorem shell_closed_under_oh :
 theorem shell_one_orbit :
     ∀ t ∈ faceShell, ∀ u ∈ faceShell, u ∈ ohOrbit t := by native_decide
 
+/-! ## Can the charge book come from the octahedral sign symmetry? (Table 3)
+
+The twelve directions are *one* octahedral orbit (`shell_one_orbit`), closed under
+the bond symmetry (`shell_closed_under_oh`), so the `48` elements of `oh_order_48`
+act on them as `48` permutations — faithfully, because the twelve directions span
+the space and the stabilizer of one of them is the order-`4` `C2v` of
+`shell_stabilizer_is_4`. A book of charges `{±1}` that came from that sign
+symmetry would be preserved or flipped *pointwise* by every one of the `48`
+elements. Whether a book has that property is then decidable on the certified
+action — no representation theory is assumed, since that alternative *is* the
+definition of a `{±1}`-character book. The printed book does not have it. -/
+
+/-- An octahedral bond symmetry, as a function on momenta. -/
+abbrev OhMon := (Int × Int × Int) → (Int × Int × Int)
+
+/-- The index of a certified face-shell direction in `faceShell`: `List.idxOf`
+returns the true position on the twelve directions (off the list it returns `0`,
+where the `% 12` only keeps the function total). -/
+def shellIdxOf (t : Int × Int × Int) : Fin 12 :=
+  Fin.mk (faceShell.idxOf t % 12) (Nat.mod_lt _ (by decide : 0 < 12))
+
+/-- A bond symmetry in decidable form: its pointwise action on the twelve
+certified directions, as indices. -/
+def ohKey (f : OhMon) : List (Fin 12) := faceShell.map fun p => shellIdxOf (f p)
+
+/-- A word in the generators, carrying its key. -/
+abbrev OhWord := OhMon × List (Fin 12)
+
+/-- Left-multiplying a word by a generator, recomputing its key. -/
+def ohWordExt (g : OhMon) (p : OhWord) : OhWord := (g ∘ p.1, ohKey (g ∘ p.1))
+
+/-- Keeping only the first word for each distinct action. -/
+def ohWordKeep (acc : List OhWord) (p : OhWord) : List OhWord :=
+  if p.2 ∈ acc.map Prod.snd then acc else acc ++ [p]
+
+def ohWordRound (cand : List OhWord) : List OhWord := cand.foldl ohWordKeep []
+
+/-- The closure of `ohGens` under composition, as words of length `≤ 6` — the
+depth of `ohOrbit`, whose three generators of orders `2, 3, 2` reach every
+element — deduplicated by their action on the twelve directions. -/
+def ohWordsRaw : List OhWord :=
+  (List.range 6).foldr
+    (fun _ acc =>
+      ohWordRound
+        ((ohGens.map fun g => acc.map (ohWordExt g)).flatten
+          ++ [((id : OhMon), ohKey id)]))
+    [((id : OhMon), ohKey id)]
+
+/-- The octahedral bond group as the `48` distinct permutations of the twelve
+certified directions. -/
+def ohWords : List (List (Fin 12)) := ohWordsRaw.map Prod.snd
+
+/-- The action of such a permutation on the index of a certified direction. -/
+def ohShellAct (g : List (Fin 12)) (i : Fin 12) : Fin 12 :=
+  (g.drop i.val).head?.getD ⟨0, by omega⟩
+
+/-- The shell actions are `48` distinct permutations: the action on the twelve
+directions is faithful, and its count is the group order of `oh_order_48`. -/
+theorem oh_shell_actions_card48 :
+    (ohWords.map ohShellAct).Nodup ∧ ohWords.length = 48 := by native_decide
+
+/-- Each shell action is a bijection of the twelve indices. -/
+theorem oh_shell_actions_bij :
+    (ohWords.map ohShellAct).all (fun p => Function.Bijective p) = true := by native_decide
+
+/-- Inversion sits in the group and has no fixed direction: it pairs the twelve,
+which is the seat of the sign character. -/
+theorem oh_inversion_free : ∃ g ∈ ohWords, ∀ i : Fin 12, ohShellAct g i ≠ i := by
+  native_decide
+
+/-- The printed book of Table 3 as a `{±1}`-valued function on the twelve
+directions. -/
+def shellSigns : Fin 12 → Bool := fun i => faceChir.get i > 0
+
+/-- The `{±1}` books on which every octahedral element acts by preserving the
+book or by flipping it pointwise — the character books. -/
+def ohEquivariantBooks : Finset (Fin 12 → Bool) :=
+  (Finset.univ : Finset (Fin 12 → Bool)).filter
+    (fun s =>
+      ∀ g ∈ ohWords, (∀ i, s (ohShellAct g i) = s i) ∨ (∀ i, s (ohShellAct g i) = !s i))
+
+/-- The dichotomy, brute force over all `2^12` books and the `48` actions: such a
+book has total charge `±12` (a constant book) or `0` (odd on the paired
+directions). The sums actually attained are exactly `{12, -12}`: on this orbit the
+order-`4` stabilizer of `shell_stabilizer_is_4` leaves the `0` branch empty, and
+the printed book's `-6` is in neither branch. -/
+theorem shell_sign_dichotomy :
+    (∀ s ∈ ohEquivariantBooks,
+        (∑ i : Fin 12, if s i then (1 : Int) else -1) ∈ ({12, -12, 0} : Finset Int))
+      ∧ ohEquivariantBooks.image (fun s => ∑ i : Fin 12, if s i then (1 : Int) else -1)
+          = {12, -12} := by native_decide
+
+/-- The certified book is not a character book of the bond symmetry: its sum is
+`-6` (`shell_chiral_sum`), and some octahedral element neither preserves it nor
+flips it pointwise. -/
+theorem shell_printed_book_not_equivariant :
+    (faceChir.sum = -6) ∧
+      ¬ (∀ g ∈ ohWords,
+        (∀ i, shellSigns (ohShellAct g i) = shellSigns i) ∨
+          (∀ i, shellSigns (ohShellAct g i) = !shellSigns i)) := by native_decide
+
 /-- The block Brillouin-zone grid the measurement sweeps (`LEAN/loop_weight_residuals.py`):
 `pi/4` spacing over the half-open zone `-4 .. 3` in units of `pi/4`, so the
 `Gamma`, `X`, `M` and `R` momenta are all grid nodes. -/

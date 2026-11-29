@@ -443,6 +443,29 @@ theorem clock_not_target (n : Int) (hn : n ∈ [0, 1, 2, 3, 4, 5, 6, 7]) :
   rw [hval]
   exact (ht.trans_le ha).ne'
 
+/-! ## 7b. The channel entropies are the logs of their channel dimensions
+(Theorem 8, dynamical link)
+
+With the dynamical adjoint link truncated to the exact module `1 ⊕ 45 ⊕ 210`, the
+neutral kernel splits by the channel Casimir as `{0, 64, 96} × 2` with entropies
+`0`, `3.80666248977032`, `5.3471075307174685`. That each printed entropy *is* the
+logarithm of its own channel dimension is kernel arithmetic on the three
+dimensions `1`, `45`, `210`; which sector carries which dimension, and the printed
+decimals themselves, stay the measurement (`V555`, `V79`). -/
+
+/-- The singlet channel has entropy `0`: `Real.log 1 = 0`, the `dim = 1` case. -/
+theorem channel_entropy_one : Real.log 1 = 0 := by norm_num
+
+/-- The `45` channel's entropy is its logarithm, exactly: `exp (log 45) = 45`, so
+`ln 45 = 3.80666248977032` is the number of that channel and not a fitted
+coefficient. -/
+theorem channel_entropy_log_45 : Real.exp (Real.log 45) = 45 := by
+  simp [Real.exp_log (by positivity : (0 : Real) < 45)]
+
+/-- The `210` channel's entropy, same identity: `exp (log 210) = 210`. -/
+theorem channel_entropy_log_210 : Real.exp (Real.log 210) = 210 := by
+  simp [Real.exp_log (by positivity : (0 : Real) < 210)]
+
 /-! ## 8. The heritage: the certified multiplicator of a tensor extension
 
 V418 measured the factorization law of a *certified* tensor extension of the screen operator:

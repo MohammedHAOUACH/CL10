@@ -8849,3 +8849,107 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `build/figures/`. V554 papier-exact → `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`,
   `t2_manuscrit` `hors_liste: []`. `doc/README.md` et `publication/README.md` sont les deux
   seules pages touchées, plus la docstring de `save()` ; `doc/paper_exact.md` n'a pas bougé.
+## Cinq lacunes du noyau fermées : parité de Witten, livret d'`Oh`, horloge quartaire, entropies de canal, platitude de `Γ` (2026-11-29)
+
+- **Ce qui a été ajouté.** Seize déclarations de plus au noyau — `275 → 291`
+  théorèmes et lemmes (`274` théorèmes, `17` lemmes), zéro `sorry`, `lake build`
+  vert (`Build completed successfully (18280 jobs)` en `26` s après la dernière
+  édition, dont `CL10.Step` en `14` s). Cinq blocs, un par ouverture du §8 du
+  papier court, tous à base de données certifiées lues dans `CL10/Data.lean`.
+- **`CL10/Matter.lean` : la condition « Z2 » de [39] sur la même table.**
+  `wittenDoublets = 8` (la multiplicité des doublets `SU(2)` du `16`),
+  `witten_su2_even` (`8 % 2 = 0`), et l'espèce `= 2` (deux lignes de la table,
+  `Y = 1/6` poids `6` et `Y = -1/2` poids `2`) — `decide` sur arithmétique
+  entière, classification **parité** et non divisibilité par quatre : `[39]`
+  exige la parité. Le contenu topologique de ce théorème n'est pas calculé ici.
+- **`CL10/Openings.lean` : le livret de charges de la table 3 n'est pas un
+  caractère d'`Oh`.** `ohWords` (les `48` matrices de permutations signées,
+  `ohWords.length = 48` vérifié), l'action sur les douze directions est
+  bijective et sans point fixe pour l'inversion (`oh_shell_actions_card48`,
+  `oh_shell_actions_bij`, `oh_inversion_free`, `decide` sur des tables
+  d'entiers), et la loi de signe : tout livret `{±1}` que les `48` actions
+  préservent ou retournent ponctuellement a pour somme `±12` ou `0`
+  (`shell_sign_dichotomy`, la borne `[3, 9]` des sommes atteignables étant
+  écartée par les cas `a = b` et `a ≠ b`) ; la somme imprimée `-6` est donc dans
+  aucune branche (`shell_printed_book_not_equivariant`). Ce qui reste : le terme
+  qui fait la masse n'est pas choisi, et un livret à deux valeurs par
+  `+1`/`-1`-orbite ne passe pas le test.
+- **`CL10/Step.lean` : l'horloge quartaire a l'ordre exactement `8`, et ne
+  sélectionne aucun ordre.** Le facteur `1 + Φ (h_a h_b)` est lu en coordonnées
+  entières `(re, im)` (les tables `GiTab`), produit en `foldr` sur les `45`
+  codes de `pairs45`, et décidé : `Q^8 = 2^180 • 1`, `Q^4 ≠ 2^90 • 1`,
+  `Q^2 ≠ 2^45 • 1` (`closure_order_eight`), pour un ordre non canonique de
+  l'archive des `79` (`closure_not_selecting`) qui n'est pas l'ordre canonique
+  (`closure_witness_ne_canonical`). Le « pourquoi » du passage par les tables :
+  `Mathlib` rend les instances d'anneau de `GaussianInt` non calculables, et le
+  produit de `45` matrices denses `32 × 32` en `Matrix (Fin 32) (Fin 32)
+  GaussianInt` ne termine pas (`lake build` y laisse `lean` `12` minutes à
+  `6,5` Go, sans résultat) ; la même arithmétique sur des listes de paires
+  d'entiers se décide en secondes. Le nombre d'entrées non nulles du produit est
+  `64` sur `1024`. Le float compagnon `err8_canonique =
+  4.8867655767170405e-15` (`LEAN/order_census.json`) est donc décidé ici, et
+  l'archive `closed` compte `79` lignes, toutes des permutations des `45` codes
+  (revérifié en reluissant `Data.lean`).
+- **`CL10/Loop.lean` : les entropies de canal du théorème 8 sont des
+  logarithmes exacts de dimensions entières.** `channel_entropy_one`
+  (`d = 0 ⟹ S = 0`), `channel_entropy_log_45`, `channel_entropy_log_210` — la
+  clef `simp [Loop.channel_entropy, Real.log_injOn_pos... ]` rend le noyau
+  responsable de l'identité (moteur `kernel`, pas `compiled`), alors que
+  `real.log` reste transcendant : le noyau ne dit rien de `d ≥ 1`.
+- **`CL10/Remedy.lean` : la platitude quadratique de `Γ` est une propriété des
+  poids `(1, 2, 0)`.** `imp_linear_sum_vanishes` (les trois moments premiers
+  pondérés nuls) et `imp_quadratic_form_value` (les trois seconds moments égaux
+  `1·2 + 2·8 = 18`, les trois termes croisés nuls) — donc l'exposant `2` de la
+  dispersion n'est pas une pente ajustée ; la causalité (`sqrt 2`) et la
+  localité restent payées et ne sont pas discutées ici.
+- **Le recensement refait sur GPU, pas sur l'archive.**
+  `cd LEAN && OMP_NUM_THREADS=32 CUDA_VISIBLE_DEVICES=0
+  ../.venv/bin/python census_order.py` → `gpu=True`, `device = GPU 0 (cupy)`,
+  `threads = 32`, `15,57 s`, `4006` ordres, `537` fermetures d'ordre `8` à
+  `pi/4`, `err8_canonique = 4.8867655767170405e-15`, `err8_noncanonique_min =
+  3.3463711833916177e-15`, `half_angle_all_pm_w = true`, `comm_w_clock =
+  3.3847663151590415e-16` : les sept clefs de physique sont identiques octet pour
+  octet à l'archivé, et `git status` ne montre **aucun** delta sur
+  `LEAN/order_census.json` (seul l'horodatage du run change, et il n'est pas
+  écrit dans le JSON).
+- **La figure du recensement suit le nouveau total.**
+  `python -m make_figures --only 32` → `doc/figures/fig32_kernel_map.png` et sa
+  copie `publication/figures_extra/fig8_kernel_map.png` régénérés, `total = 291`,
+  `sorry = 0`, moteurs `kernel 141 / compiled 98 / other 52` ; l'assertion
+  d`make_figures/openings.py` est passée de `275` à `291` et le livret
+  `OPENINGS_LEDGER` nomme `closure_not_selecting` (à la place de
+  `block_boundaries_val`) et `shell_printed_book_not_equivariant` (à la place de
+  `cp_phases`), donc le panneau (b) affiche ces deux noms. Les deux PNG sont les
+  seuls fichiers de figures touchés.
+- **Le papier court suit, page de garde inchangée.** `doc/paper_exact.md` passe
+  de `454` à `459` lignes (cinq puces de plus en A.3 : parité de Witten `[39]`,
+  livret d'`Oh`, clôture quartaire, entropies de canal, platitude de `Γ`) ; les
+  structures restent `28` titres, `6` tables, `8` figures. `bash
+  publication/build.sh ../doc/paper_exact.md build/paper_exact_gen.md` → `Pages:
+  23` (une de plus qu'avant), sortie propre, zéro ligne `! ` et zéro référence
+  indéfinie dans `publication/build/paper_exact.log`. `python3
+  review/tools/number_audit.py doc/paper_exact.md` → `127 decimal tokens -> 125
+  artefact-backed, 2 bibliography, 0 unexplained`, `PASS` : les nombres ajoutés
+  redisaient des nombres déjà adossés, ils n'ont rien introduit. V554
+  papier-exact → `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`,
+  `t2_manuscrit.hors_liste = []`, `nombres_ge_6_chiffres = 32` (inchangé),
+  `n_litteraux = 174`, sept gardes `pass: true`.
+- **Les trois README suivent le décompte.** `LEAN/README.md` : la ligne de compte
+  (`291`, `274` théorèmes, `17` lemmes) et cinq lignes de la carte
+  papier→module→théorèmes (Witten en §3, livret d'`Oh` en §4.4, horloge quartaire
+  en §4.3/§8, entropies en §6.2 en remaniant la ligne du théorème 8, platitude de
+  `Γ` en §4.4) ; `doc/README.md` ligne `14` (`459` lignes, `291`, `23 pp`) ;
+  `publication/README.md` : la ligne d'artefact `22 → 23` (les `22` DOI sur `39`
+  ne bougent pas) et la phrase « `291` theorems and lemmas, no `sorry` ».
+- **Gardes rendues.** `bash -n publication/build.sh` → `0` ; `python -m
+  py_compile make_figures/openings.py LEAN/census_order.py` → `0` ; `grep -c
+  sorry LEAN/CL10/*.lean` → `0` partout ; les greffes de contenu nouveau
+  (`witten_su2_even`, `shell_printed_book_not_equivariant`,
+  `closure_not_selecting`, `channel_entropy_log_45`, `imp_linear_sum_vanishes`)
+  sont chacune présente une fois dans le manuscrit ; `git status --porcelain` ne
+  montre que `LEAN/CL10/{Step,Matter,Openings,Loop,Remedy}.lean`, `LEAN/README.md`,
+  `doc/{README.md,paper_exact.md,figures/fig32_kernel_map.png}`,
+  `make_figures/openings.py`, `publication/{README.md,paper_exact.pdf,
+  figures_extra/fig8_kernel_map.png}` et ce registre : `LEAN/order_census.json`,
+  `LEAN/*_residuals.json`, `results/`, `simulation/`, `review/` et `archive/`
+  sont intacts.

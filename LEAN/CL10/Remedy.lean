@@ -157,6 +157,36 @@ theorem star_degree2_isotropic :
       ∧ (faceShell.map (fun v => v.1 * v.1)).sum = 8
       ∧ (faceShell.map (fun v => v.1 * v.2.1)).sum = 0 := by decide
 
+/-- The improved transport's jump set together with its declared weights: the axes
+shell carried at `1` and the face shell at `2`. The weight travels *with* the
+point, since a rescaled point would square to `w^2` and not `w`. The corner shell
+is absent because the improved star carries it at weight `0` (`moment4 1 2 0`),
+where it contributes nothing to the model factor's expansion at `Gamma`. -/
+def impPoints : List (Int × (Int × Int × Int)) :=
+  starAx.map (fun v => (1, v)) ++ faceShell.map (fun v => (2, v))
+
+/-- No linear term at `Gamma`: the weight-graded first moments of the improved
+jump set vanish on all three axes. The model factor of the improved transport is
+therefore quadratically flat at the light point by construction of the certified
+weights — the dispersion exponent `2` is a property of the weights, not a slope
+fitted to a measured dispersion. -/
+theorem imp_linear_sum_vanishes :
+    (impPoints.map (fun p => p.1 * p.2.1)).sum = 0
+      ∧ (impPoints.map (fun p => p.1 * p.2.2.1)).sum = 0
+      ∧ (impPoints.map (fun p => p.1 * p.2.2.2)).sum = 0 := by decide
+
+/-- The quadratic form at `Gamma` is isotropic: the three diagonal second moments
+are equal — `1 · 2 + 2 · 8 = 18`, the axis shell's `2` and the face shell's `8`,
+both clauses of `star_degree2_isotropic` — and the three cross terms vanish. The
+light point `Gamma` carries no anisotropic quadratic of its own. -/
+theorem imp_quadratic_form_value :
+    (impPoints.map (fun p => p.1 * p.2.1 * p.2.1)).sum = 18
+      ∧ (impPoints.map (fun p => p.1 * p.2.2.1 * p.2.2.1)).sum = 18
+      ∧ (impPoints.map (fun p => p.1 * p.2.2.2 * p.2.2.2)).sum = 18
+      ∧ (impPoints.map (fun p => p.1 * p.2.1 * p.2.2.1)).sum = 0
+      ∧ (impPoints.map (fun p => p.1 * p.2.1 * p.2.2.2)).sum = 0
+      ∧ (impPoints.map (fun p => p.1 * p.2.2.1 * p.2.2.2)).sum = 0 := by decide
+
 /-- The weight that cancels the anisotropic quartic: writing the star moment as
 `A (e.e)^2 + B sum e_i^4`, the anisotropic coefficient is
 `B = 2 w_axe − w_face − (16/9) w_coin`, so the cancellation is

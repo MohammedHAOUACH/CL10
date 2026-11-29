@@ -60,3 +60,32 @@ theorem ratio_53 : trY2_5bar / (1 / 2) = 5 / 3 := by native_decide
 /-- The same number from the cell's own combinatorics: the ratio `20 / 12`
 of the counted orbit classes of the eight sub-sites. -/
 theorem ratio_20_12 : (20 : Rat) / 12 = 5 / 3 := by native_decide
+
+/-! ## The global `SU(2)` anomaly: the Witten parity on the same certified table
+
+The obstruction of [39] is a `Z_2` index: it sits in the module when the number of
+`SU(2)` doublets is odd. What the certified table decides is the arithmetic half
+of that condition — the doublet content of the `16` is even in number, in
+multiplicity and in species. The topological input (that the global anomaly *is*
+this `Z_2` class of the doublet count) is the cited theorem, not a computation of
+this paper; the parity is stated twice because a reader may dispute what the
+certified multiplicity `6` of the doublet row counts (colours, or colours times
+the two components), and both readings are even. -/
+
+/-- The certified doublet content of the `16`: the multiplicities of the entries
+of `smFields` carrying the `SU(2)` flag (`f.2.1 = 1`). -/
+def wittenDoublets : Nat := (smFields.filter (·.2.1 = 1)).map (·.2.2.2) |>.sum
+
+/-- That count is `8`: the doublet at `Y = 1/6` carries six, the doublet at
+`Y = -1/2` carries two. -/
+theorem witten_doublets_eight : wittenDoublets = 8 := by decide
+
+/-- The Witten parity on the multiplicity reading: `8 % 2 = 0`. The `Z_2`
+condition of [39] holds on the certified charge table, so no global `SU(2)`
+anomaly sits in the module. -/
+theorem witten_su2_even : wittenDoublets % 2 = 0 := by decide
+
+/-- The same parity on the species reading: the `16` carries two doublet species,
+and `2` is even. -/
+theorem witten_doublet_species_two : (smFields.filter (·.2.1 = 1)).length = 2 := by
+  decide

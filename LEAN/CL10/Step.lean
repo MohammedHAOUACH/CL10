@@ -147,3 +147,113 @@ lemma stepPerm_toFun : stepPerm.toFun = U2.perm := rfl
 theorem det_U2 : (Φ U2).det = 1 := by
   rw [det_MonMat U2 stepPerm stepPerm_toFun]
   native_decide
+
+/-! ## The quarter clock: exact order `8`, and no selection (Theorem 6, §4.3, §8)
+
+At the closed clock `g = pi/4` each plane factor of the step is
+`(1 / sqrt 2) (I - i T_ab)` with `T_ab = i h_a h_b` the certified plane generator
+of `CL10.Link` (`biv`, whose square is `1` by `biv_sq`) — that is
+`2^(-1/2) (1 + h_a h_b)`, the factor the companion `LEAN/census_order.py` builds
+as `c4 • I - i • s4 • T`. The ordered product is `2^(-45/2) Q` with `Q` a
+*Gaussian-integer* matrix, genuinely non-monomial: this is the step `CL10.Basic`
+points at when it says the matrix layer, not the monomial one, is where such
+matrices live. The order is then three decidable integer-matrix facts: for an
+integral `Q`, `(2^(-45/2) Q)^(2k) = I` holds exactly when `Q^(2k) = 2^(45k) • 1`,
+and `2^(-45/2) Q ≠ 1` since `Q` is integral and `2^(-45/2)` irrational. That is
+what the companion prints as the float `err8_canonique = 4.8867655767170405e-15`:
+decided here rather than measured, and decided for a certified *non-canonical*
+ordering as well, so the closure provably selects nothing.
+
+The product is decided in `(re, im)` *integer coordinates*, the representation
+the rest of this layer uses for its `decide` checks: `Mathlib`'s `GaussianInt`
+ring instances are noncomputable, so the `45`-factor product of dense `32 × 32`
+matrices cannot be compiled and run natively, while the identical arithmetic on a
+table of integer pairs is. The table entries are read off the certified factor
+itself, so nothing is re-typed: `(1, 0)` is the identity entry and the phase table
+below is `iPow`. -/
+
+/-- A Gaussian integer in integer coordinates: `(re, im)` is `re + im * i`, the
+unit being `GI`. -/
+abbrev GIZ := Int × Int
+
+/-- A `32 × 32` Gaussian-integer matrix as a table of rows of integer pairs. -/
+abbrev GiTab := List (List GIZ)
+
+/-- The four phases of a certified generator entry, in coordinates: `iPow k =
+i ^ k`. -/
+def giPhase : Fin 4 → GIZ
+  | 0 => (1, 0)
+  | 1 => (0, 1)
+  | 2 => (-1, 0)
+  | 3 => (0, -1)
+
+/-- The entry `(i, j)` of a table; `0` outside a short table. -/
+def giGet (T : GiTab) (i j : Fin 32) : GIZ := (T.getD i.1 []).getD j.1 (0, 0)
+
+/-- Gaussian multiplication and addition in coordinates. -/
+def giMulG (x y : GIZ) : GIZ := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
+
+def giAddG (x y : GIZ) : GIZ := (x.1 + y.1, x.2 + y.2)
+
+/-- One quarter-clock factor without its `2^(-1/2)`: `1 + Φ (h_a h_b)`, an integer
+table read off the certified generator product `h_a * h_b`. -/
+def qFac (a b : Fin 10) : GiTab :=
+  let m := h a * h b
+  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j =>
+    giAddG (if i = j then (1, 0) else (0, 0))
+      (if m.perm i = j then giPhase (m.phase i) else (0, 0))
+
+/-- The same factor from its code `10 * a + b` of `pairs45`. -/
+def qOfCode (c : Nat) : GiTab :=
+  qFac ⟨(c / 10) % 10, by omega⟩ ⟨c % 10, by omega⟩
+
+/-- The identity table, and the matrix product in these coordinates: the entry
+formula of the product, summed over the `32`-point module. -/
+def qOne : GiTab :=
+  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j => if i = j then (1, 0) else (0, 0)
+
+def qMul (A B : GiTab) : GiTab :=
+  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j =>
+    (List.ofFn (n := 32) fun k => giMulG (giGet A i k) (giGet B k j)).foldr giAddG (0, 0)
+
+/-- The integer matrix `Q` of an ordering: the ordered product of its `45`
+quarter-clock factors. -/
+def qProd (ord : List Nat) : GiTab := (ord.map qOfCode).foldr qMul qOne
+
+/-- `Q` at the canonical factor order. -/
+def Qcan : GiTab := qProd pairs45
+
+/-- `Q` at a certified non-canonical order, drawn from the archived `79` closed
+orderings of `closed` (whose *first* row is the canonical one). -/
+def Qwit : GiTab := qProd (closed.getD 1 pairs45)
+
+/-- `n • 1`: the scalar table with `n` on the diagonal. -/
+def qScalar (n : Int) : GiTab :=
+  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j => if i = j then (n, 0) else (0, 0)
+
+/-- `Q^2`, `Q^4`, `Q^8`, multiplied in these coordinates. -/
+def qSq (A : GiTab) : GiTab := qMul A A
+
+def qFourth (A : GiTab) : GiTab := qMul (qSq A) (qSq A)
+
+def qEighth (A : GiTab) : GiTab := qMul (qFourth A) (qFourth A)
+
+/-- The quarter-clock step has exact order `8` at the canonical order: `Q^8 =
+2^180 • 1` closes `2^(-45/2) Q`, while neither its square nor its fourth power is
+the matching scalar identity — so the order is neither `2` nor `4` (nor `1`,
+`2^(-45/2)` being irrational). -/
+theorem closure_order_eight :
+    qEighth Qcan = qScalar (2 ^ 180) ∧ qFourth Qcan ≠ qScalar (2 ^ 90)
+      ∧ qSq Qcan ≠ qScalar (2 ^ 45) := by
+  native_decide
+
+/-- The archived witness is a different ordering of the same `45` factors. -/
+theorem closure_witness_ne_canonical : closed.getD 1 pairs45 ≠ pairs45 := by decide
+
+/-- Closure does not select the canonical order: a certified non-canonical
+re-ordering from the archived `79` closes at the quarter clock with the same exact
+order `8`. -/
+theorem closure_not_selecting :
+    qEighth Qwit = qScalar (2 ^ 180) ∧ qFourth Qwit ≠ qScalar (2 ^ 90)
+      ∧ qSq Qwit ≠ qScalar (2 ^ 45) := by
+  native_decide
