@@ -65,3 +65,83 @@ theorem minpoly_roots :
 /-- The three roots are distinct (the eigenspaces are exactly three). -/
 theorem minpoly_distinct :
     (-32 : Int) ≠ -12 ∧ (-32 : Int) ≠ 4 ∧ (-12 : Int) ≠ 4 := by decide
+
+/-! ## 4. The certified moment system and Cramer elimination
+
+The paper recovers the tower multiplicities `32 + 288 + 1120` by "exact
+Cramer elimination on the moment system ($\det = -11520$, sum $1440$)"
+(`doc/final_publication.md`, Section 6). That sentence is three decidable
+integer facts about the certified eigenvalues of `minpoly_roots` above:
+the `3 x 3` moment matrix built from `4, -12, -32` has the printed
+determinant, the printed triple solves the printed system
+(`1440, 0, 92160`), and the determinant is nonzero - so the triple is the
+*unique* solution and the multiplicities are forced, not fitted. No
+Cramer's rule is needed: a solution of a square system plus a nonzero
+determinant is uniqueness. The eigenvalue order below is the sign
+convention - the Vandermonde of `[4, -12, -32]` is
+`(-12 - 4) * (-32 - 4) * (-32 + 12) = -11520`, the printed digit, so the
+ordering is read off the manuscript, not chosen.
+-/
+
+open Matrix
+
+/-- The three certified Casimir eigenvalues of `T . L` (`minpoly_roots`,
+`minpoly_distinct`) in the order that fixes the printed determinant. -/
+def momentLambdas : List Int := [4, -12, -32]
+
+/-- The moment matrix of the tower: row `i` is `(1, λ, λ², λ³)`-prefix
+`(1, λ, λ²)` evaluated at the certified eigenvalue `λ_j`, so
+`momentMatrix.mulVec m` is `(Σ m_j, Σ λ_j m_j, Σ λ_j² m_j)`. -/
+def momentMatrix : Matrix (Fin 3) (Fin 3) Int :=
+  fun i j => (momentLambdas.getD j.val 0 : Int) ^ i.val
+
+/-- The printed right-hand side: `Tr I = 1440` on the `32 (x) 45` module,
+`Tr (T . L) = 0`, `Tr (T . L)² = 92 160`
+(`doc/final_publication.md`, Section 6). -/
+def momentRhs : Fin 3 → Int :=
+  fun i => ([1440, 0, 92160] : List Int).getD i.val 0
+
+/-- The multiplicities the system forces, ordered as `momentLambdas`. -/
+def towerMults : List Int := [1120, 288, 32]
+
+/-- The same triple as a vector. -/
+def towerVec : Fin 3 → Int := fun j => towerMults.getD j.val 0
+
+/-- The printed determinant: the moment matrix is the Vandermonde of
+`4, -12, -32`, whose determinant is `-11520`. -/
+theorem moment_det : momentMatrix.det = -11520 := by
+  rw [Matrix.det_apply]
+  decide
+
+/-- The moment system is nonsingular: the same determinant, nonzero.
+Together with `moment_system` this is uniqueness - the triple
+`(1120, 288, 32)` is the *only* solution of the certified system, so the
+multiplicities are recovery, not a fit. -/
+theorem moment_matrix_nonsing : momentMatrix.det ≠ 0 := by
+  rw [moment_det]
+  decide
+
+/-- The certified triple solves the certified moment system:
+`32 + 288 + 1120 = 1440`, `4 x 1120 - 12 x 288 - 32 x 32 = 0` and
+`16 x 1120 + 144 x 288 + 1024 x 32 = 92 160`. -/
+theorem moment_system : momentMatrix.mulVec towerVec = momentRhs := by
+  ext i
+  fin_cases i <;> decide
+
+/-- The fourth datum the system did not need: the same eigenvalues and
+multiplicities also reproduce the printed third moment
+`Tr (T . L)³ = -1 474 560`. -/
+theorem third_moment :
+    List.sum ((List.zip momentLambdas towerMults).map fun p => p.1 ^ 3 * p.2) =
+      -1474560 := by
+  decide
+
+/-- The recovered triple is the one the paper prints and
+`CL10.Precision.towerEigs` certifies as partitioning `32 (x) 45 = 1440`:
+`[(-32, 32), (-12, 288), (4, 1120)]` (`Precision.tower_partition`,
+`Precision.tower_count`). Stated over the literal because
+`CL10/Words.lean` imports `Mathlib` only - no dependency edge is added to
+the graph. -/
+theorem tower_matches_precision :
+    (List.zip momentLambdas towerMults).reverse = [(-32, 32), (-12, 288), (4, 1120)] := by
+  decide

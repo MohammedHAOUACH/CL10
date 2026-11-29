@@ -6,7 +6,7 @@ value of nature, the ordering-selection principle or the loop factor - it
 decides *why* each limit is a limit of the construction rather than an
 unfitted number.
 
-Five blocks over the limits the paper states as inputs:
+Six blocks over the limits the paper states as inputs:
 
 * the face-shell node lattice is isotropic at degree 2 (`Σ t tᵀ = 8 · I`) but
   its quartic moment is `96` along a body diagonal where the axis-calibrated
@@ -24,7 +24,12 @@ Five blocks over the limits the paper states as inputs:
 * the certified rung book (`rung_A = 3`, `rung_B = 10`) pairs every level with
   its conjugate and has two rungs, and the grading that makes `B` stable *is*
   the rung partition; the certified binding ladder has strictly positive,
-  increasing cost, so the link layer supplies a scale, not a binding direction.
+  increasing cost, so the link layer supplies a scale, not a binding direction;
+* the decimation phase bookkeeping of Theorem 11 is a determinant law: the
+  determinant of the kept-and-dropped block factors through the Schur complement
+  of the kept block, so the step's phase is multiplicative *because* determinants
+  multiply - with the kept block's invertibility stated as a hypothesis, not
+  assumed. The four `V72` gates are realizations of that law on floats.
 
 No float is asserted anywhere: the continuum and mass-book blocks are `decide`
 in the proof kernel, the word/trace and rational-comparison censuses are
@@ -239,3 +244,44 @@ That is the exact face of "kinematics, not forces" in §8. -/
 in the channel Casimir; no negative (binding) cost appears at any order. -/
 theorem ladder_cost_positive :
     (96 : Rat) / 5 > 0 ∧ (144 : Rat) / 5 > 96 / 5 := by native_decide
+
+/-! ## 6. The decimation phase law: the determinant identity with its hypothesis
+stated (`exact` term-level algebra)
+
+Theorem 11 of the paper (`doc/paper_exact.md`, §6.3) says the additive-angle
+behavior of the block-spin step is "algebra on the decimation recursion, tested on
+$4$ gates" (`V72_block_rg`). The recursion keeps a block `A` of the one-particle
+fiber and drops the rest; its phase bookkeeping is then the determinant of a
+`2 x 2` block matrix, and the determinant of that matrix *factors* - multiplicativity
+of determinants, nothing else. The statement the paper quotes therefore has a
+hypothesis: the kept block must be invertible for the Schur complement to exist. That
+hypothesis is what the referee's question M8 was about, and it is stated here rather
+than absorbed into a tactic. What stays measured is the *content* of the four gates:
+their angles, commutators and the `1/(16 pi)` target are floats of `V72`
+(`alpha_dir`, `commutator_G_R`, `target_16pi_pow_p`), so the gates *realize* the law,
+they do not establish it.
+-/
+
+/-- The decimation phase law: for a block matrix whose *kept* block `A` is invertible,
+the determinant factors through the Schur complement of `A`,
+`det [[A, B], [C, D]] = det A * det (D - C A⁻¹ B)`. This is multiplicativity of the
+determinant on the block fiber, so the phase of a decimated step is the sum of the
+kept block's phase and the Schur complement's - additive in the angles because it is
+multiplicative in determinants. `Matrix.det_fromBlocks₁₁` is the one-line content. -/
+theorem schur_phase_law {α : Type*} [CommRing α] {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] (A : Matrix m m α) [Invertible A]
+    (B : Matrix m n α) (C : Matrix n m α) (D : Matrix n n α) :
+    (Matrix.fromBlocks A B C D).det = A.det * (D - C * ⅟A * B).det :=
+  Matrix.det_fromBlocks₁₁ A B C D
+
+/-- The same law read the other way: the Schur complement's own determinant - the
+phase the dropped levels contribute - is the whole block determinant divided by the
+kept block's. The nonvanishing `hA0` of the kept determinant is the hypothesis the
+decimation recursion needs, stated as an argument: with a singular kept block the
+quotient has no meaning, and no gate count fixes that. -/
+theorem schur_quotient {α : Type*} [Field α] {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] (A : Matrix m m α) [Invertible A] (hA0 : A.det ≠ 0)
+    (B : Matrix m n α) (C : Matrix n m α) (D : Matrix n n α) :
+    (D - C * ⅟A * B).det = (Matrix.fromBlocks A B C D).det * A.det⁻¹ := by
+  rw [schur_phase_law (A := A), mul_comm A.det, mul_assoc,
+    mul_inv_cancel₀ hA0, mul_one]

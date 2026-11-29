@@ -9170,3 +9170,115 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `publication/README.md` (ligne `publication.pdf` `81 → 82`, ligne
   `paper_exact.pdf` `23 → 24` relu au build) et le `README.md` racine (deux
   occurrences de `190` théorèmes et lemmes → `308`).
+
+## Les trois énoncés exacts qui restaient dans le script compagnon passent au noyau : système des moments, module cellule de `36` niveaux, loi de déterminant de la décimation (2026-11-29)
+
+- **Ce qui a été ajouté.** Quatorze théorèmes de plus, `308 → 322` déclarations
+  (`305` théorèmes, `17` lemmes), zéro `sorry` (`grep -c sorry LEAN/CL10/*.lean` :
+  tous à `0`), `lake build` vert (`Build completed successfully (18280 jobs)`,
+  incrémental — `CL10/Basic.lean` n'a pas bougé). Le recensement que la figure 32
+  imprime passe de `142/113/53` (noyau / compilé / tactique ordinaire) à
+  `153/113/56`, et sa ligne de titre relue est « (a) 322 declarations, 0 `sorry`:
+  153 closed by the kernel, 113 by the compiled evaluator ». Trois modules ont reçu
+  les quatorze énoncés : `CL10/Words.lean` (`7 → 12`), `CL10/Step.lean` (`18 → 25`),
+  `CL10/Limits.lean` (`20 → 22`). Deuxiliaires et neutres pour le compte (des `def`,
+  deux `private theorem` hors du recensement `^(theorem|lemma) `) :
+  `momentLambdas`, `momentMatrix`, `momentRhs`, `towerMults`, `towerVec`,
+  `parityInts`, `parityCell`, `bivCell`, `singletBasis`, `phaseEntry`, `phaseDiag`,
+  plus `parityInts_sq` et `one_fromBlocks`. `LEAN/export_data.py` n'a pas été
+  relancé et `CL10/Data.lean` n'a pas été ouvert : les tables que les archives
+  portent pour cette couche sont des flottants — `V271_composite_dynamics`
+  (`sector_eigenvalues`, `kernel_H_channel_spectrum`, `excited_composites` :
+  `64.00000000000001`, `1.776e-14`), `V370_singlet_leakage` (`B_eigs`, `l_total` :
+  `-64.00000000000007`, `8.781e-14`) et `V79_gauged_bond_layer` (`K`, `K_gauss`,
+  `gauge_invariance` : `1.855e-15`) — et les deux seules entrées exactes de ce lot
+  (`spinor_casimir.value = 45.0`, `gauss_algebra.err = 0.0`) sont déjà des théorèmes
+  du noyau (`Link.spinor_casimir`, `Link.jacobi`).
+- **Le système des moments (section 5 / table 5, `CL10/Words.lean`).** Cinq énoncés
+  décident la phrase « exact Cramer elimination on the moment system
+  ($\det = -11520$, sum $1440$) » du papier long : `moment_det` (le déterminant du
+  système est exactement `-11520`), `moment_matrix_nonsing` (ce déterminant est
+  non nul, donc la solution est *unique* — c'est le contenu « forcé, pas ajusté »),
+  `moment_system` (`1120 + 288 + 32 = 1440`, `4·1120 - 12·288 - 32·32 = 0`,
+  `16·1120 + 144·288 + 1024·32 = 92160`), `third_moment` (le même jeu de données
+  reproduit `Tr (T·L)³ = -1474560`, la quatrième donnée, que le système n'exigeait
+  pas) et `tower_matches_precision` (le triplet récupéré, lu à l'envers, est la liste
+  certifiée `Precision.towerEigs`). L'ordre des valeurs propres **est** la convention
+  de signe : `[4, -12, -32]` donne le Vandermonde
+  `(-12 - 4)·(-32 - 4)·(-32 + 12) = -11520`, le chiffre publié ; les valeurs propres
+  et leur distincteté ne sont pas reprouvées, elles sont citées (`minpoly_roots`,
+  `minpoly_distinct`). Preuve : `rw [Matrix.det_apply]` puis `decide` pour le
+  déterminant, `ext i; fin_cases i <;> decide` pour le système — arithmétique
+  entière close, aucune règle de Cramer nécessaire.
+- **Le module cellule de `36` niveaux (théorème 4, `CL10/Step.lean`).** Sept énoncés
+  sur l'index trié `Fin 32 ⊕ Fin 4`, choisi pour que la machinerie
+  `Matrix.fromBlocks` de Mathlib s'applique : `parityCell_sq` et `parityCell_det`
+  (la parité `B` `diag (I₃₂, +1, +1, -1, -1)` de `cl10/cell.py : parity_np` est une
+  involution et vaut `1` en déterminant ; les quatre mêmes signes sont
+  `Limits.bParity`), `bivCell_sq`, `parityCell_comm_bivCell` et
+  `bivCell_kills_singlets` (les `45` générateurs agissent comme `h_a h_b` sur `S` et
+  comme `0` sur les singlets — `cl10/cell.py : gauge_ext_np` — donc commutent avec la
+  parité, tuent la direction singulière `X_A e₃₂ = 0` et ne sont **pas** inversibles
+  sur la cellule : `det M = 1` est une loi du pas, pas d'un générateur),
+  `phaseDiag_det` (le bloc singulet a un déterminant `1` pour **tout** couple
+  d'angles, chaque niveau étant apparié à son conjugué) et `det_cell_step` (le pas
+  de cellule, bloc-diagonal, a donc `det = 1` dès que le bloc `32` l'a — `det_U2`
+  en est l'instance certifiée ; énoncé sur `ℂ` avec hypothèse sur le bloc haut, pour
+  ne pas bâtir de pont `GaussianInt →+* ℂ`). Rien n'y est `native_decide` : les
+  instances d'anneau de `GaussianInt` sont non calculables (`CL10/Basic.lean`), et
+  le `#eval` du produit `36 × 36` sur `GaussianInt` ne revient pas (tué à `300 s`
+  hors noyau) ; chaque preuve est une réécriture de produits de blocs
+  (`Matrix.fromBlocks_multiply`) plus quatre signes sur une diagonale de `Fin 4`,
+  et le déterminant bloc-diagonal se lu par `Matrix.det_fromBlocks_zero₂₁` —
+  aucune instance `Invertible` n'est demandée. Les angles de phase
+  (`cl10/cell.py : phase_A`, `phase_B`) restent des entrées : `Complex.exp` est
+  l'exponentielle analytique, `phaseEntry`/`phaseDiag` sont marqués
+  `noncomputable`, et la matrice `36 × 36` construite plus sa phase de déterminant
+  imprimée (`7.037e-17`, `V43`) restent des mesures.
+- **La loi de phase de la décimation (théorème 11, `CL10/Limits.lean`).** Deux
+  énoncés, aucune donnée nouvelle : `schur_phase_law`
+  (`det [[A, B], [C, D]] = det A · det (D - C·A⁻¹·B)`, `A` le bloc conservé
+  `Invertible`) et `schur_quotient` (forme quotient, avec `hA0 : A.det ≠ 0` en
+  **hypothèse** — c'est exactement ce que demandait le point M8 du rapporteur : la
+  clause n'est pas absorbée dans une tactique, elle est dans l'énoncé). Les
+  quatre portes de `V72` (`alpha_dir`, `commutator_G_R`, `target_16pi_pow_p`)
+  réalisent la loi sur flottants ; leurs valeurs restent mesurées.
+- **La passe d'impression.** Le compte relu `322` remplace les neuf jetons `308`
+  (`doc/paper_exact.md` lignes de la note de méthode, de la ligne « Lean
+  formalization » de la table A.1, du préambule A.3 et de la note de
+  disponibilité ; `LEAN/README.md` avec sa répartition `305/17` ;
+  `doc/README.md` ; `publication/README.md` ; deux occurrences du `README.md`
+  racine) et l'assertion de `make_figures/openings.py` (`assert total == 322`).
+  Six lignes nouvelles dans la carte « papier → module → théorème » de
+  `LEAN/README.md` (parité `B`, générateurs découplés, `det M = 1`, loi de Schur,
+  deux lignes du système des moments) ; trois puces nouvelles en A.3, libellées
+  d'après le recensement que le script de figure calcule lui-même (`kernel` pour
+  les douze premiers énoncés, `det_cell_step` et les deux de `Limits` en tactique
+  ordinaire) ; la table 6 du papier court nomme l'hypothèse à la ligne 11 et le
+  caractère forcé des multiplicités à la ligne 8 ; l'annexe B du papier long gagne
+  la phrase qui sépare la loi (démontrée) de la matrice construite (mesurée).
+- **Figures, PDF et gardes, relus après la dernière écriture.**
+  `python -m make_figures --only 32` → sortie `0`, aucune `AssertionError`,
+  `doc/figures/fig32_kernel_map.png` et
+  `publication/figures_extra/fig8_kernel_map.png` réécrits. `bash publication/build.sh`
+  → `OK: /home/yo/Desktop/code/CL10/publication/publication.pdf`, `Pages: 82`
+  (inchangé), `grep -c '^! ' publication/build/publication.log` → `0`,
+  `grep -ci undefined` → `0` ; `bash publication/build.sh ../doc/paper_exact.md
+  build/paper_exact_gen.md` → `OK: .../publication/paper_exact.pdf`, `Pages: 25`
+  (était `24` : deux phrases et trois puces d'annexe de plus), journal LaTeX `0` /
+  `0` ; `bash review/tools/build_pdfs.sh` → « fitted: final_publication.md »,
+  `final_publication: 92 pages` (inchangé) et `doc/final_publication.md` laissé
+  identique (`diff` vide, `1440` lignes). Deux caractères Unicode d'une puce
+  nouvelle (`⊕`, `⁻`) cassaient `pdflatex` (« Unicode character not set up ») :
+  remplacés par la math identique, le papier repasse à `0` erreur.
+  `review/tools/number_audit.py` → `PASS` sur les deux manuscrits (`1009` décimales
+  `989` adossées / `12` bibliographie / `10` dérivées / `0` inexpliqué pour le long ;
+  `127` décimales `125` adossées / `2` bibliographie / `0` inexpliqué pour le court —
+  aucune décimale nouvelle n'a été imprimée).
+  `V554_certification_papier_exact.py` → `CERTIFICATION-PAPIER-EXACT-VERT
+  (gardes 7/7)`, avec `t2_manuscrit.hors_liste = []` et
+  `nombres_ge_6_chiffres = 32` (inchangé : les phrases nouvelles n'impriment aucun
+  nombre de six chiffres et plus). Structure du papier court relue : `470` lignes
+  (était `467`), `28` titres, `6` tables, `8` figures — les trois compteurs
+  d'attentes sont intacts. `bash -n publication/build.sh` et
+  `python -m py_compile make_figures/openings.py` → `0`.

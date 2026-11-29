@@ -9,6 +9,7 @@ Everything is exact: the step is the certified monomial matrix `U2`
 `native_decide` computations in the monomial layer, not floats.
 -/
 import CL10.Clifford
+import CL10.Link
 open Matrix
 open scoped Kronecker
 
@@ -338,3 +339,176 @@ theorem phase_multiplicities :
       = (List.range 8).map
         (fun k => (10 : Rat) * cosCleared k + (6 : Rat) * cosCleared3 k) := by
   native_decide
+
+/-! ## The 36-level cell module: `B`-parity, the singlet decoupling, the determinant
+
+The cell of Theorem 4 has `36` levels: the `32` of the internal module plus four
+singlet levels. The companion builds it (`cl10/cell.py`: `internal`, `parity_np`,
+`gauge_ext_np`), and its only non-exact entries are the two singlet phase angles,
+which are ladder numbers (`phase_A`, `phase_B` - the rung phases at the elementary
+time). This section puts the exact part of that structure in the kernel: the
+`B`-parity `diag (I_32, +1, +1, -1, -1)`, the decoupling of the `45` generators from
+the singlet sectors, and the paper's `det M = 1` on the `36` levels - the latter
+proved for **any** angles, so the phases stay inputs while the determinant stops
+being a measured number (the printed cell-level phase `7.037e-17` of `V43` stays a
+measurement of the built cell, not of this law).
+
+The index type is `Fin 32 ⊕ Fin 4` so that `Mathlib`'s `Matrix.fromBlocks` machinery
+applies: each proof below rewrites block products (`Matrix.fromBlocks_multiply`) and
+then discharges four sign computations on a `Fin 4` diagonal. Nothing is
+`native_decide`d on a `36 x 36` `GaussianInt` product - the ring instances of
+`GaussianInt` are noncomputable, so such a product cannot be compiled (the note in
+`CL10/Basic.lean` on the `GiTab` coordinates) - and no float enters. The
+determinant of a *block-diagonal* matrix here uses the triangular block lemma
+`Matrix.det_fromBlocks_zero₂₁`; the general Schur-complement law with its
+invertibility hypothesis stated is `CL10.Limits.schur_phase_law`.
+-/
+
+/-- The identity of the cell as a block-diagonal matrix: what `parityCell_sq` reduces
+to once its block products are normalized. -/
+private theorem one_fromBlocks :
+    (1 : Matrix (Fin 32 ⊕ Fin 4) (Fin 32 ⊕ Fin 4) GaussianInt)
+      = Matrix.fromBlocks 1 0 0 1 := by
+  refine Matrix.ext (by intro x y; cases x with
+    | inl x =>
+      cases y with
+      | inl y =>
+        rw [Matrix.one_apply, Matrix.fromBlocks_apply₁₁, Matrix.one_apply]
+        simp only [Sum.inl.injEq]
+      | inr y =>
+        rw [Matrix.one_apply, Matrix.fromBlocks_apply₁₂, Matrix.zero_apply]
+        exact ite_eq_right Sum.inl_ne_inr
+    | inr x =>
+      cases y with
+      | inl y =>
+        rw [Matrix.one_apply, Matrix.fromBlocks_apply₂₁, Matrix.zero_apply]
+        exact ite_eq_right Sum.inr_ne_inl
+      | inr y =>
+        rw [Matrix.one_apply, Matrix.fromBlocks_apply₂₂, Matrix.one_apply]
+        simp only [Sum.inr.injEq])
+
+/-- The four singlet-sector `B`-parity signs `+1, +1, -1, -1`: the `B`-parity of the
+cell is `diag (I_32, +1, +1, -1, -1)`, "exact by construction" (`cl10/cell.py:parity_np`).
+The same four signs as a certified list are `CL10.Limits.bParity`, whose
+`grading_matches_rungs` pairs them with the rung book. -/
+def parityInts : Fin 4 → Int := fun i => ([1, 1, -1, -1] : List Int).getD i.val 0
+
+/-- Each `B`-parity sign squares to `1`; decided on the four-element type - the only
+ring computation this section performs. -/
+private theorem parityInts_sq (i : Fin 4) : parityInts i * parityInts i = 1 := by
+  revert i
+  decide
+
+/-- The `B`-parity of the cell as a `36 x 36` matrix: the identity on the `32`
+internal levels and the four signs on the singlet levels. -/
+def parityCell : Matrix (Fin 32 ⊕ Fin 4) (Fin 32 ⊕ Fin 4) GaussianInt :=
+  Matrix.fromBlocks 1 0 0 (Matrix.diagonal fun i => (parityInts i : GaussianInt))
+
+/-- `G = I_36` squared: `B`-parity is an involution on the whole cell - even on the
+two `A` levels, odd on the two `B` levels, and the `32` block is untouched. -/
+theorem parityCell_sq : parityCell * parityCell = 1 := by
+  rw [show parityCell = Matrix.fromBlocks 1 0 0 (Matrix.diagonal
+        fun i => (parityInts i : GaussianInt)) from rfl,
+    Matrix.fromBlocks_multiply]
+  simp only [Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add,
+    Matrix.diagonal_mul_diagonal]
+  have hd : (fun i => (parityInts i : GaussianInt) * parityInts i)
+      = fun _ => (1 : GaussianInt) := by
+    funext i
+    show ((parityInts i : GaussianInt) * (parityInts i : GaussianInt)) = 1
+    rw [← Int.cast_mul, parityInts_sq i, Int.cast_one]
+  rw [hd, Matrix.diagonal_one, ← one_fromBlocks]
+
+/-- `det G = 1` on the `36` levels: the block determinant factors (the lower-left
+block is `0`), the `32` block contributes `1`, and the four singlet signs multiply to
+`(+1)(+1)(-1)(-1) = 1`. Decided integer arithmetic on four signs. -/
+theorem parityCell_det : parityCell.det = 1 := by
+  rw [show parityCell = Matrix.fromBlocks 1 0 0 (Matrix.diagonal
+      fun i => (parityInts i : GaussianInt)) from rfl,
+    Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, Matrix.det_diagonal,
+    one_mul, Fin.prod_univ_four]
+  decide
+
+/-- The `45` internal-plane generators extended to the cell: on `S` they act as
+`h_a h_b` (`CL10.Link.biv`, the `16`-dimensional spinor rep of the link algebra) and
+as `0` on the singlet sectors - "the singlets are singlets"
+(`cl10/cell.py:gauge_ext_np`, which writes zeros into the `32:36` rows and columns). -/
+def bivCell (p : Fin 45) : Matrix (Fin 32 ⊕ Fin 4) (Fin 32 ⊕ Fin 4) GaussianInt :=
+  Matrix.fromBlocks (Φ (biv p)) 0 0 0
+
+/-- Each extended generator squares to the projection onto `S`: `(h_a h_b)^2 = 1` on
+the internal levels (`CL10.Link.biv_sq`) and `0` on the singlets, so
+`X_A^2 = diag (I_32, 0, 0, 0, 0)` - not the identity of the cell. -/
+theorem bivCell_sq (p : Fin 45) :
+    bivCell p * bivCell p = Matrix.fromBlocks 1 0 0 0 := by
+  rw [show bivCell p = Matrix.fromBlocks (Φ (biv p)) 0 0 0 from rfl,
+    Matrix.fromBlocks_multiply, ← Φ_mul, biv_sq p, Φ_one]
+  simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero]
+
+/-- `B`-parity commutes with every extended generator: on `S` the parity is the
+identity, on the singlets the generators are `0`, so the two block matrices commute
+blockwise. This is the kernel face of "`B` is a symmetry of the internal dynamics" -
+the `B`-odd levels are exactly the four singlets the generators never touch. -/
+theorem parityCell_comm_bivCell (p : Fin 45) :
+    parityCell * bivCell p = bivCell p * parityCell := by
+  rw [show parityCell = Matrix.fromBlocks 1 0 0 (Matrix.diagonal
+        fun i => (parityInts i : GaussianInt)) from rfl,
+    show bivCell p = Matrix.fromBlocks (Φ (biv p)) 0 0 0 from rfl,
+    Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply]
+  simp only [Matrix.one_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul,
+    add_zero]
+
+/-- The first singlet basis vector is in the kernel of every extended generator: the
+extended generator is **not** invertible on the cell, which is why the paper's
+`det M = 1` is a statement about the step and not about each of the `45` generators. -/
+def singletBasis : Fin 32 ⊕ Fin 4 → GaussianInt :=
+  fun x => if x = Sum.inr ⟨0, by omega⟩ then 1 else 0
+
+/-- `X_A e_32 = 0`: the extended generator kills the singlet direction. -/
+theorem bivCell_kills_singlets (p : Fin 45) : bivCell p *ᵥ singletBasis = 0 := by
+  rw [show bivCell p = Matrix.fromBlocks (Φ (biv p)) 0 0 0 from rfl,
+    Matrix.fromBlocks_mulVec]
+  have h1 : (singletBasis ∘ Sum.inl) = 0 := by
+    funext x
+    simp [singletBasis]
+  simp only [h1, Matrix.mulVec_zero, Matrix.zero_mulVec, zero_add]
+  funext i
+  cases i <;> rfl
+
+/-- The singlet diagonal of the certified cell step: `e^{+i theta_A}, e^{-i theta_A},
+e^{+i theta_B}, e^{-i theta_B}` - each level with its conjugate (`cl10/cell.py:internal`,
+entries `U[32,32] .. U[35,35]`). The angles are arguments, not numbers: their values are
+ladder facts (`phase_X = rung_X / M_P`), and `Complex.exp` is the analytic exponential,
+not a float. -/
+noncomputable def phaseEntry (θA θB : ℂ) : Fin 4 → ℂ
+  | 0 => Complex.exp (Complex.I * θA)
+  | 1 => Complex.exp (-Complex.I * θA)
+  | 2 => Complex.exp (Complex.I * θB)
+  | 3 => Complex.exp (-Complex.I * θB)
+  | _ => 0
+
+/-- The four singlet levels as a diagonal complex matrix, symbolic in the two angles. -/
+noncomputable def phaseDiag (θA θB : ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  Matrix.diagonal (phaseEntry (θA : ℂ) (θB : ℂ))
+
+/-- The singlet block has determinant `1` for **any** angles: the four exponentials
+multiply to `e^{i theta_A} e^{-i theta_A} e^{i theta_B} e^{-i theta_B} = e^0 = 1`
+because each level is paired with its conjugate. The phases contribute no determinant
+phase at all. -/
+theorem phaseDiag_det (θA θB : ℝ) : (phaseDiag θA θB).det = 1 := by
+  rw [phaseDiag, Matrix.det_diagonal, Fin.prod_univ_four]
+  simp only [phaseEntry, neg_mul, ← Complex.exp_add]
+  simp
+
+/-- `det M = 1` on the `36` levels, for any singlet angles: the cell step is block
+diagonal (`cl10/cell.py:internal` writes `U32` into the `32` block and the four
+phases on the diagonal), so its determinant is the product of the two block
+determinants - `1` from the internal step (`det_U2` above, over the Gaussian
+integers) and `1` from the conjugate singlet pairs (`phaseDiag_det`). This is the
+exact content of the paper's "the cell step is special-unitary": the `36`-level
+determinant is a law, not a measurement. Stated over `ℂ` with a hypothesis on the
+upper block precisely to avoid a `GaussianInt ->+* ℂ` coercion bridge. -/
+theorem det_cell_step (A : Matrix (Fin 32) (Fin 32) ℂ) (hA : A.det = 1)
+    (θA θB : ℝ) :
+    (Matrix.fromBlocks A 0 0 (phaseDiag θA θB)).det = 1 := by
+  rw [Matrix.det_fromBlocks_zero₂₁, phaseDiag_det θA θB, hA, mul_one]
