@@ -7,7 +7,7 @@ identité est vérifiée par le noyau Lean (`decide` / `native_decide` /
 règles exactes), pas par un flottant. Les données embarquées (tables
 `f_ABC`, comptages de survivants, classes de phase) sont les entiers
 certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
-Compte : 265 théorèmes et lemmes (248 théorèmes, 17 lemmes), `lake build`
+Compte : 280 théorèmes et lemmes (259 théorèmes, 21 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -35,6 +35,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | §4.3 : indépendance d'ordre de `U(π/2)` — tout permutation des 45 facteurs donne `±w`, signe = parité des inversions anti-commuantes | `CL10/Orders.lean` | `prod_perm_w_or_negw`, `census_sign_parity`, `swap_adj_dichotomy`, `phase_mul` | V556 |
 | Renforcement noyau : anomalies & `5/3` sur entiers, critère « générateurs partagés » (loi de signe du théorème d'ordre), classification mod-8 des 11 signatures (Table 2), pied exact-entier de la tour | `CL10/Precision.lean` | `anom_*_int`, `trY2_5_*`, `ratio_53_int`, `shared_dichotomy`, `antiCodePairs_val`, `adjacent_commuting_count`, `fs_*`, `tower_*` | V117/V555/V556 |
 | §8 : les cinq ouvertures (chiralité, masse, doublement, CP, ordre) — pied exact-entier au noyau, **réponses dérivées** et résiduels nommés ; grille nodale des `40` modes gapless (entiers du tore, pas `π/4`) | `CL10/Openings.lean` | `w_comm_biv`, `w_anti_gen`, `w_comm_U2`, `singlet_Y0`/`anom_*_singlet`/`singlet_is_unique_bare`/`_int`/`ratio_not_an_integer_power`, `doubler_chiral_sum`/`_not_evaded`/`_is_Mpoint`/`doubler_one_orbit`/`doubler_closed_under_oh`/`oh_order_48`/`doubler_orbit_is_12`/`doubler_stabilizer_is_4`/`wilson_amp_is_two`/`wilson_amp_zero_only_at_gamma`, `cp_forbidden_10_0`/`cl10_not_cp_capable`/`h_cp_capable`/`cpPhaseCount`/`cp_phase_count_*`, `order_origin_half_angle`/`canonical_sign_structure`/`block_boundary_positions_val`/`block_boundary_anticommits_one`/`block_boundaries_val`/`canonical_cadj_is_block_floor`/`cadjOf`/`blockTransitions`/`shared_pos_of_same_first`/`commute_only_at_block_change`/`cadj_le_blockTransitions_census`/`cadj_witness_zero`/`block_layout_ceiling_val`/`block_layout_modal`, `bzGrid_card`, `nodal_gapless_count`, `nodalNodes_card`, `nodalNodes_nodup`, `nodalNodes_in_grid`, `nodal_shape`, `nodal_mag_histogram`, `nodal_R_corners`, `nodal_M_slice_count`, `nodal_M_slice_is_table3` | Table 3 / V556 / `order_census.json` + `bz_residuals.json` (GPU 0 + 32 threads) |
+| §8 + §4.5 : **le remède à deux pièces** — l'étoile de saut `Oh`-améliorée (coquille des axes au carré `1` poids `1`, coquille des diagonales de face au carré `2` poids `2`, ratio face:axe `2` = donnée déclarée ; moments quartiques normalisés `2`, `1`, `2/3` côté axes seuls contre `6` sur quatre directions non coplanaires ; degré 2 isotrope des deux côtés ; carrés de saut `1`/`2`/`3`, donc rayon causal `√2` **payé**) et la multiplicité quaternionique certifiée (`J = w` : `J² = −1`, antipermet avec les dix génératrices, commute avec les bivecteurs et avec l'horloge → aucune phase au saut ; `32² = 16²·4 = 1024`, même dimension réelle) | `CL10/Remedy.lean` | `starFace_is_doublerTable`, `hopLenSq_values`, `axial_star_anisotropy`, `quartIso_improved`, `star_degree2_isotropic`, `w_face_ratio_is_two`, `starFace_card12`, `doubler_book_is_multiplicity_book`, `weyl_half_multiplicity_sixteen`, `J_sq`, `J_anti_gen`, `J_comm_biv`, `J_comm_U2`, `dimR_real_h_eq`, `no_phase_on_words` | table 3 (`doublerMom`/`doublerChir`, `Openings.lean`) ; `wMon`/`w_sq`/`w_pow4`/`w_anti_gen` (`Clifford.lean`), `w_comm_biv`/`w_comm_U2` (`Openings.lean`) ; `no_imaginary_word_trace` (`Limits.lean`) ; config `cell`, papier court §4.5/§8 ; `cl10/continuum.py` (groupe de lien interne `2048`, ordres `{1,2,4}`, `Oh` premier degré anisotrope `4`, `I_h` ordre `60` degré `6`) ; compagnon `LEAN/remedy_residuals.py` (GPU 0, 32 threads) |
 | §8 : **l'ombre des six « ne fait pas »** — la *raison* de chaque limite est décidée : moments entiers du jeu de nœuds des doubleurs (`Σ t tᵀ = 8·I` au degré 2, quartique `96` le long de la grande diagonale contre `72` pour la loi isotrope calibrée sur l'axe, écart `24` → pas de limite continue) ; les douze nœuds portent une **structure certifiée unique** (amplitude de Wilson `2`, norme `2`, |charge| `1`) → le nœud léger n'est pas sélectionnable ; traces des `1024` mots du groupe monomial (`32` à l'identité seule, `0` ailleurs, aucune partie imaginaire) → pas d'invariant CP-odd à un mot ; livret des barreaux `3`/`10` apparié + parité B = la partition des barreaux ; coût de liaison `96/5 < 144/5` strictement positif → cinématique seule | `CL10/Limits.lean` | `doublerMom_nodup`, `node_moment2_isotropic`, `node_moment4_axis`/`_face_diagonal`/`_body_diagonal`, `node_quartic_not_isotropic`, `node_structure_homogeneous`, `node_charge_magnitude_homogeneous`, `Φ_diag`, `subsets_card`, `trace_h_zero`, `trace_h_pair`, `basisTrace_zero_off_identity`, `no_imaginary_word_trace`, `massBook_pairing`, `rung_book_two_rungs`, `rung_decade_gap`, `bParity_involution`, `grading_matches_rungs`, `ladder_cost_positive` | table 3 (`doublerMom`/`doublerChir`, `Openings.lean`) ; `cl10/cell.py` + config `cell` (`rung_A = 3`, `rung_B = 10`) ; `cl10/continuum.py` (petits groupes d'ordre `4`, compteurs de Molien, degré `4`) ; V269 (échelle de canaux `{0, 64, 96}`) ; compagnon `LEAN/limits_residuals.py` (GPU 0, 32 threads) |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
@@ -52,10 +53,12 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
   la parité des inversions anti-commuantes sur le recensement
   (`census_sign_parity`) — est, lui, un théorème Lean (`Orders.lean`).
 
+- Le **remède** est certifié depuis `Remedy.lean` : la coquille des diagonales de face *est* la table certifiée des douze nœuds (`starFace_is_doublerTable`) ; les trois coquilles sautent aux carrés `1`, `2`, `3` (`hopLenSq_values`), donc le rayon causal `√2` est **payé** comme donnée déclarée, pas démontré optimal ; le ratio de poids face:axe `2` annule la composante quartique anisotrope (`w_face_ratio_is_two`, `quartIso_improved` — `6` sur quatre directions non coplanaires, contre `2`, `1`, `2/3` côté axes seuls, `axial_star_anisotropy`) et le degré 2 reste isotrope des deux côtés (`star_degree2_isotropic`) ; la multiplicité quaternionique `J = w` est antipermutante avec les génératrices et inerte vis-à-vis des bivecteurs et de l'horloge (`J_sq`, `J_anti_gen`, `J_comm_biv`, `J_comm_U2`) sur une couche de même dimension réelle `1024` (`dimR_real_h_eq`) — donc aucune phase CP au saut, et pas davantage sur les mots (`no_phase_on_words`, `16 = 2⁴` pour la multiplicité de demi-Weyl, `weyl_half_multiplicity_sixteen`). Le remède ne re-dérive ni le livre d'anomalies (`Matter.lean`), ni l'algèbre de lien (`Link.lean`), ni les mots ni la table de poids de boucle (`Words.lean`, `Loop.lean`).
 - L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre, le **facteur de boucle**, et l'unité du réseau (convention déclarée, sans énoncé Lean — un théorème sur « aucune longueur physique » parlerait des unités, pas des entiers).
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-noyau Lean. Les preuves `native_decide` (97 occurrences) évaluent la
+noyau Lean. Les preuves `native_decide` (101 occurrences, dont trois sites
+dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
 consigné ici, pas caché.
@@ -157,6 +160,22 @@ coquille `M` = `12` moments de la Table 3, chiralité du cône tangent assignabl
 (somme `-3`, `-2` sur la coquille `M` — convention distincte du livre `-6`). Ce que le noyau ne
 dérive pas reste input :
 valeurs de masse, jeu de noeuds survivant, valeur CKM, unicité de l'ordre.
+`remedy_residuals.py` → `remedy_residuals.json` : l'étoile de saut mesurée en
+rationnels exacts (`2`, `1`, `2/3` côté axes seuls contre `6` sur quatre
+directions non coplanaires, `hopLenSq_spectrum = [1, 2, 3]`, `18` directions
+pondérées sur `26`, coquille des faces relue depuis `def starFace` et égale) ;
+l'anisotropie quartique mesurée sur la bande certifiée une fois la part
+quadratique retirée (calibration des axes `0.25 = 1/4`, rapport quartique
+`0.111` le long de la grande diagonale et `0.600` sur `(2,1,0)` — mesure,
+jamais assertie) ; livret de la multiplicité relu depuis `def doublerChir`
+(`12` nœuds, `3` fois `+1`, `9` fois `-1`, somme `-6`), contrôle de
+reproductibilité `40` gapless sur la grille `π/4` (`gap1(Gamma) = 9.0e-17`) et
+facteur modèle `Delta_star` à zéro unique (`Gamma`) ; coût de localité en
+coefficients de Fourier exacts (`certified_degree2_fourier_amplitude = 0.0`
+exact, masse de degré ≥ 2 introduite par la coquille des faces `24`, amplitude
+`0.8`, rayon `sqrt 2`) ; groupe de lien interne `2048` éléments d'ordres
+`[1, 2, 4]` contre `Oh` (ordre `48`, premier degré anisotrope `4`) et `I_h`
+(ordre `60`, degré `6`).
 
 ## Désambiguïsation des données
 

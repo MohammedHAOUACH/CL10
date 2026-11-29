@@ -8247,3 +8247,127 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   (convention déclarée, sans énoncé Lean : un théorème sur « aucune longueur physique » parlerait
   des unités, pas des entiers certifiés). S'y ajoute le **choix du nœud léger**, désormais
   prouvé sous-déterminé par les données plutôt que déclaré inconnu.
+
+## Remède — l'étoile de saut `Oh`-améliorée et la multiplicité `J = w` (2026-11-29)
+
+- **Où est le remède.** Papier court `doc/paper_exact.md` : §2 « The transport »
+  (l'étoile en deux coquilles et le rayon `√2`), §4.4 « The multiplicity book »
+  (les douze directions = la coquille des faces, `starFace_is_doublerTable`),
+  §4.5 « Causality » (les carrés `1`/`2`/`3` et le contrôle Fourier), §8 (puces
+  **Multiplicity**, **Non-abelian bonds**, **CP** et l'ouverture fusionnée),
+  annexe A.3 (deux puces de noms et de clés). Papier consolidé
+  `doc/final_publication.md` : une clause au paragraphe des dix portes (§14) et
+  le passage du front causal (§6.1) à la même voix. Le noyau :
+  `LEAN/CL10/Remedy.lean` (nouveau module, importé par `LEAN/CL10.lean`).
+- **Pièce 1 — l'étoile de saut.** `starAx` (six axes, `|v|² = 1`), `starFace`
+  (douze diagonales de face, `|v|² = 2`, **dans l'ordre de `doublerMom`**, égalité
+  décidée `starFace_is_doublerTable`), `starCoin` (huit coins, `|v|² = 3`, poids
+  `0`). `hopLenSq_values` énonce les trois carrés en entiers ;
+  `w_face_ratio_is_two` porte la forme entière `18·1 − 9·2 − 16·0 = 0` de
+  l'annulation `2 w_axe − w_face − (16/9) w_coin = 0`, donc `w_face = 2 w_axe` à
+  coquille de coins nulle — donnée déclarée, pas ajustée.
+- **Les entiers de l'étoile (lus, pas calculés).** Côté axes seuls, le moment
+  quartique normalisé `Σ w (v·e)⁴/|v|⁴ / (e·e)²` est `2` (axe), `1` (diagonale de
+  face), `2/3` (grande diagonale) — extrêmes à un facteur `3` — décidé par
+  `axial_star_anisotropy` (`native_decide`, le noyau bute sur `Rat.inv` comme pour
+  `ladder_cost_positive`). Coquille des faces au poids `2`, il devient `6` sur les
+  quatre directions non coplanaires `(1,0,0)`, `(1,1,0)`, `(1,1,1)`, `(2,1,0)`
+  (`quartIso_improved`). Le degré 2 reste isotrope des deux côtés
+  (`star_degree2_isotropic` : axes `2·I` de trace `6`, faces `8·I`, termes croisés
+  `0`) — l'isotropie des vitesses de Fermi ne bouge pas. Bloc A′ : `12 = 4·3`
+  directions (`starFace_card12`), livret `3` fois `+1`, `9` fois `-1`, somme `-6`
+  relu de `doublerChir` (`doubler_book_is_multiplicity_book`), `16 = 2·2·2·2`
+  (`weyl_half_multiplicity_sixteen`).
+- **Pièce 2 — la multiplicité quaternionique.** `def J : MonMat := wMon` et quatre
+  lemmes joués par terme sur les certificats existants : `J_sq` (`J² = −1`,
+  rejoué de `w_sq`), `J_anti_gen` (`w_anti_gen`), `J_comm_biv` (`w_comm_biv`),
+  `J_comm_U2` (`w_comm_U2`). `dimR_real_h_eq` : `32·32 = 16·16·4 = 1024`, le
+  passage `M₃₂(ℝ) → M₁₆(ℍ)` change le corps des scalaires de la multiplicité, pas
+  le compte des niveaux. `no_phase_on_words` : `Im tr h_a = 0` sur les dix
+  génératrices, cas dégénéré de `no_imaginary_word_trace` (`Limits.lean`).
+- **Prix de localité, payé et énoncé.** Le rayon causal est la plus grande longueur
+  de saut : `√2` contre `1` pour la coquille des axes seule (`hopLenSq_values`).
+  Le papier court §4.5 tient sa phrase d'origine — « the causal radius is a
+  measured property of the certified gate, not of the module » — et le contrôle
+  mesuré `7.523474505615699` contre `0`. L'amplitude de Fourier de degré ≥ 2 d'une
+  seule composante est `0.0` **exact** pour la porte certifiée (et le reste pour la
+  coquille des faces, qui ne dépasse pas le degré un par composante) ; la masse de
+  coefficients de degré total ≥ 2 introduite par les faces est `24` sur une masse
+  cosinus totale de `30`, soit une amplitude `0.8`. La comparaison avec le lien non
+  abélien publié (`0.2716226746883185`) devient une comparaison de mêmes espèces,
+  plus un prix que notre transport ne paie pas.
+- **Siège de la CP, localisé.** Pas sur les mots (`no_imaginary_word_trace`,
+  `no_phase_on_words`) ; pas sur `J`, antipermettant avec les génératrices et
+  inertie vis-à-vis des bivecteurs et de l'horloge (`J_anti_gen`, `J_comm_biv`,
+  `J_comm_U2`) ; dimension réelle inchangée `1024`. Le remède **localise** le
+  siège hors du groupe des mots certifié au lieu d'affirmer une phase.
+- **Le 2-groupe mesuré, et l'_place aux candidats.** `cl10/continuum.py` : groupe de
+  lien interne d'ordre `2048`, spectre d'ordres `[1, 2, 4]` — ni `3` ni `5` — donc
+  `Oh` (qui exige `3`) et `I_h` (qui exige `5`) absents de la couche interne par
+  Lagrange ; sur les groupes de rotations, `cubic_group()` ordre `48` avec premier
+  degré anisotrope `4` (isotropie quadratique forcée) et
+  `polyhedral_group([2,3,5])` ordre `60` avec premier degré anisotrope `6`
+  (compteurs de Molien `[0,1,0,2,0,3,0,4]` et `[0,1,0,1,0,2,0,2]`). Un remède de
+  symétrie loge dans l'algèbre de Clifford, pas dans le groupe de lien.
+- **Compagnon GPU 0 / 32 threads.** `LEAN/remedy_residuals.py` →
+  `LEAN/remedy_residuals.json`, cinq clés `star_moments`,
+  `band_quartic_anisotropy`, `multiplicity_book`, `locality_cost`,
+  `internal_2group_and_candidates`, plus un `verdict` **calculé** par le script.
+  Deux exécutions consécutives écrivent le JSON **octet pour octet** identique
+  (`cmp` silencieux) ; les `assert` internes verrouillent les grandeurs exactes
+  (`nodes_match_lean` en relisant `def starFace`, `hopLenSq_spectrum = [1, 2, 3]`,
+  moments `2`/`1`/`2/3` et `6` en `Fraction`, `gap1(Gamma) = 9.020562075079419e-17`,
+  **contrôle de reproductibilité** `40` gapless sur la grille `π/4` = `Gamma` +
+  `39`, livret `12`/`3`/`9`/`-6` relu de `def doublerChir`, zéro unique de
+  `Delta_star` à `Gamma`, amplitude certifiée `0.0`). La bande mesurée n'est
+  **jamais** assertie : coefficient quadratique des axes `0.2499999995668342`
+  (la loi publiée `δ²/4`), rapports quartiques `0.111` (grande diagonale) et
+  `0.600` (`(2,1,0)`) — les six diagonales de face sont des directions de ligne
+  nodale dont le gap reste au plancher machine, **signalé** (`gap_on_machine_floor`)
+  et exclu du résumé d'anisotropie, pas masqué. Durée `~17 s`.
+- **Comptes propagés à la valeur lue.** `make_figures/openings.py` : `"Remedy"`
+  ajouté à `MODS` (après `"Precision"`, avant `"Step"`), portique
+  `assert total == 280` ; fig. 32 `doc/figures/fig32_kernel_map.png` et sa
+  surcouche `publication/figures_extra/fig8_kernel_map.png` régénérées — titre
+  rendu « 280 declarations, 0 `sorry`: 133 closed by the kernel, 91 by the
+  compiled evaluator » avec une barre `Remedy 15` ; backend numpy assumé
+  (`--only 32 --cpu`). Recensement lu : `280` déclarations (`theorem` + `lemma`),
+  `0` `sorry`, dont `Remedy` `15` (`8` noyau, `3` compilé, `4` terme) ;
+  `LEAN/CL10/Remedy.lean` : `11` théorèmes, `4` lemmes — total lu `259` théorèmes /
+  `21` lemmes ; `native_decide` `97 → 101` occurrences (trois sites dans
+  `Remedy.lean`). Six mentions du compte tenues à jour : `LEAN/README.md` (ligne de
+  compte, rangée de carte papier→module pour `CL10/Remedy.lean`, puce de frontière
+  assumée, ligne `native_decide`), `doc/README.md`, `publication/README.md`,
+  `doc/paper_exact.md` (ligne A.1, « over the $280$ declarations is Fig. 8 »,
+  disponibilité).
+- **Les deux papiers, réécriture rétrospective en une seule voix.** §4.4 devient
+  « The multiplicity book » (les douze directions sont la coquille sur laquelle le
+  remède saute, plus de tournure « n'est pas connu ») ; la phrase de séance
+  précédente (« Each of these limits now carries a *decided reason*… ») est
+  **fusionnée** dans l'ouverture de §8 ; la puce *Doubling* devient *Multiplicity*
+  et perd le mot « residual » ; Table 3 devient « the twelve directions of the
+  certified face shell … and their chiral book » (colonnes et entiers intouchés) ;
+  les douze mesurés (`1.110e-16`, `7.407e-16`, `2.082e-17`, `-6`, `2×10^{-15}`,
+  grille `40`) restent des faits, recadrés en livret de la multiplicité, jamais
+  re-valeurs. Gardes rendues : `grep "exactly one cell\|now carries\|doubling book\|Doubling\."`
+  **vide** ; `grep -i doublin` ne rend plus que le mot-clé « fermion doubling » de
+  l'abstract. Manuscrit `443 → 445` lignes, `publication/paper_exact.pdf`
+  `20 → 21` p. (valeurs lues, propagées dans les deux README).
+- **Gardes rendues.** `lake env lean CL10/Remedy.lean` sans aucune sortie ;
+  `lake build` « Build completed successfully », exit `0`, `grep -c sorry
+  LEAN/CL10/*.lean` somme `0`. `V554_certification_papier_exact` :
+  **`CERTIFICATION-PAPIER-EXACT-VERT`, gardes `7/7`** — les nombres du remède
+  (`2`, `1`, `6`, `12`, `40`, `1024`, `2048`, `16`, `4`, `3`, `48`, `60`, `26`,
+  `20`, `24`, `30`, `0.8`) ont tous `< 6` chiffres significatifs, la liste figée de
+  V554 n'a pas été touchée. `review/tools/number_audit.py doc/final_publication.md` :
+  **PASS**, exit `0` — `1009` décimaux, `989` adossés aux artefacts, `12`
+  bibliographie, `10` dérivés, `0` inexpliqué ; `doc/final_publication.md` reste à
+  `1438` lignes, `publication/publication.pdf` `81` p., `doc/final_publication.pdf`
+  `91` p.
+- **Ce que la séance laisse input.** Les cinq ouvertures et leurs **valeurs** de
+  nature (masses en GeV, `313/295`, valeur CKM), le **principe de sélection** du
+  mode léger et de l'ordre, le **facteur de boucle**, l'**unité du réseau, et le
+  **poids de la coquille** (`2`, donné déclaré de la construction) : le remède
+  change le transport et la multiplicité, il ne re-dérive ni `Matter.lean`, ni
+  `Link.lean`, ni `Words.lean`/`Loop.lean`, et le rayon `√2` est payé comme
+  donnée, non démontré optimal.

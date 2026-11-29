@@ -1,0 +1,589 @@
+{
+  "gpu": true,
+  "device": "GPU 0 (cupy)",
+  "threads": "32",
+  "lean_module": "CL10/Remedy.lean",
+  "star_moments": {
+    "directions": {
+      "axes": 6,
+      "faces": 12,
+      "corners": 8,
+      "total_with_multiplicity": 26
+    },
+    "weights": {
+      "axes": 1,
+      "faces": 2,
+      "corners": 0
+    },
+    "hopLenSq_spectrum": [
+      1,
+      2,
+      3
+    ],
+    "causal_radius_certified": 1.0,
+    "causal_radius_improved": 1.4142135623730951,
+    "axial": {
+      "axis": {
+        "value": 2.0,
+        "exact": "2"
+      },
+      "face": {
+        "value": 1.0,
+        "exact": "1"
+      },
+      "body": {
+        "value": 0.6666666666666666,
+        "exact": "2/3"
+      },
+      "mixed": {
+        "value": 1.36,
+        "exact": "34/25"
+      }
+    },
+    "improved": {
+      "axis": {
+        "value": 6.0,
+        "exact": "6"
+      },
+      "face": {
+        "value": 6.0,
+        "exact": "6"
+      },
+      "body": {
+        "value": 6.0,
+        "exact": "6"
+      },
+      "mixed": {
+        "value": 6.0,
+        "exact": "6"
+      }
+    },
+    "degree2_axial": {
+      "axis": {
+        "value": 2.0,
+        "exact": "2"
+      },
+      "face": {
+        "value": 2.0,
+        "exact": "2"
+      },
+      "body": {
+        "value": 2.0,
+        "exact": "2"
+      },
+      "mixed": {
+        "value": 2.0,
+        "exact": "2"
+      }
+    },
+    "degree2_improved": {
+      "axis": {
+        "value": 10.0,
+        "exact": "10"
+      },
+      "face": {
+        "value": 10.0,
+        "exact": "10"
+      },
+      "body": {
+        "value": 10.0,
+        "exact": "10"
+      },
+      "mixed": {
+        "value": 10.0,
+        "exact": "10"
+      }
+    },
+    "second_moment_axes": {
+      "diagonal": [
+        2,
+        2,
+        2
+      ],
+      "cross": [
+        0,
+        0,
+        0
+      ]
+    },
+    "second_moment_faces": {
+      "diagonal": [
+        8,
+        8,
+        8
+      ],
+      "cross": [
+        0,
+        0,
+        0
+      ]
+    },
+    "degree2_note": "the certified degree-2 statement is on the unweighted second moments (axes shell 2 * I, face shell 8 * I, all cross terms 0 - the integers of star_degree2_isotropic); the normalized moment above is the weighted reading at the declared weights, asserted direction-free on both sides",
+    "lean_moment_checks": {
+      "axial_star_anisotropy": {
+        "axis": 2,
+        "face": 1,
+        "body": "2/3"
+      },
+      "quartIso_improved": 6,
+      "hopLenSq_values": [
+        1,
+        2,
+        3
+      ],
+      "w_face_ratio_is_two": [
+        18,
+        9,
+        2,
+        16,
+        0
+      ]
+    },
+    "nodes_match_lean": true
+  },
+  "band_quartic_anisotropy": {
+    "sector": 16,
+    "clock": "closed (g = pi/4)",
+    "shell": "axes only",
+    "deltas": [
+      0.03,
+      0.01,
+      0.003,
+      0.001,
+      0.0003
+    ],
+    "gap_gamma": 9.020562075079419e-17,
+    "quadratic_axes_coefficient": 0.2499999995668342,
+    "published_axis_law": "gap grows as delta^2 / 4 at Gamma",
+    "by_direction": {
+      "axis0": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "norm": 1.0,
+        "gaps": [
+          0.00022498312739302595,
+          2.499979165887006e-05,
+          2.249998301186836e-06,
+          2.499999671723447e-07,
+          2.249998931613814e-08
+        ],
+        "quadratic_coefficient": 0.24999999956963523,
+        "quartic_coefficient": -0.020829900784244505,
+        "fit_relative_residual": 5.141447650914155e-11,
+        "measured_exponent_smallest_ladder": 2.0000002853285275,
+        "gap_on_machine_floor": false,
+        "quartic_ratio_to_axes": 1.0000001568957892
+      },
+      "axis1": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "norm": 1.0,
+        "gaps": [
+          0.00022498312739318413,
+          2.4999791658814704e-05,
+          2.249998301741078e-06,
+          2.4999996783848006e-07,
+          2.249998900106904e-08
+        ],
+        "quadratic_coefficient": 0.24999999956969726,
+        "quartic_coefficient": -0.020829900658755052,
+        "fit_relative_residual": 4.845392917074538e-11,
+        "measured_exponent_smallest_ladder": 2.0000002991723784,
+        "gap_on_machine_floor": false,
+        "quartic_ratio_to_axes": 1.0000001508713021
+      },
+      "axis2": {
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "norm": 1.0,
+        "gaps": [
+          0.00022498312739324794,
+          2.4999791658065158e-05,
+          2.249998301564144e-06,
+          2.4999996818054505e-07,
+          2.2499987746647147e-08
+        ],
+        "quadratic_coefficient": 0.24999999956117017,
+        "quartic_coefficient": -0.020829891105364318,
+        "fit_relative_residual": 5.353795276369882e-11,
+        "measured_exponent_smallest_ladder": 2.00000034661562,
+        "gap_on_machine_floor": false,
+        "quartic_ratio_to_axes": 0.9999996922329085
+      },
+      "face0": {
+        "direction": [
+          1,
+          1,
+          0
+        ],
+        "norm": 1.4142135623730951,
+        "gaps": [
+          6.522560269672786e-16,
+          2.775557561562902e-17,
+          3.009745230819758e-16,
+          5.204170427930448e-17,
+          6.93889390390723e-17
+        ],
+        "quadratic_coefficient": 5.626781911563369e-13,
+        "quartic_coefficient": 1.7963102356205708e-10,
+        "fit_relative_residual": 0.45364988135786793,
+        "measured_exponent_smallest_ladder": -0.23894399559368745,
+        "gap_on_machine_floor": true,
+        "quartic_ratio_to_axes": -8.623711346780833e-09
+      },
+      "face1": {
+        "direction": [
+          1,
+          -1,
+          0
+        ],
+        "norm": 1.4142135623730951,
+        "gaps": [
+          2.220446049250312e-16,
+          7.771561172376121e-16,
+          1.6653345369377323e-16,
+          8.326672684688662e-17,
+          1.6653345369377427e-16
+        ],
+        "quadratic_coefficient": 8.82260706773139e-12,
+        "quartic_coefficient": -9.52890623657082e-09,
+        "fit_relative_residual": 0.2132640952900649,
+        "measured_exponent_smallest_ladder": -0.5757166424934501,
+        "gap_on_machine_floor": true,
+        "quartic_ratio_to_axes": 4.5746294379009434e-07
+      },
+      "face2": {
+        "direction": [
+          1,
+          0,
+          1
+        ],
+        "norm": 1.4142135623730951,
+        "gaps": [
+          7.285838599102617e-17,
+          6.019490461639538e-16,
+          2.669305748659299e-16,
+          2.220446049250317e-16,
+          4.727121472036819e-16
+        ],
+        "quadratic_coefficient": 7.024825271235923e-12,
+        "quartic_coefficient": -7.715743515901517e-09,
+        "fit_relative_residual": 0.7842523855386457,
+        "measured_exponent_smallest_ladder": -0.6275958621895315,
+        "gap_on_machine_floor": true,
+        "quartic_ratio_to_axes": 3.704167776115999e-07
+      },
+      "face3": {
+        "direction": [
+          1,
+          0,
+          -1
+        ],
+        "norm": 1.4142135623730951,
+        "gaps": [
+          9.714451465470144e-17,
+          5.5511151231257815e-17,
+          1.1102230246251509e-16,
+          5.898059818321155e-17,
+          1.1102230246251615e-16
+        ],
+        "quadratic_coefficient": 7.374294170279617e-13,
+        "quartic_coefficient": -6.995927874042932e-10,
+        "fit_relative_residual": 0.9994022554085171,
+        "measured_exponent_smallest_ladder": -0.5253628291858645,
+        "gap_on_machine_floor": true,
+        "quartic_ratio_to_axes": 3.3585992771344344e-08
+      },
+      "face4": {
+        "direction": [
+          0,
+          1,
+          1
+        ],
+        "norm": 1.4142135623730951,
+        "gaps": [
+          1.8388068845354135e-16,
+          3.7643499428696887e-16,
+          2.7408630920433616e-16,
+          1.1102230246251607e-16,
+          2.0816681711721747e-16
+        ],
+        "quadratic_coefficient": 4.489182510390001e-12,
+        "quartic_coefficient": -4.761317368420761e-09,
+        "fit_relative_residual": 0.6218054561081253,
+        "measured_exponent_smallest_ladder": -0.5221120088126161,
+        "gap_on_machine_floor": true,
+        "quartic_ratio_to_axes": 2.285809310744684e-07
+      },
+      "face5": {
+        "direction": [
+          0,
+          1,
+          -1
+        ],
+        "norm": 1.4142135623730951,
+        "gaps": [
+          1.6306400674182043e-16,
+          6.692237909666779e-17,
+          2.775557561562883e-16,
+          1.3530843112619098e-16,
+          1.110223024625158e-16
+        ],
+        "quadratic_coefficient": 1.050924968638899e-12,
+        "quartic_coefficient": -9.667819269469137e-10,
+        "fit_relative_residual": 0.9662049329779144,
+        "measured_exponent_smallest_ladder": 0.16431080720355198,
+        "gap_on_machine_floor": true,
+        "quartic_ratio_to_axes": 4.6413186920323214e-08
+      },
+      "body0": {
+        "direction": [
+          1,
+          1,
+          1
+        ],
+        "norm": 1.7320508075688772,
+        "gaps": [
+          7.499812507797101e-05,
+          8.333310174700668e-06,
+          7.499998015970263e-07,
+          8.333332058262119e-08,
+          7.499988963211012e-09
+        ],
+        "quadratic_coefficient": 0.08333333319223683,
+        "quartic_coefficient": -0.002314561764923727,
+        "fit_relative_residual": 1.4674156640189913e-10,
+        "measured_exponent_smallest_ladder": 2.0000010951778857,
+        "gap_on_machine_floor": false,
+        "quartic_ratio_to_axes": 0.11111729009383617
+      },
+      "body1": {
+        "direction": [
+          1,
+          1,
+          -1
+        ],
+        "norm": 1.7320508075688772,
+        "gaps": [
+          7.499812507847629e-05,
+          8.333310173745654e-06,
+          7.499998013749837e-07,
+          8.333332024434975e-08,
+          7.499988519119066e-09
+        ],
+        "quadratic_coefficient": 0.08333333318123845,
+        "quartic_coefficient": -0.0023145489204708437,
+        "fit_relative_residual": 1.5264974338497265e-10,
+        "measured_exponent_smallest_ladder": 2.000001140987135,
+        "gap_on_machine_floor": false,
+        "quartic_ratio_to_axes": 0.11111667345840273
+      },
+      "body2": {
+        "direction": [
+          1,
+          -1,
+          1
+        ],
+        "norm": 1.7320508075688772,
+        "gaps": [
+          7.499812507819287e-05,
+          8.333310173787962e-06,
+          7.499998013749828e-07,
+          8.333331935617132e-08,
+          7.49998846361066e-09
+        ],
+        "quadratic_coefficient": 0.08333333318163776,
+        "quartic_coefficient": -0.0023145497138880406,
+        "fit_relative_residual": 1.5348272652753845e-10,
+        "measured_exponent_smallest_ladder": 2.0000011382819154,
+        "gap_on_machine_floor": false,
+        "quartic_ratio_to_axes": 0.11111671154871001
+      },
+      "body3": {
+        "direction": [
+          -1,
+          1,
+          1
+        ],
+        "norm": 1.7320508075688772,
+        "gaps": [
+          7.499812507818144e-05,
+          8.333310174121074e-06,
+          7.499998004868036e-07,
+          8.3333320646806e-08,
+          7.499989129744445e-09
+        ],
+        "quadratic_coefficient": 0.08333333318452602,
+        "quartic_coefficient": -0.00231455293613339,
+        "fit_relative_residual": 1.4451181287129861e-10,
+        "measured_exponent_smallest_ladder": 2.000001077374932,
+        "gap_on_machine_floor": false,
+        "quartic_ratio_to_axes": 0.11111686624199868
+      },
+      "mixed": {
+        "direction": [
+          2,
+          1,
+          0
+        ],
+        "norm": 2.23606797749979,
+        "gaps": [
+          0.00013498987620096738,
+          1.4999874990373998e-05,
+          1.3499989756426324e-06,
+          1.4999997776515908e-07,
+          1.3499989126586374e-08
+        ],
+        "quadratic_coefficient": 0.14999999971295874,
+        "quartic_coefficient": -0.012498198374449728,
+        "fit_relative_residual": 7.960852181634128e-11,
+        "measured_exponent_smallest_ladder": 2.000000545864561,
+        "gap_on_machine_floor": false,
+        "quartic_ratio_to_axes": 0.6000124755667546
+      }
+    },
+    "floor_dominated_directions": [
+      "face0",
+      "face1",
+      "face2",
+      "face3",
+      "face4",
+      "face5"
+    ],
+    "gap_min_quadratic_coefficient_axes_faces_bodies": [
+      0.2499999995668342,
+      3.781274571030085e-12,
+      0.08333333318490976
+    ],
+    "gap_min_quadratic_note": "the swept quantity is the minimum |phase| over the levels, so its quadratic part is the isotropic delta^2 / 4 only along directions with no branch crossing nearby: the body diagonal reads a third of the axis value and the nodal-line directions read zero - recorded, never asserted",
+    "quadratic_anisotropy_max_over_axes": 0.9999999999848749,
+    "quartic_anisotropy_max_over_axes": 0.8888833265415973,
+    "quartic_ratios_resolved": {
+      "axis0": 1.0000001568957892,
+      "axis1": 1.0000001508713021,
+      "axis2": 0.9999996922329085,
+      "body0": 0.11111729009383617,
+      "body1": 0.11111667345840273,
+      "body2": 0.11111671154871001,
+      "body3": 0.11111686624199868,
+      "mixed": 0.6000124755667546
+    },
+    "note": "the quartic coefficient is a measurement of the certified band, not an asserted value, calibrated on the axis value (the quadratic part is forced isotropic at Gamma by the little group of order 48, so the axes fix the isotropic law); the face diagonals are nodal-line directions of the certified zone, their gap sits at the machine floor over this ladder, and their fitted coefficients are recorded but floor-dominated (flagged, excluded from the anisotropy summary); the guard is byte-identical reproducibility"
+  },
+  "multiplicity_book": {
+    "gap_gamma": 9.020562075079419e-17,
+    "gapless_grid_count_certified": 40,
+    "grid_points": 512,
+    "grid_spacing": "pi/4",
+    "gapless_nodes_certified": 39,
+    "doubler_chiral_sum": -6,
+    "doubler_pos": 3,
+    "doubler_neg": 9,
+    "doubler_count": 12,
+    "doubler_book_read_from_lean": [
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1,
+      -1
+    ],
+    "model_directions_with_weight": 18,
+    "gapless_model_count": 1,
+    "model_zero_is_gamma": true,
+    "model_max_at_grid": 40.0,
+    "model_min_nonzero_at_grid": 5.272077938642143,
+    "note": "the twelve face directions are the shell the improved transport jumps on, not extra nodes: the improved transport's own zero set on the grid is Gamma alone"
+  },
+  "locality_cost": {
+    "measure": "sum of |Fourier coefficients| of the transport at harmonic degree >= 2, over the total cos-mass (exact integer/rational coefficients)",
+    "certified_degree2_fourier_amplitude": 0.0,
+    "certified_degree2_coefficient_mass": 0.0,
+    "certified_componentwise_degree2_mass": 0.0,
+    "certified_shell": {
+      "modes": 6,
+      "constant_term": 6.0,
+      "cos_coefficient_mass": 6.0,
+      "total_degree_ge2_mass": 0.0,
+      "total_degree_ge2_amplitude": 0.0,
+      "component_degree_ge2_mass": 0.0,
+      "component_degree_ge2_amplitude": 0.0
+    },
+    "improved_shell": {
+      "modes": 18,
+      "constant_term": 30.0,
+      "cos_coefficient_mass": 30.0,
+      "total_degree_ge2_mass": 24.0,
+      "total_degree_ge2_amplitude": 0.8,
+      "component_degree_ge2_mass": 0.0,
+      "component_degree_ge2_amplitude": 0.0
+    },
+    "improved_degree2_fourier_amplitude": 0.8,
+    "improved_degree2_coefficient_mass": 24.0,
+    "improved_componentwise_degree2_mass": 0.0,
+    "improved_causal_radius": 1.4142135623730951,
+    "published_nonabelian_degree23_amplitude": 0.2716226746883185,
+    "note": "the certified axis shell pays degree >= 2 exactly zero, the published non-abelian bond pays it at 0.2716226746883185; the face shell stays of degree one in each quasi-momentum, so its price is the jump length sqrt 2 and the total harmonic degree 2, not a per-component degree"
+  },
+  "internal_2group_and_candidates": {
+    "root_link_group": {
+      "generators": 10,
+      "order": 2048,
+      "element_orders": [
+        1,
+        2,
+        4
+      ],
+      "is_2_group": true,
+      "has_order_3": false,
+      "has_order_5": false,
+      "oh_excluded_by_lagrange": true,
+      "ih_excluded_by_lagrange": true
+    },
+    "icosahedral": {
+      "order": 60,
+      "molien_counts": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2
+      ],
+      "first_aniso_degree": 6
+    },
+    "cubic": {
+      "order": 48,
+      "molien_counts": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3,
+        0,
+        4
+      ],
+      "first_aniso_degree": 4,
+      "isotropy_forced": true
+    }
+  },
+  "verdict": "the face shell at weight 2 kills the quartic anisotropy (normalized quartic moment 2 / 1 / 2/3 on the axes alone against 6 on four non-coplanar directions); the price is the jump length squared 2 (causal radius sqrt 2 against the certified 1), paid at degree >= 2 by 24.0 against 0.0 exactly for the certified axis shell; the CP phase sits neither on the certified words (no imaginary trace) nor on the inert multiplicity J, and the internal link group of 2048 elements with element orders [1, 2, 4] holds neither order 3 nor order 5, so neither O_h (degree 4) nor I_h (degree 6) can act there"
+}
