@@ -809,3 +809,39 @@ theorem loop_factor_vs_rats :
     targetDecimal - (3 ^ 10 : Rat) / Nat.factorial 10 > 3 / 1000 ∧
       targetDecimal - (55326 : Rat) / Nat.factorial 10 > 3 / 1000 := by
   norm_num [targetDecimal]
+
+/-- The loop factor `1 / (16 * pi)` is irrational: `pi` is (`irrational_pi`), and the
+reciprocal of a nonzero rational is rational. This is *why* the sections above only
+bracket the loop factor. Every weight the model books is a rational — the clock-class
+weights `clockClassWeights`, the multiplicities in `loop_factor_vs_rats`, the printed
+decimal `targetDecimal` — so no exact weight of the construction can **equal**
+`1 / (16 * pi)`; the target is an irrational number the rational layer approximates. The
+bracket is not a shortfall of the formalization, it is the right form of the fact. -/
+theorem loop_factor_irrational : Irrational (1 / (16 * Real.pi)) := by
+  intro h
+  obtain ⟨q, hq⟩ := h
+  have hp0 : (0 : ℝ) < 1 / (16 * Real.pi) := by positivity
+  have hq0 : (q : ℚ) ≠ 0 := fun hqz => hp0.ne' (hqz ▸ hq).symm
+  have hqpos : (0 : ℝ) < (q : ℝ) := by rw [hq]; positivity
+  have h1 : (16 : ℝ) * (q : ℝ) * Real.pi = 1 := by
+    rw [hq]
+    field_simp
+  refine absurd ⟨(1 : ℚ) / (16 * q), ?_⟩ irrational_pi
+  have hkey : (1 : ℝ) / (16 * (q : ℝ)) = Real.pi := by
+    rw [show (1 : ℝ) = (16 : ℝ) * (q : ℝ) * Real.pi from h1.symm]
+    field_simp [hqpos.ne']
+  push_cast
+  exact hkey
+
+/-- No rational equals the loop factor: whatever decimal, power of three, or ratio of
+integers the companion books, its real value is unequal to `1 / (16 * pi)`. -/
+theorem loop_factor_ne_rat (q : ℚ) : (q : ℝ) ≠ 1 / (16 * Real.pi) :=
+  fun h => absurd ⟨q, h⟩ loop_factor_irrational
+
+/-- The three rationals this file and `CL10.Words` set against the loop factor — the
+level-3 clock weight `59049 = 3 ^ 10`, the `n = 9` deficit count `3723`, and the coarse
+lower endpoint `1 / 64` — are each *unequal* to `1 / (16 * pi)`, not merely far from it. -/
+theorem loop_factor_ne_booked :
+    (59049 : ℝ) ≠ 1 / (16 * Real.pi) ∧ (3723 : ℝ) ≠ 1 / (16 * Real.pi)
+      ∧ ((1 / 64 : ℚ) : ℝ) ≠ 1 / (16 * Real.pi) :=
+  ⟨loop_factor_ne_rat 59049, loop_factor_ne_rat 3723, loop_factor_ne_rat (1 / 64)⟩

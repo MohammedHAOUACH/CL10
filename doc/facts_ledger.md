@@ -9585,3 +9585,68 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   scratch_values.lean` puis `rm`. Les prédicats de clôture ne sont **pas** évalués là :
   `closed.all closes8` est une sondeure interprétée de `≈ 3 min`, et son contenu est déjà
   un théorème `native_decide` du build.
+
+## Les maillons faibles déclarés du modèle passent au noyau : irrationalité du facteur de boucle, prédicat de survie sur les entiers, système monomial orthogonal, porte factorisée, lettres de secteur exactes (2026-11-29)
+
+- **Ce que la passe rend démontrable, et où elle échoue à le devenir.** Le papier
+  nommait cinq lectures qui n'étaient que des flots. Quatre deviennent des énoncés
+  décidés, et la cinquième (le recensement des survivants à l'horloge certifiée) devient
+  un **constat d'irrégularité** posé par le noyau. Total des modules : `365` → `374` déclarations
+  (`354` théorèmes, `20` lemmes), `sorry` `0`, répartition `190` noyau / `121` compilés /
+  `63` autres (contre `187/118/60`).
+- **Facteur de boucle : l'encadrement est la forme honnête, pas une retenue.**
+  `CL10/Loop.lean` : `loop_factor_irrational` — `1/(16 · Real.pi)` est irrationnel, terme
+  sur `irrational_pi` du Mathlib épinglé — donc `loop_factor_ne_rat` (aucun rationnel ne
+  l'égale) et `loop_factor_ne_booked` (ni `1/64`, ni `59049`, ni `3723`). Tous les poids
+  que le modèle booke sont rationnels : la cible ne peut être qu'encadrée. Le noyau exige
+  la forme `1/(16·q) = 1/(16·Real.pi)` : la preuve passe par `16 · q · Real.pi = 1`
+  (`field_simp` + `linear_combination`), pas par des `norm_cast` sur les réciproques.
+- **Prédicat de survie : une projection de Cartan n'est pas petite, elle est nulle.**
+  `CL10/Words.lean` : `cartanProjsW`, `survivesW`, `projSizeW` réécrivent le test
+  `Σ_k |tr(C_k W)|/32 > 1e-13` de V539 en coordonnées d'entiers gaussiens, et
+  `survivor_discrete` décide le trou : `1 ≤ projSizeW X` pour tout mot que le test exact
+  déclare survivant — le lemme `nat_le_sum_of_mem` (une entrée de la liste vaut au moins
+  `1`, donc la somme aussi) en est la seule difficulté. Le seuil `1e-13` n'est plus une
+  décision de goût : entre `0` et `1` il n'y a rien.
+- **Système monomial : l'orthogonalité des `1024` monômes de Clifford.**
+  `CL10/Clifford.lean` : `monoStep`/`monos` construisent les $2^{10}$ monômes en triant
+  les parties de `Finset.powerset (Finset.univ : Finset (Fin 10))` puis en les
+  multiplicant dans l'ordre ; `monoPair` rend `tr (M^† N)` lisible sur les seules données
+  `MonMat` (`perm` et `phase`, plus la conjugaison par `h 9` que `giConj` calcule —
+  l'adjoint `†` de Mathlib est non calculable à cet épinglage) ; `monomial_system_orthogonal`
+  décide `monoPair = 32 • δ` sur les `1024²` paires, et `monos_shape` la card `1024` et
+  l'injectivité. C'est le socle exact des lectures `numpy.linalg.matrix_rank` « nullité
+  `1` » (V117 `T1.intertwiner_*`) et « `32` niveaux » (V43) : $1024 = 32 · 32$ matrices
+  orthogonales forment une base, donc l'intercommutant du système est scalaire.
+- **La porte factorisée de V72 : son commutateur nul est la loi d'identité.**
+  `CL10/Limits.lean` : `gate_commutator_factorized (M : MonMat) : M * 1 = 1 * M` —
+  `cases M with | mk perm phase` puis l'arithmétique `Fin` ; la seconde porte de cette
+  branche **est** l'identité, donc `[G, R] = 0.0` n'y est plus une mesure. La branche non
+  factorisée (`commutator_G_R = 0.27059805007309856`) reste mesurée : l'artefat V72 ne
+  livre aucune entrée de bloc, seulement des traces.
+- **Lettres de secteur exactes, et la dégénérescence qu'elles révèlent.** Nouveau
+  compagnon `LEAN/sector_letters.py` (`SECTOR-LETTERS-EXACT`, `18` gardes, `299.95 s`,
+  `1e-10` et `3e-6` d'absolu) : `G = 2^(-45/2) • Ĝ` avec `Ĝ` produit des `45` facteurs
+  `(I − i T_k)` en entiers gaussiens ; `T·L` est **entier hermitien**, son **cubique
+  spectral** `(T·L + 32I)(T·L + 12I)(T·L − 4I)` s'annule en arithmétique entière, donc les
+  projecteurs sont les polynômes de Lagrange (`den = [720, −320, 576]`) et leurs rangs
+  `(32, 288, 1120)` sur les `32 · 45 = 1440` niveaux sont des faits, plus des lectures
+  `eigh`. Les trois lettres `L_λ = Ptr_45(Phat_λ (G ⊗ I_45)) G` (échelle `45 · den · 2^45`)
+  entrent dans `Data.letterRows`/`letterDen`, `sectorMult` ; `Words.lean` décide
+  `letter_cartan_traces_zero` : les quinze traces `tr (C_k L_a)` sont `0` **exactement**
+  (`native_decide`). Ce constat déplace la frontière : à l'horloge certifiée `π/4` (ou
+  `0.2`) la projection de Cartan d'une lettre est nulle — la dégénérescence que l'en-tête
+  de V539 consigne — donc le recensement booké des survivants (`S_8 = 6560`, …) est une
+  lecture de la branche épinglée `CL10_ANGLE = 0.2`, pas un test de non-nullité discrétisé.
+- **Ce que le noyau exige de la forme des définitions (trois frictions).**
+  `decide` (noyau) et `native_decide` ne décident pas la même chose : la couche `MonMat`
+  est décridable, mais `decide` sur les `1024²` paires multiplie des `32 × 32` d'entiers
+  gaussiens en densité — le mur déjà rencontré dans `Step.lean` — donc le théorème
+  monomial est `compilé` et non `noyau`, et `monos` est partagé en `def` (le replier à
+  chaque appel soufflait). Les livres de `Data.lean` écrivent leurs types entiers
+  `List (List (List (Int x Int)))` avec le `x` ASCII (l'exporteur émet `Int x Int`, que
+  Lean lit `@Int x Int` — `Int × Int` n'est pas une syntaxe de type ici). Enfin, un
+  `lake env lean CL10/Words.lean` isolé compile contre l'olean **daté** de `CL10.Data` :
+  après régénération de `Data.lean`, il faut `lake build CL10.Data` d'abord (`18250`
+  sous-travaux, `8.8 s`), sinon `letterRows.getD` tombe comme identifiant inconnu.
+@@BUILD@@

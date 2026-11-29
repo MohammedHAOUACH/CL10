@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 365 théorèmes et lemmes (346 théorèmes, 19 lemmes), `lake build`
+Compte : 374 théorèmes et lemmes (354 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -75,12 +75,20 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | §6.2 — la table du noyau **est** le recensement `(index, count)` exact de V555, rangée par rangée | `CL10/Loop.lean` | `kTable_matches_indexCensus` (livre `Data.indexCensus`) | V555 `e5.table_k_count` |
 | §6.1 — le déficit `3723` à `n = 10` a une **forme** certifiée : cinq classes du recensement portent `1 + 90 + 3150 + 262 + 220` mots, soit `59049 − 55326` | `CL10/Words.lean` | `deficit_shape_is_five_classes` (+ `zeroClassWitness`) | V539 + V555 (`V202` pour `nonzero = 58`) |
 | §6.2 — l'encadrement à vingt décimales du facteur de boucle est strictement **dans** l'encadrement grossier | `CL10/Loop.lean` | `loop_factor_bracket_nested` | V126 (les dix-sept chiffres) + `Real.pi_gt_d20`/`Real.pi_lt_d20` |
+| Maillons faibles — le facteur de boucle `1/(16π)` est **irrationnel** (`irrational_pi`) : aucun rationnel booké ne l'égale, l'encadrement est la forme honnête de l'énoncé | `CL10/Loop.lean` | `loop_factor_irrational`, `loop_factor_ne_rat`, `loop_factor_ne_booked` | Mathlib épinglé : `irrational_pi` |
+| Maillons faibles — le prédicat de survie de V539 énoncé **sur les entiers** : projection de Cartan nulle, ou de taille au moins `1` ; aucun mot entre `0` et `1`, le seuil `1e-13` ne se règle pas | `CL10/Words.lean` | `cartanProjsW`, `survivesW`, `projSizeW`, `survivor_discrete` (+ `nat_le_sum_of_mem`) | V539 (seuil `1e-13` sur `complex128`) |
+| Maillons faibles — les `1024` monômes de Clifford des dix générateurs sont deux à deux orthogonaux pour le produit de Hilbert–Schmidt (`32` sur la diagonale, `0` ailleurs) : le socle exact des lectures « nullité `1` », « `32` niveaux » | `CL10/Clifford.lean` | `monoStep`, `monos`, `monos_shape`, `monoPair`, `monomial_system_orthogonal` | V117 `T1.intertwiner_rank/nullity`, V43 `one_object.n_levels` (lus par `numpy.linalg.matrix_rank`) |
+| Maillons faibles — la branche factorisée de la porte V72 : son commutateur nul **est** la loi d'identité `M * 1 = 1 * M`, car sa seconde porte est l'identité ; la branche non factorisée reste mesurée | `CL10/Limits.lean` | `gate_commutator_factorized` | V72 `factorized (R = I)` (aucune entrée de bloc exportée) |
+| Maillons faibles — lettres de secteur exactes à l'horloge certifiée : les quinze traces `tr(C_k L_a)` sont `0`, la dégénérescence consignée par V539 à `π/4` ; le recensement booké vient de la branche épinglée `CL10_ANGLE = 0,2` | `CL10/Words.lean` | `letterEntry`, `cartanEntry`, `letterCartanTrace`, `letter_cartan_traces_zero` (livres `Data.letterRows`, `Data.letterDen`, `Data.sectorMult`) | `LEAN/sector_letters.py` (`SECTOR-LETTERS-EXACT`, 18 gardes) |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
 - Les identités certifiées en précision machine (défauts `1e-16`–`1e-14`
   du papier : tours `32 ⊕ 288 ⊕ 1120`, noyaux singulets, croisements)
-  restent des mesures ; seuls leurs énoncés exacts rationnels sont ici.
+  restent des mesures ; seuls leurs énoncés exacts rationnels sont ici Les multiplicités `32, 288, 1120` ont désormais un pied exact
+  (le polynôme spectral de `T·L` s'annule en entiers et les projecteurs de Lagrange
+  sont entiers, `LEAN/sector_letters.py`), livrées comme `Data.sectorMult` ; la lecture
+  `numpy` du rang reste une mesure.
 - La fermeture de Gauss `[Q_A, Q_B] = i f_AB^C Q_C` côté charges est le
   même calcul `f` que `Link.lean` (chaîne `C_x = T_x + L − R`), vérifié
   flottant à 0 par V79 ; la formalisation porte sur l'algèbre `f`.
@@ -294,9 +302,17 @@ exact, masse de degré ≥ 2 introduite par la coquille des faces `24`, amplitud
 `[1, 2, 4]` contre `Oh` (ordre `48`, premier degré anisotrope `4`) et `I_h`
 (ordre `60`, degré `6`).
 
+`sector_letters.py` → `sector_letters.json` : les lettres de secteur à l'horloge
+certifiée (`π/4`) — les projecteurs spectraux de `T·L` comme polynômes de Lagrange à
+numérateur entier (le cubique spectral s'annule en entiers), `G = 2^(-45/2) • Ĝ`, les trois
+lettres `32 × 32` en entiers gaussiens, et les quinze traces `tr(C_k L_a)` nulles **exactement*
+(dégénérescence consignée par V539 à `π/4` ; le recensement booké vient de la branche épinglée
+`CL10_ANGLE = 0,2`) ; `18` gardes, statut `SECTOR-LETTERS-EXACT`.
+
 ## Désambiguïsation des données
 
-`Data.lean` embarque les données certifiées (`hdata`, `pairs45`) lues
-sur les artefacts Python ; `Basic.lean` définit la couche monôme
+`Data.lean` embarque les données certifiées (`hdata`, `pairs45`, les livres
+de valeurs `wordBook`, `rankBook`, `indexCensus`, et les lettres `letterRows`,
+`letterDen`, `sectorMult`) lues sur les artefacts Python ; `Basic.lean` définit la couche monôme
 (`MonMat`, `Φ : MonMat → Matrix (Fin 32) (Fin 32) GaussianInt`) sur
 laquelle tout est `decidable`.

@@ -291,3 +291,19 @@ theorem schur_quotient {α : Type*} [Field α] {m n : Type*} [Fintype m] [Fintyp
     (D - C * ⅟A * B).det = (Matrix.fromBlocks A B C D).det * A.det⁻¹ := by
   rw [schur_phase_law (A := A), mul_comm A.det, mul_assoc,
     mul_inv_cancel₀ hA0, mul_one]
+
+/-- The factorized branch of the `V72` gate commutator *is* the identity law. The
+artefact `v72_block_rg.json` labels its first branch `factorized (R = I)` and books a
+commutator that vanishes there; the block entries are not exported, but the branch's own
+hypothesis is — its second gate **is** the identity — so the vanishing is not a measured
+float: for any monomial matrix `M`, `M * 1 = 1 * M`, the identity law of the certified
+monomial layer, which is what `Φ` (and hence the float gate the artefact prints) is built
+from. What stays measured is the other branch, `non-factorized ([G,R] != 0)`: its `R` is
+a float the artefact never exports exactly, and no block entries means nothing to plug
+in. -/
+theorem gate_commutator_factorized (M : MonMat) : M * 1 = 1 * M := by
+  cases M with
+  | mk perm phase =>
+    show MonMat.mul _ (1 : MonMat) = MonMat.mul (1 : MonMat) _
+    rw [MonMat.mul, MonMat.mul]
+    simp [one_perm, one_phase, add_zero, zero_add]

@@ -120,6 +120,23 @@ def value_books():
               "V78_lambda_protection", "V117_real_form", "V43_qca_spectrum",
               "V196_cell_definition")]
 
+    # the certified quarter-clock sector letters: LEAN/sector_letters.py's own
+    # JSON, status SECTOR-LETTERS-EXACT
+    with open(os.path.join(ROOT, "LEAN/sector_letters.json")) as fh:
+        sec = json.load(fh)["data"]
+    assert sec["clockBranch"].startswith("certified quarter clock")
+    assert len(sec["letters"]) == 3 and all(len(L) == 32 * 32
+                                           for L in sec["letters"])
+    assert [[round(p[0], 9), round(p[1], 9)] for p in sec["phases"]] == [
+        [1.0, 0.0], [0.0, 1.0], [0.0, 1.0]]
+    assert sec["sectorMult"] == [32, 288, 1120]
+    assert sum(sec["sectorMult"]) == 1440
+    for _lam in range(3):
+        assert abs(int(sec["letterDen"][_lam])) == (
+            45 * abs(int(sec["projectorDen"][_lam])) * 2 ** 45)
+    assert max(abs(int(x)) for L in sec["letters"] for x in
+               [v for pair in L for v in pair]) < 2 ** 63
+
     # the word book: V539's per-level counts, cross-checked against V126's
     # independent enumeration for n = 2..10
     levels = list(range(1, 13))
@@ -245,6 +262,39 @@ the count-sum `59049`; `CL10.Loop.kTable_matches_indexCensus` decides that the t
 tables are the same rows.""",
          "indexCensus", "List (Int × Nat)",
          lrows([lean_tuple(t) for t in irows])),
+        ("""The three sector letters of the **certified quarter clock**
+(`eta = pi/4`), as Gaussian-integer `32 × 32` rows: `letterRows lam i j = (re, im)`
+of the integer letter `L_lam`, where the letter of the chain is
+`exp(i (pi/8) ev_lam) * L_lam / letterDen lam` and the three phases are exactly
+`(1, i, i)`. Source: `LEAN/sector_letters.py` (`sector_letters.json`, status
+`SECTOR-LETTERS-EXACT`), which rebuilds the `T.L` spectral projectors as exact
+Lagrange polynomials and `G = 2^(-45/2) * Ghat` from the 45 certified plane factors,
+and asserts there the projector law, the identity resolution, the vanishing spectral
+cubic, and the letter against its float rebuild (`< 1e-10`). The archived
+`V126`/`V539` survivor census runs on the pinned float branch `CL10_ANGLE = 0.2`; at
+this quarter clock the five Cartan projections of the letters vanish **exactly** — the
+degeneracy V539's own header records (« à pi/4 le recensement dégénère, consigné V126 ») —
+decided for
+the booked rows by `CL10.Words.letter_cartan_traces_zero`.""",
+         "letterRows", "List (List (List (Int × Int)))",
+         lrows([lrows([ln([lean_tuple(tuple(pair))
+                           for pair in L[k * 32:(k + 1) * 32]])
+                       for k in range(32)])
+                for L in sec["letters"]])),
+        ("""The single denominator of each certified letter:
+`45 * den_lam * 2^45` — the bond trace, the Lagrange denominator of the `T.L`
+projector (`den` from the eigenvalue gaps of `(-32, -12, 4)`, i.e. `720`, `-320`,
+`576`), and the quarter-clock scale of `G = 2^(-45/2) * Ghat`. Read from
+`LEAN/sector_letters.json`; the exporter asserts
+`|letterDen lam| = 45 * |projectorDen lam| * 2^45`.""",
+         "letterDen", "List Int", ln([int(d) for d in sec["letterDen"]])),
+        ("""The level split of the three Casimir eigenspaces `-32, -12, 4` of `T.L`
+over its `32 x 45 = 1440` levels: `(32, 288, 1120)`, the ranks of the exact
+projectors (`LEAN/sector_letters.py`, cross-checked there against `V126
+sectors.count = 3` and against the exact spectral cubic, which vanishes in integer
+arithmetic). This is the multiplicity reading behind
+`CL10.Loop.sector_count_three`, with the projectors' exact ranks attached.""",
+         "sectorMult", "List Nat", ln([int(m) for m in sec["sectorMult"]])),
     ]
 
 

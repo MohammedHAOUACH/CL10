@@ -169,3 +169,52 @@ theorem w_split_sixteen :
     qMul iwTab iwTab = qOne ∧ giTrace iwTab = (0, 0)
       ∧ giTrace (giAddTab qOne iwTab) = (32, 0) ∧ ((32 : Rat) / 2 = 16) := by
   native_decide
+
+/-! ## The certified monomial system is orthogonal
+
+The rank readings of `Data.rankBook` — `V117 T1.intertwiner_rank = 32` with
+`T1.intertwiner_nullity = 1`, `V43 one_object.n_levels = 32` — are taken by
+`numpy.linalg.matrix_rank` on the intertwiner system of the same ten generators the
+kernel holds as `h`. What those readings reflect is one exact fact about the certified
+`32`-level representation: the `2 ^ 10 = 1024` Clifford monomials built from the ten
+generators are pairwise orthogonal for the Hilbert-Schmidt form `tr (M ^† N)`, at `32`
+on the diagonal. `1024 = 32 * 32` orthogonal matrices are a basis of the whole matrix
+space, so the representation is irreducible onto `M₃₂` and an operator commuting with
+every generator is forced to be a multiple of the identity — nullity `1`, level count
+`32`. The two `native_decide` statements below are the orthogonality itself, in the
+certified monomial coordinates: no float, no rank routine, and the pairing is a
+`32`-term sum over the rows where two permutations agree. -/
+
+/-- One step of the generator fold: keep the monomials built so far, and the same ones
+multiplied by the next generator `M`. -/
+def monoStep (acc : List MonMat) (M : MonMat) : List MonMat := acc ++ acc.map (· * M)
+
+/-- The Clifford monomial system of the certified `32`-level representation: fold the
+list of monomials over the ten certified generators `h`, from the identity. The order is
+the generator order, so the list is fixed, not chosen. -/
+def monos : List MonMat := (List.ofFn (n := 10) fun i => h i).foldl monoStep [1]
+
+/-- The system has `2 ^ 10` distinct elements: the generators square to `1` and anticommute
+enough that no two subsets give the same monomial. -/
+theorem monos_shape : monos.length = 1024 ∧ monos.Nodup := by native_decide
+
+/-- Conjugation in integer coordinates: `re - im · i`. -/
+def giConj (p : GIZ) : GIZ := (p.1, -p.2)
+
+/-- The Hilbert-Schmidt pairing `tr (M ^† N)` of two certified monomial matrices, read off
+the monomial data alone: a monomial matrix has one nonzero entry per row, so the trace of
+`M ^† N` is the `32`-term sum over the rows where the two permutations agree. -/
+def monoPair (M N : MonMat) : GIZ :=
+  ((List.ofFn (n := 32) fun i =>
+      if M.perm i = N.perm i then
+        giMulG (giConj (giPhase (M.phase i))) (giPhase (N.phase i))
+      else (0, 0))).foldr giAddG (0, 0)
+
+/-- Orthogonality of the certified Clifford monomial system: for the `1024 × 1024` pairs
+of monomials, the Hilbert-Schmidt pairing is `(32, 0)` on the diagonal and `(0, 0)` off
+it. This is the exact content behind the `nullity 1` / `n_levels 32` rank readings. -/
+theorem monomial_system_orthogonal :
+    ((List.range 1024).product (List.range 1024)).all (fun p =>
+        monoPair (monos.getD p.1 1) (monos.getD p.2 1)
+          == (if p.1 = p.2 then (32, 0) else (0, 0))) = true := by
+  native_decide

@@ -12,6 +12,7 @@ in the paper are stated as rational inequalities against the exact value.
 -/
 import Mathlib
 import CL10.Data
+import CL10.Clifford
 
 /-- The certified survivor counts `S_1, ... , S_12` (V539, Table 4). -/
 def Slist : List Nat :=
@@ -264,3 +265,90 @@ theorem factorial_completion_rat :
         ((3 ^ 10 : Rat) / Nat.factorial 10) / factorialTarget < 41 / 50 ∧
           ((55326 : Rat) / Nat.factorial 10) / factorialTarget < 39 / 50 := by
   norm_num [factorialTarget]
+
+/-! ## The survivor predicate, read exactly
+
+`V539` decides that a link word *survives* by the float reading
+`sum |tr (C_k W)| / 32 > 1e-13` over the five Cartan generators (the predicate behind
+`Slist` above and behind `V126`'s `census.surviving`). Those five `C_k` are the
+certified Cartan planes of `CL10.Clifford` (`cartanPlanes`, `cartanTabs`). The reading
+is a **measurement on the pinned float branch** `CL10_ANGLE = 0.2` (`V539`,
+`V126.word_census`), where the letters `W` are float matrices and `1e-13` is a
+tolerance. On the certified quarter clock — `eta = pi/4`, the branch of
+`CL10.Basic`'s `iPow`, `Phi` and the 45 factors — the same projections of the
+certified letters are Gaussian integers, and `LEAN/sector_letters.py` computes them
+exactly: they are `0`, the degeneracy `V539`'s own header warns about ("à pi/4 le
+recensement dégénère, consigné V126"). What moves to the kernel is therefore not the
+archived count but the **shape of the test**: the definitions below state it in
+integer coordinates, and `survivor_discrete` is its gap — a word either projects to
+`0` or has integer projection size at least `1`, so the test admits no near-zero case
+and no tolerance can be tuned against it. What stays the companion's reading is the
+completeness of the test (that these five projections are the way a word dies). -/
+
+/-- The five Cartan projections `tr (C_k X)` of a certified word `X`, in Gaussian-integer
+coordinates. -/
+def cartanProjsW (X : GiTab) : List GIZ := cartanTabs.map fun C => giTrace (qMul C X)
+
+/-- The exact survivor predicate: `X` survives when some Cartan projection is nonzero —
+the integer form of `V539`'s `sum |tr (C_k W)| / 32 > 1e-13`. -/
+def survivesW (X : GiTab) : Bool := (cartanProjsW X).any fun p => p.1 != 0 || p.2 != 0
+
+/-- The integer size of a word's Cartan projection: the sum of `|re| + |im|` over the
+five projections, so a word either projects to `0` or has size at least `1`. -/
+def projSizeW (X : GiTab) : ℕ :=
+  ((cartanProjsW X).map fun p => p.1.natAbs + p.2.natAbs).sum
+
+/-- Any element of a list of naturals is at most its sum: the one-line arithmetic behind
+the gap below. -/
+lemma nat_le_sum_of_mem {l : List Nat} (z : Nat) (hz : z ∈ l) : z ≤ l.sum := by
+  induction l with
+  | nil => exact absurd hz List.not_mem_nil
+  | cons a as ih =>
+    rw [List.mem_cons] at hz
+    cases hz with
+    | inl h => rw [← h]; simp [List.sum_cons]
+    | inr h => have := ih h; simp [List.sum_cons]; omega
+
+/-- Certified discreteness of the survivor test: a word the exact predicate declares
+surviving has Cartan projection of integer size at least `1`. No word sits between `0`
+and `1`, so the archived `1e-13` threshold cannot be hiding a near-zero projection: the
+survivor census counts a discrete set, it does not round a float. -/
+theorem survivor_discrete (X : GiTab) (h : survivesW X = true) : 1 ≤ projSizeW X := by
+  rw [survivesW, List.any_eq_true] at h
+  obtain ⟨p, hp, hpe⟩ := h
+  have hy : (fun p => p.1.natAbs + p.2.natAbs) p
+      ∈ ((cartanProjsW X).map fun p => p.1.natAbs + p.2.natAbs) :=
+    List.mem_map.mpr ⟨p, hp, rfl⟩
+  have hpos : 0 < p.1.natAbs + p.2.natAbs := by
+    obtain ⟨a, b⟩ := p
+    simp at hpe
+    omega
+  exact (Nat.succ_le_of_lt hpos).trans (nat_le_sum_of_mem _ hy)
+
+/-- The certified quarter-clock letter `a`, row `i`, column `j`, in Gaussian-integer
+coordinates: the integer part `L_a` of the letter
+`exp(i (pi/8) ev_a) · L_a / letterDen a` (`Data.lean`, `LEAN/sector_letters.py`). -/
+def letterEntry (a i j : Nat) : GIZ :=
+  (((letterRows.getD a []).getD i []).getD j (0, 0))
+
+/-- The certified Cartan plane `k`, row `i`, column `j` (`Clifford.cartanTabs`). -/
+def cartanEntry (k i j : Nat) : GIZ :=
+  (((cartanTabs.getD k []).getD i []).getD j (0, 0))
+
+/-- The Cartan projection `tr (C_k L_a)` of a certified letter, summed over the `32 × 32`
+entries in integer coordinates: `Σ i j, (C_k)ᵢⱼ (L_a)ⱼᵢ`. -/
+def letterCartanTrace (k a : Nat) : GIZ :=
+  (((List.range 32).product (List.range 32)).map (fun p =>
+      giMulG (cartanEntry k p.1 p.2) (letterEntry a p.2 p.1))).foldr giAddG (0, 0)
+
+/-- The certified clock degenerates the survivor test: for each of the five Cartan planes
+and each of the three certified letters, the projection `tr (C_k L_a)` is exactly `(0, 0)`.
+The fifteen integer traces are decided from the booked rows, and they are why the archived
+`1e-13` threshold is not a discretized nonvanishing test: on the quarter clock there is no
+small projection to threshold, there is only zero, so the survivor census of `V539`/`V126`
+is a reading of the pinned float branch `CL10_ANGLE = 0.2` (where the letters carry
+`cos (1/5)`, `sin (1/5)`), as `V539`'s own header states. -/
+theorem letter_cartan_traces_zero :
+    ((List.range 5).product (List.range 3)).all (fun p =>
+        letterCartanTrace p.1 p.2 == (0, 0)) = true := by
+  native_decide
