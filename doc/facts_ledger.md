@@ -8953,3 +8953,138 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   figures_extra/fig8_kernel_map.png}` et ce registre : `LEAN/order_census.json`,
   `LEAN/*_residuals.json`, `results/`, `simulation/`, `review/` et `archive/`
   sont intacts.
+
+## Le résidu mesuré du papier court passe au noyau : livre de Cartan, indices Dynkin, miroir d'horloge, Kronecker, angles rationnels (2026-11-29)
+
+- **Ce qui a été ajouté.** Dix-sept déclarations de plus, `291 → 308` théorèmes
+  et lemmes (`291` théorèmes, `17` lemmes), zéro `sorry`, `lake build` vert
+  (`Build completed successfully (18280 jobs)`). Le recensement de la figure 32
+  passe de `141/98/52` (noyau / compilé / tactique ordinaire) à `142/113/53` :
+  des dix-sept nouveautés, quinze ferment par `native_decide`, une par `decide`
+  (`fiber_sum`, noyau) et une par tactique ordinaire (`kronecker_unitary`, deux
+  `rw`). Le déménagement préalable des coordonnées entières de `CL10/Step.lean`
+  vers `CL10/Basic.lean` (`GIZ`, `GiTab`, `giPhase`, `giGet`, `giMulG`, `giAddG`,
+  `qOne`, `qMul`, `qScalar`) est neutre pour le compte — ce ne sont que des
+  `def` — et y ajoute `giISO`, `giISOTab`, `giNegG`, `giNegTab`, `giAddTab`,
+  `giTrace`, `giTabOf`. Ce déménagement invalide `Basic` donc tout le monde : la
+  première reconstruction complète depuis `.lake` vide prend `12 min 18 s`
+  (`CL10.Link` `572` s à lui seul), et toute édition de `Basic.lean` coûte
+  depuis `10 à 12 min` de reconstruction (`11 min 44 s`, puis `10 min 28 s` au
+  dernier aller). Aucune nouvelle table certifiée n'a été ajoutée à
+  `CL10/Data.lean`, donc `LEAN/export_data.py` n'a pas été relancé.
+- **`CL10/Clifford.lean` : le livre de Cartan du module certifié.** Les cinq
+  plans *choisis* `(0,1)`, `(2,3)`, `(4,5)`, `(6,7)`, `(8,9)` donnent
+  `I·(h_a h_b)` : involutions (`cartan_sq_one`), trace `0`
+  (`cartan_trace_zero`), deux à deux commutants sur les `25` couples
+  (`cartan_commute`) — vérifié sur les générateurs certifiés par le produit en
+  coordonnées `(re, im)`. Les `32` vecteurs de signes `signs5` ont tous un
+  projecteur commun de trace `2⁵ x 1` (`weight_spaces_one_dim`) : les `32`
+  espaces de poids communs sont de dimension `1`. Deux faits que la plan
+  annonçait avec le signe faux, et rétablis ici : le produit des cinq plans vaut
+  `i⁵ · w = i · w` et non `±w` (`w_is_cartan_product`, `cartanProd = giISOTab
+  wTab`) — chaque facteur `I·(h_a h_b)` paie son unité — et comme `w² = -1`
+  (`w_sq`) l'involution qui découpe la séparation de Weyl est `i·w`, pas `w` :
+  `(i·w)² = 1`, `tr(i·w) = 0`, `tr(1 + i·w) = 32`, donc chaque projecteur
+  `(1 ± i·w)/2` a pour trace `32 / 2 = 16` (`w_split_sixteen`). La *direction*
+  d'hypercharge reste déclarée : `y₆ = 6Y` de `smFields` vaut
+  `[-4,-4,-4,-3,-3,0,1,1,1,1,1,1,2,2,2,6]`, sa somme des carrés `120` force
+  `Σ c_r² = 5/24` pour toute direction linéaire `y = Σ c_r s_r` sur une demi-
+  orbite de Weyl (`Σ_s y(s)² = 16 Σ_r c_r²`), alors que l'entrée maximale `6`
+  force `Σ_r |c_r| ≥ 1` ; la recherche entière du plan (`±6`, dénominateur `1`)
+  ne trouvait rien, et rien n'est ajouté ici.
+- **`CL10/Matter.lean` : `T(3) = T(2) = 1/2` décidé, plus de `sqrt 3` en
+  chemin.** Huit lignes de neuf **carrés d'entrées** des demi-matrices de
+  Gell-Mann (`tSqEntries`) dont les sommes valent exactement `1/2`
+  (`t3_half`) ; `λ₈/2` y contribue `1/12 + 1/12 + 4/12`. Les trois
+  génératrices `su(2)` ont **deux** entrées de module `1/2` (hors diagonale pour
+  `σ₁`, `σ₂`, diagonale pour `σ₃`), donc deux entrées de `1/4` et non trois —
+  la ligne à trois entrées du plan somme à `3/4` et échoue (`t2_half`).
+  La forme `Tr T_a T_b = (1/2) δ_ab` est décidée sur les `64` couples de
+  `tPair` (`t_pair_delta`). Tout est en `Rat`, sans `GaussianInt`, sans
+  `CL10.Basic`.
+- **`CL10/Step.lean` : le miroir `±` du théorème 5 en données de trace.** Ce que
+  le plan annonçait comme « les sommes de puissances impaires s'annulent » est
+  faux pour le produit `Q` de l'ordre canonique : `tr Q = 2²⁵ ≠ 0`, et le
+  produit pair non plus ne s'annule pas. Ce qui est vrai — et décidé — est le
+  départ : les sommes de puissances de `Q` sont **entières** (partie imaginaire
+  exactement `0`, `mirror_pairing`), donc les sommes de puissances du pas
+  `2^(-45/2) Q` sont réelles, donc le spectre est stable par `ζ ↦ ζ⁻¹` :
+  l'appariement `±` du théorème 5. Les valeurs sont décidées
+  (`power_sum_values`) : `tr Q = 2²⁵`, `tr Q² = 0`, `tr Q³ = -2⁷⁰`,
+  `tr Q⁴ = -32 x 2⁹⁰`, `tr Q⁵ = -2¹¹⁵`, `tr Q⁶ = 0`, `tr Q⁷ = 2¹⁶⁰` — la
+  huitième étant `32 x 2¹⁸⁰` (`closure_order_eight`). Divisées par l'échelle
+  d'autovaleurs `2^(45k/2)` (et, aux puissances impaires, par le seul `sqrt 2`
+  que cette échelle laisse), elles valent `[32, 4, 0, -4, -32, -4, 0, 4]`, qui
+  sont exactement `10 x cosCleared k + 6 x cosCleared3 k`, les sommes de
+  puissances dégagées des quatre classes `±π/4`, `±3π/4` de multiplicités
+  `10, 10, 6, 6` (`phase_multiplicities`) : la lecture `(10, 6, 10, 6)` de la
+  figure 1(a) est de l'arithmétique rationnelle décidée, pas une mesure. Les
+  définitions `qCube`, `qFifth`, `qSixth`, `qSeventh` sont au niveau du fichier
+  pour que l'évaluateur compilé partage le produit des `45` facteurs.
+- **`CL10/Step.lean` : l'unitarité du pas de cellule est héritée.** L'épinglage
+  `Mathlib v4.36.0` n'a pas `Matrix.kron` ni `mul_kron`/`conjTranspose_kron` :
+  le nom est `Matrix.kronecker` (notation `⊗ₖ`, portée `scoped[Kronecker]`), et
+  `kronecker_unitary` se ferme en deux réécritures, `conjTranspose_kronecker`
+  puis `← mul_kronecker_mul` — les deux lemmas existent, pas besoin du repli
+  `ext`/`Finset.sum_ite_eq`. `perm_step_unitary` décide `P† P = I` sur la
+  permutation certifiée du pas interne (`stepPerm`) : pour que l'évaluateur
+  compilé l'atteigne, `permMat` a été sorti de la section non calculable (son
+  corps est calculable), les lemmes de déterminant y restant.
+- **`CL10/Loop.lean` : la valeur tracée aux deux angles rationnels est
+  rationnelle exacte.** `cosAtHalfPi` lit `k.natAbs % 4` — la convention de
+  signe de `Int.mod` ne peut donc pas faire basculer une classe négative — et
+  les deux valeurs sont décidées sur `kTable` : `f10_at_zero` donne `1` (tous
+  les cosinus valent `1`, les comptes des `63` classes sont la normalisation
+  `3¹⁰ = 59049`) et `f10_at_half_pi` donne le compte signé des classes, `1`,
+  soit `F₁₀(π/2) = 1/59049` ; le manuscrit n'imprime donc pas ce chiffre
+  (cinq chiffres au dénominateur) et garde `1/59049` pour l'anneau des
+  traversées, qui restent des positions.
+- **Ce qui reste au compagnon, et pourquoi.** Le livret de la chaîne neutre :
+  l'archive `V272_dynamical_chain` ne porte que des flottants
+  (`chain_H_spectrum`, `chain_gauss_defect`, seul `chain_kernel_dim = 12` est
+  entier) — pas de liste de `m_r²` entiers, donc `chainMassSq` et
+  `chain_sum_squares` ne sont pas écrits et `Σ_r m_r² = 12` reste imprimé comme
+  prédiction mesurée. La loi d'additivité du théorème 11 : `V72_block_rg` ne
+  porte que des flottants (`alpha_dir`, `commutator_G_R`, `target_16pi_pow_p`),
+  donc ni `rgBlock` ni `decimation_additivity`, et aucune phrase au §7. Le
+  `det M` de la cellule (`7,037e-17`) et la matrice `36` niveaux restent `V43` ;
+  la matrice `36` niveaux des niveaux de cellule, la grille `6³`, les quatre
+  traversées de `1/(16π)` et les cinq entrées de la section 2 (représentation du
+  module, ordre canonique des `45` facteurs, poids `alpha_ab`, couplage `g`,
+  phases singulets) restent des données.
+- **Manuscrit et comptes.** Six phrases ajoutées, une par dérivation (§3 note du
+  théorème 1, §3 théorème 3, §4.1 théorème 4, §4.2 théorème 5, §5 théorème 8,
+  §6.2 théorème 10), six puces d'A.3 dans le style existant, aucune virgule
+  décimale nouvelle à six chiffres et plus. Le compte `291 → 308` est propagé à
+  ses quatre occurrences du manuscrit (note de méthode, ligne de la table 5,
+  entame d'A.3, disponibilité des données) et dans les trois README ; la ligne
+  du Registre et la carte « papier → module → théorème » de `LEAN/README.md`
+  portent les six nouvelles lignes. Le manuscrit passe de `459` à `465` lignes
+  et l'impression de `23` à `24` pages. Sept caractères unicode que `pdflatex`
+  refuse (message `Unicode character ⊗ (U+2297)`) ont dû passer en mode math
+  dans les nouvelles puces d'A.3 : `⊗ₖ`, `†`, `↦`, `⁻`, `±`, `·`, `¹` — le reste
+  du fichier n'emploie que `–`, `—` et les lettres accentuées hors maths.
+- **Gardes rendues.** `cd LEAN && lake build` → `Build completed successfully
+  (18280 jobs)` en `10 min 28 s`, `grep -c sorry LEAN/CL10/*.lean` → `0`
+  partout, somme des déclarations `308` (`291` théorèmes, `17` lemmes) ;
+  `python -m make_figures --only 32` → sortie `0` sans `AssertionError`, la
+  figure 32 titre `308 declarations, 0 sorry: 142 closed by the kernel, 113 by
+  the compiled evaluator` et réécrit `doc/figures/fig32_kernel_map.png` et
+  `publication/figures_extra/fig8_kernel_map.png` ; `bash publication/build.sh
+  ../doc/paper_exact.md build/paper_exact_gen.md` → `OK:
+  /home/yo/Desktop/code/CL10/publication/paper_exact.pdf`, `Pages: 24`, `grep -c
+  '^! '` → `0`, `grep -ci undefined` → `0` ; `review/tools/number_audit.py
+  doc/paper_exact.md` → `PASS` (sortie `0`) ;
+  `V554_certification_papier_exact` → `CERTIFICATION-PAPIER-EXACT-VERT (gardes
+  7/7)` avec `t2_manuscrit = {"nombres_ge_6_chiffres": 32, "hors_liste": []}` ;
+  structure `wc -l` = `465`, `grep -c "^## \|^### "` = `28`,
+  `grep -c "^\*\*Table"` = `6`, `grep -c "^!\["` = `8` ; `bash -n
+  publication/build.sh` et `python -m py_compile make_figures/openings.py` →
+  `0`. `git status --porcelain` ne montre que
+  `LEAN/CL10/{Basic,Clifford,Step,Matter,Loop,Composite}.lean`,
+  `LEAN/README.md`, `doc/{README.md,paper_exact.md,figures/fig32_kernel_map.png}`,
+  `make_figures/openings.py`, `publication/{README.md,paper_exact.pdf,
+  figures_extra/fig8_kernel_map.png}` et ce registre : `CL10/Limits.lean`
+  intact (le bloc `V72` n'a pas été écrit), aucun fichier nouveau sous `LEAN/`,
+  `LEAN/CL10.lean`, `LEAN/lakefile.toml`, `LEAN/lean-toolchain`,
+  `LEAN/order_census.json` et `doc/final_publication.md` intacts.

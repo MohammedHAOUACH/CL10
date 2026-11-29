@@ -233,7 +233,7 @@ def fig32_kernel_map():
     n_ker = sum(1 for _m, d in rows for _n, _k, e in d if e == "kernel")
     n_cmp = sum(1 for _m, d in rows for _n, _k, e in d if e == "compiled")
     assert sorry == 0, sorry
-    assert total == 291, total
+    assert total == 308, total
     engines = {name: e for _m, d in rows for name, _k, e in d}
     led = []
     for sect, name in OPENINGS_LEDGER:

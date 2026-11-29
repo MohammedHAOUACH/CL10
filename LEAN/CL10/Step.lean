@@ -10,6 +10,7 @@ Everything is exact: the step is the certified monomial matrix `U2`
 -/
 import CL10.Clifford
 open Matrix
+open scoped Kronecker
 
 /-! ## Conjugation and the real form (paper §4.2) -/
 
@@ -53,11 +54,14 @@ theorem U2_unitary : (Φ U2).conjTranspose * (Φ U2) = 1 := by
 
 /-! ## The unit determinant (Theorem 4, second half) -/
 
-noncomputable section
-
-/-- The permutation matrix of `σ` over the Gaussian integers. -/
+/-- The permutation matrix of `σ` over the Gaussian integers. This sits *outside* the
+noncomputable section below: its body is computable, so the compiled evaluator can
+multiply it natively (`perm_step_unitary`), which is why it is not grouped with the
+determinant lemmas. -/
 def permMat (σ : Equiv.Perm (Fin 32)) : Matrix (Fin 32) (Fin 32) GaussianInt :=
   Matrix.of fun i j => if σ i = j then 1 else 0
+
+noncomputable section
 
 /-- A monomial matrix is a diagonal times a permutation matrix. -/
 lemma phi_eq_diag_mul_perm (M : MonMat) (σ : Equiv.Perm (Fin 32))
@@ -148,6 +152,31 @@ theorem det_U2 : (Φ U2).det = 1 := by
   rw [det_MonMat U2 stepPerm stepPerm_toFun]
   native_decide
 
+/-! ## Why the cell step is unitary: the Kronecker structure (Theorem 4, §4.1)
+
+The full cell step `M` of Theorem 4 is a position part tensored with the internal step,
+`M = P ⊗ U ^ 6` on the `36` levels. Its unitarity is then *structural*: the Kronecker
+product of two unitary factors is unitary, entrywise over the two index sorts. The
+position half is decided on the certified permutation of the internal step. The
+`36`-level matrix itself, and the cell-level determinant phase `7.037e-17` the paper
+prints, stay with the companion (`V43`): they are measurements of the built cell, not
+identities of this kind. -/
+
+/-- The Kronecker product of two unitary factors is unitary: `(A ⊗ₖ B)† (A ⊗ₖ B)` is the
+product of the two Gram matrices, `(A† A) ⊗ₖ (B† B)`. So `A† A = I` and `B† B = I` force
+`(A ⊗ₖ B)† (A ⊗ₖ B) = I` — the cell step's unitarity is inherited, not measured. -/
+theorem kronecker_unitary {n m : Type} [Fintype n] [DecidableEq n] [Fintype m]
+    [DecidableEq m] (A : Matrix n n GaussianInt) (B : Matrix m m GaussianInt) :
+    (A ⊗ₖ B)ᴴ * (A ⊗ₖ B) = (Aᴴ * A) ⊗ₖ (Bᴴ * B) := by
+  rw [conjTranspose_kronecker, ← mul_kronecker_mul]
+
+/-- The position part of the cell step is unitary on the certified permutation:
+`P† P = I` for the permutation matrix of the internal step's own permutation. -/
+theorem perm_step_unitary :
+    (permMat stepPerm).conjTranspose * permMat stepPerm = 1 := by
+  classical
+  native_decide
+
 /-! ## The quarter clock: exact order `8`, and no selection (Theorem 6, §4.3, §8)
 
 At the closed clock `g = pi/4` each plane factor of the step is
@@ -164,36 +193,13 @@ what the companion prints as the float `err8_canonique = 4.8867655767170405e-15`
 decided here rather than measured, and decided for a certified *non-canonical*
 ordering as well, so the closure provably selects nothing.
 
-The product is decided in `(re, im)` *integer coordinates*, the representation
-the rest of this layer uses for its `decide` checks: `Mathlib`'s `GaussianInt`
-ring instances are noncomputable, so the `45`-factor product of dense `32 × 32`
-matrices cannot be compiled and run natively, while the identical arithmetic on a
-table of integer pairs is. The table entries are read off the certified factor
-itself, so nothing is re-typed: `(1, 0)` is the identity entry and the phase table
-below is `iPow`. -/
-
-/-- A Gaussian integer in integer coordinates: `(re, im)` is `re + im * i`, the
-unit being `GI`. -/
-abbrev GIZ := Int × Int
-
-/-- A `32 × 32` Gaussian-integer matrix as a table of rows of integer pairs. -/
-abbrev GiTab := List (List GIZ)
-
-/-- The four phases of a certified generator entry, in coordinates: `iPow k =
-i ^ k`. -/
-def giPhase : Fin 4 → GIZ
-  | 0 => (1, 0)
-  | 1 => (0, 1)
-  | 2 => (-1, 0)
-  | 3 => (0, -1)
-
-/-- The entry `(i, j)` of a table; `0` outside a short table. -/
-def giGet (T : GiTab) (i j : Fin 32) : GIZ := (T.getD i.1 []).getD j.1 (0, 0)
-
-/-- Gaussian multiplication and addition in coordinates. -/
-def giMulG (x y : GIZ) : GIZ := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
-
-def giAddG (x y : GIZ) : GIZ := (x.1 + y.1, x.2 + y.2)
+The product is decided in the `(re, im)` *integer coordinates* of `CL10.Basic`
+("Integer coordinates for the matrix layer"): `Mathlib`'s `GaussianInt` ring instances
+are noncomputable, so the `45`-factor product of dense `32 × 32` matrices cannot be
+compiled and run natively, while the identical arithmetic on a table of integer pairs
+is. The table entries are read off the certified factor itself, so nothing is
+re-typed: `(1, 0)` is the identity entry and the phase table is the coordinate form of
+`iPow`. -/
 
 /-- One quarter-clock factor without its `2^(-1/2)`: `1 + Φ (h_a h_b)`, an integer
 table read off the certified generator product `h_a * h_b`. -/
@@ -207,15 +213,6 @@ def qFac (a b : Fin 10) : GiTab :=
 def qOfCode (c : Nat) : GiTab :=
   qFac ⟨(c / 10) % 10, by omega⟩ ⟨c % 10, by omega⟩
 
-/-- The identity table, and the matrix product in these coordinates: the entry
-formula of the product, summed over the `32`-point module. -/
-def qOne : GiTab :=
-  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j => if i = j then (1, 0) else (0, 0)
-
-def qMul (A B : GiTab) : GiTab :=
-  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j =>
-    (List.ofFn (n := 32) fun k => giMulG (giGet A i k) (giGet B k j)).foldr giAddG (0, 0)
-
 /-- The integer matrix `Q` of an ordering: the ordered product of its `45`
 quarter-clock factors. -/
 def qProd (ord : List Nat) : GiTab := (ord.map qOfCode).foldr qMul qOne
@@ -226,10 +223,6 @@ def Qcan : GiTab := qProd pairs45
 /-- `Q` at a certified non-canonical order, drawn from the archived `79` closed
 orderings of `closed` (whose *first* row is the canonical one). -/
 def Qwit : GiTab := qProd (closed.getD 1 pairs45)
-
-/-- `n • 1`: the scalar table with `n` on the diagonal. -/
-def qScalar (n : Int) : GiTab :=
-  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j => if i = j then (n, 0) else (0, 0)
 
 /-- `Q^2`, `Q^4`, `Q^8`, multiplied in these coordinates. -/
 def qSq (A : GiTab) : GiTab := qMul A A
@@ -256,4 +249,92 @@ order `8`. -/
 theorem closure_not_selecting :
     qEighth Qwit = qScalar (2 ^ 180) ∧ qFourth Qwit ≠ qScalar (2 ^ 90)
       ∧ qSq Qwit ≠ qScalar (2 ^ 45) := by
+  native_decide
+
+/-! ## The eigenphase mirror of Theorem 5 as decided trace data (§4.2)
+
+`closure_order_eight` fixes the eigenvalues of the closed-clock step `2^(-45/2) Q` as
+eight classes of `8`-th roots of unity, and the paper's Fig. 1(a) prints their
+multiplicities `(10, 6, 10, 6)` as a reading of the spectrum. Both halves of that
+reading are decided trace arithmetic on the certified product: no characteristic
+polynomial, no `GaussianInt` eigen-solver — just the eight power sums of `Q`, computed
+in the integer coordinates of `CL10.Basic` and read off the diagonal. -/
+
+/-- `Q ^ 3`, `Q ^ 5`, `Q ^ 6`, `Q ^ 7` in the same coordinates, as top-level definitions
+so that the compiled evaluator shares the `45`-factor product of `Qcan` and its squares
+instead of rebuilding it at each use. -/
+def qCube : GiTab := qMul Qcan (qSq Qcan)
+
+def qFifth : GiTab := qMul (qFourth Qcan) Qcan
+
+def qSixth : GiTab := qMul (qFourth Qcan) (qSq Qcan)
+
+def qSeventh : GiTab := qMul (qFourth Qcan) qCube
+
+/-- The odd power sums of `Q` are integer, not Gaussian: their imaginary part is exactly
+`0`. The step's power sums are those integers times the real scalar `2 ^ (-45 k / 2)`, so
+they are real — and by the discrete-Fourier characterization of a multiset, a spectrum
+whose power sums are all real is invariant under `zeta ↦ zeta⁻¹ = conjugate`. That is the
+`±` pairing of Theorem 5 (each eigenphase with its mirror), decided on the certified
+closed-clock product rather than read off a computed spectrum. -/
+theorem mirror_pairing :
+    (giTrace Qcan).2 = 0 ∧ (giTrace qCube).2 = 0 ∧ (giTrace qFifth).2 = 0
+      ∧ (giTrace qSeventh).2 = 0 := by
+  native_decide
+
+/-- The decided power sums of the closed-clock product, as exact integers: `2 ^ 25` and
+`- 2 ^ 70`, `- 2 ^ 115`, `2 ^ 160` at the odd powers, `0` at `2` and `6`, and
+`- 32 x 2 ^ 90`, `32 x 2 ^ 180` at `4` and `8` (`closure_order_eight`). Divided by the
+step's eigenvalue scale `2 ^ (45 k / 2)`, the odd ones are the `± 4 sqrt 2` of the
+`± pi/4`, `± 3pi/4` classes and the even ones the integers `-32` and `32`. -/
+theorem power_sum_values :
+    giTrace Qcan = (2 ^ 25, 0) ∧ giTrace (qSq Qcan) = (0, 0)
+      ∧ giTrace qCube = (-(2 ^ 70), 0)
+      ∧ giTrace (qFourth Qcan) = (-(32 * 2 ^ 90), 0)
+      ∧ giTrace qFifth = (-(2 ^ 115), 0) ∧ giTrace qSixth = (0, 0)
+      ∧ giTrace qSeventh = (2 ^ 160, 0) := by
+  native_decide
+
+/-- The cosine of the class `k pi / 4` in the `sqrt 2`-cleared normalization that the
+integer power sums above live in: `2 cos (k pi / 4)` at even `k`, `sqrt 2 cos (k pi / 4)`
+at odd `k` — for odd `k` the cosine is `± sqrt 2 / 2`, so the cleared value is the sign
+`±1`. Exact integers, no trigonometry. -/
+def cosCleared : Nat → Rat
+  | 0 => 2
+  | 1 => 1
+  | 2 => 0
+  | 3 => -1
+  | 4 => -2
+  | 5 => -1
+  | 6 => 0
+  | 7 => 1
+  | _ => 0
+
+/-- The same cleared cosine for the conjugate class `3 k pi / 4`. -/
+def cosCleared3 : Nat → Rat
+  | 0 => 2
+  | 1 => -1
+  | 2 => 0
+  | 3 => 1
+  | 4 => -2
+  | 5 => 1
+  | 6 => 0
+  | 7 => -1
+  | _ => 0
+
+/-- The cleared power sums of Theorem 5's spectrum are exactly those of the reading Fig.
+1(a) prints: the four conjugate classes `± pi/4`, `± 3pi/4` with multiplicities
+`10, 10, 6, 6`, whose cleared `k`-th power sum is `10 x cosCleared k + 6 x cosCleared3 k`
+(the two `±` pairs contribute the doubled cosine). The left column divides the decided
+integers of `power_sum_values` by the exact eigenvalue scale — `2 ^ (45 k / 2)` at even
+`k`, `2 ^ ((45 k + 1) / 2)` at odd `k`, the extra factor being the single `sqrt 2` that
+scale leaves behind — and the eight power sums of a multiset over eight classes determine
+that multiset. So the `(10, 6, 10, 6)` multiplicities are decided arithmetic, not a
+measured reading. -/
+theorem phase_multiplicities :
+    ([ 32, 2 ^ 25 / 2 ^ 23, 0 / 2 ^ 45, -(2 ^ 70) / 2 ^ 68, -(32 * 2 ^ 90) / 2 ^ 90,
+        -(2 ^ 115) / 2 ^ 113, 0 / 2 ^ 135, 2 ^ 160 / 2 ^ 158 ] :
+      List Rat)
+      = (List.range 8).map
+        (fun k => (10 : Rat) * cosCleared k + (6 : Rat) * cosCleared3 k) := by
   native_decide

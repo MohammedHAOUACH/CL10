@@ -139,3 +139,81 @@ def factor (n : Nat) : MonMat :=
 stated by the list. -/
 def prodOrd (ord : List Nat) : MonMat :=
   ord.foldl (fun acc n => acc * factor n) 1
+
+/-! ## Integer coordinates for the matrix layer
+
+`Mathlib`'s `GaussianInt` ring instances are noncomputable, so a compiled check on a
+`45`-factor product of dense `32 × 32` Gaussian-integer matrices fails to compile
+("failed to compile definition … noncomputable"), while the identical arithmetic on a
+table of integer pairs compiles and runs in seconds. Every kernel or compiled check of
+the matrix layer therefore runs in `(re, im)` *integer coordinates*, and the table
+entries are read off the certified monomial layer (`MonMat.perm`, `MonMat.phase`),
+never off the noncomputable embedding `Φ`: nothing is re-typed, `(1, 0)`
+is the identity entry and the phase table below is the coordinate form of `iPow`. -/
+
+/-- A Gaussian integer in integer coordinates: `(re, im)` is `re + im * i`, the
+unit being `GI`. -/
+abbrev GIZ := Int × Int
+
+/-- A `32 × 32` Gaussian-integer matrix as a table of rows of integer pairs. -/
+abbrev GiTab := List (List GIZ)
+
+/-- The four phases of a certified generator entry, in coordinates: `iPow k =
+i ^ k`. -/
+def giPhase : Fin 4 → GIZ
+  | 0 => (1, 0)
+  | 1 => (0, 1)
+  | 2 => (-1, 0)
+  | 3 => (0, -1)
+
+/-- The entry `(i, j)` of a table; `0` outside a short table. -/
+def giGet (T : GiTab) (i j : Fin 32) : GIZ := (T.getD i.1 []).getD j.1 (0, 0)
+
+/-- Gaussian multiplication and addition in coordinates. -/
+def giMulG (x y : GIZ) : GIZ := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
+
+def giAddG (x y : GIZ) : GIZ := (x.1 + y.1, x.2 + y.2)
+
+/-- The identity table, and the matrix product in these coordinates: the entry
+formula of the product, summed over the `32`-point module. -/
+def qOne : GiTab :=
+  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j => if i = j then (1, 0) else (0, 0)
+
+def qMul (A B : GiTab) : GiTab :=
+  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j =>
+    (List.ofFn (n := 32) fun k => giMulG (giGet A i k) (giGet B k j)).foldr giAddG (0, 0)
+
+/-- `n • 1`: the scalar table with `n` on the diagonal. -/
+def qScalar (n : Int) : GiTab :=
+  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j => if i = j then (n, 0) else (0, 0)
+
+/-- Multiplication of a coordinate entry by the certified unit `GI = i`: the entry
+operation behind `I · (h_a h_b)`, the plane generator of a Cartan plane. -/
+def giISO : GIZ → GIZ := fun z => (-z.2, z.1)
+
+/-- `-1` times a coordinate entry, and the same entrywise on a whole table. -/
+def giNegG : GIZ → GIZ := fun z => (-z.1, -z.2)
+
+def giNegTab : GiTab → GiTab := fun T => List.map (List.map giNegG) T
+
+/-- Multiplication of a whole table by the certified unit `GI = i`: the entry operation
+`giISO` applied everywhere, as the Cartan plane generator and the pseudoscalar's unit
+multiple need. -/
+def giISOTab : GiTab → GiTab := fun T => List.map (List.map giISO) T
+
+/-- The entrywise sum of two tables; every table built by `List.ofFn (n := 32)` is
+`32 × 32`, so no length handling is needed. -/
+def giAddTab (A B : GiTab) : GiTab := List.zipWith (List.zipWith giAddG) A B
+
+/-- The diagonal sum of a table: the trace in these coordinates. The `foldr` puts its
+first argument first, as `qMul`'s inner sum does: Lean 4's dot call puts the receiver
+in the `init` slot of `List.foldl`. -/
+def giTrace (T : GiTab) : GIZ :=
+  ((List.range 32).map fun k => (T.getD k []).getD k (0, 0)).foldr giAddG (0, 0)
+
+/-- The monomial layer in coordinates: the entry of `Φ m` is `i ^ (phase i)` at column
+`perm i` and `0` elsewhere, so this reads exactly the certified `m.perm` and `m.phase`.
+`Φ` itself stays out of every compiled check, its ring instances being noncomputable. -/
+def giTabOf (m : MonMat) : GiTab :=
+  List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j =>
+    if m.perm i = j then giPhase (m.phase i) else (0, 0)

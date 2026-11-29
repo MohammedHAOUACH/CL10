@@ -36,3 +36,16 @@ theorem ladder_restriction :
 (total spin zero): `J.L = -(C_2,J + C_2,L)/2 = -(64 + 64)/2`. -/
 theorem singlet_pair_value :
     -((64 : Int) + 64) / 2 = -64 := by native_decide
+
+/-! ## The two-particle fiber as certified bookkeeping (Theorem 8)
+
+The coupled two-particle fiber of Theorem 8 is a *counted* split, not an
+elimination: `128` gauge-singlet states of the pair plus `1440` gauge-invariant
+states of one site with its six half-bonds (`V251`/`V259`, whose `32 + 288 + 1120`
+`T . L` tower is the same `1440`). Its arithmetic is decided here; the emptiness
+of the frozen-gate kernel over the `6^3` momentum grid, and the `6`-dimensional
+dynamical kernel, stay the companion's census. -/
+
+/-- The fiber split `1568 = 128 + 1440` of Theorem 8, as certified bookkeeping
+(`V251`/`V259`). -/
+theorem fiber_sum : (1568 : Nat) = 128 + 1440 := by decide

@@ -36,6 +36,40 @@ theorem kTable_range :
     (kTable.map (fun e => e.fst)).foldl max 0 = 20 := by
   native_decide
 
+/-! ### The exact traced weight at the two rational angles
+
+At `eta = 0` and at `eta = pi / 2` every cosine of the certified functional is `1`,
+`0` or `-1`, so the weight is an exact rational of the class counts — no float, and
+no angle. The four crossings of `1 / (16 pi)` are *locations* and stay companion
+numbers: `1 / (16 pi)` is not rational (`loop_target_not_rational`), so a crossing
+is never a value of this kind. -/
+
+/-- The cosine of `k * pi / 2` at an integer frequency `k`: `1` when `4` divides
+`k`, `-1` when `k` is `2 mod 4`, `0` when `k` is odd. The absolute value puts the
+lookup beyond any `Int.mod` sign convention, and cosine is even, so the sign of `k`
+never matters. -/
+def cosAtHalfPi (k : Int) : Rat :=
+  match k.natAbs % 4 with
+  | 0 => 1
+  | 2 => -1
+  | _ => 0
+
+/-- At `eta = 0` the traced weight is the normalization itself: every cosine is `1`
+and the class counts sum to `3^10 = 59049` (`kTable_total`), so `F_10(0) = 1`
+exactly — the skeleton value `59049` of the paper's closed-clock class. -/
+theorem f10_at_zero :
+    ((kTable.map (fun e => (e.snd : Rat))).sum / (59049 : Rat)) = 1 := by
+  native_decide
+
+/-- At `eta = pi / 2` the traced weight is the exact rational `1 / 59049`: the odd
+classes drop out, classes with `4` dividing `k` contribute `+1` and classes with
+`k` congruent to `2 mod 4` contribute `-1`, and the signed count is exactly `1` —
+the skeleton value `1` of the paper at `pi / 2`, the target the crossings miss. -/
+theorem f10_at_half_pi :
+    ((kTable.map (fun e => (e.snd : Rat) * cosAtHalfPi e.fst)).sum / (59049 : Rat))
+      = 1 / 59049 := by
+  native_decide
+
 /-- Every class is nonempty (the table lists exactly the realized classes). -/
 theorem kTable_nonempty : (kTable.map (fun e => e.snd)).all (fun c => c > 0) := by
   native_decide
