@@ -34,7 +34,9 @@ doc/final_publication.md
   └─ pandoc            build/publication_gen.md
        --lua-filter=filter.lua    Divs -> \figure / \figure* / \table* /
                                   thebibliography; injects the verified DOIs
-                                  from doi.json as clickable doi.org links
+                                  from the paper's own DOI map (doi.json, or
+                                  doi_<base>.json when one exists, e.g.
+                                  doi_paper_exact.json) as doi.org links
        --template=template.tex    revtex4-2, aps/prd, twocolumn
   └─ pdflatex x3       build/publication.tex -> build/publication.pdf
   └─ cp                -> publication/publication.pdf   (the committed artifact)
@@ -48,8 +50,9 @@ doc/final_publication.md
 | `preprocess.py` | manuscript -> pandoc-friendly markdown (Divs for figures/tables/refs) |
 | `filter.lua` | Divs -> figure / figure* / table* / thebibliography + DOI links |
 | `template.tex` | the REVTeX 4.2 document template |
-| `fetch_dois.py` | resolves + verifies every reference against Crossref (title similarity, year, volume/page) -> `doi.json`; re-run it when the bibliography changes |
-| `doi.json` | the verified `{"<ref number>": "<doi>"}` map consumed by `filter.lua` |
+| `fetch_dois.py` | resolves + verifies every reference against Crossref (title similarity, year, volume/page) -> a `{"<ref number>": "<doi>"}` map; `fetch_dois.py [SRC.md] [OUT.json]`, defaults `../doc/final_publication.md` -> `doi.json` (the short paper: `fetch_dois.py ../doc/paper_exact.md doi_paper_exact.json`); re-run it when the bibliography changes |
+| `doi.json` | the verified map of the **consolidated** paper, consumed by `filter.lua` |
+| `doi_paper_exact.json` | the verified map of the **short exact-identities paper** (`22` DOIs of its `39` references; the other `17` carry no DOI — five books, two proceedings volumes, one arXiv-only report, and nine references no Crossref or INSPIRE record reaches) |
 | `publication.pdf` | the committed compiled consolidated paper |
 | `paper_exact.pdf` | the committed short exact-identities paper (built with the explicit-source command above) |
 | `build/` | git-ignored scratch: intermediates + the figure copies; safe to delete, `build.sh` regenerates everything |

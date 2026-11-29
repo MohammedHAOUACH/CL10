@@ -8762,3 +8762,50 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `doc/figures/` ni `publication/figures_extra/`. Le format lettre reste un choix de
   revue : `22` pages en `REVTeX` deux colonnes, c'est PRD ou ATP ; viser PRL
   (\~`3500` mots pour le corps) demanderait de couper le corps, pas la bibliographie.
+
+## Auditer la bibliographie du papier court : carte DOI propre, quatre entrées corrigées (2026-11-29)
+
+- **Ce que l'outil du dépôt révèle.** `publication/filter.lua` injecte les DOI par
+  numéro de référence depuis la carte pointée par `CL10_DOI_JSON`, et `build.sh` la
+  réglait par défaut sur `doi.json` — la carte du papier **consolidé**, produite par
+  `fetch_dois.py` sur `../doc/final_publication.md`. Le papier court héritait donc des
+  DOI du consolidé sur ses `39` références : `34` liens `doi.org` dans son `.tex`,
+  dont celui de sa référence `[1]` (Georgi–Glashow, `PRL 32, 438 (1974)`) qui pointait
+  sur `10.1103/physrevlett.59.521`, la référence `[7]` (Bombelli *et al.*).
+- **La carte propre, produite avec l'outil.** `fetch_dois.py` accepte `[SRC.md]
+  [OUT.json]` ; `python3 publication/fetch_dois.py ../doc/paper_exact.md
+  doi_paper_exact.json` écrit la carte vérifiée du papier court, `22` DOI sur `39`
+  (contre `21` au premier passage, avant la table manuelle et les deux rejets).
+  `build.sh` choisit `doi_<base>.json` quand il existe — ici `doi_paper_exact.json` —
+  sinon `doi.json` ; `CL10_DOI_JSON` vide désactive l'injection. Le `.tex` compilé ne
+  porte plus que `22` liens `doi.org`, appariés aux entrées qu'ils nomment.
+- **Ce que l'audit Crossref/INSPIRE corrige dans le texte, pas seulement
+  l'identifiant.** `[22]` Kaplan : première page `342` et non `348`
+  (`Phys. Lett. B 288, 342 (1992)`, INSPIRE et Crossref d'accord, `hep-lat/9206013`) ;
+  `[23]` Narayanan–Neuberger : le titre imprimé « New lattice chiral gauge theories »
+  est faux, la notice est « A construction of lattice chiral gauge theories »
+  (`Nucl. Phys. B 443, 305 (1995)`, `hep-th/9411108`) ; `[32]` 't Hooft naturalness :
+  le volume est *Recent Developments in Gauge Theories* (Cargèse 1979), NATO ASI
+  Series B **59**, 135 (Plenum, 1980) et non *Lecture Notes in Physics 90* ; `[17]`
+  Margolus : `Physica D 45, 72 (1990)` n'a aucune notice en Crossref ni INSPIRE,
+  l'entrée devient la notice vérifiée « Physics-like models of computation »,
+  `Physica D 10, 81 (1984)`.
+- **Ce qui reste sans DOI, consigné plutôt qu'inventé.** Cinq livres (`[4]`, `[9]`,
+  `[29]`, `[31]`, `[35]`), deux actes de conférence (`[15]`, `[38]` : le premier
+  match flou de l'auditeur menait à un chapitre de 2005 pour `[15]` et au
+  *J. Math. Phys.* de 2006 pour `[38]`, d'où deux rejets nommés `REJECT_EXACT`), une
+  entrée arXiv-only (`[16]`), et neuf références que ni Crossref ni INSPIRE
+  n'atteignent (`[5]`, `[6]`, `[12]`, `[18]`, `[21]`, `[25]`, `[34]`, et pour
+  `[36]`/`[37]` seule la version comptes rendus de 1991 est indexée). Total `17`
+  entrées sans DOI, `22` avec.
+- **Gardes rendues.** Reconstruction `bash publication/build.sh ../doc/paper_exact.md
+  build/paper_exact_gen.md` → `Pages: 22`, exit `0`, zéro ligne `! ` et zéro
+  référence ou citation indéfinie dans le journal LaTeX.
+  `grep -cE '^[0-9]+\. '` sur la section References → `39` entrées, numéros
+  inchangés. V554 papier-exact relu → `statut CERTIFICATION-PAPIER-EXACT-VERT
+  (gardes 7/7)`, exit `0`, `t2_manuscrit` `hors_liste: []` et
+  `nombres_ge_6_chiffres: 32` — la garde retire les références du décompte, donc la
+  bibliographie ne le déplace pas. `grep -c "^## \|^### "` reste `28`, `^\*\*Table`
+  reste `6`, `^!\[` reste `8`, `wc -l doc/paper_exact.md` reste `454` ;
+  `git status` ne montre rien sous `LEAN/`, `doc/final_publication.md`,
+  `doc/figures/` ni `publication/figures_extra/`.

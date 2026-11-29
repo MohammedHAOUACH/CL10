@@ -15,7 +15,12 @@ cp -r ../doc/figures build/ 2>/dev/null || true
 cp figures_extra/*.png build/figures/ 2>/dev/null || true
 
 python3 preprocess.py "$SRC" "$OUT"
-export CL10_DOI_JSON="${CL10_DOI_JSON-doi.json}"
+# Each paper carries its own verified DOI map: doi_<base>.json when it exists
+# (doi_paper_exact.json for doc/paper_exact.md), else the consolidated paper's
+# doi.json. CL10_DOI_JSON overrides; empty disables injection.
+DOI_DEFAULT="doi.json"
+[ -f "doi_${BASE}.json" ] && DOI_DEFAULT="doi_${BASE}.json"
+export CL10_DOI_JSON="${CL10_DOI_JSON-$DOI_DEFAULT}"
 pandoc "$OUT" \
   --lua-filter=filter.lua \
   --template=template.tex \

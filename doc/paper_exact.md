@@ -429,13 +429,13 @@ Single author: theory, code, proofs, computations, and their certification.
 14. G. 't Hooft, "The cellular automaton interpretation of quantum mechanics," *Fundam. Theor. Phys.* **186**, 1 (2016), arXiv:1405.0533.
 15. G. 't Hooft, "Determinism and quantum mechanics," in *Between Science and Geometry*, Lecture Notes in Pure Mathematics **231** (Chapman & Hall, 2003).
 16. B. Schumacher and R. F. Werner, "Reversible quantum cellular automata," *arXiv:quant-ph/0405174* (2004).
-17. N. P. Margolus, "Physics-like computation in cellular automata," *Physica D* **45**, 72 (1990).
+17. N. Margolus, "Physics-like models of computation," *Physica D* **10**, 81 (1984).
 18. D. F. V. James, "Classification of one-dimensional quantum cellular automata," *Phys. Rev. A* **76**, 032323 (2007).
 19. H. B. Nielsen, "A no-go theorem for regularizing chiral fermions," *Phys. Lett. B* **105**, 219 (1981).
 20. H. B. Nielsen and M. Ninomiya, "Absence of neutrinos on a lattice (I). Proof by homological symmetry," *Nucl. Phys. B* **185**, 20 (1981).
 21. F. Strocchi and A. Van Proeyen, "Continuum limits of odd-dimensional lattice regularizations and the problem of determining the physical Hilbert space," *Nucl. Phys. B* **376**, 299 (1992).
-22. D. B. Kaplan, "A method for simulating chiral fermions on the lattice," *Phys. Lett. B* **288**, 348 (1992).
-23. R. Narayanan and H. Neuberger, "New lattice chiral gauge theories," *Nucl. Phys. B* **443**, 305 (1995); H. Neuberger, "More about exactly massless quarks on the lattice," *Phys. Lett. B* **417**, 141 (1998).
+22. D. B. Kaplan, "A method for simulating chiral fermions on the lattice," *Phys. Lett. B* **288**, 342 (1992).
+23. R. Narayanan and H. Neuberger, "A construction of lattice chiral gauge theories," *Nucl. Phys. B* **443**, 305 (1995); H. Neuberger, "More about exactly massless quarks on the lattice," *Phys. Lett. B* **417**, 141 (1998).
 24. P. Hasenfratz and F. Niedermayer, "Perfect lattice action for asymptotically free theories," *Nucl. Phys. B* **433**, 575 (1994).
 25. J. Smit, "Introduction to fermions and the domain wall fermion formulation," *Prog. Theor. Phys. Suppl.* **131**, 185 (1998).
 26. J. Kogut and L. Susskind, "Hamiltonian formulation of Wilson's lattice gauge theories," *Phys. Rev. D* **11**, 395 (1975).
@@ -444,7 +444,7 @@ Single author: theory, code, proofs, computations, and their certification.
 29. H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton Mathematical Series **38** (Princeton University Press, 1989).
 30. E. Majorana, "Teoria simmetrica dell'elettrone e del positrone," *Nuovo Cimento* **5**, 129 (1928).
 31. M. Simon, *Representations of Finite and Compact Groups*, Graduate Studies in Mathematics **10** (American Mathematical Society, 1996).
-32. G. 't Hooft, "Naturalness, chiral symmetry, and spontaneous chiral symmetry breaking," in *Cargèse 1979, Recent Developments in the Quark Theory*, Lecture Notes in Physics **90** (1980).
+32. G. 't Hooft, "Naturalness, chiral symmetry, and spontaneous chiral symmetry breaking," in *Recent Developments in Gauge Theories* (Cargèse 1979), NATO ASI Series B **59**, 135 (Plenum, New York, 1980).
 33. H. Casini, M. Huerta, and J. A. Rosabal, "Remarks on entanglement entropy for gauge fields," *Phys. Rev. D* **89**, 085012 (2014).
 34. G. Pólya, "Über die Zählung der gerichteten Bäume," *Acta Math.* **68**, 145 (1937).
 35. P. Flajolet and R. Sedgewick, *Analytic Combinatorics* (Cambridge University Press, 2009).
