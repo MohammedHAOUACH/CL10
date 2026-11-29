@@ -9124,3 +9124,49 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `wc -l` = `467`, headings/tables/figures `28/6/8` ; `python -m py_compile
   make_figures/algebra.py publication/make_figures_exact.py` → `0` ; le compte
   `465 → 467` lignes n'a qu'une occurrence, dans `doc/README.md`.
+
+- **Le papier consolidé rattrapé (même jour).** Cinq sites de
+  `doc/final_publication.md` portaient encore comme numériques des choses
+  désormais décidées, et y sont réécrits dans l'idiome du papier (pas
+  d'identifiants Lean dans le texte de physique, seulement au paragraphe
+  nouveau de l'annexe B) : au point 2 de l'Axiome 1, la séparation `16` /
+  `16-bar` est dite arithmétique sur les générateurs certifiés — cinq involutions
+  de plan `i (h_a h_b)` commutant deux à deux, de trace `0`, d'espaces de poids
+  communs de dimension `1`, produit égal à `w` à l'unité `i⁵` près, chaque
+  eigenspace de `i w` portant trace `16` — la *direction* d'hypercharge restant
+  une donnée ; après le théorème 3, les indices `T(3) = T(2) = 1/2` et la forme
+  `Tr T_a T_b = (1/2) δ_ab` sont dits décidés sur les demi-matrices certifiées
+  (`λ₈/2` contribuant `1/12 + 1/12 + 4/12`) ; au théorème 4, l'unitarité du pas de
+  cellule est dite héritée de la forme de Kronecker et de la permutation certifiée,
+  les écarts `1.3e-15`/`9.1e-15`/`4.0e-13` ne mesurant plus que la réalisation
+  flottante, le déterminant `36` niveaux restant mesuré ; à la légende de la
+  figure 3, les multiplicités des quatre classes sont dites décidées (sommes de
+  puissances entières donc réelles du produit scellé) ; à la légende de la figure 30,
+  les deux angles rationnels de la poids tracé sont dits d'arithmétique rationnelle
+  exacte sur le recensement des classes, les traversées de `1/(16π)` restant des
+  positions transcendantes. Un paragraphe nouveau d'annexe B nomme les identifiants
+  des six groupes (`cartan_sq_one` … `f10_at_half_pi`) et ce qui reste mesuré (le
+  recensement du noyau singulet sur la grille `6³`, le spectre de la chaîne neutre,
+  la matrice `36` niveaux et sa phase de déterminant, les quatre traversées).
+  Le compte du paragraphe de reproductibilité passe de `275` à `308` théorèmes et
+  lemmes — c'était sa seule occurrence du compte. La ligne de la table
+  « algebraic / declared (physical sector) » n'a pas bougé : elle classait déjà
+  `128 ⊕ 1440` comme *algébrique* et la mesure du noyau singulet comme *déclarée*.
+- **Ses deux PDF refaits et relus.** `bash publication/build.sh` (défaut :
+  `doc/final_publication.md`) → `OK: /home/yo/Desktop/code/CL10/publication/publication.pdf`,
+  `Pages: 82` (était `81`), `grep -c '^! ' publication/build/publication.log` → `0`,
+  `grep -ci undefined` → `0` ; `bash review/tools/build_pdfs.sh` →
+  `final_publication: 92 pages` (inchangé) ; `fit_tables.py` imprime « fitted:
+  final_publication.md » mais laisse le fichier octet pour octet identique
+  (`diff -q`). Les trente figures d'appel du papier long n'appellent aucune
+  réécriture pour ces faits : seule `fig3_one_object_32spectrum` portait une
+  provenance périmée, refaite à la passe précédente.
+- **Gardes et comptes du papier long.** `review/tools/number_audit.py
+  doc/final_publication.md` → `PASS` (`1009` décimales, `989` adossées, `12`
+  bibliographie, `10` dérivées, `0` inexpliqué — identique à l'état de base, les
+  ajouts n'introduisent aucune décimale) ; `wc -l` = `1440` (était `1438`), figures
+  `30`. Le compte est propagé là où il est imprimé : `doc/README.md` (`1438 → 1440`
+  lignes, `81 → 82` pp en mise en page journal, `92` pp compilé tel que relu),
+  `publication/README.md` (ligne `publication.pdf` `81 → 82`, ligne
+  `paper_exact.pdf` `23 → 24` relu au build) et le `README.md` racine (deux
+  occurrences de `190` théorèmes et lemmes → `308`).

@@ -27,8 +27,8 @@ verified DOI map (`doi_<base>.json` when one exists, else `doi.json`).
 
 | manuscript | PDF | pages | figures | tables | references | DOI map |
 |---|---|---|---|---|---|---|
-| `doc/final_publication.md` | `publication.pdf` | 81 | 27 | 17 divs | 69 | `doi.json` |
-| `doc/paper_exact.md` | `paper_exact.pdf` | 23 | 8 | 6 | 39 | `doi_paper_exact.json` (`22` of `39`) |
+| `doc/final_publication.md` | `publication.pdf` | 82 | 27 | 17 divs | 69 | `doi.json` |
+| `doc/paper_exact.md` | `paper_exact.pdf` | 24 | 8 | 6 | 39 | `doi_paper_exact.json` (`22` of `39`) |
 
 ## The pipeline
 
