@@ -142,3 +142,13 @@ a property of the module.
 report's header are those of the round above. Guards after the last edit:
 `V554_certification_papier_exact` → `statut CERTIFICATION-PAPIER-EXACT-VERT (gardes
 7/7)`, exit `0`, with `t2_manuscrit` `hors_liste: []` and `nombres_ge_6_chiffres: 32`.
+
+**Bibliographic note (same date).** Two reference identifiers did not resolve:
+`arXiv:1001.2407` is Sidoli *et al.*, "New results with Swift on Supergiant Fast
+X-ray Transients" (astro-ph, arXiv API), and no arXiv record matches
+`au:Gottesman AND ti:"chiral quantum walks"` — entry [11] is now T. Farrelly, *Quantum*
+**4**, 368 (2020); `arXiv:quant-ph/9409017` returns 404 and INSPIRE holds no record for
+it or for that title — entry [16] is now B. Schumacher and R. F. Werner, "Reversible
+quantum cellular automata," `arXiv:quant-ph/0405174` (2004). The list stays at `39`
+entries and the numbers [11] and [16] are unchanged. The abstract is one paragraph of
+`341` words, as the APS style requires.

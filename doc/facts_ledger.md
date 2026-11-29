@@ -8723,3 +8723,42 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   reste `8` ; `git status` ne montre aucun chemin sous `LEAN/`,
   `doc/final_publication.md`, `doc/figures/` ni `publication/figures_extra/`, et
   `archive/` n'apparaît que par le JSON des résultats de `V554`.
+
+## Refer les deux identifiants introuvables, rendre l'abstract d'un seul tenant (2026-11-29)
+
+- **Ce qui est relu.** Deux entrées de la liste de références du papier court
+  portaient un identifiant qui ne mène à rien, et l'abstract tenait en deux
+  paragraphes de `354` mots là où le style APS demande un seul paragraphe
+  auto-contenu. Prose et bibliographie seules ; aucun `LEAN/`, aucun `LITTERAUX`,
+  aucune figure, aucun consolidé touchés.
+- **`[11]`, vérifié hors du dépôt.** L'API arXiv rend `1001.2407` = Sidoli *et al.*,
+  « New results with Swift on Supergiant Fast X-ray Transients » (astro-ph), et la
+  requête `au:Gottesman AND ti:"chiral quantum walks"` ne rend aucune notice ;
+  l'entrée devient « T. Farrelly, *A review of quantum cellular automata*, *Quantum*
+  **4**, 368 (2020) » (`10.22331/q-2020-11-30-368`, Crossref relu), qui porte sur le
+  même sujet que la plage citée `[10–18]` et ne doublonne pas `[10]` (Meyer 1996).
+- **`[16]`, vérifié hors du dépôt.** `arXiv:quant-ph/9409017` rend `404` et INSPIRE
+  ne connaît ni cet e-print ni ce titre ; l'entrée devient « B. Schumacher et R. F.
+  Werner, *Reversible quantum cellular automata*, `arXiv:quant-ph/0405174` (2004) »
+  (notice INSPIRE `2727749`, page arXiv relue). Les numéros `[11]` et `[16]`
+  restent en place, la liste reste à `39` entrées, et `[10–18]` est la seule plage
+  qui les cite dans le texte — aucun `\([11]\)` ni `\([16]\)` isolé n'existe.
+- **L'abstract, un seul tenant.** `354 → 341` mots, deux paragraphes fusionnés sans
+  retirer de revendication : les `79` fermetures sur `299`, `\det U = 1`, les huit
+  coefficients d'anomalie, le `5/3` en trace exacte, le couplage `\pm` forcé par la
+  forme réelle de `Cl(10,0)`, la loi de Gauss et les composites « born frozen », les
+  `63` classes de phase paires, le facteur de boucle non dérivé, la coquille de coins
+  à poids `0` et le livre chirale de somme `-6`. La ligne `**Keywords.**` reste un
+  paragraphe distinct, et aucun nombre de six chiffres et plus n'entre ni ne sort de
+  l'abstract.
+- **Gardes rendues.** `bash publication/build.sh ../doc/paper_exact.md
+  build/paper_exact_gen.md` → `Pages: 22`, exit `0`, zéro ligne `! ` et zéro
+  référence ou citation indéfinie dans le journal LaTeX. V554 papier-exact relu →
+  `statut CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`, exit `0`, `t2_manuscrit`
+  `hors_liste: []` et `nombres_ge_6_chiffres: 32` (inchangé). `wc -l
+  doc/paper_exact.md` = `455 → 454` (la fusion des deux paragraphes) ;
+  `grep -c "^## \|^### "` reste `28`, `^\*\*Table` reste `6`, `^!\[` reste `8` ;
+  `git status` ne montre rien sous `LEAN/`, `doc/final_publication.md`,
+  `doc/figures/` ni `publication/figures_extra/`. Le format lettre reste un choix de
+  revue : `22` pages en `REVTeX` deux colonnes, c'est PRD ou ATP ; viser PRL
+  (\~`3500` mots pour le corps) demanderait de couper le corps, pas la bibliographie.
