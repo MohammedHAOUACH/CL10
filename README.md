@@ -60,6 +60,31 @@ spin–statistics identification and the split-node set are declared inputs.
 Every headline number carries a provenance class — *algebraic*, *conventional*,
 *fitted*, *conditional* or *open* (the audit, Section 13 of the paper).
 
+## What carries the proof
+
+Two layers, kept apart on purpose.
+
+The **certified core** is the short exact-identities paper
+([`doc/paper_exact.md`](doc/paper_exact.md), built to
+`publication/paper_exact.pdf`) and the Lean 4 formalization of the same
+statements ([`LEAN/`](LEAN/README.md)): **360 theorems + 20 lemmas = 380
+declarations, 0 `sorry`**, of which 191 close by kernel `decide`/`norm_num`, 126
+by `native_decide` and 63 by an ordinary tactic. Its checks carry no numerics and
+need no card — `lake build`, the declaration census, `number_audit`, `V554` — and
+all are green on the current tree: `Build completed successfully (18280 jobs)`,
+`380 191 126 63 0`, `PASS` on both manuscripts, `CERTIFICATION-PAPIER-EXACT-VERT
+(gardes 7/7)`. The eight figures of that paper redraw **byte-identical** under
+`CL10_BACKEND=numpy`, so the whole core reproduces on a machine with no GPU.
+
+The **phenomenology** is the consolidated paper's layer: the 475 experiments of
+[`experiments/`](experiments/README.md) — measured numbers with named residuals,
+pre-registered and replayed, but not of the same rank as the identities above.
+Its rollup is labelled, not polished: the current one records **464 PASS of 475**,
+nine experiments rendering their own recorded negative verdict and two artifacts
+retired, so the runner's hard-tier line reads `FAILED`.
+[`doc/reproduction.md`](doc/reproduction.md) states exactly what a machine without
+the pinned card can reproduce.
+
 ## The paper
 
 The work is published as **one consolidated paper**: [`doc/final_publication.md`](doc/final_publication.md) · [PDF](doc/final_publication.pdf) — the full construction, its measured consequences, the parameter audit and the open problems, in a single unified text — plus a REVTeX two-column journal build, [`publication/publication.pdf`](publication/publication.pdf).

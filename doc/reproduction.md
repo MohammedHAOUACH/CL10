@@ -17,6 +17,9 @@ their assertions are their pre-registration).
 | GPU backend | `CL10_BACKEND=cupy`; every `LEAN/` companion pins GPU 0 with `os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")`; the free-memory gate `CL10_GPU_MIN_FREE_MIB` (default 2048 MiB) applies |
 | CPU | `nproc = 32` threads |
 
+Everything below runs in that environment; **section 8** lists what a machine
+without the card still reproduces.
+
 ## 2. The build (this is the proof check)
 
 ```bash
@@ -112,3 +115,25 @@ grep -ci undefined build/<base>.log # 0
 
 The builds need `pandoc >= 3` and `texlive` (`xelatex`, the pandoc filters). A `^! `
 line or an `undefined` reference in the log is a failed build, not a warning.
+
+## 8. Without the pinned card
+
+The proof and the number check carry no numerics; only the six companions and the
+machine-precision panels need the card.
+
+| what | needs `GPU 0`? | what it printed here |
+|---|---|---|
+| `lake build` — the proof check (section 2) | no | `Build completed successfully (18280 jobs)` |
+| the declaration census (section 3) | no | `380 191 126 63 0` |
+| `number_audit.py` on both manuscripts | no | `PASS`, `0 unexplained` |
+| `V554_certification_papier_exact` — replays the booked literals, computes nothing | no | `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)` |
+| the eight figures of the short paper, drawn from the booked JSONs | no — `CL10_BACKEND=numpy` redrew them byte-identical | the eight PNGs unchanged in git |
+| the six companions (section 5): the word census, the Brillouin-zone sums, the 512-point π/4 grid, the 20 000 random re-orderings | **yes** — they pin `cupy` on GPU 0; without cupy they do not even start (the host transfer `E.asnumpy` has no numpy twin, and the float guards sit at `1e-16`) | re-run on the pinned env, artifacts identical except `wall_time` |
+| the two slow figures of the consolidated paper (Figs 1–2) | **yes** | — |
+
+So the route a referee without a card can take is complete for the exact claims:
+section 2, section 3, section 4 and the eight figures. What stays behind the card
+is only the measured residue and the panels that draw it — and the card is pinned
+to GPU 0 with a free-memory gate, so a busy card raises `OutOfMemoryError`
+instead of slowing down: re-run when GPU 0 is free, or point
+`CUDA_VISIBLE_DEVICES` at a free device.
