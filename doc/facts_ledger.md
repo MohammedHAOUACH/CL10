@@ -9712,7 +9712,7 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
 - **Le recensement zéro décidé sur sa fenêtre.** À l'horloge fermée certifiée
   (`cl10/config.py`, `"default_branch": "closed"` = `pi/4`), `quarter_clock_survivors_empty`
   décide que le test entier exact annihile **tous** les mots des longueurs `1 … 10` —
-  `88 573` mots au total — et `quarter_clock_census_is_zero` décide `59 049` mots à
+  `88 572` mots au total — et `quarter_clock_census_is_zero` décide `59 049` mots à
   `n = 10`, `6561` à `n = 8`, zéro survivant aux deux niveaux ; pendant ce temps le livre
   embarqué de la branche `implemented` lit `S_8 = 6560` sur `6561` (tableau 4). Le recensement
   archived au seuil `1e-13` est donc une **donnée de branche**, pas un test de non-vanishing
@@ -9778,3 +9778,18 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   (survivingWords 8).length)`. La bibliothèque des `475` expériences rend son état de
   départ : tier dur rouge, `9` échecs repliés, V373/V374 rouges par consigne — seule la
   garde V554 engage cette passe. `git diff --check` vide.
+- **Relecture du papier court, même passe.** Le texte religné d'un bout à l'autre : le
+  cumul booké `Σ_{n≤10} 3^n` valait `88 573` dans le commentaire de
+  `quarter_clock_survivors_empty` — c'est `88 572` (corrigé ici et dans `Words.lean`) ;
+  l'indice A.3 ne nommait ni le prédicat entier de la passe « maillons faibles » ni les
+  noms de cette passe — trois entrées de plus (`survivor_discrete` et ses noms, le livre
+  monomial de l'horloge fermée, `factorial_completion_ne_loop_factor`) ; la ligne 10 du
+  tableau 6 et le paragraphe A.2 qui disait l'horloge fermée « expliquée mais non
+  réénumérée » portent maintenant le recensement décidé (`quarter_clock_survivors_empty`,
+  `quarter_clock_census_is_zero`, *compilés*) ; §7 nomme l'inégalité décidée des deux
+  achèvements (`factorial_completion_ne_loop_factor`). `LEAN/README.md` gagne les deux
+  lignes d'horloge fermée. Revérifié après coup : `V554` →
+  `CERTIFICATION-PAPIER-EXACT-VERT` ; papier court recalculé `29` pages, `0` ligne `^! `
+  et `0` `undefined` (le contenu ajouté tient dans les pages) ; `lake build` repassé pour
+  la seule correction de commentaire (`CL10.Words` recalcule le recensement, ~`22 min`,
+  le reste en cache).

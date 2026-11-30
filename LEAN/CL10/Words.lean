@@ -534,7 +534,7 @@ set_option maxRecDepth 2000000
 /-- The certified clock kills the survivor test outright: at the closed clock (`pi/4`,
 the `"default_branch": "closed"` of `cl10/config.py`) the exact integer test
 annihilates **every** word of the letter algebra at every length `1 … 10` — all
-`88 573` words of `Σ_{n ≤ 10} 3^n`, the booked window of Table 4 through `n = 10` — and
+`88 572` words of `Σ_{n ≤ 10} 3^n`, the booked window of Table 4 through `n = 10` — and
 not one of them survives. The booked census (`Data.wordBook`, `Words.S`) reads
 `S_8 = 6560` of `6561`: that is a reading of the pinned float branch
 `CL10_ANGLE = 0.2`, not of the certified clock; on the quarter clock there is no small
