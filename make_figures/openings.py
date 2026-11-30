@@ -278,7 +278,7 @@ def fig32_kernel_map():
     axB.set_ylim(-0.9, len(led) - 0.1)
     axB.set_xticks([])
     axB.set_yticks([])
-    axB.set_title("(b)  the five open problems and the loop factor: the exact "
+    axB.set_title("(b)  the five open items and the loop factor: the exact "
                   "statement and the engine that discharges it", fontsize=11.5)
     save(fig, "fig32_kernel_map.png", also="fig8_kernel_map.png")
 
