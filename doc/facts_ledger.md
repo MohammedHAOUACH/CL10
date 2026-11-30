@@ -9810,3 +9810,18 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   explicative coupée). Net : `535` lignes, `30` pages (contre `29`), `8` tableaux,
   `28` titres, `0` ligne `^! ` et `0` `undefined` au journal ; `doc/README.md` à jour.
   `V554` rend `CERTIFICATION-PAPIER-EXACT-VERT` après l'opération.
+- **Le consolidé suit (même passe).** §10.2 nomme maintenant la convention de branche
+  des comptes de survivants : `55326`/`59049` et `6560` sur `6561` se lisent à l'horloge
+  déclarée `g = 1/5`, tandis qu'à l'horloge certifiée `π/4` le test entier décidé annihile
+  tout mot jusqu'à la longueur `10` (`quarter_clock_survivors_empty`,
+  `quarter_clock_census_is_zero`, traces des lettres `letter_cartan_traces_zero`) —
+  « les deux lectures diffèrent par théorème, pas par arrondi ». L'annexe B gagne le
+  paragraphe de la passe recensement : lettres de secteur monomiales certifiées sur les
+  lignes bookées, pont `word_bridge_dense` sur les `39` mots, recensement décidé
+  (`88 572` mots au total), négatif factoriel contre cible irrationnelle
+  (`factorial_completion_ne_loop_factor`), `380` déclarations sans `sorry`, page de
+  reproduction. PDF recalculés : consolidé `93` pages (inchangé), mise en page journal
+  `publication/publication.pdf` `83` pages (contre `82` — les deux paragraphes ajoutés
+  débordent d'une page), journaux à `0` ligne `^! ` et `0` `undefined` des deux côtés ;
+  `number_audit` `PASS` (`1009` jetons, `0 unexplained` — les entiers ajoutés ne sont pas
+  des décimaux) ; recompte `1444` lignes consigné dans `doc/README.md`.
