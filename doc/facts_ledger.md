@@ -9649,6 +9649,14 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `lake env lean CL10/Words.lean` isolé compile contre l'olean **daté** de `CL10.Data` :
   après régénération de `Data.lean`, il faut `lake build CL10.Data` d'abord (`18250`
   sous-travaux, `8.8 s`), sinon `letterRows.getD` tombe comme identifiant inconnu.
+- **Artefacts allégés à la main (espace disque).** Le répertoire `results/` de
+  `V373_full_lattice_pair_string` est supprimé de l'arbre de travail (c'est lui qui pesait, pas
+  le fichier suivi — seul `v373_full_lattice_pair_string.json`, `6341` octets, était dans le
+  dépôt). Conséquences vérifiées : rien hors du dossier de V373 ne relit ce chemin ; le verdict
+  replié de V373 reste dans `results/validation_summary.json` (check `A0a` faux — l'expérience
+  est rouge par consigne, « no further runs ») ; une relance de V373 régénérerait le dossier.
+  Les nombres bookés de la chaîne (dimensions `2/6/22/12`, motifs de blocs, comptes Hom, ancres
+  `I3 = I4`) restent consignés dans le registre.
 - **Le papier court est réécrit pour la passe, pas additionné.** L'annexe A.2 racontait la
   formalisation passe par passe (« A further hardening pass… », « A third pass… », « A fourth
   pass… ») ; la prose devient au présent et s'organise par moteur (ce que le noyau décide, ce que
