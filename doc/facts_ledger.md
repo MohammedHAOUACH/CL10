@@ -128,11 +128,11 @@ $32\times32$ symplectic-Pauli representation of `clifford` on the GPU
 not an artifact of one construction.  `kingdon` is used for **symbolic**
 algebraic verification only (the heavy numerics stay on the CuPy engine).
 
-**The protocol.**  Each experiment (301 of them under `archive/experiments/<category>/`: the 298 of the publication line-up, and the 3 of the `alt_step` exploration line-up):
+**The protocol.**  Each experiment (301 of them under `experiments/<category>/`: the 298 of the publication line-up, and the 3 of the `alt_step` exploration line-up):
 1. constructs the relevant object from the **declared** inputs (no fit, unless the experiment names a fitted coefficient);
 2. computes the **residual** against the stated value;
 3. writes a **JSON verdict** `{id, tier, property, pass, residual,
-   status, data, wall_time}` to `archive/experiments/<category>/<id>/results/` — `tier` ($0$–$6$)
+   status, data, wall_time}` to `experiments/<category>/<id>/results/` — `tier` ($0$–$6$)
    is written by the tiered checks (the root, the kinematics, the dynamics, the
    cosmology and the falsifiability tiers); the residual-attack checks record
    their verdict against a named open problem and omit it;
@@ -495,7 +495,7 @@ availability statement and in `make_figures/README.md`.  Two figures are
  (the Young double-slit, the `simulation/young` 3-D QCA wave) and **Fig. 2**
  (hydrogen, the **V62** production $296^3$ run of the `simulation/hydrogen`
  engine on the GPU, invoked as a subprocess; its meta JSON lands in
- `archive/experiments/phenomenology/V62_hydrogen_production/results/`, and its content is
+ `experiments/phenomenology/V62_hydrogen_production/results/`, and its content is
  checked by **V62** itself).  `--fast` skips these two heavy
  figures; `--only N [N..]` regenerates a subset; `--cpu` forces numpy.
 
@@ -755,7 +755,7 @@ RANKS the compound theories by worst normalized contact. Nothing was
 refitted; every input carries a provenance tag.
 
 **V315 - the closure-quantizer census.**
-`archive/experiments/theory_hunt/V315_closure_quantizer_census` censuses all 784
+`experiments/theory_hunt/V315_closure_quantizer_census` censuses all 784
 booked-class deformations of the six-stage step - 64 per-stage spin-connection
 twist decorations at `angle.alpha_10` (V277's `bloch_dec` with the scan clock
 in both `stage_matrix` slots; identity-degenerate at q = 0 by V277's booked
@@ -938,7 +938,7 @@ stands. 255/247 is booked, zero-fitted and algebraic, for a future
 pre-registered ledger question.
 
 **V324 - the closest-theory ledger, version 2.**
-`archive/experiments/theory_hunt/V324_closest_theory_ledger_v2` re-scores the
+`experiments/theory_hunt/V324_closest_theory_ledger_v2` re-scores the
 whole V318 48-row space (48 clocks x 3 W slots x 4 chi slots = 576
 rows) with the two supplier-graded slots the programme produced after
 the arbiter ran: the V323 joint-centre rung-17 multipliers
@@ -958,7 +958,7 @@ stand. This is the one branch in the programme that a reserved slot
 did close at the pass level.
 
 **V325 - the channel triple against the certified crossing.**
-`archive/experiments/theory_hunt/V325_channel_triple_f208` asks whether a
+`experiments/theory_hunt/V325_channel_triple_f208` asks whether a
 booked 3-of-12 channel triple (the V205/V316 W3 machinery) multiplies
 the certified F_208 = 0.019692794505156912 (anchor replayed exactly,
 T0c 0.0) onto the observed coefficient at the root clock: mu_req =
@@ -975,7 +975,7 @@ band-units off; 0 of 220 inside; density expected 0.0102, razor.
 selection instance; the V317 word stands.
 
 **V326 - the phase-dictionary bridge (the structural repair, closed as
-a theorem).** `archive/experiments/theory_hunt/V326_phase_dictionary_bridge`
+a theorem).** `experiments/theory_hunt/V326_phase_dictionary_bridge`
 asks whether any uniform rescaling c of the phase dictionary (9-member
 class {1, 2, 4, 1/2, 1/4, pi, 2*pi, 1/pi, 1/(2*pi)}) closes a clock
 that also reads the observed coefficient inside coef_band_abs. The
@@ -1034,7 +1034,7 @@ so every on-disk verdict was re-measured against the pillar-surgery
 library, not just the seven new experiments.
 
 **V308 - variant readings of the loop machinery at the fifth clock.**
-`archive/experiments/pillar_surgery/V308_coefficient_variants_fifth_clock`
+`experiments/pillar_surgery/V308_coefficient_variants_fifth_clock`
 re-runs the V203 machinery at g = 1/5 and asks whether any variant
 reading closes the -0.55% gap to the observed 2.0765641. T0 reproduces
 V206's booked 2.088106866 to <1e-9. The certified-continuation recipe
@@ -1156,7 +1156,7 @@ Reader instruction: "the physics must be true as well" — applied to the one
 sector carrying a value inside the measured data (the 1/3 candidate).
 
 **V303 - the junction energy selects the democratic onset of r.**
-`archive/experiments/neutrino/V303_junction_energy_r` sweeps the V127 junction
+`experiments/neutrino/V303_junction_energy_r` sweeps the V127 junction
 vacuum energy over its stable branch $r < 2$ — a branch V127 never entered
 (its points $0.5, 1.0, 3.0$ are all at or past the crossings) - with the
 convention booked before the run: both functionals in the canonical
@@ -1191,7 +1191,7 @@ energy-selected onset ($1/3 = 1/(1+r)$ at $r = 2$) — a boundary, marginal
 attractor with a named 2.7 % atmospheric residual, not a landing.
 
 **V304 - the realizable mixing census: empty.**
-`archive/experiments/family_number/V304_realizable_mixing_census` closes V104's
+`experiments/family_number/V304_realizable_mixing_census` closes V104's
 generic scan from the other side: over the ENTIRE booked realizable
 scalar sector - all 7 non-empty combinations of the V291 neutral host
 channels $\{6,7,9\}$, chain-H energies $32, 32, 48$, total $c = 112$
@@ -1207,7 +1207,7 @@ named input, now on the exhaustiveness of the realizable set rather than
 a sample.
 
 **V305 - the neutrino contacts of the selected spectrum.**
-`archive/experiments/neutrino/V305_onset_neutrino_contacts`: at the attractor
+`experiments/neutrino/V305_onset_neutrino_contacts`: at the attractor
 $r = 2$ the spectrum $(0, 0.0086, 0.0487)$ eV sums to $0.057349$ eV,
 $10.7\%$ under the booked ceiling $0.0642$ eV (the atmospheric point
 $r = 1.9191$ gives $0.0587$); the bare ladder (sum $0.146$ eV) stays
@@ -1231,7 +1231,7 @@ supplied, the 2.7 % atmospheric residual and the declared $m_D$ standing.
 holds nothing up.** The reader asked whether the correction that could
 supply the $-2.70\%$ atmospheric gap exists. Two experiments, both
 pre-run-classed:
-`archive/experiments/neutrino/V306_coefficient_census_atm_gap` runs the bounded
+`experiments/neutrino/V306_coefficient_census_atm_gap` runs the bounded
 census of every booked coefficient against both gap forms — 19 constants
 (13 bookable scalars, `coupling.ALPHA_10`, $g_{\rm obs}$, $v$/$M_P$,
 $\rho_{V276}$, `LOOP`), 1387 two-constant expressions, $r_{\rm atm}$
@@ -1245,7 +1245,7 @@ unfixed; $(1-\rho) + 1/208$, $9.3\times10^{-4}$. Nothing closer than 1e-3
 exists in the reserved class — the no-go is the booked content, and the
 gap stands as a named declared residual. **R-COEFFICIENT-SUPPLIED**
 (coincidences reserved; no mechanism).
-`archive/experiments/neutrino/V307_onset_runaway_structure` then asks whether the
+`experiments/neutrino/V307_onset_runaway_structure` then asks whether the
 selection itself is an attractor. It is not, in the energetic sense: the
 tree level is exactly $r$-flat on the FULL 12-set (deviation $0.0$, not
 just on the triangle), so all of the selection is one-loop, and the
@@ -1273,7 +1273,7 @@ are unchanged.
 
 ## The geometry measure and the flavour host (2026-10-29): V302
 
-`archive/experiments/family_number/V302_mD_host_forcing` asks whether the
+`experiments/family_number/V302_mD_host_forcing` asks whether the
 democratic rank-1 $m_D$ — measured symmetry-free by V294 (the
 $S_3$-commutant of the family action contains rank-3 elements) — is
 selected instead by the energetics of the booked dynamical chain. The
@@ -1297,7 +1297,7 @@ strengthened, not moved.
 
 ## V301 - the geometry gap against the ladder band (2026-10-29)
 
-`archive/experiments/gravity/V301_geometry_gap_ladder` asks whether the only
+`experiments/gravity/V301_geometry_gap_ladder` asks whether the only
 scale the geometry statistical sector demonstrably generates - the
 non-perturbative screening mass of the V289 measure - can sit at the
 ladder loop base. The V289 protocol replays exactly (seed-289 beta = 1
@@ -1321,7 +1321,7 @@ scale coincidence.
 
 ## V300 - the cone concentration of the geometry measure (2026-10-29)
 
-`archive/experiments/gravity/V300_cone_measure_selection` puts the paper's
+`experiments/gravity/V300_cone_measure_selection` puts the paper's
 statement "the finite measure on the geometry group (V289) does not
 measurably select" the light cone to measurement. The V289 protocol
 replays exactly (seed-289 beta = 1, 2 rows reproduced with defect
@@ -1690,7 +1690,7 @@ autre walk (306 basenames) et reste inchange comme enregistrement
 historique. Artefacts : results/
 v389_fibonacci_quasicrystal_module.json, results/
 v390_dressed_class_rigidity.json. Les compteurs README (303/300)
-et la table root_rebuild de archive/experiments/README.md sont
+et la table root_rebuild de experiments/README.md sont
 alignes ; le papier ne change pas - ses affirmations (« tous les
 efforts de fourniture sont nuls ; la fuite exige un nouvel
 algebre ») etaient bookées et restent exactes, maintenant avec
@@ -4524,9 +4524,9 @@ compte booke enonce). Seconde tranche rejouee a protocole INTACT
 ZERO hit egalement — cout cumule 12 h 08 de GPU pour les deux
 tranches. L'exhaustivite 62^5 n'est PAS certifiee et ne le sera
 pas. Protocole et script conserves INTACTS
-(archive/experiments/root_rebuild/V455_superstructure_pool62_
+(experiments/root_rebuild/V455_superstructure_pool62_
 height5_scan/ ; piece de surveillance conservee du meme pli,
-archive/experiments/root_rebuild/V455_superstructure_pool62_
+experiments/root_rebuild/V455_superstructure_pool62_
 height5_scan/results/v455_reserve_watch.sh) ; TOUTE relance =
 nouveau booking.
 O8 reste NON RESOLU et NOMMEMENT OUVERT : le facteur maitre
@@ -8039,7 +8039,7 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
 - **Garde `V554` remise au vert, et pourquoi.** `V554_certification_papier_exact` rendu ce matin donnait
   `CERTIFICATION-DIVERGENTE (gardes 5/7)` : le T2 (tracabilite du manuscrit) relevait `0.142041` comme
   nombre `>= 6` chiffres hors de la liste figee — ce rms vient du compagnon `LEAN/` (mesure), pas d'une
-  experience numerotee d'`archive/experiments/`, et la liste figee de `V554` ne couvre que ces dernieres.
+  experience numerotee d'`experiments/`, et la liste figee de `V554` ne couvre que ces dernieres.
   Le manuscrit affiche desormais `0.1420` (quatre chiffres, au niveau de `1.000` et `7.14` de la meme
   phrase) aux deux endroits ; la valeur complete `0.142040533441572` reste dans
   `LEAN/loop_weight_residuals.json` (`root_mean_square`) et dans `LEAN/README.md`. Re-execution :
@@ -8060,7 +8060,7 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
 ## Héritage — le multiplicateur tensoriel du dixième rung, certifié au noyau (2026-11-28)
 
 - **Où est « l'héritage » dans le dépôt.** `V418_icosahedral_tensor_extension_tribunal`
-  (`archive/experiments/root_rebuild/`, statut `ICOMBO-EXT-VOID`, `pass = true`, tier 1) a mesuré le
+  (`experiments/root_rebuild/`, statut `ICOMBO-EXT-VOID`, `pass = true`, tier 1) a mesuré le
   théorème de factorisation d'une extension tensorielle certifiée de l'opérateur de cran :
   `ctrace_1152((I ⊗ D)(O ⊗ U)^n) = c_32((D U)^n) · μ_O(n)` avec `μ_O(n) = tr(O^n)/36`, garde rejouée
   sur de vrais opérateurs `1152 × 1152` (déviations `t0_iii_factor_devs` : `9,30e-16`, `2,71e-16`,
@@ -8372,7 +8372,7 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `Link.lean`, ni `Words.lean`/`Loop.lean`, et le rayon `√2` est payé comme
   donnée, non démontré optimal.
 - **Rang d'archive, consigné.** Le compagnon `LEAN/remedy_residuals.py` ne reçoit
-  **aucun** rang `archive/experiments/` : c'est la convention des compagnons
+  **aucun** rang `experiments/` : c'est la convention des compagnons
   `LEAN/*.py` (`census_order.py`, `bz_residuals.py`, `limits_residuals.py`,
   `loop_weight_residuals.py` n'en ont pas non plus) — le JSON reste l'artefact,
   le script son propre pré-enregistrement, et `archive/` n'est pas touché par la
@@ -8671,7 +8671,7 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   outre que aucune des deux sommes n'est un caractère du groupe.
 - **Les quatre nombres définis à la première occurrence.** §7 : le seuil est lu
   depuis l'artefacte, `3/(10!)^{1/10} = 0.6624`
-  (`archive/experiments/root_rebuild/V534_mot_exponentiation/V534_mot_exponentiation.py:104`,
+  (`experiments/root_rebuild/V534_mot_exponentiation/V534_mot_exponentiation.py:104`,
   `seuil_factoriel_10racine`), comparé à la racine dixième du taux certifié
   `2.980526` — facteur `4.5` — contre le `4.529` que la loi `3^n/n!` mettrait entre
   ses deux racines ; le rapport de queue `2.8e-5` est dit séparement. §6.1 : `μ =
@@ -8687,9 +8687,9 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `V564_splitting_rationnel` → `ecart_sigma_exact = 0.1735852871015004` ;
   `0.92406723429378017` garde sa pleine précision.
 - **Table 5, §2, §6.4, §9.** Deux lignes de provenance fermées sans renumérotation
-  (`archive/experiments/baryogenesis/V117_real_form` pour la forme réelle, son
+  (`experiments/baryogenesis/V117_real_form` pour la forme réelle, son
   unicité et la phase CP absente de Th. 5 ;
-  `archive/experiments/root_rebuild/V387_cubond_doubler_masses` pour la sélection de
+  `experiments/root_rebuild/V387_cubond_doubler_masses` pour la sélection de
   liaison de Wilson sur les douze nœuds avec `Γ` survivant, Fig. 3). §2 gagne un bloc
   **Notation** — aucun tableau, aucune figure, aucun nombre de plus de quatre
   chiffres — et dit le rapport `2` comme datum et comme unique poids d'annulation ;
@@ -9304,7 +9304,7 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `nullity = 1`, `V43 one_object.n_levels = 32`, `V196 content.levels = 36`,
   `V126 sectors.count = 3`). Le nom de chaque livre est un nom d'artefact ; `V126`
   est le seul de ces sept à ne pas porter le nom du répertoire d'archive — le
-  `V126_loop_enumeration` de `archive/experiments/scales_loopfactor/` est désigné par
+  `V126_loop_enumeration` de `experiments/scales_loopfactor/` est désigné par
   son propre nom de script. La composition du recensement V556 passe de *saisie* à
   *lecture* : `censusComposition = [1, 44, 1, 44, 9, 200]` et
   `closedComposition = [1, 44, 1, 7, 2, 24]` sont calculés par `bucket(name)` sur la
@@ -9463,7 +9463,7 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `ℚ`-indépendants, donc que le rang réservé n'est pas un accident de tolérance flottante.
 - **La table du noyau *est* le recensement exact de V555.** L'exporteur
   `LEAN/export_data.py` (`value_books()`) importe un livre de plus, `Data.indexCensus :
-  List (Int × Nat)`, lu dans `archive/experiments/root_rebuild/V555_arithmetique_exacte/
+  List (Int × Nat)`, lu dans `experiments/root_rebuild/V555_arithmetique_exacte/
   results/v555_arithmetique_exacte.json` à `data.e5.table_k_count` (`63` clés, somme des
   comptes `59049`, les deux assertés par l'exporteur) ; il est émis **en ordre trié-par-
   `str` des clés** (`-100, -102, -104, -106, -110, -112, -114, -12, -120, …`), qui est
@@ -9825,3 +9825,11 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   débordent d'une page), journaux à `0` ligne `^! ` et `0` `undefined` des deux côtés ;
   `number_audit` `PASS` (`1009` jetons, `0 unexplained` — les entiers ajoutés ne sont pas
   des décimaux) ; recompte `1444` lignes consigné dans `doc/README.md`.
+
+## Nettoyage et réorganisation du dépôt (30/11/2026, soirée)
+
+- **`archive/experiments/` remonte à la racine sous `experiments/` ; `archive/` disparaît.** Le registre n'est pas un archive gelée : chaque nombre imprimé est rejoué depuis là (`V554`, `number_audit`, `LEAN/export_data.py`). Le nom disait le contraire de l'usage. `git mv` ; les `1327` fichiers suivis suivent ; `743 Mo` sur le disque, un seul renommage.
+- **Chemins mis à jour en même temps.** Code : `cl10/paths.py` (`EXPERIMENTS`), `LEAN/bz_residuals.py`, `LEAN/export_data.py`, `publication/make_figures_exact.py`, `run_validation.py`, `tests/test_config_provenance.py`. Config : `.gitignore` (`experiments/**/results/*.npz`, `*_ck/`). Prose : README racine, `doc/README.md`, `doc/facts_ledger.md`, `review/pre_registrations_root.md`, `make_figures/README.md`, `publication/README.md`, `results/README.md`, `simulation/hydrogen/README.md`. Les liens relatifs de `experiments/README.md` remontent d'un niveau (`../../doc` → `../doc`) ; rien d'autre ne remontait hors de l'arbre.
+- **Ce qui a été jeté.** `temp.txt` (explicateur français à usage unique, `12 Ko`, référencé par rien). Dans `results/` : `158` logs datés, `10` répertoires `cone_*`, `cpu_test/`, `legacy/`, `run_console.txt`, `v373_blk_smoke.py` (auto-dit « throwaway ») ; restent les trois suivis (`validation_summary.json` = `475` verdicts, `hydrogen_transition_table.json`, `README.md`), `validation_fingerprints.json` et `crashes/`. Débris régénérables : caches python (`__pycache__`, `.pytest_cache`, `.ruff_cache`, `cl10.egg-info/`) et produits de la compilation autonome dans `doc/` (`final_publication.{tex,aux,log}` ; le PDF reste).
+- **Comptes rafraîchis là où ils étaient faux.** `475` expériences dans `17` catégories (`472` de la ligne publication + `3` d'exploration d'`alt_step`), numéro maximal `V565` ; `33` figures (`30` pour le consolidé, `31-33` pour le court, retypographiées `6-8`) contre le « 25 » partout ; `46` modules `cl10` contre « 44 » ; `178` verdicts sur `473` écrivant encore l'ancien format sans `tier` (contre « 83 sur 329 ») ; `380` déclarations Lean (déjà consigné au tour précédent). Le paragraphe de garde du README racine était **coupé en pleine ligne** (`…certified-ladder cr` puis `writes`) : l'énumération des arcs, figée vers `V424`, est remplacée par le renvoi à `experiments/README.md`, l'index par expérience.
+- **Constat consigné, pas corrigé ici.** Le rollup du run du `30/11 17:18` rend `n=475`, `n_pass=464`, `hard_tier=false` au critère « all of tiers 0-3 PASS ». Les `11` non-PASS sont des verdicts que les expériences rendent elles-mêmes : `V369` `ANCHOR-DRIFT`, `V374` `MACHINERY-DRIFT`, `V381` `CARRIER-ARBITRATION-BREAKS`, `V457` `MACHINERY-BROKEN`, `V461` `HAUTEUR-5-POOL62-HIT-NAPPE`, `V549` `COMPTE-HORS-BARREAU`, `V551` `PAIRE-TROIS-DIX-LUE`, `V556` `T0-GARDE-ECHEC`, `V562` `GRAPHE-CONSIGNE`, plus `2` artefacts absents (`V373`, `V455` — le directory `results` de `V373` a été retiré au commit `88c460d9`). La phrase du consolidé sur la garde dure et son `474` sont donc en retard sur ce rollup ; c'est une décision de contenu sur le papier, pas un effet du déplacement.

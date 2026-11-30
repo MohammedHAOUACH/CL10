@@ -12,7 +12,7 @@ the archived [Zenodo snapshot](https://zenodo.org/records/23321228) (v1.0.2
 era, cite [10.5281/zenodo.23321106](https://doi.org/10.5281/zenodo.23321106))
 carries that era's four paper PDFs + the source archive. The short paper's PDF
 is the committed `paper_exact.pdf`, and its numbers carry their own experiment
-guard, `archive/experiments/root_rebuild/V554_certification_papier_exact/`
+guard, `experiments/root_rebuild/V554_certification_papier_exact/`
 `V554_certification_papier_exact.py` (`CERTIFICATION-PAPIER-EXACT-VERT`,
 guards 7/7). Back to the
 [CL10 README](../README.md).
@@ -27,8 +27,8 @@ verified DOI map (`doi_<base>.json` when one exists, else `doi.json`).
 
 | manuscript | PDF | pages | figures | tables | references | DOI map |
 |---|---|---|---|---|---|---|
-| `doc/final_publication.md` | `publication.pdf` | 82 | 27 | 17 divs | 69 | `doi.json` |
-| `doc/paper_exact.md` | `paper_exact.pdf` | 27 | 8 | 6 | 39 | `doi_paper_exact.json` (`22` of `39`) |
+| `doc/final_publication.md` | `publication.pdf` | 83 | 30 | 23 divs | 69 | `doi.json` |
+| `doc/paper_exact.md` | `paper_exact.pdf` | 30 | 8 | 8 | 39 | `doi_paper_exact.json` (`22` of `39`) |
 
 ## The pipeline
 
@@ -89,8 +89,10 @@ The short paper has eight figures under its own numbers, all in
 `fig5_loop_selection`), each drawn quantity asserted against the JSON of the
 experiment that produced it (V43, V63, V131, V202, V251, V387), so the script
 fails loudly if an artifact and a drawn number disagree. Three are renumbered
-second copies of the consolidated paper's figs 31–33, written by the same
-`save()` through its `also=` argument (`fig6_charge_singlet`,
+second copies of renders that `make_figures/openings.py` also writes into
+`doc/figures/` as figs 31–33 — numbers of the consolidated paper's sequence,
+which prints thirty figures and does not itself print these three — written by
+the same `save()` through its `also=` argument (`fig6_charge_singlet`,
 `fig7_order_outlier`, `fig8_kernel_map`). None of the eight basenames exists
 in `doc/figures/`, so `build.sh`'s `cp figures_extra/*.png` **adds** them to
 `build/figures/` rather than replacing anything; the consolidated build copies
@@ -129,11 +131,11 @@ paper's own log — `build/publication.log` or `build/paper_exact.log` — for
 that produces it (it takes the manuscript as its argument; run it on
 `doc/final_publication.md` and on `doc/paper_exact.md` respectively) — a build
 is only clean if that passes. On `doc/paper_exact.md` it reports
-`127 decimal tokens -> 125 artefact-backed, 2 bibliography, ... 0 unexplained`
+`128 decimal tokens -> 126 artefact-backed, 2 bibliography, ... 0 unexplained`
 and `PASS`.
 
 The short paper carries one guard the consolidated paper does not:
-`archive/experiments/root_rebuild/V554_certification_papier_exact/V554_certification_papier_exact.py`
+`experiments/root_rebuild/V554_certification_papier_exact/V554_certification_papier_exact.py`
 replays the literal list frozen at its registration against the official
 experiment JSONs, then checks that every number of >= 6 significant digits in
 `doc/paper_exact.md` matches a booked literal (the bibliography and the

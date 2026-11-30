@@ -73,13 +73,13 @@ The compiled PDF (`review/tools/build_pdfs.sh`) is an asset of the [v1.2 GitHub 
 All 25 figures are **computed from the construction** — `python3 -m make_figures`,
 no hand-entered data ([make_figures/README.md](make_figures/README.md)); each is
 placed in the paper and validated by the named experiment
-([experiments/README.md](archive/experiments/README.md)).
+([experiments/README.md](experiments/README.md)).
 
 | | |
 |---|---|
-| <img src="doc/figures/fig3_one_object_32spectrum.png" width="440"><br>**Fig. 3 — the one object**: the 32-level on-site QCA spectrum and its invariants ([`V43`](archive/experiments/spacetime_matter/V43_qca_spectrum)). | <img src="doc/figures/fig1_young.png" width="440"><br>**Fig. 1 — the Young double-slit as a single-electron measurement** on the automaton (the Tonomura flow): the wave + collapse run of `simulation/young`. |
-| <img src="doc/figures/fig2_hydrogen.png" width="440"><br>**Fig. 2 — hydrogen driven by the CL10 lattice photon**: resonant $1s\to 2p$ absorption, the $296^3$ GPU run ([`V62`](archive/experiments/phenomenology/V62_hydrogen_production), §6). | <img src="doc/figures/fig17_ladder_of_scales.png" width="440"><br>**Fig. 17 — the ladder of scales**: one loop factor $(1/16\pi)^n$ organises the four scales — the ansatz, its fitted coefficients named (§12). |
-| <img src="doc/figures/fig20_desert_unification.png" width="440"><br>**Fig. 20 — the desert solution**: three $10\oplus\overline{10}$ pairs + one $(1,2)$ pair meet at $M_X = 1.8\times10^{16}$ GeV — at the cost of two fitted thresholds (§13.4). | <img src="doc/figures/fig8_isotropy_search.png" width="440"><br>**Fig. 8 — the isotropy search, a computed failure**: no isotropy point exists on the full Wilson family ([`V115`](archive/experiments/dynamics_spectrum/V115_cone_isotropy)) — reported as O9/F1, not hidden. |
+| <img src="doc/figures/fig3_one_object_32spectrum.png" width="440"><br>**Fig. 3 — the one object**: the 32-level on-site QCA spectrum and its invariants ([`V43`](experiments/spacetime_matter/V43_qca_spectrum)). | <img src="doc/figures/fig1_young.png" width="440"><br>**Fig. 1 — the Young double-slit as a single-electron measurement** on the automaton (the Tonomura flow): the wave + collapse run of `simulation/young`. |
+| <img src="doc/figures/fig2_hydrogen.png" width="440"><br>**Fig. 2 — hydrogen driven by the CL10 lattice photon**: resonant $1s\to 2p$ absorption, the $296^3$ GPU run ([`V62`](experiments/phenomenology/V62_hydrogen_production), §6). | <img src="doc/figures/fig17_ladder_of_scales.png" width="440"><br>**Fig. 17 — the ladder of scales**: one loop factor $(1/16\pi)^n$ organises the four scales — the ansatz, its fitted coefficients named (§12). |
+| <img src="doc/figures/fig20_desert_unification.png" width="440"><br>**Fig. 20 — the desert solution**: three $10\oplus\overline{10}$ pairs + one $(1,2)$ pair meet at $M_X = 1.8\times10^{16}$ GeV — at the cost of two fitted thresholds (§13.4). | <img src="doc/figures/fig8_isotropy_search.png" width="440"><br>**Fig. 8 — the isotropy search, a computed failure**: no isotropy point exists on the full Wilson family ([`V115`](experiments/dynamics_spectrum/V115_cone_isotropy)) — reported as O9/F1, not hidden. |
 
 ## The layout
 
@@ -92,7 +92,7 @@ CL10/
 │   ├── *.pdf                 # the compiled paper
 │   ├── facts_ledger.md       # the facts ledger (exact constructions, numerical protocol, reproducibility)
 │   ├── api.md                # the complete CL10 API reference
-│   └── figures/              # the 25 publication figures (make_figures/; fig 1 = young QCA, fig 2 = hydrogen product)
+│   └── figures/              # the 33 publication figures — 30 for the consolidated paper, 3 for the short one (make_figures/; fig 1 = young QCA, fig 2 = hydrogen product)
 ├── review/                   # the manuscript pipeline + the provenance guard
 │   ├── README.md            # what each tool does
 │   ├── pre_registrations.md  # the pre-registration record: every experiment's question, object class and branch words, written and committed BEFORE the run
@@ -109,10 +109,10 @@ CL10/
 ├── LEAN/                   # the Lean formalization of the exact paper's identities (380 theorems and lemmas, no sorry; see LEAN/README.md)
 │   ├── CL10.lean / CL10/   # Basic (monomial layer), Clifford, Step, Matter, Link, Words, Composite, Loop
 │   └── export_data.py      # reads the certified data out of cl10/ into Data.lean
-├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 25 (see make_figures/README.md)
+├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 33 (see make_figures/README.md)
 │   ├── __init__.py           # the registry in paper order + GPU pinning + the V62 subprocess (fig 2)
 │   └── algebra/scales/couplings/dynamics/residuals/style .py
-├── cl10/                     # the library: 44 modules on one core (GPU-first, CPU-fallback)
+├── cl10/                     # the library: 46 modules on one core (GPU-first, CPU-fallback)
 │   ├── engine.py             # the single computation core: the backend choice, the array type, the primitives (matmul/einsum/roll, the spectral operators, the integrator) and the GPU/host routing policy
 │   ├── config.py             # the configuration loader: reads config.yaml, applies the environment, exposes CFG
 │   ├── config.yaml           # ONE file for the numbers: backend policy, routing thresholds, pool, physics + SM inputs, angle branches, desert thresholds, tolerance bands
@@ -158,8 +158,7 @@ CL10/
 │   ├── uvrunning.py          # the UV-bounded discrete RG: the coarse-graining tower U^(2^p) is bounded (no Landau pole); the coupling values stay open (O4)
 │   ├── four_limits.py        # the four limits and their common object (V59): bookkeeping that groups the residuals, not a derivation
 │   └── paths.py              # the experiment-path resolver: an experiment is addressed by name, never by category
-├── archive/                  # the frozen record: the verification program exactly as executed, kept for reproducibility
-| +-- experiments/ # 339 experiments in 17 categories (the 336 publication - including the root-rebuild, tribunal, carrier, cubond and mu-supply arcs - + 3 alt_step exploration; retired experiments live in the git history)
+├── experiments/              # the verification program: 475 numbered experiments in 17 categories — each with its pre-registration, its script and its JSON verdict next to the code; the provenance registry every printed number replays from (the 3 of `alt_step` are exploration; retired experiments live in the git history)
 │       ├── algebra_root/     # the root, the 36-level cell definition (V196), the closure of the coupling, the provenance audit
 │       ├── spacetime_matter/ # the (1+3) subalgebra, one anomaly-free generation, the 45, the mirror, the flavour structure
 │       ├── dynamics_spectrum/ # unitarity, the causal radius, the n-particle sector, the doubling, the node geometry, the cone isotropy no-gos (V115/V118/V142), the graviton content, the continuum census, the icosahedral shift module (V212–V217, V219, V220) and its covariant Clifford-bond cell (V225–V228), the paired-sector reality-interface and interaction cuts (V366–V372)
@@ -183,12 +182,13 @@ CL10/
 │   ├── young/                # the Young double-slit as a single-electron measurement (Fig. 1)
 │   ├── hydrogen/             # the 3-D hydrogen atom + the CL10 photon (Fig. 2): the levels are the real Rydberg eigenstates (an INPUT), the photon is the CL10 free massless field; the video/stills are `python -m simulation.hydrogen`, the Fig. 2 panels are the V62 product
 │   └── blackhole/            # the black-hole visualization (`python -m simulation.blackhole`)
-├── run_validation.py # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 474), writes the hard-tier verdict
-├── run_figures.sh            # the 25 figures on the pinned GPU card (aborts if the card is too full for cupy)
+├── run_validation.py         # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 475), writes the hard-tier verdict
+├── run_figures.sh            # the 33 figures on the pinned GPU card (aborts if the card is too full for cupy)
 └── results/
-    ├── README.md               # what is tracked (the verdicts) and what is regenerable (the logs)
-    ├── validation_summary.json # the full-suite verdict + the hard-tier verdict
-    └── <run logs, git-ignored> # gpu_run_*, figures_run_*, cone_*/ per-run directories
+    ├── README.md                   # what is tracked (the verdicts) and what is regenerable (the logs)
+    ├── validation_summary.json     # the full-suite rollup: one entry per experiment + the hard-tier verdict
+    ├── validation_fingerprints.json # the SHA-256 baseline the incremental gate re-runs against
+    └── <run logs, git-ignored>     # run_log.txt, figures_run_<date>.log, crashes/<Vxx>.log
 ```
 
 ## The engine: GPU-first, one core, one configuration file
@@ -198,7 +198,7 @@ import time — **CuPy** (GPU) when available, else **JAX** (XLA/GPU, with
 float64 enabled), else **NumPy** (CPU) — and exposes one array type `E.Array`
 plus the primitives every experiment and every module uses (matmul, `einsum`,
 `roll`, the spectral operators, the QCA step, the integrator). All of `cl10/`
-and `archive/experiments/` go through this one core, so the whole theory runs on the
+and `experiments/` go through this one core, so the whole theory runs on the
 **RTX 3090** out of the box and degrades to CPU cleanly.
 
 **One file holds the numbers.** `cl10/config.yaml` (loaded by `cl10/config.py`)
@@ -256,7 +256,7 @@ h = cl10.clifford.generators() # the 10 Cl(10) generators (10 x 32x32)
 ```bash
 cd CL10
 source .venv/bin/activate        # GPU (cupy) if installed, else CPU
-python3 run_validation.py # incremental gate: re-runs only new or changed experiments (--full re-runs all 474), prints the verdict; live progress bar
+python3 run_validation.py # incremental gate: re-runs only new or changed experiments (--full re-runs all 475), prints the verdict; live progress bar
                                  # on a terminal (--no-bar for plain output)
 python3 run_validation.py V142_frame_averaging V141_regular_link_quintet_coupling
                                  # single experiments by exact directory name (the summary still folds every
@@ -283,9 +283,13 @@ python3 -m pytest tests/         # the engine invariants as an executable guard 
 
 The paper states the **seven criteria** a unification claim must meet (with the
 paper's own verdict on each), the **ten open problems** (O1–O10) and the
-**ten falsifiers** (F1–F10). `run_validation.py` gates the **474** experiments
-of `archive/experiments/` (17 categories — the 458 of the publication line-up, which include the root-rebuild, elected-theory, module-tribunal, carrier, cubond and mu-supply arcs (the mu-supply programme V389–V411, the O2/O4 exact-contact dossiers V412–V413, the fifth-clock tribunals V414–V415, the Weyl-product rung tribunal V416, the exact spectral naming tribunal V417, the icosahedral tensor-extension tribunal V418, the golden-cell constant archaeology V419, the golden-cell derivation tribunal V420, the golden-cell superstructure closure V421, the golden-cell string-data tribunal V422, and the golden-cell ladder-completion census V423, the parity-mix × golden-cell tensor-ladder crossing V424, the triple-habitat certified-ladder cr
-writes
+**ten falsifiers** (F1–F10). `run_validation.py` gates the **475** experiments
+of `experiments/` (17 categories — the provenance registry of every number
+either paper prints: the founding suites, the root-rebuild, elected-theory,
+module-tribunal, carrier, cubond and mu-supply arcs, and the value passes
+V539–V565 that froze the printed integers; the per-experiment index, with the
+paper section each verdict validates, is
+`experiments/README.md`), and rolls them into one verdict. The runner writes
 
 > **hard-tier verdict** = every tier 0–3 check PASS — the single object, the
 > kinematics, the dynamics, the **anomaly-free** matter and the **$5/3$

@@ -5,7 +5,7 @@
   "n_no_verdict": 2,
   "n_failed": 9,
   "pass": false,
-  "backend_parent": "cupy",
+  "backend_parent": "numpy",
   "backend_requested": "auto",
   "n_backend_reported": 69,
   "n_backend_gpu": 69,
@@ -2059834,10 +2059834,10 @@
       "pass": true,
       "inconclusive": false,
       "status": "CERTIFICATION-PAPIER-EXACT-VERT",
-      "returncode": 0,
+      "returncode": null,
       "crashed": false,
       "stale": false,
-      "wall_time": 0.049,
+      "wall_time": null,
       "backend": null,
       "verdict": {
         "t0_tableau": [

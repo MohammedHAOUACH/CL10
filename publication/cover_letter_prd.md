@@ -40,7 +40,7 @@ Doublers are displayed, not hidden: twelve exactly gapless nodes with chirality
 sum −6, tabulated with the counting convention.
 
 **Verification and reproducibility.** Every printed number is produced by a
-numbered, publicly archived script (474 experiments, 458 in the publication
+numbered, publicly archived script (475 experiments, 472 in the publication
 line-up), each pre-registered before execution, and the whole set is replayed
 by a single certification script before submission (verdict stored with the
 artifacts). Where a statement is an identity of integer or rational data —
@@ -50,13 +50,13 @@ this exact layer is formalized in a Lean proof assistant (64 theorems and
 lemmas, no `sorry`), checked by the Lean kernel or its compiled evaluator.
 Elsewhere the printed machine deviation is stated as the honest floor. The
 repository (scripts, pre-registrations, artifacts, build commands) is
-archived with a DOI (tag v1.4; Zenodo DOI ⟨to fill at deposit⟩).
+archived with a DOI (tag v1.2; Zenodo DOI ⟨to fill at deposit⟩).
 
 **Declarations.** Original work, not under consideration elsewhere. Single
 author. No conflicts of interest. No data other than the archived
 computational artifacts cited above. REVTeX 4.2 (`aps,prd,twocolumn`); the
 source archive contains the manuscript source, the figure files, and the
-compiled PDF (12 pp., 5 figures, 5 tables, 69 references).
+compiled PDF (93 pp., 30 figures, 69 references).
 
 Sincerely,
 Mohammed Haouach

@@ -9,15 +9,18 @@ the [CL10 README](../README.md).
 | path | what it is |
 |---|---|
 | `validation_summary.json` | the full-suite rollup written by `run_validation.py`: `n`, `n_pass`, `pass`, `hard_tier` + `hard_tier_criterion`, `backend_parent` + `backend_requested` + `n_backend_reported` + `n_backend_gpu` (the GPU coverage of the run), `n_named_residuals`, `named_residuals` (the experiments carrying a named residual, i.e. the open problems O1-O10), and one entry per experiment — `id`, `dir`, `tier`, `property`, `pass`, `status`, `residual`, `wall_time`, `returncode`, `crashed`, `backend` (where the experiment says which core computed it), and the experiment's own `verdict` object embedded whole (`data`, `tol`, …). |
-| `../archive/experiments/<category>/<Vxx>/results/*.json` | each experiment's own verdict, written next to its code. The rollup folds them, so a subset run still produces a complete summary. |
+| `hydrogen_transition_table.json` | the $1s\to2p$ resonance table behind Fig. 2, from the V62 hydrogen run |
+| `../experiments/<category>/<Vxx>/results/*.json` | each experiment's own verdict, written next to its code. The rollup folds them, so a subset run still produces a complete summary. |
 
 ## Ignored (regenerable)
 
 | pattern | produced by |
 |---|---|
-| `figures_run_<date>.log` | `./run_figures.sh` — the 25 figures |
-| `legacy/` | run logs kept from before the logging convention |
-| `archive/experiments/**/results/kernel.npz` | the Gauss-Laplacian kernel caches the gauged-layer experiments rebuild on demand |
+| `figures_run_<date>.log` | `./run_figures.sh` — the 33 figures |
+| `run_log.txt` | `run_validation.py` — the live progress log of the last suite run |
+| `crashes/<Vxx>.log` | `run_validation.py` — the log of an experiment that crashed; a crash newer than a verdict marks that verdict STALE |
+| `validation_fingerprints.json` | the `--fingerprint-baseline` SHA-256 record the incremental gate re-runs against |
+| `experiments/**/results/kernel.npz` | the Gauss-Laplacian kernel caches the gauged-layer experiments rebuild on demand |
 
 ## Regenerate
 
