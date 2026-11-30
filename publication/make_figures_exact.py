@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-EXP = os.path.join(ROOT, "archive", "experiments")
+EXP = os.path.join(ROOT, "experiments")
 OUT = os.path.join(HERE, "figures_extra")
 os.makedirs(OUT, exist_ok=True)
 

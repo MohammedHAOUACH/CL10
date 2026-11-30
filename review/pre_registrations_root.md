@@ -3787,7 +3787,7 @@ sont exactement la reunion lam16 et -lam16 (multi-tri equals,
 chaque composante <= 1e-9) — le miroir de V52 verifie sur le
 moteur encheveetre; lire lam16 depuis l'artefact V65 (cle
 "weights" ou equivalente; grep "cartan" dans
-archive/experiments/**/V65_wilson/results/v65_wilson.json; si
+experiments/**/V65_wilson/results/v65_wilson.json; si
 absent, recalculer via V65.cartan_weights() dans le script,
 auto-enregistre).
 T2 contenu au point Gamma: U(0) = I: la totalite des 256 etats
@@ -7790,7 +7790,7 @@ fonctionnel un cadran - la structure d'intrication varie-t-elle
 sur CP^21 / CP^11 - ou la rigidite se propage-t-elle ?
 
 Objet epingle : la base du noyau chain_ell2_links3 de V373,
-LUE de l'artefact plie archive/experiments/beyond_step/
+LUE de l'artefact plie experiments/beyond_step/
 V373_full_lattice_pair_string/results/v373_channels_ell3.npz -
 22 vecteurs orthonormes (Gram rejoue : deviation <= 1e-12),
 chacun en representation de bloc (X_r, 45,45,45) : canal de
@@ -9359,7 +9359,7 @@ cone_at verbatim ; self-test SU(2) synthétique aux valeurs
 analytiques).
 
 Objet : base ON du noyau chain_ell2_links3 LUE de l'artefact npz
-plié V373 (archive/experiments/beyond_step/
+plié V373 (experiments/beyond_step/
 V373_full_lattice_pair_string/results/v373_channels_ell3.npz,
 22 vecteurs, metas == chain_hom_counts {0:2, 64:12, 96:8},
 Gram <= 1e-12) — la certification V456 (T0-resolu-compte/gram)
@@ -9517,7 +9517,7 @@ lance (3 h 58 de GPU 0, forme 0 completee + forme 1 a ~80 %, gardes
 T0 vertes jusqu'a l'arret) puis COUPE sur second ordre auteur
 (ADDENDA V455-5 ; ledger, 42e compagnon). Ce qui est sans run, c'est
 la CLOTURE, pas la relance. (3) Protocole et script de la reserve
-conserves INTACTS (archive/experiments/root_rebuild/
+conserves INTACTS (experiments/root_rebuild/
 V455_superstructure_pool62_height5_scan/) ; toute relance = nouveau
 booking.
 
@@ -10177,7 +10177,7 @@ G2b, et est-elle structurelle ou inversement reglee ?
 MACHINERIE : recopie VERBATIM avec reference de lignes de
 mp_ladder_shift (V440:849-912) et du chargement de V209
 (importlib.util.spec_from_file_location sur
-archive/experiments/scales_loopfactor/V209_root_clock_degeneracy/
+experiments/scales_loopfactor/V209_root_clock_degeneracy/
 V209_root_clock_degeneracy.py, V440:127-132 ; V209.skeleton() →
 (N, BLOCKS, DENS, D, CART, PLANES209, TL), V440:200 ; V209.D_S = 32,
 V209.D_L = 45, V209.EIGS = (-32, -12, 4), V209.LOOP = 1/(16 pi) =
@@ -10592,7 +10592,7 @@ CLOTURE-O10 dans le ledger apres l'entree V463.
 (4) recompilation : review/tools/build_pdfs.sh -> doc/
 final_publication.pdf ; publication/build.sh NON lance (seuil :
 V96 n'avait recompile que le pdf doc).
-(5) README archive/experiments : ligne CLOTURE-O10 (pattern ligne
+(5) README experiments : ligne CLOTURE-O10 (pattern ligne
 CLOTURE-O8) ; corpus INCHANGE (372 experiences — ce pli n'est pas
 un run).
 GARDER INCHANGE : resume du papier (deja non-enonce : « no level
@@ -12252,7 +12252,7 @@ un point RATIONNELLE-PI hors censitaire -> **G2-PREIMAGE-RATIONNELLE**
 gardes. Artefacts : results/v493_preimage_porte_G2.json (+ _smoke),
 dump modele {"status","verdict","data"}. Duree attendue <= 15 min GPU 0.
 Scope v493g2map. Dossier :
-archive/experiments/root_rebuild/V493_preimage_porte_G2/. En-tete : 32
+experiments/root_rebuild/V493_preimage_porte_G2/. En-tete : 32
 threads (recopie V484/V486), CL10_BACKEND=numpy, CUDA_VISIBLE_DEVICES=0,
 CL10_ANGLE=0.2 AVANT import cl10 ; cupy try/except ; T0-gpu : device
 visible unique = 0 (3090), count 1. Machinerie recopyee VERBATIM du
@@ -12398,7 +12398,7 @@ mesurees) ; ligne F2 inchangee ; rebuild bash publication/build.sh.
 
 ### V496 — G2-SHIFT : cartographie de la preimage G2 dans la dimension shift (reserve 2026-11-21, ordre auteur « trouve la alors »)
 
-**Cible** : `archive/experiments/root_rebuild/V496_ladder_shift_scan/V496_ladder_shift_scan.py` ; tier 1 ; suite 307 ; root_rebuild. Semantique gelee V440 recopiee VERBATIM (mp_ladder_shift l.845-913 : `shift_eig=(alpha, e)` = reponderation d'une seule chaine propre `Mx += alpha*Ma_e`, e ∈ V209.EIGS = {-32,-12,4}, alpha = expr {mp,mpf,pi,sqrt}). Le shift declare n'a JAMAIS ete balaie (zoo V494 : pas de ladder_shift ; V439/V445-V447 : sans shift). C'est la derniere porte bornee ouverte de la suite G0-G2 : G2 ne depend que du triplet (horloge, e, alpha).
+**Cible** : `experiments/root_rebuild/V496_ladder_shift_scan/V496_ladder_shift_scan.py` ; tier 1 ; suite 307 ; root_rebuild. Semantique gelee V440 recopiee VERBATIM (mp_ladder_shift l.845-913 : `shift_eig=(alpha, e)` = reponderation d'une seule chaine propre `Mx += alpha*Ma_e`, e ∈ V209.EIGS = {-32,-12,4}, alpha = expr {mp,mpf,pi,sqrt}). Le shift declare n'a JAMAIS ete balaie (zoo V494 : pas de ladder_shift ; V439/V445-V447 : sans shift). C'est la derniere porte bornee ouverte de la suite G0-G2 : G2 ne depend que du triplet (horloge, e, alpha).
 
 **Objet booke, regles fermees** : 16 horloges = les 6 du zoo V494 + pi*18/173 (datum V493) + pi*1/36 (soumission 1) + 9 plus proches Farey de la preimage G2b par classe de denominateurs (tete de liste du json V493, cap 3/classe) — toutes a certificat exact possible (q <= 256), hors censitaires, hors V445-V447 (pattern d'exclusion relu). Pour chaque (horloge, e) (48 couples consignes) : prescan f64 GPU de read10(alpha) = 3*def10^10 sur alpha ∈ [-16 ; 16], pas 8e-3 (4001 points, consigne), miroir f64 batche = algèbre V493 certifiee a 3,69e-13 + insertion `X = Mx + alpha*Ma_e` (batchee). Brackets : |read10 - COEF| <= 1e-3 ; polissage mp dps 50 par bissection (60 it) des bornes de bande (read = COEF(1±1e-4)) et de la racine centrale ; porte finale : residu mp <= 1e-4 RELATIF consigne par point poli. Classification de chaque alpha* : RATIONNELLE max(p,q) <= 5000 (fraction continue + plancher consigne, precedent V473 : contact par DENSITE disqualifie comme regle, consigne comme datum) ; FORMES-16PI/polynomes deg <= 6 hauteur <= 20 (PSLQ mpmath) ; CORPS-QUADIQUES r+s*sqrt(t), t ∈ {2,3,5,6,7,10,13}, denom <= 12. Datum : largeur de bande Delta_alpha par couple ; X_c = distance min des classes NOMMEES-RÈGLE a la bande ; G2a (nmax 208) re-evaluee mp aux couples frappants.
 **Statuts bookees** : au moins un alpha NOMME-PAR-REGLE (hauteur <= 50 ou forme 16pi deg<=6 haut<=20 ou quadrique) dans la bande 1e-4 a une horloge fermee -> **G2-SHIFT-HIT-NOMMEE** (V497 soumet ces triplets) ; sinon preimage cartographiee sans hit de regle -> **G2-SHIFT-CARTOGRAPHIEE** (attendu consigne avant run : les bandes existent mais seules des valeurs par densite les touchent, precedent V473/V453).
@@ -13076,7 +13076,7 @@ porte le statut valide ECHAPPEE-TROTTER-SANS-GAIN (vérifié à l'inscription
 — l'hypothèse de repli « /status T0-GARDE-ECHEC » ne s'applique pas).
 
 Gardes E_false (avant interprétation) : (1) rejouer depuis
-archive/experiments/root_rebuild/V491_echappee_factorisation_circuits/
+experiments/root_rebuild/V491_echappee_factorisation_circuits/
 results/v491_echappee_factorisation_circuits.json les 15 entrées
 (m,g), m ∈ {1,2,3,5,8} : |gap - gap_pub| <= 1e-12, |rho - rho_pub| <=
 1e-12, |A - A_pub| <= 5e-12 (reconstruction déterministe du même moteur),
@@ -14655,7 +14655,7 @@ ecart_sigma V541 rejoue ((c - 1,061017^(-4/3))/sigma) a 1e-6 de l'ancre
 0,17359263258883417 ; x et M_P_M_X_2 = 460053,207438 aux litteraux V469.
 
 V551 `V551_paire_trois_dix` (paire de barreaux (3,10) sur horloges
-nommees) : machine V206 rechargee (archive/experiments/scales_loopfactor/
+nommees) : machine V206 rechargee (experiments/scales_loopfactor/
 V206_clock_tension/V206_clock_tension.py, idiom V543 l. 98-104 :
 Fn_of(g,40) ; n,d,coef = reading(Fn,40) ; fallback nmax=120) ; 19
 horloges figees : pi/2, pi/4, 3pi/4, 1/5, g_obs = 0,19999798836,
@@ -14889,7 +14889,7 @@ bouge (pass=false ou valeur divergente) ?
 
 MESURE (liste figee a l'inscription ; float a 1e-9 relatif, 1e-15
 absolu si le littéral vaut 0.0 ; int/bool/string exacts ; chemins
-relatifs a archive/experiments/) :
+relatifs a experiments/) :
 - V11_anomaly : data.max_abs_anomaly = 2.220446049250313e-16 ;
   data.u1_cubed = 2.220446049250313e-16 ; data.su3_cubed, su2_cubed,
   grav2_su3, grav2_su2, grav2_u1, u1_su3_sq, u1_su2_sq = 0.0 (x7).

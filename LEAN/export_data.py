@@ -61,7 +61,7 @@ def archive_json(family):
     from the official `v403_fifth_division_scaffold.json`.
     """
     hits = sorted(glob.glob(os.path.join(
-        ROOT, "archive/experiments/*", family, "results",
+        ROOT, "experiments/*", family, "results",
         family.lower() + ".json")))
     if len(hits) != 1:
         print("no single certified artefact for %s: %s"

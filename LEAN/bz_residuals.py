@@ -75,7 +75,7 @@ from cl10 import supercell as SC                       # noqa: E402
 from cl10 import u10pred                               # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXP = os.path.join(ROOT, "archive", "experiments")
+EXP = os.path.join(ROOT, "experiments")
 T0 = time.time()
 PI = math.pi
 PI2 = PI / 2

@@ -38,7 +38,7 @@ theorem kTable_range :
   native_decide
 
 /-- The kernel's certified table **is** the exact `(index, count)` census of V555
-E5 (`archive/experiments/root_rebuild/V555_arithmetique_exacte/results/
+E5 (`experiments/root_rebuild/V555_arithmetique_exacte/results/
 v555_arithmetique_exacte.json`, `data.e5.table_k_count`, booked as
 `CL10.Data.indexCensus`): the same `63` rows in the same order, row for row. The
 artefact writes its dict in enumeration order, the kernel literal in the
