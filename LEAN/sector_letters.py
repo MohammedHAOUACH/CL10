@@ -51,6 +51,7 @@ book and not reproduced by the certified letters.
 """
 import json
 import os
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
 import sys
 import time
 from math import gcd

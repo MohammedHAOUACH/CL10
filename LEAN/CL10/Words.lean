@@ -352,3 +352,202 @@ theorem letter_cartan_traces_zero :
     ((List.range 5).product (List.range 3)).all (fun p =>
         letterCartanTrace p.1 p.2 == (0, 0)) = true := by
   native_decide
+
+/-! ## The closed-clock survivor census, decided
+
+The companion `LEAN/sector_letters.py` books the survivor census at the *certified*
+clock: its `censusExact` reports zero survivors at every level `1 … 7`, with
+`census_mod` zero through `n = 10` modulo three `~2^19` primes. The reading below does
+the same test in Lean, on the booked rows themselves. The discovery that makes it
+cheap is that the three letters and the five Cartan planes are *monomial* — exactly
+one nonzero entry per row and per column, the letters with no imaginary part, the
+Cartan planes carrying `±1, ±i` — so a word product is a permutation walk with
+Gaussian-integer values, not a `32³` dense product. `letters_monomial` and
+`mono_matches_dense` certify that the monomial form *is* the booked rows,
+`word_bridge_dense` ties the monomial word walk to the dense `qMul` walk, and
+`quarter_clock_survivors_empty` decides the census on the booked window `1 … 10` — the
+`n = 8` edge of Table 4 included; the same check run to the top of the window
+(`n = 12`) completes in one file too, at ≈4 h, which is why the depth ladder of this
+pass lands at `10`. -/
+
+/-- A signed Gaussian-integer monomial `32 × 32` matrix: one nonzero entry per row, at
+column `perm i`, with value `val i`. -/
+structure GiMono where
+  perm : Fin 32 → Fin 32
+  val : Fin 32 → GIZ
+
+/-- The index `i` as a point of `Fin 32` through `i % 32`: the computable form the
+checks below use, so no decision procedure has to chase the bounds of booked lists. -/
+def fin32 (i : Nat) : Fin 32 := ⟨i % 32, Nat.mod_lt i (by decide)⟩
+
+/-- The unique nonzero column of row `i` of the booked letter `a`, `0` for a zero row:
+its uniqueness in the booked letters is `letters_monomial`. -/
+def letterNonzeroCol (a i : Nat) : Nat :=
+  ((List.range 32).filter fun j => letterEntry a i j != (0, 0)).head?.getD 0
+
+/-- The same for the booked Cartan plane `k`. -/
+def cartanNonzeroCol (k i : Nat) : Nat :=
+  ((List.range 32).filter fun j => cartanEntry k i j != (0, 0)).head?.getD 0
+
+/-- The booked letter `a` in monomial form: row `i` carries `letterEntry a i c` at
+column `c = letterNonzeroCol a i`. -/
+def letterMono (a : Nat) : GiMono :=
+  { perm := fun i => ⟨letterNonzeroCol a i.val % 32, Nat.mod_lt _ (by decide)⟩
+    val := fun i => letterEntry a i.val (letterNonzeroCol a i.val) }
+
+/-- The booked Cartan plane `k` in monomial form. -/
+def cartanMono (k : Nat) : GiMono :=
+  { perm := fun i => ⟨cartanNonzeroCol k i.val % 32, Nat.mod_lt _ (by decide)⟩
+    val := fun i => cartanEntry k i.val (cartanNonzeroCol k i.val) }
+
+/-- A monomial from its two booked rows: the `32` columns `p` and the `32` values `v`,
+as flat `getD` lookups — what `giMonoMul` produces at each step, so no later lookup
+unravels a chain of closures. -/
+def giMonoOfRow (p : List (Fin 32)) (v : List GIZ) : GiMono where
+  perm := fun i => p.getD i.1 (⟨0, by decide⟩)
+  val := fun i => v.getD i.1 (0, 0)
+
+/-- The product of two monomials, by rows: row `i` of `A * B` is supported at
+`B.perm (A.perm i)` and carries `A.val i * B.val (A.perm i)` — the entry formula of
+the matrix product with the one surviving summation index written out. The two rows
+are read once per product and re-booked through `giMonoOfRow`: a word of length `n`
+then costs `n` flat `32`-row products, `~64` integer operations per factor, not a
+`32³` dense contraction. -/
+def giMonoMul (A B : GiMono) : GiMono :=
+  giMonoOfRow
+    ((List.range 32).map fun j => B.perm (A.perm (fin32 j)))
+    ((List.range 32).map fun j => giMulG (A.val (fin32 j)) (B.val (A.perm (fin32 j))))
+
+/-- The monomial identity: `perm = id`, `val i = (1, 0)`. -/
+def monoIdent : GiMono := { perm := id, val := fun _ => (1, 0) }
+
+/-- The three booked letter monomials as a shared book: `native_decide` evaluates closed
+terms once, so the word walk below reads flat rows instead of re-deriving each letter's
+nonzero columns for every word. -/
+def letterMonoBook : List GiMono := (List.range 3).map letterMono
+
+/-- The dense `32 × 32` identity table in the `giGet` coordinates. -/
+def giIdentTab : GiTab :=
+  (List.range 32).map fun i => (List.range 32).map fun j => if i = j then (1, 0) else (0, 0)
+
+/-- The booked letter `a` as a dense table: the booked integer-part rows read through
+`giGet`'s coordinates. -/
+def letterTab (a : Nat) : GiTab :=
+  (List.range 32).map fun i => (List.range 32).map fun j => letterEntry a i j
+
+/-- A monomial as a dense table: row `i` carries `M.val i` at column `(M.perm i).val`. -/
+def GiMono.toTab (M : GiMono) : GiTab :=
+  (List.range 32).map fun i =>
+    (List.range 32).map fun j =>
+      if (M.perm (fin32 i)).val = j then M.val (fin32 i) else (0, 0)
+
+/-- The words of length `n` over the certified letter alphabet `{0, 1, 2}`, the letters
+recorded left-to-right as matrix factors; `[[]]` at `n = 0`. -/
+def words : Nat → List (List Nat)
+  | 0 => [[]]
+  | n + 1 => (words n).flatMap fun w => [0, 1, 2].map fun a => a :: w
+
+/-- The booked letter product of a word, in monomial form: the fold reads the shared
+`letterMonoBook`, so each factor is a flat row, `~64` integer operations per letter. -/
+def wordMono : List Nat → GiMono :=
+  fun w => w.foldl (fun acc a => giMonoMul acc (letterMonoBook.getD a monoIdent)) monoIdent
+
+/-- The booked letters' dense tables as one shared book. -/
+def letterTabBook : List GiTab := (List.range 3).map letterTab
+
+/-- The same product in the dense booked tables with `qMul`, in the same fold order:
+the other side of the bridge. -/
+def wordTab : List Nat → GiTab :=
+  fun w => w.foldl (fun acc a => qMul acc (letterTabBook.getD a giIdentTab)) giIdentTab
+
+/-- The Cartan projection `tr (C_k W)` of a monomial word matrix `W` (row `j` supported
+at `p j`), reindexed by rows: `Σ j, (C_k)_{p j, j} · v j`, a `32`-term integer sum; the
+row-monomial form needs no permutation inverse. -/
+def wordCartanTraceM (k : Nat) (M : GiMono) : GIZ :=
+  match M with
+  | ⟨p, v⟩ =>
+      ((List.range 32).map fun j =>
+          giMulG (cartanEntry k (p (fin32 j)).val j) (v (fin32 j))).foldr giAddG (0, 0)
+
+/-- The same, taking the word: the booked letter product of `w` first. -/
+def wordCartanTrace (k : Nat) (w : List Nat) : GIZ := wordCartanTraceM k (wordMono w)
+
+/-- The five Cartan projections of a word, in the order of `cartanTabs`: the word's
+letter product is computed once and read by all five planes. -/
+def wordCartanTraces (w : List Nat) : List GIZ :=
+  let M := wordMono w
+  (List.range 5).map fun k => wordCartanTraceM k M
+
+/-- The exact integer survivor test on a word at the certified clock: some Cartan
+projection of `C_k W` is nonzero in `giGet` coordinates. -/
+def survivesMonoWord (w : List Nat) : Bool :=
+  (wordCartanTraces w).any fun z => z != (0, 0)
+
+/-- The survivors at length `n`: empty at the certified clock for every `n ≤ 10`. -/
+def survivingWords (n : Nat) : List (List Nat) := (words n).filter survivesMonoWord
+
+/-- The number of nonzero entries in row `i` of the booked letter `a`. -/
+def rowNonzeroCount (a i : Nat) : Nat :=
+  ((List.range 32).filter fun j => letterEntry a i j != (0, 0)).length
+
+/-- The number of nonzero entries in column `j` of the booked letter `a`. -/
+def colNonzeroCount (a j : Nat) : Nat :=
+  ((List.range 32).filter fun i => letterEntry a i j != (0, 0)).length
+
+/-- The three booked quarter-clock letters are monomial in the strong sense: each of
+them carries exactly one nonzero entry per row **and** per column — `6144` entry
+checks of the booked rows. This is what turns a word product into `~64` integer
+operations instead of a `32³` dense contraction. -/
+theorem letters_monomial :
+    (List.range 3).all (fun a =>
+        ((List.range 32).all (fun i => rowNonzeroCount a i == 1) &&
+          (List.range 32).all (fun j => colNonzeroCount a j == 1))) = true := by
+  native_decide
+
+/-- The monomial form *is* the booked rows: for every booked letter and every booked
+Cartan plane, `perm` points at the row's nonzero column and `val` carries the booked
+entry there — `8192` entry checks of `letterEntry` and `cartanEntry`. -/
+theorem mono_matches_dense :
+    (((List.range 3).all fun a =>
+          (List.range 32).all fun i =>
+            ((letterMono a).perm (fin32 i)).val == letterNonzeroCol a i % 32 &&
+              (letterMono a).val (fin32 i) == letterEntry a i (letterNonzeroCol a i)) &&
+        ((List.range 5).all fun k =>
+            (List.range 32).all fun i =>
+              ((cartanMono k).perm (fin32 i)).val == cartanNonzeroCol k i % 32 &&
+                (cartanMono k).val (fin32 i) ==
+                  cartanEntry k i (cartanNonzeroCol k i))) = true := by
+  native_decide
+
+/-- The monomial walk agrees with the dense `qMul` walk over the booked letter rows on
+all `39` words of lengths `1 … 3` — `39 × 1024` entry checks. This bridge is the
+correctness guarantee that the census below runs on the booked matrices, not on a
+private representation. -/
+theorem word_bridge_dense :
+    ((List.range 3).flatMap (fun i => words (i + 1))).all
+      (fun w => (wordMono w).toTab == wordTab w) = true := by
+  native_decide
+
+set_option maxHeartbeats 200000000
+set_option maxRecDepth 2000000
+
+/-- The certified clock kills the survivor test outright: at the closed clock (`pi/4`,
+the `"default_branch": "closed"` of `cl10/config.py`) the exact integer test
+annihilates **every** word of the letter algebra at every length `1 … 10` — all
+`88 573` words of `Σ_{n ≤ 10} 3^n`, the booked window of Table 4 through `n = 10` — and
+not one of them survives. The booked census (`Data.wordBook`, `Words.S`) reads
+`S_8 = 6560` of `6561`: that is a reading of the pinned float branch
+`CL10_ANGLE = 0.2`, not of the certified clock; on the quarter clock there is no small
+projection to threshold at all, only the zeros of `letter_cartan_traces_zero`. So the
+archived `1e-13`-threshold census is branch data, not a discretized nonvanishing test. -/
+theorem quarter_clock_survivors_empty :
+    (List.range 10).all (fun i =>
+        (words (i + 1)).all (fun w => survivesMonoWord w = false) = true) = true := by
+  native_decide
+
+/-- The census numbers beside the emptiness: the booked window holds `59 049` words
+at `n = 10` and `6561` at `n = 8`, and the certified clock leaves none of them alive. -/
+theorem quarter_clock_census_is_zero :
+    (survivingWords 10).length == 0 ∧ (words 10).length == 59049 ∧
+      (words 8).length == 6561 ∧ (survivingWords 8).length == 0 := by
+  native_decide

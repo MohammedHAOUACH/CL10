@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 374 théorèmes et lemmes (354 théorèmes, 20 lemmes), `lake build`
+Compte : 380 théorèmes et lemmes (360 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction

@@ -9697,3 +9697,84 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   la passe — la ligne d'index de l'annexe A, et le paragraphe de couche entière). `git diff --check` vide. `LEAN/sector_letters.py` passe
   `ruff check` ; le dépôt n'aligne pas `ruff format` (les `7` fichiers `LEAN/*.py` y
   échouent déjà, nouveau compagnon compris).
+
+## L'horloge certifiée fermée décide le recensement des survivants : lettres monomiales, pont `qMul`, fenêtre `1 … 10`, et la page de reproduction (2026-11-30)
+
+- **La découverte monomiale.** Les trois lettres du quart de tour et les cinq plans de
+  Cartan de `LEAN/sector_letters.json` (`data.letters`, `data.cartan`, reshapeés en
+  `32 × 32`) ont exactement une entrée non nulle par ligne **et** par colonne : les
+  lettres ne portent aucune partie imaginaire, les plans portent `±1, ±i` de module `1`.
+  Un produit de mots devient une marche de permutations à valeurs dans les entiers de
+  Gaussian — `~64` opérations entières par lettre, pas une contraction dense `32³`.
+  Certifié par `letters_monomial` (`6144` contrôles d'entrée) et `mono_matches_dense`
+  (`8192`) : la forme `GiMono` **est** le livre des lignes embarquées (`letterEntry`,
+  `cartanEntry`), pas une représentation privée.
+- **Le recensement zéro décidé sur sa fenêtre.** À l'horloge fermée certifiée
+  (`cl10/config.py`, `"default_branch": "closed"` = `pi/4`), `quarter_clock_survivors_empty`
+  décide que le test entier exact annihile **tous** les mots des longueurs `1 … 10` —
+  `88 573` mots au total — et `quarter_clock_census_is_zero` décide `59 049` mots à
+  `n = 10`, `6561` à `n = 8`, zéro survivant aux deux niveaux ; pendant ce temps le livre
+  embarqué de la branche `implemented` lit `S_8 = 6560` sur `6561` (tableau 4). Le recensement
+  archived au seuil `1e-13` est donc une **donnée de branche**, pas un test de non-vanishing
+  discrétisé. Le compagnon dit la même chose : `censusExact` à zéro aux niveaux `1 … 7`,
+  `census_mod` à zéro jusqu'à `n = 10` modulo trois premiers `~2^19`.
+- **Le pont comme garantie.** `word_bridge_dense` : le marche monomiale concorde avec le
+  marche dense `qMul` sur les lignes embarquées des lettres pour les `39` mots des
+  longueurs `1 … 3` (`39 × 1024` contrôles d'entrée). C'est ce qui garantit que le
+  recensement tourne sur les matrices certifiées.
+- **L'échelle de profondeur, consignée telle quelle.** Le `decide` du noyau ne tient pas
+  sur les littéraux embarqués `2,5 · 10^16` (whnf des `Nat` ; la sonde d'un fichier s'y
+  enlise au-delà de `12 min` à mémoire plate) → les deux contrôles d'entrée passent en
+  `native_decide`, énoncés inchangés. Le recensement à `n = 12` (`797 160` mots cumulés)
+  **passe** mais coûte `3 h 42 min` en fichier unique (`13 121 s`, plateau RSS `6 GiB`, la
+  mémoire disponible ne descend jamais sous `10 GiB`) ; l'échelle du plan rend les deux
+  littéraux à `10` : fichier unique `1288 s` (`21 min 28 s`), module construit en `1339 s`
+  sur `18 280` jobs. La valeur de vérité de `n = 12` est acquise et consignée ici ; la
+  fenêtre énoncée partout (papier, page de reproduction, commentaires) est celle décidée,
+  `1 … 10`, le bord `n = 8` du tableau 4 étant décidé dans les deux conjoints de
+  `quarter_clock_census_is_zero` quel que soit le cran.
+- **Le partage de la DP, le piège à trois heures.** `native_decide` (GExpr) mémoïse les
+  sous-termes **clos**, pas les évaluations par appel : composer `GiMono` paresseusement
+  refaisait dérouler à chaque lecture une chaîne de `12` fermetures (~`2^12`
+  recalculs par mot) et `letterNonzeroCol` refaisait un filtre de `32` lignes par appel.
+  Corrigé sans toucher les énoncés : `giMonoMul` redépose des lignes plates de `32`
+  entrées (`giMonoOfRow`), les lettres sont un livre partagé (`letterMonoBook`,
+  `letterTabBook`), et les cinq plans de Cartan lisent un seul produit de lettres par mot
+  (`wordCartanTraces` lie `wordMono` par un `let`).
+- **La cible de boucle et ses compléments factoriels.** `factorial_completion_ne_loop_factor` :
+  ni `3^10 / 10!` ni `S_10 / 10!` (`S_10 = 55 326`, livre embarqué) n'égale
+  `1 / (16 · Real.pi)` — terme sur `loop_factor_irrational` ; l'encadrement reste la
+  forme honnête.
+- **GPU 0 épinglé, compteurs de jobs Lake, une page de reproduction.**
+  `sector_letters.py` épingle GPU 0 comme ses cinq sœurs
+  (`os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")`) ; relance : `18` gardes OK,
+  `321,4 s`, l'artefact ne bouge que sur sa ligne `wall_time` (les lignes de lettres sont
+  inchangées). Fait Lake : pas d'option `-j` dans cette version (`error: unknown short
+  option '-j'`), son défaut **est** `System.numJobs` = `32` ; `LEAN_NUM_THREADS=32` pilote
+  l'élaboration. `doc/reproduction.md` (nouveau) : épinglages, build, recensement des
+  déclarations, gardes, six compagnons, branche d'horloge, PDF — la page unique d'un
+  lecteur qui veut tout reproduire.
+- **Manuscrit et compteurs imprimés.** L'abstract nomme les nombres sans dimension que la
+  couche exacte certifie (encadrement `1/64 < 1/(16 pi) < 1/48` et irrationalité de la
+  cible, tour `32, 288, 1120` en rangs entiers, recensement à l'horloge fermée `S_n = 0`
+  jusqu'à `n = 10` contre le `6560` embarqué à `0.2`) ; la section 6.1 se ferme sur l'énoncé
+  décidé ; la section 9 ajoute trois falsificateurs aux seuils entiers (`10^36` ans,
+  rung `10`, classe de circuits) ; l'appendice A gagne le tableau 7 (programmes voisins
+  contre faits certifiés, avec leurs modules). Les compteurs suivent : `374 → 380`
+  déclarations (`360` théorèmes, `20` lemmes), `sorry` `0`, répartition `191` noyau /
+  `126` compilés / `63` autres (contre `190/121/63`) ; `make_figures/openings.py` asserte
+  `380` avant de rendre `fig32_kernel_map.png` et son jumeau `fig8_kernel_map.png` ;
+  ossature du papier court : `29` pages (contre `28` — l'abstract, la phrase de 6.1, les
+  falsificateurs et le tableau 7 déplacent une page), `7` tableaux, `489` lignes, `28`
+  titres, `8` images.
+- **Vérification.** `lake build` vert : `Build completed successfully (18 280 jobs)` en
+  `1347 s`, `CL10.Words` en `1339 s` (le recensement est le tail) ; `sorry` relu à `0` ;
+  `V554_certification_papier_exact` → `CERTIFICATION-PAPIER-EXACT-VERT` ;
+  `review/tools/number_audit.py` → `PASS`, `0 unexplained`. PDF : papier court `29` pages,
+  `0` ligne `^! ` et `0` `undefined` à son journal ; consolidé `93` pages, mêmes compteurs ;
+  `doc/final_publication.pdf` ne diffère que de son horodatage — laissé à l'état suivi
+  antérieur. Sonde hors `CL10/` (`LEAN/scratch_values.lean`, `lake env lean` puis `rm`) :
+  `(59049, 0, 6561, 0)` pour `((words 10).length, (survivingWords 10).length, (words 8).length,
+  (survivingWords 8).length)`. La bibliothèque des `475` expériences rend son état de
+  départ : tier dur rouge, `9` échecs repliés, V373/V374 rouges par consigne — seule la
+  garde V554 engage cette passe. `git diff --check` vide.

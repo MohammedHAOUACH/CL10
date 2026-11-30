@@ -2059837,7 +2059837,7 @@
       "returncode": 0,
       "crashed": false,
       "stale": false,
-      "wall_time": 0.045,
+      "wall_time": 0.049,
       "backend": null,
       "verdict": {
         "t0_tableau": [

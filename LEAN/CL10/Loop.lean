@@ -845,3 +845,19 @@ theorem loop_factor_ne_booked :
     (59049 : ℝ) ≠ 1 / (16 * Real.pi) ∧ (3723 : ℝ) ≠ 1 / (16 * Real.pi)
       ∧ ((1 / 64 : ℚ) : ℝ) ≠ 1 / (16 * Real.pi) :=
   ⟨loop_factor_ne_rat 59049, loop_factor_ne_rat 3723, loop_factor_ne_rat (1 / 64)⟩
+
+/-- No factorial completion of the booked word counts equals the loop target: the two
+completions Section 7 prints, `3^10 / 10!` and `S_10 / 10!` with `S_10 = 55326` from the
+booked word book (`Data.wordBook`, `Words.S`), differ from `1 / (16 * Real.pi)`, because
+the target is irrational and these are rationals. -/
+theorem factorial_completion_ne_loop_factor :
+    (1 : ℝ) / (16 * Real.pi) ≠ (3 ^ 10 : ℝ) / Nat.factorial 10 ∧
+      (1 : ℝ) / (16 * Real.pi) ≠ (55326 : ℝ) / Nat.factorial 10 := by
+  refine ⟨fun h => loop_factor_ne_rat (59049 / (Nat.factorial 10 : ℚ)) ?_,
+    fun h => loop_factor_ne_rat (55326 / (Nat.factorial 10 : ℚ)) ?_⟩
+  · have hc : ((59049 / (Nat.factorial 10 : ℚ) : ℚ) : ℝ) = (3 ^ 10 : ℝ) / Nat.factorial 10 := by
+      norm_cast; norm_num
+    exact hc.trans h.symm
+  · have hc : ((55326 / (Nat.factorial 10 : ℚ) : ℚ) : ℝ) = (55326 : ℝ) / Nat.factorial 10 := by
+      norm_cast; norm_num
+    exact hc.trans h.symm
