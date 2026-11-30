@@ -9765,7 +9765,8 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `126` compilés / `63` autres (contre `190/121/63`) ; `make_figures/openings.py` asserte
   `380` avant de rendre `fig32_kernel_map.png` et son jumeau `fig8_kernel_map.png` ;
   ossature du papier court : `29` pages (contre `28` — l'abstract, la phrase de 6.1, les
-  falsificateurs et le tableau 7 déplacent une page), `7` tableaux, `489` lignes, `28`
+  falsificateurs et le tableau des programmes voisins (numéroté 8 depuis la relecture de
+  la passe « jury » du même jour) déplacent une page), `7` tableaux, `489` lignes, `28`
   titres, `8` images.
 - **Vérification.** `lake build` vert : `Build completed successfully (18 280 jobs)` en
   `1347 s`, `CL10.Words` en `1339 s` (le recensement est le tail) ; `sorry` relu à `0` ;
@@ -9793,3 +9794,19 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   et `0` `undefined` (le contenu ajouté tient dans les pages) ; `lake build` repassé pour
   la seule correction de commentaire (`CL10.Words` recalcule le recensement, ~`22 min`,
   le reste en cache).
+- **Passe lisibilité pour jury, même journée.** Le papier se relit pour un rapporteur
+  maintenant : l'abstract est coupé en trois temps (objet / identités certifiées /
+  négatifs) ; les paragraphes de `950`–`1500` caractères des sections 1–2 sont coupés ;
+  un encadré **« Four censuses, one word »** nomme §2 les quatre recensements —
+  ordres (`299`), survivants (booké `8 … 12`, décidé `1 … 10`), grille nodale (`40`
+  moments d'une grille `π/4`, pas de la zone), déclarations (`380` par moteur) — qui ne
+  partagent pas le même domaine ; le titre du théorème 1 porte « *cited [1–6], stated
+  for the record* » ; chacun des onze énoncés porte le renvoi « *(Discharge: Tab. 6,
+  row k.)* » ; la note de méthode, qui disait encore `$365$` théorèmes, dit `$380$` ;
+  la section 1 ancre le tableau des programmes voisins, renuméroté `7 → 8` pour laisser
+  la place au **nouveau tableau 7** qui collecte en un seul endroit les `18` lectures
+  machine-précision citées dans le texte (le plancher de la moitié *mesurée*, rejouée
+  par `V554`) ; A.3 est compressé (tous les noms, entiers et moteurs conservés, prose
+  explicative coupée). Net : `535` lignes, `30` pages (contre `29`), `8` tableaux,
+  `28` titres, `0` ligne `^! ` et `0` `undefined` au journal ; `doc/README.md` à jour.
+  `V554` rend `CERTIFICATION-PAPIER-EXACT-VERT` après l'opération.

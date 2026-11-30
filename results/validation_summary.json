@@ -2059837,7 +2059837,7 @@
       "returncode": 0,
       "crashed": false,
       "stale": false,
-      "wall_time": 0.05,
+      "wall_time": 0.049,
       "backend": null,
       "verdict": {
         "t0_tableau": [
@@ -2061352,7 +2061352,7 @@
         ],
         "n_litteraux": 174,
         "t2_manuscrit": {
-          "nombres_ge_6_chiffres": 32,
+          "nombres_ge_6_chiffres": 35,
           "hors_liste": []
         },
         "checks": [
