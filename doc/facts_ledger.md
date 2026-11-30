@@ -9649,6 +9649,22 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `lake env lean CL10/Words.lean` isolé compile contre l'olean **daté** de `CL10.Data` :
   après régénération de `Data.lean`, il faut `lake build CL10.Data` d'abord (`18250`
   sous-travaux, `8.8 s`), sinon `letterRows.getD` tombe comme identifiant inconnu.
+- **Le papier court est réécrit pour la passe, pas additionné.** L'annexe A.2 racontait la
+  formalisation passe par passe (« A further hardening pass… », « A third pass… », « A fourth
+  pass… ») ; la prose devient au présent et s'organise par moteur (ce que le noyau décide, ce que
+  l'évaluateur compilé décide, ce qui reste mesuré), la couche entière nouvelle y entrant comme un
+  paragraphe de plus : irrationalité de la cible, discrétion du prédicat de survie, base orthogonale
+  des `1024` monômes de Clifford, porte factorisée réduite à la loi d'identité, traces de Cartan
+  nulles des lettres. Le corps du papier suit au même endroit que les nombres : la tour
+  `32 ⊕ 288 ⊕ 1120` de la section 5 est dite exacte sur les entiers (cubique spectral annulé,
+  projecteurs de Lagrange à numérateur entier) et non plus seulement « intégralité vérifiée à
+  `9.237e-14` » ; la section 6.1 énonce le prédicat comme énoncé entier et consigne la dégénérescence
+  de l'horloge ; 6.3 nomme la porte factorisée comme loi de monoïde et laisse mesurée la branche non
+  factorisée ; 7 rattache la comparaison factorielle à l'irrationalité de la cible ; 3 fonde les
+  lectures « nullité `1`, rang `32` » sur la base orthogonale. Les comptages imprimés suivent :
+  `doc/README.md` `481` lignes / `28` pages, les compagnons `LEAN/` sont désormais `6` (énumérés dans
+  l'appendice A), le tableau 6 (moteur des onze énoncés numérotés) est enrichi sur ses lignes 5, 8,
+  10 et 11 ; le `0.27059805007309856` de la porte n'est imprimé qu'une fois.
 - **Vérification.** `lake build` vert : `Build completed successfully (18280 jobs)` en
   `1020 s` (`real 17m0.432s`) ; le bloc `CL10.Step` (les quatre sites `native_decide` sur
   `79 × 48` et `220 × 56`) en est le tail d'environ `13 min`, et un pic de `5.4 GB` de RSS
@@ -9663,12 +9679,13 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
   `V554_certification_papier_exact` → `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)` ;
   `review/tools/number_audit.py` → `PASS`, `0 unexplained` sur le manuscrit consolidé
   (`1009` jetons décimaux, `989` adossés aux artefacts, `10` dérivés, `12` bibliographie).
-  PDF refaits : `publication/paper_exact.pdf` `27` pages, `0` ligne `^! ` et `0` `undefined`
-  dans son journal (le `fig8_kernel_map` du papier court porte la carte fraîche) ;
+  PDF refaits : `publication/paper_exact.pdf` `28` pages (contre `27` — le paragraphe
+  d'annexe A.2 sur la couche entière ajoutée déplace une page), `0` ligne `^! ` et `0`
+  `undefined` dans son journal (le `fig8_kernel_map` du papier court porte la carte fraîche) ;
   `doc/final_publication.pdf` rendu à `93` pages mais ne différant que de son horodatage —
   son markdown est inchangé — donc laissé à l'état suivi antérieur ;
   `publication/publication.pdf` `82` pages inchangé, sa source aussi. Ossature du papier
-  court : `28` titres, `6` tableaux, `8` images, `479` lignes (contre `478`, la ligne
-  d'index ajoutée à l'annexe A). `git diff --check` vide. `LEAN/sector_letters.py` passe
+  court : `28` titres, `6` tableaux, `8` images, `481` lignes (contre `478` au départ de
+  la passe — la ligne d'index de l'annexe A, et le paragraphe de couche entière). `git diff --check` vide. `LEAN/sector_letters.py` passe
   `ruff check` ; le dépôt n'aligne pas `ruff format` (les `7` fichiers `LEAN/*.py` y
   échouent déjà, nouveau compagnon compris).
