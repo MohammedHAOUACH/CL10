@@ -15670,3 +15670,48 @@ idiom table+gardes copie de V565, aucune GPU)
 - PRECEDENTS : V101 (entropie de liaison ln 45), V133 (echelle de
   rencontre), V202/V126 + LEAN/loop_weight_residuals (poids de
   boucle propre), V565/V557 (format table + gardes).
+
+## V567 - porteur-et-ancres-directe-detection (booking 2026-12-01,
+ordre auteur « je te fais confiance, tranche » ; 152e experience ;
+reservations review/pre_registrations_root.md, V567 ; idiom V566 +
+carte analytique V148/V195, aucune GPU)
+
+- QUESTION. V566 encadre `m_B` par 4 ancres d'echelle sans en choisir
+  aucune. Deux violent la borne causale du modele : Axiome 1
+  (`a = 2 l_P`) + rayon causal certifie (`sqrt(2)` cellules/etage) +
+  unites publiees (`c = 1`) imposent `v_front/c = 2 sqrt(2)/t <= 1`,
+  donc `t >= 2 sqrt(2)` — les ancres publiees `t = 1` (2,828 c) et
+  `t = 2` (1,414 c) sont SUPERLUMINALES. Mesure : ce que la carte de
+  detection directe bookee (`sigma = lambda^2 F_N^2 mu^2/(pi M_h^4)
+  x 0,3894e-27` cm^2, V148/V195) donne aux 8 coins (ancre x base) de
+  V566, au portal booke `lambda_ref = 4,06e-14`, a la ceiling LZ bookee
+  et a la branche thermique `lambda = 0,31` ; `mu` recompte par
+  inversion du `mu_red` booke V193 (la masse du nucleon n'est nulle
+  part consignee).
+- PILOTES consignes a l'inscription : (P1) `mu_red` booke rejoue par
+  `M_N` inverti <= 1e-12 relatif ; (P2) `M_N` dans [0,90 ; 0,98] GeV ;
+  (P3) `sigma_SI(m_s bookee, 4,06e-14) = 6,5e-71` cm^2 a 1 % (name de
+  prose rejoue) ; (P4) loi exactement carree en `lambda` ; (P5)
+  `lambda_LZ_ceiling` bookee laisse `sigma <= 10 x LZ`.
+- MESURE (liste figee) : table des 4 ancres avec `v_front/c` et
+  drapeau d'admissibilite ; table des 8 coins V566 avec `sigma_SI` au
+  portal booke, son rapport a LZ, `sigma` a la ceiling et a la branche
+  thermique, plus `m_nu` ; eligence consignee = la plus petite ancre
+  admissible (`t = 2 sqrt(2)`) avec ses `m_B`/`m_nu`/`sigma_SI` aux
+  deux bases. Statut booke : `PORTEUR-ANCRES-CONSIGNE` (gardes
+  vertes), `PORTEUR-HORS-GARDE` sinon ; rouge `MESURE-HORS-CADRE` si
+  une entree manque.
+- GARDES E_false bookees. (1) P1..P5 ; (6) exactement `t in {1, 2}`
+  declarees superluminaires, `2 sqrt(2)` et `2 sqrt(ln 45)`
+  admissibles ; (7) `sigma_SI` au portal booke sous le plafond LZ d'au
+  moins 20 ordres a **tous** les coins (l'invisibilite ne depend pas
+  de l'ancre) ; (8) la branche thermique est au-dessus du plafond a
+  tous les coins.
+- RESERVE bookee : PAS un re-fit d'abondance — le `lambda` qui rend
+  `Omega h^2 = 0,120` a une masse deplacee demande l'integrale de gel
+  V193 re-evaluee (ouverte, nommee) ; seule la carte de detection
+  directe est exacte ici. Et l'eligence de l'ancre est la lise
+  conservatrice (la plus petite admissible), pas une derivation : la
+  derivation reste l'identification « une liaison = une aire de Planck ».
+- PRECEDENTS : V566 (les 8 coins), V193/V195 (portal, `sigma_SI`,
+  `mu_red`, ceiling LZ), V148 (la carte directe), V123 (le gel).

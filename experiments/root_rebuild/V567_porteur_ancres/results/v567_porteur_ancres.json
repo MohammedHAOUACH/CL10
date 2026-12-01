@@ -1,0 +1,193 @@
+{
+ "ancre_elue": {
+  "m_B_GeV_mesuree": 29.178600387815276,
+  "m_B_GeV_pretee": 41.921130854306966,
+  "m_nu_eV_mesuree": 0.02792656340364239,
+  "m_nu_eV_pretee": 0.05170636434762867,
+  "nom": "l'etage sature la borne causale (2 sqrt(2) t_P)",
+  "raisonnee": "la plus petite ancre compatible avec a = 2 l_P, rayon causal sqrt(2) cellules/etage et c = 1 dans les unites publiees ; les ancres publi\u00e9es t = 1 et t = 2 sont superluminaires",
+  "re_fit_abondance": "OUVERT \u2014 le lambda qui rend Omega h^2 = 0,120 a la masse deplacee demande l'integrale de gel V193 re-evaluee",
+  "sigma_si_mesuree_cm2": 6.174424444554463e-71,
+  "sigma_si_pretee_cm2": 6.293048137352087e-71,
+  "t_en_tP": 2.8284271247461903
+ },
+ "borne_causale": [
+  {
+   "admissible": false,
+   "ancre": "clic=t_P (convention de la prose)",
+   "justification": "l'echelle publiee m = M_P*loop^n suppose un clic = t_P",
+   "t_en_tP": 1.0,
+   "v_front_sur_c": 2.8284271247461903
+  },
+  {
+   "admissible": false,
+   "ancre": "cellule = 2 l_P (Axiome 1)",
+   "justification": "a vitesse 1, un clic franchit une cellule de 2 l_P",
+   "t_en_tP": 2.0,
+   "v_front_sur_c": 1.4142135623730951
+  },
+  {
+   "admissible": true,
+   "ancre": "borne de vitesse, rayon causal sqrt(2)",
+   "justification": "le pas saute sqrt(2) cellules par clic ; a = 2 l_P",
+   "t_en_tP": 2.8284271247461903,
+   "v_front_sur_c": 1.0
+  },
+  {
+   "admissible": true,
+   "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+   "justification": "G = 1/(4 ln 45) : une liaison = une aire de Planck",
+   "t_en_tP": 3.9021340262837305,
+   "v_front_sur_c": 0.7248411012268318
+  }
+ ],
+ "checks": [
+  {
+   "detail": "mu rejoue a 1e-12 pres",
+   "name": "G1_mu_red_rejoue",
+   "pass": true
+  },
+  {
+   "detail": "M_N = 0.938272 GeV",
+   "name": "G2_masse_nucleon_saine",
+   "pass": true
+  },
+  {
+   "detail": "sigma_SI(m_s bookee, lambda 4.060e-14) = 6.475e-71 cm^2",
+   "name": "G3_prose_sigma_rejouee",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "G4_loi_lambda_carree",
+   "pass": true
+  },
+  {
+   "detail": "lambda_LZ_ceiling = 1.954e-02 -> sigma 1.500e-47 cm^2 vs LZ 1.5e-47",
+   "name": "G5_lam_ceiling_bookee_saine",
+   "pass": true
+  },
+  {
+   "detail": "omega_dm_h2 (config) = 0.120",
+   "name": "G9_cible_abondance_bookee",
+   "pass": true
+  },
+  {
+   "detail": "superluminaires : t = 1.0, 2.0 (v = 2,828 c et 1,414 c) ; admissibles : 2sqrt2, 2sqrt(ln45)",
+   "name": "G6_ancres_superluminaires_exactes",
+   "pass": true
+  },
+  {
+   "detail": "sigma/LZ au pire 4.317e-24 (soit 23.4 ordres sous le plafond)",
+   "name": "G7_invisibilite_independante_de_l_ancre",
+   "pass": true
+  },
+  {
+   "detail": "lambda = 0,31 : sigma 3.5e-45..3.8e-45 cm^2 > LZ 1.5e-47",
+   "name": "G8_branche_thermique_excluse_tous_coins",
+   "pass": true
+  }
+ ],
+ "coins": [
+  {
+   "ancre": "clic=t_P (convention de la prose)",
+   "base": "rendue_par_la_QFT",
+   "lambda_lambda_ref_sur_lz": 4.3166794935766575e-24,
+   "m_B_GeV": 118.57086360835625,
+   "m_nu_eV": 0.14624768344284225,
+   "sigma_si_lambda_LZ_ceiling_cm2": 1.5000795959029547e-47,
+   "sigma_si_lambda_ref_cm2": 6.475019240364986e-71,
+   "sigma_si_thermique_cm2": 3.774960257462419e-45,
+   "t_en_tP": 1.0,
+   "v_front_sur_c": 2.8284271247461903
+  },
+  {
+   "ancre": "clic=t_P (convention de la prose)",
+   "base": "mesuree_par_la_machine",
+   "lambda_lambda_ref_sur_lz": 4.287230556183587e-24,
+   "m_B_GeV": 82.52954479902644,
+   "m_nu_eV": 0.07898824943180643,
+   "sigma_si_lambda_LZ_ceiling_cm2": 1.4898458618093986e-47,
+   "sigma_si_lambda_ref_cm2": 6.4308458342753816e-71,
+   "sigma_si_thermique_cm2": 3.7492069977059874e-45,
+   "t_en_tP": 1.0,
+   "v_front_sur_c": 2.8284271247461903
+  },
+  {
+   "ancre": "cellule = 2 l_P (Axiome 1)",
+   "base": "rendue_par_la_QFT",
+   "lambda_lambda_ref_sur_lz": 4.249688520873844e-24,
+   "m_B_GeV": 59.285431804178124,
+   "m_nu_eV": 0.07312384172142113,
+   "sigma_si_lambda_LZ_ceiling_cm2": 1.4767997134352577e-47,
+   "sigma_si_lambda_ref_cm2": 6.374532781310767e-71,
+   "sigma_si_thermique_cm2": 3.7163762787495737e-45,
+   "t_en_tP": 2.0,
+   "v_front_sur_c": 1.4142135623730951
+  },
+  {
+   "ancre": "cellule = 2 l_P (Axiome 1)",
+   "base": "mesuree_par_la_machine",
+   "lambda_lambda_ref_sur_lz": 4.192445193227933e-24,
+   "m_B_GeV": 41.26477239951322,
+   "m_nu_eV": 0.03949412471590322,
+   "sigma_si_lambda_LZ_ceiling_cm2": 1.4569072132088695e-47,
+   "sigma_si_lambda_ref_cm2": 6.2886677898419e-71,
+   "sigma_si_thermique_cm2": 3.666316669925299e-45,
+   "t_en_tP": 2.0,
+   "v_front_sur_c": 1.4142135623730951
+  },
+  {
+   "ancre": "borne de vitesse, rayon causal sqrt(2)",
+   "base": "rendue_par_la_QFT",
+   "lambda_lambda_ref_sur_lz": 4.195365424901392e-24,
+   "m_B_GeV": 41.921130854306966,
+   "m_nu_eV": 0.05170636434762867,
+   "sigma_si_lambda_LZ_ceiling_cm2": 1.4579220163591108e-47,
+   "sigma_si_lambda_ref_cm2": 6.293048137352087e-71,
+   "sigma_si_thermique_cm2": 3.66887042878701e-45,
+   "t_en_tP": 2.8284271247461903,
+   "v_front_sur_c": 1.0
+  },
+  {
+   "ancre": "borne de vitesse, rayon causal sqrt(2)",
+   "base": "mesuree_par_la_machine",
+   "lambda_lambda_ref_sur_lz": 4.116282963036309e-24,
+   "m_B_GeV": 29.178600387815276,
+   "m_nu_eV": 0.02792656340364239,
+   "sigma_si_lambda_LZ_ceiling_cm2": 1.4304402476491317e-47,
+   "sigma_si_lambda_ref_cm2": 6.174424444554463e-71,
+   "sigma_si_thermique_cm2": 3.59971237546218e-45,
+   "t_en_tP": 2.8284271247461903,
+   "v_front_sur_c": 1.0
+  },
+  {
+   "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+   "base": "rendue_par_la_QFT",
+   "lambda_lambda_ref_sur_lz": 4.1264945575958554e-24,
+   "m_B_GeV": 30.386158653109977,
+   "m_nu_eV": 0.03747889807417096,
+   "sigma_si_lambda_LZ_ceiling_cm2": 1.4339888559401116e-47,
+   "sigma_si_lambda_ref_cm2": 6.189741836393783e-71,
+   "sigma_si_thermique_cm2": 3.608642471774628e-45,
+   "t_en_tP": 3.9021340262837305,
+   "v_front_sur_c": 0.7248411012268318
+  },
+  {
+   "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+   "base": "mesuree_par_la_machine",
+   "lambda_lambda_ref_sur_lz": 4.0206201240022574e-24,
+   "m_B_GeV": 21.149848837361684,
+   "m_nu_eV": 0.020242320970977085,
+   "sigma_si_lambda_LZ_ceiling_cm2": 1.397196669307338e-47,
+   "sigma_si_lambda_ref_cm2": 6.030930186003386e-71,
+   "sigma_si_thermique_cm2": 3.516054689964117e-45,
+   "t_en_tP": 3.9021340262837305,
+   "v_front_sur_c": 0.7248411012268318
+  }
+ ],
+ "duree_s": 1.0,
+ "invisible_tous_les_coins": true,
+ "smoke": false,
+ "status": "PORTEUR-ANCRES-CONSIGNE"
+}
