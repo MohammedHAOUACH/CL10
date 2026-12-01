@@ -76,10 +76,10 @@ all are green on the current tree: `Build completed successfully (18280 jobs)`,
 (gardes 7/7)`. The eight figures of that paper redraw **byte-identical** under
 `CL10_BACKEND=numpy`, so the whole core reproduces on a machine with no GPU.
 
-The **phenomenology** is the consolidated paper's layer: the 475 experiments of
+The **phenomenology** is the consolidated paper's layer: the 476 experiments of
 [`experiments/`](experiments/README.md) — measured numbers with named residuals,
 pre-registered and replayed, but not of the same rank as the identities above.
-Its rollup is labelled, not polished: the current one records **464 PASS of 475**,
+Its rollup is labelled, not polished: the current one records **465 PASS of 476**,
 nine experiments rendering their own recorded negative verdict and two artifacts
 retired, so the runner's hard-tier line reads `FAILED`.
 [`doc/reproduction.md`](doc/reproduction.md) states exactly what a machine without
@@ -183,7 +183,7 @@ CL10/
 │   ├── uvrunning.py          # the UV-bounded discrete RG: the coarse-graining tower U^(2^p) is bounded (no Landau pole); the coupling values stay open (O4)
 │   ├── four_limits.py        # the four limits and their common object (V59): bookkeeping that groups the residuals, not a derivation
 │   └── paths.py              # the experiment-path resolver: an experiment is addressed by name, never by category
-├── experiments/              # the verification program: 475 numbered experiments in 17 categories — each with its pre-registration, its script and its JSON verdict next to the code; the provenance registry every printed number replays from (the 3 of `alt_step` are exploration; retired experiments live in the git history)
+├── experiments/              # the verification program: 476 numbered experiments in 17 categories — each with its pre-registration, its script and its JSON verdict next to the code; the provenance registry every printed number replays from (the 3 of `alt_step` are exploration; retired experiments live in the git history)
 │       ├── algebra_root/     # the root, the 36-level cell definition (V196), the closure of the coupling, the provenance audit
 │       ├── spacetime_matter/ # the (1+3) subalgebra, one anomaly-free generation, the 45, the mirror, the flavour structure
 │       ├── dynamics_spectrum/ # unitarity, the causal radius, the n-particle sector, the doubling, the node geometry, the cone isotropy no-gos (V115/V118/V142), the graviton content, the continuum census, the icosahedral shift module (V212–V217, V219, V220) and its covariant Clifford-bond cell (V225–V228), the paired-sector reality-interface and interaction cuts (V366–V372)
@@ -207,7 +207,7 @@ CL10/
 │   ├── young/                # the Young double-slit as a single-electron measurement (Fig. 1)
 │   ├── hydrogen/             # the 3-D hydrogen atom + the CL10 photon (Fig. 2): the levels are the real Rydberg eigenstates (an INPUT), the photon is the CL10 free massless field; the video/stills are `python -m simulation.hydrogen`, the Fig. 2 panels are the V62 product
 │   └── blackhole/            # the black-hole visualization (`python -m simulation.blackhole`)
-├── run_validation.py         # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 475), writes the hard-tier verdict
+├── run_validation.py         # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 476), writes the hard-tier verdict
 ├── run_figures.sh            # the 33 figures on the pinned GPU card (aborts if the card is too full for cupy)
 └── results/
     ├── README.md                   # what is tracked (the verdicts) and what is regenerable (the logs)
@@ -281,7 +281,7 @@ h = cl10.clifford.generators() # the 10 Cl(10) generators (10 x 32x32)
 ```bash
 cd CL10
 source .venv/bin/activate        # GPU (cupy) if installed, else CPU
-python3 run_validation.py # incremental gate: re-runs only new or changed experiments (--full re-runs all 475), prints the verdict; live progress bar
+python3 run_validation.py # incremental gate: re-runs only new or changed experiments (--full re-runs all 476), prints the verdict; live progress bar
                                  # on a terminal (--no-bar for plain output)
 python3 run_validation.py V142_frame_averaging V141_regular_link_quintet_coupling
                                  # single experiments by exact directory name (the summary still folds every
@@ -308,7 +308,7 @@ python3 -m pytest tests/         # the engine invariants as an executable guard 
 
 The paper states the **seven criteria** a unification claim must meet (with the
 paper's own verdict on each), the **ten open problems** (O1–O10) and the
-**ten falsifiers** (F1–F10). `run_validation.py` gates the **475** experiments
+**ten falsifiers** (F1–F10). `run_validation.py` gates the **476** experiments
 of `experiments/` (17 categories — the provenance registry of every number
 either paper prints: the founding suites, the root-rebuild, elected-theory,
 module-tribunal, carrier, cubond and mu-supply arcs, and the value passes
@@ -380,7 +380,7 @@ from measured inputs); **10 open residuals** (O1–O10).
   0.605), and no second-order bond number: the superexchange shift misses at
   0.577 and its combination with flux and Cartan shift at 3.46, $R^2 \le 0.30$
   (V145/V146).
-- **Dark matter (O7/F7).** The dark matter is a level of the cell: the neutral singlet sector $B$ (Axiom 1, `cl10/cell.py`) at the derived ladder rung-10 mass $118.57$ GeV, exactly stable under the B-parity of the cell - the spinor module provably carries no qualifying state (the grading theorem and the mass census of V194; the census itself is V66/V75, $0$ survivors over $720$ angles). The relic abundance is a **computed** number: freeze-in through the singlet-Higgs portal at $\lambda_B = 4.06\times10^{-14}$ gives $\Omega h^2 = 0.120$, the observed value, with $\sigma_{\rm SI} = 6.5\times10^{-71}$ cm$^2$ - direct-detection invisible (V193, V195); the thermal branch ($\lambda_B = 0.31$) is excluded by LZ, the root-supplied couplings give $\Omega h^2 = 0.081$-$0.156$, and every bond-number portal predicts $2.5\times10^{-45}$-$6.3\times10^{-41}$ cm$^2$, above the LZ-class bound (V147/V148). The nodal-plane density $D = 1485$ enhances the final-state phase space by $(100/m)^3$-type factors the standard curve cannot see. One number in the sector is open: the portal strength $\lambda_B$ (O7), the only quantity the root does not supply.
+- **Dark matter (O7/F7).** The dark matter is a level of the cell: the neutral singlet sector $B$ (Axiom 1, `cl10/cell.py`) at the ladder rung-10 mass $82.53$ GeV on the loop the automaton measures for itself ($118.57$ GeV on the loop the Standard Model lends - `V566` brackets $21.15$-$118.57$ GeV over the four scale anchors the ladder stands on), exactly stable under the B-parity of the cell - the spinor module provably carries no qualifying state (the grading theorem and the mass census of V194; the census itself is V66/V75, $0$ survivors over $720$ angles). The relic abundance is a **computed** number: freeze-in through the singlet-Higgs portal at $\lambda_B = 4.06\times10^{-14}$ gives $\Omega h^2 = 0.120$, the observed value, with $\sigma_{\rm SI} = 6.5\times10^{-71}$ cm$^2$ - direct-detection invisible (V193, V195); the thermal branch ($\lambda_B = 0.31$) is excluded by LZ, the root-supplied couplings give $\Omega h^2 = 0.081$-$0.156$, and every bond-number portal predicts $2.5\times10^{-45}$-$6.3\times10^{-41}$ cm$^2$, above the LZ-class bound (V147/V148). The nodal-plane density $D = 1485$ enhances the final-state phase space by $(100/m)^3$-type factors the standard curve cannot see. One number in the sector is open: the portal strength $\lambda_B$ (O7), the only quantity the root does not supply.
 - **Baryogenesis (O5/F6).** The heavy-neutrino decay is in equilibrium
   ($\Gamma_N/H \simeq 4.6$ at $y = 1/8$); the automaton satisfies **none** of
   the three Sakharov conditions (a computed theorem: every CP-odd invariant

@@ -33,7 +33,7 @@ assignment is the config block `cell` (rung_A = 3, rung_B = 10): the ladder of
 Section 12.4, read as the on-site phases of the singlet levels - a level's
 mass is the phase it carries.
 
-    A: rung 3, m_A = M_P*loop^3 = 2.4467e9 GeV   - the seesaw singlet
+    A: rung 3, m_A = M_P*loop^3 = 9.6132e13 GeV   - the seesaw singlet
                                                         (Section 12.3)
     B: rung 10, m_B = M_P*loop^10 = 118.57 GeV   - the dark matter
                                                         (Section 12.2)

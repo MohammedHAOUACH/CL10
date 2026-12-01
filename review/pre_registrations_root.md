@@ -15615,3 +15615,58 @@ Pool(32) copie de V557)
   pas le datum en forme de quotient.
 - PRECEDENTS : V557 (grille + pentes secantes + Pool 32), V564
   (313/295 exact), V533 (fenetre), V206/V209 (machine, ancres).
+
+## V566 - ancre-de-l-echelle-duree-d-un-clic (booking 2026-12-01,
+ordre auteur « je veux un automate qui predit le reel » ; 151e
+experience ; reservations review/pre_registrations_root.md, V566 ;
+idiom table+gardes copie de V565, aucune GPU)
+
+- QUESTION. L'echelle de toute l'echelle est porte par UNE
+  identification non nommee : l'echelle publiee `m = M_P*loop^n`
+  suppose qu'un clic vaut `t_P` (facteur 1), alors que l'Axiome 1
+  declare la cellule `a = 2 l_P` (facteur 2 a vitesse 1), que le
+  rayon causal certifie est `sqrt(2)` cellules/clic (facteur
+  `2*sqrt(2)` a la borne de vitesse), et que l'entropie de liaison
+  V101 (`S_bond = ln 45`) donne `G = 1/(4 ln 45)` donc une cellule
+  `a = 2*sqrt(ln 45) = 3,9021 l_P` (facteur 3,9021). Aucun de ces
+  facteurs n'est un parametre libre — tous sont des objets certifies.
+  Mesure : quel facteur d'ancre est paye par quel objet certifie, et
+  ce que deviennent `m_A`, `m_B`, `m_nu` selon l'ancre ET selon la
+  base de l'echelle (`loop` = `1/(16 pi)` rendu par la QFT, ou
+  `F_10 = 0,019186391026184534` mesure par la machine elle-meme,
+  ecart 3,56 %).
+- PILOTES consignes a l'inscription : (P1) `S_ground` de V101 rejoue
+  `ln 45` <= 1e-9 ; (P2) l'ancre propre bookee
+  `F10_anchor_from_the_paper = 0,019186391026184534` rejouee <= 1e-15
+  et `LOOP = 1/(16 pi)` rejouee <= 1e-15 ; (P3) `M_P = 1,22089e19`
+  GeV (declare) ; (P4) l'ancre declaree (facteur 1, base rendue)
+  rejoue le chiffre publie `118,57` GeV a 5e-3 pres et `9,6132e13`
+  GeV a 0,05 % — l'experience devient l'artefact de ces nombres de
+  prose, aujourd'hui non bookes.
+- MESURE (liste figee, table 4 ancres x 2 bases) : facteurs `t =
+  {1, 2, 2*sqrt(2), 2*sqrt(ln 45)}` ; `m_X(t, base) = (M_P/t)*base^X`
+  pour `X` dans le livre de rung booke `{3, 10}` ; identique see-saw
+  `m_nu = m_B^2/m_A` en eV par coin ; gravite derivee `G = 1/(4 ln 45)`,
+  `16 pi G`, `4 ln 45`, `a/l_P = 2 sqrt(ln 45)`. Comparaison aux
+  ancres mesurees DECLAREES (jamais ajustees) : `sqrt|dm2_31| = 5,0e-2`
+  eV, `sum m_nu < 0,12` eV, `M_X = 1,77647030754584e16` GeV (V133
+  control_half_25). Statut booke : `ANCRE-CONDITIONNELLE` si les
+  gardes tiennent (l'ancre est encadree, l'identification manquante
+  est nommee), `ANCRE-HORS-GARDE` si une garde tombe ; rouge
+  `MESURE-HORS-CADRE` si une entree manque.
+- GARDES E_false bookees. (1) P1/P2/P4 ci-dessus ; (2) `4 ln 45 =
+  15,2266` a 1e-4 et `16 pi G = 3,3012` a 1e-4 (nombres de prose de
+  la Section 9, ici rejoues) ; (3) le rapport `2*sqrt(ln 45)/2 =
+  sqrt(ln 45)` egal a `3,9021/2` a 1e-4 ; (4) toute ancre candidate
+  laisse la coupure `M_P/t` AU-DESSUS de l'echelle de rencontre bookee
+  `1,77647030754584e16` GeV (sinon la rencontre est hors theorie) ;
+  (5) `m_nu` de la table est bien `m_B^2/m_A` rejoue au bit pres.
+- RESERVE bookee : PAS une derivation de l'unite. L'identification
+  manquante est nommee noir sur blanc (« une liaison = une aire de
+  Planck ») ; l'experience encadre le chiffre phare par sa
+  dependence d'ancre et consigne que `118,57` GeV est le resultat de
+  la base `1/(16 pi)` rendue par la QFT, pas de la base mesuree par
+  la machine (`82,53` GeV a l'ancre declaree).
+- PRECEDENTS : V101 (entropie de liaison ln 45), V133 (echelle de
+  rencontre), V202/V126 + LEAN/loop_weight_residuals (poids de
+  boucle propre), V565/V557 (format table + gardes).

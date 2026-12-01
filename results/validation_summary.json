@@ -1,6 +1,6 @@
 {
-  "n": 475,
-  "n_pass": 464,
+  "n": 476,
+  "n_pass": 465,
   "n_inconclusive": 0,
   "n_no_verdict": 2,
   "n_failed": 9,
@@ -12,7 +12,7 @@
   "hard_tier": false,
   "hard_tier_inconclusive": [],
   "hard_tier_n": 233,
-  "n_untiered": 185,
+  "n_untiered": 186,
   "untiered": [
     "V100_vertex_correction",
     "V101_bond_current_ground_state",
@@ -165,6 +165,7 @@
     "V563_cycle_un_cordes_trois",
     "V564_splitting_rationnel",
     "V565_quotients_lectures",
+    "V566_ancre_echelle",
     "V64_desert",
     "V65_wilson",
     "V66_dm_identity",
@@ -2065230,6 +2065231,213 @@
         "status": "QUOTIENTS-DANS-FENETRE",
         "duree_s": 228.4,
         "smoke": false,
+        "pass": true,
+        "inconclusive": false,
+        "wall_time": null,
+        "tier": null
+      }
+    },
+    {
+      "id": "V566_ancre_echelle",
+      "dir": "V566_ancre_echelle",
+      "tier": null,
+      "property": null,
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "ANCRE-CONDITIONNELLE",
+      "returncode": null,
+      "crashed": false,
+      "stale": false,
+      "wall_time": null,
+      "backend": null,
+      "verdict": {
+        "ancre_manquante": "une liaison = une aire de Planck : c'est cette identification qui choisirait t = 2 sqrt(ln 45) ; elle est declaree entree du secteur gravitationnel, pas derivee du root",
+        "checks": [
+          {
+            "detail": "ecart 1.332e-15",
+            "name": "G1_S_bond_rejoue_ln45",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "G2_ancre_propre_rejouee",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "G3_loop_nat_rejoue_1_sur_16pi",
+            "pass": true
+          },
+          {
+            "detail": "4ln45=15.2266 16piG=3.3012",
+            "name": "G4_prose_gravite_rejouee",
+            "pass": true
+          },
+          {
+            "detail": "a/l_P=3.9021",
+            "name": "G5_facteur_cellule_sqrt_ln45",
+            "pass": true
+          },
+          {
+            "detail": "m_B(ancre declaree, base QFT) = 118.5709 GeV",
+            "name": "G6_prose_m_B_rejouee",
+            "pass": true
+          },
+          {
+            "detail": "m_A = 9.613178e+13 GeV",
+            "name": "G7_prose_m_A_rejoue",
+            "pass": true
+          },
+          {
+            "detail": "min coupure 3.1288e+18 vs M_X 1.7765e+16 GeV",
+            "name": "G8_coupure_dessus_rencontre",
+            "pass": true
+          },
+          {
+            "detail": "m_nu = 0.146248 eV",
+            "name": "G9_seesaw_rejoue",
+            "pass": true
+          }
+        ],
+        "deficit_pourcent": 3.558679845180057,
+        "duree_s": 0.9,
+        "flagship": {
+          "m_A_base_QFT_GeV": 96131777036496.42,
+          "m_B_base_QFT_GeV": 118.57086360835625,
+          "m_B_base_machine_GeV": 82.52954479902644,
+          "m_B_encadre_GeV": [
+            21.149848837361684,
+            118.57086360835625
+          ],
+          "m_nu_encadre_eV": [
+            0.020242320970977085,
+            0.14624768344284225
+          ],
+          "publie_118_57_rejoue": true,
+          "publie_9_6132e13_rejoue": true
+        },
+        "gravite": {
+          "16piG": 3.301151769595781,
+          "4ln45": 15.226649959081278,
+          "G_1_sur_4ln45": 0.06567432775346577,
+          "S_bond_booked": 3.8066624897703183,
+          "a_over_lP": 3.9021340262837305,
+          "ln45_exact": 3.8066624897703196
+        },
+        "rapport_bases": 0.9644132015481994,
+        "rungs_booked": [
+          3,
+          10
+        ],
+        "smoke": false,
+        "status": "ANCRE-CONDITIONNELLE",
+        "table_ancre_x_base": [
+          {
+            "ancre": "clic=t_P (convention de la prose)",
+            "base": "rendue_par_la_QFT",
+            "coupure_GeV": 1.22089e+19,
+            "justification": "l'echelle publiee m = M_P*loop^n suppose un clic = t_P",
+            "loop": 0.019894367886486918,
+            "m_A_GeV": 96131777036496.42,
+            "m_B_GeV": 118.57086360835625,
+            "m_nu_eV": 0.14624768344284225,
+            "m_nu_sur_dm2_31": 2.924953668856845,
+            "sum_mnu_sur_plafond": 3.656192086071057,
+            "t_en_tP": 1.0
+          },
+          {
+            "ancre": "clic=t_P (convention de la prose)",
+            "base": "mesuree_par_la_machine",
+            "coupure_GeV": 1.22089e+19,
+            "justification": "l'echelle publiee m = M_P*loop^n suppose un clic = t_P",
+            "loop": 0.019186391026184534,
+            "m_A_GeV": 86229607742032.78,
+            "m_B_GeV": 82.52954479902644,
+            "m_nu_eV": 0.07898824943180643,
+            "m_nu_sur_dm2_31": 1.5797649886361287,
+            "sum_mnu_sur_plafond": 1.974706235795161,
+            "t_en_tP": 1.0
+          },
+          {
+            "ancre": "cellule = 2 l_P (Axiome 1)",
+            "base": "rendue_par_la_QFT",
+            "coupure_GeV": 6.10445e+18,
+            "justification": "a vitesse 1, un clic franchit une cellule de 2 l_P",
+            "loop": 0.019894367886486918,
+            "m_A_GeV": 48065888518248.21,
+            "m_B_GeV": 59.285431804178124,
+            "m_nu_eV": 0.07312384172142113,
+            "m_nu_sur_dm2_31": 1.4624768344284225,
+            "sum_mnu_sur_plafond": 1.8280960430355284,
+            "t_en_tP": 2.0
+          },
+          {
+            "ancre": "cellule = 2 l_P (Axiome 1)",
+            "base": "mesuree_par_la_machine",
+            "coupure_GeV": 6.10445e+18,
+            "justification": "a vitesse 1, un clic franchit une cellule de 2 l_P",
+            "loop": 0.019186391026184534,
+            "m_A_GeV": 43114803871016.39,
+            "m_B_GeV": 41.26477239951322,
+            "m_nu_eV": 0.03949412471590322,
+            "m_nu_sur_dm2_31": 0.7898824943180643,
+            "sum_mnu_sur_plafond": 0.9873531178975805,
+            "t_en_tP": 2.0
+          },
+          {
+            "ancre": "borne de vitesse, rayon causal sqrt(2)",
+            "base": "rendue_par_la_QFT",
+            "coupure_GeV": 4.31649799041422e+18,
+            "justification": "le pas saute sqrt(2) cellules par clic ; a = 2 l_P",
+            "loop": 0.019894367886486918,
+            "m_A_GeV": 33987715715009.92,
+            "m_B_GeV": 41.921130854306966,
+            "m_nu_eV": 0.05170636434762867,
+            "m_nu_sur_dm2_31": 1.0341272869525733,
+            "sum_mnu_sur_plafond": 1.2926591086907169,
+            "t_en_tP": 2.8284271247461903
+          },
+          {
+            "ancre": "borne de vitesse, rayon causal sqrt(2)",
+            "base": "mesuree_par_la_machine",
+            "coupure_GeV": 4.31649799041422e+18,
+            "justification": "le pas saute sqrt(2) cellules par clic ; a = 2 l_P",
+            "loop": 0.019186391026184534,
+            "m_A_GeV": 30486770186723.695,
+            "m_B_GeV": 29.178600387815276,
+            "m_nu_eV": 0.02792656340364239,
+            "m_nu_sur_dm2_31": 0.5585312680728477,
+            "sum_mnu_sur_plafond": 0.6981640850910598,
+            "t_en_tP": 2.8284271247461903
+          },
+          {
+            "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+            "base": "rendue_par_la_QFT",
+            "coupure_GeV": 3.1287751568152494e+18,
+            "justification": "G = 1/(4 ln 45) : une liaison = une aire de Planck",
+            "loop": 0.019894367886486918,
+            "m_A_GeV": 24635693287052.285,
+            "m_B_GeV": 30.386158653109977,
+            "m_nu_eV": 0.03747889807417096,
+            "m_nu_sur_dm2_31": 0.7495779614834192,
+            "sum_mnu_sur_plafond": 0.936972451854274,
+            "t_en_tP": 3.9021340262837305
+          },
+          {
+            "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+            "base": "mesuree_par_la_machine",
+            "coupure_GeV": 3.1287751568152494e+18,
+            "justification": "G = 1/(4 ln 45) : une liaison = une aire de Planck",
+            "loop": 0.019186391026184534,
+            "m_A_GeV": 22098064074994.15,
+            "m_B_GeV": 21.149848837361684,
+            "m_nu_eV": 0.020242320970977085,
+            "m_nu_sur_dm2_31": 0.4048464194195417,
+            "sum_mnu_sur_plafond": 0.5060580242744271,
+            "t_en_tP": 3.9021340262837305
+          }
+        ],
         "pass": true,
         "inconclusive": false,
         "wall_time": null,
