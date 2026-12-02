@@ -15715,3 +15715,109 @@ carte analytique V148/V195, aucune GPU)
   derivation reste l'identification « une liaison = une aire de Planck ».
 - PRECEDENTS : V566 (les 8 coins), V193/V195 (portal, `sigma_SI`,
   `mu_red`, ceiling LZ), V148 (la carte directe), V123 (le gel).
+
+## V568 - gel-ancre-resolue (booking 2026-12-01, ordre auteur
+« fait le alors » ; 153e experience ; reservations
+review/pre_registrations_root.md, V568 ; idiom V567, import de V193,
+aucune GPU)
+
+- QUESTION. L'item ouvert nomme par V567 et par l'entree du registre
+  du 01/12 : le `lambda` qui rend `Omega h^2 = 0,120` a une masse
+  deplacee (ancres V566) demande l'integrale de gel V193 re-evaluee,
+  pas simulee par une loi d'echelle. Mesure : re-evaluer le mecanisme
+  d'enregistrement de V193 (noyau `K1 p_f`, variante D-off — la seule
+  solution enregistree sous le plafond LZ) aux 8 coins ancre x base de
+  V566, grilles figees identiques (table NX=256, nsub=8000, x lineaire
+  de 1 a 80, trapz, meme code par import du module V193, `M_S`
+  pilote par coin), resoudre `lambda_sol(m) = sqrt(0,120 / C_FI(m))`,
+  lire la carte V148 au couple re-evalue et au `mu` recompte, et
+  verifier que le regime auto-coherent reste le gel a chaque coin.
+- PILOTES consignes a l'inscription : (P1) rejouer le coin booke —
+  le `C_FI` re-evalue egale le booke `7,271690157965049e25` a 1e-3
+  relatif, `lambda_sol` egale le booke `4,0623088619285984e-14` a
+  1e-3 relatif, `sigma` egale le booke `6,482041867030838e-71` a
+  1e-2 relatif (la machine de re-evaluation est la meme que
+  l'enregistrement) ; (P2) `M_N` dans [0,90 ; 0,98] GeV par inversion
+  du `mu_red` booke (entree saine) ; (P3) regime : `lambda_sol <=
+  lambda_th` (auto-coherence du gel) aux 8 coins — pas de bascule
+  vers le gel-de-gel ; (P4) ancres admissibles (`t >= 2 sqrt(2)`) :
+  `sigma_SI` au couple re-evalue sous `1e-15` du plafond LZ —
+  marge figee a l'inscription, 8 ordres sous les 23,4.bookes, parce
+  que le couple bouge ; (P5) branche thermique : `sigma(0,31)`
+  strictement au-dessus de `2 x LZ` aux 8 coins ; (P6) monotonie
+  stricte : `C_FI` strictement croissant avec la masse du porteur sur
+  les 8 coins (direction de suppression du bain — prediction figee ;
+  si elle casse, c'est un resultat).
+- MESURE (liste figee) : table des 8 coins — `m_B`, `C_FI`
+  re-evalue, `lambda_sol`, `lambda_th`, regime, `sigma_SI` au couple
+  re-evalue et a `0,31`, marge a LZ ; nombre consigne : le `lambda`
+  re-evalue au coin elu (ancre `2 sqrt(2)`, base rendue — celle qui
+  rend la lise publiee a `t = 1`) et son rapport a la lecture naive
+  « prefacteur seul » `lambda ∝ m^(-1/2)`-ish que la prose aurait
+  utilisee sans l'integrale.
+- RESERVE consignee : PAS de re-fit — aucun nombre publie ne bouge
+  (le re-ancrage global est une tache itemisee du registre) ; le
+  verdict consigne la re-evaluation, verte ou non.
+- Statut booke : `GEL-ANCRE-CONSIGNE` (toutes les gardes vertes),
+  `GEL-ANCRE-HORS-GARDE` sinon ; rouge `MESURE-HORS-CADRE` si une
+  entree manque.
+- PRECEDENTS : V193 (l'integrale, le mecanisme d'enregistrement),
+  V566/V567 (les 8 coins, l'eligence `2 sqrt(2)`), V148/V195 (la
+  carte directe, le `mu_red`), V123 (les noyaux), V101 (`ln 45`).
+
+## V569 - derive-boucle-scan-sans-parametre (booking 2026-12-01, ordre auteur
+« derive le facteur de boucle » ; 154e experience ; reservations
+review/pre_registrations_root.md, V569 ; aucune GPU)
+
+- QUESTION. L'item ouvert nomme par le papier court et par le
+  compagnon `loop_weight_residuals.py` : le facteur `1/(16 pi)` est
+  encadre, jamais derive — le facteur entier `16` est certifie
+  (somme des multiplicites de la table de charge, `loop_sixteen_certified`),
+  le `pi` est un facteur de la mesure, la mesure plate s'annule
+  exactly (`haar_classSum_vanishes`), la recursion de decimation ne
+  peut pas diviser les angles (Theoreme 11), et nulle fraction de
+  denominateur <= 10^6 ne tombe dessus. L'experience fige la liste
+  complete atterrssages sans parametre libre sur les donnees certifiees
+  et la court une fois : une mesure de la construction atterrit-elle
+  sur la cible sans parametre libre ?
+- MESURE (liste figee) : (L0) controle — `16 x (1/pi)` en float64,
+  la boussole du split, atterrit trivialement, consignee comme
+  controle ; (L1) Parseval exacte sur la table `kTable` lisee du
+  source Lean (Fraction), matchee au `mean_square` du compagnon ;
+  (L2) famille gaussienne canonique `(2pi)^(-d/2)` pour
+  `d` dans {1, 3, 4, 6, 45} et constantes de bulle `{1/(4pi), 1/(8pi),
+  1/(16 pi^2), 1/(32 pi^2)}` ; (L3) valeurs exactes de l'horloge :
+  `59049/59049` a `eta = 0`, `237/59049` aux multiples impairs de
+  `pi/4` (l'horloge implantee), `1/59049` a `pi/2` — valeurs bookes
+  decidees au noyau ; (L4) totaux float64 du recensement V126 sur la
+  fenetre certifiee `n = 8..12` (artefact officiel unique) ; (L5) atterrissage
+  en fractions continues, denominateur <= 10^6 ; (L6) achevements
+  factoriels exacts `3^10/10!` et `S_10/10!` (Fraction) ; (L7) rates
+  de survie par lettre (`letterRows`, 1024 monomes — fractions
+  exactes ; la moyenne ponderee est `rate x moyenne plate = 0`) ;
+  (L8) livres d'orbites : `8/195625` (frappes/paires bookees).
+- GARDES figees a l'inscription : (P1) Parseval L1 egale le
+  `mean_square` du compagnon `0,020175513140366336` a 1e-15 absolu
+  (la table lisee est bien la table mesuree) ; (P2) la fraction
+  continue L5 reproduit le `18634/936647` du compagnon et son erreur
+  `2,3762276868399823e-12` a 1e-15 ; (P3) `wordBook` : `S_10` lu du
+  source Lean egale `55326` egale le `surviving` du recensement V126
+  a `n = 10` (artefact officiel unique, pas de smoke) ; (P4) toutes
+  les atterrissages exactes (L1, L3, L6, L7, L8) sont des rationnels
+  — le noyau prouve qu'aucun ne vaut la cible
+  (`loop_target_not_rational`) ; inegalites strictes consignees ;
+  (P5) la table des atterrissages est complete vis-a-vis de la liste
+  figee, aucun ajout apres coup.
+- Statut booke : `DERIVE-BOUCLE-CONSIGNE` (toutes les gardes vertes
+  et aucun atterrissage non-controle dans 1e-9 relatif de
+  `0,019894367886486918`) ; `DERIVE-BOUCLE-TOMBE` si un atterrissage
+  non-controle tombe dans 1e-9 relatif — le nombre ne serait alors
+  plus une entree declaree ; rouge `MESURE-HORS-CADRE` si une entree
+  manque.
+- RESERVE consignee : PAS de re-fit — aucun nombre publie ne bouge ;
+  les manuscrits ne sont pas touches par cette experience ; le
+  verdict consigne l'atterrissage, tombe ou non.
+- PRECEDENTS : V200 (le fonctionnel, l'ancre imprimee), V126 (le
+  recensement, les chiffres float64), V548/V549/V539/V556 (les
+  livres), `loop_weight_residuals.py` (le split 16 x 1/pi), V568
+  (l'idiome : faire sortir un nombre non booke du calcul).

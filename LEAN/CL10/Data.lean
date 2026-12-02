@@ -991,6 +991,15 @@ projector (`den` from the eigenvalue gaps of `(-32, -12, 4)`, i.e. `720`, `-320`
 def letterDen : List Int := [1139973655678156800, -506654958079180800, 911978924542525440]
 
 /--
+The Lagrange denominator of each exact `T.L` projector — the eigenvalue gaps
+of `(-32, -12, 4)`; the bond trace `letterDen lam` is `45 * den_lam * 2^45` (the exporter
+asserts the law on all three letters before emission). Read from
+`LEAN/sector_letters.json`;
+`CL10.Words.letter_denominator_is_the_projector_law` decides it.
+-/
+def projectorDen : List Int := [720, -320, 576]
+
+/--
 The level split of the three Casimir eigenspaces `-32, -12, 4` of `T.L`
 over its `32 x 45 = 1440` levels: `(32, 288, 1120)`, the ranks of the exact
 projectors (`LEAN/sector_letters.py`, cross-checked there against `V126
@@ -1015,3 +1024,862 @@ order-eight closure at the quarter clock (`data.fermetures_pi4`): `1` canonical,
 stage reversals, `24` of the `200` shuffles.
 -/
 def closedComposition : List Nat := [1, 44, 1, 7, 2, 24]
+
+/--
+The ladder rungs `[0, 3, 10, 17]` of the certified mass ladder:
+`data.ladder_rows` of `v197_rung_arithmetic.json`, rows
+`Planck (rung 0)`, `singlet A (seesaw)`, `singlet B (dark matter)`,
+`bare neutrino m_D^2/M_N`, in that order; the exporter asserts each booked
+`rung` against it.
+-/
+def ladderRungs : List Nat := [0, 3, 10, 17]
+
+/--
+The booked `value_gev` of those same four V197 ladder rows, in the
+same order, each as the exact rational of the decimal the artefact carries:
+`Planck`, `M_A`, `m_B`, and the bare `m_D^2/M_N` in GeV.
+-/
+def ladderValues : List Rat := [12208900000000000000 / 1, 4806588851824821 / 50, 18971338177337 / 160000000000, 7312384172142113 / 50000000000000000000000000]
+
+/--
+The F3 neutrino ladder mass in eV: `data.cell.m_nu_eV` of
+`v195_cell_redefinition.json` (the certificate realized: the same ladder
+mass `0.146248 eV` generated quadratically through the singlet A).
+-/
+def mNuEv : Rat := 584990733771369 / 4000000000000000
+
+/--
+The observed relic density `Omega_DM h^2 = 0.12`: `data.omega_obs`
+of `v54_dm_wimp.json`, exported as its exact rational `3 / 25`.
+-/
+def omegaObs : Rat := 3 / 25
+
+/--
+The freeze-in relic coefficient `C_FI` (Omega h^2 per lambda^2):
+`data.variants[0].C_FI_omega_per_lambda2` of `v193_freeze_in.json`.
+-/
+def cFi : Rat := 72716901579650490000000000 / 1
+
+/--
+The portal coupling solving the relic law,
+`data.variants[0].lambda_fi_solution` of `v193_freeze_in.json`
+(the booked `lambda_B = 4.06e-14`).
+-/
+def lambdaFi : Rat := 1269471519352687 / 31250000000000000000000000000
+
+/--
+The direct-detection cross-section at that solution,
+`data.variants[0].sigma_SI_at_fi_cm2` of `v193_freeze_in.json`.
+-/
+def sigmaFi : Rat := 3241020933515419 / 50000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+/--
+The thermal-branch overclosure: `Omega_h2_fo` at the thermal
+coupling, `data.variants[0].named_points.lambda_thermal.Omega_h2_fo` of
+`v193_freeze_in.json` (the `Omega` the `lambda_B ~ 0.31` branch would leave
+behind).
+-/
+def omegaFo : Rat := 8462120807390021 / 50000000
+
+/--
+The thermal-branch cross-section `data.variants[3].sigma_SI_at_to_cm2`
+of `v193_freeze_in.json` (the `sigma_SI` the thermal branch would show).
+-/
+def sigmaThermal : Rat := 6666236204262961 / 100000000000000000000000000000000000000000000000000000000000000000
+
+/--
+The LZ ceiling on the portal coupling,
+`data.constants.lambda_LZ_ceiling` of `v193_freeze_in.json`.
+-/
+def lzCeiling : Rat := 30533928189799 / 1562500000000000
+
+/--
+The fifteen relic readings of the bond-candidate scan, in the
+artefact's JSON order: `data.candidates[*].Omega` of
+`v147_relic_from_bond.json`, whose own verdict books `n_hits = 0` (asserted
+here; `CL10.Law.relic_band_empty` decides that none lands in the observed
+band).
+-/
+def relicOmegaBand : List Rat := [0 / 1, 3 / 500000, 1 / 500000, 1 / 250000, 7 / 1000000, 1 / 125000, 91 / 1000000, 19 / 1000000, 21 / 1000000, 39 / 1000000, 325601 / 1000000, 0 / 1, 143 / 1000000, 12291 / 500000, 99789 / 125000]
+
+/--
+The grade of the booked Majorana operator: `data.majorana.grade` of `v136_majorana_word.json`.
+-/
+def majoranaGrade : Nat := 5
+
+/--
+The number of grade components of that operator: `data.majorana.grade_components` of `v136_majorana_word.json`.
+-/
+def majoranaComponents : Nat := 32
+
+/--
+The weight-space dimension of that operator, `data.majorana.weight_space_dim` of `v136_majorana_word.json`.
+-/
+def majoranaDim : Nat := 1
+
+/--
+The squared norm of the Majorana operator: `data.majorana.norm2`
+of `v136_majorana_word.json`, booked as `20.0000000000001` — integral to the
+booked precision (asserted here), so the book is the exact integer `20` and
+the float slop stays in this exporter.
+-/
+def majoranaNormSq : Nat := 20
+
+/--
+The number of Higgs-10 vector weights, `data.majorana.higgs10_vector_weights` of `v136_majorana_word.json`.
+-/
+def higgs10Weights : Nat := 160
+
+/--
+The two-insertion Higgs-10 residual norm, `data.majorana.higgs10_two_insertion_residual_norm` of `v136_majorana_word.json`, as its exact rational.
+-/
+def higgs10Residual : Rat := 2236067977499793 / 500000000000000
+
+/--
+The cumulative span dims of the link word algebra, `k = 1..6`: `data.word.dims_Sk` of `v136_majorana_word.json`.
+-/
+def spanDims : List Nat := [45, 126, 208, 291, 352, 407]
+
+/--
+The odd-grade content of those spans, `k = 1..6`: `data.word.odd_Sk`
+of `v136_majorana_word.json` — booked as `0.` floats, exported as exact zeros
+(the Majorana channel carried by odd `k` in the link algebra is empty).
+-/
+def spanOddContent : List Nat := [0, 0, 0, 0, 0, 0]
+
+/--
+The odd grades of the vector 10 in the word algebra, `data.word.grades_vector10` of `v136_majorana_word.json`.
+-/
+def vector10Grades : List Nat := [1, 3, 5, 7, 9]
+
+/--
+The declared mass datum `313/295` as the exact rational it is
+written as: `ratio_exact` of `v564_splitting_rationnel.json` (the datum
+`125.20/118.00`); the exporter asserts it rounds to the certified float64
+booked below.
+-/
+def massDatum : Rat := 313 / 295
+
+/--
+The certified float64 of that datum, `2389197768418585/2251799813685248`
+(denominator `2^51`): the `Fraction strict` of the E1 check of
+`v564_splitting_rationnel.json`, booked there as equal to `fl(313/295)` bit for
+bit. The rounding is real — the dyadic is the float64 *of* the datum, never the
+datum itself.
+-/
+def datumDyadic : Rat := 2389197768418585 / 2251799813685248
+
+/--
+The implemented clock `1/5`: the `angle.branches.implemented` entry of
+`cl10/config.yaml`, read through the model's own loader.
+-/
+def clockBooked : Rat := 1 / 5
+
+/--
+The clock value that would reproduce the datum at the exponent `3/4`,
+`c_req_exact = (313/295)^(-4/3) = 0.9240672342937801733270287` in 50-digit
+arithmetic: the E2 check record of `v564_splitting_rationnel.json`, asserted
+there to round to the stored float64 `c_requise_exacte`.
+-/
+def clockReproducer : Rat := 9240672342937801733270287 / 10000000000000000000000000
+
+/--
+The contact of that clock value with the resolved clock-splitting
+window, in sigma: `ecart_sigma_exact` of `v564_splitting_rationnel.json` — the
+recomputed offset `0.1735852871015004`, which rounds to the `0.17359`
+`v541_horloge_splitting.json` books in `data.t1.ecart_sigma`
+(`0.17359263258883417`); the exporter asserts both roundings.
+-/
+def sigmaContact : Rat := 433963217753751 / 2500000000000000
+
+/--
+The best of the named candidate forms of the archived census, relative
+deviation from the datum: `1+3/16pi+3/(16pi)^2` of `ecarts_candidats_rel` of
+`v564_splitting_rationnel.json` — the minimum of the nine booked readings and
+the same reading the companion books as `declared_candidates_min_dev` in
+`LEAN/bz_residuals.json`; both are asserted here.
+-/
+def namedFormBest : Rat := 6924920127795527 / 50000000000000000000
+
+/--
+The best relative deviation of the `6510`-candidate census built from
+natural pairs of the two declared singlet phases and the ratio forms `r^(1/m)`:
+`ratio_dev_vs_313_295` of the `mass_ratio` block of `LEAN/bz_residuals.json`,
+the companion's archived product of record (its own `reproduced` flag is
+`false`; its booked `datum`/`datum_value` pair is asserted here).
+-/
+def censusBest : Rat := 486522599172177 / 125000000000000000
+
+/--
+The `1/0,0844` structural consign (the plateau width) of the
+`consignes_structure_non_jugees` block of `v564_splitting_rationnel.json`:
+the booked decimal `11.848341232227488` as the exact rational it is written
+as; its label is the exact rational `2500/211` (`0,0844` is `211/2500`), and
+the exporter asserts the reading still rounds to it.
+-/
+def consignPlateauWidth : Rat := 370260663507109 / 31250000000000
+
+/--
+The `12/11,3125` structural consign (the order on the raw V559
+slope) of the same block of `v564_splitting_rationnel.json`: the booked
+decimal `1.0607734806629834` as its exact rational; the label is exact too
+(`11.3125` is `181/16`, so the quotient is `192/181`), asserted here.
+-/
+def consignBruteSlope : Rat := 5303867403314917 / 5000000000000000
+
+/--
+The `100/45` structural consign (edges on the planes) of the same
+block of `v564_splitting_rationnel.json`: the booked decimal
+`2.2222222222222223` as its exact rational, asserted to round to the exact
+label `20/9`.
+-/
+def consignEdgesPlans : Rat := 22222222222222223 / 10000000000000000
+
+/--
+The `20/45` structural consign (actives on the planes) of the same
+block of `v564_splitting_rationnel.json`: the booked decimal
+`0.4444444444444444` as its exact rational, asserted to round to the exact
+label `4/9`.
+-/
+def consignActivePlans : Rat := 1111111111111111 / 2500000000000000
+
+/--
+The five-digit sigma of the archived clock-splitting window, read
+at the tier the contact rounds to: `data.t1.ecart_sigma` of
+`v541_horloge_splitting.json` (`0.17359263258883417`); the exporter asserts
+both this reading and the suite-9 `sigmaContact` round to `0.17359`.
+-/
+def sigmaV541Book : Rat := 17359263258883417 / 100000000000000000
+
+/--
+The census ratio behind the booked best deviation: `best_ratio` of
+the `mass_ratio` block of `LEAN/bz_residuals.json` — the companion's archived
+product of record, whose `ratio_dev_vs_313_295` is booked above as
+`censusBest` (the reading is positive; the ratio sits below the datum).
+-/
+def bestRatioBook : Rat := 10568872793616029 / 10000000000000000
+
+/--
+The nine named-form readings of the archived census, relative
+deviation from the datum, in the artefact's JSON order:
+`ecarts_candidats_rel` of `v564_splitting_rationnel.json`, each booked
+decimal as the exact rational it is written as; the exporter asserts the
+count, the minimum against the named form booked above, and the
+ten-thousandth floor `CL10.Law.named_forms_all_above_a_millionth` decides.
+-/
+def namedReadings : List Rat := [45527156549520767 / 100000000000000000000, 12572364217252397 / 10000000000000000000, 6731325878594249 / 1000000000000000000, 418750159744409 / 20000000000000000, 2261884984025559 / 2000000000000000000, 1150078873801917 / 62500000000000000, 4389233226837061 / 1000000000000000000, 6924920127795527 / 50000000000000000000, 48559389920127793 / 100000000000000000000]
+
+/--
+The three booked top window hits of `v565_quotients_lectures.json`:
+the quotient column of each `hits_top3` row (rows are
+`[clock1, clock2, quotient]`), in the artefact's order — its own verdict books
+`n_lectures = 626`, `n_paires = 195625` (`C(626, 2)`, the E3 check) and
+`n_hits = 8`, and row `0` is asserted here to be the closest to the datum, so
+`getD 0 0` is the printed closest.
+-/
+def windowHitsTop3 : List Rat := [1061035330175163 / 1000000000000000, 2652793149370729 / 2500000000000000, 2651706856061507 / 2500000000000000]
+
+/--
+The order of the binary icosahedral group `2.I`: `data.order_2I`
+of `v336_two_five_root.json` (asserted `120` here).
+-/
+def twoIOrder : Nat := 120
+
+/--
+The order of the E8 Weyl group: `data.weyl_order` of
+`v336_two_five_root.json` (asserted `696729600` here).
+-/
+def weylE8Order : Nat := 696729600
+
+/--
+The face count of the dodecahedral closed sphere: `data.n_faces`
+of `v345_dodecahedral_closed_sphere.json` (asserted `12` here).
+-/
+def dodecaFaces : Nat := 12
+
+/--
+The edge count of the same closed cell: `data.n_edges` of
+`v345_dodecahedral_closed_sphere.json` (asserted `30` here).
+-/
+def dodecaEdges : Nat := 30
+
+/--
+The triangle count of the same closed cell: `data.triangles` of
+`v345_dodecahedral_closed_sphere.json` (asserted `20` here).
+-/
+def dodecaTriangles : Nat := 20
+
+/--
+The order of the pentagon-closure group at the free clock:
+`data.group_order` of `v356_pentagon_closure_free_clock.json` (asserted `120`
+here).
+-/
+def pentagonGroupOrder : Nat := 120
+
+/--
+The element-order census of that same group — the counts of elements
+of each order `1, 2, 3, 5, 6, 10`, in that order: `data.ih_order_census` of
+`v356_pentagon_closure_free_clock.json`; the exporter asserts the booked table
+and that it sums to the booked group order `120`.
+-/
+def pentagonOrderCensus : List Nat := [1, 31, 20, 24, 20, 24]
+
+/--
+The number of ordered stage classes on the booked ray:
+`data.ray_class.n_orders` of `v439_ordered_stage_class_root_scan.json`
+(asserted `120` here — the 720 stage orderings quotiented by cyclic
+conjugation).
+-/
+def scanOrders : Nat := 120
+
+/--
+The order of the icosahedral cell group: `data.group_order` of
+`v339_icosahedral_cell.json` (asserted `60` here).
+-/
+def cellGroupOrder : Nat := 60
+
+/--
+The order of the icosahedral group of the node census:
+`data.group.order` of `v244_icosahedral_node_census.json` (asserted `60`
+here).
+-/
+def nodeGroupOrder : Nat := 60
+
+/-!
+The icosahedral rotation group `I` as an exact table over
+Q(sqrt 5), entries `a + b sqrt 5` as the `Rat` pair `(a, b)`: the 60 det-+1
+maps of the 12 vertices (cyclic perms of `(0, +-1, +-phi)`, `phi` the golden
+ratio) that preserve the Gram matrix of a fixed basis triple. Rebuilt in the
+exporter by exact arithmetic, sorted canonically; the exporter asserts
+closure, order 60 and the multiset `{1:1, 2:15, 3:20, 5:24}`. `CL10.Molien`
+decides the Molien row against the V244 booking (`v244ZoneRow`).
+-/
+set_option maxHeartbeats 8000000 in def icosahedralMats : List (List (List (Rat × Rat))) := [
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]],
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(-1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)], [(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)], [(-1 / 4, -1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)]],
+  [[(-1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)], [(1 / 4, -1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)], [(1 / 4, 1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)]],
+  [[(-1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)], [(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)], [(1 / 4, 1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)]],
+  [[(-1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)], [(1 / 4, -1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)], [(-1 / 4, -1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)]],
+  [[(-1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)], [(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)], [(1 / 4, 1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)]],
+  [[(-1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)], [(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)], [(-1 / 4, -1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)]],
+  [[(-1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)], [(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)], [(-1 / 4, -1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)]],
+  [[(-1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)], [(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)], [(1 / 4, 1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)]],
+  [[(-1 / 4, -1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)], [(-1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)], [(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)]],
+  [[(-1 / 4, -1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)], [(1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)], [(1 / 4, -1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)]],
+  [[(-1 / 4, -1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)], [(-1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)], [(1 / 4, -1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)]],
+  [[(-1 / 4, -1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)], [(1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)], [(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)]],
+  [[(-1 / 4, -1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)], [(-1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)], [(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)]],
+  [[(-1 / 4, -1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)], [(1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)], [(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)]],
+  [[(-1 / 4, -1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)], [(-1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)], [(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)]],
+  [[(-1 / 4, -1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)], [(1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)], [(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)]],
+  [[(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)], [(-1 / 4, -1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)], [(-1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)]],
+  [[(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)], [(1 / 4, 1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)], [(1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)]],
+  [[(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)], [(-1 / 4, -1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)], [(1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)]],
+  [[(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)], [(1 / 4, 1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)], [(-1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)]],
+  [[(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)], [(-1 / 4, -1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)], [(1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)]],
+  [[(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)], [(1 / 4, 1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)], [(-1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)]],
+  [[(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)], [(-1 / 4, -1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)], [(-1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)]],
+  [[(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)], [(1 / 4, 1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)], [(1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)], [(-1 / 4, -1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)], [(1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)]],
+  [[(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)], [(1 / 4, 1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)], [(-1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)]],
+  [[(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)], [(-1 / 4, -1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)], [(-1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)]],
+  [[(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)], [(1 / 4, 1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)], [(1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)]],
+  [[(1 / 4, -1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)], [(-1 / 4, -1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)], [(-1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)]],
+  [[(1 / 4, -1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)], [(1 / 4, 1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)], [(1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)]],
+  [[(1 / 4, -1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)], [(-1 / 4, -1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)], [(1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)]],
+  [[(1 / 4, -1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)], [(1 / 4, 1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)], [(-1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)]],
+  [[(1 / 4, 1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)], [(-1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)], [(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)]],
+  [[(1 / 4, 1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)], [(1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)], [(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)]],
+  [[(1 / 4, 1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)], [(-1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)], [(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)]],
+  [[(1 / 4, 1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)], [(1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)], [(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)]],
+  [[(1 / 4, 1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)], [(-1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)], [(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)]],
+  [[(1 / 4, 1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)], [(1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)], [(1 / 4, -1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)]],
+  [[(1 / 4, 1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)], [(-1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)], [(1 / 4, -1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)]],
+  [[(1 / 4, 1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)], [(1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)], [(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)]],
+  [[(1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)], [(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)], [(1 / 4, 1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)]],
+  [[(1 / 2, 0), (-1 / 4, 1 / 4), (-1 / 4, -1 / 4)], [(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)], [(-1 / 4, -1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)]],
+  [[(1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)], [(-1 / 4, 1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)], [(-1 / 4, -1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)]],
+  [[(1 / 2, 0), (-1 / 4, 1 / 4), (1 / 4, 1 / 4)], [(1 / 4, -1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)], [(1 / 4, 1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)]],
+  [[(1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)], [(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (1 / 2, 0)], [(-1 / 4, -1 / 4), (-1 / 2, 0), (1 / 4, -1 / 4)]],
+  [[(1 / 2, 0), (1 / 4, -1 / 4), (-1 / 4, -1 / 4)], [(1 / 4, -1 / 4), (1 / 4, 1 / 4), (-1 / 2, 0)], [(1 / 4, 1 / 4), (1 / 2, 0), (-1 / 4, 1 / 4)]],
+  [[(1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)], [(-1 / 4, 1 / 4), (-1 / 4, -1 / 4), (-1 / 2, 0)], [(1 / 4, 1 / 4), (1 / 2, 0), (1 / 4, -1 / 4)]],
+  [[(1 / 2, 0), (1 / 4, -1 / 4), (1 / 4, 1 / 4)], [(1 / 4, -1 / 4), (1 / 4, 1 / 4), (1 / 2, 0)], [(-1 / 4, -1 / 4), (-1 / 2, 0), (-1 / 4, 1 / 4)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]]
+  ]
+
+/-!
+The octahedral group `O_h` as an exact table: the 48 signed
+permutation matrices, over Z (the `Rat` pairs are integral). Rebuilt in the
+exporter, sorted canonically; the exporter asserts closure, order 48 and the
+multiset `{1:1, 2:19, 3:8, 4:12, 6:8}`. `CL10.Molien` decides the Molien row
+against the V244 `oh_control` booking (`v244OhRow`).
+-/
+set_option maxHeartbeats 8000000 in def octahedralMats : List (List (List (Rat × Rat))) := [
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]],
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(-1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(0, 0), (-1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(0, 0), (-1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(0, 0), (-1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(0, 0), (1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(0, 0), (1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (-1, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(0, 0), (-1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(0, 0), (-1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(0, 0), (1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(0, 0), (1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(0, 0), (0, 0), (1, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(-1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(-1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(1, 0), (0, 0), (0, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(0, 0), (1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(0, 0), (-1, 0), (0, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)], [(0, 0), (1, 0), (0, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]]
+  ]
+
+/--
+The axis-stabilizer table `C2`: the identity and one pi-rotation
+(the nontrivial element has order 2 and trace `-1`, the pinning theorem
+`CL10.Molien.pi_rotation_is_a_pi_rotation`); the little group of the two
+order-2-starred axis nodes of the V244 census. Sorted canonically (the key
+puts the half-turn first).
+-/
+def piRotationMats : List (List (List (Rat × Rat))) := [
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (-1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0)]],
+  [[(1, 0), (0, 0), (0, 0)], [(0, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (1, 0)]]
+  ]
+
+/--
+The element-order multiset of `CL10.Data.icosahedralMats`,
+`(order, count)` pairs sorted by order: `{1:1, 2:15, 3:20, 5:24}` — the
+conjugacy-class counts of `I` as multiplicities of element orders, recomputed
+by this exporter in exact arithmetic and decided by
+`CL10.Molien.icosahedral_order_multiset_matches_the_book`.
+-/
+def icosahedralOrders : List (Nat × Nat) := [
+  (1, 1),
+  (2, 15),
+  (3, 20),
+  (5, 24)
+  ]
+
+/--
+The element-order multiset of `CL10.Data.octahedralMats`:
+`{1:1, 2:19, 3:8, 4:12, 6:8}`, recomputed by this exporter and decided by
+`CL10.Molien.octahedral_order_multiset_matches_the_book`.
+-/
+def octahedralOrders : List (Nat × Nat) := [
+  (1, 1),
+  (2, 19),
+  (3, 8),
+  (4, 12),
+  (6, 8)
+  ]
+
+/--
+The booked Molien row (degrees 1-6) of the two order-2 axis
+nodes of the V244 census — `data.census[0]` and `data.census[1]`, asserted
+equal here, so one book carries both; the full row through degree 8
+`[1, 4, 4, 9, 9, 16, 16, 25]` is the exporter's exact recomputation over the
+`C2` table (degrees 7-8 Lean-derived, not booked).
+-/
+def v244AxisRow : List Nat := [1, 4, 4, 9, 9, 16, 16, 25]
+
+/--
+The booked Molien row (degrees 1-6) of the icosahedral centre of
+the V244 census: `data.census[2]` (the order-60 stabilizer); the degree-7-8
+extension `[0, 2]` is the exporter's exact recomputation, not booked.
+-/
+def v244ZoneRow : List Nat := [0, 1, 0, 1, 0, 2]
+
+/--
+The booked Molien row (degrees 1-6) of the `O_h` control:
+`data.oh_control.molien_counts_d1_d6`; the degree-7-8 extension `[0, 4]` is
+the exporter's exact recomputation, not booked. The `O_h` degree-4 count 2
+is the cubic anisotropy F9 measures (`A1g + Eg`, the artefact's own note);
+the `quadratic_invariants = 1` is the degree-2 count, kept distinct.
+-/
+def v244OhRow : List Nat := [0, 1, 0, 2, 0, 3]
+
+/--
+The SO(3) reference row `[0, 1, 0, 1, 0, 1]` booked for all three
+census nodes by V244 (`so3_counts`): the degrees where the little-group count
+equals the SO(3) count are isotropy-indistinguishable; the `firstAniso` rule
+of `CL10.Molien` reads the first degree where a row beats this row (the
+extension `[0, 1]` to degrees 7-8, 0 and 1, is Lean-derived, not booked).
+-/
+def so3Law : List Nat := [0, 1, 0, 1, 0, 1]
+
+/--
+The booked stabilizer orders of the three V244 census nodes, in
+census order (axis, axis, centre): `data.census[*].stab_order` = `[2, 2, 60]`
+— the little groups, carried by the books above as `C2` (both order-2 rows),
+`I` (the order-60 centre) and the `O_h` control.
+-/
+def v244StabOrders : List Nat := [2, 2, 60]
+
+/--
+The booked first anisotropic degrees of the three V244 census
+nodes (axis, axis, centre): `data.census[*].first_anisotropic_degree` =
+`[1, 1, 6]` — decided by `CL10.Molien.first_aniso_rows_match_the_book` on the
+decided rows and the `so3Law` reference.
+-/
+def v244FirstAniso : List Nat := [1, 1, 6]
+
+/--
+The booked isotropy-forced flags of the three V244 census nodes
+(axis, axis, centre): `data.census[*].isotropy_forced` =
+`[false, false, true]`; the rule `CL10.Molien.forcedFlags` (the degree-2
+count equals 1) decides this book — the two axis nodes are not forced, the
+icosahedral centre is.
+-/
+def v244IsotropyForced : List Bool := [False, False, True]
+
+/--
+The first anisotropic degree of the `O_h` control: the first
+degree where `v244OhRow` beats the SO(3) reference `so3Law` — degree 4 (the
+cubic anisotropy, the `A1g + Eg` count 2 the artefact's own note names). The
+artefact books the count, not this degree; the reading is the exporter's, and
+`CL10.Molien.first_anisotropic_octahedral` decides it from the rows.
+-/
+def v244OhFirstAniso : Nat := 4
+
+/--
+The certified weight table `CL10/Loop.lean`'s `kTable` - 63 classes,
+word count 59049, parsed from the Lean source by this exporter (the house
+single source of truth, the same regex the scan uses), in file order. All
+even, none zero: the clock windows see only the even sublattice, which is
+why the cos sums of `CL10/Scan.lean` are exact. The scan's Parseval guards
+(P1) compute from this book; the companion JSON is the measured cross-check,
+never the source.
+-/
+def scanKtable : List (Int × Nat) := [
+  (-100, 210),
+  (-102, 1260),
+  (-104, 1260),
+  (-106, 120),
+  (-110, 252),
+  (-112, 840),
+  (-114, 360),
+  (-12, 210),
+  (-120, 210),
+  (-122, 360),
+  (-124, 45),
+  (-130, 120),
+  (-132, 90),
+  (-14, 360),
+  (-140, 45),
+  (-142, 10),
+  (-150, 10),
+  (-16, 45),
+  (-160, 1),
+  (-20, 252),
+  (-22, 840),
+  (-24, 360),
+  (-28, 210),
+  (-30, 1260),
+  (-32, 1260),
+  (-34, 120),
+  (-36, 120),
+  (-38, 1260),
+  (-4, 120),
+  (-40, 2520),
+  (-42, 840),
+  (-44, 45),
+  (-46, 840),
+  (-48, 3150),
+  (-50, 2520),
+  (-52, 220),
+  (-54, 360),
+  (-56, 2520),
+  (-58, 4200),
+  (-6, 90),
+  (-60, 1261),
+  (-62, 90),
+  (-64, 1260),
+  (-66, 4200),
+  (-68, 3150),
+  (-70, 262),
+  (-72, 360),
+  (-74, 2520),
+  (-76, 4200),
+  (-78, 1260),
+  (-80, 45),
+  (-82, 840),
+  (-84, 3150),
+  (-86, 2520),
+  (-88, 210),
+  (-90, 120),
+  (-92, 1260),
+  (-94, 2520),
+  (-96, 840),
+  (12, 10),
+  (2, 10),
+  (20, 1),
+  (4, 45)
+  ]
+
+/--
+The scan's table of exact rational landings on the certified data,
+sorted ascending, exactly the frozen list of `V569` (guard P5 — no entry
+added after the fact; guard P4 — none equals the target, the kernel proves
+no rational does, `CL10.Loop.loop_target_not_rational`). Computed by this
+exporter from the `kTable` (parsed from `CL10/Loop.lean`, the house single
+source of truth) and the official V539/V126 artefacts; the pi-containing
+landings are not here — they have no exact rational value (guard P2 records
+the closest one, the continued fraction).
+-/
+def scanExactBook : List Rat := [
+  1 / 59049,
+  8 / 195625,
+  79 / 19683,
+  9221 / 604800,
+  729 / 44800,
+  18634 / 936647,
+  46893275 / 2324522934,
+  46898443 / 2324522934,
+  1 / 32,
+  1 / 1
+  ]
+
+/--
+The exact Parseval mean square of the certified weight over the
+63-class table — the discrete mean over the companion's 32768-point grid,
+the diagonal halves plus the exact resonance cross terms (signed pairs share
+a DFT bin). Guard P1 (frozen at the V569 registration): equals the
+companion's measured `mean_square` (0.020175513140366336) to 1e-15
+absolute — the table read is the table measured.
+-/
+def scanParsevalGrid : Rat := 46898443 / 2324522934
+
+/--
+The continuous-torus mean square — the diagonal halves alone. The
+gap to `scanParsevalGrid` is exactly the sum of the resonance cross terms.
+-/
+def scanParsevalTorus : Rat := 46893275 / 2324522934
+
+/--
+The printed loop target `1/(16 pi)`, booked as the exact rational its
+printed float64 decimal is (the V126 ladder `loop_factor` reading, the
+companion `pi_sector.target`). Guard P2 reproduces it exactly: the closest
+rational with denominator up to 10^6 is the continued fraction below, the
+printed error `2.3762276868399823e-12`.
+-/
+def scanTarget : Rat := 9947183943243459 / 500000000000000000
+
+/--
+The continued-fraction echo at denominator <= 10^6 — the companion's
+recorded `18634/936647`, reproduced by guard P2 (frozen at the registration,
+« reproduire le chiffre, pas le re-inventer »). The only scan entry inside
+the relative 1e-9 of the target, and an echo is not a measure.
+-/
+def scanClosestRational : Rat := 18634 / 936647
+
+/--
+The printed error of the continued-fraction echo (companion
+`rational_obstruction_echo.absolute_error`), booked as the exact rational the
+printed decimal is; guard P2 asserts it to 1e-15.
+-/
+def scanClosestError : Rat := 23762276868399823 / 10000000000000000000000000000
+
+/--
+The companion's measured `mean_square` (the Parseval guard target,
+guard P1 — frozen at the registration), booked as the exact rational its
+printed decimal is.
+-/
+def scanParsevalGuard : Rat := 19702649551139 / 976562500000000
+
+/--
+The survivor counts per letter (guard L7, recounted by this exporter
+from the letter book): `32` non-zero Gaussian-integer projections of the 1024
+monomials each, rate `1/32`; the weighted mean is rate x flat average = 0 for
+every weight — the flat average vanishes exactly
+(`CL10.Loop.haar_classSum_vanishes`).
+-/
+def scanSurvivalCounts : List Nat := [32, 32, 32]
+
+/--
+The guard readings of the factorial-completion count `V549`, booked
+from the official artefact (the exporter asserts the row before emission):
+`a_10 = 5556, b_10 = 5512, g_10 = 6, s_10 = 11064` - the exact rationals
+from these books report against the target and no landing; guard P4 stays a
+strict inequality, the number stays a declared input.
+-/
+def scanGuardV549 : List Nat := [5556, 5512, 6, 11064]
+
+/--
+The eight values cos(2 pi k / 8) of the clock layer, as `a + b sqrt 2`
+coordinate pairs — the exact cos sums of the scan's L3, asserted to float by
+this exporter and decided from the books by `CL10.Scan.cos8TableIsExact`.
+-/
+def scanCos8Table : List (Rat × Rat) := [
+  (1 / 1, 0 / 1),
+  (0 / 1, 1 / 2),
+  (0 / 1, 0 / 1),
+  (0 / 1, -1 / 2),
+  (-1 / 1, 0 / 1),
+  (0 / 1, -1 / 2),
+  (0 / 1, 0 / 1),
+  (0 / 1, 1 / 2)
+  ]
+
+/--
+The bond entropy ln 45 booked by `v129_gauged_layer_gap.json`
+(`data.entanglement.ln45`), the reading V208 cross-checks as
+`data.newton.bond_entropy_ln45_from_V129` (asserted equal here); bracketed
+from the book by `CL10.Gravity.bracket_bond_entropy`.
+-/
+def gravityLn45 : Rat := 9516656224425799 / 2500000000000000
+
+/--
+The pair bound ln 90 booked by `v129_gauged_layer_gap.json`
+(`data.entanglement.ln_pair_bound`); bracketed from the book by
+`CL10.Gravity.bracket_pair_bound`.
+-/
+def gravityLn90Bound : Rat := 899961934066053 / 200000000000000
+
+/--
+The saturated mixture entropy booked by `v129_gauged_layer_gap.json`
+(`data.entanglement.S_mixture`); bracketed against the pair-bound book by
+`CL10.Gravity.bond_cut_saturates_pair_bound`.
+-/
+def gravityMixtureSaturated : Rat := 8999619340660539 / 2000000000000000
+
+/--
+The Newton reading `1/(4 ln 45)` in cell units booked by
+`v208_metric_bilinear_cone.json` (`data.newton.G_in_cell_units_1_over_4ln45`);
+bracketed from the book by `CL10.Gravity.bracket_newton`.
+-/
+def gravityNewtonG : Rat := 6567432775346577 / 100000000000000000
+
+/--
+The contraction `16 pi G` booked by `v208_metric_bilinear_cone.json`
+(`data.newton.sixteen_pi_G`); bracketed from the book by
+`CL10.Gravity.bracket_sixteen_pi_g`.
+-/
+def gravitySixteenPiG : Rat := 3301151769595781 / 1000000000000000
+
+/--
+The cell over the Planck length, `2 sqrt(ln 45)`, booked by
+`v208_metric_bilinear_cone.json` (`data.newton.cell_over_planck_2_sqrt_ln45`);
+bracketed from the book by `CL10.Gravity.bracket_cell`.
+-/
+def gravityCellOverPlanck : Rat := 7804268052567461 / 2000000000000000
+
+/--
+The Bekenstein deficit factor `4 ln 45` booked by
+`v208_metric_bilinear_cone.json` (`data.newton.bekenstein_deficit_factor_4ln45`),
+equal to V129's `data.entanglement.bekenstein_deficit` (asserted here);
+bracketed from the book by `CL10.Gravity.bracket_deficit`.
+-/
+def gravityDeficitFactor : Rat := 7613324979540639 / 500000000000000
+
+/--
+The covariant velocity space of the cone layer booked by
+`v208_metric_bilinear_cone.json` (`data.implemented.covariant_velocity_space_dim`);
+named by `CL10.Gravity.cone_family_is_the_jacobian_corank` (160 - 107 = 53).
+-/
+def gravityVelocitySpaceDim : Nat := 160
+
+/--
+The Clifford constraint Jacobian rank booked by
+`v208_metric_bilinear_cone.json` (`data.implemented.clifford_constraint_jacobian_rank`);
+named by `CL10.Gravity.cone_family_is_the_jacobian_corank` (160 - 107 = 53).
+-/
+def gravityJacobianRank : Nat := 107
+
+/--
+The exact cone family dimension booked by
+`v208_metric_bilinear_cone.json` (`data.implemented.exact_cone_family_dimension`);
+closed by `CL10.Gravity.cone_family_is_the_jacobian_corank` (160 - 107 = 53).
+-/
+def gravityConeFamilyDim : Nat := 53
+
+/--
+The cone subspace dimension booked by `v208_metric_bilinear_cone.json`
+(`data.cone.cone_subspace_dim`); closed by
+`CL10.Gravity.cone_subspace_is_the_two_branches` (4 + 4 = 8).
+-/
+def gravityConeSubspaceDim : Nat := 8
+
+/--
+The cone branches at `+1` booked by `v208_metric_bilinear_cone.json`
+(`data.cone.cone_branches_at_plus_1`); named by
+`CL10.Gravity.cone_subspace_is_the_two_branches` (4 + 4 = 8).
+-/
+def gravityConeBranchesPlus : Nat := 4
+
+/--
+The cone branches at `-1` booked by `v208_metric_bilinear_cone.json`
+(`data.cone.cone_branches_at_minus_1`); named by
+`CL10.Gravity.cone_subspace_is_the_two_branches` (4 + 4 = 8).
+-/
+def gravityConeBranchesMinus : Nat := 4
+
+/--
+The channel-theory kernel dimension predicted by
+`v129_gauged_layer_gap.json` (`data.channels.dim_ker_predicted`); closed by
+`CL10.Gravity.kernel_dimension_cross_check` against
+`CL10.Data.gravityGramRank` (24 = 24).
+-/
+def gravityDimKerPredicted : Nat := 24
+
+/--
+The two-site dimension booked by `v129_gauged_layer_gap.json`
+(`data.two_site.dim`); named by
+`CL10.Gravity.three_site_dim_is_two_site_times_adjoint` (90 * 45 = 4050).
+-/
+def gravityTwoSiteDim : Nat := 90
+
+/--
+The three-site dimension booked by `v129_gauged_layer_gap.json`
+(`data.three_site.dim`); closed by
+`CL10.Gravity.three_site_dim_is_two_site_times_adjoint` (90 * 45 = 4050).
+-/
+def gravityThreeSiteDim : Nat := 4050
+
+/--
+The Gram rank of the bond current ground state booked by
+`v101_bond_current_ground_state.json` (`data.gram_rank`); closed by
+`CL10.Gravity.kernel_dimension_cross_check` against
+`CL10.Data.gravityDimKerPredicted` (24 = 24).
+-/
+def gravityGramRank : Nat := 24

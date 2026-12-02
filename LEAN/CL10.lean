@@ -15,3 +15,9 @@ import CL10.Precision
 import CL10.Openings
 import CL10.Limits
 import CL10.Remedy
+import CL10.Anchor
+import CL10.Law
+import CL10.Root
+import CL10.Scan
+import CL10.Molien
+import CL10.Gravity

@@ -1,0 +1,233 @@
+{
+ "id": "V569_derive_boucle_scan_sans_parametre",
+ "programme": "V569",
+ "tier": 5,
+ "property": "the frozen parameter-free landing scan for the loop factor 1/(16 pi) on certified data",
+ "smoke": false,
+ "status": "DERIVE-BOUCLE-TOMBE",
+ "target": 0.019894367886486918,
+ "tolerance_rel": 1e-09,
+ "checks": [
+  {
+   "name": "P3_S10_lean_egale_V126",
+   "pass": true,
+   "detail": "S10=55326, V126=55326"
+  },
+  {
+   "name": "P1_Parseval_exacte_egale_mean_square_compagnon",
+   "pass": true,
+   "detail": "exact 0.020175513140366374 vs 0.020175513140366"
+  },
+  {
+   "name": "P2_fraction_continue_reproduit_le_compagnon",
+   "pass": true,
+   "detail": "18634/936647, erreur 2.376227686839982e-12"
+  },
+  {
+   "name": "P4_rationnels_strictement_hors_cible",
+   "pass": true,
+   "detail": "noyau : loop_target_not_rational"
+  },
+  {
+   "name": "P5_table_complete_liste_figee",
+   "pass": true,
+   "detail": "31 entrees"
+  }
+ ],
+ "landings": [
+  {
+   "name": "L0_controle_split_un_seizieme_x_1surpi",
+   "value": 0.019894367886486918,
+   "control": true,
+   "rel_to_target": 0.0
+  },
+  {
+   "name": "L1_Parseval_exacte_grille32768",
+   "value": 0.020175513140366374,
+   "control": false,
+   "rel_to_target": 0.014131901826869362
+  },
+  {
+   "name": "L1_moyenne_exacte_torecontinu",
+   "value": 0.020173289888479114,
+   "control": false,
+   "rel_to_target": 0.014020148998131823
+  },
+  {
+   "name": "L2_famille_gaussienne_(2pi)^(-1/2)",
+   "value": 0.3989422804014327,
+   "control": false,
+   "rel_to_target": 19.053026197048005
+  },
+  {
+   "name": "L2_famille_gaussienne_(2pi)^(-3/2)",
+   "value": 0.06349363593424097,
+   "control": false,
+   "rel_to_target": 2.191538243211461
+  },
+  {
+   "name": "L2_famille_gaussienne_(2pi)^(-4/2)",
+   "value": 0.025330295910584444,
+   "control": false,
+   "rel_to_target": 0.27323954473516265
+  },
+  {
+   "name": "L2_famille_gaussienne_(2pi)^(-6/2)",
+   "value": 0.004031441804149937,
+   "control": false,
+   "rel_to_target": 0.7973576327153243
+  },
+  {
+   "name": "L2_famille_gaussienne_(2pi)^(-45/2)",
+   "value": 1.0988868135118741e-18,
+   "control": false,
+   "rel_to_target": 1.0
+  },
+  {
+   "name": "L2_constante_de_bulle_1/(quatre_pi)",
+   "value": 0.07957747154594767,
+   "control": false,
+   "rel_to_target": 3.0
+  },
+  {
+   "name": "L2_constante_de_bulle_1/(huit_pi)",
+   "value": 0.039788735772973836,
+   "control": false,
+   "rel_to_target": 1.0
+  },
+  {
+   "name": "L2_constante_de_bulle_1/(seize_pi_carre)",
+   "value": 0.006332573977646111,
+   "control": false,
+   "rel_to_target": 0.6816901138162094
+  },
+  {
+   "name": "L2_constante_de_bulle_1/(trente_deux_pi_carre)",
+   "value": 0.0031662869888230555,
+   "control": false,
+   "rel_to_target": 0.8408450569081046
+  },
+  {
+   "name": "L3_horloge_m0_pi_sur4",
+   "value": 1.0,
+   "control": false,
+   "rel_to_target": 49.26548245743669
+  },
+  {
+   "name": "L3_horloge_m1_pi_sur4",
+   "value": 0.0040136158105979775,
+   "control": false,
+   "rel_to_target": 0.7982536648814967
+  },
+  {
+   "name": "L3_horloge_m3_pi_sur4",
+   "value": 0.0040136158105979775,
+   "control": false,
+   "rel_to_target": 0.7982536648814967
+  },
+  {
+   "name": "L3_horloge_m5_pi_sur4",
+   "value": 0.0040136158105979775,
+   "control": false,
+   "rel_to_target": 0.7982536648814967
+  },
+  {
+   "name": "L3_horloge_m7_pi_sur4",
+   "value": 0.0040136158105979775,
+   "control": false,
+   "rel_to_target": 0.7982536648814967
+  },
+  {
+   "name": "L3_horloge_m2_pi_sur4",
+   "value": 1.6935087808430286e-05,
+   "control": false,
+   "rel_to_target": 0.9991487496408502
+  },
+  {
+   "name": "L3_horloge_m6_pi_sur4",
+   "value": 1.6935087808430286e-05,
+   "control": false,
+   "rel_to_target": 0.9991487496408502
+  },
+  {
+   "name": "L4_V126_total_float64_n8",
+   "value": 0.026953332449,
+   "control": false,
+   "rel_to_target": 0.3548222593846686
+  },
+  {
+   "name": "L4_V126_total_float64_n9",
+   "value": 0.007494095772,
+   "control": false,
+   "rel_to_target": 0.6233056604381836
+  },
+  {
+   "name": "L4_V126_total_float64_n10",
+   "value": 0.001336489652,
+   "control": false,
+   "rel_to_target": 0.9328207028428483
+  },
+  {
+   "name": "L4_moyenne_exacte_par_mot_n11",
+   "value": 0.9550373418686176,
+   "control": false,
+   "rel_to_target": 47.005412753893964
+  },
+  {
+   "name": "L4_moyenne_exacte_par_mot_n12",
+   "value": 0.7902984526974772,
+   "control": false,
+   "rel_to_target": 38.7247330102044
+  },
+  {
+   "name": "L5_fraction_continue_den_le_1e6",
+   "value": 0.019894367888863146,
+   "control": false,
+   "rel_to_target": 1.1944223110773048e-10
+  },
+  {
+   "name": "L6_achevement_exact_3^10_sur_10!",
+   "value": 0.016272321428571428,
+   "control": false,
+   "rel_to_target": 0.18206391269037178
+  },
+  {
+   "name": "L6_achevement_exact_S10_sur_10!",
+   "value": 0.015246362433862433,
+   "control": false,
+   "rel_to_target": 0.23363423654096613
+  },
+  {
+   "name": "L7_rate_survie_lettre_0",
+   "value": 0.03125,
+   "control": false,
+   "rel_to_target": 0.5707963267948966
+  },
+  {
+   "name": "L7_rate_survie_lettre_1",
+   "value": 0.03125,
+   "control": false,
+   "rel_to_target": 0.5707963267948966
+  },
+  {
+   "name": "L7_rate_survie_lettre_2",
+   "value": 0.03125,
+   "control": false,
+   "rel_to_target": 0.5707963267948966
+  },
+  {
+   "name": "L8_frappes_bookees_8_sur_195625",
+   "value": 4.089456869009585e-05,
+   "control": false,
+   "rel_to_target": 0.9979444147749036
+  }
+ ],
+ "in_range": [
+  {
+   "name": "L5_fraction_continue_den_le_1e6",
+   "rel": 1.1944223110773048e-10
+  }
+ ],
+ "reading": "le scan repond a l'item ouvert : aucune mesure sans parametre libre de la construction n'atterrit exactly sur la cible — la mesure plate s'annule (noyau), Parseval est rationnel et a cote (1,4 %), la famille gaussienne tombe sur les constantes de bulle (1/(16 pi^2) : facteur pi de trop), les achevements factoriels sont les negatives bookees ; le seul en-dedans de 1e-9 relatif est l'echo de fraction continue au denominateur 1e-6 (L5), que le noyau prouve non egal a la cible — pas un mecanisme, un echo. Le nombre reste une entree declaree ; la mesure qui fournit le pi n'est toujours pas fixee par la construction ; aucun nombre publie ne bouge.",
+ "duree_s": 0.0
+}

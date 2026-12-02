@@ -113,6 +113,25 @@ theorem spinor_casimir :
       (fun p => if biv p * biv p = 1 then 1 else 0) = 45 := by
   native_decide
 
+/-- The Gauss closure on the charge side, stated exactly: the bracket of the
+`45` module generators *is* the paper's law `[L_A, L_B] = i f_AB^C L_C` on the
+module, entry by entry on the `32 × 32` module, for all `2025` pairs (the
+diagonal being trivial: every `f_AA^C` row is empty, so both sides vanish). The
+unit is the one `biv` carries — `biv p` is the plane generator `i · (h_a h_b)` of
+the certified Cartan book, so the module bracket reproduces `f` up to that unit,
+exactly the convention of the paper and of V79's `gauss_algebra` check
+(`err = 0.0`); on the plain factors `h_a h_b`, with no unit on either side, the
+same law holds entrywise, which is how the convention was checked against the
+companion on every pair before being stated. Sources: V555 E4 (the `720` integer
+structure constants, the one closure item its own audit left to the
+formalization) and V79 (the float reading of the same law on the chain). -/
+theorem charge_bracket_realizes_f :
+    forall A B : Fin 45,
+      Φ (biv A) * Φ (biv B) - Φ (biv B) * Φ (biv A)
+        = (GI : GaussianInt) • (Finset.univ : Finset (Fin 45)).sum
+          (fun C => (f A B C : GaussianInt) • Φ (biv C)) := by
+  native_decide
+
 /-! ## The adjoint scaffold's basis rank -/
 
 /-- The eleven scaffold directions as a list, the indices of the adjoint shape. -/

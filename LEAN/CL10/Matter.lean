@@ -159,3 +159,10 @@ theorem witten_doublet_species_two : (smFields.filter (·.2.1 = 1)).length = 2 :
 about the data, while which row carries which multiplicity is the certified reading
 the Witten doublet counts above already use. -/
 theorem charge_book_count : smFields.length = 6 := by decide
+
+/-- The charge book's multiplicities sum to `16` (`6 + 3 + 3 + 2 + 1 + 1`): the
+integer factor the paper prints with the loop factor, decided on the six booked
+rows of `Table 1` (`smFields`, `V555`); no `Rat` is touched, so the kernel
+decides it. -/
+theorem charge_multiplicity_sum_sixteen : (smFields.map (·.2.2.2)).sum = 16 := by
+  decide

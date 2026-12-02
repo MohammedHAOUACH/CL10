@@ -353,6 +353,16 @@ theorem letter_cartan_traces_zero :
         letterCartanTrace p.1 p.2 == (0, 0)) = true := by
   native_decide
 
+/-- The letter denominator is the projector law, decided on the books: the bond-trace book
+`letterDen` is `45 * den * 2 ^ 45` of the Lagrange-denominator book `projectorDen` (the
+eigenvalue gaps of the `T.L` spectrum) for each of the three certified letters — the same law
+the exporter asserts on all three letters before emission, read from
+`LEAN/sector_letters.json` (`SECTOR-LETTERS-EXACT`, which asserts it there too). Kernel
+`decide`: both books are `Int` lists, no `Rat` is computed. -/
+theorem letter_denominator_is_the_projector_law :
+    letterDen.map Int.natAbs = (projectorDen.map Int.natAbs).map fun d => 45 * d * 2 ^ 45 := by
+  decide
+
 /-! ## The closed-clock survivor census, decided
 
 The companion `LEAN/sector_letters.py` books the survivor census at the *certified*

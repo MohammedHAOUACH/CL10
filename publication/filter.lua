@@ -177,12 +177,16 @@ function Div(el)
         end
       end
     end
+    -- the p{} budget must leave room for the intercolumn glue the tabular
+    -- adds: `tight` floats set \tabcolsep 3pt, the rest keep the 6pt default,
+    -- and with @{} at both ends only the ncol-1 gaps count
+    local budget = 0.97 - 2 * (ncol - 1) * (tight and 3 or 6) / pagew
     local frac = {}
     for j = 1, ncol do frac[j] = math.max(0.07, maxlen[j] / total) end
     local s = 0
     for j = 1, ncol do s = s + frac[j] end
     local f = {}
-    for j = 1, ncol do f[j] = frac[j] / s * 0.97 end
+    for j = 1, ncol do f[j] = frac[j] / s * budget end
     -- average char width of the float's font; +6pt cell padding
     local fmin = {}
     local sum, sumflex = 0, 0
@@ -192,8 +196,8 @@ function Div(el)
       sum = sum + f[j]
     end
     -- if the floors pushed the total over budget, shave the flexible columns
-    if sum > 0.97 then
-      local excess = sum - 0.97
+    if sum > budget then
+      local excess = sum - budget
       for j = 1, ncol do sumflex = sumflex + math.max(0, f[j] - fmin[j]) end
       if sumflex > 0 then
         for j = 1, ncol do
@@ -205,8 +209,8 @@ function Div(el)
     -- an unbreakable inline formula wants a wider column than exists
     local tot = 0
     for j = 1, ncol do tot = tot + f[j] end
-    if tot > 0.97 then
-      for j = 1, ncol do f[j] = f[j] * 0.97 / tot end
+    if tot > budget then
+      for j = 1, ncol do f[j] = f[j] * budget / tot end
     end
     local cols = {}
     for j = 1, ncol do
@@ -296,7 +300,7 @@ function Pandoc(doc)
          or c.text:match('^\\url{') then
         return pandoc.RawInline('latex', c.text)
       end
-      if #c.text > 28 and c.text:find('/') then
+      if #c.text >= 14 then
         return pandoc.RawInline('latex', breakable_tt(c.text))
       end
       return c

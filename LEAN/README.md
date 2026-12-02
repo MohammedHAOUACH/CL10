@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 380 théorèmes et lemmes (360 théorèmes, 20 lemmes), `lake build`
+Compte : 513 théorèmes et lemmes (493 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -43,7 +43,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | §3 (note du théorème 2) : anomalie globale `SU(2)` de [39] — la condition `Z₂` (doublets en nombre pair) décidée sur la même table de charges certifiée | `CL10/Matter.lean` | `witten_doublets_eight`, `witten_su2_even`, `witten_doublet_species_two` | [39] ; table V555 E2 |
 | Théorème 3 : `Tr Y²(5̄) = 5/6`, rapport `5/3`, re-derive `20/12` | `CL10/Matter.lean` | `trY2_5`, `ratio_53`, `ratio_20_12` | V196/V555 E3 |
 | Théorèmes 2-3 (normalisation) : les indices Dynkin du plongement sont **décidés** sur la normalisation `Y = 2 T` — sommes de carrés d'entrées `= 1/2` pour les huit génératrices `su(3)` et les trois `su(2)` (`λ₈/2` contribuant `1/12 + 1/12 + 4/12`, donc aucun `√3`), et forme `Tr T_a T_b = (1/2) δ_ab` sur les `64` couples | `CL10/Matter.lean` | `t3_half`, `t2_half`, `t_pair_delta` (+ `tSqEntries`, `pauliSqEntries`, `tPair`) | V196/V555 E3 ; `cl10/gauge.py` |
-| Théorème 7 : algèbre de lien exacte — `f_ABC` entiers (720 non nuls), antisymétrie, Jacobi défaut 0, Casimir adjoint `64 δ`, Casimir spineur `45` | `CL10/Link.lean` | `f_nonzero_count`, `f_antisym`, `jacobi`, `adjoint_casimir`, `biv_sq`, `spinor_casimir` | V79/V555 E4 |
+| Théorème 7 : algèbre de lien exacte — `f_ABC` entiers (720 non nuls), antisymétrie, Jacobi défaut 0, Casimir adjoint `64 δ`, Casimir spineur `45`, et clôture de Gauss `[L_A, L_B] = i f_AB^C L_C` **décidée sur le module** (les `2025` couples, l'unité étant celle que porte `biv`) | `CL10/Link.lean` | `f_nonzero_count`, `f_antisym`, `jacobi`, `adjoint_casimir`, `biv_sq`, `spinor_casimir`, `charge_bracket_realizes_f` | V79/V555 E4 |
 | §6.1 : survivants `S_n` (table 4), EGF(1) exact, ancre `μ`, négatif-factoriel, min-polynôme de `T·L` | `CL10/Words.lean` | `S_free`, `egf1_val`, `egf1_anchor`, `mu_anchor`, `neg_factoriel`, `minpoly_roots`, `minpoly_distinct` | V539/V534/V548 |
 | §5 (table 5) : les multiplicités `32 ⊕ 288 ⊕ 1120` sont **forcées** par le système des moments sur les valeurs propres certifiées de `T·L` (`4, −12, −32`, soit `minpoly_roots`) — le déterminant du système est le Vandermonde publié `-11520`, le triplet publié résout le système publié `1440, 0, 92160`, et un déterminant non nul rend cette solution unique : élimination décidée, pas ajustement (l'ordre des valeurs propres fixe le signe publié) | `CL10/Words.lean` | `moment_det`, `moment_matrix_nonsing`, `moment_system` (+ `momentLambdas`, `momentMatrix`, `momentRhs`, `towerMults`, `towerVec`) | V251 ; `doc/final_publication.md` §10.1 |
 | §5 (moments de `T·L`) : les mêmes données certifiées reproduisent le troisième moment publié et se lisent à l'envers comme la liste de multiplicités certifiée `Precision.towerEigs` | `CL10/Words.lean` | `third_moment`, `tower_matches_precision` | V251/V555 ; `CL10/Precision.lean` |
@@ -82,6 +82,11 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | Maillons faibles — lettres de secteur exactes à l'horloge certifiée : les quinze traces `tr(C_k L_a)` sont `0`, la dégénérescence consignée par V539 à `π/4` ; le recensement booké vient de la branche épinglée `CL10_ANGLE = 0,2` | `CL10/Words.lean` | `letterEntry`, `cartanEntry`, `letterCartanTrace`, `letter_cartan_traces_zero` (livres `Data.letterRows`, `Data.letterDen`, `Data.sectorMult`) | `LEAN/sector_letters.py` (`SECTOR-LETTERS-EXACT`, 18 gardes) |
 | Horloge certifiée fermée — le recensement des survivants à `π/4` est **décidé**, plus échantillonné : les trois lettres et les cinq plans de Cartan sont **monomiaux** (une entrée non nulle par ligne et par colonne, certifiés sur les lignes bookées), la marche monomiale concorde avec `qMul` dense sur les `39` mots de longueurs `1…3` (pont de correction), et le test entier annihile **tout** mot jusqu'à `n = 10` — `88 572` mots au total, `59 049` au niveau `10`, `6561` au niveau `8`, zéro survivant — contre le `6560` sur `6561` booké à `0,2` ; l'échelle `n = 12` (`797 160` mots) a été menée à son terme (`3 h 42 min` en fichier unique) et consignée, la fenêtre énoncée est `1…10` | `CL10/Words.lean` | `giMono`, `giMonoOfRow`, `giMonoMul`, `letterMonoBook`, `letterTabBook`, `wordMono`, `wordTab`, `wordCartanTraces`, `survivesMonoWord`, `letters_monomial`, `mono_matches_dense`, `word_bridge_dense`, `quarter_clock_survivors_empty`, `quarter_clock_census_is_zero` | `LEAN/sector_letters.py` (`censusExact`, `census_mod`) ; V539 (branche bookée) |
 | Horloge certifiée fermée — l'achèvement factoriel contre la cible de boucle : ni `3^10/10!` ni `S_10/10!` (`S_10 = 55 326` booké) n'égale `1/(16π)`, la cible est irrationnelle | `CL10/Loop.lean` | `factorial_completion_ne_loop_factor` (sur `loop_factor_irrational`) | V534/V548 (rapports bookés) |
+| Ce que le jeu ne donne pas — **l'unité** : le front d'un étage de durée `t` vaut `2√2/t` cellules (largeur `2` de l'axiome 1, rayon `√2` de `hopLenSq_values`), la causalité est le critère rationnel `8 ≤ t²` décidé à chaque candidate, `t = 1` et `t = 2` sont superluminaires, `t = 2√2` sature la borne, `√8` est irrationnel et aucune durée rationnelle ne la sature, l'amplification au dixième barreau du déficit réservé est encadrée en rationnels | `CL10/Anchor.lean` | `frontSpeed_eq`, `speed_sq`, `two_sqrt_two`, `causal_iff_sq`, `causal_integers`, `anchor_one_superluminal`, `anchor_two_superluminal`, `anchor_min_saturates`, `anchor_entropic_causal`, `log_45_ge_two`, `no_rational_anchor_saturates`, `rung_ten_amplification` | Axiome 1 ; `hopLenSq_values` ; V202 (déficit `0,9644`) ; Mathlib `irrational_sqrt_two` |
+| Les **lois** du papier consolidé sont décidées comme arithmétique sur les lectures bookées : loi des barreaux `2·10 − 3 = 17`, identité du balancier `m_ν = m_B²/M_A` (échelle lue via `m_D²/M_N`), pont GeV↔eV et sa non-confusion avec `0,0501`, loi de relique `Ω h² = C_FI·λ_B²` encadrée, branche thermique exclue (sur-densité) et porteuse invisible (`10²⁰` en `σ_SI`), scan des quinze candidats de liaison vide dans la bande observée, parité impaire du grade de Majorana et spans `45,126,208,291,352,407` sans contenu impair | `CL10/Law.lean` | `rung_law`, `seesaw_value_law`, `omega_law`, `relic_band_empty`, `majorana_grade_odd`, `link_span_carries_no_odd_grade`, `higgs10_norm_mismatch` | V197, V54, V193, V147, V136, V195 (relus par `export_data.py`) |
+| Les **racines** bookées, décidées comme arithmétique sur les entiers bookés : `2.I` est le double recouvrement du groupe icosaédrique (`120 = 2 × 60`), l'ordre du groupe de Weyl `E8` en forme fermée `2^14·3^5·5^2·7`, Euler de la cellule dodécaédrique fermée (`12 + 20 = 30 + 2`), le recensement des ordres d'éléments épuise le groupe de clôture du pentagone, et les recensements indépendants tombent d'accord (`120`, `60`) | `CL10/Root.lean` | `twoI_double_cover_of_icosa`, `weylE8_order_closed_form`, `dodeca_closed_cell_euler`, `pentagon_census_partitions_group`, `engine_order_censuses_agree`, `icosa_group_censuses_agree` | V336, V345, V356, V439, V339, V244 (relus par `export_data.py`) |
+| La **théorie des invariants** du recensement V244, décidée en arithmétique entière exacte sur les groupes rebâtis par l'exportateur et épinglée ligne à ligne aux lectures bookées de `V244_icosahedral_node_census` : cardinaux `60`/`48`/`2`, multiset d'ordres de chaque groupe, clôture, les trois rangées Molien (centre icosaédrique `[0,1,0,1,0,2]`, contrôle `O_h` `[0,1,0,2,0,3]`, stabilisateur d'axe `[1,4,4,9,9,16]`), le quadratique unique aux deux centres et le compte de l'axe, les premiers degrés anisotropes `6`/`4`/`1`, le drapeau d'isotropie forcée et l'accord avec la loi `SO(3)` jusqu'au degré quatre | `CL10/Molien.lean` | `icosahedral_group_card`, `icosahedral_order_multiset`, `icosahedral_closed`, `octahedral_group_card`, `octahedral_order_multiset`, `octahedral_closed`, `pi_rotation_group_card`, `molien_row_icosahedral`, `molien_row_octahedral`, `molien_row_axis_stabilizer`, `quadratic_unique_at_icosahedral_center`, `quadratic_unique_at_octahedral_control`, `quadratic_count_at_axis_stabilizer`, `first_anisotropic_icosahedral`, `first_anisotropic_octahedral`, `first_anisotropic_axis_stabilizer`, `isotropy_forced_flags`, `agrees_with_so3_through_degree_four`, `pi_rotation_is_a_pi_rotation` | V244 (relu par `export_data.py`) |
+| Le **balayage d'atterrissage du facteur de boucle** (V569, gardes gelées à l'inscription, statut `DERIVE-BOUCLE-TOMBE`) est reposé sur les livres et décidé comme arithmétique : Parseval exacte sur la table `kTable` (égale à la lecture mesurée du compagnon à `1e-15` — assertée par l'exportateur avant émission), les atterrissages d'horloge `59049`, `237`, `1`, l'écho de fraction continue `18634/936647` — la seule entrée dans `1e-9` relatif de la cible, le nombre imprimé du compagnon reproduit, pas ré-inventé —, les livres `wordBook`, `letterRows` et la garde stricte P4 : aucun atterrissage exact des données certifiées n'égale la cible (le noyau prouve qu'aucune fraction rationnelle ne l'égale) | `CL10/Scan.lean` | `parsevalGridExact`, `clockEta0Exact`, `clockPi4Exact`, `clockPi2Exact`, `closestRationalGuard`, `wordGuardP3`, `noExactLandingEqualsTarget`, `survivalRatesGuardP5`, `burnsideGuardP4`, `guardP5TableComplete`, `scanVerdictLanding`, `completionsNeTarget` | V569 (artefact officiel seul), `loop_weight_residuals.json`, V539, V126, V549, `sector_letters.json`, `kTable` relu du source Lean |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
@@ -91,9 +96,11 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
   (le polynôme spectral de `T·L` s'annule en entiers et les projecteurs de Lagrange
   sont entiers, `LEAN/sector_letters.py`), livrées comme `Data.sectorMult` ; la lecture
   `numpy` du rang reste une mesure.
-- La fermeture de Gauss `[Q_A, Q_B] = i f_AB^C Q_C` côté charges est le
-  même calcul `f` que `Link.lean` (chaîne `C_x = T_x + L − R`), vérifié
-  flottant à 0 par V79 ; la formalisation porte sur l'algèbre `f`.
+- La clôture de Gauss **sur le module** est désormais décidée
+  (`Link.lean`, `charge_bracket_realizes_f`, évaluateur compilé — l'unité étant
+  celle que portent les plans `i·(h_a h_b)`) ; reste hors formalisation la
+  version chaîne `C_x = T_x + L − R` de V79 (produit de Kronecker, défaut
+  flottant `0`).
 - L'ordre canonique des 45 facteurs est une donnée du modèle
   (`pairs45`, `Data.lean`) ; le recensement de V556 (299 ordres) est un
   fait d'archive. Son énoncé exact — le produit ordonné vaut `±w` pour
@@ -102,10 +109,10 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
   (`census_sign_parity`) — est, lui, un théorème Lean (`Orders.lean`).
 
 - Le **remède** est certifié depuis `Remedy.lean` : les douze moments de nœuds de la table 3 *sont* la coquille des diagonales de face de l'étoile de saut, une seule liste certifiée (`faceShell`, comptée `4×3` par `faceShell_card12`) qui porte le livret chiral (`faceChir`, `faceShell_multiplicity_book`) ; les trois coquilles sautent aux carrés `1`, `2`, `3` (`hopLenSq_values`), donc le rayon causal `√2` est **payé** comme donnée déclarée, pas démontré optimal ; le ratio de poids face:axe `2` annule la composante quartique anisotrope (`w_face_ratio_is_two`, `quartIso_improved` — `6` sur quatre directions non coplanaires, contre `2`, `1`, `2/3` côté axes seuls, `axial_star_anisotropy`) et le degré 2 reste isotrope des deux côtés (`star_degree2_isotropic`) ; la multiplicité quaternionique `J = w` est antipermutante avec les génératrices et inerte vis-à-vis des bivecteurs et de l'horloge (certifiés où l'élément vit : `w_sq`, `w_anti_gen`, `w_comm_biv`, `w_comm_U2`) sur une couche de même dimension réelle `1024` (`dimR_real_h_eq`) — donc aucune phase CP au saut, et pas davantage sur les mots (`no_phase_on_words`, `16 = 2⁴` pour la multiplicité de demi-Weyl, `weyl_half_multiplicity_sixteen`). Le remède ne re-dérive ni le livre d'anomalies (`Matter.lean`), ni l'algèbre de lien (`Link.lean`), ni les mots ni la table de poids de boucle (`Words.lean`, `Loop.lean`).
-- L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre, le **facteur de boucle**, et l'unité du réseau (convention déclarée, sans énoncé Lean — un théorème sur « aucune longueur physique » parlerait des unités, pas des entiers).
+- L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre, le **facteur de boucle**, et l'unité du réseau : la convention reste déclarée, mais ses lectures sont **décidées** depuis `Anchor.lean` — le front d'un étage de durée `t` vaut `2√2/t` cellules (largeur `2` de l'axiome 1, rayon `√2` de `hopLenSq_values`), la causalité est le critère rationnel `8 ≤ t²`, les lectures `t = 1` et `t = 2` sont superluminaires, `t = 2√2` sature la borne, et `√8` est irrationnel.
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-noyau Lean. Les preuves `native_decide` (118 sites de preuve, dont trois
+noyau Lean. Les preuves `native_decide` (120 sites de preuve, dont trois
 dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -310,6 +317,48 @@ numérateur entier (le cubique spectral s'annule en entiers), `G = 2^(-45/2) •
 lettres `32 × 32` en entiers gaussiens, et les quinze traces `tr(C_k L_a)` nulles **exactement*
 (dégénérescence consignée par V539 à `π/4` ; le recensement booké vient de la branche épinglée
 `CL10_ANGLE = 0,2`) ; `18` gardes, statut `SECTOR-LETTERS-EXACT`.
+
+**Passe des trois livres et de la table de cos (`Molien.lean`, `Scan.lean`).** Quatre
+enonces de plus, colonne 0, aucun livre nouveau. Les deux multisets d'ordres des groupes
+rebatis decident desormais **contre leurs livres** — `orderMultiset icosahedralMats =
+icosahedralOrders` et `orderMultiset octahedralMats = octahedralOrders` (les jumeaux contre
+litteral, `icosahedral_order_multiset` et `octahedral_order_multiset`, sont en place depuis la
+passe qui a rebati les groupes ; ce qui manquait etait l'egalite au livre exporte) — et la
+liste bookee `[1, 1, 6]` des premiers degres anisotropes est decidee d'un coup par la regle
+`firstAniso` sur les trois rangees et le referentiel `so3Law`, dans l'ordre du recensement
+(axe, axe, centre). La table de cos `scanCos8Table` recoit son pendant exact sur `R`, qui
+manquait : huit cas (`interval_cases`), les formes fermees de `Real.cos` aux angles fermes et
+`ring` sur les coordonnees `Q(sqrt 2)` ; la `def q2ToReal` qui traverse `Real.sqrt` est
+`noncomputable` (frontiere de l'idiome `GIZ`) et le recensement ne la voit pas, lui qui ne
+compte que `theorem` et `lemma`. Sonde : la table de cos, re-inline en litteral puisque les
+livres de `Data` sont prives a leur groupe de modules, ferme en `3,7 s`, l'import domine ; les
+trois enonces de livres ne sont pas sondables depuis un fichier du bout et rejouent les calculs
+deja decides par leurs freres — le build les fait, `CL10.Molien` en `62 s`, `CL10.Scan` en
+`5,8 s`, `Data` re-elabore pour ses quatre docstrings en `330 s`. Le split de la figure suit :
+`263/158` -> `264/161`, `ordinaire` `71` — le theoreme de cos tombe au noyau (`norm_num` sur
+litteraux `Rat`), pas a l'ordinaire, et les commentaires des sites compiles sont ecrits sans le
+mot-cle pour ne pas deplacer le bucket de leur voisin `decide`.
+
+**Passe de la gravite (`Gravity.lean`).** Dix-sept enonces, colonne 0, sur les livres de
+V129, V208 et V101 — deux formes fermees (`ln 45 = 2 ln 3 + ln 5`, `ln 90 = ln 2 + ln 45`),
+sept brackets d'epingles aux tolerances gelees (l'entropie de liaison a `10^-9`, la borne de
+paire, la coupure qui la sature, `G`, sa contraction, la cellule et le deficit a `10^-8` et
+`10^-10`), trois lois exactes (reciproque, contraction, carre) et quatre lois de dimension sur
+les entiers bookes (160 - 107 = 53, 4 + 4 = 8, 90 * 45 = 4050, 24 = 24). Les cinq epingles du
+module (`pin45_lower`, `pin45_upper`, `pinpi_lower`, `pinpi_upper`, `hlog45_pos`) sont
+`private` : le seuil maison ne compte que `theorem` et `lemma` en colonne 0, et leurs preuves
+sont sans mot-moteur pour ne pas deplacer le bucket de leur voisin. Les documents alignes :
+README (breakdown `493 + 20 = 513`, split `277/163`, tuple, trois sites de prose),
+`doc/README.md`, `doc/reproduction.md` (grep du compte `# 493`, breakdown, phrase du one-liner,
+table), `LEAN/README.md`, `publication/README.md`, `.zenodo.json` ; `doc/paper_exact.md` (les 5
+occurrences `496 -> 513`, bullet des dix-sept noms en A.3 — nouveau bullet, le fichier passe a
+543 lignes). **Aucune decimale nouvelle** dans les deux manuscrits — les tolerances sont des
+puissances de dix. Les dix-sept livres sont a l'exportateur ; les buckets viennent des preuves
+seules : noyau `264 -> 277`, compile `161 -> 163` (les deux produits `Rat`), ordinaire `71 -> 73`
+(la reciproque et le carre). Sonde : les dix-sept formes verrouillees sonde par sonde, ~`4 s`
+par run, l'import Mathlib domine ; la derniere sonde ne laissait qu'une ligne surnumeraire a
+retirer. Le build a 32 fils fait `18292 jobs`, 0 erreur, uniquement les warnings deplumes de la
+maison ; le recensement mesure `513 277 163 73 0` et l'assert de la figure a pris ce nombre.
 
 ## Désambiguïsation des données
 

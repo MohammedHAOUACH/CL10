@@ -2,16 +2,55 @@
 """Regenerate CL10/Data.lean from the certified companion, the official
 V556 census JSON and the archived result JSONs that carry the certified
 integer books (V539/V126/V548/V549/V565/V372/V259/V270/V272/V403/V418/V78/
-V117/V43/V196/V126). Run from the repository root:
+V117/V43/V196/V126) and the phenomenological law books
+(V197/V54/V193/V147/V136/V195), the root-layer books
+(V336/V345/V356/V439/V339/V244), the invariant-theory books of the V244
+node census (`I`, `O_h` and the axis `C2` rebuilt in exact Q(sqrt 5)
+arithmetic), the scan books of the loop-factor landing scan (the frozen
+V569 guards re-run on the official artefacts) and the gravity books of the
+bond-entropy row (V129/V208/V101). Run from the repository root:
 
     .venv/bin/python LEAN/export_data.py
 """
 import glob
+import itertools
+import re
 import json
+import math
 import os
+from fractions import Fraction
+
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def rat(v, family):
+    """The booked decimal as the exact rational it is written as, with a
+    round-trip assert."""
+    f = Fraction(repr(float(v)))
+    assert float(f) == float(v), (family, v, f)
+    return "%d / %d" % (f.numerator, f.denominator)
+
+
+def exactstr(s, stored, family):
+    """An exact-string reading: the value the artefact writes as an exact
+    fraction or decimal *string*, kept as the exact rational it is written as,
+    with the round-trip assert against the float64 the artefact pairs it with.
+    The string is the reading of record; a string that no longer rounds to the
+    stored float is a rotated artefact and fails here."""
+    f = Fraction(s)
+    assert float(f) == float(stored), (family, s, stored)
+    return "%d / %d" % (f.numerator, f.denominator)
+
+
+def intbook(v, family):
+    """A booked float that is integral to the booked precision, emitted as
+    the exact integer it reads; the float slop is asserted away here, so no
+    Lean book ever carries it."""
+    n = float(v)
+    assert abs(n - round(n)) < 1e-9, (family, v)
+    return str(int(round(n)))
 
 
 def generator_data():
@@ -288,6 +327,12 @@ projector (`den` from the eigenvalue gaps of `(-32, -12, 4)`, i.e. `720`, `-320`
 `LEAN/sector_letters.json`; the exporter asserts
 `|letterDen lam| = 45 * |projectorDen lam| * 2^45`.""",
          "letterDen", "List Int", ln([int(d) for d in sec["letterDen"]])),
+        ("""The Lagrange denominator of each exact `T.L` projector — the eigenvalue gaps
+of `(-32, -12, 4)`; the bond trace `letterDen lam` is `45 * den_lam * 2^45` (the exporter
+asserts the law on all three letters before emission). Read from
+`LEAN/sector_letters.json`;
+`CL10.Words.letter_denominator_is_the_projector_law` decides it.""",
+         "projectorDen", "List Int", ln([int(d) for d in sec["projectorDen"]])),
         ("""The level split of the three Casimir eigenspaces `-32, -12, 4` of `T.L`
 over its `32 x 45 = 1440` levels: `(32, 288, 1120)`, the ranks of the exact
 projectors (`LEAN/sector_letters.py`, cross-checked there against `V126
@@ -332,6 +377,1054 @@ stage reversals, `24` of the `200` shuffles.""",
     ]
 
 
+def law_books():
+    """The books of the phenomenological law layer (`CL10/Law.lean`): the
+    booked readings of the relic, portal, ladder, neutrino-mass and Majorana
+    word artefacts (V197/V54/V193/V147/V136/V195), read off the archived
+    result JSONs and never re-typed. Decimals are exported as the exact
+    rational they are written as; floats integral to the booked precision are
+    exported as exact integers, the float slop asserted away here. The shape
+    asserts below make a rotated artefact fail loudly instead of silently
+    renumbering the books. The suite-9 readings — the mass datum and its
+    certified float64, the reproducing clock, the sub-one-sigma contact, the
+    best named form and the census best — come from `v564_splitting_rationnel`
+    and `v541_horloge_splitting` (the sigma the contact is read against), plus
+    the companion's archived product `LEAN/bz_residuals.json` (the census
+    reading); exact-string readings are booked as the exact rationals they are,
+    floats through the round-trip helper. Suite 10 adds the four structural
+    consigns of the `consignes_structure_non_jugees` block of V564 (each label
+    is an exact rational the booked decimal rounds to, asserted here), the V541
+    sigma the contact rounds to, the census ratio whose deviation the census
+    book reports, the nine named-form readings in the artefact's JSON order and
+    the three booked top window hits of `v565_quotients_lectures.json`."""
+    v197 = archive_json("V197_rung_arithmetic")["data"]
+    v54 = archive_json("V54_dm_wimp")["data"]
+    v193 = archive_json("V193_freeze_in")["data"]
+    v147 = archive_json("V147_relic_from_bond")["data"]
+    v136 = archive_json("V136_majorana_word")["data"]
+    v195 = archive_json("V195_cell_redefinition")["data"]
+
+    rows = {r["name"]: r for r in v197["ladder_rows"]}
+    ladder_names = ("Planck (rung 0)", "singlet A (seesaw)",
+                    "singlet B (dark matter)", "bare neutrino m_D^2/M_N")
+    for nm, rung in zip(ladder_names, (0, 3, 10, 17)):
+        assert rows[nm]["rung"] == rung, (nm, rows[nm]["rung"])
+    assert v54["omega_obs"] == 0.12, v54["omega_obs"]
+    assert v193["variants"][0]["lambda_fi_solution"] == 4.0623088619285984e-14
+    assert v147["n_hits"] == 0 and len(v147["candidates"]) == 15
+    assert v136["word"]["parity_table_ok"] and \
+        v136["majorana"]["weight_space_dim"] == 1
+    assert field(v195, "cell", "m_nu_eV") == 0.14624768344284225
+
+    majorana, word = v136["majorana"], v136["word"]
+    dims = [int(word["dims_Sk"][str(k)]) for k in range(1, 7)]
+    odd = [intbook(word["odd_Sk"][str(k)], "V136 odd_Sk")
+           for k in range(1, 7)]
+    fi0 = v193["variants"][0]
+
+    # the phenomenological readings the suite-9 theorems close: the mass datum
+    # and its certified float64, the clock that would reproduce the datum at
+    # the exponent 3/4, the sub-one-sigma contact, the best named form and the
+    # best deviation of the 6510-candidate census. V564 writes the exact values
+    # as strings (the datum in its own field, the float64 and the reproducing
+    # clock inside its E1/E2 check records), so the strings are the readings
+    # and the stored floats are only the round-trip; the census reading is the
+    # companion's archived product `LEAN/bz_residuals.json`.
+    from cl10 import config as CFG
+    v564 = archive_json("V564_splitting_rationnel")
+    v541 = archive_json("V541_horloge_splitting")["data"]
+    v565 = archive_json("V565_quotients_lectures")
+    with open(os.path.join(ROOT, "LEAN/bz_residuals.json")) as fh:
+        bz = json.load(fh)["mass_ratio"]
+    assert v564["status"] == "SPLITTING-RATIONNEL-313-295", v564["status"]
+    assert v541["verdict"] == "HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA"
+    checks564 = {c["name"]: c for c in v564["checks"]}
+    e1 = next(n for n in checks564 if n.startswith("E1 :"))
+    e2 = next(n for n in checks564 if n.startswith("E2 :"))
+    assert checks564[e1]["pass"] and checks564[e2]["pass"]
+    dyadic = re.search(r"Fraction strict = (\d+/\d+)", e1).group(1)
+    creq = re.search(r"c_req_exact = ([0-9.]+)", checks564[e2]["detail"]).group(1)
+    assert dyadic == "2389197768418585/2251799813685248", dyadic
+    assert float(creq) == float(v564["c_requise_exacte"]), \
+        (creq, v564["c_requise_exacte"])
+    assert (re.search(r"ecart = ([0-9.]+)", checks564[e2]["detail"]).group(1)
+            == repr(float(v564["ecart_sigma_exact"])))
+    NAMED = "1+3/16pi+3/(16pi)^2"
+    ecarts = v564["ecarts_candidats_rel"]
+    assert len(ecarts) == 9 and min(ecarts.values()) == ecarts[NAMED]
+    assert bz["declared_candidates_best"] == NAMED
+    assert bz["declared_candidates_min_dev"] == ecarts[NAMED]
+    assert bz["n_candidates"] == 6510 and bz["datum"] == "313/295"
+    assert (bz["reproduced"] is False
+            and bz["declared_candidates_reproduced"] is False)
+    assert bz["datum_value"] == float(Fraction("313/295"))
+    assert round(float(v564["ecart_sigma_exact"]), 5) == 0.17359
+    assert round(float(v541["t1"]["ecart_sigma"]), 5) == 0.17359
+    assert CFG.CFG.get("angle.branches.implemented") == 0.2
+
+    # the suite-10 readings: the four structural consigns of the V564 block —
+    # each label is an exact rational, so the label is read through the
+    # exact-string helper and asserted to be what the booked decimal rounds to
+    # (a reading that stops rounding to its label is a rotated artefact and
+    # fails here, never a softened theorem) — the census ratio whose deviation
+    # `censusBest` reports, the named-form table floored at a ten-thousandth,
+    # and the V565 top hits, row 0 asserted to be the closest to the datum.
+    consigns = v564["consignes_structure_non_jugees"]
+    assert exactstr("2500/211", consigns["1/0,0844 (largeur plateau)"],
+                    "V564 consign plateau") == "2500 / 211"
+    assert exactstr("192/181",
+                    consigns["12/11,3125 (ordre sur pente brute V559)"],
+                    "V564 consign brute slope") == "192 / 181"
+    assert exactstr("20/9", consigns["100/45 (aretes sur plans)"],
+                    "V564 consign edges plans") == "20 / 9"
+    assert exactstr("4/9", consigns["20/45 (actifs sur plans)"],
+                    "V564 consign active plans") == "4 / 9"
+    assert all(Fraction(repr(v)) > Fraction(1, 10000)
+               for v in ecarts.values()), ecarts
+    assert bz["best_ratio"] == 1.0568872793616029, bz["best_ratio"]
+    assert v565["status"] == "QUOTIENTS-DANS-FENETRE", v565["status"]
+    assert v565["n_lectures"] == 626 and v565["n_hits"] == 8, \
+        (v565["n_lectures"], v565["n_hits"])
+    assert math.comb(v565["n_lectures"], 2) == 195625 == v565["n_paires"], \
+        v565["n_paires"]
+    hits565 = v565["hits_top3"]
+    assert len(hits565) == 3, len(hits565)
+    dist565 = [abs(Fraction(repr(r[2])) - Fraction(313, 295)) for r in hits565]
+    assert dist565[0] == min(dist565), dist565
+    checks565 = {c["name"]: c for c in v565["checks"]}
+    e4 = next(n for n in checks565 if n.startswith("E4 :"))
+    assert checks565[e4]["pass"], e4
+    assert ("12520/100 / 11800/100 == 313/295" in e4
+            and "1/0,0844 != 12 strict" in e4), e4
+
+    return [
+        ("""The ladder rungs `[0, 3, 10, 17]` of the certified mass ladder:
+`data.ladder_rows` of `v197_rung_arithmetic.json`, rows
+`Planck (rung 0)`, `singlet A (seesaw)`, `singlet B (dark matter)`,
+`bare neutrino m_D^2/M_N`, in that order; the exporter asserts each booked
+`rung` against it.""",
+         "ladderRungs", "List Nat", ln([0, 3, 10, 17])),
+        ("""The booked `value_gev` of those same four V197 ladder rows, in the
+same order, each as the exact rational of the decimal the artefact carries:
+`Planck`, `M_A`, `m_B`, and the bare `m_D^2/M_N` in GeV.""",
+         "ladderValues", "List Rat",
+         ln([rat(rows[nm]["value_gev"], "V197 " + nm)
+             for nm in ladder_names])),
+        ("""The F3 neutrino ladder mass in eV: `data.cell.m_nu_eV` of
+`v195_cell_redefinition.json` (the certificate realized: the same ladder
+mass `0.146248 eV` generated quadratically through the singlet A).""",
+         "mNuEv", "Rat", rat(field(v195, "cell", "m_nu_eV"),
+                              "V195 m_nu_eV")),
+        ("""The observed relic density `Omega_DM h^2 = 0.12`: `data.omega_obs`
+of `v54_dm_wimp.json`, exported as its exact rational `3 / 25`.""",
+         "omegaObs", "Rat", rat(v54["omega_obs"], "V54 omega_obs")),
+        ("""The freeze-in relic coefficient `C_FI` (Omega h^2 per lambda^2):
+`data.variants[0].C_FI_omega_per_lambda2` of `v193_freeze_in.json`.""",
+         "cFi", "Rat", rat(fi0["C_FI_omega_per_lambda2"], "V193 C_FI")),
+        ("""The portal coupling solving the relic law,
+`data.variants[0].lambda_fi_solution` of `v193_freeze_in.json`
+(the booked `lambda_B = 4.06e-14`).""",
+         "lambdaFi", "Rat", rat(fi0["lambda_fi_solution"],
+                                 "V193 lambda_fi")),
+        ("""The direct-detection cross-section at that solution,
+`data.variants[0].sigma_SI_at_fi_cm2` of `v193_freeze_in.json`.""",
+         "sigmaFi", "Rat", rat(fi0["sigma_SI_at_fi_cm2"], "V193 sigma_fi")),
+        ("""The thermal-branch overclosure: `Omega_h2_fo` at the thermal
+coupling, `data.variants[0].named_points.lambda_thermal.Omega_h2_fo` of
+`v193_freeze_in.json` (the `Omega` the `lambda_B ~ 0.31` branch would leave
+behind).""",
+         "omegaFo", "Rat",
+         rat(fi0["named_points"]["lambda_thermal"]["Omega_h2_fo"],
+             "V193 Omega_fo")),
+        ("""The thermal-branch cross-section `data.variants[3].sigma_SI_at_to_cm2`
+of `v193_freeze_in.json` (the `sigma_SI` the thermal branch would show).""",
+         "sigmaThermal", "Rat",
+         rat(v193["variants"][3]["sigma_SI_at_to_cm2"], "V193 sigma_to")),
+        ("""The LZ ceiling on the portal coupling,
+`data.constants.lambda_LZ_ceiling` of `v193_freeze_in.json`.""",
+         "lzCeiling", "Rat", rat(v193["constants"]["lambda_LZ_ceiling"],
+                                  "V193 lambda_LZ")),
+        ("""The fifteen relic readings of the bond-candidate scan, in the
+artefact's JSON order: `data.candidates[*].Omega` of
+`v147_relic_from_bond.json`, whose own verdict books `n_hits = 0` (asserted
+here; `CL10.Law.relic_band_empty` decides that none lands in the observed
+band).""",
+         "relicOmegaBand", "List Rat",
+         ln([rat(c["Omega"], "V147 candidate " + c["name"])
+             for c in v147["candidates"]])),
+        ("The grade of the booked Majorana operator: `data.majorana.grade` of "
+         "`v136_majorana_word.json`.",
+         "majoranaGrade", "Nat", str(int(majorana["grade"]))),
+        ("The number of grade components of that operator: `data.majorana."
+         "grade_components` of `v136_majorana_word.json`.",
+         "majoranaComponents", "Nat", str(int(majorana["grade_components"]))),
+        ("The weight-space dimension of that operator, `data.majorana."
+         "weight_space_dim` of `v136_majorana_word.json`.",
+         "majoranaDim", "Nat", str(int(majorana["weight_space_dim"]))),
+        ("""The squared norm of the Majorana operator: `data.majorana.norm2`
+of `v136_majorana_word.json`, booked as `20.0000000000001` — integral to the
+booked precision (asserted here), so the book is the exact integer `20` and
+the float slop stays in this exporter.""",
+         "majoranaNormSq", "Nat", intbook(majorana["norm2"],
+                                          "V136 norm2")),
+        ("The number of Higgs-10 vector weights, `data.majorana."
+         "higgs10_vector_weights` of `v136_majorana_word.json`.",
+         "higgs10Weights", "Nat", str(int(majorana["higgs10_vector_weights"]))),
+        ("The two-insertion Higgs-10 residual norm, `data.majorana."
+         "higgs10_two_insertion_residual_norm` of "
+         "`v136_majorana_word.json`, as its exact rational.",
+         "higgs10Residual", "Rat",
+         rat(majorana["higgs10_two_insertion_residual_norm"],
+             "V136 residual")),
+        ("The cumulative span dims of the link word algebra, `k = 1..6`: "
+         "`data.word.dims_Sk` of `v136_majorana_word.json`.",
+         "spanDims", "List Nat", ln(dims)),
+        ("""The odd-grade content of those spans, `k = 1..6`: `data.word.odd_Sk`
+of `v136_majorana_word.json` — booked as `0.` floats, exported as exact zeros
+(the Majorana channel carried by odd `k` in the link algebra is empty).""",
+         "spanOddContent", "List Nat", ln(odd)),
+        ("The odd grades of the vector 10 in the word algebra, `data.word."
+         "grades_vector10` of `v136_majorana_word.json`.",
+         "vector10Grades", "List Nat", ln([int(g)
+                                           for g in word["grades_vector10"]])),
+        ("""The declared mass datum `313/295` as the exact rational it is
+written as: `ratio_exact` of `v564_splitting_rationnel.json` (the datum
+`125.20/118.00`); the exporter asserts it rounds to the certified float64
+booked below.""",
+         "massDatum", "Rat", exactstr(v564["ratio_exact"], Fraction(dyadic),
+                                      "V564 ratio_exact")),
+        ("""The certified float64 of that datum, `2389197768418585/2251799813685248`
+(denominator `2^51`): the `Fraction strict` of the E1 check of
+`v564_splitting_rationnel.json`, booked there as equal to `fl(313/295)` bit for
+bit. The rounding is real — the dyadic is the float64 *of* the datum, never the
+datum itself.""",
+         "datumDyadic", "Rat",
+         exactstr(dyadic, Fraction(v564["ratio_exact"]), "V564 E1 dyadic")),
+        ("""The implemented clock `1/5`: the `angle.branches.implemented` entry of
+`cl10/config.yaml`, read through the model's own loader.""",
+         "clockBooked", "Rat", rat(CFG.CFG.get("angle.branches.implemented"),
+                                   "model clock")),
+        ("""The clock value that would reproduce the datum at the exponent `3/4`,
+`c_req_exact = (313/295)^(-4/3) = 0.9240672342937801733270287` in 50-digit
+arithmetic: the E2 check record of `v564_splitting_rationnel.json`, asserted
+there to round to the stored float64 `c_requise_exacte`.""",
+         "clockReproducer", "Rat",
+         exactstr(creq, v564["c_requise_exacte"], "V564 c_req_exact")),
+        ("""The contact of that clock value with the resolved clock-splitting
+window, in sigma: `ecart_sigma_exact` of `v564_splitting_rationnel.json` — the
+recomputed offset `0.1735852871015004`, which rounds to the `0.17359`
+`v541_horloge_splitting.json` books in `data.t1.ecart_sigma`
+(`0.17359263258883417`); the exporter asserts both roundings.""",
+         "sigmaContact", "Rat", rat(v564["ecart_sigma_exact"],
+                                    "V564 ecart_sigma_exact")),
+        ("""The best of the named candidate forms of the archived census, relative
+deviation from the datum: `1+3/16pi+3/(16pi)^2` of `ecarts_candidats_rel` of
+`v564_splitting_rationnel.json` — the minimum of the nine booked readings and
+the same reading the companion books as `declared_candidates_min_dev` in
+`LEAN/bz_residuals.json`; both are asserted here.""",
+         "namedFormBest", "Rat", rat(ecarts[NAMED],
+                                     "V564 ecarts_candidats_rel")),
+        ("""The best relative deviation of the `6510`-candidate census built from
+natural pairs of the two declared singlet phases and the ratio forms `r^(1/m)`:
+`ratio_dev_vs_313_295` of the `mass_ratio` block of `LEAN/bz_residuals.json`,
+the companion's archived product of record (its own `reproduced` flag is
+`false`; its booked `datum`/`datum_value` pair is asserted here).""",
+         "censusBest", "Rat", rat(bz["ratio_dev_vs_313_295"],
+                                  "bz_residuals mass_ratio")),
+        ("""The `1/0,0844` structural consign (the plateau width) of the
+`consignes_structure_non_jugees` block of `v564_splitting_rationnel.json`:
+the booked decimal `11.848341232227488` as the exact rational it is written
+as; its label is the exact rational `2500/211` (`0,0844` is `211/2500`), and
+the exporter asserts the reading still rounds to it.""",
+         "consignPlateauWidth", "Rat",
+         rat(consigns["1/0,0844 (largeur plateau)"],
+             "V564 consign plateau")),
+        ("""The `12/11,3125` structural consign (the order on the raw V559
+slope) of the same block of `v564_splitting_rationnel.json`: the booked
+decimal `1.0607734806629834` as its exact rational; the label is exact too
+(`11.3125` is `181/16`, so the quotient is `192/181`), asserted here.""",
+         "consignBruteSlope", "Rat",
+         rat(consigns["12/11,3125 (ordre sur pente brute V559)"],
+             "V564 consign brute slope")),
+        ("""The `100/45` structural consign (edges on the planes) of the same
+block of `v564_splitting_rationnel.json`: the booked decimal
+`2.2222222222222223` as its exact rational, asserted to round to the exact
+label `20/9`.""",
+         "consignEdgesPlans", "Rat",
+         rat(consigns["100/45 (aretes sur plans)"],
+             "V564 consign edges plans")),
+        ("""The `20/45` structural consign (actives on the planes) of the same
+block of `v564_splitting_rationnel.json`: the booked decimal
+`0.4444444444444444` as its exact rational, asserted to round to the exact
+label `4/9`.""",
+         "consignActivePlans", "Rat",
+         rat(consigns["20/45 (actifs sur plans)"],
+             "V564 consign active plans")),
+        ("""The five-digit sigma of the archived clock-splitting window, read
+at the tier the contact rounds to: `data.t1.ecart_sigma` of
+`v541_horloge_splitting.json` (`0.17359263258883417`); the exporter asserts
+both this reading and the suite-9 `sigmaContact` round to `0.17359`.""",
+         "sigmaV541Book", "Rat",
+         rat(v541["t1"]["ecart_sigma"], "V541 t1 ecart_sigma")),
+        ("""The census ratio behind the booked best deviation: `best_ratio` of
+the `mass_ratio` block of `LEAN/bz_residuals.json` — the companion's archived
+product of record, whose `ratio_dev_vs_313_295` is booked above as
+`censusBest` (the reading is positive; the ratio sits below the datum).""",
+         "bestRatioBook", "Rat",
+         rat(bz["best_ratio"], "bz_residuals best_ratio")),
+        ("""The nine named-form readings of the archived census, relative
+deviation from the datum, in the artefact's JSON order:
+`ecarts_candidats_rel` of `v564_splitting_rationnel.json`, each booked
+decimal as the exact rational it is written as; the exporter asserts the
+count, the minimum against the named form booked above, and the
+ten-thousandth floor `CL10.Law.named_forms_all_above_a_millionth` decides.""",
+         "namedReadings", "List Rat",
+         ln([rat(v, "V564 ecarts_candidats_rel " + k)
+             for k, v in ecarts.items()])),
+        ("""The three booked top window hits of `v565_quotients_lectures.json`:
+the quotient column of each `hits_top3` row (rows are
+`[clock1, clock2, quotient]`), in the artefact's order — its own verdict books
+`n_lectures = 626`, `n_paires = 195625` (`C(626, 2)`, the E3 check) and
+`n_hits = 8`, and row `0` is asserted here to be the closest to the datum, so
+`getD 0 0` is the printed closest.""",
+         "windowHitsTop3", "List Rat",
+         ln([rat(r[2], "V565 hit %d" % i)
+             for i, r in enumerate(hits565)])),
+    ]
+
+
+# ---------------------------------------------------------------------------
+# the invariant-theory books (CL10/Molien.lean): the groups as exact tables
+# ---------------------------------------------------------------------------
+
+def sq5add(x, y):
+    return (x[0] + y[0], x[1] + y[1])
+
+
+def sq5mul(x, y):
+    return (x[0] * y[0] + 5 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+
+def sq5mat(A, B):
+    return [[sq5add(sq5add(sq5mul(A[i][0], B[0][j]), sq5mul(A[i][1], B[1][j])),
+                   sq5mul(A[i][2], B[2][j])) for j in range(3)] for i in range(3)]
+
+
+def sq5det(A):
+    def neg(x):
+        return (-x[0], -x[1])
+    pos = [sq5mul(A[0][0], sq5mul(A[1][1], A[2][2])),
+           sq5mul(A[0][1], sq5mul(A[1][2], A[2][0])),
+           sq5mul(A[0][2], sq5mul(A[1][0], A[2][1]))]
+    negt = [neg(sq5mul(A[0][2], sq5mul(A[1][1], A[2][0]))),
+            neg(sq5mul(A[0][1], sq5mul(A[1][0], A[2][2]))),
+            neg(sq5mul(A[0][0], sq5mul(A[1][2], A[2][1])))]
+    out = (Fraction(0), Fraction(0))
+    for x in pos + negt:
+        out = sq5add(out, x)
+    return out
+
+
+def sq5inv3(A):
+    """The adjugate over the inverse of the determinant, in exact Q(sqrt 5)."""
+    d = sq5det(A)
+    assert d != (Fraction(0), Fraction(0))
+    den = d[0] * d[0] - 5 * d[1] * d[1]
+    assert den != 0
+
+    def ssub(x, y):
+        return (x[0] - y[0], x[1] - y[1])
+
+    # the cyclic (r+1, r+2) x (c+1, c+2) 2x2 cross-product is exactly the
+    # cofactor at (r, c) (the two cyclic permutations cancel the checkerboard)
+    C = [[ssub(sq5mul(A[(r + 1) % 3][(c + 1) % 3], A[(r + 2) % 3][(c + 2) % 3]),
+               sq5mul(A[(r + 1) % 3][(c + 2) % 3], A[(r + 2) % 3][(c + 1) % 3]))
+          for c in range(3)] for r in range(3)]
+    adj = [[C[j][i] for j in range(3)] for i in range(3)]
+    invd = (d[0] / den, -d[1] / den)
+    return [[sq5mul(entry, invd) for entry in row] for row in adj]
+
+
+def sq5pow(A, k):
+    ONE = [[(Fraction(1), Fraction(0)), (Fraction(0), Fraction(0)),
+            (Fraction(0), Fraction(0))],
+           [(Fraction(0), Fraction(0)), (Fraction(1), Fraction(0)),
+            (Fraction(0), Fraction(0))],
+           [(Fraction(0), Fraction(0)), (Fraction(0), Fraction(0)),
+            (Fraction(1), Fraction(0))]]
+    r = ONE
+    for _ in range(k):
+        r = sq5mat(r, A)
+    return r
+
+
+def sq5trace(A):
+    return sq5add(sq5add(A[0][0], A[1][1]), A[2][2])
+
+
+def sq5order(A, bound):
+    r = A
+    for k in range(1, bound + 1):
+        if r == sq5pow(A, 0):
+            return k
+        r = sq5mat(r, A)
+    raise AssertionError(A)
+
+
+def molien_rows(mats, degrees):
+    """The Molien counts of the exact table `mats` at degrees 1..`degrees`,
+    through the power sums `p_k = trace(g^k)` and the complete-homogeneous
+    recurrence `n h_n = sum_{k=1..n} p_k h_{n-k}` — the same computation
+    `CL10/Molien.lean` decides."""
+    n = len(mats)
+    h0 = (Fraction(1), Fraction(0))
+    rows = []
+    for d in range(1, degrees + 1):
+        tot = (Fraction(0), Fraction(0))
+        for g in mats:
+            h = {0: h0}
+            for m in range(1, d + 1):
+                pk = lambda k: sq5trace(sq5pow(g, k))
+                acc = (Fraction(0), Fraction(0))
+                for k in range(1, m + 1):
+                    acc = sq5add(acc, sq5mul(pk(k), h[m - k]))
+                h[m] = (acc[0] / m, acc[1] / m)
+            tot = sq5add(tot, h[d])
+        val = (tot[0] / n, tot[1] / n)
+        assert val[1] == 0 and val[0].denominator == 1 and val[0] >= 0, (d, val)
+        rows.append(int(val[0]))
+    return rows
+
+
+def canonical(mats):
+    return sorted(mats, key=lambda m: [(x[0], x[1]) for r in m for x in r])
+
+
+def lean_pair(v):
+    return "(%s, %s)" % (rat_pair(v[0]), rat_pair(v[1]))
+
+
+def rat_pair(f):
+    if f.denominator == 1:
+        return "%d" % f.numerator
+    return "%d / %d" % (f.numerator, f.denominator)
+
+
+def lmat(m):
+    return "[" + ", ".join("[" + ", ".join(lean_pair(x) for x in row) + "]"
+                           for row in m) + "]"
+
+
+def molien_books():
+    """The books of the invariant-theory layer (`CL10/Molien.lean`): the
+    icosahedral rotation group `I`, the octahedral group `O_h` and a
+    pi-rotation `C2` rebuilt from the generators in exact arithmetic over
+    Q(sqrt 5) — no floats — plus the rows V244 books for them, read off the
+    archived result JSON and never re-typed. The exporter asserts the rebuilt
+    groups against the booked readings (orders, multisets, Molien rows at
+    degrees 1-6, the SO(3) reference row, the flags, the `O_h` control) and
+    recomputes the degree-7-8 extensions; a rotated artefact fails loudly
+    here, not in the proofs."""
+    v244 = archive_json("V244_icosahedral_node_census")["data"]
+
+    F = Fraction
+    PHI = (F(1, 2), F(1, 2))           # (1 + sqrt 5) / 2
+    ZERO, ONE_R = (F(0), F(0)), (F(1), F(0))
+    MINUS1 = (F(-1), F(0))
+
+    # I: the 12 vertices (cyclic perms of (0, +-1, +-PHI)); a rotation is a
+    # det +1 map sending a fixed basis triple to any triple with the same
+    # Gram matrix (over Q(sqrt 5), the dot product extended bilinearly).
+    vertices = set()
+    for s1 in (1, -1):
+        for s2 in (1, -1):
+            phi = PHI if s2 > 0 else (F(-1, 2), F(-1, 2))   # -phi
+            a = (ZERO, ONE_R if s1 > 0 else MINUS1, phi)
+            vertices.add(a)
+            vertices.add((a[1], a[2], a[0]))
+            vertices.add((a[2], a[0], a[1]))
+    vertices = sorted(vertices)
+    assert len(vertices) == 12, len(vertices)
+
+    def dot(u, v):
+        return sq5add(sq5add(sq5mul(u[0], v[0]), sq5mul(u[1], v[1])),
+                      sq5mul(u[2], v[2]))
+
+    def gram(T):
+        return [[dot(u, v) for v in T] for u in T]
+
+    # three vertices in distinct cyclic classes, so the triple spans
+    # Q(sqrt 5)^3 over the field
+    basis = [vertices[0], vertices[1], vertices[2]]
+    assert sq5det([[basis[j][i] for j in range(3)] for i in range(3)]) != ZERO
+
+    def cols(T):
+        return [[T[j][i] for j in range(3)] for i in range(3)]
+
+    V = cols(basis)
+    Winv = sq5inv3(V)
+    I3 = [[(Fraction(1), Fraction(0)) if i == j else (Fraction(0), Fraction(0))
+           for j in range(3)] for i in range(3)]
+    assert sq5mat(V, Winv) == I3, sq5mat(V, Winv)
+    icosahedral = []
+    for t in itertools.product(vertices, repeat=3):
+        t = list(t)
+        if gram(t) != gram(basis):
+            continue
+        M = sq5mat(cols(t), Winv)
+        if sq5det(M) == ONE_R:
+            icosahedral.append(M)
+    assert len(icosahedral) == 60, len(icosahedral)
+
+    # O_h: the 48 signed permutation matrices over Z
+    octahedral = []
+    for perm in itertools.permutations(range(3)):
+        for signs in itertools.product((1, -1), repeat=3):
+            M = [[F(0) if j != perm[i] else F(signs[i]) for j in range(3)]
+                 for i in range(3)]
+            octahedral.append([[ (e, F(0)) for e in row] for row in M])
+    assert len(octahedral) == 48, len(octahedral)
+
+    # C2: the identity and one pi-rotation (trace -1)
+    c2 = [[[ (1, F(0)), (0, F(0)), (0, F(0))],
+           [(0, F(0)), (1, F(0)), (0, F(0))],
+           [(0, F(0)), (0, F(0)), (1, F(0))]],
+          [[(1, F(0)), (0, F(0)), (0, F(0))],
+           [(0, F(0)), (F(-1), F(0)), (0, F(0))],
+           [(0, F(0)), (0, F(0)), (F(-1), F(0))]]]
+
+    # closure and the element-order multisets, in exact arithmetic
+    for mats, bound, want in ((icosahedral, 30, {1: 1, 2: 15, 3: 20, 5: 24}),
+                              (octahedral, 6, {1: 1, 2: 19, 3: 8, 4: 12, 6: 8}),
+                              (c2, 2, {1: 1, 2: 1})):
+        for a in mats:
+            for b in mats:
+                assert sq5mat(a, b) in mats, (len(mats), a, b)
+        mult = {}
+        for g in mats:
+            k = sq5order(g, bound)
+            mult[k] = mult.get(k, 0) + 1
+        assert mult == want, (len(mats), mult)
+
+    # the Molien rows at degrees 1-8 through the power sums
+    rowI = molien_rows(icosahedral, 8)
+    rowOh = molien_rows(octahedral, 8)
+    rowC2 = molien_rows(c2, 8)
+
+    # ---- asserts against the archived V244 readings (never re-typed) ----
+    cen = v244["census"]
+    assert [c["stab_order"] for c in cen] == [2, 2, 60], cen
+    assert [c["molien_counts_d1_d6"] for c in cen] == [
+        [1, 4, 4, 9, 9, 16], [1, 4, 4, 9, 9, 16], [0, 1, 0, 1, 0, 2]], cen
+    assert [c["so3_counts"] for c in cen] == [[0, 1, 0, 1, 0, 1]] * 3, cen
+    assert [c["isotropy_forced"] for c in cen] == [False, False, True], cen
+    assert [c["first_anisotropic_degree"] for c in cen] == [1, 1, 6], cen
+    oh = v244["oh_control"]
+    assert oh["order"] == 48, oh
+    assert oh["molien_counts_d1_d6"] == [0, 1, 0, 2, 0, 3], oh
+    assert oh["quadratic_invariants"] == 1, oh
+    # the rebuilt tables recompute the booked rows at degrees 1-6
+    assert rowC2[:6] == cen[0]["molien_counts_d1_d6"] == cen[1][
+        "molien_counts_d1_d6"], rowC2
+    assert rowI[:6] == cen[2]["molien_counts_d1_d6"], rowI
+    assert rowOh[:6] == oh["molien_counts_d1_d6"], rowOh
+    assert rowI == [0, 1, 0, 1, 0, 2, 0, 2], rowI
+    assert rowOh == [0, 1, 0, 2, 0, 3, 0, 4], rowOh
+    assert rowC2 == [1, 4, 4, 9, 9, 16, 16, 25], rowC2
+
+    icosahedral, octahedral, c2 = canonical(icosahedral), canonical(octahedral), canonical(c2)
+    ordersI = sorted({k: sum(1 for g in icosahedral if sq5order(g, 30) == k)
+                      for k in {sq5order(g, 30) for g in icosahedral}}.items())
+    ordersOh = sorted({k: sum(1 for g in octahedral if sq5order(g, 6) == k)
+                       for k in {sq5order(g, 6) for g in octahedral}}.items())
+
+    def lmats(mats):
+        return lrows([lmat(m) for m in mats])
+
+    return [
+        ("""The icosahedral rotation group `I` as an exact table over
+Q(sqrt 5), entries `a + b sqrt 5` as the `Rat` pair `(a, b)`: the 60 det-+1
+maps of the 12 vertices (cyclic perms of `(0, +-1, +-phi)`, `phi` the golden
+ratio) that preserve the Gram matrix of a fixed basis triple. Rebuilt in the
+exporter by exact arithmetic, sorted canonically; the exporter asserts
+closure, order 60 and the multiset `{1:1, 2:15, 3:20, 5:24}`. `CL10.Molien`
+decides the Molien row against the V244 booking (`v244ZoneRow`).""",
+         "icosahedralMats", "List (List (List (Rat × Rat)))", lmats(icosahedral)),
+        ("""The octahedral group `O_h` as an exact table: the 48 signed
+permutation matrices, over Z (the `Rat` pairs are integral). Rebuilt in the
+exporter, sorted canonically; the exporter asserts closure, order 48 and the
+multiset `{1:1, 2:19, 3:8, 4:12, 6:8}`. `CL10.Molien` decides the Molien row
+against the V244 `oh_control` booking (`v244OhRow`).""",
+         "octahedralMats", "List (List (List (Rat × Rat)))", lmats(octahedral)),
+        ("""The axis-stabilizer table `C2`: the identity and one pi-rotation
+(the nontrivial element has order 2 and trace `-1`, the pinning theorem
+`CL10.Molien.pi_rotation_is_a_pi_rotation`); the little group of the two
+order-2-starred axis nodes of the V244 census. Sorted canonically (the key
+puts the half-turn first).""",
+         "piRotationMats", "List (List (List (Rat × Rat)))", lmats(c2)),  # canonical sort: half-turn first
+        ("""The element-order multiset of `CL10.Data.icosahedralMats`,
+`(order, count)` pairs sorted by order: `{1:1, 2:15, 3:20, 5:24}` — the
+conjugacy-class counts of `I` as multiplicities of element orders, recomputed
+by this exporter in exact arithmetic and decided by
+`CL10.Molien.icosahedral_order_multiset_matches_the_book`.""",
+         "icosahedralOrders", "List (Nat × Nat)",
+         lrows([lean_tuple(t) for t in ordersI])),
+        ("""The element-order multiset of `CL10.Data.octahedralMats`:
+`{1:1, 2:19, 3:8, 4:12, 6:8}`, recomputed by this exporter and decided by
+`CL10.Molien.octahedral_order_multiset_matches_the_book`.""",
+         "octahedralOrders", "List (Nat × Nat)",
+         lrows([lean_tuple(t) for t in ordersOh])),
+        ("""The booked Molien row (degrees 1-6) of the two order-2 axis
+nodes of the V244 census — `data.census[0]` and `data.census[1]`, asserted
+equal here, so one book carries both; the full row through degree 8
+`[1, 4, 4, 9, 9, 16, 16, 25]` is the exporter's exact recomputation over the
+`C2` table (degrees 7-8 Lean-derived, not booked).""",
+         "v244AxisRow", "List Nat", ln(rowC2)),
+        ("""The booked Molien row (degrees 1-6) of the icosahedral centre of
+the V244 census: `data.census[2]` (the order-60 stabilizer); the degree-7-8
+extension `[0, 2]` is the exporter's exact recomputation, not booked.""",
+         "v244ZoneRow", "List Nat", ln(rowI[:6])),
+        ("""The booked Molien row (degrees 1-6) of the `O_h` control:
+`data.oh_control.molien_counts_d1_d6`; the degree-7-8 extension `[0, 4]` is
+the exporter's exact recomputation, not booked. The `O_h` degree-4 count 2
+is the cubic anisotropy F9 measures (`A1g + Eg`, the artefact's own note);
+the `quadratic_invariants = 1` is the degree-2 count, kept distinct.""",
+         "v244OhRow", "List Nat", ln(rowOh[:6])),
+        ("""The SO(3) reference row `[0, 1, 0, 1, 0, 1]` booked for all three
+census nodes by V244 (`so3_counts`): the degrees where the little-group count
+equals the SO(3) count are isotropy-indistinguishable; the `firstAniso` rule
+of `CL10.Molien` reads the first degree where a row beats this row (the
+extension `[0, 1]` to degrees 7-8, 0 and 1, is Lean-derived, not booked).""",
+         "so3Law", "List Nat", ln([0, 1, 0, 1, 0, 1])),
+        ("""The booked stabilizer orders of the three V244 census nodes, in
+census order (axis, axis, centre): `data.census[*].stab_order` = `[2, 2, 60]`
+— the little groups, carried by the books above as `C2` (both order-2 rows),
+`I` (the order-60 centre) and the `O_h` control.""",
+         "v244StabOrders", "List Nat", ln([2, 2, 60])),
+        ("""The booked first anisotropic degrees of the three V244 census
+nodes (axis, axis, centre): `data.census[*].first_anisotropic_degree` =
+`[1, 1, 6]` — decided by `CL10.Molien.first_aniso_rows_match_the_book` on the
+decided rows and the `so3Law` reference.""",
+         "v244FirstAniso", "List Nat", ln([1, 1, 6])),
+        ("""The booked isotropy-forced flags of the three V244 census nodes
+(axis, axis, centre): `data.census[*].isotropy_forced` =
+`[false, false, true]`; the rule `CL10.Molien.forcedFlags` (the degree-2
+count equals 1) decides this book — the two axis nodes are not forced, the
+icosahedral centre is.""",
+         "v244IsotropyForced", "List Bool",
+         ln([False, False, True])),
+    ] + v244_extra_books(v244, rowI, rowOh, rowC2, [0, 1, 0, 1, 0, 1])
+
+
+def v244_first_aniso(row, so3):
+    """The first degree (1-based) where `row` strictly beats the SO(3)
+    reference `so3`, extended by `[0, 1]` at degrees 7-8 — the rule
+    `CL10.Molien.firstAniso` decides, evaluated here in exact integers."""
+    full = so3 + [0, 1]
+    for d in range(1, len(row) + 1):
+        if row[d - 1] > full[d - 1]:
+            return d
+    raise AssertionError((row, so3))
+
+
+def v244_extra_books(v244, rowI, rowOh, rowC2, so3):
+    """The one remaining book of the layer: the `O_h` first anisotropic
+    degree (not booked by the artefact — it is the exporter's own exact
+    reading: the first degree where the `O_h` row beats the SO(3) reference),
+    with the booked `[1, 1, 6]` of the census nodes re-derived from the rows
+    here so the Lean `firstAniso` rule has one engine."""
+    assert v244_first_aniso(rowI, so3) == 6, rowI
+    assert v244_first_aniso(rowC2, so3) == 1, rowC2
+    assert v244_first_aniso(rowOh, so3) == 4, rowOh
+    return [
+        ("""The first anisotropic degree of the `O_h` control: the first
+degree where `v244OhRow` beats the SO(3) reference `so3Law` — degree 4 (the
+cubic anisotropy, the `A1g + Eg` count 2 the artefact's own note names). The
+artefact books the count, not this degree; the reading is the exporter's, and
+`CL10.Molien.first_anisotropic_octahedral` decides it from the rows.""",
+         "v244OhFirstAniso", "Nat", "4"),
+    ]
+
+
+def scan_books():
+    """The books of the loop-factor landing scan (`CL10/Scan.lean`): the
+    readings of `LEAN/loop_weight_residuals.json` (the companion of the
+    split), the official single artefacts V539 (the word books,
+    cross-checked against the official V126 census) and
+    `LEAN/sector_letters.json` (the letter rows), and the `kTable` parsed
+    out of `CL10/Loop.lean` — the house single source of truth, the same
+    regex the scan itself uses. The five V569 guards, frozen at the
+    registration (`review/pre_registrations_root.md`), are re-run here
+    before anything is emitted: P1 Parseval grid mean equals the companion
+    `mean_square` to 1e-15 absolute; P2 the continued fraction equals
+    `18634/936647` with error `2.3762276868399823e-12` to 1e-15; P3 the
+    `wordBook` S_10 equals 55326 equals the V126 census survivor count at
+    n = 10; P4 no exact landing equals the target (strict, the kernel
+    proves it — `loop_target_not_rational`); P5 the landing table equals
+    the frozen list, nothing added after the fact. Exact rationals are
+    booked as the exact rationals they are; no book re-types a float."""
+    comp = json.load(open(os.path.join(ROOT, "LEAN/loop_weight_residuals.json")))
+    pi_sector = comp["pi_sector"]
+    class_table = comp["class_table"]
+    sec = archive_json("V539_mots_ensembles")["data"]
+    v126 = archive_json("V126_loop_enumeration")["data"]
+    letters = json.load(open(os.path.join(ROOT, "LEAN/sector_letters.json")))["data"]["letters"]
+
+    # the kTable, read out of CL10/Loop.lean — the same regex the scan uses
+    pair_re = re.compile(r"\u27e8(-?\d+),\s*(\d+)\u27e9")
+    src = open(os.path.join(ROOT, "LEAN/CL10/Loop.lean")).read()
+    body = src[src.index("def kTable"):]
+    body = body[:body.index("\n\n")]
+    ktable = [(int(a), int(b)) for a, b in pair_re.findall(body)]
+    assert len(ktable) == 63 and sum(c for _k, c in ktable) == 59049
+    assert class_table["classes"] == 63 and class_table["words"] == 59049
+    assert all(k % 2 == 0 and k != 0 for k, _c in ktable)
+
+    # the eight cos values cos(2 pi k / 8) in Q(sqrt 2), asserted to float
+    cos8 = [(Fraction(1), Fraction(0)), (Fraction(0), Fraction(1, 2)),
+            (Fraction(0), Fraction(0)), (Fraction(0), Fraction(-1, 2)),
+            (Fraction(-1), Fraction(0)), (Fraction(0), Fraction(-1, 2)),
+            (Fraction(0), Fraction(0)), (Fraction(0), Fraction(1, 2))]
+    for k, (a, b) in enumerate(cos8):
+        assert abs(math.cos(2 * math.pi * k / 8) - (float(a) + float(b) * math.sqrt(2))) <= 1e-12
+
+    # the guard values (frozen at the registration), asserted, then booked
+    target = Fraction(repr(pi_sector["target"]))
+    assert float(target) == float(pi_sector["target"])
+    guardP1 = Fraction(repr(class_table["mean_square"]))
+    assert float(guardP1) == float(class_table["mean_square"])
+    guardP2 = Fraction("18634/936647")
+    assert str(guardP2) == pi_sector["rational_obstruction_echo"]["best_rational"]
+    guardP2err = Fraction(repr(pi_sector["rational_obstruction_echo"]["absolute_error"]))
+    assert float(guardP2err) == float(pi_sector["rational_obstruction_echo"]["absolute_error"])
+
+    # guard P1: the exact grid Parseval — 1/2 sum (c/N)^2 plus the exact
+    # resonance cross terms (signed pairs share a DFT bin; the cos-cross-sums
+    # vanish on all other pairs)
+    N = 59049
+    M = 1 << 15
+    grid = Fraction(1, 2) * sum(Fraction(c, N) ** 2 for _k, c in ktable)
+    for i, (k, c) in enumerate(ktable):
+        for k2, c2 in ktable[i + 1:]:
+            if (k + k2) % M == 0:
+                grid += Fraction(c * c2, N * N)
+    assert abs(float(grid) - float(class_table["mean_square"])) <= 1e-15
+    torus = Fraction(1, 2) * sum(Fraction(c, N) ** 2 for _k, c in ktable)
+
+    # guard P2: the continued fraction reproduces the recorded number
+    assert Fraction(target.numerator, target.denominator) == Fraction(target)
+    cf = Fraction(float(target)).limit_denominator(10 ** 6)
+    assert str(cf) == "18634/936647"
+    assert abs(abs(float(cf)) - float(target) - float(guardP2err)) <= 1e-15
+
+    # guard P3: the word books, cross-checked against the official V126 census
+    cen = {int(r["n"]): int(r["surviving"]) for r in v126["census"]}
+    for n in range(2, 11):
+        assert int(sec["S_n"][str(n)]) == cen[n], (n, sec["S_n"][str(n)], cen[n])
+    assert int(sec["S_n"]["10"]) == 55326
+
+    # guard L7 / P5: survivor counts recounted from the letter book
+    counts = [sum(1 for p in L if list(p) != [0, 0]) for L in letters]
+    assert counts == [32, 32, 32]
+
+    # guard registration: the factorial-completion guard readings, asserted
+    # against the official V549 artefact before booking
+    v549 = archive_json("V549_compte_egal_barreau")["data"]
+    guardV549 = [int(v549["t1_comptes"][k]) for k in ("a_10", "b_10", "g_10", "s_10")]
+    assert guardV549 == [5556, 5512, 6, 11064], guardV549
+
+    # guard P4/P5: the frozen exact-rational landing table, sorted ascending
+    exact = sorted([grid, torus, Fraction(1), Fraction(237, 59049),
+                    Fraction(1, 59049), Fraction(3 ** 10, math.factorial(10)),
+                    Fraction(int(sec["S_n"]["10"]), math.factorial(10)),
+                    Fraction(32, 1024), Fraction(8, 195625), guardP2], key=float)
+    assert all(float(x) != float(target) for x in exact)          # P4 strict
+    assert len(exact) == 10                                       # P5 frozen
+
+    def scanRatSum(xs):
+        return sum(xs, Fraction(0))
+
+    def leanRat(f):
+        return "%d / %d" % (f.numerator, f.denominator)
+
+    return [
+        ("""The certified weight table `CL10/Loop.lean`'s `kTable` - 63 classes,
+word count 59049, parsed from the Lean source by this exporter (the house
+single source of truth, the same regex the scan uses), in file order. All
+even, none zero: the clock windows see only the even sublattice, which is
+why the cos sums of `CL10/Scan.lean` are exact. The scan's Parseval guards
+(P1) compute from this book; the companion JSON is the measured cross-check,
+never the source.""",
+         "scanKtable", "List (Int × Nat)",
+         lrows([lean_tuple([a, b]) for a, b in ktable])),
+        ("""The scan's table of exact rational landings on the certified data,
+sorted ascending, exactly the frozen list of `V569` (guard P5 — no entry
+added after the fact; guard P4 — none equals the target, the kernel proves
+no rational does, `CL10.Loop.loop_target_not_rational`). Computed by this
+exporter from the `kTable` (parsed from `CL10/Loop.lean`, the house single
+source of truth) and the official V539/V126 artefacts; the pi-containing
+landings are not here — they have no exact rational value (guard P2 records
+the closest one, the continued fraction).""",
+         "scanExactBook", "List Rat", lrows([leanRat(f) for f in exact])),
+        ("""The exact Parseval mean square of the certified weight over the
+63-class table — the discrete mean over the companion's 32768-point grid,
+the diagonal halves plus the exact resonance cross terms (signed pairs share
+a DFT bin). Guard P1 (frozen at the V569 registration): equals the
+companion's measured `mean_square` (0.020175513140366336) to 1e-15
+absolute — the table read is the table measured.""",
+         "scanParsevalGrid", "Rat", leanRat(grid)),
+        ("""The continuous-torus mean square — the diagonal halves alone. The
+gap to `scanParsevalGrid` is exactly the sum of the resonance cross terms.""",
+         "scanParsevalTorus", "Rat", leanRat(torus)),
+        ("""The printed loop target `1/(16 pi)`, booked as the exact rational its
+printed float64 decimal is (the V126 ladder `loop_factor` reading, the
+companion `pi_sector.target`). Guard P2 reproduces it exactly: the closest
+rational with denominator up to 10^6 is the continued fraction below, the
+printed error `2.3762276868399823e-12`.""",
+         "scanTarget", "Rat", leanRat(target)),
+        ("""The continued-fraction echo at denominator <= 10^6 — the companion's
+recorded `18634/936647`, reproduced by guard P2 (frozen at the registration,
+« reproduire le chiffre, pas le re-inventer »). The only scan entry inside
+the relative 1e-9 of the target, and an echo is not a measure.""",
+         "scanClosestRational", "Rat", leanRat(guardP2)),
+        ("""The printed error of the continued-fraction echo (companion
+`rational_obstruction_echo.absolute_error`), booked as the exact rational the
+printed decimal is; guard P2 asserts it to 1e-15.""",
+         "scanClosestError", "Rat", leanRat(guardP2err)),
+        ("""The companion's measured `mean_square` (the Parseval guard target,
+guard P1 — frozen at the registration), booked as the exact rational its
+printed decimal is.""",
+         "scanParsevalGuard", "Rat", leanRat(guardP1)),
+        ("""The survivor counts per letter (guard L7, recounted by this exporter
+from the letter book): `32` non-zero Gaussian-integer projections of the 1024
+monomials each, rate `1/32`; the weighted mean is rate x flat average = 0 for
+every weight — the flat average vanishes exactly
+(`CL10.Loop.haar_classSum_vanishes`).""",
+         "scanSurvivalCounts", "List Nat", ln(counts)),
+        ("""The guard readings of the factorial-completion count `V549`, booked
+from the official artefact (the exporter asserts the row before emission):
+`a_10 = 5556, b_10 = 5512, g_10 = 6, s_10 = 11064` - the exact rationals
+from these books report against the target and no landing; guard P4 stays a
+strict inequality, the number stays a declared input.""",
+         "scanGuardV549", "List Nat", ln(guardV549)),
+        ("""The eight values cos(2 pi k / 8) of the clock layer, as `a + b sqrt 2`
+coordinate pairs — the exact cos sums of the scan's L3, asserted to float by
+this exporter and decided from the books by `CL10.Scan.cos8TableIsExact`.""",
+         "scanCos8Table", "List (Rat × Rat)",
+         lrows([lean_tuple([leanRat(a), leanRat(b)]) for a, b in cos8])),
+    ]
+
+
+def root_books():
+    """The books of the root layer (`CL10/Root.lean`): the booked group orders
+    and cell counts of the six root artefacts — V336 (the double cover `2.I`
+    and the E8 Weyl group), V345 (the dodecahedral closed sphere), V356 (the
+    pentagon closure at the free clock), V439 (the ordered-stage class scan on
+    the booked ray), V339 and V244 (the icosahedral cell and the node census) —
+    read off the archived result JSONs and never re-typed. Every book is an
+    exact integer the artefact itself books; the asserts below pin each booked
+    value, so a rotated artefact fails loudly here instead of silently
+    renumbering the books."""
+    v336 = archive_json("V336_two_five_root")["data"]
+    v345 = archive_json("V345_dodecahedral_closed_sphere")["data"]
+    v356 = archive_json("V356_pentagon_closure_free_clock")["data"]
+    v439 = archive_json("V439_ordered_stage_class_root_scan")["data"]
+    v339 = archive_json("V339_icosahedral_cell")["data"]
+    v244 = archive_json("V244_icosahedral_node_census")["data"]
+
+    assert int(v336["order_2I"]) == 120, (v336["order_2I"])
+    assert int(v336["weyl_order"]) == 696729600, v336["weyl_order"]
+    assert (int(v345["n_faces"]), int(v345["n_edges"]),
+            int(v345["triangles"])) == (12, 30, 20)
+    assert int(v356["group_order"]) == 120, v356["group_order"]
+    ihc = {int(k): int(v) for k, v in v356["ih_order_census"].items()}
+    assert ihc == {1: 1, 2: 31, 3: 20, 5: 24, 6: 20, 10: 24}, ihc
+    assert sum(ihc.values()) == 120, ihc
+    assert int(field(v439, "ray_class", "n_orders")) == 120
+    assert int(v339["group_order"]) == 60, v339["group_order"]
+    assert int(field(v244, "group", "order")) == 60
+
+    orders = sorted(ihc)
+    assert orders == [1, 2, 3, 5, 6, 10], orders
+
+    return [
+        ("""The order of the binary icosahedral group `2.I`: `data.order_2I`
+of `v336_two_five_root.json` (asserted `120` here).""",
+         "twoIOrder", "Nat", str(int(v336["order_2I"]))),
+        ("""The order of the E8 Weyl group: `data.weyl_order` of
+`v336_two_five_root.json` (asserted `696729600` here).""",
+         "weylE8Order", "Nat", str(int(v336["weyl_order"]))),
+        ("""The face count of the dodecahedral closed sphere: `data.n_faces`
+of `v345_dodecahedral_closed_sphere.json` (asserted `12` here).""",
+         "dodecaFaces", "Nat", str(int(v345["n_faces"]))),
+        ("""The edge count of the same closed cell: `data.n_edges` of
+`v345_dodecahedral_closed_sphere.json` (asserted `30` here).""",
+         "dodecaEdges", "Nat", str(int(v345["n_edges"]))),
+        ("""The triangle count of the same closed cell: `data.triangles` of
+`v345_dodecahedral_closed_sphere.json` (asserted `20` here).""",
+         "dodecaTriangles", "Nat", str(int(v345["triangles"]))),
+        ("""The order of the pentagon-closure group at the free clock:
+`data.group_order` of `v356_pentagon_closure_free_clock.json` (asserted `120`
+here).""",
+         "pentagonGroupOrder", "Nat", str(int(v356["group_order"]))),
+        ("""The element-order census of that same group — the counts of elements
+of each order `1, 2, 3, 5, 6, 10`, in that order: `data.ih_order_census` of
+`v356_pentagon_closure_free_clock.json`; the exporter asserts the booked table
+and that it sums to the booked group order `120`.""",
+         "pentagonOrderCensus", "List Nat", ln([ihc[k] for k in orders])),
+        ("""The number of ordered stage classes on the booked ray:
+`data.ray_class.n_orders` of `v439_ordered_stage_class_root_scan.json`
+(asserted `120` here — the 720 stage orderings quotiented by cyclic
+conjugation).""",
+         "scanOrders", "Nat", str(int(field(v439, "ray_class", "n_orders")))),
+        ("""The order of the icosahedral cell group: `data.group_order` of
+`v339_icosahedral_cell.json` (asserted `60` here).""",
+         "cellGroupOrder", "Nat", str(int(v339["group_order"]))),
+        ("""The order of the icosahedral group of the node census:
+`data.group.order` of `v244_icosahedral_node_census.json` (asserted `60`
+here).""",
+         "nodeGroupOrder", "Nat", str(int(field(v244, "group", "order")))),
+    ]
+
+
+# ---------------------------------------------------------------------------
+# the gravity books (CL10/Gravity.lean): the bond-entropy row, exact
+# ---------------------------------------------------------------------------
+
+def gravity_books():
+    """The books of the gravity pass (`CL10/Gravity.lean`): the bond-entropy
+    readings of the official single artefacts `V129_gauged_layer_gap`,
+    `V208_metric_bilinear_cone` and `V101_bond_current_ground_state`. The two
+    cross-artefact laws are asserted here before emission — V129's
+    `data.entanglement.ln45` equals V208's
+    `data.newton.bond_entropy_ln45_from_V129`, and V208's
+    `data.newton.bekenstein_deficit_factor_4ln45` equals V129's
+    `data.entanglement.bekenstein_deficit` — and every booked value is pinned
+    against the artefact below before anything is emitted. Exact rationals are
+    booked as the exact rationals they are; no book re-types a float."""
+    v129 = archive_json("V129_gauged_layer_gap")["data"]
+    v208 = archive_json("V208_metric_bilinear_cone")["data"]
+    v101 = archive_json("V101_bond_current_ground_state")["data"]
+    ent, chan = v129["entanglement"], v129["channels"]
+    newt, cone, impl = v208["newton"], v208["cone"], v208["implemented"]
+
+    # the two-artefact laws, asserted before emission
+    assert ent["ln45"] == newt["bond_entropy_ln45_from_V129"]
+    assert newt["bekenstein_deficit_factor_4ln45"] == ent["bekenstein_deficit"]
+
+    # values pinned against the artefacts
+    assert ent["ln45"] == 3.8066624897703196
+    assert ent["ln_pair_bound"] == 4.499809670330265
+    assert ent["S_mixture"] == 4.4998096703302695
+    assert newt["G_in_cell_units_1_over_4ln45"] == 0.06567432775346577
+    assert newt["sixteen_pi_G"] == 3.301151769595781
+    assert newt["cell_over_planck_2_sqrt_ln45"] == 3.9021340262837305
+    assert newt["bekenstein_deficit_factor_4ln45"] == 15.226649959081278
+    assert int(impl["covariant_velocity_space_dim"]) == 160
+    assert int(impl["clifford_constraint_jacobian_rank"]) == 107
+    assert int(impl["exact_cone_family_dimension"]) == 53
+    assert int(cone["cone_subspace_dim"]) == 8
+    assert int(cone["cone_branches_at_plus_1"]) == 4
+    assert int(cone["cone_branches_at_minus_1"]) == 4
+    assert int(chan["dim_ker_predicted"]) == 24
+    assert int(v129["two_site"]["dim"]) == 90
+    assert int(v129["three_site"]["dim"]) == 4050
+    assert int(v101["gram_rank"]) == 24
+
+    return [
+        ("""The bond entropy ln 45 booked by `v129_gauged_layer_gap.json`
+(`data.entanglement.ln45`), the reading V208 cross-checks as
+`data.newton.bond_entropy_ln45_from_V129` (asserted equal here); bracketed
+from the book by `CL10.Gravity.bracket_bond_entropy`.""",
+         "gravityLn45", "Rat", rat(ent["ln45"], "V129 entanglement.ln45")),
+        ("""The pair bound ln 90 booked by `v129_gauged_layer_gap.json`
+(`data.entanglement.ln_pair_bound`); bracketed from the book by
+`CL10.Gravity.bracket_pair_bound`.""",
+         "gravityLn90Bound", "Rat", rat(ent["ln_pair_bound"],
+                                        "V129 entanglement.ln_pair_bound")),
+        ("""The saturated mixture entropy booked by `v129_gauged_layer_gap.json`
+(`data.entanglement.S_mixture`); bracketed against the pair-bound book by
+`CL10.Gravity.bond_cut_saturates_pair_bound`.""",
+         "gravityMixtureSaturated", "Rat", rat(ent["S_mixture"],
+                                               "V129 entanglement.S_mixture")),
+        ("""The Newton reading `1/(4 ln 45)` in cell units booked by
+`v208_metric_bilinear_cone.json` (`data.newton.G_in_cell_units_1_over_4ln45`);
+bracketed from the book by `CL10.Gravity.bracket_newton`.""",
+         "gravityNewtonG", "Rat", rat(newt["G_in_cell_units_1_over_4ln45"],
+                                      "V208 newton.G_in_cell_units")),
+        ("""The contraction `16 pi G` booked by `v208_metric_bilinear_cone.json`
+(`data.newton.sixteen_pi_G`); bracketed from the book by
+`CL10.Gravity.bracket_sixteen_pi_g`.""",
+         "gravitySixteenPiG", "Rat", rat(newt["sixteen_pi_G"],
+                                         "V208 newton.sixteen_pi_G")),
+        ("""The cell over the Planck length, `2 sqrt(ln 45)`, booked by
+`v208_metric_bilinear_cone.json` (`data.newton.cell_over_planck_2_sqrt_ln45`);
+bracketed from the book by `CL10.Gravity.bracket_cell`.""",
+         "gravityCellOverPlanck", "Rat", rat(newt["cell_over_planck_2_sqrt_ln45"],
+                                             "V208 newton.cell_over_planck")),
+        ("""The Bekenstein deficit factor `4 ln 45` booked by
+`v208_metric_bilinear_cone.json` (`data.newton.bekenstein_deficit_factor_4ln45`),
+equal to V129's `data.entanglement.bekenstein_deficit` (asserted here);
+bracketed from the book by `CL10.Gravity.bracket_deficit`.""",
+         "gravityDeficitFactor", "Rat", rat(newt["bekenstein_deficit_factor_4ln45"],
+                                            "V208 newton.bekenstein_deficit")),
+        ("""The covariant velocity space of the cone layer booked by
+`v208_metric_bilinear_cone.json` (`data.implemented.covariant_velocity_space_dim`);
+named by `CL10.Gravity.cone_family_is_the_jacobian_corank` (160 - 107 = 53).""",
+         "gravityVelocitySpaceDim", "Nat",
+         intbook(impl["covariant_velocity_space_dim"],
+                 "V208 implemented.covariant_velocity_space_dim")),
+        ("""The Clifford constraint Jacobian rank booked by
+`v208_metric_bilinear_cone.json` (`data.implemented.clifford_constraint_jacobian_rank`);
+named by `CL10.Gravity.cone_family_is_the_jacobian_corank` (160 - 107 = 53).""",
+         "gravityJacobianRank", "Nat",
+         intbook(impl["clifford_constraint_jacobian_rank"],
+                 "V208 implemented.clifford_constraint_jacobian_rank")),
+        ("""The exact cone family dimension booked by
+`v208_metric_bilinear_cone.json` (`data.implemented.exact_cone_family_dimension`);
+closed by `CL10.Gravity.cone_family_is_the_jacobian_corank` (160 - 107 = 53).""",
+         "gravityConeFamilyDim", "Nat",
+         intbook(impl["exact_cone_family_dimension"],
+                 "V208 implemented.exact_cone_family_dimension")),
+        ("""The cone subspace dimension booked by `v208_metric_bilinear_cone.json`
+(`data.cone.cone_subspace_dim`); closed by
+`CL10.Gravity.cone_subspace_is_the_two_branches` (4 + 4 = 8).""",
+         "gravityConeSubspaceDim", "Nat", intbook(cone["cone_subspace_dim"],
+                                                  "V208 cone.cone_subspace_dim")),
+        ("""The cone branches at `+1` booked by `v208_metric_bilinear_cone.json`
+(`data.cone.cone_branches_at_plus_1`); named by
+`CL10.Gravity.cone_subspace_is_the_two_branches` (4 + 4 = 8).""",
+         "gravityConeBranchesPlus", "Nat", intbook(cone["cone_branches_at_plus_1"],
+                                                   "V208 cone.cone_branches_at_plus_1")),
+        ("""The cone branches at `-1` booked by `v208_metric_bilinear_cone.json`
+(`data.cone.cone_branches_at_minus_1`); named by
+`CL10.Gravity.cone_subspace_is_the_two_branches` (4 + 4 = 8).""",
+         "gravityConeBranchesMinus", "Nat", intbook(cone["cone_branches_at_minus_1"],
+                                                    "V208 cone.cone_branches_at_minus_1")),
+        ("""The channel-theory kernel dimension predicted by
+`v129_gauged_layer_gap.json` (`data.channels.dim_ker_predicted`); closed by
+`CL10.Gravity.kernel_dimension_cross_check` against
+`CL10.Data.gravityGramRank` (24 = 24).""",
+         "gravityDimKerPredicted", "Nat", intbook(chan["dim_ker_predicted"],
+                                                  "V129 channels.dim_ker_predicted")),
+        ("""The two-site dimension booked by `v129_gauged_layer_gap.json`
+(`data.two_site.dim`); named by
+`CL10.Gravity.three_site_dim_is_two_site_times_adjoint` (90 * 45 = 4050).""",
+         "gravityTwoSiteDim", "Nat", intbook(v129["two_site"]["dim"],
+                                             "V129 two_site.dim")),
+        ("""The three-site dimension booked by `v129_gauged_layer_gap.json`
+(`data.three_site.dim`); closed by
+`CL10.Gravity.three_site_dim_is_two_site_times_adjoint` (90 * 45 = 4050).""",
+         "gravityThreeSiteDim", "Nat", intbook(v129["three_site"]["dim"],
+                                               "V129 three_site.dim")),
+        ("""The Gram rank of the bond current ground state booked by
+`v101_bond_current_ground_state.json` (`data.gram_rank`); closed by
+`CL10.Gravity.kernel_dimension_cross_check` against
+`CL10.Data.gravityDimKerPredicted` (24 = 24).""",
+         "gravityGramRank", "Nat", intbook(v101["gram_rank"], "V101 gram_rank")),
+    ]
+
+
 def main():
     hdata = generator_data()
     fam = family()
@@ -352,13 +1445,28 @@ def main():
               + "\n  ]\n\n"
               + "def hdata (a : Fin 10) : List Nat := (hdataAll.getD a.val [])\n")
     tail = TAIL % (ln([10 * a + b for a, b in pairs]), ll(census), ll(closed))
+    # the Q(sqrt 5) table books are the only ones whose literal needs extra
+    # elaboration budget (a few hundred Rat literals per book)
+    bigbooks = {"icosahedralMats", "octahedralMats"}
+
+    def book_block(doc, name, ty, val):
+        if name in bigbooks:
+            # the doc-comment cannot sit above `set_option ... in`, and the
+            # plain set_option form would not scope to the def; the literal
+            # is the only book that needs the extra elaboration budget
+            return ("/-!\n%s\n-/\nset_option maxHeartbeats 8000000 in "
+                    "def %s : %s := %s\n" % (doc, name, ty, val))
+        return "/--\n%s\n-/\ndef %s : %s := %s\n" % (doc, name, ty, val)
+
     books = ("\n/-! ## The certified value books\n\n"
              "Integers read off the archived result JSONs by "
              "`LEAN/export_data.py`,\nnever re-typed; each book names its "
              "artefact in its own doc-comment.\n-/") + "\n" + "\n".join(
-        "/--\n%s\n-/\ndef %s : %s := %s\n" % (doc, name, ty, val)
+        book_block(doc, name, ty, val)
         for doc, name, ty, val
-        in value_books() + composition_books(fam, closed_names))
+        in value_books() + composition_books(fam, closed_names)
+        + law_books() + root_books() + molien_books()
+        + scan_books() + gravity_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")

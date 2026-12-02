@@ -1,11 +1,11 @@
 {
-  "n": 477,
-  "n_pass": 466,
+  "n": 479,
+  "n_pass": 468,
   "n_inconclusive": 0,
   "n_no_verdict": 2,
   "n_failed": 9,
   "pass": false,
-  "backend_parent": "numpy",
+  "backend_parent": "cupy",
   "backend_requested": "auto",
   "n_backend_reported": 69,
   "n_backend_gpu": 69,
@@ -2059836,10 +2059836,10 @@
       "pass": true,
       "inconclusive": false,
       "status": "CERTIFICATION-PAPIER-EXACT-VERT",
-      "returncode": null,
+      "returncode": 0,
       "crashed": false,
       "stale": false,
-      "wall_time": null,
+      "wall_time": 0.043,
       "backend": null,
       "verdict": {
         "t0_tableau": [
@@ -2065647,7 +2065647,7 @@
             "v_front_sur_c": 0.7248411012268318
           }
         ],
-        "duree_s": 1.1,
+        "duree_s": 1.0,
         "invisible_tous_les_coins": true,
         "smoke": false,
         "status": "PORTEUR-ANCRES-CONSIGNE",
@@ -2065655,6 +2065655,441 @@
         "inconclusive": false,
         "wall_time": null,
         "tier": null
+      }
+    },
+    {
+      "id": "V568_gel_ancre",
+      "dir": "V568_gel_ancre",
+      "tier": 5,
+      "property": "the booked freeze-in integral, re-evaluated at the eight anchor x base corners: the resolved coupling at the elected anchor, integral not scaling law",
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "GEL-ANCRE-CONSIGNE",
+      "returncode": null,
+      "crashed": false,
+      "stale": false,
+      "wall_time": null,
+      "backend": null,
+      "verdict": {
+        "checks": [
+          {
+            "detail": "M_N = 0.938272 GeV (inversion du mu_red booke)",
+            "name": "P2_masse_nucleon_saine",
+            "pass": true
+          },
+          {
+            "detail": "C_FI 7.271690e+25 (0.0e+00 rel), lambda 4.0623e-14 (0.0e+00 rel), sigma 6.482e-71",
+            "name": "P1_rejoue_coin_booke",
+            "pass": true
+          },
+          {
+            "detail": "bascule : aucune ; lambda_sol <= lambda_th aux 8 coins",
+            "name": "P3_regime_gel_partout",
+            "pass": true
+          },
+          {
+            "detail": "pire sigma/LZ = 5.079e-18 (4 coins admissibles, marge figee 1e-15)",
+            "name": "P4_invisibilite_ancres_admissibles",
+            "pass": true
+          },
+          {
+            "detail": "min sigma(0,31)/LZ = 234.391",
+            "name": "P5_branche_thermique_close",
+            "pass": true
+          },
+          {
+            "detail": "de 21.1 a 118.6",
+            "name": "P6_CFI_croissant_avec_la_masse",
+            "pass": true
+          }
+        ],
+        "coinelu": {
+          "C_FI_reevalue": 1.3801930089480622e+23,
+          "ancre": "borne de vitesse, rayon causal sqrt(2)",
+          "base": "rendue_par_la_QFT",
+          "lambda_naif_prefacteur_seul": 6.831961919298311e-14,
+          "lambda_reevalue": 9.32439604292885e-13,
+          "m_B_GeV": 41.921130854306966,
+          "rapport_integrale_sur_naif": 13.648196745052303,
+          "remarque": "le rapport n'est pas 1 : l'integrale bouge par le bain thermique, pas par le seul prefacteur — c'est le nombre que V567 laissait ouvert",
+          "sigma_SI_cm2": 3.319153707158707e-68
+        },
+        "coins": [
+          {
+            "C_FI_reevalue": 7.271690157965049e+25,
+            "ancre": "clic=t_P (convention de la prose)",
+            "base": "rendue_par_la_QFT",
+            "lambda_sol_reevalue": 4.0623088619285984e-14,
+            "lambda_th": 7.633509285496086e-10,
+            "m_B_GeV": 118.57086360835625,
+            "regime_auto-coherent": "gel",
+            "sigma_0.31_sur_LZ": 251.6506635896295,
+            "sigma_SI_0.31_cm2": 3.7747599538444426e-45,
+            "sigma_SI_au Couple_reevalue_cm2": 6.482041867030838e-71,
+            "sigma_au Couple_sur_LZ": 4.321361244687225e-24,
+            "t_en_tP": 1.0
+          },
+          {
+            "C_FI_reevalue": 1.3466102403639995e+25,
+            "ancre": "clic=t_P (convention de la prose)",
+            "base": "mesuree_par_la_machine",
+            "lambda_sol_reevalue": 9.439949405322502e-14,
+            "lambda_th": 1.4799147474018002e-09,
+            "m_B_GeV": 82.52954479902644,
+            "regime_auto-coherent": "gel",
+            "sigma_0.31_sur_LZ": 249.93387070565396,
+            "sigma_SI_0.31_cm2": 3.7490080605848096e-45,
+            "sigma_SI_au Couple_reevalue_cm2": 3.476420640600294e-70,
+            "sigma_au Couple_sur_LZ": 2.3176137604001958e-23,
+            "t_en_tP": 1.0
+          },
+          {
+            "C_FI_reevalue": 1.902785947633894e+24,
+            "ancre": "cellule = 2 l_P (Axiome 1)",
+            "base": "rendue_par_la_QFT",
+            "lambda_sol_reevalue": 2.5112829918189933e-13,
+            "lambda_th": 3.336813665688894e-09,
+            "m_B_GeV": 59.285431804178124,
+            "regime_auto-coherent": "gel",
+            "sigma_0.31_sur_LZ": 247.74527224420683,
+            "sigma_SI_0.31_cm2": 3.716179083663103e-45,
+            "sigma_SI_au Couple_reevalue_cm2": 2.4387346987958305e-69,
+            "sigma_au Couple_sur_LZ": 1.6258231325305535e-22,
+            "t_en_tP": 2.0
+          },
+          {
+            "C_FI_reevalue": 1.2041374712302938e+23,
+            "ancre": "cellule = 2 l_P (Axiome 1)",
+            "base": "mesuree_par_la_machine",
+            "lambda_sol_reevalue": 9.98280498870191e-13,
+            "lambda_th": 1.106635558435727e-08,
+            "m_B_GeV": 41.26477239951322,
+            "regime_auto-coherent": "gel",
+            "sigma_0.31_sur_LZ": 244.40814207051488,
+            "sigma_SI_0.31_cm2": 3.6661221310577236e-45,
+            "sigma_SI_au Couple_reevalue_cm2": 3.801795180364332e-68,
+            "sigma_au Couple_sur_LZ": 2.5345301202428877e-21,
+            "t_en_tP": 2.0
+          },
+          {
+            "C_FI_reevalue": 1.3801930089480622e+23,
+            "ancre": "borne de vitesse, rayon causal sqrt(2)",
+            "base": "rendue_par_la_QFT",
+            "lambda_sol_reevalue": 9.32439604292885e-13,
+            "lambda_th": 1.0418363658363422e-08,
+            "m_B_GeV": 41.921130854306966,
+            "regime_auto-coherent": "gel",
+            "sigma_0.31_sur_LZ": 244.57838362760867,
+            "sigma_SI_0.31_cm2": 3.66867575441413e-45,
+            "sigma_SI_au Couple_reevalue_cm2": 3.319153707158707e-68,
+            "sigma_au Couple_sur_LZ": 2.2127691381058047e-21,
+            "t_en_tP": 2.8284271247461903
+          },
+          {
+            "C_FI_reevalue": 3.7937395663087736e+21,
+            "ancre": "borne de vitesse, rayon causal sqrt(2)",
+            "base": "mesuree_par_la_machine",
+            "lambda_sol_reevalue": 5.624149623378539e-12,
+            "lambda_th": 5.242656463953957e-08,
+            "m_B_GeV": 29.178600387815276,
+            "regime_auto-coherent": "gel",
+            "sigma_0.31_sur_LZ": 239.96809137953622,
+            "sigma_SI_0.31_cm2": 3.5995213706930433e-45,
+            "sigma_SI_au Couple_reevalue_cm2": 1.1847728699094214e-66,
+            "sigma_au Couple_sur_LZ": 7.898485799396143e-20,
+            "t_en_tP": 2.8284271247461903
+          },
+          {
+            "C_FI_reevalue": 5.977845654915621e+21,
+            "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+            "base": "rendue_par_la_QFT",
+            "lambda_sol_reevalue": 4.480415327009916e-12,
+            "lambda_th": 4.262049420182307e-08,
+            "m_B_GeV": 30.386158653109977,
+            "regime_auto-coherent": "gel",
+            "sigma_0.31_sur_LZ": 240.56339954430547,
+            "sigma_SI_0.31_cm2": 3.6084509931645823e-45,
+            "sigma_SI_au Couple_reevalue_cm2": 7.53761536655796e-67,
+            "sigma_au Couple_sur_LZ": 5.025076911038639e-20,
+            "t_en_tP": 3.9021340262837305
+          },
+          {
+            "C_FI_reevalue": 5.7627941426331075e+19,
+            "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+            "base": "mesuree_par_la_machine",
+            "lambda_sol_reevalue": 4.563247977489914e-11,
+            "lambda_th": 3.6215126814355016e-07,
+            "m_B_GeV": 21.149848837361684,
+            "regime_auto-coherent": "gel",
+            "sigma_0.31_sur_LZ": 234.39120827769617,
+            "sigma_SI_0.31_cm2": 3.5158681241654425e-45,
+            "sigma_SI_au Couple_reevalue_cm2": 7.618286992381208e-65,
+            "sigma_au Couple_sur_LZ": 5.078857994920805e-18,
+            "t_en_tP": 3.9021340262837305
+          }
+        ],
+        "duree_s": 20.0,
+        "id": "V568_gel_ancre",
+        "programme": "V568",
+        "property": "the booked freeze-in integral, re-evaluated at the eight anchor x base corners: the resolved coupling at the elected anchor, integral not scaling law",
+        "smoke": false,
+        "status": "GEL-ANCRE-CONSIGNE",
+        "tier": 5,
+        "pass": true,
+        "inconclusive": false,
+        "wall_time": null
+      }
+    },
+    {
+      "id": "V569_derive_boucle_scan_sans_parametre",
+      "dir": "V569_derive_boucle_scan_sans_parametre",
+      "tier": 5,
+      "property": "the frozen parameter-free landing scan for the loop factor 1/(16 pi) on certified data",
+      "residual": false,
+      "pass": true,
+      "inconclusive": false,
+      "status": "DERIVE-BOUCLE-TOMBE",
+      "returncode": null,
+      "crashed": false,
+      "stale": false,
+      "wall_time": null,
+      "backend": null,
+      "verdict": {
+        "id": "V569_derive_boucle_scan_sans_parametre",
+        "programme": "V569",
+        "tier": 5,
+        "property": "the frozen parameter-free landing scan for the loop factor 1/(16 pi) on certified data",
+        "smoke": false,
+        "status": "DERIVE-BOUCLE-TOMBE",
+        "target": 0.019894367886486918,
+        "tolerance_rel": 1e-09,
+        "checks": [
+          {
+            "name": "P3_S10_lean_egale_V126",
+            "pass": true,
+            "detail": "S10=55326, V126=55326"
+          },
+          {
+            "name": "P1_Parseval_exacte_egale_mean_square_compagnon",
+            "pass": true,
+            "detail": "exact 0.020175513140366374 vs 0.020175513140366"
+          },
+          {
+            "name": "P2_fraction_continue_reproduit_le_compagnon",
+            "pass": true,
+            "detail": "18634/936647, erreur 2.376227686839982e-12"
+          },
+          {
+            "name": "P4_rationnels_strictement_hors_cible",
+            "pass": true,
+            "detail": "noyau : loop_target_not_rational"
+          },
+          {
+            "name": "P5_table_complete_liste_figee",
+            "pass": true,
+            "detail": "31 entrees"
+          }
+        ],
+        "landings": [
+          {
+            "name": "L0_controle_split_un_seizieme_x_1surpi",
+            "value": 0.019894367886486918,
+            "control": true,
+            "rel_to_target": 0.0
+          },
+          {
+            "name": "L1_Parseval_exacte_grille32768",
+            "value": 0.020175513140366374,
+            "control": false,
+            "rel_to_target": 0.014131901826869362
+          },
+          {
+            "name": "L1_moyenne_exacte_torecontinu",
+            "value": 0.020173289888479114,
+            "control": false,
+            "rel_to_target": 0.014020148998131823
+          },
+          {
+            "name": "L2_famille_gaussienne_(2pi)^(-1/2)",
+            "value": 0.3989422804014327,
+            "control": false,
+            "rel_to_target": 19.053026197048005
+          },
+          {
+            "name": "L2_famille_gaussienne_(2pi)^(-3/2)",
+            "value": 0.06349363593424097,
+            "control": false,
+            "rel_to_target": 2.191538243211461
+          },
+          {
+            "name": "L2_famille_gaussienne_(2pi)^(-4/2)",
+            "value": 0.025330295910584444,
+            "control": false,
+            "rel_to_target": 0.27323954473516265
+          },
+          {
+            "name": "L2_famille_gaussienne_(2pi)^(-6/2)",
+            "value": 0.004031441804149937,
+            "control": false,
+            "rel_to_target": 0.7973576327153243
+          },
+          {
+            "name": "L2_famille_gaussienne_(2pi)^(-45/2)",
+            "value": 1.0988868135118741e-18,
+            "control": false,
+            "rel_to_target": 1.0
+          },
+          {
+            "name": "L2_constante_de_bulle_1/(quatre_pi)",
+            "value": 0.07957747154594767,
+            "control": false,
+            "rel_to_target": 3.0
+          },
+          {
+            "name": "L2_constante_de_bulle_1/(huit_pi)",
+            "value": 0.039788735772973836,
+            "control": false,
+            "rel_to_target": 1.0
+          },
+          {
+            "name": "L2_constante_de_bulle_1/(seize_pi_carre)",
+            "value": 0.006332573977646111,
+            "control": false,
+            "rel_to_target": 0.6816901138162094
+          },
+          {
+            "name": "L2_constante_de_bulle_1/(trente_deux_pi_carre)",
+            "value": 0.0031662869888230555,
+            "control": false,
+            "rel_to_target": 0.8408450569081046
+          },
+          {
+            "name": "L3_horloge_m0_pi_sur4",
+            "value": 1.0,
+            "control": false,
+            "rel_to_target": 49.26548245743669
+          },
+          {
+            "name": "L3_horloge_m1_pi_sur4",
+            "value": 0.0040136158105979775,
+            "control": false,
+            "rel_to_target": 0.7982536648814967
+          },
+          {
+            "name": "L3_horloge_m3_pi_sur4",
+            "value": 0.0040136158105979775,
+            "control": false,
+            "rel_to_target": 0.7982536648814967
+          },
+          {
+            "name": "L3_horloge_m5_pi_sur4",
+            "value": 0.0040136158105979775,
+            "control": false,
+            "rel_to_target": 0.7982536648814967
+          },
+          {
+            "name": "L3_horloge_m7_pi_sur4",
+            "value": 0.0040136158105979775,
+            "control": false,
+            "rel_to_target": 0.7982536648814967
+          },
+          {
+            "name": "L3_horloge_m2_pi_sur4",
+            "value": 1.6935087808430286e-05,
+            "control": false,
+            "rel_to_target": 0.9991487496408502
+          },
+          {
+            "name": "L3_horloge_m6_pi_sur4",
+            "value": 1.6935087808430286e-05,
+            "control": false,
+            "rel_to_target": 0.9991487496408502
+          },
+          {
+            "name": "L4_V126_total_float64_n8",
+            "value": 0.026953332449,
+            "control": false,
+            "rel_to_target": 0.3548222593846686
+          },
+          {
+            "name": "L4_V126_total_float64_n9",
+            "value": 0.007494095772,
+            "control": false,
+            "rel_to_target": 0.6233056604381836
+          },
+          {
+            "name": "L4_V126_total_float64_n10",
+            "value": 0.001336489652,
+            "control": false,
+            "rel_to_target": 0.9328207028428483
+          },
+          {
+            "name": "L4_moyenne_exacte_par_mot_n11",
+            "value": 0.9550373418686176,
+            "control": false,
+            "rel_to_target": 47.005412753893964
+          },
+          {
+            "name": "L4_moyenne_exacte_par_mot_n12",
+            "value": 0.7902984526974772,
+            "control": false,
+            "rel_to_target": 38.7247330102044
+          },
+          {
+            "name": "L5_fraction_continue_den_le_1e6",
+            "value": 0.019894367888863146,
+            "control": false,
+            "rel_to_target": 1.1944223110773048e-10
+          },
+          {
+            "name": "L6_achevement_exact_3^10_sur_10!",
+            "value": 0.016272321428571428,
+            "control": false,
+            "rel_to_target": 0.18206391269037178
+          },
+          {
+            "name": "L6_achevement_exact_S10_sur_10!",
+            "value": 0.015246362433862433,
+            "control": false,
+            "rel_to_target": 0.23363423654096613
+          },
+          {
+            "name": "L7_rate_survie_lettre_0",
+            "value": 0.03125,
+            "control": false,
+            "rel_to_target": 0.5707963267948966
+          },
+          {
+            "name": "L7_rate_survie_lettre_1",
+            "value": 0.03125,
+            "control": false,
+            "rel_to_target": 0.5707963267948966
+          },
+          {
+            "name": "L7_rate_survie_lettre_2",
+            "value": 0.03125,
+            "control": false,
+            "rel_to_target": 0.5707963267948966
+          },
+          {
+            "name": "L8_frappes_bookees_8_sur_195625",
+            "value": 4.089456869009585e-05,
+            "control": false,
+            "rel_to_target": 0.9979444147749036
+          }
+        ],
+        "in_range": [
+          {
+            "name": "L5_fraction_continue_den_le_1e6",
+            "rel": 1.1944223110773048e-10
+          }
+        ],
+        "reading": "le scan repond a l'item ouvert : aucune mesure sans parametre libre de la construction n'atterrit exactly sur la cible — la mesure plate s'annule (noyau), Parseval est rationnel et a cote (1,4 %), la famille gaussienne tombe sur les constantes de bulle (1/(16 pi^2) : facteur pi de trop), les achevements factoriels sont les negatives bookees ; le seul en-dedans de 1e-9 relatif est l'echo de fraction continue au denominateur 1e-6 (L5), que le noyau prouve non egal a la cible — pas un mecanisme, un echo. Le nombre reste une entree declaree ; la mesure qui fournit le pi n'est toujours pas fixee par la construction ; aucun nombre publie ne bouge.",
+        "duree_s": 0.0,
+        "pass": true,
+        "inconclusive": false,
+        "wall_time": null
       }
     },
     {

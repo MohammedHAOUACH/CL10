@@ -217,3 +217,12 @@ def giTrace (T : GiTab) : GIZ :=
 def giTabOf (m : MonMat) : GiTab :=
   List.ofFn (n := 32) fun i => List.ofFn (n := 32) fun j =>
     if m.perm i = j then giPhase (m.phase i) else (0, 0)
+
+/-- The ten booked Clifford rows are monomial, decided: every row of `hdataAll` has `32`
+entries and they are distinct — exactly the shape `cl10/clifford.py` asserts of the certified
+generators (one nonzero entry per row, a fourth root of unity on it), the same reading closed
+on the book by `decide`. -/
+theorem hdata_all_rows_are_monomial :
+    ∀ i < hdataAll.length, (hdataAll.getD i []).length = 32 ∧
+      (hdataAll.getD i []).Nodup := by
+  decide

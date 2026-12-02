@@ -67,19 +67,19 @@ Two layers, kept apart on purpose.
 The **certified core** is the short exact-identities paper
 ([`doc/paper_exact.md`](doc/paper_exact.md), built to
 `publication/paper_exact.pdf`) and the Lean 4 formalization of the same
-statements ([`LEAN/`](LEAN/README.md)): **360 theorems + 20 lemmas = 380
-declarations, 0 `sorry`**, of which 191 close by kernel `decide`/`norm_num`, 126
-by `native_decide` and 63 by an ordinary tactic. Its checks carry no numerics and
+statements ([`LEAN/`](LEAN/README.md)): **493 theorems + 20 lemmas = 513
+declarations, 0 `sorry`**, of which 277 close by kernel `decide`/`norm_num`, 163
+by `native_decide` and 73 by an ordinary tactic. Its checks carry no numerics and
 need no card — `lake build`, the declaration census, `number_audit`, `V554` — and
-all are green on the current tree: `Build completed successfully (18280 jobs)`,
-`380 191 126 63 0`, `PASS` on both manuscripts, `CERTIFICATION-PAPIER-EXACT-VERT
+all are green on the current tree: `Build completed successfully (18292 jobs)`,
+`513 277 163 73 0`, `PASS` on both manuscripts, `CERTIFICATION-PAPIER-EXACT-VERT
 (gardes 7/7)`. The eight figures of that paper redraw **byte-identical** under
 `CL10_BACKEND=numpy`, so the whole core reproduces on a machine with no GPU.
 
-The **phenomenology** is the consolidated paper's layer: the 477 experiments of
+The **phenomenology** is the consolidated paper's layer: the 478 experiments of
 [`experiments/`](experiments/README.md) — measured numbers with named residuals,
 pre-registered and replayed, but not of the same rank as the identities above.
-Its rollup is labelled, not polished: the current one records **466 PASS of 477**,
+Its rollup is labelled, not polished: the current one records **467 PASS of 478**,
 nine experiments rendering their own recorded negative verdict and two artifacts
 retired, so the runner's hard-tier line reads `FAILED`.
 [`doc/reproduction.md`](doc/reproduction.md) states exactly what a machine without
@@ -89,7 +89,7 @@ the pinned card can reproduce.
 
 The work is published as **one consolidated paper**: [`doc/final_publication.md`](doc/final_publication.md) · [PDF](doc/final_publication.pdf) — the full construction, its measured consequences, the parameter audit and the open problems, in a single unified text — plus a REVTeX two-column journal build, [`publication/publication.pdf`](publication/publication.pdf).
 
-A short exact-identities paper states the machine-checked theorems: [`doc/paper_exact.md`](doc/paper_exact.md) · [PDF](publication/paper_exact.pdf). Its exact-arithmetic layer is formalized in Lean — [`LEAN/`](LEAN/README.md), 380 theorems and lemmas, `lake build` green, no `sorry`; its five open items carry derived answers and GPU-measured named residuals (`LEAN/census_order.py`, `LEAN/bz_residuals.py`, `LEAN/sector_letters.py`).
+A short exact-identities paper states the machine-checked theorems: [`doc/paper_exact.md`](doc/paper_exact.md) · [PDF](publication/paper_exact.pdf). Its exact-arithmetic layer is formalized in Lean — [`LEAN/`](LEAN/README.md), 513 theorems and lemmas, `lake build` green, no `sorry`; its five open items carry derived answers and GPU-measured named residuals (`LEAN/census_order.py`, `LEAN/bz_residuals.py`, `LEAN/sector_letters.py`).
 
 The compiled PDF (`review/tools/build_pdfs.sh`) is an asset of the [v1.2 GitHub release](https://github.com/MohammedHAOUACH/CL10/releases/tag/v1.2); the [Zenodo archive](https://zenodo.org/records/23321228) holds the v1.0.2-era snapshot.
 
@@ -131,7 +131,7 @@ CL10/
 │   ├── build.sh              # preprocess -> pandoc -> pdflatex x3 -> publication.pdf
 │   ├── preprocess.py / filter.lua / template.tex / fetch_dois.py / doi.json
 │   └── publication.pdf
-├── LEAN/                   # the Lean formalization of the exact paper's identities (380 theorems and lemmas, no sorry; see LEAN/README.md)
+├── LEAN/                   # the Lean formalization of the exact paper's identities (513 theorems and lemmas, no sorry; see LEAN/README.md)
 │   ├── CL10.lean / CL10/   # Basic (monomial layer), Clifford, Step, Matter, Link, Words, Composite, Loop
 │   └── export_data.py      # reads the certified data out of cl10/ into Data.lean
 ├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 33 (see make_figures/README.md)
@@ -183,7 +183,7 @@ CL10/
 │   ├── uvrunning.py          # the UV-bounded discrete RG: the coarse-graining tower U^(2^p) is bounded (no Landau pole); the coupling values stay open (O4)
 │   ├── four_limits.py        # the four limits and their common object (V59): bookkeeping that groups the residuals, not a derivation
 │   └── paths.py              # the experiment-path resolver: an experiment is addressed by name, never by category
-├── experiments/              # the verification program: 477 numbered experiments in 17 categories — each with its pre-registration, its script and its JSON verdict next to the code; the provenance registry every printed number replays from (the 3 of `alt_step` are exploration; retired experiments live in the git history)
+├── experiments/              # the verification program: 478 numbered experiments in 17 categories — each with its pre-registration, its script and its JSON verdict next to the code; the provenance registry every printed number replays from (the 3 of `alt_step` are exploration; retired experiments live in the git history)
 │       ├── algebra_root/     # the root, the 36-level cell definition (V196), the closure of the coupling, the provenance audit
 │       ├── spacetime_matter/ # the (1+3) subalgebra, one anomaly-free generation, the 45, the mirror, the flavour structure
 │       ├── dynamics_spectrum/ # unitarity, the causal radius, the n-particle sector, the doubling, the node geometry, the cone isotropy no-gos (V115/V118/V142), the graviton content, the continuum census, the icosahedral shift module (V212–V217, V219, V220) and its covariant Clifford-bond cell (V225–V228), the paired-sector reality-interface and interaction cuts (V366–V372)
@@ -207,7 +207,7 @@ CL10/
 │   ├── young/                # the Young double-slit as a single-electron measurement (Fig. 1)
 │   ├── hydrogen/             # the 3-D hydrogen atom + the CL10 photon (Fig. 2): the levels are the real Rydberg eigenstates (an INPUT), the photon is the CL10 free massless field; the video/stills are `python -m simulation.hydrogen`, the Fig. 2 panels are the V62 product
 │   └── blackhole/            # the black-hole visualization (`python -m simulation.blackhole`)
-├── run_validation.py         # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 477), writes the hard-tier verdict
+├── run_validation.py         # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 478), writes the hard-tier verdict
 ├── run_figures.sh            # the 33 figures on the pinned GPU card (aborts if the card is too full for cupy)
 └── results/
     ├── README.md                   # what is tracked (the verdicts) and what is regenerable (the logs)
@@ -281,7 +281,7 @@ h = cl10.clifford.generators() # the 10 Cl(10) generators (10 x 32x32)
 ```bash
 cd CL10
 source .venv/bin/activate        # GPU (cupy) if installed, else CPU
-python3 run_validation.py # incremental gate: re-runs only new or changed experiments (--full re-runs all 477), prints the verdict; live progress bar
+python3 run_validation.py # incremental gate: re-runs only new or changed experiments (--full re-runs all 478), prints the verdict; live progress bar
                                  # on a terminal (--no-bar for plain output)
 python3 run_validation.py V142_frame_averaging V141_regular_link_quintet_coupling
                                  # single experiments by exact directory name (the summary still folds every
@@ -308,7 +308,7 @@ python3 -m pytest tests/         # the engine invariants as an executable guard 
 
 The paper states the **seven criteria** a unification claim must meet (with the
 paper's own verdict on each), the **ten open problems** (O1–O10) and the
-**ten falsifiers** (F1–F10). `run_validation.py` gates the **477** experiments
+**ten falsifiers** (F1–F10). `run_validation.py` gates the **478** experiments
 of `experiments/` (17 categories — the provenance registry of every number
 either paper prints: the founding suites, the root-rebuild, elected-theory,
 module-tribunal, carrier, cubond and mu-supply arcs, and the value passes
@@ -428,5 +428,5 @@ CuPy; `CL10_BACKEND=numpy` runs the same suite on the CPU core, and
 `CL10_ANGLE=implemented|half` re-runs it at the reference angles.
 
 The exact-identity layer of the short paper is additionally formalized in
-Lean ([`LEAN/`](LEAN/README.md): 380 theorems and lemmas over the certified
+Lean ([`LEAN/`](LEAN/README.md): 513 theorems and lemmas over the certified
 integer data, `lake build` green, no `sorry`).

@@ -1,0 +1,166 @@
+{
+ "checks": [
+  {
+   "detail": "M_N = 0.938272 GeV (inversion du mu_red booke)",
+   "name": "P2_masse_nucleon_saine",
+   "pass": true
+  },
+  {
+   "detail": "C_FI 7.271690e+25 (0.0e+00 rel), lambda 4.0623e-14 (0.0e+00 rel), sigma 6.482e-71",
+   "name": "P1_rejoue_coin_booke",
+   "pass": true
+  },
+  {
+   "detail": "bascule : aucune ; lambda_sol <= lambda_th aux 8 coins",
+   "name": "P3_regime_gel_partout",
+   "pass": true
+  },
+  {
+   "detail": "pire sigma/LZ = 5.079e-18 (4 coins admissibles, marge figee 1e-15)",
+   "name": "P4_invisibilite_ancres_admissibles",
+   "pass": true
+  },
+  {
+   "detail": "min sigma(0,31)/LZ = 234.391",
+   "name": "P5_branche_thermique_close",
+   "pass": true
+  },
+  {
+   "detail": "de 21.1 a 118.6",
+   "name": "P6_CFI_croissant_avec_la_masse",
+   "pass": true
+  }
+ ],
+ "coinelu": {
+  "C_FI_reevalue": 1.3801930089480622e+23,
+  "ancre": "borne de vitesse, rayon causal sqrt(2)",
+  "base": "rendue_par_la_QFT",
+  "lambda_naif_prefacteur_seul": 6.831961919298311e-14,
+  "lambda_reevalue": 9.32439604292885e-13,
+  "m_B_GeV": 41.921130854306966,
+  "rapport_integrale_sur_naif": 13.648196745052303,
+  "remarque": "le rapport n'est pas 1 : l'integrale bouge par le bain thermique, pas par le seul prefacteur \u2014 c'est le nombre que V567 laissait ouvert",
+  "sigma_SI_cm2": 3.319153707158707e-68
+ },
+ "coins": [
+  {
+   "C_FI_reevalue": 7.271690157965049e+25,
+   "ancre": "clic=t_P (convention de la prose)",
+   "base": "rendue_par_la_QFT",
+   "lambda_sol_reevalue": 4.0623088619285984e-14,
+   "lambda_th": 7.633509285496086e-10,
+   "m_B_GeV": 118.57086360835625,
+   "regime_auto-coherent": "gel",
+   "sigma_0.31_sur_LZ": 251.6506635896295,
+   "sigma_SI_0.31_cm2": 3.7747599538444426e-45,
+   "sigma_SI_au Couple_reevalue_cm2": 6.482041867030838e-71,
+   "sigma_au Couple_sur_LZ": 4.321361244687225e-24,
+   "t_en_tP": 1.0
+  },
+  {
+   "C_FI_reevalue": 1.3466102403639995e+25,
+   "ancre": "clic=t_P (convention de la prose)",
+   "base": "mesuree_par_la_machine",
+   "lambda_sol_reevalue": 9.439949405322502e-14,
+   "lambda_th": 1.4799147474018002e-09,
+   "m_B_GeV": 82.52954479902644,
+   "regime_auto-coherent": "gel",
+   "sigma_0.31_sur_LZ": 249.93387070565396,
+   "sigma_SI_0.31_cm2": 3.7490080605848096e-45,
+   "sigma_SI_au Couple_reevalue_cm2": 3.476420640600294e-70,
+   "sigma_au Couple_sur_LZ": 2.3176137604001958e-23,
+   "t_en_tP": 1.0
+  },
+  {
+   "C_FI_reevalue": 1.902785947633894e+24,
+   "ancre": "cellule = 2 l_P (Axiome 1)",
+   "base": "rendue_par_la_QFT",
+   "lambda_sol_reevalue": 2.5112829918189933e-13,
+   "lambda_th": 3.336813665688894e-09,
+   "m_B_GeV": 59.285431804178124,
+   "regime_auto-coherent": "gel",
+   "sigma_0.31_sur_LZ": 247.74527224420683,
+   "sigma_SI_0.31_cm2": 3.716179083663103e-45,
+   "sigma_SI_au Couple_reevalue_cm2": 2.4387346987958305e-69,
+   "sigma_au Couple_sur_LZ": 1.6258231325305535e-22,
+   "t_en_tP": 2.0
+  },
+  {
+   "C_FI_reevalue": 1.2041374712302938e+23,
+   "ancre": "cellule = 2 l_P (Axiome 1)",
+   "base": "mesuree_par_la_machine",
+   "lambda_sol_reevalue": 9.98280498870191e-13,
+   "lambda_th": 1.106635558435727e-08,
+   "m_B_GeV": 41.26477239951322,
+   "regime_auto-coherent": "gel",
+   "sigma_0.31_sur_LZ": 244.40814207051488,
+   "sigma_SI_0.31_cm2": 3.6661221310577236e-45,
+   "sigma_SI_au Couple_reevalue_cm2": 3.801795180364332e-68,
+   "sigma_au Couple_sur_LZ": 2.5345301202428877e-21,
+   "t_en_tP": 2.0
+  },
+  {
+   "C_FI_reevalue": 1.3801930089480622e+23,
+   "ancre": "borne de vitesse, rayon causal sqrt(2)",
+   "base": "rendue_par_la_QFT",
+   "lambda_sol_reevalue": 9.32439604292885e-13,
+   "lambda_th": 1.0418363658363422e-08,
+   "m_B_GeV": 41.921130854306966,
+   "regime_auto-coherent": "gel",
+   "sigma_0.31_sur_LZ": 244.57838362760867,
+   "sigma_SI_0.31_cm2": 3.66867575441413e-45,
+   "sigma_SI_au Couple_reevalue_cm2": 3.319153707158707e-68,
+   "sigma_au Couple_sur_LZ": 2.2127691381058047e-21,
+   "t_en_tP": 2.8284271247461903
+  },
+  {
+   "C_FI_reevalue": 3.7937395663087736e+21,
+   "ancre": "borne de vitesse, rayon causal sqrt(2)",
+   "base": "mesuree_par_la_machine",
+   "lambda_sol_reevalue": 5.624149623378539e-12,
+   "lambda_th": 5.242656463953957e-08,
+   "m_B_GeV": 29.178600387815276,
+   "regime_auto-coherent": "gel",
+   "sigma_0.31_sur_LZ": 239.96809137953622,
+   "sigma_SI_0.31_cm2": 3.5995213706930433e-45,
+   "sigma_SI_au Couple_reevalue_cm2": 1.1847728699094214e-66,
+   "sigma_au Couple_sur_LZ": 7.898485799396143e-20,
+   "t_en_tP": 2.8284271247461903
+  },
+  {
+   "C_FI_reevalue": 5.977845654915621e+21,
+   "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+   "base": "rendue_par_la_QFT",
+   "lambda_sol_reevalue": 4.480415327009916e-12,
+   "lambda_th": 4.262049420182307e-08,
+   "m_B_GeV": 30.386158653109977,
+   "regime_auto-coherent": "gel",
+   "sigma_0.31_sur_LZ": 240.56339954430547,
+   "sigma_SI_0.31_cm2": 3.6084509931645823e-45,
+   "sigma_SI_au Couple_reevalue_cm2": 7.53761536655796e-67,
+   "sigma_au Couple_sur_LZ": 5.025076911038639e-20,
+   "t_en_tP": 3.9021340262837305
+  },
+  {
+   "C_FI_reevalue": 5.7627941426331075e+19,
+   "ancre": "cellule = 2 sqrt(ln 45) l_P (V101)",
+   "base": "mesuree_par_la_machine",
+   "lambda_sol_reevalue": 4.563247977489914e-11,
+   "lambda_th": 3.6215126814355016e-07,
+   "m_B_GeV": 21.149848837361684,
+   "regime_auto-coherent": "gel",
+   "sigma_0.31_sur_LZ": 234.39120827769617,
+   "sigma_SI_0.31_cm2": 3.5158681241654425e-45,
+   "sigma_SI_au Couple_reevalue_cm2": 7.618286992381208e-65,
+   "sigma_au Couple_sur_LZ": 5.078857994920805e-18,
+   "t_en_tP": 3.9021340262837305
+  }
+ ],
+ "duree_s": 20.0,
+ "id": "V568_gel_ancre",
+ "programme": "V568",
+ "property": "the booked freeze-in integral, re-evaluated at the eight anchor x base corners: the resolved coupling at the elected anchor, integral not scaling law",
+ "smoke": false,
+ "status": "GEL-ANCRE-CONSIGNE",
+ "tier": 5
+}

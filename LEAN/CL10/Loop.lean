@@ -665,6 +665,14 @@ Section 6.2 prints the same triple as the tower of Table 5. -/
 theorem sector_count_three :
     sectorEigs.length = 3 ∧ sectorEigs.Nodup ∧ rankBook.getD 7 0 = 3 := by decide
 
+/-- The `sectorMult` book decided: its length is the booked sector count and its sum is the
+level count of the `T·L` reading — the two readings the exporter asserts against
+`LEAN/sector_letters.json` before booking (the ranks of the exact projectors, cross-checked
+there against `V126 sectors.count` and the exact spectral cubic). Kernel `decide`, no `Rat`
+in sight. -/
+theorem sector_mult_ranks_sum_to_the_level_book :
+    sectorMult.length = 3 ∧ sectorMult.sum = 1440 := by decide
+
 /-- The four certified crossing abscissae of `F_10` with `1 / (16 * pi)` inside
 `(0, pi/2]` (`V202 crossings.eta_star`), as exact decimals of the printed floats:
 the booked numerator over `10 ^ 16`. **Why the count itself is not a kernel
@@ -800,6 +808,39 @@ theorem loop_factor_rounded :
   · have h4 : 1 / (16 * (3.14159265358979323846 : ℝ)) <
       (19894367886486918 : ℝ) / 10 ^ 18 + 1 / 10 ^ 17 := by norm_num
     linarith
+
+/-- The echo pinned by a genuine computation: the exact rational
+`scanClosestRational` — guard P2's book, the continued fraction the companion
+prints with its printed error, pinned to its book by `CL10/Scan.lean` — sits
+within `1/10^11` of the exact loop factor. The two books are unfolded to their
+exact rationals by `norm_num` and composed with the kernel bracket of
+`loop_factor_rounded`: no compiled evaluator is needed for this one. -/
+theorem echo_pinned_to_target :
+    (18634 / 936647 : ℝ) - 1 / (16 * Real.pi) < 1 / 10 ^ 11 ∧
+      1 / (16 * Real.pi) - (18634 / 936647 : ℝ) < 1 / 10 ^ 11 := by
+  have hd1 : (18634 / 936647 : ℝ) - targetDecimal < 24 / 10 ^ 13 := by
+    norm_num [targetDecimal]
+  have hd2 : targetDecimal - (18634 / 936647 : ℝ) < 24 / 10 ^ 13 := by
+    norm_num [targetDecimal]
+  obtain ⟨hlo, hhi⟩ := loop_factor_rounded
+  refine ⟨?_, ?_⟩
+  · linarith
+  · linarith
+
+/-- The same pinning in the relative form the scan's verdict uses: the echo is
+the one book of the landing table within a billionth of the exact target, now
+as a computation on `Real.pi` — the coarse bracket `loop_factor_pi_bracket`
+turns the absolute pinning above into the relative one. -/
+theorem echo_relative_within_a_billionth :
+    |(18634 : ℝ) / 936647 - 1 / (16 * Real.pi)| < 1 / (16 * Real.pi) / 10 ^ 9 := by
+  obtain ⟨h1, h2⟩ := echo_pinned_to_target
+  have hlt : |(18634 : ℝ) / 936647 - 1 / (16 * Real.pi)| < 1 / 10 ^ 11 :=
+    abs_lt.mpr ⟨by linarith, h1⟩
+  refine lt_trans hlt ?_
+  have hb := (loop_factor_pi_bracket).1
+  have hnorm : (1 : ℝ) / 10 ^ 11 < 1 / 64 / 10 ^ 9 := by norm_num
+  refine lt_trans hnorm ?_
+  exact (div_lt_div_iff_of_pos_right (by positivity : (0 : ℝ) < (10 : ℝ) ^ 9)).mpr hb
 
 /-- The loop target against the two completion multiplicities: the printed target
 exceeds `3^10 / 10!` and `S_10 / 10!` by more than `3/1000` each — the margin in
