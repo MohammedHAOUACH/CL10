@@ -26,7 +26,7 @@ without the card still reproduces.
 cd LEAN && LEAN_NUM_THREADS=32 lake build
 ```
 
-Expected: `Build completed successfully (18292 jobs)`, ≈17 min on 32 threads.
+Expected: `Build completed successfully (18294 jobs)`, ≈17 min on 32 threads.
 Lake defaults to `System.numJobs` (= 32) build jobs, so the threads are already the
 default; note that `lake build -j 32` is **not** a flag in this Lake version
 (`error: unknown short option '-j'`). `LEAN_NUM_THREADS=32` drives the elaboration
@@ -35,12 +35,12 @@ threads.
 ## 3. The declaration census
 
 ```bash
-cat LEAN/CL10/*.lean | grep -c "^theorem "     # 493
+cat LEAN/CL10/*.lean | grep -c "^theorem "     # 520
 cat LEAN/CL10/*.lean | grep -c "^lemma "       # 20
 cat LEAN/CL10/*.lean | grep -c "\bsorry\b"     # 0
 ```
 
-493 theorems + 20 lemmas = **513** declarations, **0** `sorry`. Only `theorem` and
+520 theorems + 20 lemmas = **540** declarations, **0** `sorry`. Only `theorem` and
 `lemma` lines count; `def`s do not. The engine split of Fig. 8 (which discharge
 closes each declaration — kernel `decide`/`norm_num`, compiled `native_decide`,
 ordinary tactic) is recomputed by
@@ -51,10 +51,29 @@ rows, sorry = census(); es = [e for _m, d in rows for _n, _k, e in d]; \
 print(len(es), es.count('kernel'), es.count('compiled'), es.count('other'), sorry)"
 ```
 
-which must print `513 277 163 73 0` — total `513`, kernel `277`, compiled `163`,
+which must print `540 294 173 73 0` — total `540`, kernel `294`, compiled `173`,
 ordinary tactic `73`, `sorry` `0`.
 `make_figures/openings.py` asserts the **total** before drawing fig. 32 — never the
-split, which moves with each new `native_decide` site.
+split, which moves with each new `native_decide` site. The compiled-site count
+quoted in `LEAN/README.md` is re-measured by
+
+```bash
+.venv/bin/python - <<'PY'
+import re, glob
+D = re.compile(r"^(theorem|lemma) (\S+)", re.M)
+sites = decls = 0
+for f in glob.glob("LEAN/CL10/*.lean"):
+    s = open(f, encoding="utf-8").read(); h = list(D.finditer(s))
+    for i, m in enumerate(h):
+        e = h[i+1].start() if i+1 < len(h) else len(s)
+        c = len(re.findall(r"\bnative_decide\b", s[m.start():e]))
+        sites += c; decls += c > 0
+print(sites, decls)
+PY
+```
+
+Run from the repository root, it must print `169 165` — the number quoted in
+`LEAN/README.md`'s verification-boundary paragraph.
 
 ## 4. The paper's own guards
 
@@ -123,8 +142,8 @@ machine-precision panels need the card.
 
 | what | needs `GPU 0`? | what it printed here |
 |---|---|---|
-| `lake build` — the proof check (section 2) | no | `Build completed successfully (18292 jobs)` |
-| the declaration census (section 3) | no | `513 277 163 73 0` |
+| `lake build` - the proof check (section 2) | no | `Build completed successfully (18294 jobs)` |
+| the declaration census (section 3) | no | `540 294 173 73 0` |
 | `number_audit.py` on both manuscripts | no | `PASS`, `0 unexplained` |
 | `V554_certification_papier_exact` — replays the booked literals, computes nothing | no | `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)` |
 | the eight figures of the short paper, drawn from the booked JSONs | no — `CL10_BACKEND=numpy` redrew them byte-identical | six PNGs unchanged in git; fig. 32 and the engine-census fig. 8 redraw with the new census |

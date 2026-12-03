@@ -1,0 +1,101 @@
+{
+  "experiment": "V571_etoile_sextique",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "ETOILE-SEXTIQUE-CONSIGNEE",
+  "pass": true,
+  "smoke": false,
+  "data": {
+    "poids": {
+      "axes": 1,
+      "faces": 2,
+      "coins": 0
+    },
+    "m2": {
+      "axis": "10",
+      "face": "10",
+      "body": "10",
+      "mixed": "10"
+    },
+    "tenseur2": [
+      "00:10",
+      "01:0",
+      "02:0",
+      "10:0",
+      "11:10",
+      "12:0",
+      "20:0",
+      "21:0",
+      "22:10"
+    ],
+    "m4": {
+      "axis": "6",
+      "face": "6",
+      "body": "6",
+      "mixed": "6"
+    },
+    "m4_axial": {
+      "axis": "2",
+      "face": "1",
+      "body": "2/3",
+      "mixed": "34/25"
+    },
+    "m6": {
+      "axis": "4",
+      "face": "19/4",
+      "body": "34/9",
+      "mixed": "112/25"
+    },
+    "grille_sextique": {
+      "n_points": 26,
+      "manquants": []
+    },
+    "ratios": {
+      "axis_sur_body": "18/17",
+      "face_sur_body": "171/136"
+    },
+    "checks": [
+      {
+        "name": "P1 : 26 directions, spectre hopLenSq [1,2,3], les douze diagonales = def faceShell (Openings.lean) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "P2 : M_2 ≡ 10 sur les 4 directions ({'axis': '10', 'face': '10', 'body': '10', 'mixed': '10'}) et tenseur exact sum w v_i v_j / |v|^2 = 10 delta_ij (9 entrees) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "P3 : M_4 ≡ 6 (quartique egalise, ancre Remedy) et axial rejoue (2, 1, 2/3) : {'axis': '2', 'face': '1', 'body': '2/3', 'mixed': '34/25'} ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "P4 : M_6 = {'axis': '4', 'face': '19/4', 'body': '34/9', 'mixed': '112/25'} (livre booke) et identite sextique 15(e.e)(sum e^4) - 11 sum e^6 verifiee sur 26 points de {0,1,2}^3 (0 manque) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "P5 : ratios anisotropes M6(axis)/M6(body) = 18/17 = 18/17 et M6(face)/M6(body) = 171/136 = 171/136 ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(1) : une valeur M_6 sort du livre (4, 19/4, 34/9, 112/25) ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(2) : un point de la grille sextique manque l'identite ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(3) : un ratio sort de (18/17, 171/136) ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "wall_time": 0.003
+}

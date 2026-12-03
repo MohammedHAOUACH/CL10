@@ -1,0 +1,274 @@
+{
+  "experiment": "V570_census_spectral",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "T0-GARDE-ECHEC",
+  "pass": false,
+  "smoke": true,
+  "data": {
+    "fermetures": [
+      "canonique",
+      "rotation_1",
+      "rotation_2",
+      "rotation_3",
+      "rotation_4",
+      "rotation_5",
+      "rotation_6",
+      "rotation_7"
+    ],
+    "table": [
+      {
+        "ordre": "canonique",
+        "err8": 4.96228316402096e-15,
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "err_round": 2.0651342011721887e-15,
+        "mirror_pm": true,
+        "tr_S4_re": -31.999999999999986,
+        "det_err": 1.8985157431135782e-14,
+        "ordre4": false
+      },
+      {
+        "ordre": "rotation_1",
+        "err8": 4.671761455035774e-15,
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "err_round": 2.8651498730356417e-15,
+        "mirror_pm": true,
+        "tr_S4_re": -31.99999999999998,
+        "det_err": 1.4434084983564677e-14,
+        "ordre4": false
+      },
+      {
+        "ordre": "rotation_2",
+        "err8": 4.9943790734116695e-15,
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "err_round": 2.482534153247273e-15,
+        "mirror_pm": true,
+        "tr_S4_re": -31.999999999999936,
+        "det_err": 1.4878386554095883e-14,
+        "ordre4": false
+      },
+      {
+        "ordre": "rotation_3",
+        "err8": 5.62263331644164e-15,
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "err_round": 3.0201331455116262e-15,
+        "mirror_pm": true,
+        "tr_S4_re": -31.999999999999936,
+        "det_err": 1.7097437809829268e-14,
+        "ordre4": false
+      },
+      {
+        "ordre": "rotation_4",
+        "err8": 5.2044635414705625e-15,
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "err_round": 2.248030287623391e-15,
+        "mirror_pm": true,
+        "tr_S4_re": -31.99999999999997,
+        "det_err": 1.6653722043757243e-14,
+        "ordre4": false
+      },
+      {
+        "ordre": "rotation_5",
+        "err8": 4.365292535649297e-15,
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "err_round": 2.7844251801988244e-15,
+        "mirror_pm": true,
+        "tr_S4_re": -31.999999999999964,
+        "det_err": 1.176915042670053e-14,
+        "ordre4": false
+      },
+      {
+        "ordre": "rotation_6",
+        "err8": 5.3294943532136384e-15,
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "err_round": 2.3314683517128287e-15,
+        "mirror_pm": true,
+        "tr_S4_re": -31.99999999999993,
+        "det_err": 1.8208487687974642e-14,
+        "ordre4": false
+      },
+      {
+        "ordre": "rotation_7",
+        "err8": 4.009472572546955e-15,
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "err_round": 1.8209011484034673e-15,
+        "mirror_pm": true,
+        "tr_S4_re": -31.999999999999915,
+        "det_err": 1.8652191750071145e-14,
+        "ordre4": false
+      }
+    ],
+    "livres": [
+      {
+        "book": [
+          0,
+          10,
+          0,
+          6,
+          0,
+          6,
+          0,
+          10
+        ],
+        "n": 8,
+        "ranges": [
+          "canonique",
+          "rotation_1",
+          "rotation_2",
+          "rotation_3",
+          "rotation_4",
+          "rotation_5",
+          "rotation_6",
+          "rotation_7"
+        ]
+      }
+    ],
+    "tailles": [
+      8
+    ],
+    "B_A_ranges": [
+      "canonique",
+      "rotation_1",
+      "rotation_2",
+      "rotation_3",
+      "rotation_4",
+      "rotation_5",
+      "rotation_6",
+      "rotation_7"
+    ],
+    "ordre4_range": null,
+    "err8_max_fermees": 5.62263331644164e-15,
+    "err_round_max": 3.0201331455116262e-15,
+    "det_err_max": 1.8985157431135782e-14,
+    "checks": [
+      {
+        "name": "T0 : ancres V556 presentes (79 fermetures bookees, err8_canonique 4.962283164020960e-15) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T1 : les 8 fermetures bookees se rejouent (err8 < 1e-9 rangee par rangee) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T2 : sur les 8 ranges, toute valeur propre est une racine huitieme a 1e-12 (max 3.020e-15) ET le miroir ± est exact sur les comptes ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T3 : exactement 6 livres, tailles [8] = [53, 15, 2, 1, 6, 2] bookees, canonique = B_A ? FAUX",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "name": "T4 : les ranges B_A = exactement {canonique, 44 rotations, renverse, 7 adjacentes qui commutent} (8 ranges), aucun melange_/etape_ en B_A ? FAUX",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "name": "T5 : une seule fermeture anticipee d'ordre 4 (melange_21, Tr(S^4) = +32 a 1e-9 ; canonique -32) ? FAUX",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "name": "T6 : |det U - 1| <= 1e-10 sur les 8 ranges (max 1.899e-14) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(1) : une fermeture brise le miroir ± ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(2) : un melange ou une etape ferme avec le livre canonique B_A ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(3) : le nombre de livres ou une taille sort du livre [53,15,2,1,6,2] ? VRAI (attendu FAUX)",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "name": "E_false(4) : plus d'une range ferme d'ordre 4 ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "wall_time": 1.898
+}

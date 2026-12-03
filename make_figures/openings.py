@@ -176,7 +176,8 @@ DECL_RE = re.compile(r"^(theorem|lemma) (\S+)", re.M)
 KERNEL_RE = re.compile(r"\b(decide|decide!|norm_num|omega|simp)\b")
 MODS = ["Anchor", "Basic", "Clifford", "Composite", "Data", "Gravity", "Limits",
         "Link", "Loop", "Law", "Matter", "Molien", "Openings", "Orders",
-        "Precision", "Remedy", "Step", "Words", "Root", "Scan"]
+        "Precision", "Ranks", "Remedy", "Robust", "Star", "Step", "Words",
+        "Root", "Scan"]
 ENGINE = {"kernel": C_ALG, "compiled": C_SU2, "other": C_OPEN}
 ENGINE_LAB = {"kernel": "kernel: `decide`, `norm_num`",
               "compiled": "compiled: `native_decide`",
@@ -233,7 +234,7 @@ def fig32_kernel_map():
     n_ker = sum(1 for _m, d in rows for _n, _k, e in d if e == "kernel")
     n_cmp = sum(1 for _m, d in rows for _n, _k, e in d if e == "compiled")
     assert sorry == 0, sorry
-    assert total == 513, total
+    assert total == 540, total
     engines = {name: e for _m, d in rows for name, _k, e in d}
     led = []
     for sect, name in OPENINGS_LEDGER:

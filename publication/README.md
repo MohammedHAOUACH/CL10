@@ -27,8 +27,8 @@ verified DOI map (`doi_<base>.json` when one exists, else `doi.json`).
 
 | manuscript | PDF | pages | figures | tables | references | DOI map |
 |---|---|---|---|---|---|---|
-| `doc/final_publication.md` | `publication.pdf` | 83 | 30 | 23 divs | 69 | `doi.json` |
-| `doc/paper_exact.md` | `paper_exact.pdf` | 30 | 8 | 8 | 39 | `doi_paper_exact.json` (`22` of `39`) |
+| `doc/final_publication.md` | `publication.pdf` | 84 | 30 | 23 divs | 69 | `doi.json` |
+| `doc/paper_exact.md` | `paper_exact.pdf` | 32 | 8 | 8 | 43 | `doi_paper_exact.json` (`22` of `43`) |
 
 ## The pipeline
 
@@ -55,7 +55,7 @@ Both papers are REVTeX 4.2 `aps,prd,twocolumn`. Both builds are clean: 0
 errors, 0 undefined references, all floats placed in ascending order within
 two pages of their first textual reference; the remaining overfull hboxes are
 the dense display-math paragraphs. The short paper's exact-identity layer is
-formalized in Lean (`../LEAN/`, 513 theorems and lemmas, no `sorry`).
+formalized in Lean (`../LEAN/`, 540 theorems and lemmas, no `sorry`).
 
 ## Files
 
@@ -67,7 +67,7 @@ formalized in Lean (`../LEAN/`, 513 theorems and lemmas, no `sorry`).
 | `template.tex` | the REVTeX 4.2 document template |
 | `fetch_dois.py` | resolves + verifies every reference against Crossref (title similarity, year, volume/page) -> a `{"<ref number>": "<doi>"}` map; `fetch_dois.py [SRC.md] [OUT.json]`, defaults `../doc/final_publication.md` -> `doi.json` (the short paper: `fetch_dois.py ../doc/paper_exact.md doi_paper_exact.json`); re-run it when the bibliography changes |
 | `doi.json` | the verified map of the **consolidated** paper, consumed by `filter.lua` |
-| `doi_paper_exact.json` | the verified map of the **short exact-identities paper** (`22` DOIs of its `39` references; the other `17` carry no DOI — five books, two proceedings volumes, one arXiv-only report, and nine references no Crossref or INSPIRE record reaches) |
+| `doi_paper_exact.json` | the verified map of the **short exact-identities paper** (`22` DOIs of its `43` references; the other `21` carry no DOI — the four references [40–43] added in this pass, plus five books, two proceedings volumes, one arXiv-only report, and nine references no Crossref or INSPIRE record reaches) |
 | `publication.pdf` | the committed compiled consolidated paper |
 | `paper_exact.pdf` | the committed short exact-identities paper (built with the explicit-source command above) |
 | `build/` | git-ignored scratch: intermediates + the figure copies; safe to delete, `build.sh` regenerates everything |

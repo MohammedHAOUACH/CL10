@@ -15821,3 +15821,125 @@ review/pre_registrations_root.md, V569 ; aucune GPU)
   recensement, les chiffres float64), V548/V549/V539/V556 (les
   livres), `loop_weight_residuals.py` (le split 16 x 1/pi), V568
   (l'idiome : faire sortir un nombre non booke du calcul).
+
+## V570 - spectre-robuste-miroir-79 (booking 2026-12-03, ordre auteur
+« execute le plan pour arriver a un theoreme qui decrit la physique du
+monde reel en LEAN » ; 155e experience ; reservations
+review/pre_registrations_root.md, V570 ; aucune GPU)
+
+- QUESTION. Le papier court print « a census of 299 re-orderings
+  destroys the order-eight closure in 220 of them and preserves it in
+  79 » et, cote noyau, `Step.closure_order_eight_closed79` decide la
+  fermeture exacte `Q^8 = 2^180 • 1` sur les 79 ranges, `78/1` pour le
+  partage ordre-8 / ordre-4. Ce que le livre ne dit PAS : le livre
+  spectral de l'horloge fermee — les multiplicites `(10, 6, 10, 6)` de
+  Fig. 1(a), decidees par `power_sum_values` et `phase_multiplicities`
+  sur le SEUL ordre canonique. L'experience juge la robustesse de ce
+  livre a l'unique entree combinatoire du modele : sur les 79 fermetures
+  bookes (`Data.closed`), le miroir `±` (particule-antiparticule)
+  tient-il rangee par rangee, et quelles multiplicites survivent ?
+- MESURE (sonde interpretee du 2026-12-03, consignee a l'inscription) :
+  table des 79 fermetures de `fermetures_pi4` (V556), rejouees sur la
+  machinerie figee de V556 (`family()`, `planes`, `U(pi/4)`) ;
+  multiplicites aux 8 racines par arrondi `|ev - zeta^m| <= 1e-12` ;
+  livres bookes par premiere apparition :
+  `B_A (0,10,0,6,0,6,0,10)` 53 ranges — exactement
+  `{canonique} ∪ {rotation_1..44} ∪ {renverse} ∪
+  {adjacent_8,16,23,29,34,38,41}` ;
+  `B_B (4,4,4,4,4,4,4,4)` 15 ; `B_C (4,3,4,5,4,5,4,3)` 2
+  (`etape_8`, `melange_73`) ; `B_D (8,0,8,0,8,0,8,0)` 1 (`melange_21`,
+  la fermeture anticipee d'ordre 4 de `closure_order_four_count`) ;
+  `B_E (0,8,0,8,0,8,0,8)` 6 ; `B_F (4,2,4,6,4,6,4,2)` 2.
+  Partage attendu des familles : les 53 fermetures structurelles
+  (conjugaisons, renversement, transpositions qui commutent) portent
+  le livre canonique ; les 26 fermetures accidentelles (2 renversements
+  d'etape, 24 melanges) portent un livre different — AUCUN melange
+  ferme ne porte `B_A`. Le miroir `±` (c[m] == c[8-m]) tient sur les
+  79 ranges ; `det = 1` sur les 79.
+- GARDES figees a l'inscription : (T0) les ancres V556 relues de
+  l'artefact officiel (79 fermetures, `err8_canonique` a 1e-18 pres,
+  seuil de fermeture 1e-9 rejoue rangee par rangee) ; (T1) l'ensemble
+  des fermetures rejoue = `fermetures_pi4` bookee, noms compris ;
+  (T2) sur les 79 : toute valeur propre a une racine huitieme a 1e-12
+  pres ET le miroir `±` est exact sur les comptes, rangee par rangee ;
+  (T3) exactement 6 livres distincts, tailles `[53, 15, 2, 1, 6, 2]`,
+  `B_A` au canonique ; (T4) les ranges `B_A` = exactement les 53
+  noms structurels bookes ci-dessus (aucun `melange_*`/`etape_*` en
+  `B_A`) ; (T5) exactement une range d'ordre 4 (`B_D`, `melange_21`,
+  `Tr(S^4) = +32` a 1e-9 ; le canonique `Tr(S^4) = -32`) ;
+  (T6) `|det - 1| <= 1e-10` sur les 79.
+- E_false bookees (attendu FAUX) : (1) une fermeture brise le miroir
+  `±` ; (2) une fermeture de melange ou d'etape porte le livre
+  canonique `B_A` ; (3) le nombre de livres ou une taille de bucket
+  sort du livre `[53,15,2,1,6,2]` ; (4) plus d'une range ferme
+  d'ordre 4.
+- Statut booke : `MIROIR-ROBUSTE-LIVRES-6` (les six gardes vertes :
+  le miroir `±` tient sur 79/79, le livre `(10,6,10,6)` est exacte-
+  ment celui des fermetures structurelles, zero melange ferme
+  canonique) ; `MIROIR-BRISE` si T2 echoue — le miroir de Theoreme 5
+  dependrait de l'ordre, finding majeur consigne ; rouge
+  `MESURE-HORS-CADRE` si T1 echoue (la famille ne se rejoue pas).
+- RESERVE consignee : PAS de re-fit — aucun nombre publie ne bouge ;
+  les manuscrits ne sont pas touches par cette experience (Fig. 1(a)
+  reste la lecture du canonique, qui est un range `B_A`) ; les livres
+  des six buckets sont une SORTIE du recensement, pas des entrees.
+- LEAN consigné : la formalisation attendue (module `CL10/Robust`,
+  meme passe) decide rangee par rangee les sommes de puissances
+  entieres (`giTrace` sur `qProd`), la partition en 6 livres, la
+  dichotomie structurel/accidentel et le miroir `±` sur les 79 —
+  ancrage sur l'artefact v570 par les commentaires du module.
+- PRECEDENTS : V556 (les 299 et leurs 79), V131 (les ancres de
+  fermeture), `LEAN/CL10/Step.lean` (la machinerie `qProd`, les sommes
+  de puissances du canonique, le partage 78/1), `LEAN/CL10/Orders.lean`
+  (la parite du signe sur la famille), V569 (le format liste figee).
+
+## V571 - etoile-sextique-degres-2-4-6 (booking 2026-12-03, ordre auteur
+« execute le plan pour arriver a un theoreme qui decrit la physique du
+monde reel en LEAN » ; 156e experience ; reservations
+review/pre_registrations_root.md, V571 ; aucune GPU)
+
+- QUESTION. L'etoile de saut certifiee (axes `|v|^2=1` poids 1,
+  douze diagonales de face `|v|^2=2` poids 2 — `hopLenSq_values`,
+  `faceShell` — coins `|v|^2=3` poids 0) egalise le moment quartique
+  normalise (`Remedy.quartIso_improved`, compagnon
+  `remedy_residuals.py` : 6 dans toute direction testee). Le papier
+  s'arrete au quartique : OU atterrit l'anisotropie directionnelle de
+  la loi de transport ? L'experience calcule la hierarchie exacte des
+  moments 2, 4, 6 sur l'etoile bookee et livre la loi de suppression
+  du residu lorentz-anisotrope.
+- MESURE (nombres exacts de la sonde Fraction du 2026-12-03, consignes
+  a l'inscription ; `M_d(e) = (sum_v w_v (v.e)^d / |v|^d) / (e.e)^(d/2)`) :
+  (D2) `M_2 ≡ 10` — isotrope (directions test axis/face/body/mixed,
+  et identite tensorielle exacte `sum_v w_v v_i v_j / |v|^2 = 10 δ_ij`) ;
+  (D4) `M_4 ≡ 6` — isotrope (rejoue l'ancre `Remedy` : 6, axial
+  `2, 1, 2/3`) ; (D6) ANISOTROPE : valeurs exactes bookees
+  `axis 4`, `face 19/4`, `body 34/9`, `mixed 112/25`, et identite
+  O_h fermee `sum_v w_v (v.e)^6 / |v|^6 = 15 (e.e)(sum e_i^4) -
+  11 sum e_i^6` verifiee sur la grille complete `{0,1,2}^3 \ {0}`
+  (26 points, arithmetique rationnelle exacte) ; ratios bookes
+  `M6(axis)/M6(body) = 18/17`, `M6(face)/M6(body) = 171/136`.
+- GARDES figees a l'inscription : (P1) l'etoile rejoue les 26
+  directions, le spectre `hopLenSq [1,2,3]`, et les douze diagonales
+  de `def faceShell` (`CL10/Openings.lean`, lecture du source) ;
+  (P2) `M_2 ≡ 10` sur les 4 directions et identite tensorielle
+  `10 δ_ij` verifiee entree par entree ; (P3) `M_4 ≡ 6` sur les 4
+  directions et axial `(2, 1, 2/3)` rejoue ; (P4) les quatre valeurs
+  `M_6` bookees et 0 manque sur la grille de l'identite sextique ;
+  (P5) les deux ratios bookes ; (P6) aucun nombre publie ne bouge
+  (les manuscrits ne sont pas touches par cette experience).
+- E_false bookees (attendu FAUX) : (1) une valeur `M_6` sort du livre
+  `(4, 19/4, 34/9, 112/25)` ; (2) un point de la grille sextique
+  manque l'identite ; (3) un ratio sort de `(18/17, 171/136)`.
+- Statut booke : `ETOILE-SEXTIQUE-CONSIGNEE` (les six gardes vertes :
+  le premier ordre directionnel de l'etoil certifiee est le sixieme,
+  anisotropie `18/17` axe/corps — la loi de suppression
+  `(qa)^6` du residu lorentz-anisotrope devient une identite exacte) ;
+  `ETOILE-ISOTROPE-D6` si `M_6` tombait isotrope (inattendu, consigne) ;
+  rouge `MESURE-HORS-CADRE` si P1 echoue.
+- LEAN consigne : module `CL10/Star` — les memes identites au noyau :
+  `star_deg2_isotropic` (entrees du tenseur `10 δ_ij`), grille sextique
+  verifiee sur `{0,1,2}^3`, valeurs et ratios bookes `decide` sur
+  `Rat`.
+- PRECEDENTS : `Remedy.lean` (le quartique, l'axial anisotrope),
+  `remedy_residuals.py` (l'idiome lecture-du-source de `faceShell`),
+  V556/V570 (le precedent de conscription du recensement spectral).

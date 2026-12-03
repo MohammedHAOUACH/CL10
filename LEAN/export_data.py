@@ -7,8 +7,9 @@ V117/V43/V196/V126) and the phenomenological law books
 (V336/V345/V356/V439/V339/V244), the invariant-theory books of the V244
 node census (`I`, `O_h` and the axis `C2` rebuilt in exact Q(sqrt 5)
 arithmetic), the scan books of the loop-factor landing scan (the frozen
-V569 guards re-run on the official artefacts) and the gravity books of the
-bond-entropy row (V129/V208/V101). Run from the repository root:
+V569 guards re-run on the official artefacts), the gravity books of the
+bond-entropy row (V129/V208/V101) and the exact-rank books of the
+intertwiner and Burnside readings (V117/V418). Run from the repository root:
 
     .venv/bin/python LEAN/export_data.py
 """
@@ -1425,6 +1426,212 @@ closed by `CL10.Gravity.cone_family_is_the_jacobian_corank` (160 - 107 = 53)."""
     ]
 
 
+def rank_books():
+    """The books of the exact-ranks pass (`CL10/Ranks.lean`): the Majorana
+    intertwiner of the official `V117_real_form` artefact (`data.T1`:
+    `intertwiner_rank = 32`, `intertwiner_nullity = 1`, `module_type = real`,
+    `J2 = 1.0`) and the twenty-five Burnside rows behind V418's
+    `data.t0_v.burnside_rank = 25`.
+
+    V117's own float null vector of `vstack(kron(A^T, I) - kron(I, conj A))`
+    over the ten certified generators is reshaped, snapped to exact fourth
+    roots of unity and normalized to `+1` on row 0 (house normalization). The
+    conjugation law `J A J^-1 = conj A`, the square `J^2 = 1` and the inverse
+    book are then verified in exact integer arithmetic - the `MonMat.mul`
+    coordinate rule, integer permutations and phase sums - before anything is
+    emitted; no float survives into a book, and the float nullity of the
+    10 240-row system is never booked. The Burnside rows carry V418's own
+    certified Weyl pair `(Z5, S5)`: the closed form `entry (i, j) = zeta^(b j)`
+    on the shift `i = j + a mod 5` is re-derived from the artefact's
+    construction and snapped to integer coordinates on the basis
+    `(1, z, z^2, z^3)`; the reading 25 is certified here by the integral
+    Vandermonde norm of each shift block (nonzero, so the five blocks on
+    disjoint supports have rank 25 over Q(zeta_5)) plus the artefact's float
+    re-run (tol 1e-9)."""
+    from cl10 import clifford as C
+    t1 = archive_json("V117_real_form")["data"]["T1"]
+    v418 = archive_json("V418_icosahedral_tensor_extension_tribunal")["data"]
+    assert int(t1["intertwiner_rank"]) == 32 and int(t1["intertwiner_nullity"]) == 1
+    assert t1["module_type"] == "real" and t1["J2"] == 1.0
+    assert int(v418["t0_v"]["burnside_rank"]) == 25
+    assert all(abs(d) < 1e-9 for d in v418["t0_v"]["g2_devs"])
+
+    # V117's system, re-assembled from the ten certified generators, and its
+    # null vector - the float step, guarded by exact snaps below
+    gs = [np.array(C.E.asnumpy(m)).astype(complex) for m in C.generators()]
+    In32 = np.eye(32, dtype=complex)
+    Mat = np.vstack([np.kron(A.T, In32) - np.kron(In32, np.conj(A)) for A in gs])
+    _, s, vt = np.linalg.svd(Mat, full_matrices=False)
+    assert int((s < 1e-9).sum()) == 1, "V117 nullity re-run drifted"
+    Jm = vt[s < 1e-9][0].reshape(32, 32)
+    Jm = Jm / np.abs(Jm).max()
+    q0 = int(np.nonzero(np.abs(Jm[0]) > 0.5)[0][0])
+    Jm = Jm / (Jm[0, q0] / abs(Jm[0, q0]))
+    PH_INV = {0: 1, 1: 1j, 2: -1, 3: -1j}
+    Jperm, Jphase = [0] * 32, [0] * 32
+    for p in range(32):
+        nz = np.nonzero(np.abs(Jm[p]) > 0.5)[0]
+        assert len(nz) == 1, "V117 null vector row is not monomial"
+        z = complex(Jm[p, nz[0]])
+        ph = next((k for k, w in PH_INV.items() if abs(z - w) < 1e-9), None)
+        assert ph is not None, "V117 null vector entry is not a fourth root"
+        Jperm[p], Jphase[p] = int(nz[0]), ph
+    assert sorted(Jperm) == list(range(32)), "J is not a bijection"
+    assert Jperm[0] == q0 and Jphase[0] == 0, "normalization drifted"
+
+    # exact integer facts about the book, asserted before emission: the
+    # conjugation law on the ten certified monomials and the square J^2 = 1
+    def mon_mul(m, n):
+        sm, pm = m
+        sn, pn = n
+        return ([sn[sm[i]] for i in range(32)],
+                [(pm[i] + pn[sm[i]]) % 4 for i in range(32)])
+
+    G = [([r[0] for r in g], [r[1] for r in g]) for g in generator_data()]
+    JinvPerm = [0] * 32
+    for p in range(32):
+        JinvPerm[Jperm[p]] = p
+    JinvPhase = [(4 - Jphase[JinvPerm[p]]) % 4 for p in range(32)]
+    JmM = (Jperm, Jphase)
+    JinvM = (JinvPerm, JinvPhase)
+    for a in range(10):
+        lhs = mon_mul(mon_mul(JmM, G[a]), JinvM)
+        rhs = (G[a][0], [(4 - c) % 4 for c in G[a][1]])
+        assert lhs[0] == rhs[0] and lhs[1] == rhs[1], \
+            "intertwinement law fails on generator %d" % a
+    Jsq = mon_mul(JmM, JmM)
+    assert Jsq[0] == list(range(32)), "J^2 perm is not the identity"
+    assert all(t % 4 == 0 for t in Jsq[1]), "J^2 phases do not vanish mod 4"
+    assert mon_mul(JmM, JinvM) == (list(range(32)), [0] * 32)
+    assert mon_mul(JinvM, JmM) == (list(range(32)), [0] * 32)
+
+    # Burnside rows: V418's own Weyl pair, closed form + float re-run
+    z = complex(np.cos(2 * np.pi / 5), np.sin(2 * np.pi / 5))
+    Z5 = np.zeros((5, 5), dtype=np.complex128)
+    for w in range(5):
+        Z5[(w + 1) % 5, w] = 1.0
+    S5 = np.diag([z ** m for m in range(5)]).astype(np.complex128)
+    burn = []
+    Zp = np.eye(5, dtype=np.complex128)
+    for a in range(5):
+        Sp = np.eye(5, dtype=np.complex128)
+        for b in range(5):
+            burn.append((Zp @ Sp).flatten())
+            Sp = Sp @ S5
+        Zp = Zp @ Z5
+    burn = np.stack(burn)
+    assert int(np.linalg.matrix_rank(burn, tol=1e-9)) == 25, \
+        "Burnside rank re-run drifted from 25"
+
+    def coord(w):
+        if abs(w) < 1e-12:
+            return [0, 0, 0, 0]
+        k = int(round(np.angle(w) / (2 * np.pi / 5))) % 5
+        assert abs(w - z ** k) < 1e-9, "Burnside entry is not a fifth power"
+        if k < 4:
+            return [1 if t == k else 0 for t in range(4)]
+        return [-1, -1, -1, -1]  # zeta^4 = -1 - z - z^2 - z^3 through Phi_5
+
+    rows = []
+    for a in range(5):
+        for b in range(5):
+            row = []
+            for i in range(5):
+                for j in range(5):
+                    got = coord(burn[5 * a + b, 5 * i + j])
+                    k = (b * j) % 5
+                    want = ([1 if t == k else 0 for t in range(4)] if k < 4
+                            else [-1, -1, -1, -1]) if i == (j + a) % 5 \
+                        else [0, 0, 0, 0]
+                    assert got == want, "Burnside pattern drifted"
+                    row.append(got)
+            rows.append(row)
+
+    # the shift block is the Vandermonde zeta^(b j) of the five distinct
+    # nodes; its determinant is nonzero in Q(zeta_5), certified by the
+    # integral norm on the Z-basis of Z[z]/(Phi_5)
+    def mul5(u, w):
+        c = [0] * 8
+        for i in range(4):
+            for j in range(4):
+                c[i + j] += u[i] * w[j]
+        d = [0] * 5
+        for k in range(8):
+            d[k % 5] += c[k]  # z^5 = 1
+        return [d[0] - d[4], d[1] - d[4], d[2] - d[4], d[3] - d[4]]
+
+    def ek(k):
+        return [1 if t == k else 0 for t in range(4)]
+
+    detV = [1, 0, 0, 0]
+    for i in range(5):
+        for j in range(i + 1, 5):
+            detV = mul5(detV, [ek(j)[t] - ek(i)[t] for t in range(4)])
+    MM = []
+    cur = ek(0)
+    for k in range(4):
+        if k > 0:
+            cur = mul5(cur, ek(1))
+        MM.append(mul5(detV, cur))
+
+    def det4(A):
+        def det3(A):
+            return (A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1])
+                    - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0])
+                    + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]))
+        tot = 0
+        for j in range(4):
+            minor = [[A[i][k] for k in range(4) if k != j] for i in range(1, 4)]
+            tot += (-1) ** j * A[0][j] * det3(minor)
+        return tot
+
+    assert det4([[MM[c][r] for c in range(4)] for r in range(4)]) != 0, \
+        "Burnside block Vandermonde has zero norm"
+
+    def entry_str(c):
+        return "[" + ", ".join(str(x) for x in c) + "]"
+
+    rows_str = ("[\n" + ",\n".join(
+        "  [ " + ", ".join(entry_str(c) for c in r) + " ]" for r in rows)
+        + "\n  ]")
+
+    return [
+        ("""The booked intertwiner permutation: V117's null vector of the
+system `X A = conj(A) X` (`v117_real_form.json`, `data.T1.intertwiner_rank`
+32 / `data.T1.intertwiner_nullity` 1), reshaped to 32 x 32, snapped to exact
+units and normalized to `+1` on row 0; this book carries its column per row.
+Bijections and phase legality are pinned by
+`CL10.Ranks.intertwiner_is_monomial_book`, the conjugation law by
+`CL10.Ranks.intertwiner_conjuncts_the_ten`, the square by
+`CL10.Ranks.intertwiner_square_is_one_book`.""",
+         "intertwinerPerm", "List Nat", ln(Jperm)),
+        ("""The booked intertwiner phases: the exponent of the unit `i ^ p` on
+each row of the same monomial (`data.T1.module_type = real`,
+`data.T1.J2 = 1.0`); the phases are `0` or `2` and the square law
+`p + p' = 0` in `Fin 4` is pinned by
+`CL10.Ranks.intertwiner_square_is_one_book`.""",
+         "intertwinerPhase", "List Nat", ln(Jphase)),
+        ("""The booked inverse intertwiner: inverse permutation with negated
+phases; it multiplies `intertwinerPerm`/`intertwinerPhase` to the identity on
+both sides, pinned by `CL10.Ranks.intertwiner_rank_matches_the_book`.""",
+         "intertwinerInvPerm", "List Nat", ln(JinvPerm)),
+        ("""The phases of the booked inverse intertwiner, same book as
+`intertwinerInvPerm`; pinned by
+`CL10.Ranks.intertwiner_rank_matches_the_book`.""",
+         "intertwinerInvPhase", "List Nat", ln(JinvPhase)),
+        ("""The twenty-five Burnside rows of the certified Weyl pair
+(`v418_icosahedral_tensor_extension_tribunal.json`,
+`data.t0_v.burnside_rank = 25`): row `5a + b` is `Z5^a S5^b` flattened, and
+its entry `(i, j)` is `zeta^(b j)` on the shift `i = j + a mod 5`, zero
+elsewhere - booked in integer coordinates on the basis `(1, z, z^2, z^3)`
+with `z^4` reduced through `Phi_5`. The exact shift pattern is pinned by
+`CL10.Ranks.burnside_rank_matches_the_book`; the five Vandermonde blocks and
+their nonzero integral norms (rank 25 over Q(zeta_5)) are certified in this
+exporter, not booked.""",
+         "burnsideRows", "List (List (List Int))", rows_str),
+    ]
+
+
 def main():
     hdata = generator_data()
     fam = family()
@@ -1466,7 +1673,7 @@ def main():
         for doc, name, ty, val
         in value_books() + composition_books(fam, closed_names)
         + law_books() + root_books() + molien_books()
-        + scan_books() + gravity_books())
+        + scan_books() + gravity_books() + rank_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")

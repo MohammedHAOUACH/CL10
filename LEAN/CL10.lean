@@ -21,3 +21,4 @@ import CL10.Root
 import CL10.Scan
 import CL10.Molien
 import CL10.Gravity
+import CL10.Ranks
