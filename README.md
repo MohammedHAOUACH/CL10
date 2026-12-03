@@ -76,10 +76,10 @@ all are green on the current tree: `Build completed successfully (18294 jobs)`,
 (gardes 7/7)`. The eight figures of that paper redraw **byte-identical** under
 `CL10_BACKEND=numpy`, so the whole core reproduces on a machine with no GPU.
 
-The **phenomenology** is the consolidated paper's layer: the 481 experiments of
+The **phenomenology** is the consolidated paper's layer: the 482 experiments of
 [`experiments/`](experiments/README.md) — measured numbers with named residuals,
 pre-registered and replayed, but not of the same rank as the identities above.
-Its rollup is labelled, not polished: the current one records **470 PASS of 481**,
+Its rollup is labelled, not polished: the current one records **471 PASS of 482**,
 nine experiments rendering their own recorded negative verdict and two artifacts
 retired, so the runner's hard-tier line reads `FAILED`.
 [`doc/reproduction.md`](doc/reproduction.md) states exactly what a machine without
@@ -183,7 +183,7 @@ CL10/
 │   ├── uvrunning.py          # the UV-bounded discrete RG: the coarse-graining tower U^(2^p) is bounded (no Landau pole); the coupling values stay open (O4)
 │   ├── four_limits.py        # the four limits and their common object (V59): bookkeeping that groups the residuals, not a derivation
 │   └── paths.py              # the experiment-path resolver: an experiment is addressed by name, never by category
-├── experiments/              # the verification program: 481 numbered experiments in 17 categories — each with its pre-registration, its script and its JSON verdict next to the code; the provenance registry every printed number replays from (the 3 of `alt_step` are exploration; retired experiments live in the git history)
+├── experiments/              # the verification program: 482 numbered experiments in 17 categories — each with its pre-registration, its script and its JSON verdict next to the code; the provenance registry every printed number replays from (the 3 of `alt_step` are exploration; retired experiments live in the git history)
 │       ├── algebra_root/     # the root, the 36-level cell definition (V196), the closure of the coupling, the provenance audit
 │       ├── spacetime_matter/ # the (1+3) subalgebra, one anomaly-free generation, the 45, the mirror, the flavour structure
 │       ├── dynamics_spectrum/ # unitarity, the causal radius, the n-particle sector, the doubling, the node geometry, the cone isotropy no-gos (V115/V118/V142), the graviton content, the continuum census, the icosahedral shift module (V212–V217, V219, V220) and its covariant Clifford-bond cell (V225–V228), the paired-sector reality-interface and interaction cuts (V366–V372)
@@ -308,7 +308,7 @@ python3 -m pytest tests/         # the engine invariants as an executable guard 
 
 The paper states the **seven criteria** a unification claim must meet (with the
 paper's own verdict on each), the **ten open problems** (O1–O10) and the
-**ten falsifiers** (F1–F10). `run_validation.py` gates the **481** experiments
+**ten falsifiers** (F1–F10). `run_validation.py` gates the **482** experiments
 of `experiments/` (17 categories — the provenance registry of every number
 either paper prints: the founding suites, the root-rebuild, elected-theory,
 module-tribunal, carrier, cubond and mu-supply arcs, and the value passes

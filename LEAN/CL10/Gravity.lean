@@ -175,4 +175,83 @@ theorem three_site_dim_is_two_site_times_adjoint : gravityTwoSiteDim * 45 = grav
 (`v101_bond_current_ground_state.json`). -/
 theorem kernel_dimension_cross_check : gravityDimKerPredicted = gravityGramRank := by decide
 
+/-! ## The gravité ledger (V471–V483; consolidated paper Section 9.5)
+
+The thirteen-experiment gravité series booked what the search for a
+dynamical spin-2 carrier found on this crystal; the theorems below close
+the arithmetic of the exact integers those artefacts print (the books
+are read from the archived JSONs by `export_data.py`). The content of
+the ledger is a CERTIFIED ACCOUNT: the positive kinematics (the metric
+module, the frame stabiliser) and the booked absences (no carrier
+instance, no contact, no band) are integers of the artefacts, and their
+identities are kernel arithmetic. -/
+
+/-- The causal-frame stabiliser inside the 45 splits as the Lorentz
+block plus the six-planes block, and the gauge coset is the complement:
+V211's books `plane_stabiliser_dim = 21`, `lorentz_block_dim = 6`,
+`spin6_block_dim = 15`, `coset_dim = 24`, `killing_rank = 45`
+(`THE GRAVITATIONAL AND GAUGE STRUCTURES ARE THE STABILISER OF THE
+CAUSAL FRAME INSIDE THE 45`). -/
+theorem grav_stabiliser_partition :
+    gravityStabDim = gravityLorentzDim + gravitySpin6Dim ∧
+      gravityKillingRank - gravityStabDim = gravityCosetDim := by
+  decide
+
+/-- The five-word census of the mu-5 module closes two ways on the
+books: the histogram `m_star` of V474 partitions the `1110` closed
+words as `1090 + 20`, and the named-generator grid of length at most 3
+on the ten generators counts `10 + 100 + 1000` words
+(`v474_gravite_mots_cinq.json`, `data.mots.grille`). -/
+theorem grav_mots_cinq_census :
+    gravityMotsTraceless + gravityMotsZeta = gravityMotsCinq ∧
+      10 + 100 + 1000 = gravityMotsCinq := by
+  decide
+
+/-- The carrier register is EMPTY: V472's booked `data.registre_g3.instances`
+is `0` — no spin-3/2 or spin-2 instance was registered by any of the
+probed module channels (`PORTEUR-GRAVITE-INTROUVABLE`). -/
+theorem grav_porteur_registre_zero : gravityPorteurInstances = 0 := by
+  decide
+
+/-- The non-abelian-flux crossing ledger: V483 books `3` total crossings
+of the flux defect lines and `5` pinned gapless points; `3 + 5 = 8` is
+the count closure of the booked pair (`DEFAUT-FLUX-CONSIGNE`). -/
+theorem grav_flux_crossings : gravityFluxCrossings + gravityFluxPin = 8 := by
+  decide
+
+/-- The six-dimensional bond module of the metric bilinear is a sum of
+THREE irreducible `O_h` summands (A1g + Eg + T1u, dimensions 1 + 2 + 3):
+the booked multiplicities of `v208_metric_bilinear_cone.json`
+(`data.content.bond_module_6`) are all `1`, and their sum is `3`. The
+summand dimensions `1, 2, 3` are the `O_h` character table, input
+representation theory; the booked content is the multiplicity law. -/
+theorem grav_bond_module_summands :
+    gravityBond6A1g + gravityBond6Eg + gravityBond6T1u = 3 := by
+  decide
+
+/-- The F8 carrier contact misses by six orders, not by rounding: the
+booked `|2 g_obs − 1|` of V471 (`data.f8_contact.valeur`,
+`0.600004023285`) is above the `10^(-15)` band it was probed against
+(`VITES-GRAVITE-VIDE`). -/
+theorem grav_contact_hors_bande :
+    (gravityContactF8 : ℝ) > 1 / (10 : ℝ) ^ 15 := by
+  norm_num [gravityContactF8]
+
+/-- The cubond Wilson engine closes at the float floor: the worst
+quarter-clock closure defect booked by V476 (`data.G0_pire_devaut`,
+`5.773159728056983e-15`) is below `10^(-14)` — the ENGINE identity is
+certified; what fails is the rationality of the angles on the searched
+grid (`WILSON-CUBOND-CLOTURE-TRANSSCENDANTE`). -/
+theorem grav_cloture_jugee : gravityClotureDefaut < 1 / 10 ^ 14 := by
+  norm_num [gravityClotureDefaut]
+
+/-- The cubond-displacement route misses the observed hierarchy
+coefficient: the booked baseline reading of V478
+(`data.baseline_leafue.coef`, `2.0923727185359837`) exceeds the observed
+`2.0766` by more than `1/100` — a structured miss, not a rounding
+(`DEPLACEMENT-CUBOND-CLOS-SANS-CONTACT`). -/
+theorem grav_deplacement_hors_cible :
+    (gravityDeplacementCoef : ℝ) - 2.0766 > 1 / 100 := by
+  norm_num [gravityDeplacementCoef]
+
 end CL10.Gravity

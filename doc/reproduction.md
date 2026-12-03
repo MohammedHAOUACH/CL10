@@ -26,7 +26,7 @@ without the card still reproduces.
 cd LEAN && LEAN_NUM_THREADS=32 lake build
 ```
 
-Expected: `Build completed successfully (18294 jobs)`, ≈17 min on 32 threads.
+Expected: `Build completed successfully (18298 jobs)`, ≈17 min on 32 threads.
 Lake defaults to `System.numJobs` (= 32) build jobs, so the threads are already the
 default; note that `lake build -j 32` is **not** a flag in this Lake version
 (`error: unknown short option '-j'`). `LEAN_NUM_THREADS=32` drives the elaboration
@@ -40,7 +40,7 @@ cat LEAN/CL10/*.lean | grep -c "^lemma "       # 20
 cat LEAN/CL10/*.lean | grep -c "\bsorry\b"     # 0
 ```
 
-520 theorems + 20 lemmas = **540** declarations, **0** `sorry`. Only `theorem` and
+534 theorems + 20 lemmas = **554** declarations, **0** `sorry`. Only `theorem` and
 `lemma` lines count; `def`s do not. The engine split of Fig. 8 (which discharge
 closes each declaration — kernel `decide`/`norm_num`, compiled `native_decide`,
 ordinary tactic) is recomputed by
@@ -51,7 +51,7 @@ rows, sorry = census(); es = [e for _m, d in rows for _n, _k, e in d]; \
 print(len(es), es.count('kernel'), es.count('compiled'), es.count('other'), sorry)"
 ```
 
-which must print `540 294 173 73 0` — total `540`, kernel `294`, compiled `173`,
+which must print `554 302 179 73 0` — total `554`, kernel `302`, compiled `179`,
 ordinary tactic `73`, `sorry` `0`.
 `make_figures/openings.py` asserts the **total** before drawing fig. 32 — never the
 split, which moves with each new `native_decide` site. The compiled-site count
@@ -72,7 +72,7 @@ print(sites, decls)
 PY
 ```
 
-Run from the repository root, it must print `169 165` — the number quoted in
+Run from the repository root, it must print `183 179` — the number quoted in
 `LEAN/README.md`'s verification-boundary paragraph.
 
 ## 4. The paper's own guards
@@ -125,7 +125,7 @@ readings of one predicate:
 
 ```bash
 bash review/tools/build_pdfs.sh
-# → doc/final_publication.pdf (consolidated manuscript, 93 pp)
+# → doc/final_publication.pdf (consolidated manuscript, 98 pp)
 bash publication/build.sh ../doc/paper_exact.md build/paper_exact_gen.md
 # → publication/paper_exact.pdf (the short paper; page count as printed by the build)
 grep -c '^! ' build/<base>.log      # 0
@@ -142,8 +142,8 @@ machine-precision panels need the card.
 
 | what | needs `GPU 0`? | what it printed here |
 |---|---|---|
-| `lake build` - the proof check (section 2) | no | `Build completed successfully (18294 jobs)` |
-| the declaration census (section 3) | no | `540 294 173 73 0` |
+| `lake build` - the proof check (section 2) | no | `Build completed successfully (18298 jobs)` |
+| the declaration census (section 3) | no | `554 302 179 73 0` |
 | `number_audit.py` on both manuscripts | no | `PASS`, `0 unexplained` |
 | `V554_certification_papier_exact` — replays the booked literals, computes nothing | no | `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)` |
 | the eight figures of the short paper, drawn from the booked JSONs | no — `CL10_BACKEND=numpy` redrew them byte-identical | six PNGs unchanged in git; fig. 32 and the engine-census fig. 8 redraw with the new census |

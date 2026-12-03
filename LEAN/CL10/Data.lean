@@ -1885,6 +1885,144 @@ The Gram rank of the bond current ground state booked by
 def gravityGramRank : Nat := 24
 
 /--
+The causal-frame stabiliser dimension inside the 45 booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.plane_stabiliser_dim`);
+partitioned by `CL10.Gravity.grav_stabiliser_partition` (21 = 6 + 15,
+coset 45 − 21 = 24).
+-/
+def gravityStabDim : Nat := 21
+
+/--
+The Lorentz block of the stabiliser booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.lorentz_block_dim`);
+named by `CL10.Gravity.grav_stabiliser_partition` (6 of the 21).
+-/
+def gravityLorentzDim : Nat := 6
+
+/--
+The six-planes (spin) block of the stabiliser booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.spin6_block_dim`);
+named by `CL10.Gravity.grav_stabiliser_partition` (15 of the 21).
+-/
+def gravitySpin6Dim : Nat := 15
+
+/--
+The gauge coset dimension booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.coset_dim`); closed by
+`CL10.Gravity.grav_stabiliser_partition` against the stabiliser book
+(45 − 21 = 24, the same 24 as the V129/V101 kernel cross-check).
+-/
+def gravityCosetDim : Nat := 24
+
+/--
+The Killing-form rank on the 45 planes booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.killing_rank`); the ambient
+dimension of `CL10.Gravity.grav_stabiliser_partition` (45).
+-/
+def gravityKillingRank : Nat := 45
+
+/--
+The A1g multiplicity of the six-dimensional bond layer booked by
+`v208_metric_bilinear_cone.json` (`data.content.bond_module_6["A1g"]`);
+summed by `CL10.Gravity.grav_bond_module_summands` (the metric module is
+A1g + Eg + T1u, 1 + 2 + 3 = 6 with unit multiplicities).
+-/
+def gravityBond6A1g : Nat := 1
+
+/--
+The Eg multiplicity of the bond layer booked by
+`v208_metric_bilinear_cone.json` (`data.content.bond_module_6["Eg"]`).
+-/
+def gravityBond6Eg : Nat := 1
+
+/--
+The T1u multiplicity of the bond layer booked by
+`v208_metric_bilinear_cone.json` (`data.content.bond_module_6["T1u"]`).
+-/
+def gravityBond6T1u : Nat := 1
+
+/--
+The registered carrier instances of the spin-3/2 G3 probe booked
+by `v472_gravite_contenu_porteur.json` (`data.registre_g3.instances`) —
+`0`: the carrier register is empty; named by
+`CL10.Gravity.grav_porteur_registre_zero`.
+-/
+def gravityPorteurInstances : Nat := 0
+
+/--
+The five-word module size booked by `v474_gravite_mots_cinq.json`
+(`data.mots.n_mots`, the `mu10_porte_EXACT` of the rung-10 protocol):
+`1110` closed words on the ten named generators (length <= 3 grid,
+10 + 100 + 1000); census closed by `CL10.Gravity.grav_mots_cinq_census`.
+-/
+def gravityMotsCinq : Nat := 1110
+
+/--
+The traceless five-word count booked by `v474_gravite_mots_cinq.json`
+(`data.mots.m_star_histogramme["10"]`); closed by
+`CL10.Gravity.grav_mots_cinq_census` (1090 + 20 = 1110).
+-/
+def gravityMotsTraceless : Nat := 1090
+
+/--
+The `+1 * zeta5^0` five-word count booked by
+`v474_gravite_mots_cinq.json` (`data.mots.m_star_histogramme["5"]`); closed
+by `CL10.Gravity.grav_mots_cinq_census` (1090 + 20 = 1110).
+-/
+def gravityMotsZeta : Nat := 20
+
+/--
+The cubond-displacement hierarchy coefficient booked by
+`v478_gravite_deplacement_cubond.json` (`data.baseline_leafue.coef`);
+bracketed against the observed `2.0766` by
+`CL10.Gravity.grav_deplacement_hors_cible` (the route misses the target,
+`DEPLACEMENT-CUBOND-CLOS-SANS-CONTACT`).
+-/
+def gravityDeplacementCoef : Rat := 20923727185359837 / 10000000000000000
+
+/--
+The certified leaf count of the displacement baseline booked by
+`v478_gravite_deplacement_cubond.json` (`data.baseline_leafue.n_star`).
+-/
+def gravityDeplacementStars : Nat := 206
+
+/--
+The expected Weyl-cyclotrope structure count booked by
+`v481_gravite_weyl_cyclotropee.json` (`data.n_expected_structure`); the
+gapless readings 5..300 miss it — `HW5-INDECIS`.
+-/
+def gravityWeylExpected : Nat := 144
+
+/--
+The non-abelian-flux crossing count booked by
+`v483_gravite_defaut_deplacement.json` (`data.total_crossings`); closed by
+`CL10.Gravity.grav_flux_crossings` against the pin count (3 + 5 = 8).
+-/
+def gravityFluxCrossings : Nat := 3
+
+/--
+The flux-pin count booked by `v483_gravite_defaut_deplacement.json`
+(`data.n_pin_min`, equal to `data.n_pin_max`).
+-/
+def gravityFluxPin : Nat := 5
+
+/--
+The F8 contact reading booked by `v471_gravite_vites.json`
+(`data.f8_contact.valeur`, exact-string reading): `|2 g_obs − 1|` measured
+against the `1e-15` band — six orders wide, `VITES-GRAVITE-VIDE`;
+bracketed by `CL10.Gravity.grav_contact_hors_bande`.
+-/
+def gravityContactF8 : Rat := 120000804657 / 200000000000
+
+/--
+The worst quarter-clock closure defect of the cubond Wilson engine
+booked by `v476_gravite_wilson_cubond_cloture.json` (`data.G0_pire_devaut`);
+judged by `CL10.Gravity.grav_cloture_jugee` (the engine closure itself is
+certified at float floor; the transcendence is in the angles).
+-/
+def gravityClotureDefaut : Rat := 5773159728056983 / 1000000000000000000000000000000
+
+/--
 The booked intertwiner permutation: V117's null vector of the
 system `X A = conj(A) X` (`v117_real_form.json`, `data.T1.intertwiner_rank`
 32 / `data.T1.intertwiner_nullity` 1), reshaped to 32 x 32, snapped to exact
@@ -1957,3 +2095,14 @@ def burnsideRows : List (List (List Int)) := [
   [ [0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [-1, -1, -1, -1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0] ],
   [ [0, 0, 0, 0], [-1, -1, -1, -1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0] ]
   ]
+
+/--
+The certified power-sum separation of the `26` accidental closures
+from the canonical one: one row `(closed_index, k_min, accidental_value,
+canonical_value)` per accidental row of `Data.closed`, the first differing
+integer power sum `Tr Q^k` (all differ already at `k = 1` with canonical
+`2 ^ 25 = 33554432`); read from `v572_orthogonale_conjugaison.json`
+(`data.e6_lignes`, verdict `ORDRE-53-UN-OPERATEUR-CONJUGUE`). Decided row by
+row by `CL10.Select.psum_separation_accidents`.
+-/
+def closedPsumDelta : List (Nat × Nat × Int × Int) := [(53, 1, 0, 33554432), (54, 1, -16777216, 33554432), (55, 1, 0, 33554432), (56, 1, 0, 33554432), (57, 1, 0, 33554432), (58, 1, 0, 33554432), (59, 1, 0, 33554432), (60, 1, 0, 33554432), (61, 1, 0, 33554432), (62, 1, 0, 33554432), (63, 1, 0, 33554432), (64, 1, 0, 33554432), (65, 1, 0, 33554432), (66, 1, -16777216, 33554432), (67, 1, 0, 33554432), (68, 1, -33554432, 33554432), (69, 1, -33554432, 33554432), (70, 1, 0, 33554432), (71, 1, 0, 33554432), (72, 1, 0, 33554432), (73, 1, 0, 33554432), (74, 1, 0, 33554432), (75, 1, 0, 33554432), (76, 1, 0, 33554432), (77, 1, 0, 33554432), (78, 1, 0, 33554432)]

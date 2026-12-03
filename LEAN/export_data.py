@@ -1308,6 +1308,14 @@ def gravity_books():
     v101 = archive_json("V101_bond_current_ground_state")["data"]
     ent, chan = v129["entanglement"], v129["channels"]
     newt, cone, impl = v208["newton"], v208["cone"], v208["implemented"]
+    v211 = archive_json("V211_frame_stabiliser_gravity_gauge")["data"]
+    v472 = archive_json("V472_gravite_contenu_porteur")["data"]
+    v474 = archive_json("V474_gravite_mots_cinq")["data"]
+    v476 = archive_json("V476_gravite_wilson_cubond_cloture")["data"]
+    v471 = archive_json("V471_gravite_vites")["data"]
+    v478 = archive_json("V478_gravite_deplacement_cubond")["data"]
+    v481 = archive_json("V481_gravite_weyl_cyclotropee")["data"]
+    v483 = archive_json("V483_gravite_defaut_deplacement")["data"]
 
     # the two-artefact laws, asserted before emission
     assert ent["ln45"] == newt["bond_entropy_ln45_from_V129"]
@@ -1331,6 +1339,24 @@ def gravity_books():
     assert int(v129["two_site"]["dim"]) == 90
     assert int(v129["three_site"]["dim"]) == 4050
     assert int(v101["gram_rank"]) == 24
+    # the gravite-series ledger, pinned against the artefacts
+    assert int(v211["plane_stabiliser_dim"]) == 21
+    assert int(v211["lorentz_block_dim"]) == 6
+    assert int(v211["spin6_block_dim"]) == 15
+    assert int(v211["coset_dim"]) == 24
+    assert int(v211["killing_rank"]) == 45
+    assert v208["content"]["bond_module_6"] == {"A1g": 1, "Eg": 1, "T1u": 1}
+    assert int(v472["registre_g3"]["instances"]) == 0
+    assert int(v474["mots"]["n_mots"]) == 1110
+    assert v474["mots"]["m_star_histogramme"] == {"10": 1090, "5": 20}
+    assert int(v474["rung10"]["mu10_porte_EXACT"]) == 1110
+    assert int(v478["baseline_leafue"]["n_star"]) == 206
+    assert v478["baseline_leafue"]["coef"] == 2.0923727185359837
+    assert int(v481["n_expected_structure"]) == 144
+    assert int(v483["total_crossings"]) == 3
+    assert int(v483["n_pin_min"]) == 5 and int(v483["n_pin_max"]) == 5
+    assert v471["f8_contact"]["valeur"] == "0.600004023285"
+    assert v476["G0_pire_devaut"] == 5.773159728056983e-15
 
     return [
         ("""The bond entropy ln 45 booked by `v129_gauged_layer_gap.json`
@@ -1423,6 +1449,137 @@ closed by `CL10.Gravity.cone_family_is_the_jacobian_corank` (160 - 107 = 53)."""
 `CL10.Gravity.kernel_dimension_cross_check` against
 `CL10.Data.gravityDimKerPredicted` (24 = 24).""",
          "gravityGramRank", "Nat", intbook(v101["gram_rank"], "V101 gram_rank")),
+        ("""The causal-frame stabiliser dimension inside the 45 booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.plane_stabiliser_dim`);
+partitioned by `CL10.Gravity.grav_stabiliser_partition` (21 = 6 + 15,
+coset 45 − 21 = 24).""",
+         "gravityStabDim", "Nat", intbook(v211["plane_stabiliser_dim"],
+                                          "V211 plane_stabiliser_dim")),
+        ("""The Lorentz block of the stabiliser booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.lorentz_block_dim`);
+named by `CL10.Gravity.grav_stabiliser_partition` (6 of the 21).""",
+         "gravityLorentzDim", "Nat", intbook(v211["lorentz_block_dim"],
+                                             "V211 lorentz_block_dim")),
+        ("""The six-planes (spin) block of the stabiliser booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.spin6_block_dim`);
+named by `CL10.Gravity.grav_stabiliser_partition` (15 of the 21).""",
+         "gravitySpin6Dim", "Nat", intbook(v211["spin6_block_dim"],
+                                           "V211 spin6_block_dim")),
+        ("""The gauge coset dimension booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.coset_dim`); closed by
+`CL10.Gravity.grav_stabiliser_partition` against the stabiliser book
+(45 − 21 = 24, the same 24 as the V129/V101 kernel cross-check).""",
+         "gravityCosetDim", "Nat", intbook(v211["coset_dim"], "V211 coset_dim")),
+        ("""The Killing-form rank on the 45 planes booked by
+`v211_frame_stabiliser_gravity_gauge.json` (`data.killing_rank`); the ambient
+dimension of `CL10.Gravity.grav_stabiliser_partition` (45).""",
+         "gravityKillingRank", "Nat", intbook(v211["killing_rank"],
+                                              "V211 killing_rank")),
+        ("""The A1g multiplicity of the six-dimensional bond layer booked by
+`v208_metric_bilinear_cone.json` (`data.content.bond_module_6["A1g"]`);
+summed by `CL10.Gravity.grav_bond_module_summands` (the metric module is
+A1g + Eg + T1u, 1 + 2 + 3 = 6 with unit multiplicities).""",
+         "gravityBond6A1g", "Nat", intbook(v208["content"]["bond_module_6"]["A1g"],
+                                           "V208 bond_module_6.A1g")),
+        ("""The Eg multiplicity of the bond layer booked by
+`v208_metric_bilinear_cone.json` (`data.content.bond_module_6["Eg"]`).""",
+         "gravityBond6Eg", "Nat", intbook(v208["content"]["bond_module_6"]["Eg"],
+                                          "V208 bond_module_6.Eg")),
+        ("""The T1u multiplicity of the bond layer booked by
+`v208_metric_bilinear_cone.json` (`data.content.bond_module_6["T1u"]`).""",
+         "gravityBond6T1u", "Nat", intbook(v208["content"]["bond_module_6"]["T1u"],
+                                           "V208 bond_module_6.T1u")),
+        ("""The registered carrier instances of the spin-3/2 G3 probe booked
+by `v472_gravite_contenu_porteur.json` (`data.registre_g3.instances`) —
+`0`: the carrier register is empty; named by
+`CL10.Gravity.grav_porteur_registre_zero`.""",
+         "gravityPorteurInstances", "Nat", intbook(v472["registre_g3"]["instances"],
+                                                   "V472 registre_g3.instances")),
+        ("""The five-word module size booked by `v474_gravite_mots_cinq.json`
+(`data.mots.n_mots`, the `mu10_porte_EXACT` of the rung-10 protocol):
+`1110` closed words on the ten named generators (length <= 3 grid,
+10 + 100 + 1000); census closed by `CL10.Gravity.grav_mots_cinq_census`.""",
+         "gravityMotsCinq", "Nat", intbook(v474["mots"]["n_mots"],
+                                           "V474 mots.n_mots")),
+        ("""The traceless five-word count booked by `v474_gravite_mots_cinq.json`
+(`data.mots.m_star_histogramme["10"]`); closed by
+`CL10.Gravity.grav_mots_cinq_census` (1090 + 20 = 1110).""",
+         "gravityMotsTraceless", "Nat",
+         intbook(v474["mots"]["m_star_histogramme"]["10"],
+                 "V474 mots.m_star_histogramme.10")),
+        ("""The `+1 * zeta5^0` five-word count booked by
+`v474_gravite_mots_cinq.json` (`data.mots.m_star_histogramme["5"]`); closed
+by `CL10.Gravity.grav_mots_cinq_census` (1090 + 20 = 1110).""",
+         "gravityMotsZeta", "Nat",
+         intbook(v474["mots"]["m_star_histogramme"]["5"],
+                 "V474 mots.m_star_histogramme.5")),
+        ("""The cubond-displacement hierarchy coefficient booked by
+`v478_gravite_deplacement_cubond.json` (`data.baseline_leafue.coef`);
+bracketed against the observed `2.0766` by
+`CL10.Gravity.grav_deplacement_hors_cible` (the route misses the target,
+`DEPLACEMENT-CUBOND-CLOS-SANS-CONTACT`).""",
+         "gravityDeplacementCoef", "Rat",
+         rat(v478["baseline_leafue"]["coef"], "V478 baseline_leafue.coef")),
+        ("""The certified leaf count of the displacement baseline booked by
+`v478_gravite_deplacement_cubond.json` (`data.baseline_leafue.n_star`).""",
+         "gravityDeplacementStars", "Nat",
+         intbook(v478["baseline_leafue"]["n_star"], "V478 baseline_leafue.n_star")),
+        ("""The expected Weyl-cyclotrope structure count booked by
+`v481_gravite_weyl_cyclotropee.json` (`data.n_expected_structure`); the
+gapless readings 5..300 miss it — `HW5-INDECIS`.""",
+         "gravityWeylExpected", "Nat", intbook(v481["n_expected_structure"],
+                                               "V481 n_expected_structure")),
+        ("""The non-abelian-flux crossing count booked by
+`v483_gravite_defaut_deplacement.json` (`data.total_crossings`); closed by
+`CL10.Gravity.grav_flux_crossings` against the pin count (3 + 5 = 8).""",
+         "gravityFluxCrossings", "Nat", intbook(v483["total_crossings"],
+                                                "V483 total_crossings")),
+        ("""The flux-pin count booked by `v483_gravite_defaut_deplacement.json`
+(`data.n_pin_min`, equal to `data.n_pin_max`).""",
+         "gravityFluxPin", "Nat", intbook(v483["n_pin_min"], "V483 n_pin_min")),
+        ("""The F8 contact reading booked by `v471_gravite_vites.json`
+(`data.f8_contact.valeur`, exact-string reading): `|2 g_obs − 1|` measured
+against the `1e-15` band — six orders wide, `VITES-GRAVITE-VIDE`;
+bracketed by `CL10.Gravity.grav_contact_hors_bande`.""",
+         "gravityContactF8", "Rat",
+         exactstr(v471["f8_contact"]["valeur"], float(v471["f8_contact"]["valeur"]),
+                  "V471 f8_contact.valeur")),
+        ("""The worst quarter-clock closure defect of the cubond Wilson engine
+booked by `v476_gravite_wilson_cubond_cloture.json` (`data.G0_pire_devaut`);
+judged by `CL10.Gravity.grav_cloture_jugee` (the engine closure itself is
+certified at float floor; the transcendence is in the angles).""",
+         "gravityClotureDefaut", "Rat",
+         rat(v476["G0_pire_devaut"], "V476 G0_pire_devaut")),
+    ]
+
+
+def v572_books():
+    """The spelling-class certificates of `V572_orthogonale_conjugaison`
+(`ORDRE-53-UN-OPERATEUR-CONJUGUE`): the separation table of the 26 accidental
+closures against the canonical power-sum vector. The exporter asserts the
+booked verdict booleans (swaps literal, rotations intertwined, mirror witness,
+canonical class = the 53 structured) and only then emits the table; each row
+is `(closed_index, k_min, accidental_value, canonical_value)` of the first
+differing integer power sum `Tr Q^k`."""
+    v572 = archive_json("V572_orthogonale_conjugaison")["data"]
+    assert v572["e2"]["ok"] and v572["e2"]["echecs"] == []
+    assert v572["e5"]["ok"]
+    assert all(v572["e1_swap_identiques"])
+    assert v572["e7"]["equal"] and v572["e4"]["taille_classe_canon"] == 53
+    lignes = v572["e6_lignes"]
+    assert len(lignes) == 26 and all(k == 1 for _i, k, _a, _c in lignes)
+    assert all(c == 33554432 for _i, _k, _a, c in lignes)
+    assert v572["e6_min_norm"] == 33554432
+    rows = ", ".join("(%d, %d, %d, %d)" % (i, k, a, c) for i, k, a, c in lignes)
+    return [
+        ("""The certified power-sum separation of the `26` accidental closures
+from the canonical one: one row `(closed_index, k_min, accidental_value,
+canonical_value)` per accidental row of `Data.closed`, the first differing
+integer power sum `Tr Q^k` (all differ already at `k = 1` with canonical
+`2 ^ 25 = 33554432`); read from `v572_orthogonale_conjugaison.json`
+(`data.e6_lignes`, verdict `ORDRE-53-UN-OPERATEUR-CONJUGUE`). Decided row by
+row by `CL10.Select.psum_separation_accidents`.""",
+         "closedPsumDelta", "List (Nat × Nat × Int × Int)", "[%s]" % rows),
     ]
 
 
@@ -1673,7 +1830,7 @@ def main():
         for doc, name, ty, val
         in value_books() + composition_books(fam, closed_names)
         + law_books() + root_books() + molien_books()
-        + scan_books() + gravity_books() + rank_books())
+        + scan_books() + gravity_books() + rank_books() + v572_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")

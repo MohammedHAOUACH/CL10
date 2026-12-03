@@ -15943,3 +15943,90 @@ review/pre_registrations_root.md, V571 ; aucune GPU)
 - PRECEDENTS : `Remedy.lean` (le quartique, l'axial anisotrope),
   `remedy_residuals.py` (l'idiome lecture-du-source de `faceShell`),
   V556/V570 (le precedent de conscription du recensement spectral).
+
+## V572 - orthogonale-conjugaison-53 (booking 2026-12-03, ordre auteur
+« trouve le theoreme qui dit pourquoi l'ordre 53/79 canonique et
+finalise toute la gravite du theoreme » ; 157e experience ; reservations
+review/pre_registrations_root.md, V572 ; aucune GPU)
+
+- QUESTION. Le papier court print « no principle selects the canonical
+  one » sur les 79 fermetures. Cote noyau, `Robust.structured` definit
+  les 53 fermetures structurelles — canonique, ses 44 rotations
+  cyclicales, le renversement, les 7 transpositions adjacentes de
+  paires qui commutent — et `bookA_rows_are_structured` +
+  `accidents_not_bookA` decident qu'elles sont exactement les ranges
+  portant le livre canonique. Reste la question de FOND : ces 53
+  ecritures sont-elles UN SEUL operateur ? L'experience le certifie en
+  arithmetique entiere exacte (entiers de Gauss (re, im), aucune
+  float) : (E1) les 7 swaps de paires commutantes donnent le MEME
+  produit entree par entree ; (E2) chaque rotation k entrelace avec le
+  produit canonique via le produit prefixe explicite `P_k` :
+  `P_k • Q(rot_k) = Q(canon) • P_k` ; (E5) les `P_k` sont inversibles
+  sur `Q(i)` — witness `P_k • M_k = 2^k • I` avec `M_k` produit des
+  facteurs miroirs `1 - G_i` a l'envers (`G_i^2 = -1`) ; donc
+  `Q(rot_k) = P_k^{-1} Q(canon) P_k` : CONJUGUE, spectre identique.
+  (E3) le renversement est juge a part : egalite a la TRANSPOSEE
+  entree par entree, sinon egalite du vecteur de sommes de puissances.
+  (E4) partition des 79 ranges par vecteur exact `(Tr Q^1..Tr Q^7)`
+  (les parties imaginaires sont bookes nulles — `mirror_all79` rejoue
+  en exact ; la fermeture `Q^8 = 2^180 • 1`, rejouee entree par
+  entree au canonique, rend les sommes `k >= 8` derivees : la
+  classification par `k <= 7` est complete pour les ranges fermees) ;
+  (E6) chaque range accidentelle differe du vecteur canonique a une
+  premiere entree `k_min <= 7` bookee avec les deux valeurs entieres
+  (certificat de separation) ; (E7) la classe canonique = exactement
+  l'ensemble `structured` (53 ranges).
+- MESURE (sonde consignee a l'inscription, 2026-12-03) : attendu —
+  E1 7/7, E2 44/44, E5 44/44, E3 lecture « spectrale » (le
+  renversement porte le livre canonique par `bookA_rows_are_structured` ;
+  l'egalite a la transposee est jugee, pas presumee), E4 : 6 classes de
+  tailles `[53, 15, 6, 2, 2, 1]` (accord avec `six_books_partition` et
+  V570), classe canonique de taille 53 = `structured`, E6 : les 26
+  accidents separes avec norme de separation >= 1. Les 53 sont DONC
+  une seule écriture de l'operateur, a conjugaison pres par des
+  witnesses entierement certifies ; les 26 autres ne sont pas
+  conjuguees au canonique (separation spectrale certifiee).
+- GARDES figees a l'inscription : (T0) ancres V556 relues de
+  l'artefact (299 ordres, 79 fermetures, canonique premier) ET
+  fermeture exacte rejouee `Q(canon)^8 = 2^180 • I` entree par entree
+  en exact ; (T1) les ranges fermées reconstruites (famille figee
+  V556, rng 556) = `Data.closed` parse de `LEAN/CL10/Data.lean`, dans
+  l'ordre ; (T2) parties imaginaires de `Tr Q^1..Q^7` nulles sur les
+  79 ranges ; (T3) exactement 6 classes, tailles triees
+  `[1, 2, 2, 6, 15, 53]` ; (T4) classe canonique = ensemble
+  `structured` (53), aucune range hors structured ; (T5) E1 (7/7),
+  E2 (44/44), E5 (44/44) ; (T6) E6 : les 26 separes, `min_norm >= 1`.
+- E_false bookees (attendu FAUX) : (1) un accident partage le vecteur
+  de sommes de puissances du canonique ; (2) un entrelacement de
+  rotation echoue ; (3) un swap commutant change le produit ; (4) un
+  witness miroir `P_k • M_k = 2^k • I` echoue ; (5) la classe
+  canonique contient une range hors `structured` ; (6) la fermeture
+  exacte du canonique ne se rejoue pas.
+- Statut booke : `ORDRE-53-UN-OPERATEUR-CONJUGUE` (T0-T6 vertes :
+  les 53 ecritures canoniques sont une seule écriture de l'operateur,
+  les 26 accidents spectralement separes) ; `ORDRE-53-CLASSES-{n}` si
+  T4 echoue (n = nombre de classes — la structure de classes bookee
+  remplace la dichotomie) ; `INDISCERNABILITE-PARTIELLE` si T6 echoue
+  (un accident sans separation certifiee) ; rouge `MESURE-HORS-CADRE`
+  si T0/T1 echouent (la famille figee ne se rejoue pas).
+- RESERVE consignee : PAS de re-fit ; arithmetique entiere exacte,
+  aucune float n'entre dans un jugement (les floats de V556/V570 ne
+  servent qu'aux ancres T0 lues de l'artefact) ; les manuscrits sont
+  touches par la PHRASE de selection (le theoreme remplace « no
+  principle selects » pour les 53), pas par un nombre publie ; aucun
+  livre booke (V556/V570/V571) ne bouge — V572 recertifie par une
+  voie nouvelle (conjugaison + separation), sans re-run des
+  experiences consommees.
+- LEAN consigne : module `CL10/Select` (meme passe) —
+  `swap_spells_identical`, `intertwine_rotations`,
+  `mirror_prefix_witness`, `reverse_same_psums` (lecture bookee de
+  E3), `structured_carry_bookA` (converse de
+  `bookA_rows_are_structured` — l'equivalence livre <=> structured
+  devient totale), `psum_separation_accidents` (table certifiee
+  `closedPsumDelta` exportee du JSON V572) ; ancrage via
+  `export_data.py`, discipline assert-then-export.
+- PRECEDENTS : V556 (la famille figee de 299), V570 (les six livres
+  flottants, les 53 structurels), `Robust.lean` (`structured`,
+  `swapAdj`, `bookCanon`), `Step.lean` (la machinerie exacte `qProd`,
+  `giTrace`, la fermeture `Q^8 = 2^180 • 1`), `Orders.lean`
+  (`adjacentCommutingIndices` = 8,16,23,29,34,38,41).

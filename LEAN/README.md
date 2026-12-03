@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 540 théorèmes et lemmes (520 théorèmes, 20 lemmes), `lake build`
+Compte : 554 théorèmes et lemmes (534 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -72,6 +72,8 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | Passe de valeurs — recensements d'ordre (§4.3 et §8) : `census.length = 299`, `closed.length = 79`, et les compositions imprimées `[1,44,1,44,9,200]` / `[1,44,1,7,2,24]` sont **lues** sur la même famille gelée (la partition `[220,79]` est décidée en arithmétique `Nat`), le taux de clôture est comparé en rationnels (`24/200 < 537/4000 < 79/299`, fractions réduites) | `CL10/Orders.lean` | `orderCensus_lengths`, `censusComposition`, `closedComposition`, `orderCensus_partition`, `closure_rates_rat` | V556 |
 | Passe de valeurs — livrets de la table 1 et de l'échafaudage adjoint : les `6` lignes de la table de charges relues, et le rang certifié `55` de la base adjointe (V403) confronté à sa forme exacte `Nat.choose 11 2 = 55` | `CL10/Matter.lean`, `CL10/Link.lean`, `CL10/Composite.lean` | `charge_book_count`, `adjoint_basis_rank_fiftyfive` | V196/V403 |
 | §4.3 + figure 1(a) — **le miroir ± survit à toute la famille close** : sur les `79` ordres de `Data.closed`, les sept sommes de puissances `Tr(Q^k)` ont partie imaginaire nulle (coordonnées entières du réseau `√2`) ; la famille se partitionne en `6` livres de tailles `53/15/6/2/2/1`, le livre canonique `(2, 18, 2, 234, 8, 2916, 32)` n'est porté que par les `53` clôtures structurées (les `26` accidentées portent d'autres livres, aucune le canonique), la clôture d'ordre `4` unique porte `(8, 0, 8, 0, 8, 0, 8, 0)` ; la table `trace → multiplicités` des six livres est décidée en coordonnées entières (`traceOfCounts`, facteurs `2^(45k/2)`) | `CL10/Robust.lean` | `mirror_all79`, `six_books_partition`, `canon_row_bookCanon`, `structured_length`, `structured_all_closed`, `bookA_rows_are_structured`, `accidents_26`, `accidents_not_bookA`, `order4_book_is_Four`, `interpret_books` | V570 (`Data.closed`, `Data.census`) |
+| §4.3 + A.2 — **les `53` écritures canoniques sont un seul opérateur** : les `7` transpositions de paires commutantes donnent des produits LITTÉRALEMENT égaux ; les `44` rotations entrelacent `P_k · Q(rot k) = Q · P_k` par les produits préfixes, et les témoins miroir `P_k · M_k = 2^k • 1` (`G² = −1`) décident l'inversibilité sur `Q(i)` — conjonction certifiée, spectre identique ; le renversement porte les mêmes sommes de puissances (mesuré : non, la transposée) ; les `53` ranges structurées portent TOUTES le livre canonique (converse de `bookA_rows_are_structured`, l'équivalence devient totale) ; les `26` accidentées sont séparées dès la première somme de puissances (`Tr Q = 2^25` canonique contre `0`, `−2^24` ou `−2^25`), table certifiée `closedPsumDelta` | `CL10/Select.lean` | `swap_spells_identical`, `intertwine_rotations`, `mirror_prefix_witness`, `reverse_same_psums`, `structured_carry_bookA`, `psum_separation_accidents` | V572 (`ORDRE-53-UN-OPERATEUR-CONJUGUE`) |
+| §8 + §9.5 du manuscrit consolidé — **le compte gravité booké devient arithmétique du noyau** : le stabilisateur du cadre causal `21 = 6 + 15`, coset `45 − 21 = 24` (V211) ; le census des mots-cinq `1090 + 20 = 1110` et `10 + 100 + 1000 = 1110` (V474) ; `0` instance au registre du porteur (V472) ; croisements de flux `3 + 5 = 8` (V483) ; le module de liaison à `3` sommants irréductibles (V208) ; le contact F8 `0.600004023285` au-dessus de la bande `10^-15` (V471) ; la clôture du moteur cubond jugée à `5.77 × 10^-15 < 10^-14` (V476) ; le déplacement `2.0924` manquant la cible observée `2.0766` de plus d'un centième (V478) | `CL10/Gravity.lean` (ledger) | `grav_stabiliser_partition`, `grav_mots_cinq_census`, `grav_porteur_registre_zero`, `grav_flux_crossings`, `grav_bond_module_summands`, `grav_contact_hors_bande`, `grav_cloture_jugee`, `grav_deplacement_hors_cible` | V471–V483 |
 | §4.3 — le recensement V556 **en tant que famille certifiée** : clôture sans unité `Q^8 = 2^180 • 1` sur les `79` ordres fermés, coupure d'ordre `78` / `1` (la ligne d'indice `56` de `closed`, seule à `Q^4 = +2^90 • 1`, donc `S^4 = I`), et aucun des `220` détruits ne ferme | `CL10/Step.lean` | `closure_order_eight_closed79`, `closure_order_eight_count`, `closure_order_four_count`, `closure_destroyed_count`, `closure_destroyed_not_closed` (prédicats `closes8`, `orderEight`, puissances partagées `powers8`) | V556 (`Data.closed`, `Data.census`) |
 | §7 — le rang réservé `55` est le rang de la **forme** : les `55` paires `i < j` des onze directions sont `ℚ`-indépendantes dans le `ℚ`-module libre des `121` paires ordonnées | `CL10/Link.lean` | `adjoint_bivectors_independent` (+ `dirsEleven`, `bivectorPairs` ; `adjoint_basis_rank_fiftyfive` étendue) | V403 `adjoint_table.basis_rank` |
 | §6.2 — la table du noyau **est** le recensement `(index, count)` exact de V555, rangée par rangée | `CL10/Loop.lean` | `kTable_matches_indexCensus` (livre `Data.indexCensus`) | V555 `e5.table_k_count` |
@@ -112,11 +114,11 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
   (`census_sign_parity`) — est, lui, un théorème Lean (`Orders.lean`).
 
 - Le **remède** est certifié depuis `Remedy.lean` : les douze moments de nœuds de la table 3 *sont* la coquille des diagonales de face de l'étoile de saut, une seule liste certifiée (`faceShell`, comptée `4×3` par `faceShell_card12`) qui porte le livret chiral (`faceChir`, `faceShell_multiplicity_book`) ; les trois coquilles sautent aux carrés `1`, `2`, `3` (`hopLenSq_values`), donc le rayon causal `√2` est **payé** comme donnée déclarée, pas démontré optimal ; le ratio de poids face:axe `2` annule la composante quartique anisotrope (`w_face_ratio_is_two`, `quartIso_improved` — `6` sur quatre directions non coplanaires, contre `2`, `1`, `2/3` côté axes seuls, `axial_star_anisotropy`) et le degré 2 reste isotrope des deux côtés (`star_degree2_isotropic`) ; la multiplicité quaternionique `J = w` est antipermutante avec les génératrices et inerte vis-à-vis des bivecteurs et de l'horloge (certifiés où l'élément vit : `w_sq`, `w_anti_gen`, `w_comm_biv`, `w_comm_U2`) sur une couche de même dimension réelle `1024` (`dimR_real_h_eq`) — donc aucune phase CP au saut, et pas davantage sur les mots (`no_phase_on_words`, `16 = 2⁴` pour la multiplicité de demi-Weyl, `weyl_half_multiplicity_sixteen`). Le remède ne re-dérive ni le livre d'anomalies (`Matter.lean`), ni l'algèbre de lien (`Link.lean`), ni les mots ni la table de poids de boucle (`Words.lean`, `Loop.lean`).
-- L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre, le **facteur de boucle**, et l'unité du réseau : la convention reste déclarée, mais ses lectures sont **décidées** depuis `Anchor.lean` — le front d'un étage de durée `t` vaut `2√2/t` cellules (largeur `2` de l'axiome 1, rayon `√2` de `hopLenSq_values`), la causalité est le critère rationnel `8 ≤ t²`, les lectures `t = 1` et `t = 2` sont superluminaires, `t = 2√2` sature la borne, et `√8` est irrationnel.
+- L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre — que les `53` clôtures structurées soient une seule écriture de l'opérateur est décidé (`Select.lean`, V572) ; ce qui reste déclaré est le choix de la famille elle-même —, le **facteur de boucle**, et l'unité du réseau : la convention reste déclarée, mais ses lectures sont **décidées** depuis `Anchor.lean` — le front d'un étage de durée `t` vaut `2√2/t` cellules (largeur `2` de l'axiome 1, rayon `√2` de `hopLenSq_values`), la causalité est le critère rationnel `8 ≤ t²`, les lectures `t = 1` et `t = 2` sont superluminaires, `t = 2√2` sature la borne, et `√8` est irrationnel.
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-noyau Lean. Les preuves `native_decide` (177 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 173 des 540 déclarations,
+**noyau Lean. Les preuves `native_decide` (183 sites de preuve
+dans les corps des `theorem`/`lemma`, portés par 179 des 554 déclarations,
 dont trois dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -414,6 +416,39 @@ portées. Les comptes suivent : `doc/paper_exact.md` (les 5 occurrences
 `518 → 540`), `doc/reproduction.md` (tuple et split), `README.md` et
 `.zenodo.json` (`479 → 481` expériences, `468 → 470` PASS — le rollup complet
 du gate V571 est en disque), `doc/README.md`, `publication/README.md`.
+
+## Passe de la suite 18 (03/12/2026)
+
+Le théorème de sélection et le compte gravité, sur une seule passe. La
+`157e` expérience `V572_orthogonale_conjugaison` (verdict
+`ORDRE-53-UN-OPERATEUR-CONJUGUE`, arithmétique entière exacte, aucune
+float ne juge) : les `7` swaps de paires commutantes donnent des produits
+**littéralement** égaux, les `44` rotations **entrelacent** par les
+produits préfixes `P_k` et sont **conjuguées** par les témoins miroir
+`P_k · M_k = 2^k • 1` (`G² = −1`), le renversement partage le vecteur des
+sommes de puissances (lecture bookée `spectral` — pas la transposée), et
+les `26` clôtures accidentées sont séparées du vecteur canonique dès la
+première somme de puissances (norme de séparation minimale `2^25`).
+Module nouveau `CL10/Select.lean` (`6` énoncés, tous `native_decide`
+compilé ; `structured_carry_bookA` ferme la converse de
+`bookA_rows_are_structured` en équivalence) et registre gravité de
+`CL10/Gravity.lean` (`8` énoncés, `5` `decide` noyau et `3` `norm_num`,
+sur les livres lus des artefacts V211, V208, V471, V472, V474, V476,
+V478, V481, V483 — discipline de l'exportateur : assert puis émission).
+Le build complet passe (`18298 jobs`) ; la batterie d'axiomes des `14`
+énoncés nouveaux est propre (`5` sans axiome, `3` sur le trio classique,
+`6` avec la constante de confiance `native_decide`, précédent des sites
+existants). Le recensement officiel mesure `554 302 179 73 0` (théorèmes
+`534`, lemmes `20`), l'assert de la figure 32 a pris `554` et la figure
+est redessinée ; sites `native_decide` `183`, portées `179`. Les comptes
+suivent : `doc/paper_exact.md` (phrase de sélection du résumé et de
+l'annexe A.2, deux lignes de la carte des énoncés, phrase gravité de la
+section 8, `540 → 554`), `doc/reproduction.md` (tuple, sites, jobs),
+`doc/final_publication.md` (§9.5 le compte gravité, cellule O9 pointant
+dessus — O9 reste ouvert), `README.md` et `.zenodo.json` (`481 → 482`
+expériences, `470 → 471` PASS — rollup obtenu par exécutions bornées
+(`V572`, `V554`) seules, batterie complète non relancée sur ordre de
+l'auteur), `doc/README.md`, `publication/README.md`.
 
 ## Désambiguïsation des données
 

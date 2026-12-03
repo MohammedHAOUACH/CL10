@@ -1,0 +1,196 @@
+{
+  "experiment": "V572_orthogonale_conjugaison",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "SMOKE-SANS-VERDICT",
+  "pass": true,
+  "smoke": true,
+  "data": {
+    "t1_ranges_identiques": true,
+    "im_zero_toutes_lignes": true,
+    "e6_lignes": [
+      [
+        77,
+        1,
+        0,
+        33554432
+      ],
+      [
+        78,
+        1,
+        0,
+        33554432
+      ]
+    ],
+    "e6_min_norm": 33554432,
+    "ancres": {
+      "v556_n_ordres": 299,
+      "v556_n_fermetures": 79,
+      "v556_err8_canonique": 4.96228316402096e-15
+    },
+    "e1_swap_identiques": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "e2": {
+      "ok": true,
+      "n": 3,
+      "echecs": []
+    },
+    "e3": {
+      "reading": "spectral",
+      "transpose_egal": false,
+      "spectral_egal": true
+    },
+    "e4": {
+      "n_classes": 3,
+      "tailles": [
+        1,
+        1,
+        8
+      ],
+      "taille_classe_canon": 8,
+      "lignes_classe_canon": [
+        0,
+        1,
+        7,
+        22,
+        23,
+        38,
+        44,
+        45
+      ],
+      "classes_autres": [
+        {
+          "rep_ligne": 77,
+          "taille": 1,
+          "k_min": 1,
+          "valeur_canon": 33554432,
+          "valeur_classe": 0,
+          "lignes": [
+            77
+          ]
+        },
+        {
+          "rep_ligne": 78,
+          "taille": 1,
+          "k_min": 1,
+          "valeur_canon": 33554432,
+          "valeur_classe": 0,
+          "lignes": [
+            78
+          ]
+        }
+      ]
+    },
+    "e5": {
+      "ok": true
+    },
+    "e7": {
+      "equal": true
+    },
+    "structured_n": 53,
+    "vecteur_canon": [
+      33554432,
+      0,
+      -1180591620717411303424,
+      -39614081257132168796771975168,
+      -41538374868278621028243970633760768,
+      0,
+      1461501637330902918203684832716283019655932542976
+    ],
+    "checks": [
+      {
+        "name": "T0a : ancres V556 lues (299 ordres, 79 fermetures, canonique premiere) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T0b : fermeture exacte rejouee Q(canon)^8 = 2^180 • I entree par entree en arithmetique de Gauss ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T1 : les 79 ranges fermees reconstruites (famille figee V556) = Data.closed parse de Data.lean, ordre compris ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T2 : Tr Q^1..Q^7 a partie imaginaire nulle sur chaque range jugee (miroir de Theoreme 5, exact) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T3 : 3 classes de vecteurs de sommes de puissances, tailles triees [1, 1, 8] (attendu 6 et [1,2,2,6,15,53] hors SMOKE) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T4 : la classe canonique porte par les ranges fermees = exactement l'ensemble structured (53 ranges : canonique, 44 rotations, renversement, 7 swaps) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T5a : les 7 swaps de paires commutantes donnent le MEME produit Q entree par entree ([True, True, True, True, True, True, True]) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T5b : entrelacement P_k • Q(rot_k) = Q(canon) • P_k pour les 3 rotations jugees (aucun echec) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T5c : witness d'inversibilite P_k • M_k = 2^k • I pour les 3 k juges ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T5d : renversement — transposee entree par entree False, vecteur de sommes de puissances egal True — lecture bookee « spectral » ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T6 : les 2 ranges accidentelles jugees sont separees du vecteur canonique (premiere difference <= Tr Q^7, min_norm 33554432 >= 1) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(1) : une range accidentelle partage le vecteur de sommes de puissances du canonique ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(2) : un entrelacement de rotation echoue ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(3) : un swap commutant change le produit ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(4) : un witness miroir P_k • M_k = 2^k • I echoue ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(5) : la classe canonique contient une range hors structured ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(6) : la fermeture exacte du canonique ne se rejoue pas ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "wall_time": 2.833
+}
