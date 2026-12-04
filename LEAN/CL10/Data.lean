@@ -2243,3 +2243,21 @@ in exact arithmetic directly; `13` distinct trace classes seen
 closures of V556) is green in the artefact.
 -/
 def stageGrammarCounts : List Nat := [362880, 39627, 512, 48, 13]
+
+/--
+The structural fifths census of the declared coupling (`V574`):
+the booked canonical constructions that hit `1/5` exactly, `(numerator,
+denominator)` of each construction, sorted by ascending numerator (the sort
+fixed at registration) — the face weight over the ten Clifford directions,
+the nine blocks of five over the forty-five factors, and one over the Cartan
+five. The verdict is `PRINCIPE-CINQUIEME-SOUS-DETERMINE`: three unrelated
+constructions, so none selects the fifth; no golden (`sqrt5`) construction
+reaches it and none equals the V202 crossing, and the self-referential one
+over the five input kinds is excluded from the book. Decided by
+`CL10.Select.eta_principle_overdetermined` (`V574`).
+-/
+def etaPrincipleHits : List (Nat × Nat) := [
+  (1, 5),
+  (2, 10),
+  (9, 45)
+  ]

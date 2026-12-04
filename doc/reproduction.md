@@ -40,7 +40,7 @@ cat LEAN/CL10/*.lean | grep -c "^lemma "       # 20
 cat LEAN/CL10/*.lean | grep -c "\bsorry\b"     # 0
 ```
 
-545 theorems + 20 lemmas = **565** declarations, **0** `sorry`. Only `theorem` and
+546 theorems + 20 lemmas = **566** declarations, **0** `sorry`. Only `theorem` and
 `lemma` lines count; `def`s do not. The engine split of Fig. 8 (which discharge
 closes each declaration — kernel `decide`/`norm_num`, compiled `native_decide`,
 ordinary tactic) is recomputed by
@@ -51,7 +51,7 @@ rows, sorry = census(); es = [e for _m, d in rows for _n, _k, e in d]; \
 print(len(es), es.count('kernel'), es.count('compiled'), es.count('other'), sorry)"
 ```
 
-which must print `565 309 183 73 0` — total `565`, kernel `309`, compiled `183`,
+which must print `566 310 183 73 0` — total `566`, kernel `310`, compiled `183`,
 ordinary tactic `73`, `sorry` `0`.
 `make_figures/openings.py` asserts the **total** before drawing fig. 32 — never the
 split, which moves with each new `native_decide` site. The compiled-site count
@@ -143,7 +143,7 @@ machine-precision panels need the card.
 | what | needs `GPU 0`? | what it printed here |
 |---|---|---|
 | `lake build` - the proof check (section 2) | no | `Build completed successfully (18298 jobs)` |
-| the declaration census (section 3) | no | `565 309 183 73 0` |
+| the declaration census (section 3) | no | `566 310 183 73 0` |
 | `number_audit.py` on both manuscripts | no | `PASS`, `0 unexplained` |
 | `V554_certification_papier_exact` — replays the booked literals, computes nothing | no | `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)` |
 | the eight figures of the short paper, drawn from the booked JSONs | no — `CL10_BACKEND=numpy` redrew them byte-identical | six PNGs unchanged in git; fig. 32 and the engine-census fig. 8 redraw with the new census |

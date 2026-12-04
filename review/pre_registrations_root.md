@@ -16100,7 +16100,82 @@ entiers de Gauss exacts)
   — `stage_survivors_closed` (re-check de cloture par le noyau, fenetres
   <= 60 si besoin) et `stage_survivors_books_known` (les traces des
   survivantes dans la table des six livres), precedent `Robust.lean`.
-- PRECEDENTS : V556 (la famille figee de 299 et la convention d'etapes),
+- PRÉCÉDENTS : V556 (la famille figee de 299 et la convention d'etapes),
   V570 (les six livres), V572 (la machinerie exacte recopiee),
   `Robust.lean` (`structured`, `rowTraces`, `sixBooks`, `bookCanon`),
   `Step.lean` (`closes8`, `qProd`).
+
+## V574 - principe-cinquiemes (booking 2026-12-04, ordre auteur
+« trouve le principe qui dise pourquoi η = 0.2 et pas 0.1981… » ; 159e
+expérience ; programme relecture, tier 3 ; réservations
+review/pre_registrations_root.md, V574 ; jugement en exact uniquement —
+`fractions.Fraction` et entiers, aucune float ne juge, précédent
+V572/V573 ; la batterie complète n'est pas relancée, règle debout depuis
+l'incident consigné de la suite 17)
+
+- COMMANDE. « trouve le principe qui dise pourquoi η = 0.2 et pas
+  0.1981… », 04/12/2026.
+- OBJET. Recensement exact des constructions structurelles atteignant la
+  valeur déclarée `1/5` (`doc/paper_exact.md` ligne 50, « implemented
+  value $g = 1/5$ »), sur les entiers canoniques bookés, grammaire
+  fermée : G1 — rapport `p/q` de deux entiers distincts de la liste L ;
+  G2 — inverse `1/q` d'un entier de L ; G3 — forme `a + b*sqrt(5)` sur
+  `c` avec `b ≠ 0` (entiers, `c > 0`), énumérée bornée — `|a|,|b| ≤ 12`,
+  `1 ≤ c ≤ 60`, borne fixée ici : le verdict G3 n'en dépend pas, `b = 0`
+  étant forcé par le sens de l'égalité. La liste L, close à l'inscription
+  : `[2, 3, 5, 6, 9, 10, 12, 16, 20, 32, 36, 40, 45, 48, 55, 63, 990,
+  1090, 1110]` (poids de face `w_face_ratio_is_two`, `Remedy.lean:196` ;
+  nœuds Table 3 ; rang Cartan — `cartanPlanes` de `CL10/Clifford.lean:95`
+  — cinq plans bookés ; produit à six étages — `cl10/supercell.py`
+  `STAGES` ; blocs de 5 de l'ordre canonique (fig. 7) — 9 blocs bookés,
+  `Data.stageBlockRotations` ; 10 directions Clifford — `h_0..h_9`,
+  `Fin 10` ; 12 moments M et fenêtres — la table des douze directions ;
+  livre de la table des charges `990 = C(11,2)` ; tours bookés
+  16/32/36/40/45/48/55/63 — `Data.rankBook` porte 36 et 55, `octa` 48,
+  `Data.pairs45` 45, groupes `16`/`32`, grille 40, classes de phase 63
+  (V202) ; `1110 = 1090 + 20` mots-cinq V474 — asserts de
+  `export_data.py`). La construction « 1/nombre-de-types-d'entrée » (5
+  types, papier ligne 58) est AUTO-RÉFÉRENTE (le couplage est l'un des
+  types) : consignée à part, exclue du verdict — choix booké, sinon elle
+  compterait comme hit. Tri des hits : numérateur croissant, booké ici.
+  Un entier de L qui ne se retrouverait pas dans les artefacts à
+  l'exécution est retiré de L et consigné ; les trois hits canoniques
+  attendus ne dépendent que de {2, 10, 9, 45, 5}.
+- GARDES figées à l'inscription : (T0a) l'artefact officiel V202 rend le
+  croisement `0.1981004295290223` (relatif 1e-9, règle V554) ; (T0b)
+  l'ordre canonique booké regrupe en exactement `9` groupes de `5` codes
+  `10a+b` ; (T0c) l'artefact V569 fige l'atterrissage : seule l'entrée
+  `18634/936647` est à `1e-9` relatif de la cible (sa fraction continue
+  au dénominateur `≤ 1e6` reproduit le nombre imprimé — un nombre imprimé
+  reproduit, pas une initialisation).
+- MESURE (sonde consignée à l'inscription, 2026-12-04) : réponse attendue
+  par construction, fixée à l'inscription et pas a posteriori — PLUSIEURS
+  constructions canoniques distinctes atteignent `1/5` (donc
+  sous-détermination), et AUCUNE n'atteint le croisement.
+- E_false bookees (attendu FAUX) : (1) exactement UNE construction
+  canonique atteint `1/5` (le principe unique existe) ; (2) une
+  construction canonique atteint exactement le croisement
+  `0.1981004295290223` ; (3) une construction G3 (partie √5 non nulle)
+  atteint `1/5` — argument booké : `5b√5 = c − 5a` force `b = 0` par
+  irrationalité de √5 ; (4) `1/5` n'est atteint par AUCUNE construction.
+- Statuts boques : `PRINCIPE-CINQUIEME-SOUS-DETERMINE` (au moins deux
+  constructions canoniques distinctes atteignent `1/5` — toutes les
+  gardes aux attendus, pass=true) ; `PRINCIPE-CINQUIEME-UNIQUE`
+  (exactement une — garde E_false(1) déclenchée, l'expérience consigne la
+  vérité, pass=false) ; `PRINCIPE-CINQUIEME-ABSENT` (zéro — gardes aux
+  attendus, pass=true).
+- RESERVE consignee : PAS de re-fit ; aucun entier de L ne bouge ; les
+  artefacts consommes (V202, V569, livres de l'exportateur) sont des
+  entrees lecture seule ; le jugement est l'egalite exacte sur
+  `Fraction`/entiers.
+- LEAN consigne : `export_data.py` — `Data.etaPrincipleHits` (liste
+  assertie contre le JSON avant émission, assert-then-export, précédent
+  `gravity_books`/`v573_books`) ; module `CL10/Select` —
+  `eta_principle_overdetermined` (decide sur le littéral booké, précédent
+  `Ranks`/`Gravity`). Batterie sur le nom neuf : attendu `[propext]`
+  (précédent decide Gravity). Si branche UNIQUE : le théorème porte le
+  couple mesuré unique, même patron ; si ABSENT : pas d'export Lean (la
+  liste est vide — rien à booker), et l'append ledger le dit.
+- PRECEDENTS : V556/V572/V573 (squelette, discipline exacte), V202
+  (croisement officiel), V569 (atterrissage), V474 (livre 1090+20),
+  `Clifford.lean` (Cartan), `Remedy.lean:196` (`w_face_ratio_is_two`).

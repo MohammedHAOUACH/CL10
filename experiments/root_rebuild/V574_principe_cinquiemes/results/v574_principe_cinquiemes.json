@@ -1,0 +1,124 @@
+{
+  "experiment": "V574_principe_cinquiemes",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "PRINCIPE-CINQUIEME-SOUS-DETERMINE",
+  "pass": true,
+  "smoke": false,
+  "data": {
+    "liste_L": [
+      2,
+      3,
+      5,
+      6,
+      9,
+      10,
+      12,
+      16,
+      20,
+      32,
+      36,
+      40,
+      45,
+      48,
+      55,
+      63,
+      990,
+      1090,
+      1110
+    ],
+    "g1_hits": [
+      "2/10",
+      "9/45"
+    ],
+    "g2_hits": [
+      "1/5"
+    ],
+    "g3_hits_b_nonzero": [],
+    "g3_lignes_enumerees": 36000,
+    "g3_hits_b_zero": 12,
+    "g3_bornes": {
+      "abs_a_b_max": 12,
+      "c_min": 1,
+      "c_max": 60
+    },
+    "hits": [
+      [
+        "1/5",
+        "1/5"
+      ],
+      [
+        "2/10",
+        "1/5"
+      ],
+      [
+        "9/45",
+        "1/5"
+      ]
+    ],
+    "hits_tri_num": [
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        9,
+        45
+      ]
+    ],
+    "n_canoniques": 3,
+    "auto_referente": [
+      [
+        "1/5_des_cinq_types_d_entree_papier_l58",
+        "1/5"
+      ]
+    ],
+    "croisement_imprime": "0.1981004295290223",
+    "croisement_atteint": false,
+    "atterrissage_v569": "18634/936647",
+    "seuil_rel": "1e-9",
+    "status_book": "PRINCIPE-CINQUIEME-SOUS-DETERMINE",
+    "checks": [
+      {
+        "name": "T0a : l'artefact officiel V202 rend le croisement 0.1981004295290223 (relatif 1e-9, regle V554), nearest_crossing identique ? VRAI",
+        "pass": true,
+        "detail": "lu 0.1981004295290223 / 0.1981004295290223"
+      },
+      {
+        "name": "T0b : l'ordre canonique booke regrupe en exactement 9 groupes de 5 codes 10a+b (croise Data.pairs45) ? VRAI",
+        "pass": true,
+        "detail": "groupes [1, 6, 13, 18, 26, 35, 45, 56, 68]"
+      },
+      {
+        "name": "T0c : l'artefact V569 fige l'atterrissage — seule l'entree 18634/936647 est a 1e-9 relatif de la cible (fraction continue au denominateur <= 1e6) ? VRAI",
+        "pass": true,
+        "detail": "entrees dans la fenetre : [('L5_fraction_continue_den_le_1e6', Fraction(9947183944431573, 500000000000000000))]"
+      },
+      {
+        "name": "E_false(1) : exactement UNE construction canonique atteint 1/5 (le principe unique existe) ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "mesure : 3 constructions canoniques"
+      },
+      {
+        "name": "E_false(2) : une construction canonique atteint exactement le croisement 0.1981004295290223 ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "361 valeurs rationnelles jugees"
+      },
+      {
+        "name": "E_false(3) : une construction G3 (partie sqrt5 non nulle) atteint 1/5 — argument booké : 5b*sqrt5 = c - 5a force b = 0 par irrationalité de sqrt5 ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "36000 lignes jugees, 0 hits b!=0, 12 lignes b=0 (rappel du sens de l'egalite)"
+      },
+      {
+        "name": "E_false(4) : 1/5 n'est atteint par AUCUNE construction ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "mesure : 3 constructions canoniques"
+      }
+    ]
+  },
+  "wall_time": 0.01
+}

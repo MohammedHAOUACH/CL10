@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 565 théorèmes et lemmes (545 théorèmes, 20 lemmes), `lake build`
+Compte : 566 théorèmes et lemmes (546 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -118,7 +118,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
 **noyau Lean. Les preuves `native_decide` (187 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 183 des 565 déclarations,
+dans les corps des `theorem`/`lemma`, portés par 183 des 566 déclarations,
 dont trois dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -499,6 +499,49 @@ grammaire de la section 4.3, deux lignes de la carte des énoncés,
 rollup lu sur l'exécution bornée de `V573` seule, batterie complète non
 relancée sur ordre de l'auteur), `doc/README.md`, `publication/README.md`
 (lignes et pages mesurées après reconstruction des PDF).
+
+## Passe de la suite 20 (04/12/2026)
+
+Le cinquième déclaré, récensé en exact. La `159e` expérience
+`V574_principe_cinquiemes` (verdict booké
+`PRINCIPE-CINQUIEME-SOUS-DETERMINE`, `pass`, la branche prédite à
+l'inscription ; `Fraction` et entiers seuls jugent, aucune float, précédent
+V572/V573 ; imports standard, ni GPU ni `cl10`) : sur la liste close des
+entiers canoniques bookés et la grammaire close de l'inscription (G1 rapport
+de deux entiers distincts de L, G2 inverse d'un entier de L, G3
+`(a + b*sqrt5)/c` à partie irrationnelle), la valeur **déclarée** `1/5` du
+couplage est atteinte exactement par `3` constructions sans rapport l'une à
+l'autre — `2/10` (le poids de face booké sur les dix directions Clifford),
+`9/45` (les neuf blocs de cinq sur les quarante-cinq facteurs) et `1/5`
+(l'inverse du rang Cartan) — donc aucune ne le sélectionne. Aucune
+construction à partie `sqrt5` non nulle n'y atteint (`5b*sqrt5 = c - 5a`
+force `b = 0` par irrationalité — `36000` lignes jugées, `0` hit) et aucune
+n'égale le croisement officiel `0.1981004295290223` de V202. La lecture
+auto-référente — `1/5` des cinq types d'entrée, le couplage étant l'un des
+cinq — est consignée à part et exclue du verdict, comme réservé à
+l'inscription. Gardes T0 : croisement V202 rendu, ordre canonique regrupé en
+`9` groupes de `5` codes `10a+b` (croisé `Data.pairs45`), atterrissage V569
+figé — seule l'entrée `18634/936647` est à `1e-9` relatif de la cible, sa
+fraction continue au dénominateur `<= 1e6` reproduit le nombre imprimé.
+
+Export : `Data.etaPrincipleHits` — liste assertie contre le JSON, tri par
+numérateur croissant booké à l'inscription, `[(1, 5), (2, 10), (9, 45)]`
+(assert-then-export, précédents `gravity_books`/`v573_books`).
+`CL10/Select.lean` : `eta_principle_overdetermined` au `decide` noyau sur le
+littéral booké (précédents `Ranks`/`Gravity`), un seul `def`, pas d'en-tête
+`set_option`. Batterie mesurée sur le nom neuf : **aucun** axiome
+(`does not depend on any axioms`) ; l'attendu consigné à l'inscription était
+`[propext]` (le précédent `decide` de `Gravity`, qui passe par l'égalité des
+`Rat`) — le littéral clos `Nat × Nat` ferme au noyau sans axiome, et c'est
+le mesuré qui est consigné. Le build complet passe (`18,298` jobs) ; le
+recensement mesure `566 310 183 73 0` (théorèmes `546`, lemmes `20`),
+l'assert de la figure 32 a pris `566` et la figure est redessinée ; sites
+`native_decide` `187`, portées `183`, inchangés. Les comptes suivent :
+`doc/paper_exact.md` (ligne A.1, phrase de l'Ordering du §8, cinq cellules),
+`doc/reproduction.md`, `README.md`, `doc/README.md`,
+`publication/README.md`, `.zenodo.json` — rollup `484` expériences,
+`472` PASS lu sur exécutions bornées seules, batterie complète non relancée
+(règle debout).
 
 ## Désambiguïsation des données
 

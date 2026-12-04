@@ -1833,6 +1833,52 @@ closures of V556) is green in the artefact.""",
     ]
 
 
+def v574_books():
+    """The structural fifths census of the declared coupling
+    (`V574_principe_cinquiemes`, status `PRINCIPE-CINQUIEME-SOUS-DETERMINE`):
+    the booked canonical constructions on the booked integers — the face
+    weight `2` over the ten Clifford directions, the `9` blocks of five over
+    the `45` factors, one over the Cartan five — so no single construction
+    selects it. Judgment is exact (`Fraction`/integers only, no float judges
+    — the V572/V573 discipline); the closed grammar and the closed integer
+    list L are frozen at registration. No golden construction (a nonzero
+    `sqrt5` part) reaches the fifth — the booked irrationality argument
+    (`5b*sqrt5 = c - 5a` forces `b = 0`) — and none equals the official V202
+    crossing `0.1981004295290223`. The self-referential reading (one over the
+    five input kinds, paper line 58 — the coupling is one of the kinds) is
+    recorded by the artefact and stays out of the book. The exporter asserts
+    the booked verdict and pins the list against the artefact before
+    emission, sorted by ascending numerator (the sort fixed at
+    registration).
+    """
+    doc = archive_json("V574_principe_cinquiemes")
+    assert doc["status"] == "PRINCIPE-CINQUIEME-SOUS-DETERMINE", doc["status"]
+    assert doc["pass"] is True
+    d = doc["data"]
+    hits = d["hits_tri_num"]
+    assert hits == [[1, 5], [2, 10], [9, 45]], hits
+    assert d["g1_hits"] == ["2/10", "9/45"] and d["g2_hits"] == ["1/5"]
+    assert d["g3_hits_b_nonzero"] == []           # the booked argument holds
+    assert d["n_canoniques"] == 3
+    assert d["croisement_atteint"] is False       # none reaches the crossing
+    assert d["auto_referente"] == [["1/5_des_cinq_types_d_entree_papier_l58",
+                                    "1/5"]]       # consigned apart, not booked
+    return [
+        ("""The structural fifths census of the declared coupling (`V574`):
+the booked canonical constructions that hit `1/5` exactly, `(numerator,
+denominator)` of each construction, sorted by ascending numerator (the sort
+fixed at registration) — the face weight over the ten Clifford directions,
+the nine blocks of five over the forty-five factors, and one over the Cartan
+five. The verdict is `PRINCIPE-CINQUIEME-SOUS-DETERMINE`: three unrelated
+constructions, so none selects the fifth; no golden (`sqrt5`) construction
+reaches it and none equals the V202 crossing, and the self-referential one
+over the five input kinds is excluded from the book. Decided by
+`CL10.Select.eta_principle_overdetermined` (`V574`).""",
+         "etaPrincipleHits", "List (Nat × Nat)",
+         lrows([lean_tuple(t) for t in hits])),
+    ]
+
+
 def rank_books():
     """The books of the exact-ranks pass (`CL10/Ranks.lean`): the Majorana
     intertwiner of the official `V117_real_form` artefact (`data.T1`:
@@ -2089,7 +2135,7 @@ def main():
         in value_books() + composition_books(fam, closed_names)
         + law_books() + root_books() + molien_books()
         + scan_books() + gravity_books() + rank_books() + v572_books()
-        + v573_books())
+        + v573_books() + v574_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")

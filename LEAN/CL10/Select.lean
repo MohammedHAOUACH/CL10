@@ -236,3 +236,11 @@ theorem stage_books_extend_robust :
     ((List.range 6).all fun i => stageSurvivorBooks.getD i [] ==
       sixBooks.getD i []) && stageSurvivorBooks.length = 13 := by
   decide
+
+/-- The structural fifths census (`V574`): the declared fifth is hit exactly by
+`3` unrelated canonical constructions — face weight over Clifford directions,
+blocks over factors, one over the Cartan five — so no single construction
+selects it. Decided on the exported book (`V574`). -/
+theorem eta_principle_overdetermined :
+    etaPrincipleHits = [(1, 5), (2, 10), (9, 45)] := by
+  decide
