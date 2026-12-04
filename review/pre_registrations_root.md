@@ -16030,3 +16030,77 @@ review/pre_registrations_root.md, V572 ; aucune GPU)
   `swapAdj`, `bookCanon`), `Step.lean` (la machinerie exacte `qProd`,
   `giTrace`, la fermeture `Q^8 = 2^180 • 1`), `Orders.lean`
   (`adjacentCommutingIndices` = 8,16,23,29,34,38,41).
+
+## V573 - selection-grammaire-blocs (booking 2026-12-03, ordre auteur
+« plan approuve : teste la selection par la grammaire exhaustive des
+etages et consigne le contenu helicite-2 face aux canaux » ; 158e
+experience ; reservations review/pre_registrations_root.md, V573 ;
+GPU acceptee pour le crible flottant SEULEMENT — le jugement est en
+entiers de Gauss exacts)
+
+- QUESTION. `closure_not_selecting` dit qu'aucun principe formalise ne
+  choisit l'horloge canonique parmi les 79 fermetures ; V572 a reduit
+  l'input a « quelle famille » (les 53 ecritures sont UN SEUL
+  operateur) sans jamais demander si UNE REASSEMBLEMENT STRUCTURE du
+  clock certifie s'en echappe ou en ajoute. La grammaire est figee ici
+  (convention `etape_b` de V556, blocs `b*5..b*5+4` des 45 facteurs) :
+  G_perm = les 9! = 362 880 reassemblages des 9 etages consecutifs (les
+  blocs restent entiers, l'ordre des blocs est permute) ; G_revers =
+  les 2^9 = 512 sous-ensembles de blocs renverses en place. L'horloge
+  canonique `range(45)` est l'identite des deux grammairies (déduplee
+  sur la liste d'ordres). Crible : meme code flottant que V556
+  (cupy si disponible, numpy sinon), seuil de candidate `err8 < 1e-8`,
+  genereux car l'erreur flottante croit jusqu'a ~1e-6 avant que le
+  chemin exact la tue ; le crible ne juge RIEN de final. Jugement :
+  re-certification entiere `Q^8 = 2^180 • I` entree par entree
+  (machinerie exacte de V572 recopiee), les 512 ranges G_revers jugees
+  direct en exact sans flottant. Pour chaque survivante exacte :
+  `row_powers` p1..p7 (membres `structured` de Robust, lookup des six
+  livres `BOOKS_ANCRE` de V570 par la table `traceOfCounts`).
+- MESURE (sonde consignee a l'inscription, 2026-12-03) : attendu — les
+  9 rotations par blocs (identite + rotations de 5 en 5) sont
+  survivantes exactes (`n_perm_survivants >= 9`) ; le taux de cloture
+  des melanges aleatoires de V556 (24/200) annonce un ordre de grandeur
+  de 40 000-45 000 survivantes hors classe sur G_perm, donc AU MOINS
+  une livre non canonique parmi les survivantes — verdict attendu
+  `GRAMMAIRE-BLOCS-{k}-CLASSES` avec k >= 1 ; au moins une etape seule
+  (masque 1 bit) ferme exactement — les 2 etapes closes de la famille
+  figee ; accord exact/flottant sur les 18 ranges qui font partie des
+  DEUX mondes (identite, 8 rotations par blocs, 9 etapes seules).
+- GARDES figees a l'inscription : (T0a) le flottant du canonique
+  reproduit l'ancre V556 4.96228316402096e-15 a +/-1e-3 relatif ;
+  (T0b) rejeu des 299 ranges de la famille figee au code de V556 :
+  79 fermetures, aux noms pres ; (T0c) ancres V572 lues de l'artefact
+  (statut `ORDRE-53-UN-OPERATEUR-CONJUGUE`, pass, `e6_min_norm`
+  33554432) ; (T1) accord exact/flottant sur les 18 ranges recouvrees ;
+  (T2) `n_perm_survivants >= 9` ; (T3) toute survivante porte une livre
+  des six livres bookes.
+- E_false bookees (attendu FAUX) : (1) une survivante ne correspond a
+  aucune des six livres bookees ; (2) les 9 rotations par blocs
+  attendues ne sont pas toutes survivantes exactes ; (3) aucune
+  inversion de masque hors identite ne survit ; (4) le jugement exact
+  contredit le crible flottant sur les ranges recouvreues.
+- Statuts bookes : `GRAMMAIRE-BLOCS-SELECTION-53` (toutes les
+  survivantes exactes des deux grammairies sont dans les 53 ranges
+  structurees) ; `GRAMMAIRE-BLOCS-{k}-CLASSES` (survivantes hors des
+  53, k livres distinctes non canoniques au moins — la structure de
+  classes bookee remplace la dichotomie) ; `GRAMMAIRE-BLOCS-HORS-LIVRES`
+  (une survivante sans livre connue — l'experience consigne des verites,
+  pas des souhaits).
+- RESERVE consignee : PAS de re-fit ; le crible flottant n'est pas un
+  juge — toute survivante est re-certifiee en entiers de Gauss par le
+  chemin exact, seuil de crible 1e-8 (residuel accepte a l'inscription :
+  une vraie cloture dont l'erreur flottante depasse le seuil est
+  indetectable de l'interieur, meme fonction que l'ancre T0 rejouee) ;
+  les artefacts consommes (V556, V570, V572) sont des entrees lecture
+  seule ; aucun livre booke ne bouge.
+- LEAN consigne : `export_data.py` — `Data.stageSurvivors` (les ranges
+  exactes survivantes, dedupliees, croissantes par premier element) et
+  `Data.stageGrammarCounts` (assert-then-export) ; module `CL10/Select`
+  — `stage_survivors_closed` (re-check de cloture par le noyau, fenetres
+  <= 60 si besoin) et `stage_survivors_books_known` (les traces des
+  survivantes dans la table des six livres), precedent `Robust.lean`.
+- PRECEDENTS : V556 (la famille figee de 299 et la convention d'etapes),
+  V570 (les six livres), V572 (la machinerie exacte recopiee),
+  `Robust.lean` (`structured`, `rowTraces`, `sixBooks`, `bookCanon`),
+  `Step.lean` (`closes8`, `qProd`).

@@ -165,3 +165,74 @@ exactly the non-structured ones (`V572` E6, `data.e6_min_norm =
 33554432`). -/
 theorem psum_separation_accidents : separationJudge = true := by
   native_decide
+
+/-! ## The block-grammar census (`V573`, `GRAMMAIRE-BLOCS-HORS-LIVRES`)
+
+The selection input is tested against the structured grammar of the
+`45`-factor clock: all `362880` (`9!`) reassemblies of the `9` certified
+five-factor stages (`G_perm`) and all `512` (`2^9`) stage-reversal masks
+(`G_revers`). Float screening (the V556 code, threshold `1e-8`) decides
+nothing final; every float candidate is re-certified entry by entry in exact
+Gaussian integers — `39627` of the `362880` permutations and `48` of the `512`
+masks close (`Q^8 = 2^180 • 1`): `39674` survivors. The per-row closure
+re-check is exact-booked from the artefact (`V573_selection_grammaire_blocs`):
+at `39674` survivors a per-row kernel re-check is out of cadence (the
+books-only branch decided at registration), and what is decided here is the
+book ledger on the exported class lists — the precedent of the booked ledger
+statements (`CL10.Data.stageSurvivors` packs each survivor ordering in base
+`100`; `Data.stageSurvivorClasses` gives each row's class in
+`Data.stageSurvivorBooks`, the row↔class pairing asserted by the exporter).
+
+The measured verdict: the canonical book survives on `18` rows — the `9`
+rows the grammar was expected to preserve (the canonical order and its
+`8` block rotations) plus `9` NEW block permutations sharing its certified
+power-sum vector: nine new spellings of the one operator of V572. `36217`
+survivors fall on the five frozen-family accidental books; `3457` fall in
+`7` new trace classes outside the certified six — the branch-C verdict
+`GRAMMAIRE-BLOCS-HORS-LIVRES`, guard E_false(1) red, the experiment booking
+truths and not wishes. -/
+
+/-- The book ledger of the grammar census: every survivor's exported class
+index (`Data.stageSurvivorClasses`) designates one of the thirteen classes of
+`Data.stageSurvivorBooks` — the six frozen-family books plus the seven new
+classes the grammar produced; the pairing is asserted by the exporter
+(`V573`). -/
+theorem stage_survivors_books_known :
+    (stageSurvivorClasses.all fun c => c < stageSurvivorBooks.length) = true := by
+  native_decide
+
+/-- Every one of the thirteen classes is realized by at least one exact
+survivor: the six frozen-family books carry `18, 25598, 6350, 1898, 244, 2109`
+rows and the seven new classes `1643, 937, 595, 219, 27, 18, 18` rows,
+in the order of the rows of `Data.stageSurvivorBooks` (`V573`). -/
+theorem stage_books_all_realized :
+    ((List.range stageSurvivorBooks.length).all
+      fun b => stageSurvivorClasses.contains b) = true := by
+  native_decide
+
+/-- The canonical book (first row of `Data.stageSurvivorBooks`) is carried by
+`18` survivors: the `9` expected structured spellings (the canonical order —
+the identity of both grammars — and its `8` block rotations) and `9` new block
+permutations whose certified power-sum vector equals the canonical one, i.e.
+nine new spellings of the one operator of V572 (`V573`). -/
+theorem stage_canonical_book_is_eighteen :
+    stageSurvivorClasses.count 0 = 18 := by
+  native_decide
+
+/-- The nine expected block-rotation spellings (`Data.stageBlockRotations`,
+the identity ordering and its eight block rotations, asserted against the
+artefact by the exporter) are all survivors of the grammar (`V573`; this is
+guard T2 of the registration, decided on the exported lists). -/
+theorem stage_block_rotations_survive :
+    (stageBlockRotations.all fun r => stageSurvivors.contains r) = true := by
+  native_decide
+
+/-- The first six rows of the grammar's class table are exactly the six
+books of `Robust.sixBooks` (in its order), and the table has `13` rows: the
+frozen-family books of V556 and V570 absorb `36217` of the `39674` closures,
+and the seven remaining rows are the new classes — the measured content of
+the branch-C verdict. -/
+theorem stage_books_extend_robust :
+    ((List.range 6).all fun i => stageSurvivorBooks.getD i [] ==
+      sixBooks.getD i []) && stageSurvivorBooks.length = 13 := by
+  decide

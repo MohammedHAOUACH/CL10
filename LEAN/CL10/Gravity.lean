@@ -254,4 +254,78 @@ theorem grav_deplacement_hors_cible :
     (gravityDeplacementCoef : ℝ) - 2.0766 > 1 / 100 := by
   norm_num [gravityDeplacementCoef]
 
+/-! ## The helicity-2 ledger: content booked, channels closed (V118, V128,
+V132, V138, V208, V230, V459; consolidated paper Section 9.5) -/
+
+/-- The character inner product over the five classes `C1, 8C3, 3C2, 6C4,
+6C2'` of the cubic group: sizes `[1, 8, 3, 6, 6]` (sum `24` — asserted by
+`export_data.py` against the pure character table) pairing the exported rows
+of `Data.spin2OhChi`, divided by the group order. -/
+def ohInner (a b : List Int) : Int :=
+  ((List.range 5).map fun i =>
+    spin2OhSizes.getD i 0 * a.getD i 0 * b.getD i 0).sum / 24
+
+/-- The `ell = 2` quintet restricts to `Eg (+) T2g` under the cubic group:
+the character inner products of the quintet row with `Eg`, `T2g`, `T1g` are
+`1`, `1`, `0` — the quintet is entrywise `Eg (+) T2g` on the five classes,
+asserted entry by entry in `export_data.py` on the pure character table
+(input representation theory; the V230 `data.content.oh_decomposition` book
+agrees). This is the CONTENT half of the ledger: the helicity-2 content
+exists, one `T2g` in the quintet (`V230`, `V118`, `V128`). -/
+theorem grav_helicity2_restriction :
+    ohInner (spin2OhChi.getD 0 []) (spin2OhChi.getD 1 []) = 1 ∧
+      ohInner (spin2OhChi.getD 0 []) (spin2OhChi.getD 2 []) = 1 ∧
+      ohInner (spin2OhChi.getD 0 []) (spin2OhChi.getD 3 []) = 0 := by
+  decide
+
+/-- The booked content multiplicities `[1, 1, 1]` of the quintet's `O_h`
+decomposition (`v230_quintet_helicity2_content.json`,
+`data.content.oh_decomposition`: `A1g`, `Eg`, `T2g` at `1`, the seven other
+irreps at `0`; pinned in `export_data.py`): the sum of the multiplicities is
+`3` — dimension-weighted `1 + 2 + 3 = 6` — and the `T2g` multiplicity is `1`.
+The content is booked PRESENT (`V230`); what the ledger closes is the
+channel. -/
+theorem grav_content_has_t2g :
+    spin2Content.sum = 3 ∧ spin2Content.getD 2 0 = 1 := by
+  decide
+
+/-- All twelve certified cone nodes carry vector-like content —
+`data.counts.vector_like` equals `data.counts.nodes` in
+`v459_o10_noeuds_qualites_census.json` (`12 = 12`, pinned in
+`export_data.py`): no `T2g` among the propagating cones (`V459`,
+`O10-CENSUS-SANS-CHIRALITE`). -/
+theorem grav_cones_all_vector_like :
+    spin2Channels.getD 0 0 = spin2Channels.getD 1 0 := by
+  decide
+
+/-- The `pi/4` gapless space at `Gamma` is `64` of `128`
+(`v132_gapless_census_pi4.json`, `data.little_group_gamma.gapless_subspace_dim`,
+pinned in `export_data.py`): intertwiner-pinned, four `1`-dimensional bond
+constituents, no `2`-dimensional irrep and no helicity candidate at the
+zone centre (`V132`) — a pinned multiplet, not a cone. -/
+theorem grav_gamma_pinned_subspace : spin2Channels.getD 2 0 = 64 := by
+  decide
+
+/-- The `T2g` nullity at `Gamma` is a `3`-dimensional kernel carrying one
+`T2g` (`v138_gamma_spin2.json`, `data.null_space["pi/8"]`, pinned in
+`export_data.py`) whose measured dispersion slopes are `<= 10^(-2)` scale —
+subluminal and flat (`data.dispersion`): content, not propagation (`V138`,
+V128's zone-centre channel). -/
+theorem grav_gamma_t2g_nullity_flat :
+    spin2Channels.getD 3 0 = 3 ∧ spin2Channels.getD 4 0 = 1 := by
+  decide
+
+/-- The ledger conjunction, per item: the CONTENT is booked present —
+multiplicities `[1, 1, 1]` (`spin2Content.sum = 3`; `V230` with V118/V128) —
+and every certified gapless CHANNEL is disqualified: `12/12` vector-like
+cones (`V459`), `Gamma` pinned to dimension `64` (`V132`), the `3`-dimensional
+`T2g` `Gamma` kernel dispersionless (`V138`); `3 + 92 = 95` is the arithmetic
+of the two books (`92 = 12 + 12 + 64 + 3 + 1`). The search conclusion — no
+certified gapless channel carries the `T2g` content, the Section 9.5 reading —
+stays a booked-census statement: nothing here excludes a channel off the
+certified census, and O9 stays open. -/
+theorem grav_spin2_content_without_channel :
+    spin2Content.sum + spin2Channels.sum = 95 := by
+  decide
+
 end CL10.Gravity

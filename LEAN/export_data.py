@@ -1357,6 +1357,31 @@ def gravity_books():
     assert int(v483["n_pin_min"]) == 5 and int(v483["n_pin_max"]) == 5
     assert v471["f8_contact"]["valeur"] == "0.600004023285"
     assert v476["G0_pire_devaut"] == 5.773159728056983e-15
+    # the helicity-2 ledger, pinned against the artefacts before emission
+    v230 = archive_json("V230_quintet_helicity2_content")["data"]
+    v459 = archive_json("V459_o10_noeuds_qualites_census")["data"]
+    v132 = archive_json("V132_gapless_census_pi4")["data"]
+    v138 = archive_json("V138_gamma_spin2")["data"]
+    assert v230["content"]["oh_decomposition"] == {
+        "A1g": 1.0, "A2g": 0.0, "Eg": 1.0, "T2g": 1.0, "T1g": 0.0,
+        "A1u": 0.0, "A2u": 0.0, "Eu": 0.0, "T1u": 0.0, "T2u": 0.0}
+    assert v230["content"]["v208_sym2"] == {"A1g": 1, "Eg": 1, "T2g": 1}
+    assert v459["counts"] == {"nodes": 12, "q1": 0, "q2": 12, "q3": 0,
+                              "cumulatif": 0, "vector_like": 12}
+    assert v132["little_group_gamma"]["point_group_order"] == 16
+    assert v132["little_group_gamma"]["gapless_subspace_dim"] == 64
+    assert v138["null_space"]["pi/8"]["nullity"] == 3
+    assert v138["null_space"]["pi/8"]["decomposition"]["T2g"] == 1.0
+    # pure representation theory of the quintet, asserted before emission
+    chi5, chiE, chiT2, chiT1 = ([5, -1, 1, -1, 1], [2, -1, 2, 0, 0],
+                                [3, 0, -1, -1, 1], [3, 0, -1, 1, -1])
+    sizes = [1, 8, 3, 6, 6]
+    inner = lambda a, b: sum(s * x * y for s, x, y in zip(sizes, a, b))
+    assert sum(sizes) == 24
+    assert inner(chiE, chiE) == 24 and inner(chiT2, chiT2) == 24         and inner(chiT1, chiT1) == 24
+    assert inner(chi5, chiE) == 24 and inner(chi5, chiT2) == 24
+    assert inner(chi5, chiT1) == 0
+    assert chi5 == [x + y for x, y in zip(chiE, chiT2)]
 
     return [
         ("""The bond entropy ln 45 booked by `v129_gauged_layer_gap.json`
@@ -1550,6 +1575,51 @@ judged by `CL10.Gravity.grav_cloture_jugee` (the engine closure itself is
 certified at float floor; the transcendence is in the angles).""",
          "gravityClotureDefaut", "Rat",
          rat(v476["G0_pire_devaut"], "V476 G0_pire_devaut")),
+
+        # --- the helicity-2 content/channel ledger (V118, V128, V132, V138,
+        # --- V208, V230, V459; consolidated paper Section 9.5) ---
+        ("""The `O_h` character table of the `ell = 2` quintet on the five classes
+`C1, 8C3, 3C2, 6C4, 6C2'`: the quintet row `[5,-1,1,-1,1]`, `Eg`, `T2g`, `T1g`.
+The exporter asserts the pure representation theory before emitting: class
+sizes summing to `24`, the three irreducible rows of norm `1`, the quintet's
+inner products `1` with `Eg`, `1` with `T2g`, `0` with `T1g` — the quintet IS
+`Eg (+) T2g`, entrywise (the cubic split of the lattice spin-2 content;
+`CL10.Gravity.grav_helicity2_restriction`).""",
+         "spin2OhChi", "List (List Int)",
+         ll([[5, -1, 1, -1, 1], [2, -1, 2, 0, 0], [3, 0, -1, -1, 1],
+             [3, 0, -1, 1, -1]])),
+        ("""The class sizes `[1, 8, 3, 6, 6]` of the five classes
+`C1, 8C3, 3C2, 6C4, 6C2'` (sum `24`, asserted here) pairing the rows of
+`CL10.Data.spin2OhChi` in the inner products of
+`CL10.Gravity.grav_helicity2_restriction`.""",
+         "spin2OhSizes", "List Nat", ln([1, 8, 3, 6, 6])),
+        ("""The `O_h` content of the `ell = 2` quintet booked by
+`v230_quintet_helicity2_content.json` (`data.content.oh_decomposition`,
+asserted here row for row: `A1g`, `Eg`, `T2g` at `1.0` and the seven other
+irreps at `0.0`; `data.content.v208_sym2` agrees with V208): multiplicities
+`[1, 1, 1]` in the order `A1g, Eg, T2g`; counted by
+`CL10.Gravity.grav_content_has_t2g` (the sum is `3`, the `T2g` multiplicity
+`1` — the content EXISTS).""",
+         "spin2Content", "List Nat", ln([1, 1, 1])),
+        ("""The certified gapless channels of the helicity-2 search: V459's
+booked `data.counts.vector_like` and `data.counts.nodes` (`12` and `12` — all
+cones carry vector-like content), V132's
+`data.little_group_gamma.gapless_subspace_dim` (`64` of `128`,
+intertwiner-pinned at `Gamma`), V138's `data.null_space["pi/8"].nullity` (`3`)
+and its `decomposition["T2g"]` (`1`); all five pinned against the artefacts
+here before emission; closed by
+`CL10.Gravity.grav_cones_all_vector_like`,
+`CL10.Gravity.grav_gamma_pinned_subspace`,
+`CL10.Gravity.grav_gamma_t2g_nullity_flat` and
+`CL10.Gravity.grav_spin2_content_without_channel`.""",
+         "spin2Channels", "List Nat", ln([12, 12, 64, 3, 1])),
+        ("""The six-dimensional bond module's booked multiplicities
+`{"A1g": 1, "Eg": 1, "T1u": 1}` of `v208_metric_bilinear_cone.json`
+(`data.content.bond_module_6`, asserted here before emission), as the vector
+`[1, 1, 1]`; the existing `CL10.Gravity.grav_bond_module_summands` closes the
+sum over the three named constants (the carrier module holds `Eg` and never
+the quintet's `T2g`).""",
+         "bondModule6", "List Nat", ln([1, 1, 1])),
     ]
 
 
@@ -1580,6 +1650,186 @@ integer power sum `Tr Q^k` (all differ already at `k = 1` with canonical
 (`data.e6_lignes`, verdict `ORDRE-53-UN-OPERATEUR-CONJUGUE`). Decided row by
 row by `CL10.Select.psum_separation_accidents`.""",
          "closedPsumDelta", "List (Nat × Nat × Int × Int)", "[%s]" % rows),
+    ]
+
+
+def v573_books():
+    """The block-grammar census certificates of
+    `V573_selection_grammaire_blocs` (status `GRAMMAIRE-BLOCS-...`): the exact
+    survivors of the `9!` stage-reassembly grammar `G_perm` and the `2^9`
+    stage-reversal grammar `G_revers` of the `45`-factor clock, float-screened
+    and re-certified entry by entry in exact Gaussian integers. The exporter
+    asserts the booked verdict and the frozen-family replay (the `79` closures
+    of V556 reproduce) before emitting; each survivor row carries its exact
+    power-sum vector `Tr Q^1..Tr Q^7`, and the exporter re-derives it from the
+    multiplicity book of the row (the `traceOfCounts` table of
+    `CL10.Robust`) — assert then export, as everywhere here."""
+    doc = archive_json("V573_selection_grammaire_blocs")
+    # booked branch C measured: survivors outside the six frozen-family books
+    # (3457 rows, seven new trace classes); E_false(1) green-side red, PASS
+    # false — the experiment books truths, not wishes (registration V573).
+    assert doc["status"] == "GRAMMAIRE-BLOCS-HORS-LIVRES", doc["status"]
+    assert doc["pass"] is False
+    d = doc["data"]
+    assert d["t299_rejoue_fermetures"] == 79
+    assert d["n_perm_rows"] == 362880 and d["n_revers_rows_run"] == 512
+    pairs = [(a, b) for a in range(10) for b in range(a + 1, 10)]
+    code_of = [10 * a + b for a, b in pairs]
+    BOOKS = {"B_A": [0, 10, 0, 6, 0, 6, 0, 10],
+             "B_B": [4, 4, 4, 4, 4, 4, 4, 4],
+             "B_C": [4, 3, 4, 5, 4, 5, 4, 3],
+             "B_D": [8, 0, 8, 0, 8, 0, 8, 0],
+             "B_E": [0, 8, 0, 8, 0, 8, 0, 8],
+             "B_F": [4, 2, 4, 6, 4, 6, 4, 2]}
+    COS = {0: (1, 0), 1: (0, 1), 2: (0, 0), 3: (0, -1),
+           4: (-1, 0), 5: (0, -1), 6: (0, 0), 7: (0, 1)}
+
+    def tob(c, k):
+        a = b = 0
+        for m in range(8):
+            t = COS[(m * k) % 8]
+            a += c[m] * t[0]
+            b += c[m] * t[1]
+        if k % 2 == 0:
+            return a * 2 ** (45 * k // 2) if b == 0 else 0
+        return b * 2 ** ((45 * k - 1) // 2) if a == 0 else 0
+
+    surv = d["survivants"]
+    assert len(surv) == len(d["survivants_psums"]) == d["n_survivants_sortie"]
+    rows = []
+    newclasses = {}
+    for s, ps in zip(surv, d["survivants_psums"]):
+        psums, livre, codes = ps[:3]
+        assert len(ps) == 3 or s["nom"] == ps[3], (s, ps)
+        assert s["livre"] == livre, (s, ps)
+        assert codes == [code_of[p] for p in s["ordre"]], s["nom"]
+        assert len(s["ordre"]) == 45 and sorted(s["ordre"]) == list(range(45))
+        assert all(0 <= c < 100 for c in codes), s["nom"]
+        if livre is not None:
+            assert psums == [tob(BOOKS[livre], k) for k in range(1, 8)], s
+        else:
+            newclasses.setdefault(tuple(psums), []).append(s["nom"])
+        rows.append((s["nom"], codes, psums, livre))
+    assert len(set(tuple(c) for _n, c, _p, _l in rows)) == len(rows)
+    classes = d["classes_livres_surv"]
+    recompt = {}
+    for _n, _c, _p, l in rows:
+        key = l or "HORS-LIVRES"
+        recompt[key] = recompt.get(key, 0) + 1
+    assert recompt == classes, (recompt, classes)
+    # the seven new trace classes of branch C: distinct among themselves,
+    # disjoint from the six booked, each realized (asserted here)
+    assert len(newclasses) == 7, len(newclasses)
+    assert sum(len(v) for v in newclasses.values()) == classes["HORS-LIVRES"]
+    assert all(len(v) >= 1 for v in newclasses.values())
+    assert set(newclasses) & {tuple(tob(c, k) for k in range(1, 8))
+                              for c in BOOKS.values()} == set()
+    n_books_seen = 6 + len(newclasses)
+    rows.sort(key=lambda r: r[1][0])  # ascending by head element
+    book_rows = [list(tob(c, k) for k in range(1, 8))
+                 for c in [BOOKS[n] for n in
+                           ["B_A", "B_B", "B_E", "B_C", "B_F", "B_D"]]]
+    new_rows = [list(v) for v, _ in
+                sorted(newclasses.items(),
+                       key=lambda x: (-len(x[1]), x[0]))]
+    class_table = book_rows + new_rows
+    class_of = {tuple(r): i for i, r in enumerate(class_table)}
+    assert len(class_of) == 13
+    # expected class sizes asserted: the canonical book carries 18 survivors
+    # (the nine expected structured spellings under their frozen names, and
+    # nine new block permutations sharing its certified vector); the five
+    # frozen-family accidental books carry 25598, 6350, 1898, 244, 2109 (in
+    # the order of CL10.Robust.sixBooks); the
+    # seven new classes 1643, 937, 595, 219, 27, 18, 18 (V573 output)
+    sizes = [sum(1 for _n, _c, p, _l in rows if class_of[tuple(p)] == i)
+             for i in range(13)]
+    assert sizes == [18, 25598, 6350, 1898, 244, 2109,
+                     1643, 937, 595, 219, 27, 18, 18], sizes
+    assert sizes[0] == 18  # the canonical book: nine + nine
+    # the nine expected block-rotation rows: the canonical order (identity of
+    # both grammars, counted once) and its eight block rotations
+    pairs45 = [(a, b) for a in range(10) for b in range(a + 1, 10)]
+
+    def pack(codes):
+        assert len(codes) == 45 and all(0 <= c < 100 for c in codes)
+        v = 0
+        for c in codes:
+            v = v * 100 + c
+        return v
+
+    def blockperm(perm):
+        return [code_of[i] for b in perm for i in range(b * 5, b * 5 + 5)]
+
+    nine_expected = {tuple(blockperm(p))
+                     for p in itertools.permutations(range(9))
+                     if any(all(p[i] == (i + s) % 9 for i in range(9))
+                            for s in range(9))}
+    # the nine structured spellings present in the canonical class, under
+    # their frozen-family names (canonique + rotation_5..40), asserted
+    name_by_class = {}
+    for s, ps in zip(surv, d["survivants_psums"]):
+        name_by_class.setdefault(class_of[tuple(ps[0])], []).append(s["nom"])
+    frozen9 = {"canonique"} | {f"rotation_{5*k}" for k in range(1, 9)}
+    assert frozen9 <= set(name_by_class[0]), name_by_class[0]
+    assert len(name_by_class[0]) == 18
+    extra9 = sorted(set(name_by_class[0]) - frozen9)
+    assert len(extra9) == 9 and all(n.startswith("perm_") for n in extra9)
+    rows_packed = [pack(c) for _n, c, _p, _l in rows]
+    assert len(set(rows_packed)) == len(rows_packed)
+    classes_packed = [class_of[tuple(p)] for _n, _c, p, _l in rows]
+    # the nine expected rows packed, ascending, asserted present among the
+    # survivors (the nine structured spellings: identity + eight rotations)
+    exp_packed = sorted(pack(list(o)) for o in nine_expected)
+    assert len(exp_packed) == 9
+    assert all(p in rows_packed for p in exp_packed)
+    return [
+        ("""The exact survivors of the block grammar `V573` (verdict
+`GRAMMAIRE-BLOCS-HORS-LIVRES`, `V573_selection_grammaire_blocs`): the `9!`
+stage-reassembly grammar `G_perm` and the `2^9` stage-reversal grammar
+`G_revers` of the `45`-factor clock, float-screened at `1e-8` and
+re-certified entry by entry in exact Gaussian integers (`Q^8 = 2^180 • 1`,
+the V572 factory). `39674` closures (39618 permutation rows, 45 reversal-
+grammar rows, plus the frozen-family names of the rows that belong to both
+worlds: `canonique`, `rotation_5..40`, `etape_7`, `etape_8`); deduplicated,
+ascending by head element. Each row is its `45`-code ordering packed in base
+`100` (codes `10a+b` of the lexicographic `pairs45`, first code most
+significant); the row↔class pairing is the export `assert` below.""",
+         "stageSurvivors", "List Nat", ln(rows_packed)),
+        ("""The trace-class index (into `CL10.Data.stageSurvivorBooks`) of each
+survivor row above, in the same order — asserted row by row against the
+artefact's certified `Tr Q^1..Tr Q^7` vectors before emission (the exporter
+re-derives the six frozen-family books through the `traceOfCounts` table of
+`CL10.Robust` and pins the seven new classes of the branch-C verdict).
+Decided by `CL10.Select.stage_survivors_books_known` (`V573`).""",
+         "stageSurvivorClasses", "List Nat", ln(classes_packed)),
+        ("""The thirteen trace classes the grammar census produced: the six
+frozen-family books (`CL10.Robust.sixBooks`, in its order) plus the seven new
+trace classes of the branch-C verdict, asserted distinct and realized by at
+least one survivor each; sizes `18, 25598, 6350, 1898, 244, 2109` on the six
+books — the canonical book carried by `18` survivors: the canonical order and
+its `8` block rotations, plus `9` new block permutations sharing its certified
+power-sum vector (nine new spellings of the one operator of V572) — and
+`1643, 937, 595, 219, 27, 18, 18` on the seven new ones. Decided by
+`CL10.Select.stage_survivors_books_known`,
+`CL10.Select.stage_books_all_realized` and
+`CL10.Select.stage_canonical_book_is_eighteen` (`V573`).""",
+         "stageSurvivorBooks", "List (List Int)", ll(class_table)),
+        ("""The nine expected block-rotation spellings (the identity ordering
+and its eight block rotations) packed as in `Data.stageSurvivors`, ascending;
+each asserted present among the survivors before emission. Membership decided
+by `CL10.Select.stage_block_rotations_survive` (`V573`).""",
+         "stageBlockRotations", "List Nat", ln(exp_packed)),
+        ("""The block-grammar counts of `V573_selection_grammaire_blocs`,
+pinned against the artefact before emission: rows judged `362880` (`9!`) in
+`G_perm` — `39627` exact survivors, every float candidate re-certified, zero
+killed; rows judged `512` (`2^9`) in `G_revers` — `48` exact survivors judged
+in exact arithmetic directly; `13` distinct trace classes seen
+(`CL10.Data.stageSurvivorBooks`). The frozen-family replay guard (the `79`
+closures of V556) is green in the artefact.""",
+         "stageGrammarCounts", "List Nat",
+         ln([d["n_perm_rows"], d["n_perm_survivants"],
+             d["n_revers_rows_run"], d["n_revers_survivants"],
+             n_books_seen])),
     ]
 
 
@@ -1809,11 +2059,19 @@ def main():
               + "\n  ]\n\n"
               + "def hdata (a : Fin 10) : List Nat := (hdataAll.getD a.val [])\n")
     tail = TAIL % (ln([10 * a + b for a, b in pairs]), ll(census), ll(closed))
-    # the Q(sqrt 5) table books are the only ones whose literal needs extra
-    # elaboration budget (a few hundred Rat literals per book)
+    # the Q(sqrt 5) table books are the only ones whose literal needs the
+    # 8M budget; the two big grammar-census books (40k literals each) need
+    # the recursion depth and a larger budget
     bigbooks = {"icosahedralMats", "octahedralMats"}
+    hugebooks = {"stageSurvivors", "stageSurvivorClasses"}
 
     def book_block(doc, name, ty, val):
+        if name in hugebooks:
+            # the doc-comment cannot sit above `set_option ... in`; the
+            # 40k-literal books need the recursion depth and the budget
+            return ("/-!\n%s\n-/\nset_option maxHeartbeats 60000000 in\n"
+                    "set_option maxRecDepth 200000 in\n"
+                    "def %s : %s := %s\n" % (doc, name, ty, val))
         if name in bigbooks:
             # the doc-comment cannot sit above `set_option ... in`, and the
             # plain set_option form would not scope to the def; the literal
@@ -1830,7 +2088,8 @@ def main():
         for doc, name, ty, val
         in value_books() + composition_books(fam, closed_names)
         + law_books() + root_books() + molien_books()
-        + scan_books() + gravity_books() + rank_books() + v572_books())
+        + scan_books() + gravity_books() + rank_books() + v572_books()
+        + v573_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")

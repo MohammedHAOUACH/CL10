@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 554 théorèmes et lemmes (534 théorèmes, 20 lemmes), `lake build`
+Compte : 565 théorèmes et lemmes (545 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -117,8 +117,8 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 - L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre — que les `53` clôtures structurées soient une seule écriture de l'opérateur est décidé (`Select.lean`, V572) ; ce qui reste déclaré est le choix de la famille elle-même —, le **facteur de boucle**, et l'unité du réseau : la convention reste déclarée, mais ses lectures sont **décidées** depuis `Anchor.lean` — le front d'un étage de durée `t` vaut `2√2/t` cellules (largeur `2` de l'axiome 1, rayon `√2` de `hopLenSq_values`), la causalité est le critère rationnel `8 ≤ t²`, les lectures `t = 1` et `t = 2` sont superluminaires, `t = 2√2` sature la borne, et `√8` est irrationnel.
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-**noyau Lean. Les preuves `native_decide` (183 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 179 des 554 déclarations,
+**noyau Lean. Les preuves `native_decide` (187 sites de preuve
+dans les corps des `theorem`/`lemma`, portés par 183 des 565 déclarations,
 dont trois dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -449,6 +449,56 @@ dessus — O9 reste ouvert), `README.md` et `.zenodo.json` (`481 → 482`
 expériences, `470 → 471` PASS — rollup obtenu par exécutions bornées
 (`V572`, `V554`) seules, batterie complète non relancée sur ordre de
 l'auteur), `doc/README.md`, `publication/README.md`.
+
+## Passe de la suite 19 (03/12/2026)
+
+La grammaire exhaustive des étages, sur une seule passe. La `158e`
+expérience `V573_selection_grammaire_blocs` (verdict booké
+`GRAMMAIRE-BLOCS-HORS-LIVRES`, garde E_false(1) déclenchée — 10e FAILED
+consigné ; crible flottant `1e-8` par le code de V556 sur GPU, jugement en
+entiers de Gauss exacts par la machinerie de V572) : les `362,880`
+réassemblages `9!` des `9` étages certifiés et les `512` renversements
+`2^9` ferment en `39,674` horloges exactes (`39,627` permutations, `48`
+masques, la ligne canonique dédoublée entre les deux grammairies) —
+`36,217` sur les six livres certifiés, `3,457` dans `7` classes de trace
+nouvelles ; le livre canonique est porté par `18` survivantes : les `9` écritures
+certifiées (ordre canonique et `8` rotations par blocs) et `9` nouvelles
+écritures au même vecteur de traces certifiées — neuf nouvelles écritures de
+l'unique opérateur de V572 ; les `18` plages de recouvrement exact entre les
+deux mondes (identité, rotations de pas `5`, étapes seules) concordent entre
+crible et jugement exact, zéro tué. Export : `Data.stageSurvivors` (rangées de `45` codes `10a+b` empaquetées
+en base `100`), `Data.stageSurvivorClasses` (indice de classe par rangée),
+`Data.stageSurvivorBooks` (table des `13` classes),
+`Data.stageBlockRotations`, `Data.stageGrammarCounts`, plus les livres du
+contenu hélicité-2 (table de caractères `O_h` de V230/V208, canaux
+V459/V132/V138 — assert-then-export).
+`CL10/Select.lean` (`5` énoncés neufs : les quatre registres
+`stage_survivors_books_known`, `stage_books_all_realized`,
+`stage_canonical_book_is_eighteen`, `stage_block_rotations_survive` au
+`native_decide` compilé sur les listes exportées ;
+précédent des énoncés de registre bookés ; le re-check de clôture par ligne
+sort de cadence à `39,674` survivantes, la branche books-only inscrite à
+l'inscription s'applique) ; `stage_books_extend_robust` au `decide` noyau
+sur la table des `13` classes ; et registre hélicité-2 de `CL10/Gravity.lean`
+(`6` énoncés neufs tous `decide` noyau sur les livres exportés : la
+restriction `Eg (+) T2g` entrée par entrée, `12/12` cônes vectoriels au
+contenu `3`, le sous-espace `Gamma` épinglé à `64`, le noyau `T2g` de `Gamma`
+plat, les deux livres clos à `3 + 92 = 95`). Le build complet passe
+(`18,298` jobs) ; la batterie d'axiomes
+des `11` énoncés neufs est propre (les `4` registres avec leur constante
+`native_decide` publiée, `stage_books_extend_robust` sur le trio classique,
+les `6` hélicité-2 sur `propext` — précédent des sites existants).
+Le recensement mesure
+`565 309 183 73 0` (théorèmes `545`, lemmes `20`), l'assert de la figure 32
+a pris `565` et la figure est redessinée ; sites `native_decide` `187`,
+portées `183`. Les comptes suivent : `doc/paper_exact.md` (phrase de
+grammaire de la section 4.3, deux lignes de la carte des énoncés,
+`554 → 565`), `doc/reproduction.md` (tuple, sites), `doc/final_publication.md`
+(§9.5 registre hélicité-2 et phrase de grammaire), `README.md` et
+`.zenodo.json` (`482 → 483` expériences, `471 → 471` PASS — 10e FAILED booké,
+rollup lu sur l'exécution bornée de `V573` seule, batterie complète non
+relancée sur ordre de l'auteur), `doc/README.md`, `publication/README.md`
+(lignes et pages mesurées après reconstruction des PDF).
 
 ## Désambiguïsation des données
 

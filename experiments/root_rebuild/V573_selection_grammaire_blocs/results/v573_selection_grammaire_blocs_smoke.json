@@ -1,0 +1,396 @@
+{
+  "experiment": "V573_selection_grammaire_blocs",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "SMOKE-SANS-VERDICT",
+  "pass": true,
+  "smoke": true,
+  "data": {
+    "t299_rejoue_fermetures": 79,
+    "n_perm_rows": 8,
+    "n_revers_rows_run": 3,
+    "n_perm_cribles": 8,
+    "n_perm_candidates": 2,
+    "n_perm_survivants": 2,
+    "n_revers_survivants": 1,
+    "t1_recouvrement": [
+      [
+        "perm_identity",
+        "canonique",
+        true
+      ],
+      [
+        "perm_123456780",
+        "rotation_5",
+        false
+      ],
+      [
+        "perm_234567801",
+        "rotation_10",
+        false
+      ],
+      [
+        "perm_345678012",
+        "rotation_15",
+        false
+      ],
+      [
+        "perm_456780123",
+        "rotation_20",
+        false
+      ],
+      [
+        "perm_567801234",
+        "rotation_25",
+        false
+      ],
+      [
+        "perm_678012345",
+        "rotation_30",
+        false
+      ],
+      [
+        "perm_780123456",
+        "rotation_35",
+        false
+      ],
+      [
+        "perm_801234567",
+        "rotation_40",
+        false
+      ],
+      [
+        "rev_000000001",
+        "etape_0",
+        false
+      ],
+      [
+        "rev_000000010",
+        "etape_1",
+        false
+      ],
+      [
+        "rev_000000100",
+        "etape_2",
+        false
+      ],
+      [
+        "rev_000001000",
+        "etape_3",
+        false
+      ],
+      [
+        "rev_000010000",
+        "etape_4",
+        false
+      ],
+      [
+        "rev_000100000",
+        "etape_5",
+        false
+      ],
+      [
+        "rev_001000000",
+        "etape_6",
+        false
+      ],
+      [
+        "rev_010000000",
+        "etape_7",
+        false
+      ],
+      [
+        "rev_100000000",
+        "etape_8",
+        false
+      ]
+    ],
+    "survivants": [
+      {
+        "nom": "perm_012346578",
+        "ordre": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          30,
+          31,
+          32,
+          33,
+          34,
+          25,
+          26,
+          27,
+          28,
+          29,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "livre": "B_E"
+      },
+      {
+        "nom": "canonique",
+        "ordre": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "livre": "B_A"
+      }
+    ],
+    "survivants_psums": [
+      [
+        [
+          0,
+          0,
+          0,
+          -39614081257132168796771975168,
+          0,
+          0,
+          0
+        ],
+        "B_E",
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          34,
+          45,
+          46,
+          47,
+          48,
+          49,
+          35,
+          36,
+          37,
+          38,
+          39,
+          56,
+          57,
+          58,
+          59,
+          67,
+          68,
+          69,
+          78,
+          79,
+          89
+        ]
+      ],
+      [
+        [
+          33554432,
+          0,
+          -1180591620717411303424,
+          -39614081257132168796771975168,
+          -41538374868278621028243970633760768,
+          0,
+          1461501637330902918203684832716283019655932542976
+        ],
+        "B_A",
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          45,
+          46,
+          47,
+          48,
+          49,
+          56,
+          57,
+          58,
+          59,
+          67,
+          68,
+          69,
+          78,
+          79,
+          89
+        ]
+      ]
+    ],
+    "hors_classe53": [
+      "perm_012346578"
+    ],
+    "classes_livres_surv": {
+      "B_E": 1,
+      "B_A": 1
+    },
+    "backend_crible": "cupy",
+    "seuil_crible": 1e-08,
+    "n_survivants_sortie": 2,
+    "checks": [
+      {
+        "name": "T0a : le flottant du canonique reproduit l'ancre V556 (4.962283164020960e-15, attendu 4.962283164020960e-15, +/-1e-3 relatif) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T0b : rejeu des 299 ranges au code de V556 — 79 fermetures, aux noms pres de l'artefact (79 rejouees) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T0c : ancres V572 lues (statut ORDRE-53-UN-OPERATEUR-CONJUGUE, pass, e6_min_norm 33554432) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T1 : accord exact/flottant sur les 18 ranges recouvreuses (identite, rotations par blocs, etapes seules) ? FAUX",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T2 : n_perm_survivants >= 1 (les 1 rotations par blocs au moins)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T3 : toute survivante porte une livre des six livres bookees (2 survivantes, 2 livres vues) ? VRAI",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(1) : une survivante ne correspond a aucune des six livres bookees ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(2) : les 9 ranges recouvreuses attendues (identite + rotations par blocs) ne sont pas toutes survivantes exactes ? VRAI (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(3) : aucune inversion de masque hors identite ne survit ? VRAI (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "E_false(4) : le jugement exact contredit le crible flottant sur les 18 ranges recouvreuses ? VRAI (attendu FAUX)",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "wall_time": 2.589
+}
