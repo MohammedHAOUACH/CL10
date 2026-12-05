@@ -512,7 +512,8 @@ de deux entiers distincts de L, G2 inverse d'un entier de L, G3
 `(a + b*sqrt5)/c` à partie irrationnelle), la valeur **déclarée** `1/5` du
 couplage est atteinte exactement par `3` constructions sans rapport l'une à
 l'autre — `2/10` (le poids de face booké sur les dix directions Clifford),
-`9/45` (les neuf blocs de cinq sur les quarante-cinq facteurs) et `1/5`
+`9/45` (les neuf blocs — tailles 9..1, moyenne 5 — sur les
+quarante-cinq facteurs) et `1/5`
 (l'inverse du rang Cartan) — donc aucune ne le sélectionne. Aucune
 construction à partie `sqrt5` non nulle n'y atteint (`5b*sqrt5 = c - 5a`
 force `b = 0` par irrationalité — `36000` lignes jugées, `0` hit) et aucune

@@ -16127,10 +16127,12 @@ l'incident consigné de la suite 17)
   1090, 1110]` (poids de face `w_face_ratio_is_two`, `Remedy.lean:196` ;
   nœuds Table 3 ; rang Cartan — `cartanPlanes` de `CL10/Clifford.lean:95`
   — cinq plans bookés ; produit à six étages — `cl10/supercell.py`
-  `STAGES` ; blocs de 5 de l'ordre canonique (fig. 7) — 9 blocs bookés,
-  `Data.stageBlockRotations` ; 10 directions Clifford — `h_0..h_9`,
+  `STAGES` ; blocs de l'ordre canonique (fig. 7) — 9 blocs bookés de
+  tailles 9..1 (moyenne 5), `Data.stageBlockRotations` ; 10 directions
+  Clifford — `h_0..h_9`,
   `Fin 10` ; 12 moments M et fenêtres — la table des douze directions ;
-  livre de la table des charges `990 = C(11,2)` ; tours bookés
+  aires de facteurs `990 = C(45,2)` (l'arithmétique `C(11,2) = 55` est
+  celle de l'entrée 55) ; tours bookés
   16/32/36/40/45/48/55/63 — `Data.rankBook` porte 36 et 55, `octa` 48,
   `Data.pairs45` 45, groupes `16`/`32`, grille 40, classes de phase 63
   (V202) ; `1110 = 1090 + 20` mots-cinq V474 — asserts de
@@ -16179,3 +16181,26 @@ l'incident consigné de la suite 17)
 - PRECEDENTS : V556/V572/V573 (squelette, discipline exacte), V202
   (croisement officiel), V569 (atterrissage), V474 (livre 1090+20),
   `Clifford.lean` (Cartan), `Remedy.lean:196` (`w_face_ratio_is_two`).
+
+ADDENDA V574 (2026-12-05 — corrections de gloses, aucun critère bougé) —
+deux provenances écrites à l'inscription étaient fausses, vérifiées depuis :
+le `990` booké est l'aire des facteurs, `C(45,2)` (papier l.358 ; l'arith-
+métique `C(11,2) = 55` est celle de l'entrée 55, `CL10/Link.lean:156` la
+décide) ; et les blocs bookés de l'ordre canonique sont **neuf blocs de
+tailles 9, 8, 7, 6, 5, 4, 3, 2, 1** (moyenne 5), non « neuf blocs de cinq » —
+le T0b découpe lui-même la liste triée en neuf paquets de cinq, sa garde est
+donc auto-référente. Liste L, grammaire G1/G2/G3, bornes G3, tri et arbre de
+verdict inchangés ; les trois hits ne dépendent que de {2, 10, 9, 45, 5}, le
+verdict `PRINCIPE-CINQUIEME-SOUS-DETERMINE` reste ce qu'il est.
+
+CONTROLE DE DENSITE (mesure apres coup, consignee, pas un critere) — meme
+liste close, meme grammaire, jugement exact (`Fraction`) : `1/5` 3 lectures
+(2/10, 9/45, 1/5) ; `5/3` (theoreme 3) **3** — (5,3), (10,6), (20,12) ;
+`1/2` **7** ; `1/3` 5 ; `2/3`, `3/2`, `3/5` 3 chacun ; `1/(16*pi)` 0
+(irrationnel, `loop_factor_ne_rat`). La multiplicite est donc une propriete
+de la liste close, pas du cinquieme. Anatomie des trois hits : `2/10` est le
+seul a lier deux entiers bookes independants ; `9/45` est la taille moyenne
+d'une partition (45/9 = 5) ; `1/5` est l'inverse d'un 5 **choisi** (« the
+five chosen planes », App. A.2) ; l'auto-referente (1 des cinq types d'entree)
+reste exclue comme bookee. Tissu binomial des membres de L : C(10,2)=45,
+C(45,2)=990, C(11,2)=55, C(626,2)=195625.

@@ -1837,8 +1837,8 @@ def v574_books():
     """The structural fifths census of the declared coupling
     (`V574_principe_cinquiemes`, status `PRINCIPE-CINQUIEME-SOUS-DETERMINE`):
     the booked canonical constructions on the booked integers — the face
-    weight `2` over the ten Clifford directions, the `9` blocks of five over
-    the `45` factors, one over the Cartan five — so no single construction
+    weight `2` over the ten Clifford directions, the `9` blocks over
+    the `45` factors (block sizes 9..1, mean 5), one over the Cartan five — so no single construction
     selects it. Judgment is exact (`Fraction`/integers only, no float judges
     — the V572/V573 discipline); the closed grammar and the closed integer
     list L are frozen at registration. No golden construction (a nonzero
@@ -1868,7 +1868,7 @@ def v574_books():
 the booked canonical constructions that hit `1/5` exactly, `(numerator,
 denominator)` of each construction, sorted by ascending numerator (the sort
 fixed at registration) — the face weight over the ten Clifford directions,
-the nine blocks of five over the forty-five factors, and one over the Cartan
+the nine blocks over the forty-five factors (sizes 9..1, mean 5), and one over the Cartan
 five. The verdict is `PRINCIPE-CINQUIEME-SOUS-DETERMINE`: three unrelated
 constructions, so none selects the fifth; no golden (`sqrt5`) construction
 reaches it and none equals the V202 crossing, and the self-referential one

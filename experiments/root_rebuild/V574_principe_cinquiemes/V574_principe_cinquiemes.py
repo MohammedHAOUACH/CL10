@@ -27,7 +27,8 @@ l'inscription) :
     3   nœuds Table 3 (3 nœuds de charge +1)
     5   rang Cartan — `cartanPlanes` (CL10/Clifford.lean:95)
     6   produit a six etages (cl10/supercell.py STAGES)
-    9   blocs de 5 de l'ordre canonique (fig. 7 ; Data.stageBlockRotations)
+    9   blocs de l'ordre canonique (fig. 7 ; Data.stageBlockRotations) —
+        9 blocs de tailles 9..1, moyenne 5 (addenda 05/12)
     10  10 directions Clifford (h_0..h_9)
     12  12 moments M et fenetres (la table des douze directions)
     16  Weyl 16
@@ -39,7 +40,8 @@ l'inscription) :
     48  tour booke (groupe octaedrique, Data doc)
     55  tour booke (Data.rankBook[0])
     63  classes de phase (artefact officiel V202)
-    990 livre de la table des charges (990 = C(11,2))
+    990 aires de facteurs (990 = C(45,2) ; C(11,2) = 55 est l'entree
+        separate — addenda 05/12)
     1090 mots-cinq longueur 10 (V474)
     1110 1090 + 20 mots-cinq (V474, asserts de export_data.py)
 

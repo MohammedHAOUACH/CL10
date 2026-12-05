@@ -10079,10 +10079,50 @@ PNG, lues une à une). Trois défauts visibles, tous corrigés ; le PDF fait mai
 ## Le cinquième déclaré reste déclaré : trois écritures, aucune au croisement — `V574` (04/12/2026, suite 20)
 
 - **Commande.** « trouve le principe qui dise pourquoi η = 0.2 et pas 0.1981… » — réservation `review/pre_registrations_root.md`, V574 (`159e` expérience, tier `3`, programme relecture ; jugement en exact uniquement — `Fraction` et entiers, aucune float ne juge, précédent V572/V573 ; imports standard, ni GPU ni `cl10`).
-- **V574_principe_cinquiemes** (verdict booké `PRINCIPE-CINQUIEME-SOUS-DETERMINE`, `pass: true`, la branche prédite à l'inscription) : sur la liste close `L` des entiers canoniques bookés et la grammaire close G1/G2/G3 figée à l'inscription, la valeur **déclarée** `1/5` (`doc/paper_exact.md` l.50, « implemented value $g = 1/5$ ») est atteinte exactement par **trois** constructions sans rapport l'une à l'autre — `2/10` (le poids de face `w_face_ratio_is_two` sur les dix directions Clifford), `9/45` (les neuf blocs de cinq sur les quarante-cinq facteurs) et `1/5` (l'inverse du rang Cartan, `cartanPlanes`) — tri booké par numérateur croissant `(1,5), (2,10), (9,45)` : aucune ne sélectionne le cinquième, le filtre reste sans nom. Aucune construction à partie `sqrt5` non nulle n'y atteint — l'argument booké tient, `5b√5 = c − 5a` force `b = 0` par irrationalité de √5 (`36 000` lignes énumérées aux bornes fixées à l'inscription, `0` hit ; le même sens de l'égalité sur les lignes `b = 0` retrouve les `12` rationnels purs, rappel consigné). Aucune n'égale le croisement officiel `0.1981004295290223` de V202 — `361` valeurs rationnelles de la grammaire close jugées en exact. La lecture **auto-référente** (`1/5` des cinq types d'entrée, papier l.58 — le couplage est l'un des cinq) est consignée à part et exclue du verdict, comme réservé à l'inscription.
-- **Gardes T0 vertes.** T0a — l'artefact officiel V202 rend le croisement `0.1981004295290223`, `nearest_crossing` identique (décimale imprimée égale au booké, règle V554). T0b — l'ordre canonique booké regrupe en exactement **9 groupes de 5** codes `10a+b` (têtes `1, 6, 13, 18, 26, 35, 45, 56, 68`), croisé par assert contre `Data.pairs45`. T0c — l'artefact V569 fige l'atterrissage : **seule** l'entrée `18634/936647` est à `1e-9` relatif de la cible (calcul en `Fraction` exactes sur les décimales imprimées ; sa fraction continue au dénominateur `≤ 10⁶` reproduit le nombre imprimé — un nombre imprimé reproduit, pas une initialisation).
+- **V574_principe_cinquiemes** (verdict booké `PRINCIPE-CINQUIEME-SOUS-DETERMINE`, `pass: true`, la branche prédite à l'inscription) : sur la liste close `L` des entiers canoniques bookés et la grammaire close G1/G2/G3 figée à l'inscription, la valeur **déclarée** `1/5` (`doc/paper_exact.md` l.50, « implemented value $g = 1/5$ ») est atteinte exactement par **trois** constructions sans rapport l'une à l'autre — `2/10` (le poids de face `w_face_ratio_is_two` sur les dix directions Clifford), `9/45` (les neuf blocs — tailles 9..1, moyenne 5 — sur les quarante-cinq facteurs) et `1/5` (l'inverse du rang Cartan, `cartanPlanes`) — tri booké par numérateur croissant `(1,5), (2,10), (9,45)` : aucune ne sélectionne le cinquième, le filtre reste sans nom. Aucune construction à partie `sqrt5` non nulle n'y atteint — l'argument booké tient, `5b√5 = c − 5a` force `b = 0` par irrationalité de √5 (`36 000` lignes énumérées aux bornes fixées à l'inscription, `0` hit ; le même sens de l'égalité sur les lignes `b = 0` retrouve les `12` rationnels purs, rappel consigné). Aucune n'égale le croisement officiel `0.1981004295290223` de V202 — `361` valeurs rationnelles de la grammaire close jugées en exact. La lecture **auto-référente** (`1/5` des cinq types d'entrée, papier l.58 — le couplage est l'un des cinq) est consignée à part et exclue du verdict, comme réservé à l'inscription.
+- **Gardes T0 vertes.** T0a — l'artefact officiel V202 rend le croisement `0.1981004295290223`, `nearest_crossing` identique (décimale imprimée égale au booké, règle V554). T0b — l'ordre canonique booké regrupe en exactement **9 groupes de 5** codes `10a+b` (têtes `1, 6, 13, 18, 26, 35, 45, 56, 68`), croisé par assert contre `Data.pairs45` — **le découpage en neuf paquets de cinq est celui du script, la vérification est auto-référente ; les blocs bookés de l'ordre canonique sont de tailles 9..1 (moyenne 5), cf. addenda V574 du 05/12.** T0c — l'artefact V569 fige l'atterrissage : **seule** l'entrée `18634/936647` est à `1e-9` relatif de la cible (calcul en `Fraction` exactes sur les décimales imprimées ; sa fraction continue au dénominateur `≤ 10⁶` reproduit le nombre imprimé — un nombre imprimé reproduit, pas une initialisation).
 - **E_false bookées, toutes aux attendus.** (1) exactement une construction canonique atteint `1/5` — **FAUX**, mesure `3`, donc sous-détermination ; (2) une construction canonique atteint exactement le croisement — **FAUX**, `0` ; (3) une construction G3 (partie √5 non nulle) atteint `1/5` — **FAUX**, `0` ; (4) `1/5` n'est atteint par aucune construction — **FAUX**, `3`.
 - **Export et formalisation.** `export_data.py` — `Data.etaPrincipleHits` : statut et pass bookés assertis, liste assertie contre le JSON avant émission (assert-then-export, précédents `gravity_books`/`v573_books`) ; `CL10/Select.lean` — `eta_principle_overdetermined : etaPrincipleHits = [(1, 5), (2, 10), (9, 45)]` au `decide` noyau sur le littéral booké (précédents `Ranks`/`Gravity`), un seul `def`, pas d'en-tête `set_option`.
 - **Batterie — consignée au mesuré.** `eta_principle_overdetermined` : **`does not depend on any axioms`**. L'attendu consigné à l'inscription était `[propext]` (précédent `decide` de `Gravity`, qui passe par l'égalité des `Rat`) ; le littéral clos `Nat × Nat` ferme au noyau sans aucun axiome. C'est le mesuré qui est booké, pas l'attendu.
 - **Comptes mesurés.** Recensement officiel `566 310 183 73 0` (théorèmes `546`, lemmes `20`) ; grep `^theorem `/`^lemma `/`sorry` → `546 / 20 / 0` ; sites `native_decide` `187` occurrences sur `183` déclarations portées, inchangés ; figure 32 redessinée à l'assert `566` (et son double `fig8_kernel_map`). Rollup lu sur exécutions bornées seules (règle debout depuis la suite 17) : **484 expériences, 472 PASS**, `10` FAILED bookés, `2` NO-VERDICT. Cellules alignées sur le mesuré : `doc/paper_exact.md` (cinq cellules `565 → 566`, ligne A.1 après V573, phrase de l'Ordering du §8), `doc/reproduction.md` (trois cellules + tuple), `README.md`, `doc/README.md`, `publication/README.md`, `LEAN/README.md`, `.zenodo.json` ; `experiments/README.md` sans ligne (table arrêtée à V567 par convention des suites 16-19, inscription seule).
 - **Vérifié après la dernière édition** : build complet `18 298` jobs `0` erreur ; batterie ci-dessus ; `V554_certification_papier_exact` **VERT (7/7)** ; `number_audit.py` **PASS `0` inexpliqué** aux deux manuscrits (`1028` tokens consolidé, `134` au court) ; `json.load(.zenodo.json)` OK ; PDF reconstruits aux pages mesurées — court **34 pp** (inchangé, `553` lignes), consolidé **99 pp** (inchangé) ; ledger en append seul.
+
+## Addenda V574 (05/12/2026) — gloses corrigées, densité consignée
+
+- **Deux provenances écrites étaient fausses.** Le `990` booké est l'aire des
+  facteurs, `C(45,2)` (`doc/paper_exact.md` l.358) ; l'arithmétique
+  `C(11,2) = 55` portée à l'inscription est celle de l'entrée **55**
+  (`CL10/Link.lean:156` la décide, `Data.rankBook[0] = 55`). Et les blocs
+  bookés de l'ordre canonique sont **neuf blocs de tailles 9, 8, 7, 6, 5, 4,
+  3, 2, 1** (moyenne 5), non « neuf blocs de cinq » (`Data.stageBlockRotations`,
+  grammaire V573, fig. 7). Corrigé où c'était gratuit : inscription (2 gloses +
+  addenda), docstring du script (2), `export_data.py` (2), `Data.lean` régénéré
+  (1 ligne de docstring), `LEAN/README.md` (1), ledger (2, dont la note T0b).
+  Critères intacts : liste L, grammaire G1/G2/G3, bornes G3, tri, arbre de
+  verdict — aucun entier de L ne bouge, pas de re-fit.
+- **Garde T0b déclarée auto-référente** : le découpage en neuf paquets de cinq
+  est celui du script (il coupe la liste triée puis vérifie sa coupe) ; le hit
+  `9/45` est la taille moyenne de la partition (`45/9`), pas une structure
+  bookée de cinquièmes.
+- **Contrôle de densité (mesure après coup, consignée, pas un critère)** — même
+  liste close, même grammaire, jugement exact (`Fraction`) : `1/5` → 3 lectures ;
+  `5/3` (théorème 3) → **3** — `(5,3)`, `(10,6)`, `(20,12)` ; `1/2` → **7** ;
+  `1/3` → 5 ; `2/3`, `3/2`, `3/5` → 3 chacun ; `1/(16π)` → **0** (irrationnel,
+  `loop_factor_ne_rat`). La multiplicité est donc une propriété de la liste
+  close, pas du cinquième ; le verdict `PRINCIPE-CINQUIEME-SOUS-DETERMINE` ne
+  bouge pas (les trois hits ne dépendent que de {2, 10, 9, 45, 5}). Anatomie :
+  `2/10` est le seul à lier deux entiers bookés indépendants ; `9/45` est une
+  taille moyenne de partition ; `1/5` est l'inverse d'un 5 **choisi** ;
+  l'auto-référente reste exclue comme bookée.
+- **Tissu binomial des membres de L** : `C(10,2)=45`, `C(45,2)=990`,
+  `C(11,2)=55`, `C(626,2)=195625`.
+- **Vérifié après la dernière édition** : `export_data.py` exit 0, diff
+  `Data.lean` = la seule ligne de docstring ; `lake build` complet **18 298**
+  jobs vert (recompilation réelle — Robust 795 s, Select 367 s) ; batterie sur
+  le nom neuf → **aucun axiome** (le mesuré, comme consigné à la suite 20) ;
+  recensement `566 310 183 73 0`, greps `546`/`20`/`0`, sonde sites `187`/`183`
+  inchangés ; `V554_certification_papier_exact` VERT (7/7) ; `number_audit`
+  PASS `0` inexpliqué sur `doc/paper_exact.md` ; `json.load(.zenodo.json)` OK ;
+  rollup lu sur exécution bornée : `484` expériences, `472` PASS. Manuscrits non
+  touchés, PDF non redessinés (34/99/85 pp, 553/1498 lignes — cellules au
+  mesuré).
