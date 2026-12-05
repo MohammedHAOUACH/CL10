@@ -244,3 +244,13 @@ selects it. Decided on the exported book (`V574`). -/
 theorem eta_principle_overdetermined :
     etaPrincipleHits = [(1, 5), (2, 10), (9, 45)] := by
   decide
+
+/-- The machine's answer on the measured list (`V575`): every landing count of
+the booked table is `0` — none of the constructions of the closed list of the
+construction's own integers lands on any of the seventeen measured decimals at
+exact equality, so the machine predicts nothing of the real; the closest
+approach per target is reported by the artefact, never accepted. Decided on
+the exported book (`V575`). -/
+theorem predictor_lands_on_nothing_measured :
+    (predictorLandingTable.all fun p => p.snd == 0) = true := by
+  decide

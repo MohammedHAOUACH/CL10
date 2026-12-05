@@ -16204,3 +16204,148 @@ d'une partition (45/9 = 5) ; `1/5` est l'inverse d'un 5 **choisi** (« the
 five chosen planes », App. A.2) ; l'auto-referente (1 des cinq types d'entree)
 reste exclue comme bookee. Tissu binomial des membres de L : C(10,2)=45,
 C(45,2)=990, C(11,2)=55, C(626,2)=195625.
+
+## V575 - machine-a-predire-le-reel (booking 2026-12-05, ordre auteur
+« crée la machine qui prédit le réel » ; 160e expérience ; programme
+relecture, tier 3 ; réservations review/pre_registrations_root.md, V575 ;
+jugement en exact uniquement — `fractions.Fraction` et entiers, aucune
+float ne juge, précédents V572/V573/V574 ; imports standard uniquement,
+aucun GPU, aucun import du paquet `cl10` ; la batterie complète n'est pas
+relancée, règle debout depuis l'incident consigné de la suite 17)
+
+- COMMANDE. « crée la machine qui prédit le réel », 05/12/2026. Le
+  reposoir ne fait que CONFIRMER des mesures bookées — aucune closed form
+  de la construction ne produit un décimal mesuré. La machine demandée est
+  le test d'exactitude, une fois pour toutes.
+- LISTE A, close à l'inscription — les entiers propres de la construction,
+  chacun avec son ancre (l'ancre est LUE à l'exécution, jamais retapée ;
+  `Data.pairs45` recroisée comme chez V574). Les chiffres sont ceux de
+  l'inscription du plan ; les trois qui ne correspondent pas à leur ancre
+  sont des gloses de recopie, corrigées ici, à l'inscription, avant toute
+  exécution, et consignées :
+  `59049` (plan `59409`, transposition — l'ancre lit `CL10/Loop.lean`
+  `kTable_total` / `Data.wordBook` niveau 10 = 3^10) ; `5556` —
+  `Data.scanGuardV549` `a_10` (redécidé par `CL10/Scan.lean`
+  `burnsideGuardP4`) ; `5512` — `scanGuardV549` `b_10` ; `6` —
+  `scanGuardV549` `g_10` ; `11064` — `scanGuardV549` `s_10` ; `195625` —
+  `Nat.choose 626 2` (`Data.quotientPairsChoose`, E3) ; `8` —
+  `Data.quotientHits` ; `25` — `Data.rankBook[1]` (rang de Burnside de la
+  cellule icosaèdre close) ; `45` — `Data.pairs45` ; `990` —
+  `Nat.choose 45 2` (l'aire des facteurs) ; `55` — `Data.rankBook[0]` =
+  `Nat.choose 11 2` (décidé par `CL10/Link.lean`) ; `36` —
+  `Data.rankBook[6]` ; `36217` (plan `217` — l'ancre lit le compte V573
+  `Data.stageSurvivorClasses`, classes 0..5, que l'écriture à séparateur de
+  milliers `36 217` avait tronqué) ; `3457` — le compte V573 des sept
+  classes nouvelles (`Data.stageSurvivorClasses`, classes 6..12) ; `1110` —
+  `Data.gravityMotsCinq` ; `1090` — `Data.gravityMotsTraceless` ; `20` —
+  `Data.gravityMotsZeta` (théorème : 1090 + 20 = 1110) ; `63` —
+  `CL10/Loop.lean` `kTable_card` ; `626` — `Data.quotientBook` ; `6510`
+  (plan `510` — l'ancre lit `LEAN/bz_residuals.json`
+  `mass_ratio.n_candidates`, asserté `== 6510` par `export_data.py`).
+  20 membres. La grammaire n'a PAS de règle ln : `ln 45 = 2 ln 3 + ln 5`
+  (`Data.gravityLn45`, le `log45_closed_form` du pli A.3) est consigné ici
+  comme membre **non jugeable** — la grammaire close ne fabrique que des
+  rationnels, un irrationnel ne peut atterrir sur un décimal.
+- LISTE B, close à l'inscription — les mesures de la nature, chacune avec
+  son artefact et sa clé ; l'artefact est LU, jamais retapé, et la décimale
+  est jugée comme le rationnel exact qu'elle est (`Fraction(repr(float(v)))`,
+  la maison) :
+  | cible | source |
+  |---|---|
+  | `m_H` 125.2, `m_W` 80.377, `m_t` 172.5, `v` 246.22, `m_Z` 91.1876, `m_b` 4.18, `m_tau` 1.77686, `m_c` 1.27, `m_s` 0.093, `m_mu` 0.10566, `m_e` 0.000511, `m_u` 0.0022 | `experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json` → `data.t1_census[i].m_GeV`, repérées par la clé `masse` |
+  | `Ωh²` observé 0.12 | `experiments/cosmology_darkmatter/V54_dm_wimp/results/v54_dm_wimp.json` → `data.omega_obs` |
+  | plafond LZ 0.01954171404147136 | `experiments/cosmology_darkmatter/V193_freeze_in/results/v193_freeze_in.json` → `data.constants.lambda_LZ_ceiling` — la famille du plan (`scales_loopfactor`) est une glose de chemin, la famille mesurée est `cosmology_darkmatter` ; consignée, chemin corrigé à l'inscription |
+  | croisement officiel 0.1981004295290223 | `experiments/scales_loopfactor/V202_loop_angle_selection/results/v202_loop_angle_selection.json` → `data.crossings.eta_star[0]`, recroisé par `data.selection.nearest_crossing` (déjà booké par V554) |
+  | Φ requis atmosphérique 0.00040050284884485135, Φ requis hors-équilibre 0.00010228878169646385 | `experiments/baryogenesis/V125_cp_flux_washout/results/v125_cp_flux_washout.json` → `data.asymmetry.cases."atmospheric y".Phi_required_rad` et `."out-of-equilibrium y".Phi_required_rad` — dites « lecture d'une lecture », admises comme telles |
+  17 cibles. Sont retirées de B, consignées : la lecture de Newton 2,0766 —
+  aucune feuille clavéée dans son artefact — et les deux lectures
+  bibliographiques, le 0,0501 eV [51] et le Σm_ν < 0,0642 [61].
+- GRAMMAIRE CLOSE, bornes gelées de V574 : G1 — rapport `p/q` de deux
+  entiers DISTINCTS de la liste ; G2 — inverse `1/q` d'un entier de la
+  liste ; G3 — `(a+b√5)/c` avec `b ≠ 0`, `|a|,|b| ≤ 12`, `1 ≤ c ≤ 60` ; la
+  borne ne bouge pas, le verdict G3 n'en dépend pas — `5b√5 = c − 5a` force
+  `b = 0` par irrationalité de √5, donc G3 ne rend AUCUNE égalité
+  rationnelle (garde T0d). La construction auto-référente
+  (1/nombre-de-types, papier l.58) reste exclue du verdict, consignée à
+  part, comme booké pour V574.
+- JUGEMENT : `A × grammaire -> B`, égalité EXACTE en `Fraction` (tolérance
+  0). Le plus proche abord par cible (valeur, membre, écart relatif à quatre
+  chiffres) est RAPPORTÉ, jamais accepté.
+- CONTRÔLES ÉPINGLÉS (régression du mécanisme, valeurs attendues bookées) —
+  la grammaire courue sur la liste close de V574, verbatim
+  `[2, 3, 5, 6, 9, 10, 12, 16, 20, 32, 36, 40, 45, 48, 55, 63, 990, 1090,
+  1110]`, c'est là que les valeurs ont été consignées ; la machine doit les
+  reproduire depuis son propre code : `1/5` → **3** (nommés : `2/10`, `9/45`,
+  `1/5`) ; `5/3` → **3** ; `1/2` → **7** ; `1/3` → **5** ; `2/3`, `3/2`,
+  `3/5` → **3** chacun ; `1/(16π)` → **0** par l'argument épinglé
+  (`loop_factor_ne_rat`, irrationnel — pas d'énumération). Ce sont les
+  nombres déjà consignés des addenda V572/V573/V574. La liste A ne contient
+  aucune de ces huit cibles comme cible de contrôle ; c'est pourquoi les
+  contrôles tournent sur L, et le jugement sur A.
+- GARDES T0 : T0a — la liste A est RE-ANCRÉE à l'exécution, chaque membre
+  lu à son ancre, `Data.pairs45` recroisée comme chez V574 ; tout membre qui
+  ne se retrouverait pas dans les artefacts est retiré et consigné. T0b —
+  chaque cible de B est une feuille numérique de son artefact, sinon retirée
+  et consignée. T0c — les huit contrôles reproduisent exactement les valeurs
+  épinglées. T0d — G3 ne rend aucune égalité rationnelle (l'argument `b = 0`
+  forcé).
+- E_false bookées (valeur de vérité attendue **FAUX**) : (1) au moins un
+  atterrissage existe sur B ; (2) un atterrissage existe sur la masse de
+  Higgs ; (3) deux cibles de B ont des multiplicités DIFFÉRENTES (la
+  multiplicité est une propriété de la liste, non de la cible).
+- STATUTS BOOKÉS : `PREDICTEUR-RIEN-CONSOLE` (zéro atterrissage sur B, tous
+  les contrôles aux attendus, pass=true) ; `PREDICTEUR-UNE-SEULE-CONSOLE`
+  (exactement un, pass=true, consigné) ; `PREDICTEUR-PLUSIEURS-CONSOLES`
+  (≥2, pass=true, liste consignée) ; `PREDICTEUR-GARDE-ROUGE` (un contrôle
+  hors attendu → pass=false — l'expérience consigne la vérité).
+- RÉPONSE MESURÉE ATTENDUE, fixée à l'inscription, avant toute exécution :
+  **`PREDICTEUR-RIEN-CONSOLE`** — zéro atterrissage sur les 17 cibles.
+  Réservé à l'inscription : le plus proche abord est rapporté (valeur,
+  membre, écart relatif à quatre chiffres), jamais accepté ; PAS de re-fit ;
+  aucun chiffre de A ne bouge ; les artefacts consommés sont des lectures
+  verbatim en lecture seule.
+- RÉSERVE DE LECTURE, consignée à l'inscription : les trois gloses de
+  recopie (59409→59049, 217→36217, 510→6510) ne changent PAS le verdict —
+  sous l'une comme sous l'autre écriture, le jugement sur B est zéro et les
+  huit contrôles, qui tournent sur la liste close de V574, sont inchangés ;
+  seules les multiplicités propres à A (toutes à zéro) le seraient. L'ancre
+  lue garde la main.
+- LEAN CONSIGNÉ : `export_data.py` — `Data.predictorLandingTable` (la table
+  bookée, assertée contre le JSON AVANT émission, assert-then-export,
+  précédents `gravity_books` / `v573_books` / `v532_books` / `v125_books`) ;
+  module `CL10/Select` — `predictor_lands_on_nothing_measured` (décidé sur
+  le littéral booké, précédent `eta_principle_overdetermined`). La ligne que
+  l'exportateur écrira — `575 318 183 74 0` — et les trois lignes de grep —
+  `555 / 20 / 0`, sondes `187 / 183` — sont consignées ; le théorème est
+  compté dans le recensement, ses grep et ses sondes aussi.
+- BATTERIE SUR LE NOM NEUF, consignée telle que mesurée : attendu AUCUN
+  axiome (littéral clos `String × Nat`, précédent `eta_principle_overdetermined`) ;
+  si `propext` ou le trio apparaissait — précédent `rung10_slot_membership_decided`,
+  la décidabilité `String × Nat` — ce serait LE mesuré booké, consigné, pas
+  un re-fit.
+- CENS CONSIGNÉ : `575 318 183 74 0` — la colonne `decide` du cens reste
+  mesurée ; si la décidabilité `String × Nat` stallait (précédent
+  `rung10_slot_membership_decided`, >60 s), la cellule du cens deviendrait
+  `575 318 184 73 0` et le théorème serait clos par `decide` sur entiers —
+  consigné comme mesuré, pas de re-fit.
+- PLAN CONSIGNÉ : `paper_exact.md` lignes 42, 66, 348, 425, 495 (574→575) ;
+  `reproduction.md` 43, 54, 146 ; `LEAN/README.md` 16, 121, 594 + la section
+  22 ; `publication/README.md` 58 ; `.zenodo.json` 15. Le pli A.3 est allongé
+  d'UNE LIGNE SANS NOMBRE AU CUNE (le bullet qui ouvre `parsevalGridExact`
+  reçoit `predictorLandingTable` et `predictor_lands_on_nothing_measured`,
+  étiquette de moteur « noyau ») ; les inventaires d'audit (1028 jetons, 134
+  livres) sont inchangés ; aucun fichier toc, aucun fichier de figures ne
+  bouge. La section 22 est ajoutée au ledger avec sa ligne de rollback.
+- PRÉCÉDENTS : V574 (liste close, grammaire, bornes, exact-only),
+  V572/V573/V556/V570 (squelette), V532 (le barreau des douze masses), V125
+  (les paires de flux), V54/V193 (Ωh², le plafond LZ), V202 (le croisement
+  officiel), V554 (la règle sur les décimales imprimées).
+- SORTIES, aux mêmes endroits que V574 :
+  `results/v575_machine_a_predire_le_reel.json` (officiel, `"smoke": false`)
+  et `results/v575_machine_a_predire_le_reel_smoke.json` (chemin d'écriture
+  et clés copiés exactly de V574). Clés de l'officiel, exactes : `status`,
+  `verdict`, `pass`, `tier: 3`, `smoke: false`, `duree_s`, `checks` (le
+  format `chk()` de V574), `data.{liste_A, liste_B,
+  multiplicites_controles, multiplicites_nature, proche_abord,
+  auto_referente}`. Le runner (`run_validation.py:270-335`) lit `status`,
+  `pass`, `tier` depuis ce JSON : ils doivent être présents.

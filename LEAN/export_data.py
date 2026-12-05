@@ -2025,6 +2025,58 @@ not short of phase; the value is.""",
     ]
 
 
+def v575_books():
+    """The machine's answer on the measured list
+    (`V575_machine_a_predire_le_reel`, status `PREDICTEUR-RIEN-CONSOLE`): the
+    landing counts of the closed list of the construction's own integers —
+    twenty members, each read from its anchor — run through the frozen
+    grammar of `V574` (ratios of two distinct members, inverses, and the
+    bounded golden form whose verdict never depends on the bound) against the
+    seventeen measured decimals, each read from its own artefact and judged as
+    the exact rational its printed decimal is. Every landing count is zero:
+    the machine predicts nothing of the real, and the closest approach per
+    target is reported, never accepted.
+
+    Asserted against the official artefact before emission — the eight pinned
+    controls on `V574`'s closed list (3/3/7/5/3/3/3, and `1/(16*pi)` at zero
+    by the pinned irrationality argument) reproduce exactly; the seventeen
+    counts are zero; the three transcription glosses of the inscription and
+    the non-judgeable member (`ln 45`, irrational, recorded) are what the
+    artefact says they are. Decided by
+    `CL10.Select.predictor_lands_on_nothing_measured` (`V575`); the pass reads
+    the archived artefact only and measures nothing new."""
+    doc = archive_json("V575_machine_a_predire_le_reel")
+    assert doc["status"] == "PREDICTEUR-RIEN-CONSOLE", doc["status"]
+    assert doc["pass"] is True and doc["smoke"] is False and doc["tier"] == 3
+    d = doc["data"]
+    assert d["multiplicites_controles"] == {
+        "1/5": 3, "5/3": 3, "1/2": 7, "1/3": 5, "2/3": 3, "3/2": 3, "3/5": 3,
+        "1/(16*pi)": 0}, d["multiplicites_controles"]      # les epingles
+    nat = d["multiplicites_nature"]
+    assert len(nat) == 17 and all(v == 0 for v in nat.values()), nat
+    assert len(d["liste_A"]) == 20 and len(d["liste_B"]) == 17
+    assert len(d["glosses_inscription"]) == 3              # l'ancre lue garde
+    assert all(v[0] != "atterrissage exact"                # jamais accepte
+               for v in d["proche_abord"].values())
+    assert all(c["pass"] for c in d["checks"])
+    rows = list(nat.items())
+
+    return [
+        ("""The machine's answer on the measured list (`V575`): the closed
+list of the construction's own integers, each read from its anchor, run
+through the frozen grammar of `V574` against the seventeen measured decimals,
+each read from its own artefact — `(target, landing count)`, in the
+inscription's order, asserted against the artefact before emission. Every
+count is zero: no construction of the closed list lands on a measured decimal
+at exact equality, so the machine predicts nothing of the real; the closest
+approach per target is reported, never accepted, and the eight pinned controls
+of `V574`'s closed list reproduce exactly (the mechanism regression). Decided
+by `CL10.Select.predictor_lands_on_nothing_measured`.""",
+         "predictorLandingTable", "List (String × Nat)",
+         lrows(['("%s", %d)' % (n, m) for n, m in rows])),
+    ]
+
+
 def rank_books():
     """The books of the exact-ranks pass (`CL10/Ranks.lean`): the Majorana
     intertwiner of the official `V117_real_form` artefact (`data.T1`:
@@ -2282,7 +2334,7 @@ def main():
         + law_books() + root_books() + molien_books()
         + scan_books() + gravity_books() + rank_books() + v572_books()
         + v573_books() + v574_books()
-        + v532_books() + v125_books())
+        + v532_books() + v125_books() + v575_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")

@@ -2356,3 +2356,35 @@ orders of magnitude —
 not short of phase; the value is.
 -/
 def cpFluxMax : Rat := 3124999999999999 / 12500000000000000
+
+/--
+The machine's answer on the measured list (`V575`): the closed
+list of the construction's own integers, each read from its anchor, run
+through the frozen grammar of `V574` against the seventeen measured decimals,
+each read from its own artefact — `(target, landing count)`, in the
+inscription's order, asserted against the artefact before emission. Every
+count is zero: no construction of the closed list lands on a measured decimal
+at exact equality, so the machine predicts nothing of the real; the closest
+approach per target is reported, never accepted, and the eight pinned controls
+of `V574`'s closed list reproduce exactly (the mechanism regression). Decided
+by `CL10.Select.predictor_lands_on_nothing_measured`.
+-/
+def predictorLandingTable : List (String × Nat) := [
+  ("m_H", 0),
+  ("m_W", 0),
+  ("m_t", 0),
+  ("v", 0),
+  ("m_Z", 0),
+  ("m_b", 0),
+  ("m_tau", 0),
+  ("m_c", 0),
+  ("m_s", 0),
+  ("m_mu", 0),
+  ("m_e", 0),
+  ("m_u", 0),
+  ("Omega h^2 observe", 0),
+  ("plafond LZ", 0),
+  ("croisement officiel", 0),
+  ("Phi requis atmosphérique", 0),
+  ("Phi requis hors-équilibre", 0)
+  ]

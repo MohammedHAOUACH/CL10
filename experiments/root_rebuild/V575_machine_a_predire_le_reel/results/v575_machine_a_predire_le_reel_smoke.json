@@ -1,0 +1,427 @@
+{
+  "experiment": "V575_machine_a_predire_le_reel",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "SMOKE-SANS-VERDICT",
+  "verdict": "SMOKE-SANS-VERDICT",
+  "pass": true,
+  "smoke": true,
+  "duree_s": 0.6,
+  "checks": [
+    {
+      "name": "T0a : les 20 membres de A sont re-ancres a l'execution, chacun lu a son ancre (Data.pairs45 recroisee comme chez V574) ? VRAI",
+      "pass": true,
+      "detail": "ancre hors-livre : aucune"
+    },
+    {
+      "name": "T0b : les 17 cibles de B sont des feuilles numeriques lues de leur artefact (Newton 2,0766 et les deux bibliographiques retirees et consignees) ? VRAI",
+      "pass": true,
+      "detail": "17 cables ; retirees : ['Newton 2,0766', '0,0501 eV [51]', 'Σm_ν < 0,0642 [61]']"
+    },
+    {
+      "name": "T0c : les huit controles sur la liste close de V574 reproduisent exactement les valeurs epinglees (1/5->3, 5/3->3, 1/2->7, 1/3->5, 2/3->3, 3/2->3, 3/5->3, 1/(16*pi)->0 par l'argument epingle) ? VRAI",
+      "pass": true,
+      "detail": "mesure : {'1/5': 3, '5/3': 3, '1/2': 7, '1/3': 5, '2/3': 3, '3/2': 3, '3/5': 3, '1/(16*pi)': 0}"
+    },
+    {
+      "name": "T0d : G3 (b != 0, |a|,|b| <= 12, 1 <= c <= 60 — bornes gelees de V574) ne rend aucune egalite rationnelle sur les 17 cibles ? VRAI (l'argument b = 0 force est le verdict)",
+      "pass": true,
+      "detail": "36000 lignes enumerees, 0 hits"
+    },
+    {
+      "name": "E_false(1) : au moins un atterrissage existe sur B (la grammaire atteint une mesure) ? FAUX (attendu FAUX)",
+      "pass": true,
+      "detail": "mesure : 0 cibles sur 17 avec au moins un atterrissage exact"
+    },
+    {
+      "name": "E_false(2) : un atterrissage existe sur la masse de Higgs ? FAUX (attendu FAUX)",
+      "pass": true,
+      "detail": "mesure : m_H = 626/5, multiplicite 0"
+    },
+    {
+      "name": "E_false(3) : deux cibles de B ont des multiplicites differentes ? FAUX (attendu FAUX — la multiplicite est une propriete de la liste, non de la cible)",
+      "pass": true,
+      "detail": "mesure : multiplicites [0]"
+    }
+  ],
+  "data": {
+    "glosses_inscription": [
+      [
+        "59409 (plan)",
+        "59049",
+        "ancre Data.wordBook niveau 10 = 3^10"
+      ],
+      [
+        "217 (plan)",
+        "36217",
+        "ancre artefact V573 classes_livres_surv, somme des six livres — ecrit `36 217`"
+      ],
+      [
+        "510 (plan)",
+        "6510",
+        "ancre LEAN/bz_residuals.json mass_ratio.n_candidates — ecrit `6 510`"
+      ]
+    ],
+    "liste_A": [
+      [
+        6,
+        "Data.scanGuardV549[2]"
+      ],
+      [
+        8,
+        "Data.quotientHits"
+      ],
+      [
+        20,
+        "Data.gravityMotsZeta"
+      ],
+      [
+        25,
+        "Data.rankBook[1]"
+      ],
+      [
+        36,
+        "Data.rankBook[6]"
+      ],
+      [
+        45,
+        "Data.pairs45 (recroisee comme chez V574)"
+      ],
+      [
+        55,
+        "Data.rankBook[0] (CL10/Link.lean la decide)"
+      ],
+      [
+        63,
+        "CL10/Loop.lean kTable_card"
+      ],
+      [
+        626,
+        "Data.quotientBook"
+      ],
+      [
+        990,
+        "Nat.choose 45 2"
+      ],
+      [
+        1090,
+        "Data.gravityMotsTraceless"
+      ],
+      [
+        1110,
+        "Data.gravityMotsCinq"
+      ],
+      [
+        3457,
+        "artefact V573 data.classes_livres_surv.\"HORS-LIVRES\""
+      ],
+      [
+        5512,
+        "Data.scanGuardV549[1]"
+      ],
+      [
+        5556,
+        "Data.scanGuardV549[0] (CL10/Scan.lean burnsideGuardP4)"
+      ],
+      [
+        6510,
+        "LEAN/bz_residuals.json mass_ratio.n_candidates"
+      ],
+      [
+        11064,
+        "Data.scanGuardV549[3]"
+      ],
+      [
+        36217,
+        "artefact V573 data.classes_livres_surv, somme des six livres"
+      ],
+      [
+        59049,
+        "Data.wordBook niveau 10 (CL10/Loop.lean kTable_total)"
+      ],
+      [
+        195625,
+        "Nat.choose 626 2 (derivation de l'exportateur)"
+      ]
+    ],
+    "liste_A_non_jugeable": [
+      "ln 45 = 2 ln 3 + ln 5 (Data.gravityLn45) — membre non jugeable, la grammaire close ne fabrique que des rationnels"
+    ],
+    "liste_B": [
+      [
+        "m_H",
+        "626/5",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_H].m_GeV"
+      ],
+      [
+        "m_W",
+        "80377/1000",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_W].m_GeV"
+      ],
+      [
+        "m_t",
+        "345/2",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_t].m_GeV"
+      ],
+      [
+        "v",
+        "12311/50",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[v].m_GeV"
+      ],
+      [
+        "m_Z",
+        "227969/2500",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_Z].m_GeV"
+      ],
+      [
+        "m_b",
+        "209/50",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_b].m_GeV"
+      ],
+      [
+        "m_tau",
+        "88843/50000",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_tau].m_GeV"
+      ],
+      [
+        "m_c",
+        "127/100",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_c].m_GeV"
+      ],
+      [
+        "m_s",
+        "93/1000",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_s].m_GeV"
+      ],
+      [
+        "m_mu",
+        "5283/50000",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_mu].m_GeV"
+      ],
+      [
+        "m_e",
+        "511/1000000",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_e].m_GeV"
+      ],
+      [
+        "m_u",
+        "11/5000",
+        "experiments/root_rebuild/V532_barreau_dix_masses_reel/results/v532_barreau_dix_masses_reel.json",
+        "data.t1_census[m_u].m_GeV"
+      ],
+      [
+        "Omega h^2 observe",
+        "3/25",
+        "experiments/cosmology_darkmatter/V54_dm_wimp/results/v54_dm_wimp.json",
+        "data.omega_obs"
+      ],
+      [
+        "plafond LZ",
+        "30533928189799/1562500000000000",
+        "experiments/cosmology_darkmatter/V193_freeze_in/results/v193_freeze_in.json",
+        "data.constants.lambda_LZ_ceiling"
+      ],
+      [
+        "croisement officiel",
+        "1981004295290223/10000000000000000",
+        "experiments/scales_loopfactor/V202_loop_angle_selection/results/v202_loop_angle_selection.json",
+        "data.crossings.eta_star[0] (recroise data.selection.nearest_crossing)"
+      ],
+      [
+        "Phi requis atmosphérique",
+        "8010056976897027/20000000000000000000",
+        "experiments/baryogenesis/V125_cp_flux_washout/results/v125_cp_flux_washout.json",
+        "data.asymmetry.cases.atmospheric y.Phi_required_rad"
+      ],
+      [
+        "Phi requis hors-équilibre",
+        "2045775633929277/20000000000000000000",
+        "experiments/baryogenesis/V125_cp_flux_washout/results/v125_cp_flux_washout.json",
+        "data.asymmetry.cases.out-of-equilibrium y.Phi_required_rad"
+      ]
+    ],
+    "B_retirees": [
+      [
+        "Newton 2,0766",
+        "aucune feuille clavée dans son artefact — retirée de B par la règle d'inscription"
+      ],
+      [
+        "0,0501 eV [51]",
+        "bibliographique — hors B"
+      ],
+      [
+        "Σm_ν < 0,0642 [61]",
+        "bibliographique — hors B"
+      ]
+    ],
+    "n_valeurs_grammaire_A": 400,
+    "n_valeurs_grammaire_L": 361,
+    "multiplicites_controles": {
+      "1/5": 3,
+      "5/3": 3,
+      "1/2": 7,
+      "1/3": 5,
+      "2/3": 3,
+      "3/2": 3,
+      "3/5": 3,
+      "1/(16*pi)": 0
+    },
+    "multiplicites_nature": {
+      "m_H": 0,
+      "m_W": 0,
+      "m_t": 0,
+      "v": 0,
+      "m_Z": 0,
+      "m_b": 0,
+      "m_tau": 0,
+      "m_c": 0,
+      "m_s": 0,
+      "m_mu": 0,
+      "m_e": 0,
+      "m_u": 0,
+      "Omega h^2 observe": 0,
+      "plafond LZ": 0,
+      "croisement officiel": 0,
+      "Phi requis atmosphérique": 0,
+      "Phi requis hors-équilibre": 0
+    },
+    "proche_abord": {
+      "m_H": [
+        "495/4",
+        "990/8",
+        "0.01158"
+      ],
+      "m_W": [
+        "313/4",
+        "626/8",
+        "0.02646"
+      ],
+      "m_t": [
+        "3457/20",
+        "3457/20",
+        "0.002029"
+      ],
+      "v": [
+        "3688/15",
+        "11064/45",
+        "0.001435"
+      ],
+      "m_Z": [
+        "1852/21",
+        "5556/63",
+        "0.03287"
+      ],
+      "m_b": [
+        "25/6",
+        "25/6",
+        "0.00319"
+      ],
+      "m_tau": [
+        "555/313",
+        "1110/626",
+        "0.002081"
+      ],
+      "m_c": [
+        "5/4",
+        "25/20",
+        "0.01575"
+      ],
+      "m_s": [
+        "5512/59049",
+        "5512/59049",
+        "0.003723"
+      ],
+      "m_mu": [
+        "6/55",
+        "6/55",
+        "0.03247"
+      ],
+      "m_e": [
+        "1/1844",
+        "6/11064",
+        "0.06125"
+      ],
+      "m_u": [
+        "25/11064",
+        "25/11064",
+        "0.02708"
+      ],
+      "Omega h^2 observe": [
+        "1/8",
+        "1/8",
+        "0.04167"
+      ],
+      "plafond LZ": [
+        "2/99",
+        "20/990",
+        "0.03379"
+      ],
+      "croisement officiel": [
+        "545/2756",
+        "1090/5512",
+        "0.001767"
+      ],
+      "Phi requis atmosphérique": [
+        "25/59049",
+        "25/59049",
+        "0.05711"
+      ],
+      "Phi requis hors-équilibre": [
+        "4/39125",
+        "20/195625",
+        "0.0005119"
+      ]
+    },
+    "attendu_a_linscription": "PREDICTEUR-RIEN-CONSOLE",
+    "status_book": "SMOKE-SANS-VERDICT",
+    "checks": [
+      {
+        "name": "T0a : les 20 membres de A sont re-ancres a l'execution, chacun lu a son ancre (Data.pairs45 recroisee comme chez V574) ? VRAI",
+        "pass": true,
+        "detail": "ancre hors-livre : aucune"
+      },
+      {
+        "name": "T0b : les 17 cibles de B sont des feuilles numeriques lues de leur artefact (Newton 2,0766 et les deux bibliographiques retirees et consignees) ? VRAI",
+        "pass": true,
+        "detail": "17 cables ; retirees : ['Newton 2,0766', '0,0501 eV [51]', 'Σm_ν < 0,0642 [61]']"
+      },
+      {
+        "name": "T0c : les huit controles sur la liste close de V574 reproduisent exactement les valeurs epinglees (1/5->3, 5/3->3, 1/2->7, 1/3->5, 2/3->3, 3/2->3, 3/5->3, 1/(16*pi)->0 par l'argument epingle) ? VRAI",
+        "pass": true,
+        "detail": "mesure : {'1/5': 3, '5/3': 3, '1/2': 7, '1/3': 5, '2/3': 3, '3/2': 3, '3/5': 3, '1/(16*pi)': 0}"
+      },
+      {
+        "name": "T0d : G3 (b != 0, |a|,|b| <= 12, 1 <= c <= 60 — bornes gelees de V574) ne rend aucune egalite rationnelle sur les 17 cibles ? VRAI (l'argument b = 0 force est le verdict)",
+        "pass": true,
+        "detail": "36000 lignes enumerees, 0 hits"
+      },
+      {
+        "name": "E_false(1) : au moins un atterrissage existe sur B (la grammaire atteint une mesure) ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "mesure : 0 cibles sur 17 avec au moins un atterrissage exact"
+      },
+      {
+        "name": "E_false(2) : un atterrissage existe sur la masse de Higgs ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "mesure : m_H = 626/5, multiplicite 0"
+      },
+      {
+        "name": "E_false(3) : deux cibles de B ont des multiplicites differentes ? FAUX (attendu FAUX — la multiplicite est une propriete de la liste, non de la cible)",
+        "pass": true,
+        "detail": "mesure : multiplicites [0]"
+      }
+    ]
+  },
+  "wall_time": 0.6
+}
