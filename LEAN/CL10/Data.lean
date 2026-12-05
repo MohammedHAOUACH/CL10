@@ -2388,3 +2388,23 @@ def predictorLandingTable : List (String × Nat) := [
   ("Phi requis atmosphérique", 0),
   ("Phi requis hors-équilibre", 0)
   ]
+
+/--
+The machine's answer under the closed rule of booked operands
+(`V576`): the closed list of `V575` extended by the six integers that appear
+as operands of identities the house has already booked (the binomial fabric,
+the two closed logarithmic forms, the double cover), each re-anchored by
+recomputing its booked identity from the books; the frozen grammar of `V574`
+run over the extended list against the same seventeen measured decimals, at
+exact equality, tolerance zero — `(target, the exact member that lands)`, in
+the inscription's order, asserted against the artefact before emission. Two
+landings: `m_H` by `G1 626/5` and the observed `Omega h^2` by `G1 3/25`; the
+maximum closest approach falls from `6,1251 %` to `5,7114 %`, the rest reported
+and never accepted, the eight pinned controls of `V574`'s closed list
+reproducing exactly. Decided by
+`CL10.Select.predictor_lands_on_two_anchored_targets`.
+-/
+def predictorAnchoredLandings : List (String × String) := [
+  ("m_H", "626/5"),
+  ("Omega h^2 observe", "3/25")
+  ]

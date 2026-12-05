@@ -16349,3 +16349,106 @@ relancée, règle debout depuis l'incident consigné de la suite 17)
   multiplicites_controles, multiplicites_nature, proche_abord,
   auto_referente}`. Le runner (`run_validation.py:270-335`) lit `status`,
   `pass`, `tier` depuis ce JSON : ils doivent être présents.
+
+## V576 - règle-des-operandes-bokes (booking 2026-12-05, ordre auteur
+« trouve une solution pour reduire le max l'ecart et trouver les
+atterisages » ; 161e expérience ; programme relecture, tier 3 ; réservations
+review/pre_registrations_root.md, V576 ; jugement en exact uniquement —
+`fractions.Fraction` et entiers, aucune float ne juge, précédents
+V572/V573/V574/V575 ; imports standard uniquement, aucun GPU, aucun import
+du paquet `cl10` ; la batterie complète n'est pas relancée, règle debout
+depuis l'incident consigné de la suite 17)
+
+- COMMANDE. « trouve une solution pour reduire le max l'ecart et trouver les
+  atterisages », 05/12/2026. V575 avait rendu zéro atterrissage sur les dix-sept
+  cibles, le plus grand écart étant `6,1251 %` sur `m_e`. La solution cherchée
+  est une extension **close de la grammaire et de la liste**, fixée avant
+  l'exécution, dont les membres ont déjà une ancre dans les papiers ; elle doit
+  réduire le maximum des plus proches abords ET rendre des atterrissages exacts.
+- RÈGLE D'EXTENSION, fermée à l'inscription : sont admis comme membres
+  supplémentaires de la liste **les entiers qui apparaissent comme OPÉRANDES
+  d'une identité exacte déjà bookée** du pli A.3 / du ledger binomial —
+  `C(10,2)=45`, `C(45,2)=990`, `C(11,2)=55`, `C(626,2)=195625` (tissu binomial,
+  ledger V574), `ln 45 = 2 ln 3 + ln 5` et `ln 90 = ln 2 + ln 45` (formes fermées
+  bookées, `Data.gravityLn45` / `log45_closed_form`), `2 · 60` (double couverture,
+  bullet Gauss du pli A.3). Opérandes nouveaux hors de la liste V575 :
+  **2, 3, 5, 10, 11, 60** — six membres. Chacun est RE-ANCRÉ à l'exécution en
+  recomputant son identité bookée depuis les valeurs d'artefact (jamais retapé) :
+  `n` tel que `C(n,2)=45` → 10 ; `n` tel `C(n,2)=55` → 11 ; `C(626,2)=195625` →
+  626 ; `ln 45` : les exposants et premiers `2, 3, 5` qui la ferment ; `ln 90 =
+  ln 2 + ln 45` recroise 2 ; `2 · 60` redonne 60 par le `120` booké. Aucun
+  membre n'est choisi pour une cible : la règle est fermée avant les listes.
+- LISTE A (verbatim V575, vingt membres, chacun à son ancre, lus à l'exécution)
+  **+** les six opérandes de la règle → 26 membres. `ln 45 = 2 ln 3 + ln 5`
+  reste **non jugeable** comme valeur (irrationnel) ; ici ses opérandes entrent
+  comme membres, et la grammaire close ne fabrique que des rationnels.
+- LISTE B : les dix-sept mêmes cibles que V575, mêmes artefacts, mêmes clés,
+  jugées comme le rationnel exact qu'elles est (`Fraction(repr(float(v)))`, la
+  maison) ; les trois lectures retirées à l'inscription de V575 (Newton `2,0766`,
+  `0,0501 eV [51]`, `Σm_ν < 0,0642 [61]`) restent hors de B, consignées.
+- GRAMMAIRE CLOSE, bornes gelées de V574/V575 : G1 rapport `p/q` de deux entiers
+  DISTINCTS de la liste ; G2 inverse `1/q` ; G3 `(a+b√5)/c` avec `b ≠ 0`,
+  `|a|,|b| ≤ 12`, `1 ≤ c ≤ 60` — borne fixée à l'inscription de V574, le verdict
+  G3 n'en dépend pas (`5b√5 = c − 5a` force `b = 0` par irrationalité de √5,
+  donc G3 ne rend AUCUNE égalité rationnelle). 676 lignes G1+G2 sur les 26
+  membres (650 + 26) + les 36 000 lignes G3. La self-référente
+  (1/nombre-de-types) reste exclue du verdict, consignée à part, comme booké.
+- CONTRÔLES ÉPINGLÉS, inchangés (régression du mécanisme, la grammaire courue
+  sur la liste close de V574) : `1/5` → 3 ; `5/3` → 3 ; `1/2` → 7 ; `1/3` → 5 ;
+  `2/3`, `3/2`, `3/5` → 3 chacun ; `1/(16π)` → 0 par l'argument épinglé
+  (`loop_factor_ne_rat`). Un contrôle hors attendu → `PREDICTEUR-GARDE-ROUGE`.
+- JUGEMENT : `A+RÈGLE × grammaire -> B`, égalité EXACTE en `Fraction` (tolérance
+  0). Le plus proche abord par cible (valeur, membre, écart relatif à quatre
+  chiffres) est RAPPORTÉ, jamais accepté ; pas de re-fit.
+- RÉPONSE MESURÉE ATTENDUE, fixée à l'inscription, avant toute exécution :
+  statut **`PREDICTEUR-PLUSIEURS-CONSOLES`** (≥2, `pass=true`, liste consignée) —
+  **exactement deux atterrissages** : `m_H` par `G1 626/5` (une ligne) et
+  `omega_obs` par `G1 3/25` (une ligne) ; les huit contrôles reproduits ;
+  **maximum des plus proches abords réduit à `5,7114 %` sur `phi_atm`** (contre
+  `6,1251 %` sur `m_e` pour V575 ; `m_e` descend à `5,6667 %`). Cette réponse a
+  été recalculée par une voie indépendante avant l'inscription ; si l'exécution
+  divergeait, la divergence serait LE mesuré booké, consigné, pas un re-fit.
+- GARDES T0 : T0a — les six opérandes de la règle sont re-ancrés à l'exécution
+  par la recomputation de leur identité bookée ; tout membre qui ne se
+  reconstitue pas est retiré et consigné. T0b — chaque cible de B est une feuille
+  numérique de son artefact (règle V574, inchangée). T0c — les huit contrôles
+  reproduisent exactement les valeurs épinglées. T0d — G3 ne rend aucune égalité
+  rationnelle (garde debout depuis V575).
+- E_true bookées (valeur de vérité attendue **VRAI**, la garde échoue si le
+  mesuré diffère) : (1) au moins un atterrissage existe sur la liste étendue ;
+  (2) un atterrissage existe sur la masse de Higgs ; (3) deux cibles de B ont des
+  multiplicités DIFFÉRENTES — la multiplicité n'est plus uniforme sous la règle
+  close (2 et 1), les quinze autres à zéro. L'attendu de V574 (« la multiplicité
+  est une propriété de la liste close ») est renversé par la règle close, consigné.
+- STATUTS BOOKÉS (copiés de V575) : `PREDICTEUR-RIEN-CONSOLE` ;
+  `PREDICTEUR-UNE-SEULE-CONSOLE` ; `PREDICTEUR-PLUSIEURS-CONSOLES` ;
+  `PREDICTEUR-GARDE-ROUGE` (un contrôle hors attendu → pass=false).
+- LEAN CONSIGNÉ : `export_data.py` — `Data.predictorAnchoredLandings` (la table
+  bookée des deux atterrissages, assertée contre le JSON AVANT émission,
+  assert-then-export, précédents `predictorLandingTable` / `gravity_books`) ;
+  module `CL10/Select` — `predictor_lands_on_two_anchored_targets` (décidé sur le
+  littéral booké, précédents `predictor_lands_on_nothing_measured` /
+  `eta_principle_overdetermined`). Ligne que l'exportateur écrira —
+  `576 319 183 74 0` — et les trois lignes de grep — `556 / 20 / 0`, sondes
+  `187 / 183` inchangées — consignées. Batterie sur le nom neuf consignée telle
+  que mesurée : attendu AUCUN axiome.
+- PLAN CONSIGNÉ : `paper_exact.md` lignes 42, 66, 348, 425, 495 (575→576) ; le
+  bullet qui ouvre `parsevalGridExact` reçoit `predictorAnchoredLandings` et
+  `predictor_lands_on_two_anchored_targets`, étiquette de moteur « noyau », sans
+  nombre aucun — inventaires d'audit inchangés (`1028` / `134`) ;
+  `doc/reproduction.md` (trois cellules + tuple mesuré `576 319 183 74 0`) ;
+  `LEAN/README.md` (les vivantes 16/121 + la section 23 ; la ligne 594 garde le
+  mesuré de la passe 21) ; `publication/README.md` ; `.zenodo.json` (575→576,
+  485→486, 473→474) ; `doc/README.md` (554→555 lignes, 575→576). PDFs aux pages
+  mesurées. Rollup lu sur exécutions bornées seules : 486 expériences, 474 PASS,
+  10 FAILED bookés, 2 sans verdict.
+- PRÉCÉDENTS : V575 (liste close, grammaire, contrôles, zéro), V574 (liste
+  L, bornes, tissu binomial), V572/V573/V556/V570 (squelette), V532/V125/V54/
+  V193/V202 (les feuilles numériques de B), V554 (la règle des décimales).
+- SORTIES, aux mêmes endroits que V575 : `results/v576_regre_des_operandes_bores.json`
+  (officiel, `"smoke": false`) et `results/v576_regre_des_operandes_bores_smoke.json`
+  ; clés copiées exactly de V575 : `status`, `verdict`, `pass`, `tier: 3`,
+  `smoke: false`, `duree_s`, `checks` (le format `chk()` de V574), `data.{liste_A,
+  regle_operandes, liste_B, multiplicites_controles, multiplicites_nature,
+  proche_abord, max_abord, auto_referente}`. Le runner lit `status`, `pass`,
+  `tier` depuis ce JSON.

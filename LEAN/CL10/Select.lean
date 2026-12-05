@@ -254,3 +254,7 @@ the exported book (`V575`). -/
 theorem predictor_lands_on_nothing_measured :
     (predictorLandingTable.all fun p => p.snd == 0) = true := by
   decide
+
+theorem predictor_lands_on_two_anchored_targets :
+    predictorAnchoredLandings
+      = [("m_H", "626/5"), ("Omega h^2 observe", "3/25")] := by decide

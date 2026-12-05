@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 575 théorèmes et lemmes (555 théorèmes, 20 lemmes), `lake build`
+Compte : 576 théorèmes et lemmes (556 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -118,7 +118,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
 **noyau Lean. Les preuves `native_decide` (187 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 183 des 575 déclarations,
+dans les corps des `theorem`/`lemma`, portés par 183 des 576 déclarations,
 dont trois dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -659,6 +659,64 @@ JSON de l'expérience avant émission. Énoncé nouveau, `CL10/Select` —
 `eta_principle_overdetermined`).
 
 Batterie sur le nom neuf, consignée telle que mesurée : `predictor_lands_on_nothing_measured` — **aucun axiome** (littéral clos `String × Nat`, comme à l'inscription — précédent `eta_principle_overdetermined`). Le build complet passe (`18 298` jobs, `0` erreur — `Select` `364` s, recompilation réelle après le changement de `Data.lean`). Le recensement mesure **`575 318 183 74 0`** (théorèmes `555`, lemmes `20`), greps `555`/`20`/`0`, sonde `native_decide` `187` sites sur `183` déclarations, inchangée (aucun site ajouté). L'assert de la figure 32 a pris `575` et la figure (plus son double `publication/figures_extra/fig8_kernel_map`) est redessinée en numpy explicite (`--cpu`, carte sans mémoire libre). Les cellules suivent le mesuré : `doc/paper_exact.md` (cinq cellules ; le bullet qui ouvre `parsevalGridExact` reçoit `predictorLandingTable` et `predictor_lands_on_nothing_measured`, étiquette « noyau », sans aucun nombre — les inventaires d'audit ne bougent pas), `doc/reproduction.md`, `publication/README.md`, `doc/README.md`, `LEAN/README.md` (les vivantes ; la ligne `594` garde le mesuré de la passe 21), `.zenodo.json`. `V554_certification_papier_exact` VERT (7/7) ; `number_audit` PASS `0` inexpliqué aux deux manuscrits (`1028` jetons consolidé, `134` au court) ; rollup lu sur exécutions bornées seules : `485` expériences, `473` PASS, `10` FAILED bookés, `2` sans verdict ; `json.load(.zenodo.json)` OK.
+
+## Passe de la suite 23 (05/12/2026)
+
+La solution demandee — « trouve une solution pour reduire le max l'ecart et
+trouver les atterisages » — 161e experience, programme relecture, tier 3,
+pre-inscrite a `review/pre_registrations_root.md` (V576) avant toute execution
+(précédents V572/V573/V574/V575 : jugement en exact uniquement,
+`fractions.Fraction` et entiers, aucune float ne juge ; imports standard, aucun
+GPU, aucun import du paquet `cl10`).
+
+Regle close, fermee a l'inscription : y entrent les entiers qui apparaissent
+comme OPERANDES d'une identite exacte deja bookee — `C(10,2)=45`, `C(45,2)=990`,
+`C(11,2)=55`, `C(626,2)=195625` (le tissu binomial booké), `ln 45 = 2 ln 3 +
+ln 5` et `ln 90 = ln 2 + ln 45` (les formes fermees bookees), `2 · 60` (la
+double couverture) — soit six membres nouveaux : 2, 3, 5, 10, 11, 60. Chacun est
+re-ancre a l'execution en recomputant son identite bookee depuis les livres
+(jamais retape) ; la liste A de V575 reste verbatim. Grammaire gelée de V574 :
+G1, G2, G3 aux bornes gelées — 676 lignes G1+G2 sur les 26 membres, 36 000
+lignes G3 et 0 coup (l'irrationalité forcant `b = 0`, garde T0d debout depuis
+V575).
+
+Verdict mesuré : **`PREDICTEUR-PLUSIEURS-CONSOLES`**, `pass=true`, gardes
+T0a–T0d vertes, les trois E bookees a l'attendu VRAI — **deux atterrissages
+exactement**, `m_H` par `G1 626/5` et la densité observée `Omega h^2` par
+`G1 3/25`, une ligne chacun ; les huit contrôles épinglés reproduisent
+exactement (3/3/7/5/3/3/3 et `1/(16π)` à 0 par l'argument épinglé) ; **le
+maximum des plus proches abords descend de `6,1251 %` (`m_e`, V575) à
+`5,7114 %` (`phi_atm`)**, `m_e` descendant lui-même à `5,6667 %` ; les plus
+proches abords sont rapportés, jamais acceptés ; pas de re-fit, la réponse avait
+été fixée à l'inscription. L'attendu de V574 — « la multiplicité est une
+propriété de la liste close » — est renversé par la règle close : elle n'est
+plus uniforme (2, 1 et quinze zéros), consigné.
+
+Livres nouveaux, assert-then-export (`export_data.py`, style des blocs
+V572-V575) : `Data.predictorAnchoredLandings` — la table bookée des deux
+atterrissages, assertée contre le JSON de l'expérience avant émission. Énoncé
+nouveau, `CL10/Select` — `predictor_lands_on_two_anchored_targets` : `decide`
+sur le littéral booké (précédent `predictor_lands_on_nothing_measured`).
+
+Batterie sur le nom neuf, consignée telle que mesurée :
+`predictor_lands_on_two_anchored_targets` — **aucun axiome** (littéral clos de
+couples de `String`, comme à l'inscription — précédent
+`predictor_lands_on_nothing_measured`, aucun axiome aussi). Le build complet
+passe (`18 298` jobs, `0` erreur). Le recensement mesure **`576 319 183 74 0`** (théorèmes `556`, lemmes
+`20`), greps `556`/`20`/`0`, sonde `native_decide` `187` sites sur `183`
+déclarations, inchangée (aucun site ajouté). L'assert de la figure 32 a pris
+`576` et la figure (plus son double `publication/figures_extra/fig8_kernel_map`)
+est redessinée en numpy explicite (`--cpu`, carte sans mémoire libre). Les
+cellules suivent le mesuré : `doc/paper_exact.md` (cinq cellules ; le bullet qui
+ouvre `parsevalGridExact` reçoit `predictorAnchoredLandings` et
+`predictor_lands_on_two_anchored_targets`, étiquette « noyau », sans aucun
+nombre — les inventaires d'audit ne bougent pas), `doc/reproduction.md`,
+`publication/README.md`, `doc/README.md`, le présent fichier (les vivantes ; la
+ligne 594 garde le mesuré de la passe 21), `.zenodo.json`.
+`V554_certification_papier_exact` VERT (7/7) ; `number_audit` PASS `0`
+inexpliqué aux deux manuscrits (`1028` jetons consolidé, `134` au court) ;
+rollup lu sur exécutions bornées seules : `486` expériences, `474` PASS, `10`
+FAILED bookés, `2` sans verdict ; `json.load(.zenodo.json)` OK.
 
 ## Désambiguïsation des données
 

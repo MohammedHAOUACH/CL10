@@ -2077,6 +2077,70 @@ by `CL10.Select.predictor_lands_on_nothing_measured`.""",
     ]
 
 
+def v576_books():
+    """The machine's answer under the closed rule of booked operands
+    (`V576_regre_des_operandes_bores`, status `PREDICTEUR-PLUSIEURS-CONSOLES`):
+    the twenty integers of `V575`'s closed list plus the six integers that
+    appear as OPERANDS of exact identities already booked by the house —
+    `C(10,2)=45`, `C(45,2)=990`, `C(11,2)=55`, `C(626,2)=195625` (the binomial
+    fabric), `ln 45 = 2 ln 3 + ln 5` and `ln 90 = ln 2 + ln 45` (the booked
+    closed forms), `2 · 60` (the double cover) — each re-anchored at execution
+    by recomputing its booked identity from the books, never retyped; the
+    grammar stays the closed one of `V574`, bounds frozen, `G3` empty by
+    irrationality. Two landings at exact equality, tolerance zero: `m_H` by
+    `G1 626/5` and the observed `Omega h^2` by `G1 3/25`, one line each; the
+    maximum closest approach falls from `6,1251 %` (V575, on `m_e`) to
+    `5,7114 %` (on the atmospheric `Phi`), the closest approaches reported,
+    never accepted.
+
+    Asserted against the official artefact before emission — the eight pinned
+    controls on `V574`'s closed list reproduce exactly (3/3/7/5/3/3/3 and
+    `1/(16*pi)` at zero by the pinned argument), the two named landings are the
+    booked ones, the fifteen other targets stay at zero, and the guard lines are
+    green. Decided by `CL10.Select.predictor_lands_on_two_anchored_targets`
+    (`V576`); the pass reads the archived artefacts and the books in read-only
+    and measures nothing new."""
+    doc = archive_json("V576_regre_des_operandes_bores")
+    assert doc["status"] == "PREDICTEUR-PLUSIEURS-CONSOLES", doc["status"]
+    assert doc["pass"] is True and doc["smoke"] is False and doc["tier"] == 3
+    d = doc["data"]
+    assert d["multiplicites_controles"] == {
+        "1/5": 3, "5/3": 3, "1/2": 7, "1/3": 5, "2/3": 3, "3/2": 3, "3/5": 3,
+        "1/(16*pi)": 0}, d["multiplicites_controles"]      # les epingles
+    nat = d["multiplicites_nature"]
+    assert len(nat) == 17, nat
+    assert {k: v for k, v in nat.items() if v} == {
+        "m_H": 1, "Omega h^2 observe": 1}, nat
+    assert d["atterrissages"] == {"m_H": ["626/5", "626/5"],
+                                  "Omega h^2 observe": ["3/25", "3/25"]}, \
+        d["atterrissages"]
+    assert d["max_abord"][0] == "Phi requis atmosphérique" \
+        and d["max_abord"][1] == "0.057114", d["max_abord"]
+    assert len(d["liste_A"]) == 20 and len(d["regle_operandes"]) == 6
+    assert sorted(x[0] for x in d["regle_operandes"]) == [2, 3, 5, 10, 11, 60], \
+        d["regle_operandes"]
+    assert all(c["pass"] for c in d["checks"])
+    rows = [("m_H", "626/5"), ("Omega h^2 observe", "3/25")]
+
+    return [
+        ("""The machine's answer under the closed rule of booked operands
+(`V576`): the closed list of `V575` extended by the six integers that appear
+as operands of identities the house has already booked (the binomial fabric,
+the two closed logarithmic forms, the double cover), each re-anchored by
+recomputing its booked identity from the books; the frozen grammar of `V574`
+run over the extended list against the same seventeen measured decimals, at
+exact equality, tolerance zero — `(target, the exact member that lands)`, in
+the inscription's order, asserted against the artefact before emission. Two
+landings: `m_H` by `G1 626/5` and the observed `Omega h^2` by `G1 3/25`; the
+maximum closest approach falls from `6,1251 %` to `5,7114 %`, the rest reported
+and never accepted, the eight pinned controls of `V574`'s closed list
+reproducing exactly. Decided by
+`CL10.Select.predictor_lands_on_two_anchored_targets`.""",
+         "predictorAnchoredLandings", "List (String × String)",
+         lrows(['("%s", "%s")' % (n, m) for n, m in rows])),
+    ]
+
+
 def rank_books():
     """The books of the exact-ranks pass (`CL10/Ranks.lean`): the Majorana
     intertwiner of the official `V117_real_form` artefact (`data.T1`:
@@ -2334,7 +2398,7 @@ def main():
         + law_books() + root_books() + molien_books()
         + scan_books() + gravity_books() + rank_books() + v572_books()
         + v573_books() + v574_books()
-        + v532_books() + v125_books() + v575_books())
+        + v532_books() + v125_books() + v575_books() + v576_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")
