@@ -2261,3 +2261,98 @@ def etaPrincipleHits : List (Nat × Nat) := [
   (2, 10),
   (9, 45)
   ]
+
+/--
+The twelve booked rung masses of the mass ruler (`V532`,
+`data.t1_census`), as exact integers in eV, in the artefact's census order;
+the printed decimals are exact at four decimals of GeV, so each row is an
+exact integer number of eV (asserted against the artefact before emission).
+The slot census on this book — the booked bounds below — reproduces the
+booked member list, and it is decided in the kernel by
+`CL10.Law.rung10_slot_membership_decided`.
+-/
+def rungRulerEeV : List (String × Nat) := [
+  ("m_H", 125200000000),
+  ("m_W", 80377000000),
+  ("m_t", 172500000000),
+  ("v", 246220000000),
+  ("m_Z", 91187600000),
+  ("m_b", 4180000000),
+  ("m_tau", 1776860000),
+  ("m_c", 1270000000),
+  ("m_s", 93000000),
+  ("m_mu", 105660000),
+  ("m_e", 511000),
+  ("m_u", 2200000)
+  ]
+
+/--
+The same twelve rows of `V532` (`data.t1_census`), the rung
+residues `barreau - nearest integer` scaled by `10^4`, exact integers, in the
+artefact's census order and asserted row by row against it before emission;
+the `m_H` entry is the unique smallest in absolute value, decided by
+`CL10.Law.higgs_residue_unique_minimum` — the ruler resolves exactly one
+mass.
+-/
+def rungResiduesScaled : List (String × Int) := [
+  ("m_H", -139),
+  ("m_W", 992),
+  ("m_t", -957),
+  ("v", -1865),
+  ("m_Z", 670),
+  ("m_b", -1460),
+  ("m_tau", 723),
+  ("m_c", 1581),
+  ("m_s", -1746),
+  ("m_mu", -2072),
+  ("m_e", 1539),
+  ("m_u", -2188)
+  ]
+
+/--
+The booked slot bounds of the mass ruler (`V532`,
+`data.t2_fente.fente_GeV`, `93.284` and `149.265`), as exact integers in eV;
+with `CL10.Data.rungRulerEeV` they are the filter of
+`CL10.Law.rung10_slot_membership_decided`.
+-/
+def rungSlotBoundsEeV : List Nat := [93284000000, 149265000000]
+
+/--
+The booked members of the slot (`V532`, `data.t2_fente.membres`):
+the mass names the filter of the booked ruler through the booked bounds
+selects — exactly one, the Higgs — asserted against the artefact before
+emission and decided in the kernel by
+`CL10.Law.rung10_slot_membership_decided`.
+-/
+def rungSlotMembers : List String := ["m_H"]
+
+/--
+The booked CP requirement of the atmospheric branch of `V125`
+(`data.asymmetry.cases["atmospheric y"]`): the pair
+`(Phi_required_rad, J_required)` as the exact rationals their printed
+decimals are (house round-trip asserted against the artefact). Its
+`Phi/J` multiplier is `4` to better than one part in `10^7`, the same
+multiplier as the out-of-equilibrium branch —
+`cp_flux_is_four_times_J_on_both_branches`.
+-/
+def cpFluxAtm : Rat × Rat := (8010056976897027 / 20000000000000000000, 10012570953447647 / 100000000000000000000)
+
+/--
+The booked CP requirement of the out-of-equilibrium branch of
+`V125` (`data.asymmetry.cases["out-of-equilibrium y"]`), same shape and same
+exact-rational rule as `CL10.Data.cpFluxAtm`, asserted against the artefact
+before emission; its `Phi/J` multiplier agrees with the atmospheric branch's
+to better than one part in `10^7`
+(`cp_flux_is_four_times_J_on_both_branches`).
+-/
+def cpFluxOoeq : Rat × Rat := (2045775633929277 / 20000000000000000000, 1278609768976119 / 50000000000000000000)
+
+/--
+The flux the bond layer admits (`V125`, `data.J_available_max`):
+the maximum of the booked `holonomy_abs` column, booked as the exact rational
+its printed decimal is. It covers both booked requirements by more than two
+orders of magnitude —
+`cp_flux_budget_exceeds_both_requirements` — so the carrier is
+not short of phase; the value is.
+-/
+def cpFluxMax : Rat := 3124999999999999 / 12500000000000000

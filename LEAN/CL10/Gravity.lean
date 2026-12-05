@@ -328,4 +328,34 @@ theorem grav_spin2_content_without_channel :
     spin2Content.sum + spin2Channels.sum = 95 := by
   decide
 
+/-- No clock of the closure class puts a helicity-ladder branch at the observed
+speed: at `pi/4`, `pi/2`, `3pi/4` the branches are `{0, g, 2g}`, and every
+equality to `1` would force `pi = 4`, `pi = 2`, `pi = 1`, `pi = 4/3` or
+`pi = 2/3`. -/
+theorem no_closed_clock_puts_a_branch_at_c_one :
+    (Real.pi / 4 ≠ (1 : ℝ)) ∧ (2 * (Real.pi / 4) ≠ 1) ∧
+      (Real.pi / 2 ≠ 1) ∧ (2 * (Real.pi / 2) ≠ 1) ∧
+      (3 * Real.pi / 4 ≠ 1) ∧ (2 * (3 * Real.pi / 4) ≠ 1) ∧ (0 : ℝ) ≠ 1 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h; nlinarith [Real.pi_lt_four]
+  · intro h; nlinarith [Real.pi_gt_three]
+  · intro h; nlinarith [Real.pi_gt_three]
+  · intro h; nlinarith [Real.pi_gt_three]
+  · intro h; nlinarith [Real.pi_gt_three]
+  · intro h; nlinarith [Real.pi_gt_three]
+  · norm_num
+
+/-- The clock that would force a branch to the observed speed on a unit
+diagonal bond, `g = 1/2`, is outside the closure class `{k*pi/4}`. -/
+theorem repair_clock_is_outside_the_closure_class :
+    ∀ k : ℤ, (k : ℝ) * Real.pi / 4 ≠ 1 / 2 := by
+  intro k h
+  have h2 : (k : ℝ) * Real.pi = 2 := by linarith
+  have hk : (1 : ℝ) ≤ (k : ℝ) ∨ (k : ℝ) ≤ 0 := by
+    have hki : (1 : ℤ) ≤ k ∨ k ≤ 0 := by omega
+    exact_mod_cast hki
+  cases hk with
+  | inl hk => nlinarith [Real.pi_gt_three]
+  | inr hk => nlinarith [Real.pi_pos]
+
 end CL10.Gravity

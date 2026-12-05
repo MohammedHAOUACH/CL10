@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 566 théorèmes et lemmes (546 théorèmes, 20 lemmes), `lake build`
+Compte : 574 théorèmes et lemmes (554 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -118,7 +118,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
 **noyau Lean. Les preuves `native_decide` (187 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 183 des 566 déclarations,
+dans les corps des `theorem`/`lemma`, portés par 183 des 574 déclarations,
 dont trois dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -543,6 +543,64 @@ l'assert de la figure 32 a pris `566` et la figure est redessinée ; sites
 `publication/README.md`, `.zenodo.json` — rollup `484` expériences,
 `472` PASS lu sur exécutions bornées seules, batterie complète non relancée
 (règle debout).
+
+## Passe de la suite 21 (05/12/2026)
+
+Ce que le noyau pouvait atteindre des trois items, sur des artefacts déjà
+archivés — huit énoncés, aucune mesure nouvelle, donc ni numéro d'expérience
+ni pré-inscription (précédent : les passes `Law.lean`/`Gravity.lean`, écritures
+du ledger). Les items gardent leur statut : rien n'est dérivé au sens d'un
+mécanisme qui calcule un nombre, chaque énoncé est un recensement ou une
+comparaison décidée sur des décimales bookées.
+
+Livres nouveaux, assert-then-export (`export_data.py`, style des blocs
+V572-V574) : `Data.rungRulerEeV` (les douze masses `data.t1_census` de V532,
+entiers exacts de eV), `Data.rungResiduesScaled` (les mêmes lignes, résidus
+× 10⁴), `Data.rungSlotBoundsEeV` et `Data.rungSlotMembers` (`data.t2_fente`) ;
+`Data.cpFluxAtm`, `Data.cpFluxOoeq` (les paires `(Phi_required, J_required)` de
+V125) et `Data.cpFluxMax` (`data.J_available_max`). Asserts en `Fraction`
+exactes sur les décimales imprimées avant émission — masse = décimale × 10⁹,
+résidu = (barreau − entier le plus proche) × 10⁴ ligne par ligne, filtre des
+masses bookées par les bornes bookées rendant `membres = ["m_H"]`, `m_H`
+résidu le plus petit en valeur absolue (unique), rapport `Phi/J` à `1e-7`
+relatif de `4` sur les deux branches, marge `Phi_max/Phi > 100` sur les deux.
+
+Les huit énoncés. `Law.lean` — `rung10_slot_membership_decided` (`decide`),
+`higgs_residue_unique_minimum` (`decide`),
+`rung10_higgs_over_carrier_is_the_datum` (`norm_num [massDatum]`, le ratio du
+slot `125.2 / 118.0` est le datum déclaré `313/295`). `Openings.lean` —
+`cp_flux_is_four_times_J_on_both_branches`,
+`cp_flux_budget_exceeds_both_requirements` (`norm_num` sur les livres).
+`Loop.lean` — `higgs_residue_is_no_loop_weight` (terme sur `loop_factor_ne_rat`,
+même forme que `loop_factor_ne_booked`). `Gravity.lean`, sans livre nouveau —
+`no_closed_clock_puts_a_branch_at_c_one` (aux heures closes `{k*pi/4}` les
+branches `{0, g, 2g}` ne valent pas `1` : chaque égalité forcerait
+`pi = 4`, `2`, `1`, `4/3` ou `2/3`, fermé sur `Real.pi_gt_three` /
+`Real.pi_lt_four`, la route déjà prise par `Loop.lean`) et
+`repair_clock_is_outside_the_closure_class` (le clock qui forcerait une branche
+à la vitesse observée sur une liaison diagonale unité, `g = 1/2`, est hors de la
+classe — `omega`, `nlinarith` sur `Real.pi_pos`). Le facteur d'étoile `1.9021`
+reste hors du kernel : arrondi d'irrationnel, non lecture bookée.
+
+Batterie mesurée sur les huit noms : `rung10_slot_membership_decided` —
+`[propext]` seul (la décidabilité `String × Nat`) ; `higgs_residue_unique_minimum`
+— **aucun axiome** ; les six autres (`rung10_higgs_over_carrier_is_the_datum`, les
+deux `cp_flux_*`, `higgs_residue_is_no_loop_weight`, les deux de `Gravity.lean`) —
+le trio classique `propext`, `Classical.choice`, `Quot.sound` ; aucun axiome
+**admis** — les axiomes standards de Mathlib ne sont pas des axiomes admis
+(précédent : la batterie du flagship). Le build complet passe (`18 298` jobs, `0`
+erreur, recompilation réelle après le changement de `Data.lean`) ; le recensement
+mesure
+`574 317 183 74 0` (théorèmes `554`, lemmes `20`), greps `554`/`20`/`0`, sonde
+`native_decide` `187` sites sur `183` déclarations, inchangée ; l'attendu du plan
+était `318`/`183`/`73`, le mesuré garde `317`/`74` parce que l'énoncé du loop
+est un terme. L'assert de la figure 32 a pris `574` et la figure (plus son
+double `publication/figures_extra/fig8_kernel_map`) est redessinée ; figures 31
+et 33 redessinées par le même module en numpy explicite (`--cpu`, carte GPU1
+occupée), pixels inchangés. Les cellules suivent le mesuré :
+`doc/paper_exact.md` (cinq cellules, trois phrases du §8, quatre bullets A.3),
+`doc/final_publication.md` (liste du ledger gravité), `doc/reproduction.md`,
+`publication/README.md`, le présent fichier, `.zenodo.json`.
 
 ## Désambiguïsation des données
 

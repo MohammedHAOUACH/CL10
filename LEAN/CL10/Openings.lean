@@ -429,6 +429,22 @@ irreducible CP phase: the `nN = 1` case of the counting (the Python key
 `rank1_cp_phases` of `cl10.four_limits.cp_phase_reduction`). -/
 theorem cp_phase_count_rank1 : cpPhaseCount 3 1 = 0 := by decide
 
+/-- Both booked CP requirements (V125) are the same fourfold of their booked
+coupling — the multiplier agrees on the atmospheric and the
+out-of-equilibrium branch to better than one part in 10⁷. -/
+theorem cp_flux_is_four_times_J_on_both_branches :
+    cpFluxAtm.snd * 4 - cpFluxAtm.fst < cpFluxAtm.fst / 10000000 ∧
+      cpFluxAtm.fst - cpFluxAtm.snd * 4 < cpFluxAtm.fst / 10000000 ∧
+      cpFluxOoeq.snd * 4 - cpFluxOoeq.fst < cpFluxOoeq.fst / 10000000 ∧
+      cpFluxOoeq.fst - cpFluxOoeq.snd * 4 < cpFluxOoeq.fst / 10000000 := by
+  norm_num [cpFluxAtm, cpFluxOoeq]
+
+/-- The flux the bond layer admits covers both booked requirements by two
+orders of magnitude — the carrier is not short of phase; the value is. -/
+theorem cp_flux_budget_exceeds_both_requirements :
+    cpFluxMax > cpFluxAtm.fst * 100 ∧ cpFluxMax > cpFluxOoeq.fst * 100 := by
+  norm_num [cpFluxMax, cpFluxAtm, cpFluxOoeq]
+
 /-! ## 5. Origin of the ordering - the half-angle cannot fix it, the clock can
 
 The ordering of the `45` factors is an input of the model, and `CL10.Orders`

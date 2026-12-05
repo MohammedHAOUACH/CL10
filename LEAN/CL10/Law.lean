@@ -294,4 +294,25 @@ theorem closest_window_hit_above_the_datum :
       windowHitsTop3.getD 0 0 - massDatum < 19 / 10 ^ 6 := by
   norm_num [windowHitsTop3, massDatum]
 
+/-- The slot census decided: filtering the twelve booked masses (exact eV
+integers, `V532`) through the booked slot bounds reproduces the booked member
+list — exactly one mass, the Higgs. -/
+theorem rung10_slot_membership_decided :
+    (rungRulerEeV.filter (fun p => rungSlotBoundsEeV.getD 0 0 ≤ p.snd ∧
+      p.snd ≤ rungSlotBoundsEeV.getD 1 0)).map Prod.fst = rungSlotMembers := by
+  decide
+
+/-- The Higgs rung residue is the unique smallest of the twelve booked
+residues (`V532`, scaled by 10⁴): the ruler resolves exactly one mass. -/
+theorem higgs_residue_unique_minimum :
+    (rungResiduesScaled.filter (fun p => p.fst ≠ "m_H")).all
+      (fun p => 139 < Int.natAbs p.snd) = true := by
+  decide
+
+/-- The slot's Higgs-to-carrier ratio is the declared mass datum itself:
+`125.2 / 118.0 = 313/295 = Data.massDatum`, exact. -/
+theorem rung10_higgs_over_carrier_is_the_datum :
+    ((125200000000 : ℚ) / 118000000000) = massDatum := by
+  norm_num [massDatum]
+
 end CL10.Law

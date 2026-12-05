@@ -887,6 +887,12 @@ theorem loop_factor_ne_booked :
       ∧ ((1 / 64 : ℚ) : ℝ) ≠ 1 / (16 * Real.pi) :=
   ⟨loop_factor_ne_rat 59049, loop_factor_ne_rat 3723, loop_factor_ne_rat (1 / 64)⟩
 
+/-- The Higgs rung residue (V532, the booked decimal as an exact rational) is
+no loop weight: the loop factor has no rational shadow. -/
+theorem higgs_residue_is_no_loop_weight :
+    ((139 / 10000 : ℚ) : ℝ) ≠ 1 / (16 * Real.pi) :=
+  loop_factor_ne_rat (139 / 10000)
+
 /-- No factorial completion of the booked word counts equals the loop target: the two
 completions Section 7 prints, `3^10 / 10!` and `S_10 / 10!` with `S_10 = 55326` from the
 booked word book (`Data.wordBook`, `Words.S`), differ from `1 / (16 * Real.pi)`, because

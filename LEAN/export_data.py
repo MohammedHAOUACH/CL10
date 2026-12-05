@@ -1879,6 +1879,152 @@ over the five input kinds is excluded from the book. Decided by
     ]
 
 
+def v532_books():
+    """The twelve-rung mass ruler of `V532_barreau_dix_masses_reel`
+    (`experiments/root_rebuild/V532_barreau_dix_masses_reel/results/`
+    `v532_barreau_dix_masses_reel.json`), booked as exact integers: the
+    twelve `data.t1_census` masses in eV — the printed decimals are exact at
+    four decimals of GeV, so every row is an exact integer number of eV —
+    the same twelve `data.t1_census` rung residues scaled by `10^4`, and the
+    booked slot `data.t2_fente` (its two bounds in eV, its member list).
+
+    Asserted against the artefact before emission, in exact `Fraction`
+    arithmetic on the printed decimals (no float judges): each booked mass is
+    the printed decimal times `10^9`; each booked residue is
+    `(barreau - nearest integer) x 10^4` of its row; filtering the booked
+    masses through the booked bounds reproduces the artefact's
+    `data.t2_fente.membres`; the `m_H` residue is the unique smallest in
+    absolute value; and the printed coverage and `m_H/m_B` ratio are within
+    `1e-4` of the booked bounds and the declared datum
+    (`149.265/93.284`, `125.2/118.0`). Decided by
+    `CL10.Law.rung10_slot_membership_decided`,
+    `CL10.Law.higgs_residue_unique_minimum` and
+    `CL10.Law.rung10_higgs_over_carrier_is_the_datum` (`V532`); nothing here
+    measures anything new, the pass reads the archived artefact only.
+    """
+    doc = archive_json("V532_barreau_dix_masses_reel")["data"]
+    assert doc["status"] == "BARREAU-DIX-SATURE", doc["status"]
+    rows = doc["t1_census"]
+    assert len(rows) == 12 and len({r["masse"] for r in rows}) == 12
+    masses, residues = [], []
+    for r in rows:
+        m_ev = Fraction(repr(r["m_GeV"])) * 10 ** 9
+        assert m_ev.denominator == 1, r
+        res = (Fraction(repr(r["barreau"])) - round(float(r["barreau"]))) \
+            * 10 ** 4
+        assert res.denominator == 1, r
+        masses.append((r["masse"], int(m_ev)))
+        residues.append((r["masse"], int(res)))
+    fente = doc["t2_fente"]
+    lo, hi = [Fraction(repr(v)) * 10 ** 9 for v in fente["fente_GeV"]]
+    assert lo.denominator == 1 and hi.denominator == 1
+    bounds = [int(lo), int(hi)]
+    members = [n for n, m in masses if bounds[0] <= m <= bounds[1]]
+    assert members == fente["membres"], (members, fente["membres"])
+    assert [n for n, _ in masses] == [r["masse"] for r in rows]
+    hres = dict(residues)["m_H"]
+    assert all(hres < abs(v) for n, v in residues if n != "m_H"), residues
+    assert abs(Fraction(repr(fente["facteur_couverture"]))
+               - Fraction(bounds[1], bounds[0])) < Fraction(1, 10 ** 4)
+    assert abs(Fraction(repr(fente["m_H_sur_mB"]))
+               - Fraction(1252, 10) / Fraction(118, 1)) < Fraction(1, 10 ** 4)
+    assert Fraction(125200000000, 118000000000) == Fraction(313, 295)
+
+    def rows_str(book):
+        return lrows(['("%s", %d)' % (n, v) for n, v in book])
+
+    return [
+        ("""The twelve booked rung masses of the mass ruler (`V532`,
+`data.t1_census`), as exact integers in eV, in the artefact's census order;
+the printed decimals are exact at four decimals of GeV, so each row is an
+exact integer number of eV (asserted against the artefact before emission).
+The slot census on this book — the booked bounds below — reproduces the
+booked member list, and it is decided in the kernel by
+`CL10.Law.rung10_slot_membership_decided`.""",
+         "rungRulerEeV", "List (String × Nat)", rows_str(masses)),
+        ("""The same twelve rows of `V532` (`data.t1_census`), the rung
+residues `barreau - nearest integer` scaled by `10^4`, exact integers, in the
+artefact's census order and asserted row by row against it before emission;
+the `m_H` entry is the unique smallest in absolute value, decided by
+`CL10.Law.higgs_residue_unique_minimum` — the ruler resolves exactly one
+mass.""",
+         "rungResiduesScaled", "List (String × Int)", rows_str(residues)),
+        ("""The booked slot bounds of the mass ruler (`V532`,
+`data.t2_fente.fente_GeV`, `93.284` and `149.265`), as exact integers in eV;
+with `CL10.Data.rungRulerEeV` they are the filter of
+`CL10.Law.rung10_slot_membership_decided`.""",
+         "rungSlotBoundsEeV", "List Nat", ln(bounds)),
+        ("""The booked members of the slot (`V532`, `data.t2_fente.membres`):
+the mass names the filter of the booked ruler through the booked bounds
+selects — exactly one, the Higgs — asserted against the artefact before
+emission and decided in the kernel by
+`CL10.Law.rung10_slot_membership_decided`.""",
+         "rungSlotMembers", "List String",
+         "[" + ", ".join('"%s"' % m for m in members) + "]"),
+    ]
+
+
+def v125_books():
+    """The two booked CP requirements of `V125_cp_flux_washout`
+    (`experiments/baryogenesis/V125_cp_flux_washout/results/`
+    `v125_cp_flux_washout.json`): the `(Phi_required, J_required)` rational
+    pairs of `data.asymmetry.cases["atmospheric y"]` and
+    `data.asymmetry.cases["out-of-equilibrium y"]`, each booked as the exact
+    rational its printed decimal is (the house `rat` round-trip), and the
+    flux the bond layer admits, `data.J_available_max`.
+
+    Asserted before emission in exact `Fraction` arithmetic: each booked
+    rational equals the artefact decimal, each booked `Phi/J` multiplier is
+    within `1e-7` relative of `4` (the same quadruple on both branches), and
+    the booked maximum covers each requirement by more than two orders of
+    magnitude. Decided by `cp_flux_is_four_times_J_on_both_branches` and
+    `cp_flux_budget_exceeds_both_requirements` (`V125`); the pass reads the
+    archived artefact only and measures nothing new."""
+    doc = archive_json("V125_cp_flux_washout")["data"]
+    cases = doc["asymmetry"]["cases"]
+    atm, ooeq = cases["atmospheric y"], cases["out-of-equilibrium y"]
+    maxj = Fraction(repr(doc["J_available_max"]))
+    books = {"atm": (Fraction(repr(atm["Phi_required_rad"])),
+                      Fraction(repr(atm["J_required"]))),
+             "ooeq": (Fraction(repr(ooeq["Phi_required_rad"])),
+                      Fraction(repr(ooeq["J_required"])))}
+    eps = Fraction(1, 10 ** 7)
+    for key, (phi, j) in books.items():
+        assert abs(phi - 4 * j) < phi * eps, key       # the multiplier is 4
+    assert abs(maxj - Fraction(1, 4)) < Fraction(1, 10 ** 16)
+    assert maxj > books["atm"][0] * 100 and maxj > books["ooeq"][0] * 100
+
+    def rl(f):
+        return "%d / %d" % (f.numerator, f.denominator)
+
+    return [
+        ("""The booked CP requirement of the atmospheric branch of `V125`
+(`data.asymmetry.cases["atmospheric y"]`): the pair
+`(Phi_required_rad, J_required)` as the exact rationals their printed
+decimals are (house round-trip asserted against the artefact). Its
+`Phi/J` multiplier is `4` to better than one part in `10^7`, the same
+multiplier as the out-of-equilibrium branch —
+`cp_flux_is_four_times_J_on_both_branches`.""",
+         "cpFluxAtm", "Rat × Rat",
+         "(%s, %s)" % (rl(books["atm"][0]), rl(books["atm"][1]))),
+        ("""The booked CP requirement of the out-of-equilibrium branch of
+`V125` (`data.asymmetry.cases["out-of-equilibrium y"]`), same shape and same
+exact-rational rule as `CL10.Data.cpFluxAtm`, asserted against the artefact
+before emission; its `Phi/J` multiplier agrees with the atmospheric branch's
+to better than one part in `10^7`
+(`cp_flux_is_four_times_J_on_both_branches`).""",
+         "cpFluxOoeq", "Rat × Rat",
+         "(%s, %s)" % (rl(books["ooeq"][0]), rl(books["ooeq"][1]))),
+        ("""The flux the bond layer admits (`V125`, `data.J_available_max`):
+the maximum of the booked `holonomy_abs` column, booked as the exact rational
+its printed decimal is. It covers both booked requirements by more than two
+orders of magnitude —
+`cp_flux_budget_exceeds_both_requirements` — so the carrier is
+not short of phase; the value is.""",
+         "cpFluxMax", "Rat", rl(maxj)),
+    ]
+
+
 def rank_books():
     """The books of the exact-ranks pass (`CL10/Ranks.lean`): the Majorana
     intertwiner of the official `V117_real_form` artefact (`data.T1`:
@@ -2135,7 +2281,8 @@ def main():
         in value_books() + composition_books(fam, closed_names)
         + law_books() + root_books() + molien_books()
         + scan_books() + gravity_books() + rank_books() + v572_books()
-        + v573_books() + v574_books())
+        + v573_books() + v574_books()
+        + v532_books() + v125_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")
