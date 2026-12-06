@@ -1,0 +1,692 @@
+{
+  "experiment": "V577_vraies_valeurs_barres_du_monde",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "VRAIES-VALEURS-DEUX-ATTERISSAGES-DEUX-BARRES",
+  "verdict": "VRAIES-VALEURS-DEUX-ATTERISSAGES-DEUX-BARRES",
+  "pass": true,
+  "smoke": false,
+  "duree_s": 0.536,
+  "checks": [
+    {
+      "name": "T0a : les 20 membres de A (verbatim V575/V576) sont re-ancres et les 6 operandes de la regle close se recomputent depuis les identites bookees des livres ? VRAI",
+      "pass": true,
+      "detail": "regle recomputee : [2, 3, 5, 10, 11, 60]"
+    },
+    {
+      "name": "T0b : les 13 valeurs vraies de C sont des litteraux epingles de leurs sources et les 13 decimales bookees sont lues de leurs artefacts ? VRAI",
+      "pass": true,
+      "detail": "13 litteraux ; 13 decimales lues"
+    },
+    {
+      "name": "T0c : les huit controles sur la liste close de V574 reproduisent exactement les valeurs epinglees ? VRAI",
+      "pass": true,
+      "detail": "mesure : {'1/5': 3, '5/3': 3, '1/2': 7, '1/3': 5, '2/3': 3, '3/2': 3, '3/5': 3, '1/(16*pi)': 0}"
+    },
+    {
+      "name": "T0c-bis : l'audit des lectures reproduit l'inscription (huit fideles, quatre d'une revision plus ancienne - tau/W/Z/t - une demi-unite - s) ? VRAI",
+      "pass": true,
+      "detail": "mesure : {'fidele': 8, 'revision_plus_ancienne': 4, 'demi_unite': 1} ; perimees : ['m_W', 'm_Z', 'm_t', 'm_tau'] ; demi-unite : ['m_s']"
+    },
+    {
+      "name": "T0d : G3 (b != 0, |a|,|b| <= 12, 1 <= c <= 60 - bornes gelees de V574) enumere 36000 lignes et ne rend AUCUNE egalite rationnelle sur C ? VRAI",
+      "pass": true,
+      "detail": "36000 lignes enumerees, 0 hits"
+    },
+    {
+      "name": "E1 : les deux atterrissages bookees tiennent sur les valeurs vraies (m_H par G1 626/5, Omega h^2 par G1 3/25, une ligne chacun) ? VRAI",
+      "pass": true,
+      "detail": "mesure : {'m_H': ['G1 626/5'], 'Omega h^2': ['G1 3/25']}"
+    },
+    {
+      "name": "E2 : exactement deux cibles de C ont des lignes dans leur barre du monde (m_s 2 lignes nommees, m_t 1 ligne nommee, passage d'un cheveu) ? VRAI",
+      "pass": true,
+      "detail": "mesure : {'m_H': ['G1 626/5'], 'm_t': ['G1 3457/20'], 'm_s': ['G1 5512/59049', 'G1 5556/59049'], 'Omega h^2': ['G1 3/25']}"
+    },
+    {
+      "name": "E3 : le plus grand ecart sur les valeurs vraies se porte sur m_e a 5,6669 % ? VRAI",
+      "pass": true,
+      "detail": "mesure : m_e a 5.6669 %"
+    },
+    {
+      "name": "E_false : une ligne de la regle close atterrit exactement sur la masse de l'electron a la precision pleine du monde (attendu FAUX) ? VRAI",
+      "pass": true,
+      "detail": "mesure : 0 ligne(s) exacte(s) sur m_e ; la ligne la plus proche est G1 3/5556 a 5.6669 % - RAPPORTee, jamais acceptee"
+    }
+  ],
+  "data": {
+    "liste_A": [
+      [
+        6,
+        "Data.scanGuardV549[2]"
+      ],
+      [
+        8,
+        "Data.quotientHits"
+      ],
+      [
+        20,
+        "Data.gravityMotsZeta"
+      ],
+      [
+        25,
+        "Data.rankBook[1]"
+      ],
+      [
+        36,
+        "Data.rankBook[6]"
+      ],
+      [
+        45,
+        "Data.pairs45 (recroisee)"
+      ],
+      [
+        55,
+        "Data.rankBook[0]"
+      ],
+      [
+        63,
+        "CL10/Loop.lean kTable_card"
+      ],
+      [
+        626,
+        "Data.quotientBook"
+      ],
+      [
+        990,
+        "Nat.choose 45 2"
+      ],
+      [
+        1090,
+        "Data.gravityMotsTraceless"
+      ],
+      [
+        1110,
+        "Data.gravityMotsCinq"
+      ],
+      [
+        3457,
+        "artefact V573 classes_livres_surv.HORS-LIVRES"
+      ],
+      [
+        5512,
+        "Data.scanGuardV549[1]"
+      ],
+      [
+        5556,
+        "Data.scanGuardV549[0]"
+      ],
+      [
+        6510,
+        "LEAN/bz_residuals.json mass_ratio.n_candidates"
+      ],
+      [
+        11064,
+        "Data.scanGuardV549[3]"
+      ],
+      [
+        36217,
+        "artefact V573 classes_livres_surv, somme des six livres"
+      ],
+      [
+        59049,
+        "Data.wordBook niveau 10 (CL10/Loop.lean kTable_total)"
+      ],
+      [
+        195625,
+        "Nat.choose 626 2"
+      ]
+    ],
+    "regle_operandes": [
+      [
+        2,
+        "operando de ln 90 = ln 2 + ln 45 (forme fermee bookee)"
+      ],
+      [
+        3,
+        "operando de ln 45 = 2 ln 3 + ln 5 (forme fermee bookee)"
+      ],
+      [
+        5,
+        "operando de ln 45 = 2 ln 3 + ln 5 (forme fermee bookee)"
+      ],
+      [
+        10,
+        "operando de C(10,2)=45 (tissu binomial booke)"
+      ],
+      [
+        11,
+        "operando de C(11,2)=55 (tissu binomial booke)"
+      ],
+      [
+        60,
+        "operando du double cover 2 · 60 (pli A.3)"
+      ]
+    ],
+    "liste_C": [
+      [
+        "m_H",
+        "626/5",
+        "11/100",
+        "PDG 2024 table machine mass_width_2024.txt (H)"
+      ],
+      [
+        "m_W",
+        "80369/1000",
+        "13/1000",
+        "PDG 2024 table machine mass_width_2024.txt (W)"
+      ],
+      [
+        "m_Z",
+        "22797/250",
+        "1/500",
+        "PDG 2024 table machine mass_width_2024.txt (Z)"
+      ],
+      [
+        "m_t",
+        "17257/100",
+        "29/100",
+        "PDG 2024 table machine mass_width_2024.txt (t)"
+      ],
+      [
+        "m_b",
+        "4183/1000",
+        "7/1000",
+        "PDG 2024 table machine mass_width_2024.txt (b)"
+      ],
+      [
+        "m_c",
+        "1273/1000",
+        "1/200",
+        "PDG 2024 table machine mass_width_2024.txt (c)"
+      ],
+      [
+        "m_tau",
+        "177693/100000",
+        "9/100000",
+        "PDG 2024 table machine mass_width_2024.txt (tau)"
+      ],
+      [
+        "m_mu",
+        "211316751/2000000000",
+        "23/10000000000",
+        "PDG 2024 table machine mass_width_2024.txt (mu)"
+      ],
+      [
+        "m_s",
+        "187/2000",
+        "1/1250",
+        "PDG 2024 table machine mass_width_2024.txt (s)"
+      ],
+      [
+        "m_u",
+        "27/12500",
+        "7/100000",
+        "PDG 2024 table machine mass_width_2024.txt (u, MSbar a 2 GeV)"
+      ],
+      [
+        "m_e",
+        "10219979/20000000000",
+        "3/20000000000000",
+        "PDG 2024 table machine mass_width_2024.txt (e)"
+      ],
+      [
+        "v",
+        "615549/2500",
+        "1/10000",
+        "G_F booke (1.1663787e-05), v = (2*sqrt(1/2) G_F)^-1/2 - derivation"
+      ],
+      [
+        "Omega h^2",
+        "3/25",
+        "3/2500",
+        "Planck 2018 VI, A&A 641, A6, Table 1 (TT,TE,EE+lowE+lensing)"
+      ]
+    ],
+    "hors_C_consignees": [
+      [
+        "plafond LZ",
+        "constante derivee de V193 (publication referencee [54]) - pas une mesure du monde, hors C"
+      ],
+      [
+        "croisement officiel",
+        "lecture propre de la construction (V202) - hors C"
+      ],
+      [
+        "Phi requis atmospherique",
+        "lecture propre de la construction (V125) - hors C"
+      ],
+      [
+        "Phi requis hors-equilibre",
+        "lecture propre de la construction (V125) - hors C"
+      ]
+    ],
+    "multiplicites_controles": {
+      "1/5": 3,
+      "5/3": 3,
+      "1/2": 7,
+      "1/3": 5,
+      "2/3": 3,
+      "3/2": 3,
+      "3/5": 3,
+      "1/(16*pi)": 0
+    },
+    "audit_lectures": {
+      "m_H": [
+        "626/5",
+        "626/5",
+        "fidele"
+      ],
+      "m_W": [
+        "80377/1000",
+        "80369/1000",
+        "revision_plus_ancienne"
+      ],
+      "m_Z": [
+        "227969/2500",
+        "22797/250",
+        "revision_plus_ancienne"
+      ],
+      "m_t": [
+        "345/2",
+        "17257/100",
+        "revision_plus_ancienne"
+      ],
+      "m_b": [
+        "209/50",
+        "4183/1000",
+        "fidele"
+      ],
+      "m_c": [
+        "127/100",
+        "1273/1000",
+        "fidele"
+      ],
+      "m_tau": [
+        "88843/50000",
+        "177693/100000",
+        "revision_plus_ancienne"
+      ],
+      "m_mu": [
+        "5283/50000",
+        "211316751/2000000000",
+        "fidele"
+      ],
+      "m_s": [
+        "93/1000",
+        "187/2000",
+        "demi_unite"
+      ],
+      "m_u": [
+        "11/5000",
+        "27/12500",
+        "fidele"
+      ],
+      "m_e": [
+        "511/1000000",
+        "10219979/20000000000",
+        "fidele"
+      ],
+      "v": [
+        "12311/50",
+        "615549/2500",
+        "fidele"
+      ],
+      "Omega h^2": [
+        "3/25",
+        "3/25",
+        "fidele"
+      ]
+    },
+    "n_grammaire_jugee": 676,
+    "atterrissages": {
+      "m_H": [
+        "G1 626/5"
+      ],
+      "m_W": [],
+      "m_Z": [],
+      "m_t": [],
+      "m_b": [],
+      "m_c": [],
+      "m_tau": [],
+      "m_mu": [],
+      "m_s": [],
+      "m_u": [],
+      "m_e": [],
+      "v": [],
+      "Omega h^2": [
+        "G1 3/25"
+      ]
+    },
+    "dans_barre": {
+      "m_H": [
+        "G1 626/5"
+      ],
+      "m_W": [],
+      "m_Z": [],
+      "m_t": [
+        "G1 3457/20"
+      ],
+      "m_b": [],
+      "m_c": [],
+      "m_tau": [],
+      "m_mu": [],
+      "m_s": [
+        "G1 5512/59049",
+        "G1 5556/59049"
+      ],
+      "m_u": [],
+      "m_e": [],
+      "v": [],
+      "Omega h^2": [
+        "G1 3/25"
+      ]
+    },
+    "proche_abord": {
+      "m_H": [
+        "626/5",
+        "G1 626/5",
+        "0.000000",
+        1,
+        "G1 626/5",
+        1,
+        "G1 626/5"
+      ],
+      "m_W": [
+        "313/4",
+        "G1 626/8",
+        "2.636589",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "m_Z": [
+        "1378/15",
+        "G1 5512/60",
+        "0.744250",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "m_t": [
+        "3457/20",
+        "G1 3457/20",
+        "0.162253",
+        0,
+        "",
+        1,
+        "G1 3457/20"
+      ],
+      "m_b": [
+        "25/6",
+        "G1 25/6",
+        "0.390469",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "m_c": [
+        "5/4",
+        "G1 25/20",
+        "1.806756",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "m_tau": [
+        "555/313",
+        "G1 1110/626",
+        "0.211998",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "m_mu": [
+        "6/55",
+        "G1 6/55",
+        "3.248709",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "m_s": [
+        "5512/59049",
+        "G1 5512/59049",
+        "0.164488",
+        0,
+        "",
+        2,
+        "G1 5512/59049;G1 5556/59049"
+      ],
+      "m_u": [
+        "25/11064",
+        "G1 25/11064",
+        "4.610214",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "m_e": [
+        "1/1852",
+        "G1 3/5556",
+        "5.666911",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "v": [
+        "3688/15",
+        "G1 11064/45",
+        "0.143341",
+        0,
+        "",
+        0,
+        ""
+      ],
+      "Omega h^2": [
+        "3/25",
+        "G1 3/25",
+        "0.000000",
+        1,
+        "G1 3/25",
+        1,
+        "G1 3/25"
+      ]
+    },
+    "n_cibles_avec_att": 2,
+    "n_cibles_dans_barre": 4,
+    "max_proche": [
+      "m_e",
+      "5.6669"
+    ],
+    "big_gaps": [
+      [
+        "m_e",
+        3,
+        5556,
+        "268149723",
+        "4731850277"
+      ],
+      [
+        "m_u",
+        25,
+        11064,
+        "3443",
+        "74682"
+      ],
+      [
+        "m_mu",
+        6,
+        55,
+        "25171913",
+        "774828087"
+      ],
+      [
+        "m_W",
+        626,
+        8,
+        "2119",
+        "80369"
+      ],
+      [
+        "m_c",
+        25,
+        20,
+        "23",
+        "1273"
+      ],
+      [
+        "m_Z",
+        5512,
+        60,
+        "509",
+        "68391"
+      ],
+      [
+        "m_b",
+        25,
+        6,
+        "49",
+        "12549"
+      ],
+      [
+        "m_tau",
+        1110,
+        626,
+        "39303",
+        "18539303"
+      ],
+      [
+        "m_s",
+        5512,
+        59049,
+        "18163",
+        "11042163"
+      ],
+      [
+        "m_t",
+        3457,
+        20,
+        "28",
+        "17257"
+      ],
+      [
+        "v",
+        11064,
+        45,
+        "2647",
+        "1846647"
+      ],
+      [
+        "m_H",
+        626,
+        5,
+        "0",
+        "1"
+      ],
+      [
+        "Omega h^2",
+        3,
+        25,
+        "0",
+        "1"
+      ]
+    ],
+    "big_gaps_top5": [
+      [
+        "m_e",
+        3,
+        5556,
+        "268149723",
+        "4731850277"
+      ],
+      [
+        "m_u",
+        25,
+        11064,
+        "3443",
+        "74682"
+      ],
+      [
+        "m_mu",
+        6,
+        55,
+        "25171913",
+        "774828087"
+      ],
+      [
+        "m_W",
+        626,
+        8,
+        "2119",
+        "80369"
+      ],
+      [
+        "m_c",
+        25,
+        20,
+        "23",
+        "1273"
+      ]
+    ],
+    "reponse_bookee": "VRAIES-VALEURS-DEUX-ATTERISSAGES-DEUX-BARRES",
+    "seuil": "tolerance 0 (egalite exacte en Fraction) ; barre = l'erreur symetrique publiee de la source",
+    "status_book": "VRAIES-VALEURS-DEUX-ATTERISSAGES-DEUX-BARRES",
+    "checks": [
+      {
+        "name": "T0a : les 20 membres de A (verbatim V575/V576) sont re-ancres et les 6 operandes de la regle close se recomputent depuis les identites bookees des livres ? VRAI",
+        "pass": true,
+        "detail": "regle recomputee : [2, 3, 5, 10, 11, 60]"
+      },
+      {
+        "name": "T0b : les 13 valeurs vraies de C sont des litteraux epingles de leurs sources et les 13 decimales bookees sont lues de leurs artefacts ? VRAI",
+        "pass": true,
+        "detail": "13 litteraux ; 13 decimales lues"
+      },
+      {
+        "name": "T0c : les huit controles sur la liste close de V574 reproduisent exactement les valeurs epinglees ? VRAI",
+        "pass": true,
+        "detail": "mesure : {'1/5': 3, '5/3': 3, '1/2': 7, '1/3': 5, '2/3': 3, '3/2': 3, '3/5': 3, '1/(16*pi)': 0}"
+      },
+      {
+        "name": "T0c-bis : l'audit des lectures reproduit l'inscription (huit fideles, quatre d'une revision plus ancienne - tau/W/Z/t - une demi-unite - s) ? VRAI",
+        "pass": true,
+        "detail": "mesure : {'fidele': 8, 'revision_plus_ancienne': 4, 'demi_unite': 1} ; perimees : ['m_W', 'm_Z', 'm_t', 'm_tau'] ; demi-unite : ['m_s']"
+      },
+      {
+        "name": "T0d : G3 (b != 0, |a|,|b| <= 12, 1 <= c <= 60 - bornes gelees de V574) enumere 36000 lignes et ne rend AUCUNE egalite rationnelle sur C ? VRAI",
+        "pass": true,
+        "detail": "36000 lignes enumerees, 0 hits"
+      },
+      {
+        "name": "E1 : les deux atterrissages bookees tiennent sur les valeurs vraies (m_H par G1 626/5, Omega h^2 par G1 3/25, une ligne chacun) ? VRAI",
+        "pass": true,
+        "detail": "mesure : {'m_H': ['G1 626/5'], 'Omega h^2': ['G1 3/25']}"
+      },
+      {
+        "name": "E2 : exactement deux cibles de C ont des lignes dans leur barre du monde (m_s 2 lignes nommees, m_t 1 ligne nommee, passage d'un cheveu) ? VRAI",
+        "pass": true,
+        "detail": "mesure : {'m_H': ['G1 626/5'], 'm_t': ['G1 3457/20'], 'm_s': ['G1 5512/59049', 'G1 5556/59049'], 'Omega h^2': ['G1 3/25']}"
+      },
+      {
+        "name": "E3 : le plus grand ecart sur les valeurs vraies se porte sur m_e a 5,6669 % ? VRAI",
+        "pass": true,
+        "detail": "mesure : m_e a 5.6669 %"
+      },
+      {
+        "name": "E_false : une ligne de la regle close atterrit exactement sur la masse de l'electron a la precision pleine du monde (attendu FAUX) ? VRAI",
+        "pass": true,
+        "detail": "mesure : 0 ligne(s) exacte(s) sur m_e ; la ligne la plus proche est G1 3/5556 a 5.6669 % - RAPPORTee, jamais acceptee"
+      }
+    ]
+  },
+  "wall_time": 0.536
+}

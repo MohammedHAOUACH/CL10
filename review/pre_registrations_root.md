@@ -16452,3 +16452,115 @@ depuis l'incident consigné de la suite 17)
   regle_operandes, liste_B, multiplicites_controles, multiplicites_nature,
   proche_abord, max_abord, auto_referente}`. Le runner lit `status`, `pass`,
   `tier` depuis ce JSON.
+
+## V577 - vraies-valeurs-barres-du-monde (booking 2026-12-05, ordre auteur
+« trouve une solution LEAN pour les autres ecarts surtout les plus grand » ;
+162e expérience ; programme relecture, tier 3 ; réservations
+review/pre_registrations_root.md, V577 ; jugement en exact uniquement —
+`fractions.Fraction` et entiers, aucune float ne juge, précédents
+V572/V573/V574/V575/V576 ; imports standard uniquement, aucun GPU, aucun
+import du paquet `cl10` ; la batterie complète n'est pas relancée, règle debout
+depuis l'incident consigné de la suite 17)
+
+- COMMANDE. « trouve une solution LEAN pour les autres ecarts surtout les plus
+grand », 05/12/2026, avec l'interjection auteur : « peut etre il y a une erruer
+dans leur genenration ou dans les valeur mesurer reale charehce bien sur internet
+les vrai valeurs ». La suspicion porte sur les valeurs, pas sur la règle : cette
+expérience est donc d'abord un audit des quatorze valeurs de la liste B adossées
+à une mesure du monde, contre les sources primaires cherchées sur internet, puis
+la décision exacte de la règle close sur ces valeurs vraies, et sur leurs barres.
+
+- AUDIT DES SOURCES (mesuré sur les sources primaires, consigné avant exécution).
+`PDG 2024` = S. Navas et al., Phys. Rev. D 110, 030001 (2024), table machine
+`mass_width_2024.txt` (pdgweb.lbl.gov) ; `Planck 2018 VI` = A&A 641, A6, Table 1
+(TT,TE,EE+lowE+lensing) ; `v` est dérivé du `G_F` booké (`(√2 G_F)^-1/2`).
+Les décimales bookées par la maison sont les valeurs vraies lues à leur propre
+précision pour huit d'entre elles — `e` (0.000511 ← 5.1099895000e-04), `mu`
+(0.10566 ← 1.056583755e-01), `c` (1.27 ← 1.273), `b` (4.18 ← 4.183), `u`
+(0.0022 ← 2.16e-03), `H` (125.2 ← 1.2520e+02), `v` (246.22 ← 246.2196),
+`Omega h^2` (0.12 ← 0.1200). Quatre sont d'une révision plus ancienne que la
+table 2024 : `tau` (booké 1.77686, source 1.77693), `W` (booké 80.377, source
+80.369), `Z` (booké 91.1876, source 91.1880), `t` (booké 172.5, source 172.57).
+Une est à la demi-unité du dernier chiffre imprimé : `s` (booké 0.093, source
+0.0935 — égalité au demi-unité, consignée comme telle). Aucune de ces dérives
+n'explique les grands écarts : la plus grosse dérive de lecture, `u` (1,85 %),
+reste sous le plus petit des grands écarts. Aucune erreur de génération n'est
+donnée à ce jour ; les trois valeurs propres de la construction (croisement,
+`phi_atm`, `phi_ooeq`) ne sont pas des mesures du monde et restent sur leurs
+artefacts, auditées par la certification debout.
+
+- LISTE C, CLOSE À L'INSCRIPTION (les valeurs vraies, ratios exacts des chiffres
+des sources ; la barre est l'erreur symétrique publiée, en unités de la source).
+
+| cible | valeur vraie (exacte) | barre | source |
+|---|---|---|---|
+| `m_H` | 12520/100 | 11/100 | PDG 2024 table machine (H) |
+| `m_W` | 80369/1000 | 13/1000 | PDG 2024 table machine (W) |
+| `m_Z` | 911880/10000 | 20/10000 | PDG 2024 table machine (Z) |
+| `m_t` | 17257/100 | 29/100 | PDG 2024 table machine (t) |
+| `m_b` | 4183/1000 | 7/1000 | PDG 2024 table machine (b) |
+| `m_c` | 1273/1000 | 5/1000 | PDG 2024 table machine (c) |
+| `m_tau` | 177693/100000 | 9/100000 | PDG 2024 table machine (tau) |
+| `m_mu` | 1056583755/10^10 | 23/10^10 | PDG 2024 table machine (mu) |
+| `m_s` | 935/10000 | 8/10000 | PDG 2024 table machine (s) |
+| `m_d` | — (hors C : la règle n'a jamais été jugée sur `d`) | | |
+| `m_u` | 216/100000 | 7/100000 | PDG 2024 table machine (u, MSbar à 2 GeV) |
+| `m_e` | 51099895000/10^14 | 15/10^14 | PDG 2024 table machine (e) |
+| `v` | 2462196/10000 | 1/10000 | `G_F` booké, dérivé |
+| `Omega h^2` | 1200/10000 | 12/10000 | Planck 2018 VI, Table 1 |
+
+Treize cibles. Les décimales bookées de la maison ne sont pas jugées : elles sont
+le point de contrôle T0c-bis ci-dessous. Les trois lectures propres de la
+construction et le plafond LZ (constante dérivée, publication référencée [54])
+restent hors de C, consignés à part.
+
+- LISTE ET GRAMMAIRE, GELÉES. Liste = V576 verbatim : les vingt membres de V575
+(ancres relues à l'exécution) + les six opérandes de la règle close (2, 3, 5, 10,
+11, 60), chacun re-ancré en recomputant son identité bookée depuis les livres.
+Grammaire gelée de V574 : G1 rapport `p/q` de deux entiers DISTINCTS (650 lignes),
+G2 inverse `1/q` (26 lignes), G3 `(a+b*sqrt(5))/c` avec `b != 0`, `|a|,|b| <= 12`,
+`1 <= c <= 60` — 36 000 lignes, zéro coup, garde T0d debout depuis V575/V576.
+Total jugé : 676 lignes G1+G2.
+
+- CONTRÔLES ÉPINGLÉS. Les huit de V574, sur la liste close de V574 : `1/5` → 3 ;
+`5/3` → 3 ; `1/2` → 7 ; `1/3` → 5 ; `2/3`, `3/2`, `3/5` → 3 chacun ; `1/(16*pi)`
+→ 0 par l'argument épinglé. Deux contrôles de plus, bookés ici : les deux
+atterrissages de V576 doivent se retrouver sur les valeurs vraies — `m_H` par
+`626/5` (le central PDG est 125,20 = `626/5` exactement) et `Omega h^2` par
+`3/25` (le central Planck est 0,1200 = `3/25` exactement) — une ligne chacun.
+
+- RÉPONSE MESURÉE ATTENDUE, FIXÉE À L'INSCRIPTION avant toute exécution, recalculée
+par une voie indépendante avant l'inscription (si l'exécution divergeait, la
+divergence serait LE mesuré booké, consigné, pas un re-fit) : statut
+**`VRAIES-VALEURS-DEUX-ATTERISSAGES-DEUX-BARRES`**, `pass=true`. Exactement **deux
+atterrissages** sur C : `m_H` par `G1 626/5`, `Omega h^2` par `G1 3/25` — les deux
+contrôles, une ligne chacun ; les onze autres cibles à zéro. Lignes **dans la
+barre du monde** : exactement deux cibles — `m_s` (2 lignes : `G1 5512/59049` et
+`G1 5556/59049`) et `m_t` (1 ligne : `G1 3457/20`, à 0,1623 % pour une barre à
+0,1681 % — le passage est d'un cheveu, consigné comme tel) ; les onze autres à
+zéro, `m_u` au plus près d'y entrer (4,6102 % pour une barre à 3,2407 %). Plus
+grand écart sur les valeurs vraies : `m_e` à **5,6669 %** (barre ±2,9e-08 %),
+devant `m_u` 4,6102 %, `m_mu` 3,2487 %, `m_W` 2,6366 %, `m_c` 1,8068 %. Les
+décimales bookées reproduisent les sources pour huit cibles, sont d'une révision
+plus anciennes pour `tau`/`W`/`Z`/`t`, et `s` est à la demi-unité.
+
+- GARDES T0. T0a les vingt ancres se relisent et les six opérandes se recomputent.
+T0b les treize valeurs vraies sont les littéraux épinglés de leurs sources, avec
+citation dans le docstring du livre. T0c les huit contrôles épinglés reproduisent ;
+T0c-bis l'audit des lectures ci-dessus se reproduit (huit fidèles, quatre périmées,
+une demi-unité). T0d G3 ne rend aucune égalité rationnelle. E_true bookées (attendu
+VRAI) : (1) les deux atterrissages tiennent sur les valeurs vraies ; (2) exactement
+deux cibles ont des lignes dans leur barre ; (3) le plus grand écart se porte sur
+`m_e`. E_false bookée (attendu FAUX) : une ligne de la règle close atterrit
+exactement sur la masse de l'électron à la précision pleine du monde.
+
+- LEAN CONSIGNÉ. `export_data.py` : `Data.trueValueTable`, assert-then-export sur
+le JSON de l'expérience (précédents `predictorLandingTable` /
+`predictorAnchoredLandings`). `CL10/Select`, après `predictor_lands_on_two_anchored_targets` :
+`true_values_land_on_exactly_two` (`decide` sur le littéral booké, précédent
+`predictor_lands_on_two_anchored_targets`) ; `no_closed_line_enters_the_other_eleven_bars`
+et `the_two_bars_hold_the_lines_named` — closes sur entiers mis à l'échelle (`Nat`),
+moteur consigné tel que mesuré ; contingence bookée : si `decide` plafonne au-delà
+de 60 s, la forme sur entiers mis à l'échelle reste, le moteur passe à
+`native_decide` et la cellule de répartition suit le mesuré. Numérotation : 162e
+expérience, 487e arborescence. Rollback : ledger 10166 → 10179.

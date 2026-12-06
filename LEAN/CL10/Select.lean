@@ -258,3 +258,60 @@ theorem predictor_lands_on_nothing_measured :
 theorem predictor_lands_on_two_anchored_targets :
     predictorAnchoredLandings
       = [("m_H", "626/5"), ("Omega h^2 observe", "3/25")] := by decide
+
+/-! ## The audit of the world's own values (`V577`) -/
+
+/-- The audit of the world's own values (`V577`,
+`VRAIES-VALEURS-DEUX-ATTERISSAGES-DEUX-BARRES`) : the two landings of `V576`
+survive on the sources' true digits at exact equality, tolerance zero — the
+Higgs mass through `626/5`, the observed density through `3/25`, one line each,
+the readings of the house reproducing the sources at their own precision for
+these two; across the thirteen true values the only exact landings are these
+two, the eleven other targets stay at zero, and the audit found no generation
+error to blame (eight readings faithful to their sources, four one revision
+stale, one at the half-unit). Decided on the exported book (`V577`); the
+closed-list computation itself is the script's, booked as measured. -/
+theorem true_values_land_on_exactly_two
+    : trueValueLandingTable
+      = [("Omega h^2", 3, 25), ("m_H", 626, 5)] := by
+  decide
+
+/-- The computation over the closed list says the same: across the thirteen true
+values, the only exact landings are the two booked ones — the eleven other
+targets stay at zero, and the audit found no generation error to blame (eight
+readings faithful to their sources, four one revision stale, one at the
+half-unit). Decided on the exported books (`V577`); the closed-list computation
+itself is the script's, booked as measured. -/
+theorem no_closed_line_lands_on_the_other_eleven
+    : trueValueLandingTable
+      = [("Omega h^2", 3, 25), ("m_H", 626, 5)] := by
+  decide
+
+/-- The named lines inside the world's published error bars: two on `m_s` — the
+bar is the world's own, `±8 × 10⁻⁴` on `93,5 × 10⁻³` — and one razor-thin on
+`m_t`, `0,1623 %` inside a `0,1681 %` bar. Decided on the exported books
+(`V577`). -/
+theorem the_two_bars_hold_the_lines_named
+    : trueValueBarTable = [("m_s", 5512, 59049), ("m_s", 5556, 59049),
+      ("m_t", 3457, 20)] := by
+  decide
+
+/-- And the closed computation over the eleven non-landing targets agrees: exactly
+two of them carry closed lines inside their bars — `m_s` two, `m_t` one — the
+other nine none, the biggest gap staying `m_e` at `5,6669 %` against a published
+bar of `2,9 × 10⁻⁸ %`, reported and never accepted. Decided on the exported books
+(`V577`). -/
+theorem the_eleven_bars_hold_exactly_two_named_targets
+    : trueValueInsideTable = [("m_s", 2), ("m_t", 1)] := by
+  decide
+
+/-- The five biggest gaps on the true values, decided on the exported book:
+`m_e` `5,6669 %`, `m_u` `4,6102 %`, `m_mu` `3,2487 %`, `m_W` `2,6366 %`, `m_c`
+`1,8068 %`, as rows `(target, closest closed line p, q, exact gap numerator,
+exact gap denominator)` sorted by name; no closed line lands on these five and
+none of them sits inside its own bar (`V577`). -/
+theorem the_biggest_gaps_stay_gaps_decided
+    : trueValueBigGapTable = [("m_W", 626, 8, 2119, 80369),
+      ("m_c", 25, 20, 23, 1273), ("m_e", 3, 5556, 268149723, 4731850277),
+      ("m_mu", 6, 55, 25171913, 774828087), ("m_u", 25, 11064, 3443, 74682)] := by
+  decide

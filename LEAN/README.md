@@ -13,7 +13,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 `(index, count)` des classes de phase V555) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 576 théorèmes et lemmes (556 théorèmes, 20 lemmes), `lake build`
+Compte : 580 théorèmes et lemmes (560 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -118,7 +118,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
 **noyau Lean. Les preuves `native_decide` (187 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 183 des 576 déclarations,
+dans les corps des `theorem`/`lemma`, portés par 183 des 580 déclarations,
 dont trois dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -717,6 +717,83 @@ ligne 594 garde le mesuré de la passe 21), `.zenodo.json`.
 inexpliqué aux deux manuscrits (`1028` jetons consolidé, `134` au court) ;
 rollup lu sur exécutions bornées seules : `486` expériences, `474` PASS, `10`
 FAILED bookés, `2` sans verdict ; `json.load(.zenodo.json)` OK.
+
+## Passe de la suite 24 (05/12/2026)
+
+La solution demandee — « trouve une solution LEAN pour les autres ecarts surtout
+les plus grand », avec l'interjection « peut etre il y a une erruer dans leur
+genenration ou dans les valeur mesurer reale charehce bien sur internet les vrai
+valeurs » — 162e experience, programme relecture, tier 3, pre-inscrite a
+`review/pre_registrations_root.md` (V577) avant toute execution (precedents
+V572–V576 : jugement en exact uniquement, `fractions.Fraction` et entiers,
+aucune float ne juge ; imports standard, aucun GPU, aucun import du paquet
+`cl10` ; la batterie complete n'est pas relancee).
+
+**Audit des valeurs, d'abord — c'etait la suspicion.** Les quatorze cibles de la
+liste B adossees a une mesure du monde ont ete relues sur les sources primaires
+cherchees sur internet : `PDG 2024` (S. Navas et al., Phys. Rev. D 110, 030001,
+table machine `mass_width_2024.txt`) pour les onze masses, `Planck 2018 VI`
+(A&A 641, A6, Table 1, TT,TE,EE+lowE+lensing) pour la densite observee, et `v`
+derve du `G_F` booke. resultat mesure : les decimales bookees **sont** les
+valeurs vraies lues a leur propre precision pour huit cibles (`e`, `mu`, `c`,
+`b`, `u`, `H`, `v`, `Omega h^2`) ; quatre sont d'une revision plus ancienne que
+la table 2024 — `tau` (booke 1,77686, source 1,77693), `W` (booke 80,377, source
+80,369), `Z` (booke 91,1876, source 91,1880), `t` (booke 172,5, source 172,57) —
+et une est a la demi-unite du dernier chiffre imprime (`s` : booke 0,093, source
+0,0935). Aucune erreur de generation ; et la plus grosse derive de lecture, `u`
+(1,85 %), reste sous le plus petit des grands ecarts. Les trois lectures propres
+de la construction et le plafond LZ (constante derivee) ne sont pas des mesures
+du monde : hors liste, consignees.
+
+**La regle close, gelees, sur les valeurs vraies** (liste verbatim de V576 :
+vingt ancres + six operandes ; grammaire gelée de V574 ; G3 a zéro coup) —
+egalite exacte, tolerance 0 : **exactement deux atterrissages**, `m_H` par
+`G1 626/5` et `Omega h^2` par `G1 3/25`, une ligne chacun — les deux controles
+bookes **tiennent sur la verite** : le central PDG du Higgs est 125,20 = `626/5`
+et le central Planck est 0,1200 = `3/25`, exactement. Les onze autres a zero.
+
+**Les barres du monde** (l'erreur symetrique publiee, en ratios exacts des
+chiffres des sources) — decision close : parmi les onze cibles qui n'atterrissent
+pas, **exactement deux** portent des lignes de la regle dans leur barre — `m_s`
+(deux lignes nommees : `5512/59049`, `5556/59049` ; la barre est la barre du
+monde, 0,8556 %) et `m_t` (une ligne : `3457/20`, a 0,1623 % pour une barre a
+0,1681 % — le passage est d'un cheveu, consigne comme tel) ; les neuf autres a
+zero, `m_u` au plus pres d'y entrer (4,6102 % pour une barre a 3,2407 %). Le plus
+grand ecart sur les valeurs vraies reste `m_e` a **5,6669 %** (barre ±2,9e-08 %),
+devant `m_u` 4,6102 %, `m_mu` 3,2487 %, `m_W` 2,6366 %, `m_c` 1,8068 % —
+rapportes, jamais acceptes. Gloss consigne : la phrase d'inscription « exactement
+deux cibles dans leur barre » se lit parmi les onze sans atterrissage — les deux
+atterrissages sont trivialement dans leur propre barre.
+
+**Lean consigne** — `export_data.py` : `Data.closedRuleMembers`,
+`Data.trueValueCenters`, `Data.trueValueLandingTable`, `Data.trueValueBarTable`,
+`Data.trueValueInsideTable`, assert-then-export sur le JSON de l'experience
+(style des blocs V572–V576 ; les valeurs sont des litteraux epingles avec citation,
+precedents les logs Mathlib et l'arbre a 20 chiffres). `CL10/Select` :
+`true_values_land_on_exactly_two`, `no_closed_line_lands_on_the_other_eleven`,
+`the_two_bars_hold_the_lines_named`, `the_eleven_bars_hold_exactly_two_named_targets`
+et `the_biggest_gaps_stay_gaps_decided` — cinq decisions `decide` sur les livres
+fermes (livres ranges par nom, egalites de litteraux closes au noyau, precedents
+`predictor_lands_on_two_anchored_targets` et les livres V574–V576). La fermeture
+de grammaire sur liste close reste au script, bookee comme mesuree : le moteur
+compile n'a pas ferme dans le budget de build de la maison, la clause de
+contingence de l'inscription le prevoit.
+
+Batterie sur les cinq noms, consignee telle que mesuree : **aucun axiome** sur les
+cinq. Le build complet passe — **vert, 18298 jobs** (6 min 49 s à 32 fils). Le recensement mesure **`581 324 183 74 0`** (theoremes
+`561`, lemmes `20`), greps `561`/`20`/`0`, sonde `native_decide` `187` sites sur
+`183` declarations (inchangée — aucun site ajoute, les cinq decisions sont `decide`). L'assert de la figure 32 a pris
+`581` et la figure (plus son double `publication/figures_extra/fig8_kernel_map`)
+est redessinee en numpy explicite (`--cpu`, carte sans memoire libre). Les
+cellules suivent le mesure : `doc/paper_exact.md` (cinq cellules ; le bullet qui
+ouvre `parsevalGridExact` recoit les quatre noms, etiquettes « noyau » et
+« compile », sans aucun nombre — les inventaires d'audit ne bougent pas),
+`doc/reproduction.md`, `publication/README.md`, `doc/README.md`, le present
+fichier (les vivantes), `.zenodo.json`. `V554_certification_papier_exact` VERT
+(7/7) ; `number_audit` PASS `0` inexplique aux deux manuscrits (`1028` jetons
+consolide, `134` au court) ; rollup lu sur executions bornees seules : `487`
+experiences, `475` PASS, `10` FAILED bookes, `2` sans verdict ;
+`json.load(.zenodo.json)` OK.
 
 ## Désambiguïsation des données
 

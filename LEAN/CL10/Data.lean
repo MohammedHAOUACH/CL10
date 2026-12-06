@@ -2408,3 +2408,86 @@ def predictorAnchoredLandings : List (String × String) := [
   ("m_H", "626/5"),
   ("Omega h^2 observe", "3/25")
   ]
+
+/--
+The closed list as `V576` froze it — the twenty integers of `V575`'s
+    closed list, each read from its anchor, plus the six operands of identities
+    the house has already booked — in the script's order (the twenty sorted, then
+    the six sorted), asserted against the artefact before emission.
+-/
+def closedRuleMembers : List Nat := [6, 8, 20, 25, 36, 45, 55, 63, 626, 990, 1090, 1110, 3457, 5512, 5556, 6510, 11064, 36217, 59049, 195625, 2, 3, 5, 10, 11, 60]
+
+/--
+The thirteen world measurements of the measured list, taken at the
+    sources' own digits — `(target, numerator, denominator, published symmetric
+    error numerator, its denominator)`, in name order, pinned literals from
+    `PDG 2024` (machine table mass_width_2024.txt) and `Planck 2018 VI`
+    (Table 1), `v` derived from the booked `G_F`; the house's printed decimals
+    reproduce these at their own precision for eight targets, are one revision
+    stale for `tau`, `W`, `Z`, `t`, and sit at the half-unit for `s` — no
+    generation error, asserted against the artefact before emission.
+-/
+def trueValueCenters : List (String × Nat × Nat × Nat × Nat) := [
+  ("Omega h^2", 3, 25, 3, 2500),
+  ("m_H", 626, 5, 11, 100),
+  ("m_W", 80369, 1000, 13, 1000),
+  ("m_Z", 22797, 250, 1, 500),
+  ("m_b", 4183, 1000, 7, 1000),
+  ("m_c", 1273, 1000, 1, 200),
+  ("m_e", 10219979, 20000000000, 3, 20000000000000),
+  ("m_mu", 211316751, 2000000000, 23, 10000000000),
+  ("m_s", 187, 2000, 1, 1250),
+  ("m_t", 17257, 100, 29, 100),
+  ("m_tau", 177693, 100000, 9, 100000),
+  ("m_u", 27, 12500, 7, 100000),
+  ("v", 615549, 2500, 1, 10000)
+  ]
+
+/--
+The answer of the closed rule on the true values, at exact equality,
+    tolerance zero: exactly two landings, one line each — the Higgs mass through
+    the ratio of two booked members, the observed density through a ratio of two
+    members — asserted against the artefact before emission.
+-/
+def trueValueLandingTable : List (String × Nat × Nat) := [
+  ("Omega h^2", 3, 25),
+  ("m_H", 626, 5)
+  ]
+
+/--
+The closed lines that fall inside their target's published error bar,
+    named at the inscription — two lines on `m_s` (the bar is the world's own
+    `0,86 %`), one razor-thin line on `m_t` (`0,1623 %` inside a `0,1681 %` bar)
+    — asserted against the artefact before emission; every other target holds no
+    closed line inside its bar.
+-/
+def trueValueBarTable : List (String × Nat × Nat) := [
+  ("m_s", 5512, 59049),
+  ("m_s", 5556, 59049),
+  ("m_t", 3457, 20)
+  ]
+
+/--
+The inside-bar counts over the eleven targets that do not land: exactly
+    two targets carry lines, `m_s` two and `m_t` one; the other nine carry none —
+    asserted against the artefact before emission.
+-/
+def trueValueInsideTable : List (String × Nat) := [
+  ("m_s", 2),
+  ("m_t", 1)
+  ]
+
+/--
+The five biggest gaps on the true values as rows `(target, closest
+    closed line p, q, exact gap numerator, exact gap denominator)`, sorted by
+    name; the inscription's ranking by gap (`m_e, m_u, m_mu, m_W, m_c`) is in
+    the artefact - no closed line lands on these five and none sits inside its
+    own bar; asserted against the artefact before emission.
+-/
+def trueValueBigGapTable : List (String × Nat × Nat × Nat × Nat) := [
+  ("m_W", 626, 8, 2119, 80369),
+  ("m_c", 25, 20, 23, 1273),
+  ("m_e", 3, 5556, 268149723, 4731850277),
+  ("m_mu", 6, 55, 25171913, 774828087),
+  ("m_u", 25, 11064, 3443, 74682)
+  ]

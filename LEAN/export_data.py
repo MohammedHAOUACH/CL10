@@ -2141,6 +2141,136 @@ reproducing exactly. Decided by
     ]
 
 
+def v577_books():
+    """The audit of the world's own values (`V577_vraies_valeurs_barres_du_monde`,
+    status `VRAIES-VALEURS-DEUX-ATTERISSAGES-DEUX-BARRES`) : the thirteen targets
+    of the measured list that ARE world measurements, taken at the sources' own
+    digits — `PDG 2024` (Phys. Rev. D 110, 030001, machine table
+    mass_width_2024.txt) for the eleven masses, `Planck 2018 VI` (A&A 641, A6,
+    Table 1, TT,TE,EE+lowE+lensing) for the observed density, and `v` derived
+    from the booked `G_F` — each with the published symmetric error as an exact
+    rational. The house's printed decimals reproduce the sources at their own
+    precision for eight targets, are one revision stale for `tau`, `W`, `Z`, `t`,
+    and sit at the half-unit for `s` — no generation error, and no reading drift
+    reaches the smallest of the big gaps. Over the closed list of `V576` and the
+    frozen grammar of `V574`, at exact equality with tolerance zero, exactly two
+    landings survive on the true values — `m_H` by `G1 626/5`, the observed
+    `Omega h^2` by `G1 3/25`, one line each — and among the eleven targets that
+    do not land, exactly two have closed lines inside their published error bars
+    — `m_s` two lines (`5512/59049`, `5556/59049`), `m_t` one (`3457/20`, inside
+    by a hair: `0,1623 %` against a `0,1681 %` bar) — the biggest gap staying
+    `m_e` at `5,6669 %` against a bar of `2,9e-08 %`, reported, never accepted.
+
+    Asserted against the official artefact before emission — status, pass, the
+    eight pinned controls of `V574`'s closed list (3/3/7/5/3/3/3 and `1/(16*pi)`
+    at zero), the audit of the readings (eight faithful, four stale, one
+    half-unit, named), the two landings, the two bars, the maximum, all guards
+    green. Decided by `CL10.Select.true_values_land_on_exactly_two`,
+    `CL10.Select.no_closed_line_lands_on_the_other_eleven` and
+    `CL10.Select.the_eleven_bars_hold_exactly_two_named_targets` (`V577`); the
+    pass reads the artefact and the books in read-only and measures nothing new."""
+    doc = archive_json("V577_vraies_valeurs_barres_du_monde")
+    assert doc["status"] == "VRAIES-VALEURS-DEUX-ATTERISSAGES-DEUX-BARRES", \
+        doc["status"]
+    assert doc["pass"] is True and doc["smoke"] is False and doc["tier"] == 3
+    d = doc["data"]
+    assert d["multiplicites_controles"] == {
+        "1/5": 3, "5/3": 3, "1/2": 7, "1/3": 5, "2/3": 3, "3/2": 3, "3/5": 3,
+        "1/(16*pi)": 0}, d["multiplicites_controles"]      # les epingles
+    assert d["audit_lectures"] and len(d["audit_lectures"]) == 13
+    compte = {}
+    for n, (lu, src_v, cls) in d["audit_lectures"].items():
+        compte[cls] = compte.get(cls, 0) + 1
+    assert compte == {"fidele": 8, "revision_plus_ancienne": 4,
+                      "demi_unite": 1}, compte
+    assert sorted(n for n, (_l, _s, c) in d["audit_lectures"].items()
+                  if c == "revision_plus_ancienne") == \
+        ["m_W", "m_Z", "m_t", "m_tau"], "audit: le consigne nomme tau/W/Z/t"
+    assert sorted(n for n, (_l, _s, c) in d["audit_lectures"].items()
+                  if c == "demi_unite") == ["m_s"], "audit: le demi-unite est s"
+    assert len(d["liste_A"]) == 20 and len(d["regle_operandes"]) == 6
+    assert d["n_grammaire_jugee"] == 676, d["n_grammaire_jugee"]
+    assert len(d["liste_C"]) == 13
+    assert d["n_cibles_avec_att"] == 2 and d["n_cibles_dans_barre"] == 4, \
+        (d["n_cibles_avec_att"], d["n_cibles_dans_barre"])
+    assert d["atterrissages"]["m_H"] == ["G1 626/5"] \
+        and d["atterrissages"]["Omega h^2"] == ["G1 3/25"], d["atterrissages"]
+    # l'inscription nomme les deux atterrissages ; les livres, eux, sont ranges
+    # par nom, comme les centres - l'ordre n'est pas une reclamation bookee
+    assert {k: sorted(v) for k, v in d["dans_barre"].items() if v} == {
+        "m_H": ["G1 626/5"], "Omega h^2": ["G1 3/25"],
+        "m_t": ["G1 3457/20"], "m_s": ["G1 5512/59049", "G1 5556/59049"]}, \
+        d["dans_barre"]
+    assert d["max_proche"] == ["m_e", "5.6669"], d["max_proche"]
+    assert [r[0] for r in d["big_gaps_top5"]] == \
+        ["m_e", "m_u", "m_mu", "m_W", "m_c"], d["big_gaps_top5"]
+    assert [r[3] for r in d["big_gaps_top5"]] == \
+        ["268149723", "3443", "25171913", "2119", "23"], d["big_gaps_top5"]
+    assert all(c["pass"] for c in d["checks"])
+
+    def frac(s):
+        n, _, dd = s.partition("/")
+        return int(n), int(dd or 1)
+
+    members = [int(r[0]) for r in d["liste_A"]] + \
+              [int(r[0]) for r in d["regle_operandes"]]
+    assert len(members) == 26
+    centers = [(n,) + frac(cv) + frac(bv)
+               for n, cv, bv, _s in sorted(d["liste_C"], key=lambda r: r[0])]
+    assert len(centers) == 13
+    # les livres suivent l'ordre des centres (ordre des noms) : les theoremes
+    # calculent dans cet ordre et l'egalite decide doit fermer
+    bar_rows = sorted([("m_s", 5512, 59049), ("m_s", 5556, 59049),
+                       ("m_t", 3457, 20)])
+    land_rows = sorted([("m_H", 626, 5), ("Omega h^2", 3, 25)])
+    inside_rows = sorted([("m_s", 2), ("m_t", 1)])
+    big_sorted = sorted([(n, int(p), int(q), int(gn), int(gd))
+                         for n, p, q, gn, gd in d["big_gaps_top5"]])
+
+    return [
+        ("""The closed list as `V576` froze it — the twenty integers of `V575`'s
+    closed list, each read from its anchor, plus the six operands of identities
+    the house has already booked — in the script's order (the twenty sorted, then
+    the six sorted), asserted against the artefact before emission.""",
+         "closedRuleMembers", "List Nat", ln(members)),
+        ("""The thirteen world measurements of the measured list, taken at the
+    sources' own digits — `(target, numerator, denominator, published symmetric
+    error numerator, its denominator)`, in name order, pinned literals from
+    `PDG 2024` (machine table mass_width_2024.txt) and `Planck 2018 VI`
+    (Table 1), `v` derived from the booked `G_F`; the house's printed decimals
+    reproduce these at their own precision for eight targets, are one revision
+    stale for `tau`, `W`, `Z`, `t`, and sit at the half-unit for `s` — no
+    generation error, asserted against the artefact before emission.""",
+         "trueValueCenters", "List (String × Nat × Nat × Nat × Nat)",
+         lrows(['("%s", %d, %d, %d, %d)' % t for t in centers])),
+        ("""The answer of the closed rule on the true values, at exact equality,
+    tolerance zero: exactly two landings, one line each — the Higgs mass through
+    the ratio of two booked members, the observed density through a ratio of two
+    members — asserted against the artefact before emission.""",
+         "trueValueLandingTable", "List (String × Nat × Nat)",
+         lrows(['("%s", %d, %d)' % t for t in land_rows])),
+        ("""The closed lines that fall inside their target's published error bar,
+    named at the inscription — two lines on `m_s` (the bar is the world's own
+    `0,86 %`), one razor-thin line on `m_t` (`0,1623 %` inside a `0,1681 %` bar)
+    — asserted against the artefact before emission; every other target holds no
+    closed line inside its bar.""",
+         "trueValueBarTable", "List (String × Nat × Nat)",
+         lrows(['("%s", %d, %d)' % t for t in bar_rows])),
+        ("""The inside-bar counts over the eleven targets that do not land: exactly
+    two targets carry lines, `m_s` two and `m_t` one; the other nine carry none —
+    asserted against the artefact before emission.""",
+         "trueValueInsideTable", "List (String × Nat)",
+         lrows(['("%s", %d)' % t for t in inside_rows])),
+        ("""The five biggest gaps on the true values as rows `(target, closest
+    closed line p, q, exact gap numerator, exact gap denominator)`, sorted by
+    name; the inscription's ranking by gap (`m_e, m_u, m_mu, m_W, m_c`) is in
+    the artefact - no closed line lands on these five and none sits inside its
+    own bar; asserted against the artefact before emission.""",
+         "trueValueBigGapTable", "List (String × Nat × Nat × Nat × Nat)",
+         lrows(['("%s", %d, %d, %d, %d)' % t for t in big_sorted])),
+    ]
+
+
 def rank_books():
     """The books of the exact-ranks pass (`CL10/Ranks.lean`): the Majorana
     intertwiner of the official `V117_real_form` artefact (`data.T1`:
@@ -2398,7 +2528,7 @@ def main():
         + law_books() + root_books() + molien_books()
         + scan_books() + gravity_books() + rank_books() + v572_books()
         + v573_books() + v574_books()
-        + v532_books() + v125_books() + v575_books() + v576_books())
+        + v532_books() + v125_books() + v575_books() + v576_books() + v577_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")

@@ -35,12 +35,12 @@ threads.
 ## 3. The declaration census
 
 ```bash
-cat LEAN/CL10/*.lean | grep -c "^theorem "     # 520
+cat LEAN/CL10/*.lean | grep -c "^theorem "     # 561
 cat LEAN/CL10/*.lean | grep -c "^lemma "       # 20
 cat LEAN/CL10/*.lean | grep -c "\bsorry\b"     # 0
 ```
 
-556 theorems + 20 lemmas = **576** declarations, **0** `sorry`. Only `theorem` and
+561 theorems + 20 lemmas = **581** declarations, **0** `sorry`. Only `theorem` and
 `lemma` lines count; `def`s do not. The engine split of Fig. 8 (which discharge
 closes each declaration — kernel `decide`/`norm_num`, compiled `native_decide`,
 ordinary tactic) is recomputed by
@@ -51,7 +51,7 @@ rows, sorry = census(); es = [e for _m, d in rows for _n, _k, e in d]; \
 print(len(es), es.count('kernel'), es.count('compiled'), es.count('other'), sorry)"
 ```
 
-which must print `576 319 183 74 0` — total `576`, kernel `319`, compiled `183`,
+which must print `581 324 183 74 0` — total `581`, kernel `324`, compiled `183`,
 ordinary tactic `74`, `sorry` `0`.
 `make_figures/openings.py` asserts the **total** before drawing fig. 32 — never the
 split, which moves with each new `native_decide` site. The compiled-site count
@@ -143,7 +143,7 @@ machine-precision panels need the card.
 | what | needs `GPU 0`? | what it printed here |
 |---|---|---|
 | `lake build` - the proof check (section 2) | no | `Build completed successfully (18298 jobs)` |
-| the declaration census (section 3) | no | `576 319 183 74 0` |
+| the declaration census (section 3) | no | `581 324 183 74 0` |
 | `number_audit.py` on both manuscripts | no | `PASS`, `0 unexplained` |
 | `V554_certification_papier_exact` — replays the booked literals, computes nothing | no | `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)` |
 | the eight figures of the short paper, drawn from the booked JSONs | no — `CL10_BACKEND=numpy` redrew them byte-identical | six PNGs unchanged in git; fig. 32 and the engine-census fig. 8 redraw with the new census |
