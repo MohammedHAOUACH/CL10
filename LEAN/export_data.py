@@ -2271,6 +2271,96 @@ def v577_books():
     ]
 
 
+def principe_unique_organise():
+    """The single mechanism named by the closed rule (`V578_principe_unique_organise`,
+    status `PRINCIPE-CINQUIEME-UNIQUE-P`): the closed rule of `V576` — the twenty
+    booked integers of `V575` plus the six operands of identities the house has
+    already booked — and the closed list `L` of `V574`, both run through the frozen
+    grammar (`G1` a ratio of two distinct members, `G2` an inverse, `G3` the golden
+    form at `b = 0`, bounds frozen), judgment by reduced reading (`Fraction`),
+    mechanisms deduplicated by that reading. Four mechanisms on the rule and the
+    three `V574` measures on `L` reach the declared fifth; the property frozen at
+    inscription — the mechanism reaches the declared value and its DENOMINATOR is
+    the unique root of the maximal chain of the closed list's binomial tissue —
+    selects exactly one on each side, and it is the same mechanism: one over five,
+    the inverse of the unique root of the tissue.
+
+    Asserted against the artefacts before emission — the closed rule byte-equal to
+    `V576` (`liste_A`, `regle_operandes`), the closed list byte-equal to `V574`
+    (`liste_L`), the mechanisms on `L` byte-for-byte the three `V574` measures, the
+    four booked mechanisms on the rule, the tissue arcs exactly the booked sets with
+    the fixed point `(3, 3)` recorded apart and kept out of the books (the addendum
+    booked it so for `V576`), the maximal chain of length three rooted at five and
+    strictly unique on both lists, one mechanism verifying `P` on each side and the
+    same, the crossing at zero on both, all guards green. Decided by
+    `CL10.Select.the_fifth_is_the_inverse_of_the_unique_tissue_root`,
+    `CL10.Select.the_tissue_of_the_closed_rule_has_exactly_five_edges` and
+    `CL10.Select.the_unique_root_of_the_maximal_chain_is_five` (`V578`)."""
+    doc = archive_json("V578_principe_unique_organise")
+    assert doc["status"] == "PRINCIPE-CINQUIEME-UNIQUE-P", doc["status"]
+    assert doc["pass"] is True and doc["smoke"] is False and doc["tier"] == 3
+    d = doc["data"]
+    v576 = archive_json("V576_regre_des_operandes_bores")["data"]
+    v574 = archive_json("V574_principe_cinquiemes")["data"]
+    assert [r[0] for r in v576["liste_A"]] == \
+        [6, 8, 20, 25, 36, 45, 55, 63, 626, 990, 1090, 1110, 3457, 5512, 5556,
+         6510, 11064, 36217, 59049, 195625], v576["liste_A"]
+    assert [r[0] for r in v576["regle_operandes"]] == [2, 3, 5, 10, 11, 60], \
+        v576["regle_operandes"]
+    assert d["regle_close"] == [r[0] for r in v576["liste_A"]] + \
+        [r[0] for r in v576["regle_operandes"]]
+    assert d["liste_L"] == v574["liste_L"] and len(d["liste_L"]) == 19
+    assert sorted(d["mecanismes_regle"]) == ["1/5", "11/55", "2/10", "5/25"], \
+        d["mecanismes_regle"]                       # exactly the four booked
+    assert sorted(d["mecanismes_L"]) == sorted(x[0] for x in v574["hits"]), \
+        (d["mecanismes_L"], v574["hits"])           # byte-for-byte V574
+    # les livres suivent l'ordre booke a l'inscription ; le JSON, lui, est trie
+    mecanisme = [(1, 5)]
+    tissu = [(5, 10), (10, 45), (45, 990), (11, 55), (626, 195625)]
+    tissu_L = [(5, 10), (10, 45), (45, 990), (9, 36)]
+    assert sorted(mecanisme) == sorted(tuple(int(x) for x in lab.split("/"))
+                                       for lab in d["P_selection"]["regle"])
+    assert sorted(mecanisme) == sorted(tuple(int(x) for x in lab.split("/"))
+                                       for lab in d["P_selection"]["L"])
+    assert sorted(tissu) == sorted(tuple(t) for t in d["tissu_regle"]), \
+        d["tissu_regle"]
+    assert sorted(tissu_L) == sorted(tuple(t) for t in d["tissu_L"]), d["tissu_L"]
+    assert d["boucles"] == {"regle": [[3, 3]], "L": [[3, 3]]}, d["boucles"]
+    assert d["chaine_maximale"] == {"regle": {"longueur": 3, "racines": [5]},
+                                    "L": {"longueur": 3, "racines": [5]}}, \
+        d["chaine_maximale"]
+    assert d["P_meme_mecanisme_des_deux_cotes"] is True
+    assert d["croisement_attteint"] == {"regle": 0, "L": 0}, \
+        d["croisement_attteint"]
+    assert all(c["pass"] for c in d["checks"])
+
+    return [
+        ("""The single mechanism the closed rule names (`V578`): of the four
+    mechanisms that reach the declared fifth on the closed rule — the three that
+    reach it on `V574`'s closed list being exactly the three measures `V574`
+    recorded — exactly one has its denominator at the unique root of the maximal
+    chain of the construction's own binomial tissue; `(numerator,
+    denominator)` of its reduced reading, asserted against the artefact before
+    emission. Decided by
+    `CL10.Select.the_fifth_is_the_inverse_of_the_unique_tissue_root`.""",
+         "etaPrincipleMechanism", "List (Nat × Nat)",
+         lrows([lean_tuple(t) for t in mecanisme])),
+        ("""The binomial tissue of the closed rule — the arcs `x -> C(x,2)` whose
+    two ends are members of the closed list, in the inscription's order, the fixed
+    point `(3, 3)` recorded apart and kept out of the books (the addendum booked it
+    so for `V576`) — asserted against the artefact before emission; the same tissue
+    on `V574`'s closed list keeps one extra arc, `(9, 36)`, and the same fixed
+    point. Decided by `CL10.Select.the_tissue_of_the_closed_rule_has_exactly_five_edges`.""",
+         "tissueClosedRule", "List (Nat × Nat)",
+         lrows([lean_tuple(t) for t in tissu])),
+        ("""The unique root of the maximal chain descended inside the closed rule —
+    length three, strictly above the other root lengths — the same root on
+    `V574`'s closed list; asserted against the artefact before emission. Decided by
+    `CL10.Select.the_unique_root_of_the_maximal_chain_is_five`.""",
+         "tissueMaxChainRoot", "Nat", "5"),
+    ]
+
+
 def rank_books():
     """The books of the exact-ranks pass (`CL10/Ranks.lean`): the Majorana
     intertwiner of the official `V117_real_form` artefact (`data.T1`:
@@ -2528,7 +2618,8 @@ def main():
         + law_books() + root_books() + molien_books()
         + scan_books() + gravity_books() + rank_books() + v572_books()
         + v573_books() + v574_books()
-        + v532_books() + v125_books() + v575_books() + v576_books() + v577_books())
+        + v532_books() + v125_books() + v575_books() + v576_books() + v577_books()
+        + principe_unique_organise())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")

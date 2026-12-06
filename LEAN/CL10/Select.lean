@@ -315,3 +315,29 @@ theorem the_biggest_gaps_stay_gaps_decided
       ("m_c", 25, 20, 23, 1273), ("m_e", 3, 5556, 268149723, 4731850277),
       ("m_mu", 6, 55, 25171913, 774828087), ("m_u", 25, 11064, 3443, 74682)] := by
   decide
+
+/-! ## The tissue's unique root and its inverse (`V578`) -/
+
+/-- The single mechanism the closed rule names (`V578`,
+`PRINCIPE-CINQUIEME-UNIQUE-P`): of the four mechanisms that reach the declared
+fifth on the closed rule — and of the three on `V574`'s closed list, which are
+exactly the three measures `V574` recorded — exactly one has its denominator at
+the unique root of the maximal chain of the construction's own binomial tissue,
+and it is the same mechanism on both sides: one over five. Decided on the
+exported book (`V578`); the closed-list census itself is the script's, booked as
+measured. -/
+theorem the_fifth_is_the_inverse_of_the_unique_tissue_root
+    : etaPrincipleMechanism = [(1, 5)] := by decide
+
+/-- The binomial tissue of the closed rule — the arcs `x -> C(x,2)` between two
+members, exactly five, the fixed point `(3, 3)` recorded apart and kept out of
+the book (`V578`). Decided on the exported book. -/
+theorem the_tissue_of_the_closed_rule_has_exactly_five_edges
+    : tissueClosedRule = [(5, 10), (10, 45), (45, 990), (11, 55),
+      (626, 195625)] := by decide
+
+/-- The unique root of the maximal chain descended inside the closed rule is
+five — length three, strictly above the other root lengths — and the same root on
+`V574`'s closed list (`V578`). Decided on the exported book. -/
+theorem the_unique_root_of_the_maximal_chain_is_five
+    : tissueMaxChainRoot = 5 := by decide

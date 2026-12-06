@@ -1,0 +1,275 @@
+{
+  "experiment": "V578_principe_unique_organise",
+  "tier": 3,
+  "programme": "relecture",
+  "status": "PRINCIPE-CINQUIEME-UNIQUE-P",
+  "pass": true,
+  "smoke": false,
+  "data": {
+    "regle_close": [
+      6,
+      8,
+      20,
+      25,
+      36,
+      45,
+      55,
+      63,
+      626,
+      990,
+      1090,
+      1110,
+      3457,
+      5512,
+      5556,
+      6510,
+      11064,
+      36217,
+      59049,
+      195625,
+      2,
+      3,
+      5,
+      10,
+      11,
+      60
+    ],
+    "liste_L": [
+      2,
+      3,
+      5,
+      6,
+      9,
+      10,
+      12,
+      16,
+      20,
+      32,
+      36,
+      40,
+      45,
+      48,
+      55,
+      63,
+      990,
+      1090,
+      1110
+    ],
+    "mecanismes_regle": [
+      "1/5",
+      "11/55",
+      "2/10",
+      "5/25"
+    ],
+    "mecanismes_L": [
+      "1/5",
+      "2/10",
+      "9/45"
+    ],
+    "mecanismes_regle_par_lecture": {
+      "1/5": [
+        "G2"
+      ],
+      "2/10": [
+        "G1",
+        "G3"
+      ],
+      "5/25": [
+        "G1",
+        "G3"
+      ],
+      "11/55": [
+        "G1",
+        "G3"
+      ]
+    },
+    "mecanismes_L_par_lecture": {
+      "1/5": [
+        "G2"
+      ],
+      "2/10": [
+        "G1",
+        "G3"
+      ],
+      "9/45": [
+        "G1",
+        "G3"
+      ]
+    },
+    "g3_lignes_jugees": {
+      "regle": 91,
+      "L": 105
+    },
+    "tissu_regle": [
+      [
+        5,
+        10
+      ],
+      [
+        10,
+        45
+      ],
+      [
+        11,
+        55
+      ],
+      [
+        45,
+        990
+      ],
+      [
+        626,
+        195625
+      ]
+    ],
+    "tissu_L": [
+      [
+        5,
+        10
+      ],
+      [
+        9,
+        36
+      ],
+      [
+        10,
+        45
+      ],
+      [
+        45,
+        990
+      ]
+    ],
+    "boucles": {
+      "regle": [
+        [
+          3,
+          3
+        ]
+      ],
+      "L": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "chaines": {
+      "regle": [
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          626
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "L": [
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    "chaine_maximale": {
+      "regle": {
+        "longueur": 3,
+        "racines": [
+          5
+        ]
+      },
+      "L": {
+        "longueur": 3,
+        "racines": [
+          5
+        ]
+      }
+    },
+    "P_selection": {
+      "regle": [
+        "1/5"
+      ],
+      "L": [
+        "1/5"
+      ]
+    },
+    "P_meme_mecanisme_des_deux_cotes": true,
+    "croisement_imprime": "0.1981004295290223",
+    "croisement_attteint": {
+      "regle": 0,
+      "L": 0
+    },
+    "anatomies_hors_decision": [
+      [
+        "2/10",
+        "le seul a lier deux entiers bookes independants (V574)"
+      ],
+      [
+        "9/45",
+        "la taille moyenne de la partition (V574, garde T0b auto-referente)"
+      ],
+      [
+        "1/5",
+        "l'inverse d'un 5 choisis (V574)"
+      ],
+      [
+        "1/5_des_cinq_types_d_entree_papier_l58",
+        "l'auto-reference, exclue comme bookee (V574)"
+      ]
+    ],
+    "croisement_attteint_boole": false,
+    "statut_book": "PRINCIPE-CINQUIEME-UNIQUE-P",
+    "checks": [
+      {
+        "name": "T0a : la regle close (20 + 6) est byte-egale aux artefacts V576 (`liste_A`, `regle_operandes`) et les mecanismes recomptes sur elle sont exactement les 4 bookes ? VRAI",
+        "pass": true,
+        "detail": "mesure : ['1/5', '11/55', '2/10', '5/25']"
+      },
+      {
+        "name": "T0b : les arcs du tissu sur la regle close sont exactement {(5,10), (10,45), (45,990), (11,55), (626,195625)} et sur L exactement {(5,10), (10,45), (45,990), (9,36)}, boucle (3,3) consignee a part, aucuns autres ? VRAI",
+        "pass": true,
+        "detail": "mesure : regle [(5, 10), (10, 45), (11, 55), (45, 990), (626, 195625)] / L [(5, 10), (9, 36), (10, 45), (45, 990)] ; boucles [(3, 3)] / [(3, 3)]"
+      },
+      {
+        "name": "T0c : chaine maximale de longueur 3 racinee en 5 sur les deux listes closes, strictement superieure aux autres longueurs (1, 1, 0 d'un cote, 1, 0 de l'autre), boucle (3,3) consignee a part ? VRAI",
+        "pass": true,
+        "detail": "mesure : regle [(3, 5), (1, 626), (1, 11)] ; L [(3, 5), (1, 9)]"
+      },
+      {
+        "name": "T0d : les mecanismes sur L sont exactement les 3 mesures de l'artefact V574 (correspondance octet par octet) et ceux sur la regle close exactement les 4 bookes ? VRAI",
+        "pass": true,
+        "detail": "lu V574 : ['1/5', '2/10', '9/45'] ; mesure L : ['1/5', '2/10', '9/45'] ; mesure regle : ['1/5', '11/55', '2/10', '5/25']"
+      },
+      {
+        "name": "T0x : l'artefact officiel V202 rend le croisement 0.1981004295290223 (garde, pas cible), `nearest_crossing` identique ? VRAI",
+        "pass": true,
+        "detail": "lu 0.1981004295290223 / 0.1981004295290223"
+      },
+      {
+        "name": "E_false(1) : AUCUN mecanisme ne verifie P ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "mesure : 1 mecanisme(s) verifie(nt) P — ['1/5']"
+      },
+      {
+        "name": "E_false(2) : au moins DEUX mecanismes verifient P ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "mesure : 1"
+      },
+      {
+        "name": "E_false(3) : une construction atteint le croisement 0.1981004295290223 (recompte sur les deux listes closes) ? FAUX (attendu FAUX)",
+        "pass": true,
+        "detail": "mesure : regle 0, L 0 — le croisement reste atteint par zero construction (faits bookes V575/V576/V577)"
+      }
+    ]
+  },
+  "wall_time": 0.002
+}

@@ -118,7 +118,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
 **noyau Lean. Les preuves `native_decide` (187 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 183 des 580 déclarations,
+dans les corps des `theorem`/`lemma`, portés par 183 des 584 déclarations,
 dont trois dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -794,6 +794,83 @@ fichier (les vivantes), `.zenodo.json`. `V554_certification_papier_exact` VERT
 consolide, `134` au court) ; rollup lu sur executions bornees seules : `487`
 experiences, `475` PASS, `10` FAILED bookes, `2` sans verdict ;
 `json.load(.zenodo.json)` OK.
+
+## Passe de la suite 25 (06/12/2026)
+
+Le principe unique demandé — « trouve ce principe unique », 06/12/2026 — 163e
+experience, programme relecture, tier 3, pre-inscrite a
+`review/pre_registrations_root.md` (V578) avant toute execution (precedents
+V572–V577 : jugement en exact uniquement, `fractions.Fraction` et entiers,
+aucune float ne juge ; imports standard, aucun GPU, aucun import du paquet
+`cl10` ; la batterie complete n'est pas relancee). L'arithmetique est close et
+deterministe : l'experience mesure et confirme, elle ne decide pas apres coup —
+le motif exact du precedent V574.
+
+**La regle close, son tissu, la propriete, gelees a l'inscription** — la liste A
+de V576 (vingt membres) et ses six operandes bookees (2, 3, 5, 10, 11, 60), soit
+vingt-six nombres, croisee sur la liste close L de V574 (dix-neuf membres,
+verbatim de son artefact) ; grammaire close bookee de V574 reprise verbatim (G1
+rapport de deux membres distincts, G2 inverse d'un membre, G3 forme
+`a + b*sqrt(5)` sur `c` a `b = 0`, bornes gelees), jugement par forme reduite,
+mecanismes dedupliques par lecture reduite ; tissu precedent V576 — arcs
+`x -> C(x,2)` quand les deux bouts sont dans la liste close, boucle consignee a
+part. Propriete gelee, sans chiffres : « P — un mecanisme atteint la valeur
+declaree et son DENOMINATEUR est la racine unique de la chaine maximale du tissu
+de la liste close ».
+
+**Le mesure** : sur la regle close, quatre mechanisms atteignent la valeur
+declaree — `(2,10)`, `(5,25)`, `(11,55)`, `(1/5)` — et sur L exactement les trois
+mesures de V574 — `(2,10)`, `(9/45)`, `(1/5)` — correspondance octet par octet
+avec l'artefact ; les arcs du tissu sont exactement `{(5,10), (10,45), (45,990),
+(11,55), (626,195625)}` d'un cote et `{(5,10), (10,45), (45,990), (9,36)}` de
+l'autre, plus la boucle `(3,3)` consignee a part dans les deux cas, aucuns
+autres ; la chaine maximale descendue a l'interieur de la liste close a longueur
+trois et **racine unique en 5 des deux cotes** (les autres racines : `11 -> 55`
+et `626 -> 195625` longueur 1 ; sur L, `9 -> 36` longueur 1). P selectionne
+exactement un mecanisme de chaque cote, et c'est le meme : `(1/5)` — l'inverse de
+5. Croisement recompte sur les deux listes closes : zero. Les trois anatomies
+semantiques de V574 et l'auto-reference restent enregistrees hors decision, comme
+booke. La phrase du papier, sans chiffre, est donc ecrite (§6) ; le pli A.3 recoit
+les trois livres et les trois noms, etiquettes « noyau », sans nombre aucun.
+
+**Lean consigne** — `export_data.py` : `Data.etaPrincipleMechanism`,
+`Data.tissueClosedRule`, `Data.tissueMaxChainRoot` — assert-then-export sur le
+JSON de l'experience, asserte aussi contre les artefacts V576 (`liste_A`,
+`regle_operandes`) et V574 (`liste_L`) avant emission ; la boucle `(3,3)` reste
+hors des books (consigned in the artefacts and the JSON, as the addendum booked it
+for V576). `CL10/Select` : `the_fifth_is_the_inverse_of_the_unique_tissue_root`,
+`the_tissue_of_the_closed_rule_has_exactly_five_edges`,
+`the_unique_root_of_the_maximal_chain_is_five` — trois `decide` sur les livres
+fermes ranges dans l'ordre booke (precedent `eta_principle_overdetermined`, livre
+litteral closes au noyau, pas de lourdeur — lecon suite 24). Diff `Data.lean` :
+38 lignes ajoutees, 0 deplacee — append seul, le block `export_data`/`scanGuard`
+(9 block sizes) et les blocs des livres precedents byte-identiques ; diff
+`Select.lean` : 26 lignes ajoutees, 0 deplacee.
+
+Batterie sur les trois noms, consignee telle que mesuree : **aucun axiome** sur
+les trois (« does not depend on any axioms », litteraux clos — comme le
+precedent `eta_principle_overdetermined`, lui aussi sans axiome ; l'attendu du
+plan lisait `[propext]`, c'est le mesure qui est booke). Le build complet passe —
+**vert, 18298 jobs** (`CL10.Select` 391 s ; la premiere passe a depasse le budget
+maison 25-60 min et le build a repris sur cache a deux reprises, consigne tel
+quel). Le recensement mesure **`584 327 183 74 0`** (theoremes `564`, lemmes `20`),
+greps `564`/`20`/`0`, sonde `native_decide` `187` sites sur `183` declarations
+(inchangee — aucun site ajoute, les trois decisions sont `decide`, la colonne
+`decide` passe de `324` a `327`). L'assert de la figure 32 a pris `584` et la
+figure (plus son double `publication/figures_extra/fig8_kernel_map`) est
+redessinee en numpy explicite (`--cpu`, carte sans memoire libre). Les cellules
+suivent le mesure : `doc/paper_exact.md` (cinq cellules, le bullet qui ouvre
+`parsevalGridExact` recoit les trois livres et les trois noms, etiquettes
+« noyau », sans aucun nombre, et la phrase sans chiffres du §6 — les inventaires
+d'audit ne bougent pas), `doc/reproduction.md`, `publication/README.md`,
+`doc/README.md`, le present fichier (la vivante `183`/`584`), `.zenodo.json`.
+`V554_certification_papier_exact` VERT (7/7) ; `number_audit` PASS `0` inexplique
+aux deux manuscrits (`1028` jetons consolidé, `134` au court) ; rollup lu sur
+executions bornees seules : `488` experiences, `476` PASS, `10` FAILED bookes,
+`2` sans verdict ; `json.load(.zenodo.json)` OK ; PDF court redessine aux pages
+mesurees — 34 pp, 0 erreur, 0 undefined, 0 overfull, references bookees en ordre
+ascendant (43 cles, 1 → 43) ; le consolide (99/85) n'a aucun nombre change, non
+touche.
 
 ## Désambiguïsation des données
 

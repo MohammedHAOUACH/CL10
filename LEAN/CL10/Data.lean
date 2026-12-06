@@ -2491,3 +2491,41 @@ def trueValueBigGapTable : List (String × Nat × Nat × Nat × Nat) := [
   ("m_mu", 6, 55, 25171913, 774828087),
   ("m_u", 25, 11064, 3443, 74682)
   ]
+
+/--
+The single mechanism the closed rule names (`V578`): of the four
+    mechanisms that reach the declared fifth on the closed rule — the three that
+    reach it on `V574`'s closed list being exactly the three measures `V574`
+    recorded — exactly one has its denominator at the unique root of the maximal
+    chain of the construction's own binomial tissue; `(numerator,
+    denominator)` of its reduced reading, asserted against the artefact before
+    emission. Decided by
+    `CL10.Select.the_fifth_is_the_inverse_of_the_unique_tissue_root`.
+-/
+def etaPrincipleMechanism : List (Nat × Nat) := [
+  (1, 5)
+  ]
+
+/--
+The binomial tissue of the closed rule — the arcs `x -> C(x,2)` whose
+    two ends are members of the closed list, in the inscription's order, the fixed
+    point `(3, 3)` recorded apart and kept out of the books (the addendum booked it
+    so for `V576`) — asserted against the artefact before emission; the same tissue
+    on `V574`'s closed list keeps one extra arc, `(9, 36)`, and the same fixed
+    point. Decided by `CL10.Select.the_tissue_of_the_closed_rule_has_exactly_five_edges`.
+-/
+def tissueClosedRule : List (Nat × Nat) := [
+  (5, 10),
+  (10, 45),
+  (45, 990),
+  (11, 55),
+  (626, 195625)
+  ]
+
+/--
+The unique root of the maximal chain descended inside the closed rule —
+    length three, strictly above the other root lengths — the same root on
+    `V574`'s closed list; asserted against the artefact before emission. Decided by
+    `CL10.Select.the_unique_root_of_the_maximal_chain_is_five`.
+-/
+def tissueMaxChainRoot : Nat := 5
