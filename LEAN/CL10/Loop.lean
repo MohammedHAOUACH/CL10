@@ -319,6 +319,89 @@ theorem haar_classSum_vanishes :
       sum_map_integral_zero classFunctions classFunctions_integral_zero]
   simp
 
+/-- A single integer-frequency cosine is interval-integrable over the torus: the
+continuity that lets the torus average be taken class by class, with no constant
+weight in front. -/
+theorem intervalIntegrable_cos_int (n : Int) :
+    IntervalIntegrable (fun theta => Real.cos ((n : Real) * theta))
+      MeasureTheory.volume 0 (2 * Real.pi) :=
+  (Real.continuous_cos.comp (continuous_const.mul continuous_id)).continuousOn.intervalIntegrable
+
+/-- The flat integral of a single integer-frequency cosine over the full torus, keeping
+the `n = 0` case - the integrand is then `1` and the integral is the torus volume
+`2 pi` - instead of requiring `n ≠ 0` as `integral_cos_class_vanishes` does. -/
+theorem integral_cos_int_mul (n : Int) :
+    ∫ theta in (0)..(2 * Real.pi), Real.cos ((n : Real) * theta)
+      = if n = 0 then 2 * Real.pi else 0 := by
+  by_cases hn : n = 0
+  · have hcong : ∫ theta in (0)..(2 * Real.pi), Real.cos ((n : Real) * theta)
+        = ∫ theta in (0)..(2 * Real.pi), (1 : Real) :=
+      intervalIntegral.integral_congr (fun theta _ => by simp [hn])
+    rw [hcong, if_pos hn, intervalIntegral.integral_const]
+    simp [smul_eq_mul]
+  · rw [if_neg hn]
+    exact integral_cos_class_vanishes n hn
+
+/-- Orthogonality of the cosine classes on the torus. For a nonzero integer frequency
+`k`, the product `cos (k eta) cos (m eta)` integrates over one period `[0, 2 pi]` to `pi`
+exactly when `m = k` or `m = -k` - the two frequencies agree up to the evenness of cosine,
+that is `|k| = |m|` - and to `0` otherwise. This is the product form of
+`integral_cos_class_vanishes`: it is what makes a weighted trace against `cos (m eta)` pick
+out precisely the certified classes whose frequency is `± m`, each contributing its count
+times `pi`. -/
+theorem integral_cos_mul_cos_ortho (k m : Int) (hk : k ≠ 0) :
+    ∫ theta in (0)..(2 * Real.pi),
+      Real.cos ((k : Real) * theta) * Real.cos ((m : Real) * theta)
+      = if k = m ∨ k = -m then Real.pi else 0 := by
+  -- product-to-sum: cos (k theta) cos (m theta) = [cos ((k+m) theta) + cos ((k-m) theta)] / 2
+  have hps : ∀ theta : Real,
+      Real.cos ((k : Real) * theta) * Real.cos ((m : Real) * theta)
+        = (Real.cos (((k + m : Int) : Real) * theta)
+           + Real.cos (((k - m : Int) : Real) * theta)) / 2 := by
+    intro theta
+    have h1 : (((k + m : Int) : Real) * theta) = (k : Real) * theta + (m : Real) * theta := by
+      push_cast; ring
+    have h2 : (((k - m : Int) : Real) * theta) = (k : Real) * theta - (m : Real) * theta := by
+      push_cast; ring
+    rw [h1, h2, Real.cos_add, Real.cos_sub]
+    ring
+  -- reduce to (1/2) [ I (k+m) + I (k-m) ], I (n) the flat integral of cos (n theta)
+  have hred : ∫ theta in (0)..(2 * Real.pi),
+        Real.cos ((k : Real) * theta) * Real.cos ((m : Real) * theta)
+      = (1 / 2) * ((if (k + m : Int) = 0 then 2 * Real.pi else 0)
+                 + (if (k - m : Int) = 0 then 2 * Real.pi else 0)) := by
+    rw [intervalIntegral.integral_congr (fun theta _ => hps theta)]
+    have hcong : ∫ theta in (0)..(2 * Real.pi),
+          (Real.cos (((k + m : Int) : Real) * theta)
+           + Real.cos (((k - m : Int) : Real) * theta)) / 2
+        = ∫ theta in (0)..(2 * Real.pi),
+          (1 / 2) * (Real.cos (((k + m : Int) : Real) * theta)
+           + Real.cos (((k - m : Int) : Real) * theta)) :=
+      intervalIntegral.integral_congr (fun theta _ => by ring)
+    rw [hcong, intervalIntegral.integral_const_mul,
+        intervalIntegral.integral_add (intervalIntegrable_cos_int (k + m))
+          (intervalIntegrable_cos_int (k - m)),
+        integral_cos_int_mul (k + m), integral_cos_int_mul (k - m)]
+  rw [hred]
+  -- the frequencies agree up to sign exactly when one of k + m, k - m vanishes
+  by_cases hkm : k = m ∨ k = -m
+  · rw [if_pos hkm]
+    rcases hkm with (h | h)
+    · have hsub : (k - m : Int) = 0 := by rw [h]; ring
+      have hadd : (k + m : Int) ≠ 0 := by rw [h]; omega
+      rw [if_neg hadd, if_pos hsub]
+      ring
+    · have hadd : (k + m : Int) = 0 := by rw [h]; ring
+      have hm : m ≠ 0 := fun hc => hk (by rw [h, hc]; ring)
+      have hsub : (k - m : Int) ≠ 0 := by rw [h]; omega
+      rw [if_pos hadd, if_neg hsub]
+      ring
+  · rw [if_neg hkm]
+    have hadd : (k + m : Int) ≠ 0 := fun hc => hkm (Or.inr (by omega))
+    have hsub : (k - m : Int) ≠ 0 := fun hc => hkm (Or.inl (by omega))
+    rw [if_neg hadd, if_neg hsub]
+    ring
+
 /-! ## 7. The closed clock class: exact integer values, and no crossing
 
 The eight closed angles `n · pi/4` are the clock class of the root. Because every
