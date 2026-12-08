@@ -68,11 +68,11 @@ The **certified core** is the short exact-identities paper
 ([`doc/paper_exact.md`](doc/paper_exact.md), built to
 `publication/paper_exact.pdf`) and the Lean 4 formalization of the same
 statements ([`LEAN/`](LEAN/README.md)): **567 theorems + 20 lemmas = 587
-declarations, 0 `sorry`**, of which 327 close by kernel `decide`/`norm_num`, 183
-by `native_decide` and 74 by an ordinary tactic. Its checks carry no numerics and
+declarations, 0 `sorry`**, of which 347 close by kernel `decide`/`norm_num`, 165
+by `native_decide` and 75 by an ordinary tactic. Its checks carry no numerics and
 need no card - `lake build`, the declaration census, `number_audit`, `V554` - and
 all are green on the current tree: `Build completed successfully (18298 jobs)`,
-`587 329 183 75 0`, `PASS` on both manuscripts, `CERTIFICATION-PAPIER-EXACT-VERT
+`587 347 165 75 0`, `PASS` on both manuscripts, `CERTIFICATION-PAPIER-EXACT-VERT
 (gardes 7/7)`. Seven of that paper's eight figures redraw **byte-identical** under
 `CL10_BACKEND=numpy` (the kernel map — number 8 of the short paper, `doc/figures`
 number 32 and its `publication/figures_extra` double, redrawn in explicit numpy at
@@ -81,8 +81,8 @@ suites 24 and 25 — are not), so the whole core reproduces on a machine with no
 The **phenomenology** is the consolidated paper's layer: the 488 experiments of
 [`experiments/`](experiments/README.md) — measured numbers with named residuals,
 pre-registered and replayed, but not of the same rank as the identities above.
-Its rollup is labelled, not polished: the current one records **476 PASS of 488**,
-ten experiments rendering their own recorded negative verdict and two artifacts
+Its rollup is labelled, not polished: the current one records **477 PASS of 488**,
+ten experiments rendering their own recorded negative verdict and one artifact
 retired, so the runner's hard-tier line reads `FAILED`.
 [`doc/reproduction.md`](doc/reproduction.md) states exactly what a machine without
 the pinned card can reproduce.

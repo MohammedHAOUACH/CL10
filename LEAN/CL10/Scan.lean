@@ -115,7 +115,7 @@ echo, not a measure. -/
 theorem survivalRatesGuardP5 :
     scanSurvivalCounts = [32, 32, 32] ∧
     scanSurvivalCounts.map (fun n => (n : Rat) / 1024) = [1/32, 1/32, 1/32] := by
-  native_decide
+  simp only [scanSurvivalCounts]; norm_num
 
 /-- Guard P4 on the factorial-completion books (guard readings frozen at the
 V549 registration, asserted by the exporter against the official artefact
@@ -128,7 +128,7 @@ theorem burnsideGuardP4 : scanGuardV549 = [5556, 5512, 6, 11064] := by
 (guard P4 on books): `59049/3628800` and `S_10/3628800 = 55326/3628800`. -/
 theorem completionsNeTarget :
     (59049 / 3628800 : Rat) ≠ scanTarget ∧ (55326 / 3628800 : Rat) ≠ scanTarget := by
-  native_decide
+  simp only [scanTarget]; norm_num
 
 /-- Guard P5 (frozen at the registration: the landing table equals the frozen
 list, no post-hoc addition), decided on the book against the frozen list. -/

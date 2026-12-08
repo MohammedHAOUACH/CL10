@@ -51,7 +51,7 @@ rows, sorry = census(); es = [e for _m, d in rows for _n, _k, e in d]; \
 print(len(es), es.count('kernel'), es.count('compiled'), es.count('other'), sorry)"
 ```
 
-which must print `587 329 183 75 0` — total `587`, kernel `329`, compiled `183`,
+which must print `587 347 165 75 0` — total `587`, kernel `347`, compiled `165`,
 ordinary tactic `75`, `sorry` `0`.
 `make_figures/openings.py` asserts the **total** before drawing fig. 32 — never the
 split, which moves with each new `native_decide` site. The compiled-site count
@@ -72,7 +72,7 @@ print(sites, decls)
 PY
 ```
 
-Run from the repository root, it must print `187 183` — the number quoted in
+Run from the repository root, it must print `168 165` — the number quoted in
 `LEAN/README.md`'s verification-boundary paragraph.
 
 ## 4. The paper's own guards

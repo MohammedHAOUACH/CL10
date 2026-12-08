@@ -5804,3 +5804,84 @@ CONTACTS-BROKEN (T0 echoue).
 Contingence: mpmath pur, secondes ; fichier de pins consigne AVANT le
 run (retrieval 2026-11-10, URLs dans le JSON) ; papier inchange SAUF si
 EDGE-EXCLUDED.
+
+## Passe noyau 26 (LEAN) - BOOKING (2026-12-08, run following; tier 1,
+documentation + tactic edit; suite 26; no experiment touched).
+Question: la frontiere de verification publiee (`LEAN/README.md`, paragraphe
+« Frontiere de verification ») dit `native_decide` maitre de 187 sites de preuve
+portes par 183 des 587 declarations, et l'audit maison consigne que `decide` seul
+n'en reduit AUCUN (0/40). Deux routes NON testees par cet audit sont verifiedes
+sur la toolchain epinglee : (R1) `norm_num` - et `simp only [def]; norm_num` quand
+un `def` du projet apparait dans le but - sur les buts arithmetiques `Rat`/`Int`/
+`List` a litteraux clos, et (R2) `MonMat.mk.injEq` + `funext` + `decide` point par
+point sur les egalites de la couche monomiale (`M = N : MonMat`), que le `decide`
+nu ne reduit pas. Combien des 187 sites ces deux routes ferment-elles reellement dans
+le budget, et quelle est la part du recensement qui passe cote noyau ?
+Entree close: les 55 sites nommes de la passe (40 en R1, 14 en R2, dont
+`Composite.coeff_3_10` deja ferme par la sonde `norm_num` de l'audit) ; les seuls
+fichiers touches sont `LEAN/CL10/*.lean`, SEUL le texte de la tactique change -
+aucun enonce, aucun nom, aucun `def`, aucun commentaire, car les enonces sont cites
+par leur nom dans `doc/paper_exact.md` (tableau 6, annexe A.3), `LEAN/README.md` et
+`doc/facts_ledger.md`, et les asserts des figures lisent les noms. Sondes dans un
+fichier de travail sous `/tmp`, `cd LEAN && lake env lean /tmp/probe_*.lean` ;
+budget maison 60 s par sonde, 10 min par site construit. Ne sont PAS re-sondes :
+`decide` nu (0/40), `unfold` + `decide` sur les sommes d'anomalie (0/6), `norm_num`
+sur les sommes `Rat` de Matter (0/8). Les lignes `set_option maxHeartbeats` de
+`Data.lean` ne sont PAS touchees. Aucun `lake update`, aucune dependance bougee
+(toolchain `leanprover/lean4:v4.36.0`, Mathlib `v4.36.0` epingles) - un bump
+re-lancerait les 488 experiences et invaliderait les artefacts archives.
+Regle d'acceptation numerique (fixee avant le run, mesuree apres):
+G1 - `LEAN_NUM_THREADS=32 lake build` vert (0 erreur).
+G2 - le recensement publie (`make_figures.openings.census()`) imprime total `587`,
+`sorry` `0`, noyau `> 329`, compile `< 183`, et noyau + compile + autres = `587`.
+G3 - la sonde des sites compiles imprime `< 187` sites sur `< 183` declarations,
+et ces deux nombres egalent le compte des sites convertis et TOTALEMENT retires.
+G4 - `git diff -U0 LEAN/CL10 | grep -cE '^[-+](theorem|lemma) '` = `0` : aucun
+enonce n'a bouge ; les trois greps publies impriment toujours `567`, `20`, `0`.
+G5 - pour chaque site converti, la ligne `#print axioms <nom>` ne contient plus
+AUCUNE entree `._native.native_decide.ax_*`.
+G6 - `review/tools/number_audit.py` = `PASS ... 0 unexplained` et
+`V554_certification_papier_exact` = `CERTIFICATION-PAPIER-EXACT-VERT (gardes 7/7)`
+apres le run.
+Consequences: si la garde G2 bouge, les chiffres imprimes sont corriges LA OU ILS
+SONT PRONONCES (`README.md`, `doc/reproduction.md` §3, `LEAN/README.md` - paragraphe
+de la frontiere, audit `native_decide` -> `decide`, et la passe consignee en section
+datee; jamais les sections « Passe de la suite N » datees, qui sont historiques),
+les deux figures dont le titre porte le recensement sont redessinsees par la route
+numpy (`./run_figures.sh --cpu --only 32 33`), et la phrase « byte-identical » du
+README prend le compte mesure. Un site qui ne ferme pas dans le budget RESTE sur
+`native_decide` et est consigne comme tel ; un module dont la conversion depasse le
+budget 10 min/site est reverti pour ce module seul, et son residu compile est consigne.
+Contingence: aucune recherche nouvelle sur O1-O10 (chaque boite bornee a rendu son
+certificat ; ce qui reste demande de l'algebre neuve, pas un recensement de plus),
+aucun re-gate complet des 488 - une modification de `LEAN/` ne touche aucune
+empreinte d'experience, le gate replie le reste depuis le disque ; `cl10/` et
+`cl10/config.yaml` restent intacts pour exactement cette raison. Le rollup
+`V373_full_lattice_pair_string` (verdict booke, pas de JSON sur disque) est atterri
+avant cette passe pour isoler son delta de rollup du travail Lean.
+Mesure (08/12/2026, passe executee) — les gates au chiffre :
+G1 `LEAN_NUM_THREADS=32 lake build` VERT, 18298 jobs, 0 erreur.
+G2 recensement publie `587 347 165 75 0` (noyau > 329 ✓, compile < 183 ✓, somme 587 ✓).
+G3 sonde des sites compiles `168 165` = 187−19 et 183−18 ✓.
+G4 `git diff -U0 LEAN/CL10 | grep -cE '^[-+](theorem|lemma) '` = 0 ; greps publies
+567 / 20 / 0.
+G5 les neuf modules convertis (Composite, Limits, Loop, Precision, Ranks, Remedy,
+Robust, Scan, Words) : `#print axioms` sans AUCUNE entree `._native.native_decide.ax_*`.
+G6 `number_audit.py` PASS (0 inexplique, inventaires inchanges) ;
+`V554_certification_papier_exact` VERT (gardes 7/7).
+Sondage : 19 fermetures dans le budget sur 18 declarations (10 recette bookee,
+7 closure complete des `def` du but + moteur du noyau, 2 recette R2 sur la
+declaration `Ranks` a deux sites) — les 18 sont converties, seul le texte de la
+tactique a change. Quatre fermetures posent sur une ligne d'enonce et restent
+consignees sur `native_decide` : Composite.coeff_3_10 (5,3 s),
+Gravity.newton_times_deficit_is_one (5,6 s), Gravity.bond_cut_saturates_pair_bound
+(5,2 s), Matter.ratio_20_12 (5,2 s). Deux sites etaient deja au noyau
+(Precision.ratio_20_12_kernel, Words.letter_denominator_is_the_projector_law).
+Fins-de-budget (60 s) : Clifford.cartan_commute, Clifford.w_split_sixteen,
+Select.mirror_prefix_witness, Words.quarter_clock_survivors_empty,
+Words.word_bridge_dense. Budget 10 min/site : aucun depassement, aucun module reverti.
+Figures : 32 (carte du noyau) et son double `publication/figures_extra` rendent la
+repartition nouvelle (route numpy explicite) ; 33 rend byte-identique avec ses
+chiffres — le compte byte-identique du README (sept des huit) prend le mesure :
+il ne bouge pas. Rollup atterri avant la passe : `488 477 10 1`, V373 a rendu son
+verdict booke `FULL-LATTICE-MACHINERY-BUILT`.

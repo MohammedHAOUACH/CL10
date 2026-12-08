@@ -128,7 +128,7 @@ diagonal and a body diagonal - extremes a factor `3` apart. This is the exact
 form of the infrared's broken rotational invariance at degree 4. -/
 theorem axial_star_anisotropy :
     axial_axis = (2 : Rat) ∧ axial_face = 1 ∧ axial_body = (2 : Rat) / 3 := by
-  native_decide
+  simp only [axial_axis, axial_body, axial_face, faceChir, faceShell, moment4, starAx, starCoin, wquart]; norm_num
 
 /-- The face shell at weight `2` kills the quartic anisotropy: the normalized
 moment is `6` on all four non-coplanar test directions. Two directions would
@@ -138,7 +138,11 @@ of `cl10.continuum` confirms it) - the four leave the statement independent of
 that invariant theory. -/
 theorem quartIso_improved :
     imp_axis = (6 : Rat) ∧ imp_face = 6 ∧ imp_body = 6 ∧ imp_mixed = 6 := by
-  native_decide
+  simp only [
+    MonMat, axial_axis, axial_body, axial_face, census, closed, faceChir, faceShell,
+    factor, h, hdata, hdataAll, imp_axis, imp_body, imp_face, imp_mixed, moment4, pairs45,
+    starAx, starCoin, wquart
+  ]; norm_num
 
 /-- Both shells stay isotropic at degree 2 - `sum_v v vᵀ` is a multiple of the
 identity for the axis shell (`2 · I`, trace `6`) and for the face shell

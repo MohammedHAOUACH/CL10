@@ -70,7 +70,7 @@ and the class counts sum to `3^10 = 59049` (`kTable_total`), so `F_10(0) = 1`
 exactly — the skeleton value `59049` of the paper's closed-clock class. -/
 theorem f10_at_zero :
     ((kTable.map (fun e => (e.snd : Rat))).sum / (59049 : Rat)) = 1 := by
-  native_decide
+  simp only [kTable]; norm_num
 
 /-- At `eta = pi / 2` the traced weight is the exact rational `1 / 59049`: the odd
 classes drop out, classes with `4` dividing `k` contribute `+1` and classes with
@@ -79,7 +79,7 @@ the skeleton value `1` of the paper at `pi / 2`, the target the crossings miss. 
 theorem f10_at_half_pi :
     ((kTable.map (fun e => (e.snd : Rat) * cosAtHalfPi e.fst)).sum / (59049 : Rat))
       = 1 / 59049 := by
-  native_decide
+  simp only [cosAtHalfPi, kTable]; norm_num
 
 /-- Every class is nonempty (the table lists exactly the realized classes). -/
 theorem kTable_nonempty : (kTable.map (fun e => e.snd)).all (fun c => c > 0) := by
@@ -553,7 +553,7 @@ theorem clock_class_values :
   native_decide
 
 theorem clock_class_ge_one :
-    ∀ n ∈ [0, 1, 2, 3, 4, 5, 6, 7], (1 : Int) ≤ (clockWeights n).1 := by native_decide
+    ∀ n ∈ [0, 1, 2, 3, 4, 5, 6, 7], (1 : Int) ≤ (clockWeights n).1 := by simp only [clockWeights]; decide
 
 /-- No closed clock angle crosses the loop factor: there the certified weight is an exact
 integer at least `1`, while `1 / (16 pi) < 1` because `pi > 3`. The crossings of Theorem 10

@@ -117,9 +117,9 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 - L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre — que les `53` clôtures structurées soient une seule écriture de l'opérateur est décidé (`Select.lean`, V572) ; ce qui reste déclaré est le choix de la famille elle-même —, le **facteur de boucle**, et l'unité du réseau : la convention reste déclarée, mais ses lectures sont **décidées** depuis `Anchor.lean` — le front d'un étage de durée `t` vaut `2√2/t` cellules (largeur `2` de l'axiome 1, rayon `√2` de `hopLenSq_values`), la causalité est le critère rationnel `8 ≤ t²`, les lectures `t = 1` et `t = 2` sont superluminaires, `t = 2√2` sature la borne, et `√8` est irrationnel.
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-**noyau Lean. Les preuves `native_decide` (187 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 183 des 587 déclarations,
-dont trois dans `Remedy.lean`) évaluent la
+**noyau Lean. Les preuves `native_decide` (168 sites de preuve
+dans les corps des `theorem`/`lemma`, portés par 165 des 587 déclarations,
+dont un dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
 consigné ici, pas caché.
@@ -871,6 +871,51 @@ executions bornees seules : `488` experiences, `476` PASS, `10` FAILED bookes,
 mesurees — 34 pp, 0 erreur, 0 undefined, 0 overfull, references bookees en ordre
 ascendant (43 cles, 1 → 43) ; le consolide (99/85) n'a aucun nombre change, non
 touche.
+
+
+## Passe de la suite 26 (08/12/2026)
+
+Passe de frontiere consignee : les conversions `native_decide` -> noyau.
+Pre-inscrite a `review/pre_registrations.md` (« Passe noyau 26 ») avant toute
+execution, gates G1-G6 gelees a l'inscription ; budget maison 60 s par sonde,
+10 min par site construit, aucun site ne l'a depasse.
+
+**Sondage, consigne site par site.** Les 55 sites nommes (40 recette R1, 14
+recette R2) : **19 sites ferment dans le budget, portes par 18 declarations** —
+10 par la recette bookee (`norm_num`, ou `simp only [def du projet]; norm_num`),
+7 par la closure complete des `def` du but plus le moteur du noyau (`simp only`
+sur les noms du but puis `norm_num`/`decide`), 2 sur la declaration `Ranks`
+(recette R2, `MonMat.mk.injEq` + `funext` + `decide` point par point). Ces
+18 declarations sont converties. Quatre sites ferment a la sonde mais posent sur
+une ligne d'enonce (`Composite.coeff_3_10` 5,3 s, `Gravity.newton_times_deficit_is_one`
+5,6 s, `Gravity.bond_cut_saturates_pair_bound` 5,2 s, `Matter.ratio_20_12` 5,2 s) :
+les enonces sont cites par leur nom dans les papiers, le ledger et les asserts des
+figures ; ils RESTENT sur `native_decide`, consignes comme tels. Deux sites etaient
+deja au noyau (`Precision.ratio_20_12_kernel`, `Words.letter_denominator_is_the_projector_law`) :
+rien a convertir. Les fin-de-budget reconfirmes (60 s) : `Clifford.cartan_commute`,
+`Clifford.w_split_sixteen`, `Select.mirror_prefix_witness`,
+`Words.quarter_clock_survivors_empty`, `Words.word_bridge_dense` — les issus morts
+de l'audit tiennent.
+
+**Gates, au mesure.** G1 build complet **vert, 18298 jobs, 0 erreur**.
+G2 recensement publie **`587 347 165 75 0`** (noyau > 329 ✓, compile < 183 ✓,
+somme 587 ✓). G3 sonde des sites compiles **`168 165`** — egal au compte des sites
+convertis et declarations totalement retirees (187−19, 183−18) ✓. G4
+`git diff -U0 LEAN/CL10 | grep -cE '^[-+](theorem|lemma) '` = **0**, greps publies
+**567 / 20 / 0** ✓. G5, les neuf modules convertis (`Composite`, `Limits`, `Loop`,
+`Precision`, `Ranks`, `Remedy`, `Robust`, `Scan`, `Words`) : plus **aucune** entree
+`._native.native_decide.ax_*` dans `#print axioms` ✓. G6 `number_audit.py` **PASS**
+(0 inexplique, inventaires inchanges) et `V554_certification_papier_exact`
+**VERT (7/7)** ✓.
+
+**Chiffres prononces, chiffres corriges.** `README.md`, `doc/reproduction.md` §3,
+paragraphes de la frontiere et de l'audit du present fichier, et la passe datee du
+`doc/facts_ledger.md` — les sections « Passe de la suite N » datees restent
+historiques. Figure 32 (carte du noyau) et son double `publication/figures_extra`
+redessinnees par la route numpy explicite avec la repartition nouvelle ; figure 33
+redessinee **byte-identique** — sept des huit figures du papier court rendent donc
+toujours le byte-identique mesure. Rollup atterri avant la passe pour isoler son
+delta : `488 477 10 1` (V373 a rendu son verdict booke, `FULL-LATTICE-MACHINERY-BUILT`).
 
 ## Désambiguïsation des données
 

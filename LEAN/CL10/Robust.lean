@@ -247,4 +247,7 @@ theorem interpret_books :
         traceOfCounts countsMixed2 (j + 1) == bookMixed2.getD j 0) &&
       ((List.range 7).all fun j =>
         traceOfCounts countsFour (j + 1) == bookFour.getD j 0) = true := by
-  native_decide
+  simp only [
+    bookCanon, bookFlat, bookFour, bookMixed2, bookMixed3, bookOdd, countsCanon, countsFlat,
+    countsFour, countsMixed2, countsMixed3, countsOdd, traceOfCounts
+  ]; decide

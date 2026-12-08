@@ -122,7 +122,7 @@ sign). -/
 theorem adjacent_commuting_count :
     ((List.range 44).filter fun i =>
       shared (pairs45.getD i 0) (pairs45.getD (i + 1) 0) == 0).length = 7 := by
-  native_decide
+  simp only [pairs45, shared]; decide
 
 /-! ## 4. The eleven-signature Frobenius-Schur classification (Table 2, Thm 5)
 

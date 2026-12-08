@@ -243,7 +243,7 @@ That is the exact face of "kinematics, not forces" in §8. -/
 /-- The certified binding ladder is strictly above zero and strictly increasing
 in the channel Casimir; no negative (binding) cost appears at any order. -/
 theorem ladder_cost_positive :
-    (96 : Rat) / 5 > 0 ∧ (144 : Rat) / 5 > 96 / 5 := by native_decide
+    (96 : Rat) / 5 > 0 ∧ (144 : Rat) / 5 > 96 / 5 := by norm_num
 
 /-! ## 6. The decimation phase law: the determinant identity with its hypothesis
 stated (`exact` term-level algebra)

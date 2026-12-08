@@ -83,8 +83,8 @@ theorem intertwiner_rank_matches_the_book :
     IsUnit (Φ jMon) ∧ rankBook.getD 3 0 = 32 ∧ rankBook.getD 4 0 = 1 := by
   refine ⟨?_, rfl, rfl⟩
   exact ⟨⟨Φ jMon, Φ jMonInv,
-    by rw [← Φ_mul, (by native_decide : jMon * jMonInv = (1 : MonMat)), Φ_one],
-    by rw [← Φ_mul, (by native_decide : jMonInv * jMon = (1 : MonMat)), Φ_one]⟩,
+    by rw [← Φ_mul, (by rw [MonMat.mk.injEq]; refine ⟨?_, ?_⟩ <;> (funext i; revert i; decide) : jMon * jMonInv = (1 : MonMat)), Φ_one],
+    by rw [← Φ_mul, (by rw [MonMat.mk.injEq]; refine ⟨?_, ?_⟩ <;> (funext i; revert i; decide) : jMonInv * jMon = (1 : MonMat)), Φ_one]⟩,
     rfl⟩
 
 /-- The Burnside row book of `v418_icosahedral_tensor_extension_tribunal.json`

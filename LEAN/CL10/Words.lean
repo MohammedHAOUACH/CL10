@@ -46,14 +46,14 @@ printed to 6 decimals): `|mu^10 - S_10| < 0.02`. -/
 theorem mu_anchor :
     ((2980526 : Rat) / 10 ^ 6) ^ 10 - 55326 < 1 / 50 ∧
     ((2980526 : Rat) / 10 ^ 6) ^ 10 - 55326 > -(1 / 50) := by
-  native_decide
+  norm_num
 
 /-- The factorial-completion negative: if the word sums carried `1/n!`
 denominators, the multiplicity at `n = 10` would be `59050 / 10!`; the
 verified count `55326` is a factor `4015339776 / 1181 ~ 3.4e6` away. -/
 theorem neg_factoriel :
     (55326 : Rat) / (59050 / Nat.factorial 10) = 4015339776 / 1181 := by
-  native_decide
+  norm_num
 
 /-- The three Casimir eigenvalues `-32, -12, 4` of `T . L` are the roots
 of the cubic `x^3 + 40 x^2 + 208 x - 1536` (the minimal polynomial of the
@@ -512,7 +512,7 @@ theorem letters_monomial :
     (List.range 3).all (fun a =>
         ((List.range 32).all (fun i => rowNonzeroCount a i == 1) &&
           (List.range 32).all (fun j => colNonzeroCount a j == 1))) = true := by
-  native_decide
+  simp only [colNonzeroCount, rowNonzeroCount]; decide
 
 /-- The monomial form *is* the booked rows: for every booked letter and every booked
 Cartan plane, `perm` points at the row's nonzero column and `val` carries the booked
@@ -527,7 +527,7 @@ theorem mono_matches_dense :
               ((cartanMono k).perm (fin32 i)).val == cartanNonzeroCol k i % 32 &&
                 (cartanMono k).val (fin32 i) ==
                   cartanEntry k i (cartanNonzeroCol k i))) = true := by
-  native_decide
+  simp only [cartanEntry, cartanMono, cartanNonzeroCol, fin32, letterEntry, letterMono, letterNonzeroCol]; decide
 
 /-- The monomial walk agrees with the dense `qMul` walk over the booked letter rows on
 all `39` words of lengths `1 … 3` — `39 × 1024` entry checks. This bridge is the

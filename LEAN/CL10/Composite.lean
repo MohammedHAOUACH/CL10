@@ -22,20 +22,20 @@ theorem coeff_3_10 : 1 / 2 - g = 3 / 10 := by native_decide
 
 /-- The channel ladder `0, 19.2, 28.8` in exact rationals. -/
 theorem ladder_values :
-    (96 / 5 : Rat) = 19.2 ∧ (144 / 5 : Rat) = 28.8 := by native_decide
+    (96 / 5 : Rat) = 19.2 ∧ (144 / 5 : Rat) = 28.8 := by norm_num
 
 /-- The ladder is `(1/2 - g)` times the channel Casimir ladder
 `0, 64, 96` of the dynamical-link kernel (V269: channel Casimirs
 `{0, 64, 96}`). -/
 theorem ladder_restriction :
     (3 / 10 : Rat) * 0 = 0 ∧ (3 / 10 : Rat) * 64 = 96 / 5 ∧
-    (3 / 10 : Rat) * 96 = 144 / 5 := by native_decide
+    (3 / 10 : Rat) * 96 = 144 / 5 := by norm_num
 
 /-- The singlet-pair value of the bond-current interaction:
 `W^dagger (J.L) W = -64 I_2`, from the Casimir arithmetic on the singlet
 (total spin zero): `J.L = -(C_2,J + C_2,L)/2 = -(64 + 64)/2`. -/
 theorem singlet_pair_value :
-    -((64 : Int) + 64) / 2 = -64 := by native_decide
+    -((64 : Int) + 64) / 2 = -64 := by norm_num
 
 /-! ## The two-particle fiber as certified bookkeeping (Theorem 8)
 
