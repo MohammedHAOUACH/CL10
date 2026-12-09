@@ -10473,3 +10473,21 @@ contingence de l'inscription le prévoit ; les livres exportés sont l'assemblag
   (`f264c52da5dd3204bdecbd2c1b9d7571141628d1e1d882c2ae94b5c17ca695bf`).
 - **Verdict rendu.** `PHOTOS-TEMP-CONFORMES`.
 - Rollback : 10443 -> 10475 (append-only ; le passe-partout garde sa valeur).
+
+## La quatrieme simulation recoit sa legende et ses photos lisibles (09/12/2026, suite 42)
+
+- **Commande.** « je conprend pas utilise les couleurs une legande pour rendre la simulation plus
+  simple a comprendre », 09/12/2026 — gelee a l'inscription ci-dessus (suite 42), avant execution.
+- **Ce qu'elle porte.** La legende en haut a gauche et le panneau en bas a gauche, dessines par
+  PIL au genre hydrogen (le texte VTK ne rend pas en off-screen — constate sur les frames des deux
+  passes precedentes ; la police des frames de la maison, DejaVu Sans Mono) ; les particules
+  plus grosses (44), le paquet plus discret (taille 2, opacite 0,35), la camera zoomee (x1,4) ;
+  la fenetre interactive garde son texte VTK. La physique n'a pas bouge : meme code, meme grille,
+  meme graine.
+- **Gardes rendus.** G1 — la legende et le panneau sont lisibles sur les cinq stills (carreaux
+  aux couleurs des acteurs). G2 — les valeurs des cinq frames cle sont identiques a la suite 41 :
+  entropie plate 2,236295 partout, B plat 0,134061 partout, A et le conjoint mobiles a partir de
+  l'arrivee. G3 — deux lances, `md5sum` des cinq stills identiques (`b8473f53…`, `d38732e1…`,
+  `ee3081ec…`, `8cf9fec9…`, `72c917fa…`), mp4 identique (`12ae8b8f…`).
+- **Verdict rendu.** `LISIBLE-CONFORME`.
+- Rollback : 10475 -> 10493 (append-only ; le passe-partout garde sa valeur).

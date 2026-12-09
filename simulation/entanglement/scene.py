@@ -74,14 +74,50 @@ class Scene:
                               line_width=4, opacity=0.85)
         # the two particles, in their certified-table colours
         self.plotter.add_points(self.posA[None, :], render_points_as_spheres=True,
-                                point_size=30, color="#1f77b4", name="A")
+                                point_size=44, color="#1f77b4", name="A")
         self.plotter.add_points(self.posB[None, :], render_points_as_spheres=True,
-                                point_size=30, color="#ff7f0e", name="B")
+                                point_size=44, color="#ff7f0e", name="B")
         self.packet_pts = None
         self.txt = self.plotter.add_text("", position="lower_left", font_size=11)
         self.psi_f = None
         self.psi_prev = None
         self.step = 0
+        self.plotter.reset_camera()
+        self.plotter.camera.zoom(1.4)     # the frames are for the screen, not the wall
+
+    def overlay(self, img):
+        """PIL overlay for the frames: the legend top-left, the live panel
+        bottom-left (the house's genre -- hydrogen's frame text is PIL-drawn;
+        the VTK text actor does not render off-screen)."""
+        from PIL import Image, ImageDraw, ImageFont
+
+        im = Image.fromarray(img).convert("RGB")
+        d = ImageDraw.Draw(im)
+        font = ImageFont.truetype(
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 18)
+        legend = [("#1f77b4", "BLEU   = A frappe : sa base TOURNE (charge certifiee)"),
+                  ("#ff7f0e", "ORANGE = B lointain : PLAT (non-communication)"),
+                  ("#ffffff", "BLANC  = la liaison (le canal certifie)"),
+                  ("#7fff5f", "VERT   = le paquet du champ libre (va vers A)"),
+                  ("#333344", "GRIS   = le reseau cubique (1 cellule = 1 rayon causal)")]
+        y = 12
+        for col, lab in legend:
+            d.rectangle([12, y, 34, y + 18], fill=col)
+            d.text((44, y - 2), lab, font=font, fill="white")
+            y += 26
+        panel = [
+            "champ en A (psi) = %+8.4f   pas %d" % (self.panel[0], self.step),
+            "entropie du couple    : %.6f nats (PLATE)" % self.panel[1],
+            "coherence locale de A : %+.6f (TOURNE)" % self.panel[2],
+            "purete du membre B    : %.6f (PLATE)" % self.panel[3],
+            "correlateur conjoint  : %+.6f (BOUGE - coincidence)" % self.panel[4],
+            "backend %s   seed %s" % (B.backend_name(), self.cfg["seed"]),
+        ]
+        y = im.height - 26 * (len(panel) + 1)
+        for line in panel:
+            d.text((12, y), line, font=font, fill="white")
+            y += 26
+        return np.asarray(im)
 
     # ---- the free field (the same 6-neighbour leapfrog, the shared core) ----
     def init_field(self):
@@ -152,7 +188,7 @@ class Scene:
         if len(pts):
             self.packet_pts = self.plotter.add_points(
                 (pts[:, :3] - self.L // 2) * 0.45, color="#7fff5f",
-                point_size=3, opacity=0.6)
+                point_size=2, opacity=0.35)
         self.txt.set_text("lower_left",
             "field at A (psi) = %+.4f   step %d\n"
             "entropie du couple   : %.6f nats (PLATE)\n"

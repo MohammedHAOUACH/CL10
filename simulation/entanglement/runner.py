@@ -79,7 +79,7 @@ def run_video(cfg):
     t0v = time.time()
     for frame_idx in range(n_frames):
         sc.frame()                        # one leapfrog step + the live panels
-        img = sc.plotter.screenshot()
+        img = sc.overlay(sc.plotter.screenshot())   # the legend + the live panel (PIL)
         writer.append_data(img)
         if frame_idx in stills:
             Image.fromarray(img).save(

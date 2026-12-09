@@ -6511,3 +6511,40 @@ runners, llvmpipe). Temps borne : 300 s par lance.
 ### Verdict gele
 
 `PHOTOS-TEMP-CONFORMES` si G1 et G2 tiennent sur les deux lances ; `MACHINERY-BROKEN` sinon.
+
+## Suite 42 — la quatrieme simulation recoit sa legende et ses photos lisibles (09/12/2026, l'execution qui suit)
+
+### Commande
+
+« je conprend pas utilise les couleurs une legande pour rendre la simulation plus simple a
+comprendre », 09/12/2026 — gelee avant execution.
+
+### Ce qu'elle porte
+
+La lisibilite des photos et du mp4, la physique inchangee :
+
+- legende a l'ecran en haut a gauche, drawn by PIL (le genre hydrogen : le texte des frames de la
+  maison est dessine par PIL, le texte VTK ne rend pas en off-screen — constate sur les frames des
+  deux passes precedentes) ; un carreau de la couleur de chaque acteur + son nom, francais sans
+  accents, DejaVu Sans Mono (la police des frames de la maison) ;
+- le panneau vivant en bas a gauche en PIL, blanc : les cinq valeurs gelees + backend + graine ;
+- visuel : les deux particules plus grosses (44), le paquet plus discret (taille 2, opacite 0,35)
+  pour ne pas avaler les particules, la camera zoomee (x1,4) ;
+- la fenetre interactive garde son texte VTK (le genre interactif de la maison) ; les stills et le
+  mp4 recoivent l'overlay PIL ;
+- rien d'autre ne bouge : le meme code de physique, la meme grille, la meme graine.
+
+### Gardes gelees
+
+- G1 — les cinq stills rendent la legende (carreaux aux couleurs des acteurs) et le panneau lisible ;
+  la legende dit bleu = A frappe (TOURNE), orange = B lointain (PLAT), blanc = la liaison,
+  vert = le paquet du champ, gris = le reseau.
+- G2 — les valeurs des cinq frames cle sont identiques a la suite 41 (la physique n'a pas bouge) :
+  entropie plate 2,236295 des cinq frames ; B plat 0,134061 des cinq frames ; A et le conjoint
+  mobiles a partir de l'arrivee (frames 48/72/95).
+- G3 — determinisme : graine epinglee ; deux lances ; `md5sum` des cinq stills identique, valeurs
+  d'ecran identiques ligne a ligne, mp4 md5 identique.
+
+### Verdict gele
+
+`LISIBLE-CONFORME` si G1, G2, G3 tiennent sur les deux lances.
