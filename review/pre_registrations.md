@@ -6043,3 +6043,41 @@ comptes au noyau ; les quatre lois generales sur le simplexe (`purity_bound_on_t
 `ln_32_and_ln_16_are_powers_of_two`, `the_vertex_subtraction_is_ln_45_half`,
 `the_printed_factors_are_roundings`) sont comptes a l'engine ordinaire - Mathlib, pas le
 noyau. La batterie des dix-neuf noms est consignee telle que mesuree, comme a la suite 25.
+
+
+## Mise a jour des deux manuscrits — l'assise de l'intrication entre dans les papiers (09/12/2026, l'execution qui suit)
+
+Question. Les deux manuscrits n'ont rien dit de la passe 28. Le papier court, qui porte
+l'index des identifiants par passe (appendice A.3), n'a aucune ligne pour les dix-neuf
+noms ; le manuscrit consolide, qui porte la section 7.3, ne dit nulle part que le critere
+de non-separabilite, l'interdit des etats produit au contact et la lecture egale-part sont
+maintenant des enonces exacts sous une loi prouvee une fois. La passe 28 avait consigne
+« aucun mot de moteur n'est asserte, rien d'ajoute » pour les noms sans clou ; ici les
+enonces sont deja imprimes dans les papiers — c'est leur assise qui manque.
+
+Gele avant execution. Deux insertions, une par manuscrit, aux places dites, dans leur
+anglais ; aucun nombre imprime change ; aucun mot efface.
+
+- `doc/paper_exact.md` : une ligne d'appendice A.3, immediately before the
+  `V554_certification_papier_exact` line, naming the nineteen identifiers and their
+  engines (eleven at the kernel, eight by ordinary tactics), the law proved once on the
+  simplex, the books pinned against its bounds. The list is the registration's, including
+  the consigned deviation `the_vertex_pair_and_triple_are_the_booked_fusion_counts`.
+- `doc/final_publication.md` : one sentence at the end of the Section 7.3 paragraph, with
+  no digit at all: the law, its equality case, the decided integers, and what stays
+  measurement.
+
+Attendus. Aucun autre mot des manuscrits ne bouge. Les pages des deux PDF peuvent bouger
+— `pdfinfo` au mesure — et le nombre de lignes de `doc/paper_exact.md` peut bouger : si
+l'un bouge, les cellules vivantes qui le citent (`doc/README.md`, `.zenodo.json`) sont
+propagees, consignees au mesure.
+
+Gardes gelees avant execution. G1 `publication/build.sh` vert pour les deux manuscrits,
+pages consignez au mesure. G2 `review/tools/number_audit.py` sur les deux manuscrits :
+PASS ; les jetons decimaux des noms ajoutés (dans `ln_141_is_ln_3_plus_ln_47`,
+`ln_32_and_ln_16_are_powers_of_two`, `the_vertex_subtraction_is_ln_45_half`) doivent etre
+adosses au ledger ou a une reference ; s'il en tombe un d'inexplique, on le nomme, on ne
+le re-mesure pas, et l'inventaire est consigne tel que mesure. G3 `git status` limite a :
+les deux manuscrits, leurs deux PDF, les cellules propagees, cette inscription et la
+cellule de ledger. Recensement, greps, sonde, rollup, figures, code LEAN : inchanges —
+aucun code touche, donc aucune mesure nouvelle.

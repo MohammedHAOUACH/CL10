@@ -10295,3 +10295,32 @@ contingence de l'inscription le prévoit ; les livres exportés sont l'assemblag
 - **Gates, au mesure.** G1 build complet **vert, 18300 jobs, 0 erreur** (le compte bouge de `18298` avec le module neuf). G2 recensement **`606 359 164 83 0`** — exactement l'attendu gele ; greps publies **586 / 20 / 0**. G3 sonde **`167 164`** inchangee. G4 `git diff -U0 LEAN/CL10` = `0` enoncs bouges ; l'append seul de `Data.lean` (152 lignes, `0` retiree) et le module neuf portent la passe. G5 batterie sur les dix-neuf noms : les trois `decide` — `[propext]` seuls ; les huit `norm_num` et les huit ordinaires — `[propext, Classical.choice, Quot.sound]` ; **aucun** `sorryAx`, **aucune** entree `native_decide`. G6 `number_audit.py` **PASS** aux deux manuscrits (`0` inexplique, inventaires `1029` / `134` inchanges — les comptes du recensement ne sont pas des decimales), `V554` **VERT (gardes 7/7)**, `json.load(.zenodo.json)` OK. Carte du noyau (fig. 32 et son double) redessinee par la route numpy explicite, seule avec son double parmi les images bougees ; l'assert de `make_figures/openings.py` a pris `606`. Comptes propages : `README.md`, `doc/README.md`, `publication/README.md`, `doc/reproduction.md`, `LEAN/README.md`, `.zenodo.json`, et les cinq cellules de `doc/paper_exact.md` (`587 → 606`) ; son PDF reconstruit a **35 pp**. Un nom rendu differe du nom gele (`the_vertex_pair_and_triple_are_the_booked_fusion_counts`, la virgule de trop de l'inscription) — consigne. Le rollup recompte `480 PASS sur 491`, inchange ; le JSON ecrit par la garde pese un octet de moins, consigne comme tel.
 - **La reponse est l'assise, pas la mesure.** Aucun nombre d'intrication des manuscrits ne bouge : la passe ajoute une assise exacte sous des lectures deja bookees, elle ne re-mesure rien. Ce qui reste mesure est nomme a l'inscription : l'espace nul lui-meme, les grilles, le facteur `ln 47`, le `0,78` de la porte pleine, la vitesse `1,0` du front. La loi, elle, est prouvee — une fois, sur le simplexe, sans aucun nombre du corpus.
 - Rollback : 10288 → 10297 (append-only ; le passe-partout garde sa valeur).
+
+## Les deux manuscrits recoivent l'assise de l'intrication : deux insertions, inventaires `1029/134`, PDF `99 86 35` (09/12/2026, suite 37)
+
+- **Commande.** « met a jour le papier exact et la publication final », 09/12/2026 —
+  les deux manuscrits ne disaient rien de la passe 28 (suite 36) : le papier court n'avait
+  aucune ligne d'index pour ses dix-neuf noms, et le consolide ne disait pas que le critere,
+  l'interdit des etats produit au contact et la lecture egale-part sont des enonces exacts
+  sous une loi prouvee une fois. Inscrite avant execution (suite 29 de l'inscription).
+- **Insertion 1 — `doc/paper_exact.md`, appendice A.3** : une ligne avant
+  `V554_certification_papier_exact`, les dix-neuf identifiers et leurs moteurs (onze au
+  noyau, huit en tactiques Mathlib), la loi et les livres epingles a ses bornes ; la liste
+  est celle de l'inscription, y compris l'ecart consigne a la passe 28
+  (`the_vertex_pair_and_triple_are_the_booked_fusion_counts`). Le fichier passe de `555` a
+  `556` lignes — la cellule vivante de `doc/README.md` est propagee.
+- **Insertion 2 — `doc/final_publication.md`, fin du paragraphe 7.3** : une phrase sans
+  aucun chiffre — la loi, son cas d'egalite, les lectures posees sur la borne, et ce qui
+  reste mesure (l'espace nul, les grilles, les decimales). Aucun mot efface, aucun nombre
+  imprime change.
+- **Mesure.** `publication/build.sh` (consolide) `86` p. ; `publication/build.sh
+  ../doc/paper_exact.md build/paper_exact_gen.md` `35` p. ; `review/tools/build_pdfs.sh`
+  vers `doc/final_publication.pdf` `99` p. — les trois comptes des cellules vivantes
+  inchanges ; journaux `! = 0`, `undefined = 0` aux trois builds ; la phrase neuve est
+  lisible dans les trois PDF, une occurrence chacun. `number_audit.py` **PASS** aux deux
+  manuscrits, inventaires inchanges : consolide `1029 -> 1010 bookes, 12 bibliographie, 9
+  derives, 0 inexplique` ; papier court `134 -> 131 bookes, 3 bibliographie, 0 derives, 0
+  inexplique` (les chiffres portes par les identifiers ne sont pas des jetons decimaux,
+  l'inventaire ne bouge pas). Recensement, greps, sonde, rollup, figures, code LEAN :
+  inchanges — aucun code touche, donc aucune mesure nouvelle.
+- Rollback : 10297 -> 10326 (append-only ; le passe-partout garde sa valeur).
