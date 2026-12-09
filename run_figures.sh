@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_figures.sh - the CL10 publication figures on the GPU (cupy backend).
 #
-#   ./run_figures.sh                     # all 33 figures -> doc/figures/
+#   ./run_figures.sh                     # all 34 figures -> doc/figures/
 #   ./run_figures.sh --only 22 23 24     # a subset of figure numbers
 #   ./run_figures.sh --fast              # skip the young double-slit (fig 1)
 #   ./run_figures.sh --cpu               # force the numpy backend on purpose

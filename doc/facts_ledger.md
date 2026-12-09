@@ -10324,3 +10324,37 @@ contingence de l'inscription le prévoit ; les livres exportés sont l'assemblag
   l'inventaire ne bouge pas). Recensement, greps, sonde, rollup, figures, code LEAN :
   inchanges — aucun code touche, donc aucune mesure nouvelle.
 - Rollback : 10297 -> 10326 (append-only ; le passe-partout garde sa valeur).
+
+## L'intrication recoit sa figure : la loi et ses livres epinglés, `fig34`, PDF `100 86 35` (09/12/2026, suite 38)
+
+- **Commande.** « cree une figure intrication », 09/12/2026 — la passe 28 (suite 36)
+  avait donné une assise exacte a la couche d'intrication et la passe suite 37 l'a dite
+  dans les deux manuscrits ; aucune figure du corpus ne la montrait. Inscrite avant
+  exécution (suite 30 de l'inscription).
+- **Ce qu'elle porte, parse et non saisi.** `make_figures/openings.py::fig34_entanglement_bound` :
+  la courbe `y = 1/d` (la loi, prouvée une fois sur le simplexe) ; les sept livres epingles
+  de `CL10/Data.lean` (`entangle*`, rationnels exacts), chacun a la dimension que lui donne
+  son epingle de `export_data.py` et dans la barre que cette epingle declare — 90 (le melange
+  de liaison, `±10⁻¹⁶`), 45 (trois livres : le minimum de contact et les deux bouts de sa
+  plage, `±10⁻¹⁵`), 32 (les deux planchers, celui de la grille de contact et celui du cadran
+  de la chaine, `±10⁻¹⁵`), 16 (le plafond de matiere, `±10⁻⁷` — la seule barre visible a cette
+  échelle, la seule ou le noyau laisse de la place) ; et la ligne des états produits à `y = 1`,
+  le cas de rang un de la loi, que rien n'atteint. Le graphe assertit sa propre cohérence :
+  chaque livre tombe dans sa barre.
+- **Route consignée.** `--only 34 --cpu` : la carte épinglée (`gpu: 1`) rendait 258 MiB libres
+  sous la porte a 2048 ; la figure ne touche aucun backend — elle parse des rationnels — donc
+  le choix du CPU ne déplace aucun bit, et deux lancés de suite rendent le même PNG
+  (`md5sum` OK).
+- **Mesure.** `review/tools/build_pdfs.sh` → `doc/final_publication.pdf` **100 p.** (etait 99,
+  la figure ajoute une page) ; `publication/build.sh` → **86 p.** inchangé ; le papier court
+  **35 p.** non touché ; journaux `! = 0`, `undefined = 0` aux deux builds ; la légende neuve
+  lisible dans les deux PDF. `number_audit.py` **PASS** aux deux manuscrits, inventaires
+  inchangés : `1029 → 1010 bookés, 12 bibliographie, 9 dérivés, 0 inexpliqué` et
+  `134 → 131 bookés, 3 bibliographie, 0 dérivés, 0 inexpliqué` — le caption ne porte aucun
+  chiffre. `json.load(.zenodo.json)` OK.
+- **Comptes propages (au mesure).** `doc/README.md` (34 figures ; le consolide 1511 lignes,
+  100 p., 31 figures), `publication/README.md` (ligne du consolide : 31),
+  `make_figures/README.md` (titre, commandes, registre, ligne `openings.py`, phrase des
+  numéros), `make_figures/__init__.py` (docstring), `run_figures.sh` (en-tête), `README.md`
+  (l'arbre), `.zenodo.json` (100 p., 38 générateurs).
+- Rollback : 10326 -> 10360 (append-only ; le passe-partout garde sa valeur).

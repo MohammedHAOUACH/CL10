@@ -1,8 +1,11 @@
-"""Figures of the short exact-identities paper (`doc/paper_exact.md`).
+"""Figures of the short exact-identities paper (`doc/paper_exact.md`), and one of
+the consolidated paper.
 
 Three figures, one per thing that paper claims and no other paper can show:
 the ordering as a measured outlier (31), the kernel map of the formalization
-(32), the charge table with its unique bare-mass carrier (33).
+(32), the charge table with its unique bare-mass carrier (33). Fig. 34 belongs
+to the consolidated paper: the entropic law proved once on the simplex, with the
+books pinned at its bounds.
 
 Every number is parsed from a certified source - the Lean declarations
 themselves (`CL10/Data.lean` `pairs45`, `CL10/Matter.lean` `smFields` and the
@@ -388,3 +391,64 @@ def fig33_charge_singlet():
              transform=axB.transAxes, fontsize=9.5, color=C_OPEN, va="bottom",
              ha="center")
     save(fig, "fig33_charge_singlet.png", also="fig6_charge_singlet.png")
+
+
+# ---------------------------------------------------------------------------
+# 34 - the entropic law, and the books pinned at its bounds
+# ---------------------------------------------------------------------------
+PIN_RE = re.compile(r'"(entangle\w+)",\s*"Rat",\s*\n\s*pin\([^,]+,\s*(\d+),\s*'
+                    r'(\d+),\s*(\d+),')
+BOOK_RE = re.compile(r"^def (entangle\w+) : Rat := (\d+) / (\d+)$", re.M)
+
+
+def entangle_books():
+    """The entanglement books of `CL10/Data.lean` as exact rationals, each paired
+    with the bound and the tolerance `export_data.py` asserts before emission."""
+    with open(os.path.join(ROOT, "LEAN", "export_data.py"),
+              encoding="utf-8") as fh:
+        src = fh.read()
+    vals = {n: Fraction(int(a), int(b))
+            for n, a, b in BOOK_RE.findall(_src("Data"))}
+    out = []
+    for name, num, den, expo in PIN_RE.findall(src):
+        out.append((name, vals[name], Fraction(int(num), int(den)),
+                    Fraction(1, 10 ** int(expo)), int(expo)))
+    return out
+
+
+def fig34_entanglement_bound():
+    books = entangle_books()
+    assert len(books) == 7, len(books)
+    for name, val, bound, tol, _e in books:
+        assert abs(val - bound) < tol, name       # the decided comparison
+    by_dim = {}
+    for name, val, bound, tol, expo in books:
+        by_dim.setdefault(bound.denominator, []).append((val, expo))
+    xs = sorted(by_dim)
+    curve = np.linspace(min(xs), max(xs), 600)
+
+    fig, ax = plt.subplots()
+    ax.plot(curve, [1.0 / float(d) for d in curve], color=C_ALG,
+            label="the law, proved once on the simplex")
+    for d in xs:
+        vals = sorted(by_dim[d])
+        val, expo = vals[-1]
+        ax.errorbar(d, float(val), yerr=float(Fraction(1, 10 ** expo)) / 2,
+                    fmt="o", ms=7, capsize=3, elinewidth=1.2, capthick=1.2,
+                    color=C_ZERO, mec="none",
+                    label="the booked readings (the bar is the decided one)"
+                    if d == xs[0] else None)
+        note = r"$\pm 10^{-%d}$" % expo
+        if len(vals) > 1:
+            note = "%d books, " % len(vals) + note
+        ax.annotate(note, (d, float(val)), xytext=(0, 11),
+                    textcoords="offset points", fontsize=9.5, ha="center",
+                    color=C_ZERO)
+    ax.axhline(1.0, color=C_OPEN, ls="--", lw=1.4,
+               label="the product criterion (the law's rank-one case)")
+    ax.set_yscale("log")
+    ax.set_xticks(xs)
+    ax.set_xlabel("the certified dimension")
+    ax.set_ylabel("purity")
+    ax.legend(fontsize=9, framealpha=0.95)
+    save(fig, "fig34_entanglement_bound.png")

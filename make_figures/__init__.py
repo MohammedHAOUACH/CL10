@@ -1,8 +1,8 @@
-"""CL10 publication figures: 33 figures, all computed from the construction.
+"""CL10 publication figures: 34 figures, all computed from the construction.
 
 One command regenerates everything:
 
-    .venv/bin/python -m make_figures            # all 33, GPU if cupy is there
+    .venv/bin/python -m make_figures            # all 34, GPU if cupy is there
     .venv/bin/python -m make_figures --only 7 12 19   # a subset
     .venv/bin/python -m make_figures --cpu      # force the numpy backend
     .venv/bin/python -m make_figures --fast     # skip the two slow GPU figures
@@ -10,7 +10,7 @@ One command regenerates everything:
 
 Modules group the figures by subject; each figure function is named
 ``fig<N>_<slug>`` and writes ``doc/figures/fig<N>_<slug>.png`` with the
-number used in ``doc/final_publication.md``: numbers 1-30 are placed there, and
+number used in ``doc/final_publication.md``: numbers 1-30 and 34 are placed there, and
 31-33 in the short exact-identities paper ``doc/paper_exact.md``.  Fig. 1 (young
 double-slit) runs the ``simulation/young`` QCA; Fig. 2 (hydrogen) is produced by
 ``experiments/phenomenology/V62_hydrogen_production``, invoked here as a
@@ -68,6 +68,7 @@ def _figures():
         (31, openings.fig31_order_outlier),
         (32, openings.fig32_kernel_map),
         (33, openings.fig33_charge_singlet),
+        (34, openings.fig34_entanglement_bound),
     ]
 
 YOUNG = 1

@@ -6081,3 +6081,48 @@ le re-mesure pas, et l'inventaire est consigne tel que mesure. G3 `git status` l
 les deux manuscrits, leurs deux PDF, les cellules propagees, cette inscription et la
 cellule de ledger. Recensement, greps, sonde, rollup, figures, code LEAN : inchanges —
 aucun code touche, donc aucune mesure nouvelle.
+
+
+## Figure 34 — l'intrication recoit sa figure (09/12/2026, l'execution qui suit)
+
+Question. La couche d'intrication a une assise exacte (passe 28, suite 36) et les deux
+manuscrits la disent (passe suite 37), mais aucune figure du corpus ne la montre : la
+figure 32 s'arrete a la carte du noyau. Cette passe dessine ce que le module decide, sur
+les seuls livres certifies.
+
+Gele avant execution. Une figure de plus, `fig34`, dans `make_figures/openings.py` (la
+famille parse-`LEAN/`), enregistree dans `make_figures/__init__.py` a la suite du
+registre ; un seul fichier PNG, `doc/figures/fig34_entanglement_bound.png`, sans double
+( seul le manuscrit consolide porte la section 7.3 ). Placee en 7.3, caption sans aucun
+chiffre.
+
+Ce qu'elle porte, parse et non saisi. Les livres de `CL10/Data.lean` (`entangle*`,
+rationnels exacts) et les enonces decides de `CL10/Entangle.lean` : la courbe `y = 1/d`
+(la loi, prouvee une fois — a la couleur des derives) ; les lectures bookees en leur
+entier certifie — 90 (le melange de liaison), 45 (le minimum de contact, avec ses deux
+bouts de plage), 32 (le plancher de matiere et le plancher du cadran), 16 (le plafond) ;
+le sens de chaque decision, tel que l'enonce le donne : sur la borne (le module tranche a
+la tolerance close), ou strictement sous la borne (le module tranche `<` — le cote libre) ;
+la ligne des etats produits a `y = 1`, que le haut de la plage ne atteint pas (decide).
+Aucun chiffre n'est saisi au clavier : les coordonnees viennent des livres, les couleurs
+de la palette de provenance de `style.py`, les tolerances des enonces. Pas d'identifiant
+d'experiment ni de nom de module dans le texte de la figure (regle de la maison).
+
+Route geleee. `--only 34 --cpu` : la carte epinglee (`gpu: 1`) n'a pas la memoire libre
+que la porte réclame (mesure a l'inscription : 258 MiB libres sur la 1, 23706 sur la 0) ;
+la figure 34 ne touche aucun backend — elle parse des rationnels — donc le choix du CPU
+ne deplace aucun bit ; les trente-trois autres ne sont pas re-dessinees.
+
+Comptes a propager si le mesure les bouge (consignation, pas re-mesure) : `make_figures/README.md`
+(« the 33 publication figures », la ligne `openings.py`, la phrase des numeros 1-30 / 31-33),
+`make_figures/__init__.py` (le docstring), `run_figures.sh` (l'en-tete), `doc/README.md`
+(les figures du consolide, ses pages), `publication/README.md` (le tableau : figures, pages).
+Les deux PDF du consolide sont rebatis (`review/tools/build_pdfs.sh`, `publication/build.sh`) ;
+le papier court n'est pas touche.
+
+Gardes gelees. G1 la figure seule produite, et le PNG lu (dimensions, ce qu'il montre).
+G2 `number_audit.py` aux deux manuscrits : PASS ; le caption neu ne porte aucun chiffre,
+les inventaires ne bougent pas — s'ils bougeaient, consigne au mesure. G3 les builds
+rendus, pages consignees ; journaux sans erreur ni reference indefinie. G4 `git status`
+limite a : le PNG neuf, les deux manuscrits (placement + caption), la figure et son
+registre, les cellules propagees, cette inscription et la cellule de ledger.

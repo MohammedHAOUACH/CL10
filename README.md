@@ -136,7 +136,7 @@ CL10/
 ├── LEAN/                    # the Lean formalization of the exact paper's identities (606 theorems and lemmas, no sorry; see LEAN/README.md)
 │   ├── CL10.lean / CL10/   # Basic (monomial layer), Clifford, Step, Matter, Link, Words, Composite, Loop
 │   └── export_data.py      # reads the certified data out of cl10/ into Data.lean
-├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 33 (see make_figures/README.md)
+├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 34 (see make_figures/README.md)
 │   ├── __init__.py           # the registry in paper order + GPU pinning + the V62 subprocess (fig 2)
 │   └── algebra/scales/couplings/dynamics/residuals/style .py
 ├── cl10/                     # the library: 46 modules on one core (GPU-first, CPU-fallback)

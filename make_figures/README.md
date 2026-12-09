@@ -1,16 +1,16 @@
-# make_figures — the 33 publication figures, one command
+# make_figures — the 34 publication figures, one command
 
 Every figure in `doc/final_publication.md` is **computed from the construction**;
 none contains hand-entered data. This package is the single entry point.
 
-The figures are cited by number — 1-30 in [doc/final_publication.md](../doc/final_publication.md), 31-33 in the short exact-identities paper [doc/paper_exact.md](../doc/paper_exact.md), which typesets those three under its own numbers 6, 7, 8 — and
+The figures are cited by number — 1-30 and 34 in [doc/final_publication.md](../doc/final_publication.md), 31-33 in the short exact-identities paper [doc/paper_exact.md](../doc/paper_exact.md), which typesets those three under its own numbers 6, 7, 8 — and
 after regenerating, rebuild the PDFs with
 `review/tools/build_pdfs.sh` or the REVTeX build
 ([publication/README.md](../publication/README.md)). Back to the
 [CL10 README](../README.md).
 
 ```bash
-python3 -m make_figures                # all 33 figures -> doc/figures/
+python3 -m make_figures                # all 34 figures -> doc/figures/
 python3 -m make_figures --only 7 12    # a subset, by paper number
 python3 -m make_figures --fast         # skip the two slow GPU figures (1, 2)
 python3 -m make_figures --cpu          # force the numpy backend
@@ -24,7 +24,7 @@ python3 -m make_figures --cpu          # force the numpy backend
    missing, or the pinned card has less than 2 GiB free (checked via
    `nvidia-smi`, since creating a CUDA context can itself OOM), the run
    falls back to numpy with a printed notice — never a crash.
-2. **The registry** (`__init__.py`, `FIGURES`) runs the 32 matplotlib
+2. **The registry** (`__init__.py`, `FIGURES`) runs the 33 matplotlib
    figures in paper order, grouped by subject:
 
    | module | figures |
@@ -34,7 +34,7 @@ python3 -m make_figures --cpu          # force the numpy backend
    | `dynamics.py` | 1, 12 — the Young double-slit (the Tonomura flow), the 3+1 gravity sector: geodesic + 2-route Kretschmann |
    | `residuals.py` | 7–11, 14–16, 23–25 — doubler cones, isotropy search, tangent velocity algebra, gauged bond layer, vertex correction + ground state, loop selection, the portal dilemma, neutrino protection, the fragment hull, the family count, the named-gap tests |
    | `scales.py` | 17, 18 — the ladder of scales, the loop-integer scan |
-   | `openings.py` | 31, 32, 33 — the ordering outlier and its block junctions, the kernel map of the formalization, the charge table and its unique bare-mass carrier (the short paper's three figures, parsed from `LEAN/`; each is drawn at the full text width and written twice, once here and once as the short paper's renumbered copy `fig7`, `fig8`, `fig6` in `publication/figures_extra/`) |
+   | `openings.py` | 31, 32, 33, 34 — the ordering outlier and its block junctions, the kernel map of the formalization, the charge table and its unique bare-mass carrier (the short paper's three figures, parsed from `LEAN/`; each is drawn at the full text width and written twice, once here and once as the short paper's renumbered copy `fig7`, `fig8`, `fig6` in `publication/figures_extra/`), and the entropic law with the books pinned at its bounds (34, parsed from `LEAN/` too, drawn once for the consolidated paper) |
 
 3. **Fig. 1 (young)** runs the `simulation/young` QCA (wave + collapse,
    GPU through the same backend switch). It is the slowest figure (~15 min
