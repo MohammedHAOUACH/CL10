@@ -2493,6 +2493,158 @@ def trueValueBigGapTable : List (String × Nat × Nat × Nat × Nat) := [
   ]
 
 /--
+The purity of the mixture over the certified contact kernel, booked by
+`v129_gauged_layer_gap.json` (`data.entanglement.purity_mixture`): the exact bound
+`1/90` of the pair side (`data.two_site.dim`, the 90 states at C2 = 64), inside the
+tolerance `1/10^16` asserted here before emission — the equality case of the entropic
+law, so the mixture's entropy is `ln 90`, the reading `S_mixture` already booked as
+`gravityMixtureSaturated`. Decided by `CL10.Entangle.the_bond_mixture_sits_on_the_exact_bound`.
+-/
+def entanglePurityBondMixture : Rat := 1111111111111109 / 100000000000000000
+
+/--
+The smallest cut purity of the certified `ell = 1` contact kernel across the
+pair-flux cut (`1024|45`), booked by `v448_entangling_kernel_witness.json`
+(`data.witness.cut_pair_link.min_purity`) — the exact bound `1/45` on the 45-point link
+side, inside the tolerance `1/10^15` asserted here; the maximum of the same quantity
+over the whole unit sphere (`purity_range_cp1`) is the same number to `1/10^16`, which is
+the flatness the run measured as a constant on a `401 x 1440` grid. Decided by
+`CL10.Entangle.the_contact_purity_is_the_exact_bound`.
+-/
+def entanglePurityContactMin : Rat := 5555555555555541 / 250000000000000000
+
+/--
+The two ends of the booked purity range of the contact cut
+(`data.witness.cut_pair_link.purity_range_cp1`) — the same exact bound `1/45` at
+`1/10^15`, and `1/10^16` apart, which is the flatness of the sphere. Decided by
+`CL10.Entangle.the_contact_purity_is_flat_on_the_sphere`.
+-/
+def entanglePurityContactLo : Rat := 277777777777777 / 12500000000000000
+
+/--
+The upper end of the booked purity range of the contact cut
+(`data.witness.cut_pair_link.purity_range_cp1[1]`) — the exact bound `1/45` at
+`1/10^15`; the product criterion needs purity `1`, and the whole range misses it by more
+than `40/45`. Decided by `CL10.Entangle.no_product_state_is_decided`.
+-/
+def entanglePurityContactHi : Rat := 11111111111111101 / 500000000000000000
+
+/--
+The smallest cut purity of the matter cut (`32|1440`) of the certified
+contact kernel, booked by `v448_entangling_kernel_witness.json`
+(`data.witness.cut_m1.min_purity`) — the exact bound `1/32` on the 32-point matter side,
+inside `1/10^15`, the polish landing just below the bound while the grid floor
+(`purity_range_cp1[0]`, pinned at `1/10^12`) sits just above it; its maximum over the
+sphere (`purity_range_cp1[1]`) is the bound `1/16`, so the only freedom of the kernel is
+the rank on the matter side, `32 <-> 16`.
+Decided by `CL10.Entangle.the_matter_floor_is_the_exact_bound`.
+-/
+def entanglePurityMatterMin : Rat := 31249999999999917 / 1000000000000000000
+
+/--
+The upper end of the booked purity range of the matter cut
+(`data.witness.cut_m1.purity_range_cp1[1]`) — the bound `1/16` at `1/10^7`, the rank-16
+end of the only freedom of the kernel; strictly below the product value `1`. Decided by
+`CL10.Entangle.the_matter_ceiling_is_rank_sixteen`.
+-/
+def entanglePurityMatterMax : Rat := 7812493398474403 / 125000000000000000
+
+/--
+The smallest eigenvalue of the partial transpose of `rho_12` on the certified
+contact kernel, booked by `v448_entangling_kernel_witness.json`
+(`data.witness.ppt_min_eig`) — the reading the run consigned as `NPT`, more than
+`1/100` below the PPT bound `>= 0` the citation gives, i.e. fifteen orders above the
+floor of the float route that read it. Decided by
+`CL10.Entangle.npt_is_decided_on_the_book`.
+-/
+def entanglePptMinEig : Rat := -18750000000000013 / 500000000000000000
+
+/--
+The floor of the matter-cut purity over the whole `CP^21` of the certified
+chain kernel (22 states), booked by `v451_matiere_cut_entangling_scan.json`
+(`data.witness.cp11_charged.min`, in the charged block `CP^11`) — the exact bound `1/32`
+at `1/10^15`, the same floor as the contact cut. Decided by
+`CL10.Entangle.the_matter_floor_is_the_exact_bound`.
+-/
+def entangleDialFloor : Rat := 6249999999999993 / 200000000000000000
+
+/--
+The amplitude of the matter-cut purity dial of the certified chain, booked by
+`v451_matiere_cut_entangling_scan.json` (`data.witness.cp11_charged.amplitude`), against
+the threshold the run booked for itself (`[1e-09, 1e-06]`): the rigidity of the contact
+cut does not propagate to the chain — the matter-matter entanglement of the certified
+chain has a dial. Decided by
+`CL10.Entangle.the_dial_amplitude_passes_the_booked_threshold`.
+-/
+def entangleDialAmplitude : Rat := 31075430615761783 / 1000000000000000000
+
+/--
+The vertex invariants `I_n = dim (45^otimes n)^G` for `n = 2..6`, in the
+order of the manuscript: the five integers the papers print, each one landing inside the
+Monte-Carlo bar the artefact books for it (`v100_vertex_correction.json` `data.I` — the
+readings stay Monte-Carlo, asserted inside their own bars here before emission, never
+promoted). Decided on the list by `CL10.Entangle.the_vertex_growth_on_the_books`.
+-/
+def entangleVertexInvariants : List Nat := [1, 1, 6, 23, 141]
+
+/--
+The exact fusion books of the full lattice pair + straight-string machinery:
+the six `(C2, d_r, N_r, m_r)` rows of the pair side shared with the link pair
+(`v129_gauged_layer_gap.json` `data.channels.shared`, `sum_m_r_N_r`,
+`dim_ker_predicted`), asserted here against the artefact — every `N_r` is `1`, the sum is
+`6`, and `24 = m_45^2 * 6`. Decided by
+`CL10.Entangle.the_bond_dimensions_are_the_certified_integers`.
+-/
+def entangleFusionRows : List (Nat × Nat × Nat × Nat) := [
+  (0, 1, 1, 2),
+  (64, 45, 1, 2),
+  (96, 210, 1, 2)
+  ]
+
+/--
+The sum `sum_r m_r N_r = 6` of the booked fusion rows — the integer the
+manuscript reads as `dim ker = m_45^2 * sum_r m_r N_r = 24`; asserted against
+`v129_gauged_layer_gap.json` (`data.channels.sum_m_r_N_r`) before emission. Decided by
+`CL10.Entangle.the_bond_dimensions_are_the_certified_integers`.
+-/
+def entangleFusionSumMrNr : Nat := 6
+
+/--
+The six `45 ⊗ 45` fusion counts of the link pair at the Casimirs
+`0, 64, 80, 96, 128, 144`, booked in exact integers by
+`v373_full_lattice_pair_string.json` (`data.link_pair_census`) — each of the six channels
+carries multiplicity `1`, which is what makes `I_4 = sum_r N_r^2 = 6`; the `I_4` and `I_3`
+below are the run's own integer readings, equal to the list's arithmetic. Decided by
+`CL10.Entangle.the_vertex_pair_and_triple_are_the_booked_fusion_counts`.
+-/
+def entangleLinkPairCensus : List Nat := [1, 45, 54, 210, 945, 770]
+
+/--
+`I_3` as the run of `V373` books it (`data.I3_measured`, exact integer) — the
+one singlet of `45^otimes 3`, the single `45` channel of the booked fusion rows. Decided
+by `CL10.Entangle.the_vertex_pair_and_triple_are_the_booked_fusion_counts`.
+-/
+def entangleVertexI3 : Nat := 1
+
+/--
+`I_4` as the run of `V373` books it (`data.I4_measured_singlet_sector`, exact
+integer) — the number of gauge-invariant states at a four-leg vertex, `sum_r N_r^2` over
+the six booked channels, the value predicted in advance and confirmed by the chain
+kernels. Decided by
+`CL10.Entangle.the_vertex_pair_and_triple_are_the_booked_fusion_counts`.
+-/
+def entangleVertexI4Sector : Nat := 6
+
+/--
+The chain kernel dimensions booked in exact integers by
+`v373_full_lattice_pair_string.json` (`data.chain_kernel_dims`), in the order
+`[contact, ell = 1, ell = 2, ell = 3 singlet sector]` — `12 = 2 * 6` is the manuscript's
+reading `I_4 = 12/2`, asserted against the artefact before emission. Decided by
+`CL10.Entangle.the_vertex_pair_and_triple_are_the_booked_fusion_counts`.
+-/
+def entangleChainKernels : List Nat := [2, 6, 22, 12]
+
+/--
 The single mechanism the closed rule names (`V578`): of the four
     mechanisms that reach the declared fifth on the closed rule — the three that
     reach it on `V574`'s closed list being exactly the three measures `V574`

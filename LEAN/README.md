@@ -10,10 +10,11 @@ certifiés des scripts d'archives V555/V539/V202 — jamais réajustés.
 Les **livres de valeurs** (livre des mots V539/V126, grille factorielle
 V548, orbites V549, lectures V565, tore et amas V372, noyaux
 V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
-`(index, count)` des classes de phase V555) sont importés comme
+`(index, count)` des classes de phase V555, intrication
+V129/V448/V451/V100/V373) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 587 théorèmes et lemmes (567 théorèmes, 20 lemmes), `lake build`
+Compte : 606 théorèmes et lemmes (586 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -73,6 +74,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | Passe de valeurs — livrets de la table 1 et de l'échafaudage adjoint : les `6` lignes de la table de charges relues, et le rang certifié `55` de la base adjointe (V403) confronté à sa forme exacte `Nat.choose 11 2 = 55` | `CL10/Matter.lean`, `CL10/Link.lean`, `CL10/Composite.lean` | `charge_book_count`, `adjoint_basis_rank_fiftyfive` | V196/V403 |
 | §4.3 + figure 1(a) — **le miroir ± survit à toute la famille close** : sur les `79` ordres de `Data.closed`, les sept sommes de puissances `Tr(Q^k)` ont partie imaginaire nulle (coordonnées entières du réseau `√2`) ; la famille se partitionne en `6` livres de tailles `53/15/6/2/2/1`, le livre canonique `(2, 18, 2, 234, 8, 2916, 32)` n'est porté que par les `53` clôtures structurées (les `26` accidentées portent d'autres livres, aucune le canonique), la clôture d'ordre `4` unique porte `(8, 0, 8, 0, 8, 0, 8, 0)` ; la table `trace → multiplicités` des six livres est décidée en coordonnées entières (`traceOfCounts`, facteurs `2^(45k/2)`) | `CL10/Robust.lean` | `mirror_all79`, `six_books_partition`, `canon_row_bookCanon`, `structured_length`, `structured_all_closed`, `bookA_rows_are_structured`, `accidents_26`, `accidents_not_bookA`, `order4_book_is_Four`, `interpret_books` | V570 (`Data.closed`, `Data.census`) |
 | §4.3 + A.2 — **les `53` écritures canoniques sont un seul opérateur** : les `7` transpositions de paires commutantes donnent des produits LITTÉRALEMENT égaux ; les `44` rotations entrelacent `P_k · Q(rot k) = Q · P_k` par les produits préfixes, et les témoins miroir `P_k · M_k = 2^k • 1` (`G² = −1`) décident l'inversibilité sur `Q(i)` — conjonction certifiée, spectre identique ; le renversement porte les mêmes sommes de puissances (mesuré : non, la transposée) ; les `53` ranges structurées portent TOUTES le livre canonique (converse de `bookA_rows_are_structured`, l'équivalence devient totale) ; les `26` accidentées sont séparées dès la première somme de puissances (`Tr Q = 2^25` canonique contre `0`, `−2^24` ou `−2^25`), table certifiée `closedPsumDelta` | `CL10/Select.lean` | `swap_spells_identical`, `intertwine_rotations`, `mirror_prefix_witness`, `reverse_same_psums`, `structured_carry_bookA`, `psum_separation_accidents` | V572 (`ORDRE-53-UN-OPERATEUR-CONJUGUE`) |
+| §7.3 du manuscrit consolidé — **l'intrication reçoit une assise exacte sous des lectures déjà bookées** : la loi entropique générale sur le simplexe est prouvée une fois sans aucun nombre de la construction (Cauchy–Schwarz, son cas d’égalité, le critère de produit, l’entropie de la loi uniforme) ; les lectures des cinq artefacts officiels sont lues puis épinglées aux bornes exactes que la loi donne — `1/45` et `1/90` à `1/10^15`/`1/10^16`, `1/32` à `1/10^15` par les deux lectures indépendantes, le plafond `1/16` à `1/10^7`, le NPT à plus d’un centième sous la borne PPT, le cadran au-dessus de son seuil booké `1/10^6` ; les entiers qui portent le compte sont décidés — `45 = C(10,2)`, `90 = 2·45`, `32 = 2^5`, `16 = 2^4`, `24 = 4·6`, les trois rangées de fusion bookées, le census `1+45+54+210+945+770 = 2025 = 45²`, la croissance `1,1,6,23,141` et `141 = 3·47` ; les formes closes `ln 32 = 5 ln 2`, `ln 16 = 4 ln 2`, `2 ln 45 − ln 90 = ln(45/2)` et `ln 141 = ln 3 + ln 47` fermées sous les clous de Mathlib, les facteurs imprimés `9,0`, `2,25`, `7,61`, `3,11` encadrés à `1/100` ; `ln 47` n’a pas de clou, le `6,6` reste un arrondi | `CL10/Entangle.lean` | quatre lois (ordinaire) : `purity_bound_on_the_simplex`, `purity_bound_equality_is_uniform`, `purity_one_is_a_product_state`, `entropy_of_the_uniform_law` ; onze décisions (noyau) : `the_bond_mixture_sits_on_the_exact_bound`, `the_contact_purity_is_the_exact_bound`, `the_contact_purity_is_flat_on_the_sphere`, `no_product_state_is_decided`, `the_matter_floor_is_the_exact_bound`, `the_matter_ceiling_is_rank_sixteen`, `the_dial_amplitude_passes_the_booked_threshold`, `npt_is_decided_on_the_book`, `the_bond_dimensions_are_the_certified_integers`, `the_vertex_pair_and_triple_are_the_booked_fusion_counts`, `the_vertex_growth_on_the_books` ; quatre lignes de closes (ordinaire) : `ln_141_is_ln_3_plus_ln_47`, `ln_32_and_ln_16_are_powers_of_two`, `the_vertex_subtraction_is_ln_45_half`, `the_printed_factors_are_roundings` | V129, V448, V451, V100, V373 ; `export_data.py` |
 | §8 + §9.5 du manuscrit consolidé — **le compte gravité booké devient arithmétique du noyau** : le stabilisateur du cadre causal `21 = 6 + 15`, coset `45 − 21 = 24` (V211) ; le census des mots-cinq `1090 + 20 = 1110` et `10 + 100 + 1000 = 1110` (V474) ; `0` instance au registre du porteur (V472) ; croisements de flux `3 + 5 = 8` (V483) ; le module de liaison à `3` sommants irréductibles (V208) ; le contact F8 `0.600004023285` au-dessus de la bande `10^-15` (V471) ; la clôture du moteur cubond jugée à `5.77 × 10^-15 < 10^-14` (V476) ; le déplacement `2.0924` manquant la cible observée `2.0766` de plus d'un centième (V478) | `CL10/Gravity.lean` (ledger) | `grav_stabiliser_partition`, `grav_mots_cinq_census`, `grav_porteur_registre_zero`, `grav_flux_crossings`, `grav_bond_module_summands`, `grav_contact_hors_bande`, `grav_cloture_jugee`, `grav_deplacement_hors_cible` | V471–V483 |
 | §4.3 — le recensement V556 **en tant que famille certifiée** : clôture sans unité `Q^8 = 2^180 • 1` sur les `79` ordres fermés, coupure d'ordre `78` / `1` (la ligne d'indice `56` de `closed`, seule à `Q^4 = +2^90 • 1`, donc `S^4 = I`), et aucun des `220` détruits ne ferme | `CL10/Step.lean` | `closure_order_eight_closed79`, `closure_order_eight_count`, `closure_order_four_count`, `closure_destroyed_count`, `closure_destroyed_not_closed` (prédicats `closes8`, `orderEight`, puissances partagées `powers8`) | V556 (`Data.closed`, `Data.census`) |
 | §7 — le rang réservé `55` est le rang de la **forme** : les `55` paires `i < j` des onze directions sont `ℚ`-indépendantes dans le `ℚ`-module libre des `121` paires ordonnées | `CL10/Link.lean` | `adjoint_bivectors_independent` (+ `dirsEleven`, `bivectorPairs` ; `adjoint_basis_rank_fiftyfive` étendue) | V403 `adjoint_table.basis_rank` |
@@ -118,7 +120,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
 **noyau Lean. Les preuves `native_decide` (167 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 164 des 587 déclarations,
+dans les corps des `theorem`/`lemma`, portés par 164 des 606 déclarations,
 dont un dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -225,8 +227,8 @@ commentaire, précédent `Words.lean:541`. Les quatre autres restent sur
 (recette invalide), et `mirror_prefix_witness`, `word_bridge_dense`,
 `quarter_clock_survivors_empty` ne rendent pas dans 600 s. La conclusion se
 resserre donc à ces quatre-là — et aux sites sans recette fermée. Les comptes
-publiés suivent le mesuré : recensement `587 348 164 75 0`, sonde `167 164`,
-greps publiés `567`/`20`/`0`, `#print axioms` du converti « depends on axioms:
+publiés suivent le mesuré : recensement `606 359 164 83 0`, sonde `167 164`,
+greps publiés `586`/`20`/`0`, `#print axioms` du converti « depends on axioms:
 [propext, Quot.sound] ».
 
 **Renforcement noyau (`Precision.lean`).** Ce module déplace une partie de
@@ -980,3 +982,89 @@ aucun mot de moteur n'est asserté sur `cartan_commute` (grep par identifiant su
 les deux manuscrits, le README noyau et le ledger) — rien d'ajouté. Le budget
 maison est consommé sur les cinq sites : **la frontière est close, il n'y a plus
 rien à convertir en LEAN.**
+
+## Passe de la suite 28 (09/12/2026)
+
+Passe d'assise consignée : l'assise exacte de l'intrication. Bookée à
+`review/pre_registrations.md` (« passe 28 ») avant toute exécution, addenda consigné avant
+exécution aussi (deux livres de plus, nés de la lecture des artefacts ; la répartition par
+moteur corrigée : `11` au noyau, `8` à l'ordinaire), gardes G1-G6 gelées à l'inscription.
+
+**Commande.** « lit papier exact et le code LEAN et trouve une solution a l'intrication
+avec LEAN », 09/12/2026 — l'intrication du papier (l'entropie du canal de liaison, la
+pureté `1/45` constante sur toute la sphère, le plafond `1/16`, le NPT, les invariants du
+sommet) repose sur des lectures : eigsh, Nelder–Mead, grilles Monte-Carlo. Ce que le papier
+imprime, la maison ne le redémontre pas ; ce que la loi donne en exact, personne ne l'avait
+écrit. Cette passe écrit la loi une fois, et épingle les lectures sur ses bornes.
+
+**La loi, prouvée une fois, sans aucun nombre de la construction** — `CL10/Entangle.lean`
+(module neuf, importé par `CL10.lean`) : sur le simplexe des lois de probabilité,
+Cauchy–Schwarz donne pureté au moins `1/d` ; le cas d'égalité est exactement la loi
+uniforme ; pureté `1` est rang `1` — un état produit ; et l'entropie de la loi uniforme sur
+`d` points est `log d`. Quatre théorèmes généraux, tactiques ordinaires (Mathlib) ; aucun
+entier du corpus n'y apparaît.
+
+**Les livres, lus puis épinglés avant émission** — `export_data.py` : quinze livres neufs
+(`entangle*`), lus sur les artefacts officiels seuls — la rangée saturée de V129, le témoin
+`KERNEL-ENTANGLANT-AUCUN-PRODUIT` de V448 (`pass=true`), le cadran `COUPURE-MATIERE-CADRE`
+de V451 (`pass=true`), les cinq lectures MC de V100 avec leur barre, les entiers exacts de
+V373 — les grilles sont asserties monotones entre leurs deux bouts, les barres assertées à
+l'intérieur d'elles-mêmes, l'assertion précède l'émission, comme à chaque passe de livres.
+
+**Ce qui devient décidable, consigné tel que mesuré.** Onze décisions au noyau : huit
+comparaisons `norm_num` sur les `Rat` bookés — la borne exacte `1/45` à `1/10^15`, et la
+planéité (les deux bouts de la plage bookée à `1/10^16` l'un de l'autre) ; `1/90` à
+`1/10^16` ; `1/32` à `1/10^15` par les deux lectures indépendantes, toutes deux en dessous
+de la borne ; le plafond `1/16` à `1/10^7` ; le NPT à plus d'un centième sous la borne PPT ;
+le cadran au-dessus de son seuil booké `1/10^6` ; et le critère de produit : toute la plage
+manque `1` de plus de `40/45`, la grille de V448 a mesuré ce que la loi défend. Trois
+`decide` sur les listes closes — `45 = C(10,2)`, `90 = 2·45`, `32 = 2^5`, `16 = 2^4`,
+`24 = 4·6`, les trois rangées de fusion bookées et leur `Σ N_r² = 3`, le census
+`1+45+54+210+945+770 = 2025 = 45²`, la croissance `1,1,6,23,141`, `141 = 3·47`, `12 = 2·6`.
+Quatre lignes d'ordinaire : `ln 32 = 5 ln 2`, `ln 16 = 4 ln 2`,
+`2 ln 45 − ln 90 = ln(45/2)` (par `log90_closed_form`), `ln 141 = ln 3 + ln 47` ; et
+l'encadrement des facteurs imprimés (`2 ln 90` strictement sous `9`, `7,61`, `2,25`, `3,11`
+à `1/100`) sous les clous de Mathlib. `ln 47` n'a pas de clou : le `6,6` du papier reste un
+arrondi d'une forme close, consigné comme tel.
+
+**Le nom rendu n'est pas le nom gelé** (un écart, consigné) : l'inscription gelait
+`the_vertex_pair_triple_four_are_the_fusion_counts` ; le nom rendu est
+`the_vertex_pair_and_triple_are_the_booked_fusion_counts` — la virgule de trop de
+l'inscription. Les dix-huit autres noms sont ceux de l'inscription.
+
+**Gates, au mesuré.** G1 build complet **vert, 18300 jobs, 0 erreur** — le compte de jobs
+bouge de `18298` à `18300` avec le module neuf et ses artéfacts. G2 recensement
+**`606 359 164 83 0`**, exactement l'attendu gelé (théorèmes `586`, lemmes `20`, `sorry`
+`0`). G3 sonde des sites compilés **`167 164`** inchangée (aucun site nouveau).
+G4 `git diff -U0 LEAN/CL10 | grep -cE '^[-+](theorem|lemma) '` = **0** — l'append seul de
+`Data.lean` (152 lignes, `0` retirée) et le module neuf portent la passe ; greps publiés
+**586 / 20 / 0**. G5 batterie sur les dix-neuf noms, consignée telle que mesurée : les trois
+`decide` sur les listes d'entiers — « depends on axioms: [propext] » ; les huit `norm_num`
+et les huit ordinaires — « [propext, Classical.choice, Quot.sound] » ; **aucun** `sorryAx`,
+**aucune** entrée `._native.native_decide.ax_*`. G6 `number_audit.py` **PASS** aux deux
+manuscrits (`0` inexpliqué, inventaires `1029` / `134` inchangés — les comptes du
+recensement ne sont pas des décimales) et `V554_certification_papier_exact` **VERT
+(gardes 7/7)**, `json.load(.zenodo.json)` OK.
+
+**Figures, au mesuré.** Carte du noyau (fig. 32 et son double
+`publication/figures_extra/fig8_kernel_map`) redessinées par la route numpy explicite — le
+titre lu « 606 declarations, 0 `sorry`: 359 closed by the kernel, 164 by the compiled
+evaluator » ; les deux seuls PNG bougés du dépôt (mesuré `git status`). L'assert de
+`make_figures/openings.py` a pris `606` et `MODS` a reçu `Entangle`. Les autres figures du
+papier court n'ont pas été retouchées : leur générateur n'a pas bougé, le byte-identical
+mesuré aux passes précédente tient.
+
+**Chiffres prononcés, chiffres corrigés.** `README.md` (six cellules), `doc/README.md`,
+`publication/README.md`, `doc/reproduction.md` §3 (greps, tuple, ligne de recensement —
+sonde inchangée), `LEAN/README.md` (les cellules vivantes `16`/`121`, la clause d'audit, la
+liste des livres, la carte), `.zenodo.json` (« 606 declarations, 0 sorry »),
+`make_figures/openings.py` (assert et `MODS`) ; les cinq cellules de recensement de
+`doc/paper_exact.md` (`587 → 606`) et son PDF reconstruit à **35 pp**. Le manuscrit
+consolidé ne prononçait pas le compte : aucun octet de texte pour lui, son PDF n'a pas été
+reconstruit. Les sections datées « Passe de la suite N » restent historiques.
+
+**La réponse est l'assise, pas la mesure.** Aucun nombre d'intrication des manuscrits ne
+bouge : la passe ajoute une assise exacte sous des lectures déjà bookées, elle ne re-mesure
+rien. Ce qui reste mesure est nommé à l'inscription : l'espace nul lui-même, les grilles, le
+facteur `ln 47`, le `0,78` de la porte pleine, la vitesse `1,0` du front. La loi, elle, est
+prouvée — une fois, sur le simplexe, sans aucun nombre du corpus.

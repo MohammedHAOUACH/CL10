@@ -174,7 +174,7 @@ def fig31_order_outlier():
 # ---------------------------------------------------------------------------
 DECL_RE = re.compile(r"^(theorem|lemma) (\S+)", re.M)
 KERNEL_RE = re.compile(r"\b(decide|decide!|norm_num|omega|simp)\b")
-MODS = ["Anchor", "Basic", "Clifford", "Composite", "Data", "Gravity", "Limits",
+MODS = ["Anchor", "Basic", "Clifford", "Composite", "Data", "Entangle", "Gravity", "Limits",
         "Link", "Loop", "Law", "Matter", "Molien", "Openings", "Orders",
         "Precision", "Ranks", "Remedy", "Robust", "Select", "Star", "Step",
         "Words", "Root", "Scan"]
@@ -234,7 +234,7 @@ def fig32_kernel_map():
     n_ker = sum(1 for _m, d in rows for _n, _k, e in d if e == "kernel")
     n_cmp = sum(1 for _m, d in rows for _n, _k, e in d if e == "compiled")
     assert sorry == 0, sorry
-    assert total == 587, total
+    assert total == 606, total
     engines = {name: e for _m, d in rows for name, _k, e in d}
     led = []
     for sect, name in OPENINGS_LEDGER:

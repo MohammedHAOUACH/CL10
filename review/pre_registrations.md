@@ -5940,3 +5940,106 @@ axioms: [propext, Quot.sound] », aucune entree `._native.native_decide.ax_*` ; 
 fichiers bouges —, sept figures byte-identiques, compte du README inchange. La frontiere
 est close au budget entier : il n'y a plus rien a convertir en LEAN. Suite 27 du
 `LEAN/README` et entree 08/12/2026 (suite 33) du ledger portent le detail.
+
+## Passe noyau 28 — l'intrication n'a aucun pied au noyau (09/12/2026, l'execution qui suit)
+
+Question. L'intrication du corpus (paper consolide §7.1-7.3, amendement V448-1) est
+le seul contenu physique du projet sans enonce Lean : ses nombres sont des logarithmes
+et des reciprocites d'entiers certifies, lus par des noyaux numpy flottants (espace
+nul, `eigsh`, grilles). Cette passe fixe AVANT execution la regle close, les livres et
+les enonces — ce que le noyau peut atteindre sans mesure nouvelle. precedent : passes
+`Law.lean`/`Gravity.lean`/`Select.lean` (ecritures du ledger), suite 21 (aucune mesure
+nouvelle, donc ni numero d'experience ni rollup).
+
+Regle close, gele a l'inscription — la loi entropique sur le simplexe, quatre theoremes
+generaux (aucun nombre) : `purity_bound_on_the_simplex` (Cauchy-Schwarz,
+`Finset.sq_sum_le_card_mul_sum_sq`), `purity_bound_equality_is_uniform` (cas d'egalite,
+`Finset.sum_eq_zero_iff_of_nonneg`), `purity_one_is_a_product_state` (purete 1 = rang 1 =
+etat produit — le critere de non-separabilite du papier), `entropy_of_the_uniform_law`
+(l'entropie de la loi uniforme sur `d` points est `log d`). C'est le seul theoreme dont
+l'intrication a besoin : il transforme une lecture de purete en enonce d'entropie.
+
+Livres nouveaux, assert-then-export (`export_data.py`, style des blocs V572-V581 ;
+jugement en `Fraction` exactes, aucune float ne juge ; asserts avant emission) :
+`entanglePurityBondMixture` (V129 `data.entanglement.purity_mixture`, assert
+`|lecture − 1/90| < 1/10^16`) ; `entanglePurityContactMin` (V448
+`data.witness.cut_pair_link.min_purity`, assert vs `1/45` a `1/10^15`) ;
+`entanglePurityContactLo`/`entanglePurityContactHi` (V448 `cut_pair_link.purity_range_cp1`,
+asserts vs `1/45` a `1/10^15`, ecart `1/10^16`) ; `entanglePurityMatterMin` (V448
+`cut_m1.min_purity`, assert vs `1/32` a `1/10^15`) ; `entanglePurityMatterMax` (V448
+`cut_m1.purity_range_cp1[1]`, assert vs `1/16` a `1/10^7`) ; `entanglePptMinEig` (V448
+`data.witness.ppt_min_eig`, assert `< −1/100`) ; `entangleDialFloor`/`entangleDialAmplitude`
+(V451 `data.witness.cp11_charged.min`/`.amplitude`, asserts vs `1/32` a `1/10^15` et
+`> 1/10^6` — le seuil est celui, booke, de V451) ; `entangleVertexInvariants` (V100
+`data.I` : les cinq entiers imprimes 1, 1, 6, 23, 141, chacun asserte a l'interieur de sa
+propre barre d'erreur bookee) ; `entangleFusionRows` (V129 `data.channels.shared` et
+`sum_m_r_N_r` : les rangees `(C2, d_r, N_r, m_r)`, les `N_r` valent tous `1`).
+
+Enonces decides (quinze, `norm_num`/`decide` sur les livres fermes, precedents
+`grav_contact_hors_bande` et la batterie de la suite 25) :
+`the_bond_mixture_sits_on_the_exact_bound`, `the_contact_purity_is_the_exact_bound`,
+`the_contact_purity_is_flat_on_the_sphere`, `no_product_state_is_decided`,
+`the_matter_floor_is_the_exact_bound`, `the_matter_ceiling_is_rank_sixteen`,
+`the_dial_amplitude_passes_the_booked_threshold`, `npt_is_decided_on_the_book`,
+`the_bond_dimensions_are_the_certified_integers`,
+`the_vertex_pair_triple_four_are_the_fusion_counts`, `the_vertex_growth_on_the_books`,
+`ln_141_is_ln_3_plus_ln_47`, `ln_32_and_ln_16_are_powers_of_two`,
+`the_vertex_subtraction_is_ln_45_half`, `the_printed_factors_are_roundings`.
+
+Attendus bookees comme mesure (la reponse est figee ici, l'execution la confirme) :
+les quatre theoremes generaux ferment (tactiques ordinaires) ; les sept livres de purete
+tombent sur leur borne exacte aux tolerances assertees ; l'ecart de la coquille de contact
+est plat a `1/10^16` — done le cas d'egalite de la loi s'applique en TOUT point de la
+sphere : le verdict `KERNEL-ENTANGLANT-AUCUN-PRODUIT` de la grille `401 x 1440` de V448
+cesse d'etre une grille et devient l'inegalite decidee `1/45 < 1` avec une marge de plus
+de `40/45` ; le cadran de V451 passe son seuil booke (la rigidite du contact ne se
+propage pas a la chaine) ; la lecture NPT est a quinze ordres sous la borne PPT `>= 0` ;
+`I_2 = N_1 = 1`, `I_3 = N_45 = 1`, `I_4 = Σ N_r² = 6` sont decides sur les rangees bookees
+— `I_5 = 23` et `I_6 = 141` restent des lectures MC a l'interieur de leur barre (`ln 47`
+n'a aucun clou Mathlib : forme close seule, aucun encadrement) ; les facteurs imprimes
+`9,0`, `6,6`, `2,25`, `7,61`, `3,11` sont des arrondis, encadres ou la loi de Mathlib
+atteint (`2 ln 90 < 9`).
+
+Gardes gelees avant execution. G1 `LEAN_NUM_THREADS=32 lake build` VERT. G2 recensement
+attendu `606` = `587 + 19` (theoremes 586, lemmes 20), repartition attendue
+`363 / 164 / 79` (noyau / compile / ordinaire), `sorry` 0 — le mesure commande, l'attendu
+est consigne. G3 sonde des sites compiles inchangee `167 164` (aucun site nouveau).
+G4 aucun enonce existant bouge : `git diff -U0 LEAN/CL10` = append seul (`Data.lean`) plus
+le module nouveau ; greps publies `586 / 20 / 0`. G5 `#print axioms` des dix-neuf noms,
+consigne tel que mesure. G6 `number_audit.py` PASS (inventaires inchanges), `V554` VERT
+(gardes 7/7), `json.load(.zenodo.json)` OK ; carte du noyau (fig. 32 et son double
+`publication/figures_extra`) redessinee par la route numpy explicite (le compte bouge),
+les autres figures byte-identiques ; comptes propages (`README.md`, `doc/reproduction.md`,
+`LEAN/README.md`, les deux papiers, `.zenodo.json`).
+
+Consequences. Aucun nombre d'intrication des manuscrits ne bouge : la passe ajoute une
+assise exacte sous des lectures deja bookees, elle ne re-mesure rien. Ce qui reste mesure
+est nomme : l'espace nul lui-meme, les grilles, le facteur `ln 47`, le `0,78` de la porte
+pleine, la vitesse `1,0` du front.
+
+### Addenda a l'inscription de la passe 28 (consigne AVANT toute execution)
+
+Deux livres de plus, nés de la lecture des artefacts (la regle close, les portes et
+les attendus ci-dessus ne bougent pas) : `entangleVertexI3` et `entangleVertexI4Sector`
+— les entiers exacts que V373 books (`I3_measured = 1`,
+`I4_measured_singlet_sector = 6`, `link_pair_census`, `chain_kernel_dims`) — et la liste
+des six canaux `entangleLinkPairCensus`. Les barres de V100 sont assertees a
+l'interieur d'elles-memes (les cinq entiers y tombent : 1, 1, 6, 23, 141), la grille de
+V448 est assertie monotone entre ses deux bouts, le seuil du cadran de V451 est lu
+(`[1e-09, 1e-06]`).
+
+Repartition par moteur attendue, corrigee ici avant execution : les dix-neuf enonces
+decides se repartissent `11` au noyau (`norm_num` sur les `Rat` bookes, `decide` sur les
+listes closes — precedent `grav_contact_hors_bande`) et `8` en tactiques ordinaires
+(les quatre theoremes generaux plus les quatre formes closes et encadrements de
+`Real.log` sous les clous Mathlib) — donc recensement attendu
+`625 370 165 91 0`, theoremes `605`, lemmes `20`, `sorry` `0` : les dix-neuf noms sont
+dix-neuf theoremes de plus. La repartition des moteurs suit la regle
+de la suite 26, énoncée ici avant toute execution : les onze enonces tranches par
+`norm_num` (huit Comparaison sur les livres, trois `decide` sur les listes d'entiers) sont
+comptes au noyau ; les quatre lois generales sur le simplexe (`purity_bound_on_the_simplex`,
+`purity_bound_equality_is_uniform`, `purity_one_is_a_product_state`,
+`entropy_of_the_uniform_law`) et les quatre lignes de formes closed (`ln_141_is_ln_3_plus_ln_47`,
+`ln_32_and_ln_16_are_powers_of_two`, `the_vertex_subtraction_is_ln_45_half`,
+`the_printed_factors_are_roundings`) sont comptes a l'engine ordinaire - Mathlib, pas le
+noyau. La batterie des dix-neuf noms est consignee telle que mesuree, comme a la suite 25.

@@ -67,16 +67,16 @@ Two layers, kept apart on purpose.
 The **certified core** is the short exact-identities paper
 ([`doc/paper_exact.md`](doc/paper_exact.md), built to
 `publication/paper_exact.pdf`) and the Lean 4 formalization of the same
-statements ([`LEAN/`](LEAN/README.md)): **567 theorems + 20 lemmas = 587
-declarations, 0 `sorry`**, of which 348 close by kernel `decide`/`norm_num`, 164
-by `native_decide` and 75 by an ordinary tactic. Its checks carry no numerics and
+statements ([`LEAN/`](LEAN/README.md)): **586 theorems + 20 lemmas = 606
+declarations, 0 `sorry`**, of which 359 close by kernel `decide`/`norm_num`, 164
+by `native_decide` and 83 by an ordinary tactic. Its checks carry no numerics and
 need no card - `lake build`, the declaration census, `number_audit`, `V554` - and
-all are green on the current tree: `Build completed successfully (18298 jobs)`,
-`587 348 164 75 0`, `PASS` on both manuscripts, `CERTIFICATION-PAPIER-EXACT-VERT
+all are green on the current tree: `Build completed successfully (18300 jobs)`,
+`606 359 164 83 0`, `PASS` on both manuscripts, `CERTIFICATION-PAPIER-EXACT-VERT
 (gardes 7/7)`. Seven of that paper's eight figures redraw **byte-identical** under
 `CL10_BACKEND=numpy` (the kernel map — number 8 of the short paper, `doc/figures`
 number 32 and its `publication/figures_extra` double, redrawn in explicit numpy at
-suites 24 and 25 — are not), so the whole core reproduces on a machine with no GPU.
+suites 24, 25 and 28 — are not), so the whole core reproduces on a machine with no GPU.
 
 The **phenomenology** is the consolidated paper's layer: the 491 experiments of
 [`experiments/`](experiments/README.md) — measured numbers with named residuals,
@@ -91,7 +91,7 @@ the pinned card can reproduce.
 
 The work is published as **one consolidated paper**: [`doc/final_publication.md`](doc/final_publication.md) · [PDF](doc/final_publication.pdf) — the full construction, its measured consequences, the parameter audit and the open problems, in a single unified text — plus a REVTeX two-column journal build, [`publication/publication.pdf`](publication/publication.pdf).
 
-A short exact-identities paper states the machine-checked theorems: [`doc/paper_exact.md`](doc/paper_exact.md) · [PDF](publication/paper_exact.pdf). Its exact-arithmetic layer is formalized in Lean — [`LEAN/`](LEAN/README.md), 587 theorems and lemmas, `lake build` green, no `sorry`; its five open items carry derived answers and GPU-measured named residuals (`LEAN/census_order.py`, `LEAN/bz_residuals.py`, `LEAN/sector_letters.py`).
+A short exact-identities paper states the machine-checked theorems: [`doc/paper_exact.md`](doc/paper_exact.md) · [PDF](publication/paper_exact.pdf). Its exact-arithmetic layer is formalized in Lean — [`LEAN/`](LEAN/README.md), 606 theorems and lemmas, `lake build` green, no `sorry`; its five open items carry derived answers and GPU-measured named residuals (`LEAN/census_order.py`, `LEAN/bz_residuals.py`, `LEAN/sector_letters.py`).
 
 The compiled PDF (`review/tools/build_pdfs.sh`) is an asset of the [v1.2 GitHub release](https://github.com/MohammedHAOUACH/CL10/releases/tag/v1.2); the [Zenodo archive](https://zenodo.org/records/23321228) holds the v1.0.2-era snapshot.
 
@@ -133,7 +133,7 @@ CL10/
 │   ├── build.sh              # preprocess -> pandoc -> pdflatex x3 -> publication.pdf
 │   ├── preprocess.py / filter.lua / template.tex / fetch_dois.py / doi.json
 │   └── publication.pdf
-├── LEAN/                   # the Lean formalization of the exact paper's identities (587 theorems and lemmas, no sorry; see LEAN/README.md)
+├── LEAN/                    # the Lean formalization of the exact paper's identities (606 theorems and lemmas, no sorry; see LEAN/README.md)
 │   ├── CL10.lean / CL10/   # Basic (monomial layer), Clifford, Step, Matter, Link, Words, Composite, Loop
 │   └── export_data.py      # reads the certified data out of cl10/ into Data.lean
 ├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 33 (see make_figures/README.md)
@@ -430,5 +430,5 @@ CuPy; `CL10_BACKEND=numpy` runs the same suite on the CPU core, and
 `CL10_ANGLE=implemented|half` re-runs it at the reference angles.
 
 The exact-identity layer of the short paper is additionally formalized in
-Lean ([`LEAN/`](LEAN/README.md): 587 theorems and lemmas over the certified
+Lean ([`LEAN/`](LEAN/README.md): 606 theorems and lemmas over the certified
 integer data, `lake build` green, no `sorry`).
