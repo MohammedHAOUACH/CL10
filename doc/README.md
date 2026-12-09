@@ -1,6 +1,6 @@
 # doc — the paper and its references
 
-One consolidated manuscript, two references, 34 computed figures. The
+One consolidated manuscript, two references, 35 computed figures. The
 manuscript is the **only** paper file: the figures are computed from the
 construction, the PDFs are built from the Markdown, and the journal layout is
 generated from the same source. Nothing here is hand-copied from another file.
@@ -10,12 +10,12 @@ Back to the [CL10 README](../README.md).
 
 | file | what it is |
 |---|---|
-| `final_publication.md` | **the consolidated paper**: the whole theory in one manuscript (1511 lines, 100 pp compiled, 86 pp in the journal layout, 31 figures, 10 tables, 69 references). Every claim, number and provenance label lives here. |
+| `final_publication.md` | **the consolidated paper**: the whole theory in one manuscript (1514 lines, 101 pp compiled, 86 pp in the journal layout, 32 figures, 10 tables, 69 references). Every claim, number and provenance label lives here. |
 | `paper_exact.md` | **the short exact-identities paper**: the machine-checked theorems in one REVTeX manuscript (556 lines, 35 pp compiled as `publication/paper_exact.pdf`, 8 figures, 8 tables; Sections 1–8 carry physics only and the implementation lives in **Appendix A**: the claim-to-script map, the formalized layer with the statement-to-engine table, the index of certified names). Its exact-arithmetic layer is formalized in Lean — [`../LEAN/README.md`](../LEAN/README.md), 606 theorems and lemmas, no `sorry`; the five open items of its Section 8 carry derived answers and GPU-measured named residuals (`../LEAN/bz_residuals.py`, `../LEAN/loop_weight_residuals.py`, `../LEAN/limits_residuals.py`, and the jump-star and multiplicity remedy in `CL10/Remedy.lean` with `../LEAN/remedy_residuals.py`). |
 | `facts_ledger.md` | the facts ledger: the exact constructions, the numerical protocol, the reproducibility statement, the reading map of the code. |
 | `reproduction.md` | **the reproduction page**: commands, environment pins and expected outputs for the Lean build, the guards and the six companions |
 | `api.md` | the API reference of the 46 `cl10` modules — signatures, returned keys, provenance vocabulary, the runner contract. Regenerated from the live modules, never from memory. |
-| `figures/` | the 34 PNGs, every one computed by [`make_figures`](../make_figures/README.md): 1-30 and 34 cited by the consolidated paper, 31-33 by the short paper, whose build also copies its eight figures from [`../publication/figures_extra`](../publication/figures_extra) |
+| `figures/` | the 35 PNGs, every one computed by [`make_figures`](../make_figures/README.md): 1-30, 34-35 cited by the consolidated paper, 31-33 by the short paper, whose build also copies its eight figures from [`../publication/figures_extra`](../publication/figures_extra) |
 | `figures_extra` | the short paper's eight figures, under its own numbers: five drawn by [`../publication/make_figures_exact.py`](../publication/make_figures_exact.py) from the certified run artifacts, three renumbered copies of figs 31-33 (the `also=` argument of `save()`); `publication/build.sh` copies them into `build/figures` beside `doc/figures`, whose names they do not collide with |
 | `*.pdf` | the compiled paper. |
 | `*.tex`, `*.aux`, `*.log`, `*.out` | LaTeX intermediates of the build, **git-ignored**, safe to delete. |
@@ -41,7 +41,7 @@ Edit the manuscript, then regenerate.
 ./review/tools/build_pdfs.sh           # fit_tables -> pandoc -> fix_tables -> xelatex x2 -> doc/final_publication.pdf
 bash publication/build.sh              # the REVTeX build of the manuscript -> publication/publication.pdf
 bash publication/build.sh ../doc/paper_exact.md build/paper_exact_gen.md   # the short paper -> publication/paper_exact.pdf
-python3 -m make_figures                # the 34 figures -> doc/figures/  (./run_figures.sh adds the card check)
+python3 -m make_figures                # the 35 figures -> doc/figures/  (./run_figures.sh adds the card check)
 ```
 
 `build_pdfs.sh` needs `pandoc >= 3` and `texlive` (`xelatex`, the pandoc

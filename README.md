@@ -78,10 +78,10 @@ all are green on the current tree: `Build completed successfully (18300 jobs)`,
 number 32 and its `publication/figures_extra` double, redrawn in explicit numpy at
 suites 24, 25 and 28 — are not), so the whole core reproduces on a machine with no GPU.
 
-The **phenomenology** is the consolidated paper's layer: the 491 experiments of
+The **phenomenology** is the consolidated paper's layer: the 492 experiments of
 [`experiments/`](experiments/README.md) — measured numbers with named residuals,
 pre-registered and replayed, but not of the same rank as the identities above.
-Its rollup is labelled, not polished: the current one records **480 PASS of 491**,
+Its rollup is labelled, not polished: the current one records **481 PASS of 492**,
 ten experiments rendering their own recorded negative verdict and one artifact
 retired, so the runner's hard-tier line reads `FAILED`.
 [`doc/reproduction.md`](doc/reproduction.md) states exactly what a machine without
@@ -97,7 +97,7 @@ The compiled PDF (`review/tools/build_pdfs.sh`) is an asset of the [v1.2 GitHub 
 
 ## Selected results
 
-All 33 figures are **computed from the construction** — `python3 -m make_figures`,
+All 35 figures are **computed from the construction** — `python3 -m make_figures`,
 no hand-entered data ([make_figures/README.md](make_figures/README.md)); each is
 placed in the paper and validated by the named experiment
 ([experiments/README.md](experiments/README.md)).
@@ -136,7 +136,7 @@ CL10/
 ├── LEAN/                    # the Lean formalization of the exact paper's identities (606 theorems and lemmas, no sorry; see LEAN/README.md)
 │   ├── CL10.lean / CL10/   # Basic (monomial layer), Clifford, Step, Matter, Link, Words, Composite, Loop
 │   └── export_data.py      # reads the certified data out of cl10/ into Data.lean
-├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 34 (see make_figures/README.md)
+├── make_figures/             # the figure generators: `python -m make_figures` regenerates all 35 (see make_figures/README.md)
 │   ├── __init__.py           # the registry in paper order + GPU pinning + the V62 subprocess (fig 2)
 │   └── algebra/scales/couplings/dynamics/residuals/style .py
 ├── cl10/                     # the library: 46 modules on one core (GPU-first, CPU-fallback)
@@ -205,12 +205,12 @@ CL10/
 │       ├── alt_step/         # exploration: the root-swap cone searches at the root's own clock (V191, V192, V201)
 │       └── README.md         # every experiment, its verdict, and the paper section it validates
 ├── simulation/               # the 3-D visualizations on the CL10 engine
-│   ├── README.md             # the three simulations: what each shows, what is CL10 and what is input, the shared conventions
+│   ├── README.md             # the four simulations: what each shows, what is CL10 and what is input, the shared conventions
 │   ├── young/                # the Young double-slit as a single-electron measurement (Fig. 1)
 │   ├── hydrogen/             # the 3-D hydrogen atom + the CL10 photon (Fig. 2): the levels are the real Rydberg eigenstates (an INPUT), the photon is the CL10 free massless field; the video/stills are `python -m simulation.hydrogen`, the Fig. 2 panels are the V62 product
 │   └── blackhole/            # the black-hole visualization (`python -m simulation.blackhole`)
 ├── run_validation.py         # the runner: fingerprint-gated (only new/changed re-run; --full re-runs all 489), writes the hard-tier verdict
-├── run_figures.sh            # the 33 figures on the pinned GPU card (aborts if the card is too full for cupy)
+├── run_figures.sh            # the 35 figures on the pinned GPU card (aborts if the card is too full for cupy)
 └── results/
     ├── README.md                   # what is tracked (the verdicts) and what is regenerable (the logs)
     ├── validation_summary.json     # the full-suite rollup: one entry per experiment + the hard-tier verdict
@@ -288,7 +288,7 @@ python3 run_validation.py # incremental gate: re-runs only new or changed experi
 python3 run_validation.py V142_frame_averaging V141_regular_link_quintet_coupling
                                  # single experiments by exact directory name (the summary still folds every
                                  # on-disk verdict: a subset run leaves a complete summary)
-./run_figures.sh                 # the 33 figures on the pinned GPU card, with a figure progress bar; ABORTS if
+./run_figures.sh                 # the 35 figures on the pinned GPU card, with a figure progress bar; ABORTS if
                                  # the card has < 2 GiB free (FORCE=1 to run anyway, NEED=MiB to move the gate)
 python3 run_validation.py V185_separation_lemma V186_cone_inverse V187_rigidity_frontier
                                  # the cone programme alone, on the CPU core (the 880-bond V186 scan is ~40x

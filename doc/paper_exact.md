@@ -350,6 +350,7 @@ This appendix collects everything of the implementation that Sections 1–8 stat
 | Lean formalization of the exact identities, of the limits' shadow, of the remedy and of the unit reading, and its GPU companions (the order census, the five residuals, the loop-weight and nodal grid, the limits' residuals, the remedy's residuals, and the exact sector letters) | `LEAN/` (606 theorems and lemmas, `lake build`), `LEAN/census_order.py`, `LEAN/bz_residuals.py`, `LEAN/loop_weight_residuals.py`, `LEAN/limits_residuals.py`, `LEAN/remedy_residuals.py`, `LEAN/sector_letters.py` |
 | tangent algebra, non-abelian cost | `V120_entangling_bond`, `V121_three_axis_bond` |
 | certification of this paper's numbers | `V554_certification_papier_exact` |
+| the books of this map, replayed at zero field by the fourth live simulation — the pair under a local field, the panels answering the literature and the law together | `V582_entangled_pair_local_field` |
 
 ### A.2 The formalized layer {-}
 

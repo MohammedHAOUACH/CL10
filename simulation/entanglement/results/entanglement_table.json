@@ -1,0 +1,31 @@
+{
+  "S_pair_nats": 2.772588722239781,
+  "log_negativity": 2.772588722239781,
+  "mutual_information_nats": 2.23629468444964,
+  "purity_A": 0.0625,
+  "purity_B": 0.13406096967244718,
+  "schmidt_rank": 16.0,
+  "panels": {
+    "acted_moves": 1.0,
+    "conditioned_moves": 1.0,
+    "entropy_flat": 1.0,
+    "esd_death_point": 1.0,
+    "esd_decays": 1.0,
+    "far_flat": 1.0,
+    "joint_moves": 1.0
+  },
+  "checks": {
+    "book_bondmixture_equals_bound_1_over_90": true,
+    "book_contactmin_equals_bound_1_over_45": true,
+    "book_dialfloor_equals_bound": true,
+    "book_mattermax_strictly_below_bound": true,
+    "book_mattermin_equals_bound_1_over_32": true,
+    "book_ppt_negative_as_decided": true,
+    "entropy_canonical_equals_law_ln16": true,
+    "growth_parsed": true,
+    "ln45_closed_form": true,
+    "ln90_closed_form": true,
+    "multiplicities_as_booked": true,
+    "purity_canonical_equals_law_1_over_16": true
+  }
+}

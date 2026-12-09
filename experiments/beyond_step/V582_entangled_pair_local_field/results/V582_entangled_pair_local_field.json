@@ -1,0 +1,97 @@
+{
+  "id": "V582_entangled_pair_local_field",
+  "tier": 1,
+  "suite": 40,
+  "property": null,
+  "paper": true,
+  "status": "the fourth live simulation on the certified pair structure: the local field on one particle leaves the pair entropy FLAT (the literature's local-unitary invariance; the house's law), ROTATES the acted particle's fixed-basis coherence, leaves the far particle's reduced state FLAT (no-communication), MOVES the joint coincidence correlators; the conditioned panel (the input O9) and the ESD door (named inputs) behave as the literature books; the parsed books reproduced at zero field",
+  "verdicts": [
+    "CHAMP-LOCAL-INVARIANCE-CONFIRMEE",
+    "CORRELATIONS-CONJOINTES-BOUGENT",
+    "CONDTE-ENTREE-NOMMEE",
+    "DECOHERENCE-ESD-CONSIGNEE",
+    "COHERENCE-LIVRES-AU-SOL"
+  ],
+  "pass": true,
+  "checks": [
+    {
+      "name": "G2-1-entropie-plate: l'entropie du couple ne bouge pas sous le champ local (invariance litteraire; la loi de la maison: log de la dimension)",
+      "ok": true,
+      "detail": "span < 1e-09"
+    },
+    {
+      "name": "G2-2-coherence-locale-tourne: la coherence en base fixe du membre frappe bouge avec sa charge certifiee",
+      "ok": true,
+      "detail": "span > 1e-09"
+    },
+    {
+      "name": "G2-3-membre-distant-plat: la purete du membre NON frappe ne bouge pas (theoreme de non-communication)",
+      "ok": true,
+      "detail": "span < 1e-09"
+    },
+    {
+      "name": "G2-4-correlateur-conjoint-bouge: l'observable conjointe en bases fixes bouge avec le champ (l'influence reelle, en coincidence seulement)",
+      "ok": true,
+      "detail": "span > 1e-09"
+    },
+    {
+      "name": "G2-5-conditionne-bouge: l'etat conditionne de B etat par etat conditionne en A bouge (steering - entree nommee O9)",
+      "ok": true,
+      "detail": "purity conditionne 1.000000 vs reference 0.134061"
+    },
+    {
+      "name": "G2-6-esd-decroit: le dephaseage local en A fait dcroitre l'intrication (la porte non-unitaire nommee; litterature ESD)",
+      "ok": true,
+      "detail": "point de mort au mesure: 1.0"
+    },
+    {
+      "name": "G2-7-coherence-livres: les livres parses reproduits (bornes aux dimensions certifiees, formes fermees, croissance)",
+      "ok": true,
+      "detail": "book_bondmixture_equals_bound_1_over_90=True; book_contactmin_equals_bound_1_over_45=True; book_dialfloor_equals_bound=True; book_mattermax_strictly_below_bound=True; book_mattermin_equals_bound_1_over_32=True; book_ppt_negative_as_decided=True; entropy_canonical_equals_law_ln16=True; growth_parsed=True; ln45_closed_form=True; ln90_closed_form=True; multiplicities_as_booked=True; purity_canonical_equals_law_1_over_16=True"
+    },
+    {
+      "name": "G1-duree: le run sous 60 s (carte occupee, numpy sur le noyau partage)",
+      "ok": true,
+      "detail": "0.27 s"
+    }
+  ],
+  "data": {
+    "backend": "numpy",
+    "gpu": "CPU (numpy)",
+    "seed": 20261209,
+    "zero_field_anchors": {
+      "S_pair_nats": 2.772588722239781,
+      "log_negativity": 2.772588722239781,
+      "mutual_information_nats": 5.545177444479562,
+      "purity_A": 0.0625,
+      "purity_B": 0.0625,
+      "schmidt_rank": 16.0
+    },
+    "panels_verdicts": {
+      "acted_moves": true,
+      "conditioned_moves": true,
+      "entropy_flat": true,
+      "esd_death_point": 1.0,
+      "esd_decays": true,
+      "far_flat": true,
+      "joint_moves": true
+    },
+    "entropy_span": 1.3322676295501878e-15,
+    "acted_span": 0.04272205074770479,
+    "far_span": 5.551115123125783e-17,
+    "joint_span": 0.0024757042070926998,
+    "esd_death_point": 1.0,
+    "figure": {
+      "png": "doc/figures/fig35_local_field_one_leg.png",
+      "meta": "experiments/beyond_step/V582_entangled_pair_local_field/results/fig35_local_field_one_leg.meta.json"
+    },
+    "provenance": {
+      "data": "parsed from LEAN/CL10/Data.lean and CL10/Matter.lean, never typed",
+      "state": "the certified equality case (the canonical purification of the certified channel mixture) - the books' readings pinned at the bounds; the sweeps on the seeded generic state (the seed pinned at inscription)",
+      "field": "the construction's U(1), the certified charge table, applied as a LOCAL unitary on A - the literature's invariance is the measurement",
+      "inputs": "the dephasing channel and the conditioned panel are named inputs (the literature's doors; the papers' O9 names the outcome rule as an input projection) - never derivations"
+    },
+    "ok": true
+  },
+  "wall_time": 0.964
+}

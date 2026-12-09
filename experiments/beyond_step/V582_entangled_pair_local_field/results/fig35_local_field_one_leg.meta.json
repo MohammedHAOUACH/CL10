@@ -1,0 +1,57 @@
+{
+  "backend": "numpy",
+  "gpu": "CPU (numpy)",
+  "seed": 20261209,
+  "system": {
+    "pairs45_len": 45,
+    "census_channels": [
+      1,
+      45,
+      54,
+      210,
+      945,
+      770
+    ],
+    "sum_mrNr": 6,
+    "charge_table_fields": 6,
+    "charge_vector_len": 16
+  },
+  "zero_field_anchors": {
+    "S_pair_nats": 2.772588722239781,
+    "log_negativity": 2.772588722239781,
+    "mutual_information_nats": 5.545177444479562,
+    "purity_A": 0.0625,
+    "purity_B": 0.0625,
+    "schmidt_rank": 16.0
+  },
+  "panels_verdicts": {
+    "acted_moves": true,
+    "conditioned_moves": true,
+    "entropy_flat": true,
+    "esd_death_point": 1.0,
+    "esd_decays": true,
+    "far_flat": true,
+    "joint_moves": true
+  },
+  "field_sweep_n": 32,
+  "entropy_span": 1.3322676295501878e-15,
+  "acted_span": 0.04272205074770479,
+  "far_span": 5.551115123125783e-17,
+  "joint_span": 0.0024757042070926998,
+  "esd_curve": [
+    2.4309443688905374,
+    2.3830686066051934,
+    2.3328965817400125,
+    2.224691390395638,
+    2.1039432120224792,
+    1.9673023475691795,
+    1.809868399846442,
+    1.6240594599676366,
+    1.3972006692488068,
+    1.1055821808212951,
+    0.6961061343468417,
+    0.0
+  ],
+  "movement_margin": 1e-09,
+  "note": "computed by the V582 experiment from simulation.entanglement (the fourth live simulation); the physics is the same code as the paper's figure; every number parsed from LEAN/, never typed; the answers were booked as measurements at inscription (suite 40) before execution"
+}

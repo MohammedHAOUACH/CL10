@@ -1,8 +1,8 @@
-"""CL10 publication figures: 34 figures, all computed from the construction.
+"""CL10 publication figures: 35 figures, all computed from the construction.
 
 One command regenerates everything:
 
-    .venv/bin/python -m make_figures            # all 34, GPU if cupy is there
+    .venv/bin/python -m make_figures            # all 35, GPU if cupy is there
     .venv/bin/python -m make_figures --only 7 12 19   # a subset
     .venv/bin/python -m make_figures --cpu      # force the numpy backend
     .venv/bin/python -m make_figures --fast     # skip the two slow GPU figures
@@ -10,11 +10,13 @@ One command regenerates everything:
 
 Modules group the figures by subject; each figure function is named
 ``fig<N>_<slug>`` and writes ``doc/figures/fig<N>_<slug>.png`` with the
-number used in ``doc/final_publication.md``: numbers 1-30 and 34 are placed there, and
+number used in ``doc/final_publication.md``: numbers 1-30 and 34-35 are placed there, and
 31-33 in the short exact-identities paper ``doc/paper_exact.md``.  Fig. 1 (young
 double-slit) runs the ``simulation/young`` QCA; Fig. 2 (hydrogen) is produced by
-``experiments/phenomenology/V62_hydrogen_production``, invoked here as a
-subprocess: it re-pins its own GPU and writes its PNG + meta JSON itself.
+``experiments/phenomenology/V62_hydrogen_production``, and Fig. 35 (the pair
+under a local field) by ``experiments/beyond_step/V582_entangled_pair_local_field``,
+each invoked here as a subprocess: each re-pins its own GPU and writes its PNG +
+meta JSON itself.
 
 The GPU id is pinned from ``simulation/young/config.yaml`` *before* any CuPy
 import (mirrors ``simulation/*/__main__.py``); ``CL10_BACKEND=numpy`` (or
@@ -73,6 +75,7 @@ def _figures():
 
 YOUNG = 1
 HYDROGEN = 2  # produced by experiments/phenomenology/V62_hydrogen_production
+ENTANGLE = 35  # produced by experiments/beyond_step/V582_entangled_pair_local_field
 
 
 def setup_gpu(force_cpu=False):
@@ -122,6 +125,20 @@ def run_v62():
         raise SystemExit(f"V62 failed (rc={rc}): fig2_hydrogen.png NOT regenerated")
 
 
+def run_v582():
+    """Fig. 35: the production entanglement experiment writes its own PNG + meta.
+    The physics core runs on numpy by design (the state is 16 x 16; the pinned
+    card below the gate is occupied by the inference engine) -- the subprocess
+    re-pins its own route, the way the hydrogen subprocess re-pins its card."""
+    from .style import exp
+    script = exp("V582_entangled_pair_local_field", "V582_entangled_pair_local_field.py")
+    env = os.environ.copy()
+    env["CL10_BACKEND"] = "numpy"
+    rc = subprocess.call([sys.executable, script], cwd=ROOT, env=env)
+    if rc != 0:
+        raise SystemExit(f"V582 failed (rc={rc}): fig35_local_field_one_leg.png NOT regenerated")
+
+
 def main(only=None, cpu=False, fast=False):
     from tqdm import tqdm
     setup_gpu(force_cpu=cpu)       # pins the card before any cl10 import
@@ -130,11 +147,12 @@ def main(only=None, cpu=False, fast=False):
     todo = [(num, fn) for num, fn in _figures()
             if (only is None or num in only) and not (fast and num == YOUNG)]
     hydrogen = (only is None or HYDROGEN in only) and not fast
+    entangle = only is None or ENTANGLE in only      # seconds, not minutes: stays in --fast
     # the bar goes to stderr (run_figures.sh keeps it on the terminal): the
     # figures take from a second to minutes, and Fig. 2 re-runs the whole V62
     # production experiment, so a silent terminal there reads as a hang.
-    bar = tqdm(total=len(todo) + int(hydrogen), desc="figures", unit="fig",
-               colour="green") if sys.stderr.isatty() else None
+    bar = tqdm(total=len(todo) + int(hydrogen) + int(entangle), desc="figures",
+               unit="fig", colour="green") if sys.stderr.isatty() else None
     n = 0
     for num, fn in todo:
         if bar:
@@ -147,6 +165,13 @@ def main(only=None, cpu=False, fast=False):
         if bar:
             bar.set_postfix_str(f"fig {HYDROGEN} (the V62 hydrogen experiment)")
         run_v62()
+        n += 1
+        if bar:
+            bar.update(1)
+    if entangle:
+        if bar:
+            bar.set_postfix_str(f"fig {ENTANGLE} (the V582 entanglement experiment)")
+        run_v582()
         n += 1
         if bar:
             bar.update(1)

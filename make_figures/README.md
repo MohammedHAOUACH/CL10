@@ -1,4 +1,4 @@
-# make_figures — the 34 publication figures, one command
+# make_figures — the 35 publication figures, one command
 
 Every figure in `doc/final_publication.md` is **computed from the construction**;
 none contains hand-entered data. This package is the single entry point.
@@ -10,7 +10,7 @@ after regenerating, rebuild the PDFs with
 [CL10 README](../README.md).
 
 ```bash
-python3 -m make_figures                # all 34 figures -> doc/figures/
+python3 -m make_figures                # all 35 figures -> doc/figures/
 python3 -m make_figures --only 7 12    # a subset, by paper number
 python3 -m make_figures --fast         # skip the two slow GPU figures (1, 2)
 python3 -m make_figures --cpu          # force the numpy backend
@@ -45,6 +45,17 @@ python3 -m make_figures --cpu          # force the numpy backend
    own card and writes `doc/figures/fig2_hydrogen.png` +
    `experiments/phenomenology/V62_hydrogen_production/results/fig2_hydrogen.meta.json`
    itself. A nonzero V62 exit code fails the whole run.
+5. **Fig. 35 (the pair under a local field)** is *not* a matplotlib figure of
+   this package either: it is the product of
+   `experiments/beyond_step/V582_entangled_pair_local_field` (the production
+   measurement of the fourth live simulation, `simulation/entanglement` — the
+   physics is the same code as the figure), invoked here as a subprocess so it
+   writes `doc/figures/fig35_local_field_one_leg.png` +
+   `experiments/beyond_step/V582_entangled_pair_local_field/results/fig35_local_field_one_leg.meta.json`
+   itself; the subprocess re-pins its own route to the numpy core (the state is
+   16 × 16 and the pinned card below the gate is occupied by the inference
+   engine — the route is stated at every run). A nonzero V582 exit code fails
+   the whole run.
 
 ## Conventions
 

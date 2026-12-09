@@ -1,0 +1,41 @@
+# CL10 / simulation/entanglement - the parameter panel (the house style:
+# every knob named, none fitted; the data itself is parsed from LEAN/, never typed).
+gpu: 0                 # the pin before the backend import (the house policy: CuPy -> JAX -> NumPy)
+seed: 20261209         # pinned at inscription (suite 40); the two runs md5-compared
+
+# the field: the construction's own U(1), the certified charge table (the 16
+# fields' charges parsed from LEAN/CL10/Matter.lean); the field strength is the
+# rotation angle theta on particle A only -- a LOCAL unitary (the literature's
+# invariance: local unitaries do not change the entanglement; the books' law:
+# the entropy is the log of the channel dimension, pinned at the bound).
+field_sweep: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0, 4.2, 4.4, 4.6, 4.8, 5.0, 5.2, 5.4, 5.6, 5.8, 6.0, 6.283185307179586]
+
+# the charged particle acted on (the index in the certified charge table; the
+# two charged rows the papers put at the contact: the (1,1,1/6,6) row and the
+# (0,0,1,1) row -- the simulation acts on the first, the second is the far end)
+acted_particle: 0
+
+# the decoherence panel (the literature's ESD door: a local dephasing channel
+# on A, the dephasing strength gamma the knob; the unitary panels use gamma=0)
+dephasing_sweep: [0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+# the conditioned panel (the input projection named as O9 - the papers' input;
+# the outcome index in the acted particle's certified basis)
+conditioned_outcome: 5   # the outcome index in the acted particle's certified basis
+movement_margin: 1.0e-9   # the float floor for the MOVES panels (the movements must be strict)
+
+outputs:
+  figure: doc/figures/fig35_local_field_one_leg.png
+  meta: experiments/beyond_step/V582_entangled_pair_local_field/results/V582_entangled_pair_local_field.json
+
+# la scene 3-D (le paquet du champ libre CL10 - le meme moteur leapfrog 6-voisins
+# que young et hydrogen; la grille reste petite, la carte est occupee)
+scene:
+  grid: 64                   # la boete de cellules autour du contact
+  packet_width: 5.0          # la largeur gaussienne du paquet (unites de cellule)
+  packet_wavelength: 8.0     # la longueur d'onde du paquet (unites de cellule)
+  packet_amp: 0.8            # l'amplitude du paquet (le champ, l'entree nommee)
+  cfl_r: 0.5                 # le nombre CFL de la maison (vitesse 1.0 exactly)
+  fps: 24
+  out_video: video/entangled_pair.mp4
+  out_frames: video/frames

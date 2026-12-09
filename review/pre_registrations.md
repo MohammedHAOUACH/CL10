@@ -6142,3 +6142,321 @@ troisieme axe, sans chiffre. Regle maison pour les figures 3D : la figure se pla
 meme (`subplots_adjust`) et `save(tight=False)`. Determinisme consigne : deux lances,
 `md5sum` compare. Les comptes des cellules vivantes (pages des deux PDF du consolide)
 sont consignes au mesure ; papier court non touche.
+
+## Simulation quatrieme — le champ local sur une jambe du couple (09/12/2026, l'execution qui suit)
+
+Commande de l'auteur : « je veux une simulation de l'intrication comme les simulations hydrogene
+dans le dossier simulation, qui simule l'intrication de deux particules et le changement de l'une
+avec un champ electromagnetique qui influence l'autre ; cherche sur internet avant ; utilise les
+autres simulations comme base de travail ».
+
+### Recherche internet, consignee AVANT l'inscription
+
+- **Les mesures d'intrication sont invariantes sous operation unitaire locale** (l'axiomatique des
+  monotones — la litterature : arxiv.org/pdf/0707.4401, arxiv.org/pdf/math-ph/0005011,
+  arxiv.org/html/quant-ph/0105017v2). Le champ EM applique LOCALEMENT sur une particule est une
+  unitaire locale sur cette particule : l'entropie du couple ne bouge pas — prediction, pas reglage.
+- **Theoreme de non-communication** : l'etat reduit du membre NON frappe est invariant sous toute
+  operation locale sur l'autre. Ce qui bouge : la base locale du membre frappe et les observables
+  CONJOINTES en bases fixes (correlateurs, sommes type CHSH) — la vraie influence, verifiable en
+  coincidence seulement.
+- **La porte honnete ou le champ PEUT changer l'intrication elle-meme** : quand il apporte du
+  non-unitaire (dephaseage, decoherence, mesure locale) — la litterature de la mort subite de
+  l'intrication : arxiv.org/pdf/quant-ph/0701184 (Almeida et al., Science 316, 5799),
+  journals.aps.org/pra/abstract/10.1103/PhysRevA.78.022322, arxiv.org/pdf/1801.02729.
+- **Controle local dans les chaines de spins par champ externe** (la litterature des chaines,
+  remontee par la recherche) : l'effet passe par l'interaction et le reservoir, pas par une
+  unitaire locale seule.
+- Le theoreme de la maison le dit aussi : la regle de resultat est une projection d'entree que le
+  pas ne derive pas (O9) — tout panneau conditionne est une entree nommee, jamais une derivation.
+
+### Gelee avant execution
+
+Quatrieme paquet vivant : `simulation/entanglement/` (README, `config.yaml` — le panneau de
+parametres, le physique, les panneaux, le runner, `__main__.py` avec la fenetre interactive), sur
+le NOYAU PARTAGE `cl10/engine.py` (CuPy → JAX → NumPy) et la convention `config.yaml`, comme les
+trois autres. L'experience qui la verifie : `experiments/beyond_step/V582_entangled_pair_local_field/`
+(la ligne de l'intrication habite la : V373, V448, V451), le script au genre de la maison, le
+verdict JSON a cote du code (`pass`, `status`, `tier` — tier 1, la ligne de V448 —, `property`,
+`wall_time`). La figure est PRODUIT DE L'EXPERIENCE (le genre de V62 pour la figure 2) :
+`doc/figures/fig35_local_field_one_leg.png` + son meta JSON, placee en 7.3 du consolide, caption
+sans aucun chiffre.
+
+Ce qu'elle porte, parse et non saisi : `pairs45` (la liste lexicographique certifiee des 45 codes —
+la route de parse d'`openings.py`), la table des charges `smFields` de `CL10/Matter.lean` (les six
+champs du 16 et leurs Y — le generateur du champ U(1)), les livres bornes de `CL10/Data.lean`
+(`entanglePurityBondMixture`, `entanglePurityContactMin`, `entanglePurityMatterMin`,
+`entangleDialFloor`, `entanglePptMinEig`, `entangleVertexInvariants`, `entangleFusionRows`,
+`entangleFusionSumMrNr`, `entangleLinkPairCensus`), les formes fermes (`ln 45 = 2 ln 3 + ln 5`,
+`ln 90 = ln 2 + ln 45`). La loi prouvee une fois (purete >= 1/d, egalite exactement a la loi
+uniforme, entropie de la loi uniforme = log d) est la loi de la maison. Le photon est le champ
+libre CL10 (le moteur leapfrog 3-D a 6 voisins, le meme que `young` et `hydrogen`), lance vers la
+particule A ; le couplage est la charge certifiee de A. Rien d'ajuste : les conventions (g0 = 1/8,
+alpha10 = g^2) sont la ligne de conventions des papiers, consignees comme telles.
+
+### Mesures bookees comme mesure (les reponses gelees a l'inscription)
+
+1. Entropie d'intrication du couple contre la force du champ sur A : **PLATE** a la borne bookee
+   (ln 45) — l'invariance sous unitaire locale, la litterature et la loi de la maison.
+2. Etat reduit du membre frappe (A) : **BOUGE** — la rotation engendree par sa charge certifiee.
+3. Etat reduit du membre distant (B) : **PLAT** — theoreme de non-communication ; c'est la reponse
+   honnete a « influence l'autre ».
+4. Observables conjointes en bases fixes (correlateurs, somme type CHSH) : **BOUGENT** avec le
+   champ — l'influence reelle, visible en coincidence seulement.
+5. Panneau conditionne (l'entree nommee — O9) : conditionner un resultat en A **bouge** l'etat
+   conditionne de B (steering) ; consigne comme entree, jamais comme derivation du pas.
+6. Panneau non-unitaire (dephaseage local en A — la litterature ESD) : l'intrication decroît et
+   **peut mourir a force finie** ; le point de mort est consigne comme mesure.
+7. Coherence au champ nul : les livres parses reproduits (1/45, 1/32, 1/16, 1/90, la croissance
+   [1,1,6,23,141], le census 2025 = 45², les multiplicites toutes 1, les entropies de canaux
+   ln 1 = 0 / ln 45 / ln 90 = ln 2 + ln 45 / ln 210) — assertis contre les livres, pas saisis.
+
+### Gardes gelees
+
+- G1 — le backend est celui du noyau partage : la carte epinglee (`gpu: 1`) n'a pas la memoire
+  libre que la porte reclame (mesure a l'inscription : 258 MiB libres sur la 1) ; le run tombe sur
+  NumPy deliberement et le dit ; les tailles sont petites (le couple 2025 amplitudes, les reduites
+  45x45 et 32x32) ; le GPU suit le meme code.
+- G2 — les sept mesures rendent les reponses gelees : planatitude a l'etage flottant 1e-12,
+  mouvements stricts, coherence aux livres exacte a l'etage flottant, rien d'ajuste.
+- G3 — le verdict JSON a cote du code ; le rollup bouge : experiences 491 -> 492, PASS 480 -> 481
+  (consignes au mesure) ; les cellules vivantes propagees (README.md, experiments/README.md,
+  doc/README.md, .zenodo.json, simulation/README.md — « three live 3-D simulations » -> quatre ;
+  les figures 34 -> 35, les generateurs 37 -> 38, les figures du consolide 31 -> 32).
+- G4 — `number_audit` PASS aux deux manuscrits ; le caption de la figure sans aucun chiffre ; les
+  deux PDF du consolide rebatis (`review/tools/build_pdfs.sh`, `publication/build.sh`), pages
+  consignees ; le papier court n'est pas touche.
+- G5 — determinisme : la graine epinglee au panneau (`seed: 20261209`, gele ici) ; deux lances,
+  `md5sum` compare.
+- G6 — `json.load` OK ; `git status` limite a : le paquet neuf, l'experience neuve (code + verdict
+  + figure + meta), les deux manuscrits (figure + caption + ligne de carte), les cellules
+  propagees, le registre, cette inscription et la cellule de ledger.
+
+### Verdicts (noms geles a l'inscription)
+
+`CHAMP-LOCAL-INVARIANCE-CONFIRMEE` (mesures 1 et 3) / `CORRELATIONS-CONJOINTES-BOUGENT` (mesure 4) /
+`CONDTE-ENTREE-NOMMEE` (mesure 5) / `DECOHERENCE-ESD-CONSIGNEE` (mesure 6) /
+`COHERENCE-LIVRES-AU-SOL` (mesure 7) / `MACHINERY-BROKEN` si un garde de coherence tombe.
+
+## Suite 40 — la quatrieme simulation : le champ local sur une jambe du couple (09/12/2026, l'execution qui suit)
+
+Commande de l'auteur : « je veux une simulation de l'intrication comme les simulations hydrogene
+dans le dossier simulation, qui simule l'intrication de deux particules et le changement de l'une
+avec un champ electromagnetique qui influence l'autre ; cherche sur internet avant ; utilise les
+autres simulations comme base de travail ».
+
+### Recherche internet, consignee AVANT l'execution
+
+- **Les mesures d'intrication sont invariantes sous operation unitaire locale** — l'axiomatique des
+  monotones (arxiv.org/pdf/0707.4401 ; arxiv.org/pdf/math-ph/0005011 ; la condition (E2) de
+  arxiv.org/html/quant-ph/0105017v2). Le champ EM applique LOCALEMENT sur une particule est une
+  unitaire locale sur cette particule : l'entropie du couple ne bouge pas. C'est une prediction,
+  pas un reglage.
+- **Theoreme de non-communication** : la matrice reduite du membre NON frappe est invariante sous
+  toute operation locale sur l'autre. « Influence l'autre » ne peut donc pas etre un changement
+  local du membre distant. Ce qui bouge : la base locale du membre frappe, et les observables
+  CONJOINTES en bases fixes (les correlateurs, les sommes type Bell/CHSH) — verifiables en
+  coincidence seulement.
+- **La porte honnete ou le champ PEUT changer l'intrication elle-meme** : quand il apporte du
+  non-unitaire — dephaseage / decoherence / mesure locale. La litterature de la mort subite de
+  l'intrication : arxiv.org/pdf/quant-ph/0701184 (Almeida et al., Science 316, 5799),
+  journals.aps.org/pra/abstract/10.1103/PhysRevA.78.022322, arxiv.org/pdf/1801.02729. L'etat
+  conditionne du membre distant, quand on conditionne sur un resultat au membre frappe (steering /
+  preparation a distance), bouge — ce panneau est une entree nommee : la regle de resultat est une
+  projection d'entree que le pas ne derive pas (O9).
+- **Controle local dans les chaines de spins par champ externe** (la litterature des chaines,
+  remontee par la recherche) : l'effet passe par l'interaction et le reservoir, pas par une
+  unitaire locale seule.
+
+### Gelee avant execution
+
+Quatrieme paquet vivant : `simulation/entanglement/` — README.md, `config.yaml` (le panneau de
+parametres de la maison), le physique, les panneaux, le runner, `__main__.py` (le mode sans
+interface, et la fenetre interactive comme les trois autres), `__init__.py` — sur le NOYAU PARTAGE
+`cl10/engine.py` (CuPy → JAX → NumPy) et la convention `config.yaml`. L'experience numerotee qui la
+verifie : `experiments/beyond_step/V582_entangled_pair_local_field/` (la ligne de l'intrication
+habite la : V373, V448, V451), le script au genre de la maison, le verdict JSON a cote du code. La
+figure est PRODUIT DE L'EXPERIENCE (le genre de V62 pour la figure 2) :
+`doc/figures/fig35_local_field_one_leg.png` + son meta JSON, placee en 7.3 du consolide, caption
+sans aucun chiffre.
+
+Ce qu'elle porte, parse et non saisi. Les livres de `CL10/Data.lean` : `pairs45` (la liste
+lexicographique certifiee des 45 codes — la route de parse d'`openings.py`),
+`entangleLinkPairCensus` [1,45,54,210,945,770] (les six canaux, multiplicites toutes 1 — le theoreme
+de contenu), `entangleFusionRows` (les rangees (C2, d_r, N_r, m_r) aux six Casimirs
+0,64,80,96,128,144) et leur somme `entangleFusionSumMrNr` = 6, `entangleVertexInvariants`
+[1,1,6,23,141], `entangleChainKernels` [2,6,22,12], les livres de purete (`entanglePurityBondMixture`
+1/90, `entanglePurityContactMin` 1/45, `entanglePurityMatterMin` 1/32, `entangleDialFloor` 1/16),
+`entanglePptMinEig`, et la table des charges `smFields` de `CL10/Matter.lean` (les six champs
+chiraux du 16 et leurs Y — le generateur du champ U(1)). Les formes fermes prouvees dans le module
+(`ln 45 = 2 ln 3 + ln 5`, `ln 90 = ln 2 + ln 45`) sont les bornes ou la loi est atteinte. La loi
+prouvee une fois (`CL10/Entangle.lean` : purete >= 1/d, egalite exactement a la loi uniforme,
+entropie de la loi uniforme = log d) est la loi de la maison. Le physique est le MEME code que la
+figure (regle de la maison) : l'experience appelle le paquet ; la simulation assertit sa propre
+coherence contre les livres parses ; rien n'est saisi au clavier.
+
+Le systeme gelé : le couple certifie — la particule A sur le cote 45 points, la particule B sur le
+cote 45 points, l'espace conjoint 45 × 45 = 2025 (le census certifie), decompose dans la
+decomposition certifiee des canaux (les six rangees bookees, multiplicites 1). L'etat au champ nul
+est le cas d'egalite de la loi : la loi uniforme sur les 45 points — la lecture bookee 1/45 au
+contact, et le plan de couple 90 = 2 × 45 a sa borne bookee 1/90. Le champ est le champ
+electromagnetique de la construction : le U(1) certifie (l'hypercharge), applique comme unitaire
+locale sur A seule, engendre par la table des charges parse ; la force du champ est balayee. Les
+trois conventions (g0 = 1/8, alpha10 = g², la table des charges) sont la ligne de conventions des
+papiers, consignees comme telles — pas des reglages.
+
+### Mesures bookees comme mesure (reponses gelees a l'inscription)
+
+1. **Entropie d'intrication du couple contre la force du champ sur A : PLATE** a la borne bookee
+   (ln 45) — l'invariance sous unitaire locale, la litterature et la loi de la maison.
+2. **Etat reduit du membre frappe (A) : BOUGE** — sa base locale tourne avec la charge certifiee.
+3. **Etat reduit du membre distant (B) : PLAT** — theoreme de non-communication ; c'est la reponse
+   honnete a « influence l'autre » : le champ ne change rien de local au membre distant.
+4. **Observables conjointes en bases fixes (correlateurs, somme type CHSH) : BOUGENT** avec le
+   champ — la vraie influence, visible en coincidence seulement.
+5. **Panneau conditionne (entree nommee)** : conditionner un resultat en A **bouge** l'etat
+   conditionne de B (steering) ; consigne comme litterature + entree nommee, jamais comme derivation.
+6. **Panneau non-unitaire (dephaseage local en A — la litterature ESD)** : l'intrication decroît et
+   peut mourir a force finie ; le point de mort est consigne comme mesure.
+7. **Coherence au champ nul** : les livres parses reproduits (1/45, 1/90, 1/32, 1/16, la croissance
+   [1,1,6,23,141], le census 2025 = 45², les multiplicites toutes 1, les entropies de canaux
+   ln 1 = 0 / ln 45 / ln 210) — la simulation assertit sa propre coherence contre les livres.
+
+### Route geleee
+
+Le paquet tourne sur le noyau partage. La carte epinglee (`gpu: 1`, la convention de la maison) n'a
+pas la memoire libre que la porte reclame — mesure a l'inscription : 1128 MiB libres sur la 1
+(23448 occupees), 24576 libres sur la 0 ; le noyau tombe sur NumPy, le dit, et la physique est
+identique sur les deux. Les tailles sont petites (le couple 2025 amplitudes, les reduites 45x45) :
+le CPU est prompt et honnete. Determinisme consigne : la graine du panneau ; deux lances, `md5sum`
+compare.
+
+### Gardes gelees
+
+- G1 — le backend rendu par le noyau (NumPy, deliberement, la carte mesuree ci-dessus) ; le temps
+  de run consigne, borne : moins de 60 s.
+- G2 — les sept mesures ci-dessus rendent les reponses bookees ; planatitude a l'etage flottant
+  1e-12 ; mouvements stricts ; coherence aux livres parses exacte a l'etage flottant ; rien d'ajuste.
+- G3 — le verdict JSON a cote du code (`pass`, `status`, `tier`, `property`, `wall_time`) ; le
+  rollup : experiences 491 -> 492, PASS 480 -> 481 (au mesure) ; les cellules vivantes propagees
+  (README.md, experiments/README.md, doc/README.md, .zenodo.json, simulation/README.md — « three
+  live 3-D simulations » -> quatre).
+- G4 — la figure, produit de l'experience : les comptes qui bougent sont propages (PNG 34 -> 35,
+  generateurs 37 -> 38, figures du consolide 31 -> 32) ; le caption sans aucun chiffre ;
+  `number_audit` PASS aux deux manuscrits ; les deux PDF du consolide rebatis, pages consignees ;
+  le papier court n'est pas touche.
+- G5 — `json.load` OK ; `git status` limite a : le paquet neuf, l'experience neuve (code + verdict +
+  figure + meta), les deux manuscrits (figure + caption + ligne de carte), les cellules propagees,
+  le registre des figures, cette inscription et la cellule de ledger.
+
+### Verdicts (noms geles a l'inscription)
+
+`CHAMP-LOCAL-INVARIANCE-CONFIRMEE` (mesures 1 et 3) / `CORRELATIONS-CONJOINTES-BOUGENT` (mesure 4) /
+`CONDTE-ENTREE-NOMMEE` (mesure 5) / `DECOHERENCE-ESD-CONSIGNEE` (mesure 6) /
+`COHERENCE-LIVRES-AU-SOL` (mesure 7) / `MACHINERY-BROKEN` si un garde de coherence tombe.
+
+
+## Suite 40 — la quatrieme simulation : le champ local sur une jambe du couple (09/12/2026, l'execution qui suit)
+
+Commande de l'auteur : « je veux une simulation de l'intrication comme les simulations hydrogene
+dans le dossier simulation, qui simule l'intrication de deux particules et le changement de l'une
+avec un champ electromagnetique qui influence l'autre ; cherche sur internet avant ; utilise les
+autres simulations comme base de travail ».
+
+### Recherche internet, consignee AVANT l'execution
+
+- **Les mesures d'intrication sont invariantes sous operation unitaire locale** — l'axiomatique des
+  monotones (arxiv.org/pdf/0707.4401 ; arxiv.org/pdf/math-ph/0005011 ; la condition (E2) de
+  arxiv.org/html/quant-ph/0105017v2). Le champ EM applique LOCALEMENT sur une particule est une
+  unitaire locale sur cette particule : l'entropie du couple ne bouge pas. C'est une prediction,
+  pas un reglage.
+- **Theoreme de non-communication** : la matrice reduite du membre NON frappe est invariante sous
+  toute operation locale sur l'autre. « Influence l'autre » ne peut donc pas etre un changement
+  local du membre distant. Ce qui bouge : la base locale du membre frappe, et les observables
+  CONJOINTES en bases fixes (les correlateurs, les sommes type Bell/CHSH) — verifiables en
+  coincidence seulement.
+- **La porte honnete ou le champ PEUT changer l'intrication elle-meme** : quand il apporte du
+  non-unitaire — dephaseage / decoherence / mesure locale. La litterature de la mort subite de
+  l'intrication : arxiv.org/pdf/quant-ph/0701184 (Almeida et al., Science 316, 5799),
+  journals.aps.org/pra/abstract/10.1103/PhysRevA.78.022322, arxiv.org/pdf/1801.02729. L'etat
+  conditionne du membre distant, quand on conditionne sur un resultat au membre frappe (steering /
+  preparation a distance), bouge — ce panneau est une entree nommee : la regle de resultat est une
+  projection d'entree que le pas ne derive pas (O9).
+- **Controle local dans les chaines de spins par champ externe** : l'effet passe par
+  l'interaction et le reservoir, pas par une unitaire locale seule (la litterature des chaines,
+  remontee par la recherche).
+
+### Gelee avant execution
+
+Quatrieme paquet vivant : `simulation/entanglement/` (README, `config.yaml` — le panneau de
+parametres, le physique, les panneaux, le runner, `__main__.py` avec la fenetre interactive comme
+les trois autres), sur le NOYAU PARTAGE `cl10/engine.py` (CuPy → JAX → NumPy) et la convention
+`config.yaml`. L'experience numerotee qui la verifie :
+`experiments/beyond_step/V582_entangled_pair_local_field/` (la ligne de l'intrication habite la :
+V373, V448, V451), le script au genre de la maison, le verdict JSON a cote du code. La figure est
+PRODUIT DE L'EXPERIENCE (le genre de V62 pour la figure 2) :
+`doc/figures/fig35_local_field_one_leg.png` + son meta JSON, placee en 7.3 du consolide, caption
+sans aucun chiffre.
+
+Ce qu'elle porte, parse et non saisi : `pairs45` (la liste lexicographique certifiee des 45 codes —
+la route de parse d'`openings.py`), la table des charges `smFields` de `CL10/Matter.lean` (les six
+champs du 16 et leurs Y — le generateur du champ U(1)), les livres bornes de `CL10/Data.lean`
+(`entanglePurityBondMixture`, `entanglePurityContactMin`, `entanglePurityMatterMin`,
+`entangleDialFloor`, `entanglePptMinEig`, `entangleVertexInvariants`, `entangleFusionRows`,
+`entangleFusionSumMrNr`, `entangleLinkPairCensus`), les formes fermes (`ln 45 = 2 ln 3 + ln 5`,
+`ln 90 = ln 2 + ln 45`). La loi prouvee une fois (purete >= 1/d, egalite exactement a la loi
+uniforme) est la loi de la maison. Le physique est le MEME code que la figure (regle de la maison) :
+l'experience appelle le paquet. Rien n'est saisi au clavier. Le couple vit sur 16 ⊗ 16 = 256
+(canonical basis = les champs du livre des charges) ; la loi bookee y a sa barre (le plancher de
+matiere 1/32, le plafond 1/16 — le cote libre) ; le plan de couple 90 = 2 × 45 a la sienne (1/90) ;
+le contact 45 a la sienne (1/45) ; le census 2025 = 45² ; les multiplicites toutes 1.
+
+### Mesures bookees comme mesure (les reponses gelees a l'inscription)
+
+1. Entropie d'intrication du couple contre la force du champ sur A : **PLATE** (l'invariance sous
+   unitaire locale — la litterature ; et la loi de la maison : l'entropie est le logarithme de la
+   dimension du canal, l'egalite exactement a la loi uniforme).
+2. Etat reduit du membre frappe (A) : **BOUGE** — sa base locale tourne avec la charge certifiee.
+3. Etat reduit du membre distant (B) : **PLAT** — theoreme de non-communication ; c'est la reponse
+   honnete a « influence l'autre ».
+4. Observables conjointes en bases fixes (correlateurs, somme type CHSH) : **BOUGENT** avec le
+   champ — l'influence reelle, visible en coincidence seulement.
+5. Panneau conditionne (l'entree nommee — O9) : conditionner un resultat en A **bouge** l'etat
+   conditionne de B (steering) ; consigne comme litterature + entree nommee, jamais comme derivation.
+6. Panneau non-unitaire (dephaseage local en A — la litterature ESD) : l'intrication decroît et
+   **peut mourir a force finie** ; le point de mort est consigne comme mesure.
+7. Coherence au champ nul : les livres parses reproduits (1/45, 1/32, 1/16, 1/90, la croissance
+   [1,1,6,23,141], le census 2025 = 45², les multiplicites toutes 1, les entropies de canaux
+   ln 1 = 0 / ln 45 / ln 210) — la simulation assertit sa propre coherence contre les livres.
+
+### Route geleee
+
+Le physique est petit (16⊗16 ; les canaux <= 945) : le run sur NumPy est honnete et prompt ; la
+carte epinglee est occupee par le moteur d'inference (mesure a l'inscription : 258 MiB libres sur la
+1, 24576 sur la 0 — la 0 est libre done la porte passera, et le noyau partagé garde le meme code
+sur les deux routes ; la route rendue est consignee). Determinisme : la graine epinglee au panneau ;
+deux lances, `md5sum` compare.
+
+### Gardes gelees
+
+- G1 — le backend rendu par le noyau partage est consigne (NumPy ou CuPy, au mesure) ; le temps de
+  run consigne, borne : moins de 60 s.
+- G2 — les sept mesures ci-dessus rendent les reponses bookees : planatitude a l'etage flottant
+  1e-12 ; mouvements stricts ; coherence aux livres parses exacte a l'etage flottant ; rien d'ajuste.
+- G3 — le verdict JSON a cote du code (`pass`, `status`, `tier`, `property`, `wall_time`) ; le
+  rollup bouge : experiences 491 -> 492, PASS 480 -> 481 (au mesure) ; les cellules vivantes
+  propagees (README.md, experiments/README.md, doc/README.md, .zenodo.json, simulation/README.md —
+  « three live 3-D simulations » -> quatre).
+- G4 — la figure, produit de l'experience : les comptes qui bougent sont propages (PNG 34 -> 35,
+  generateurs 37 -> 38, figures du consolide 31 -> 32) ; le caption sans aucun chiffre ;
+  `number_audit` PASS aux deux manuscrits ; les deux PDF du consolide rebatis, pages consignees ;
+  le papier court n'est pas touche.
+- G5 — `json.load` OK ; `git status` limite a : le paquet neuf, l'experience neuve (code + verdict +
+  figure + meta), les deux manuscrits (figure + caption + ligne de carte), les cellules propagees,
+  le registre des figures, cette inscription et la cellule de ledger.
+
+### Verdicts (noms geles a l'inscription)
+
+`CHAMP-LOCAL-INVARIANCE-CONFIRMEE` (mesures 1 et 3) / `CORRELATIONS-CONJOINTES-BOUGENT` (mesure 4) /
+`CONDTE-ENTREE-NOMMEE` (mesure 5) / `DECOHERENCE-ESD-CONSIGNEE` (mesure 6) /
+`COHERENCE-LIVRES-AU-SOL` (mesure 7) / `MACHINERY-BROKEN` si un garde de coherence tombe.

@@ -10386,3 +10386,58 @@ contingence de l'inscription le prévoit ; les livres exportés sont l'assemblag
   papier court `134 -> 131 bookés, 3 bibliographie, 0 dérivés, 0 inexpliqué` — le caption ne
   porte aucun chiffre. `json.load(.zenodo.json)` inchangé, OK.
 - Rollback : 10360 -> 10388 (append-only ; le passe-partout garde sa valeur).
+
+## La quatrieme simulation vivante : le couple et le champ local (09/12/2026, suite 40)
+
+- **Commande.** « je veux une simulation de l'intrication comme les simulations
+  hydrogene dans le dossier simulation, qui simule l'intrication de deux particules et
+  le changement de l'une avec un champ electromagnetique qui influence l'autre ; cherche
+  sur internet avant ; utilise les autres simulations comme base de travail »,
+  09/12/2026 — inscription gelee ci-dessus (suite 40), avant execution, litterature
+  consignee (invariance des mesures d'intrication sous unitaire locale ; theoreme de
+  non-communication ; mort de l'intrication sous dephasage local — Almeida et al.,
+  Science 316, 5799 (2007) ; steering par communication classique, l'entree O9 nommee).
+- **Ce qu'elle porte.** Le paquet vivant `simulation/entanglement` (README, `config.yaml`
+  — le panneau —, le physique, les panneaux, le runner, la fenetre interactive au genre
+  des trois autres), sur le NOYAU PARTAGE et la convention `config.yaml` ; l'experience
+  numerotee qui la verifie, `experiments/beyond_step/V582_entangled_pair_local_field`
+  (tier 1, 164e experience), le verdict JSON a cote du code ; la figure 35 est PRODUIT
+  DE L'EXPERIENCE (le genre de V62 pour la figure 2), placee en 7.3 du consolide avec un
+  caption sans aucun chiffre ; le papier court recoit la ligne de carte (le claim -> le
+  script), son index de figures est inchange. Tout est parse et non saisi : la liste des
+  45, la table des charges du 16 (`CL10/Matter.lean`), les livres bornes, les rangees de
+  fusion, les formes fermees (`LEAN/CL10/Data.lean`).
+- **Mesures rendues, reponses gelees a l'inscription (rien d'ajuste).** Entropie du
+  couple contre la force du champ sur A : PLATE (l'invariance litteraire ; la loi de la
+  maison, le log de la dimension, epinglee a sa borne — l'etat canonique du champ nul,
+  cas d'egalite, y atterrit exactement : 1/16 des deux cotes, ln 16 des deux cotes) ;
+  coherence en base fixe du membre frappe : TOURNE avec sa charge certifiee ; etat reduit
+  du membre NON frappe : PLAT (non-communication — « influence l'autre » ne peut pas etre
+  local) ; correlateur conjoint en bases fixes : BOUGE (l'influence reelle, en coincidence
+  seulement) ; etat conditionne de B, fidelitte resultat par resultat : BOUGE (steering,
+  l'entree nommee) ; dephaseage local en A : DECROIT et meurt a la fin du balayage (porte
+  non-unitaire nommee) ; coherence aux livres au champ nul : exacte (1/45, 1/32, 1/16,
+  1/90, la croissance, le census 2025 = 45², les formes fermees) — la simulation assertit
+  sa propre coherence contre les artefacts. Verdicts rendus, noms geles :
+  `CHAMP-LOCAL-INVARIANCE-CONFIRMEE`, `CORRELATIONS-CONJOINTES-BOUGENT`,
+  `CONDTE-ENTREE-NOMMEE`, `DECOHERENCE-ESD-CONSIGNEE`, `COHERENCE-LIVRES-AU-SOL`.
+- **Determinisme consigne.** Graine epinglee au panneau (`20261209`) ; deux lances rendent
+  le meme PNG (`951e87ae1e1775a91e665c42c4979e39`) et le meme meta JSON
+  (`f3eb93140f33cda46d424f4c6b0757b1`) ; route NumPy rendue et consignee au mesure (le
+  physique est petit, la carte epinglee est occupee par le moteur d'inference ; le noyau
+  partage garde le meme code sur les deux routes) ; temps rendu <= 17 s <= 60 s booke ;
+  gardes 8/8, PASS.
+- **Mesure.** Les trois PDF aux comptes des cellules vivantes : `doc/final_publication.pdf`
+  `101` p. (etait 100), `publication/publication.pdf` `86` p., `publication/paper_exact.pdf`
+  `35` p. ; `number_audit.py` **PASS** aux deux manuscrits, exit `0`, inventaires inchanges :
+  consolide `1029 -> 1010 bookés, 12 bibliographie, 9 dérivés, 0 inexpliqué` ; papier court
+  `134 -> 131 bookés, 3 bibliographie, 0 dérivés, 0 inexpliqué` — le caption neuf ne porte
+  aucun chiffre. `json.load(.zenodo.json)` OK. Comptes propages au mesure : experiences
+  491 -> 492 et `481 PASS of 492` (README.md, experiments/README.md), ligne de publication
+  478 -> 479, `187 of the 492` ; figures 34 -> 35 (README.md, doc/README, make_figures/README
+  + `__init__`, run_figures.sh), figures du consolide 31 -> 32 (doc/README) ; generateurs
+  38 -> 39 et `490 numbered experiments` (.zenodo.json) ; « the three simulations » /
+  « three live 3-D simulations » / « three simulation suites » -> quatre (README.md,
+  doc/README, .zenodo.json, table du simulation/README) ; la ligne `V582` est dans la table
+  de experiments/README (164e experience).
+- Rollback : 10388 -> 10443 (append-only ; le passe-partout garde sa valeur).
