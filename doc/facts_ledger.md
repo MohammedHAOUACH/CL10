@@ -10491,3 +10491,23 @@ contingence de l'inscription le prévoit ; les livres exportés sont l'assemblag
   `ee3081ec…`, `8cf9fec9…`, `72c917fa…`), mp4 identique (`12ae8b8f…`).
 - **Verdict rendu.** `LISIBLE-CONFORME`.
 - Rollback : 10475 -> 10493 (append-only ; le passe-partout garde sa valeur).
+
+## Les deux particules se separent et le spin se dessine (09/12/2026, suite 43)
+
+- **Commande.** « je voix pas bien les deux particule intriquer il se chovoche separe les bien
+  pour voir bien et aussi je voi pas le spine trouve une solution », 09/12/2026 — gelee a
+  l'inscription ci-dessus (suite 43), avant execution.
+- **Ce qu'elle porte.** Echelle VISUELLE des markers doublee (6 unites par cellule ; les cellules
+  certifiees, la physique et l'arrivee du paquet ne bougent pas) ; une FLECHE par particule
+  redrawnee a chaque frame — le vecteur de Bloch du sous-espace que les panneaux regardent (Re,
+  Im, defaut de population), longueur de display fixe (la direction est l'information) ; la
+  legende PIL porte desormais les deux lignes de fleches.
+- **Gardes rendus.** G1 — les deux spheres sont visuellement separees sur les cinq stills, fleches
+  distinctes, legende complete. G2 (garde fort) — les valeurs des cinq frames cle sont IDENTIQUES
+  a la suite 42 (la physique n'a pas bouge) ; la fleche de B est figee sur les cinq frames
+  (theoreme de non-communication rendu a l'ecran), celle de A tourne a l'arrivee ; lignes plate
+  du panneau identiques de frame en frame. G3 — deux lances, `md5sum` des cinq stills compares
+  (`42196c9a…`, `faf49b74…`, `67c8b9e0…`, `5e6525e8…`, `f071e2f9…`) et du mp4
+  (`4f609d2e…`) : identiques ; valeurs d'ecran identiques ligne a ligne.
+- **Verdict rendu.** `SPIN-VISIBLE-CONFORME`.
+- Rollback : 10493 -> 10513 (append-only ; le passe-partout garde sa valeur).

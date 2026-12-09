@@ -61,7 +61,7 @@ class Scene:
         c = L // 2
         self.cellA = np.array([c - 1, c, c])          # the acted cell
         self.cellB = np.array([c + 1, c, c])          # the far cell (the bond)
-        s = 3.0                                        # scene units per cell
+        s = 6.0                                        # scene units per cell (markers)
         self.posA = (self.cellA - np.array([c, c, c])) * s
         self.posB = (self.cellB - np.array([c, c, c])) * s
 
@@ -78,6 +78,8 @@ class Scene:
         self.plotter.add_points(self.posB[None, :], render_points_as_spheres=True,
                                 point_size=44, color="#ff7f0e", name="B")
         self.packet_pts = None
+        self.arrowA = None
+        self.arrowB = None
         self.txt = self.plotter.add_text("", position="lower_left", font_size=11)
         self.psi_f = None
         self.psi_prev = None
@@ -99,11 +101,17 @@ class Scene:
                   ("#ff7f0e", "ORANGE = B lointain : PLAT (non-communication)"),
                   ("#ffffff", "BLANC  = la liaison (le canal certifie)"),
                   ("#7fff5f", "VERT   = le paquet du champ libre (va vers A)"),
-                  ("#333344", "GRIS   = le reseau cubique (1 cellule = 1 rayon causal)")]
+                  ("#333344", "GRIS   = le reseau cubique (1 cellule = 1 rayon causal)"),
+                  ("#1f77b4", "FLECHE bleue  = le spin de A : il TOURNE a l'arrivee"),
+                  ("#ff7f0e", "FLECHE orange = le spin de B : il reste FIXE"),
+                  (None,      "(fleches : orientation de la base locale, longueur fixe)")]
         y = 12
         for col, lab in legend:
-            d.rectangle([12, y, 34, y + 18], fill=col)
-            d.text((44, y - 2), lab, font=font, fill="white")
+            if col is not None:
+                d.rectangle([12, y, 34, y + 18], fill=col)
+                d.text((44, y - 2), lab, font=font, fill="white")
+            else:
+                d.text((12, y - 2), lab, font=font, fill="white")
             y += 26
         panel = [
             "champ en A (psi) = %+8.4f   pas %d" % (self.panel[0], self.step),
@@ -174,13 +182,34 @@ class Scene:
         theta_now = float(self.psi_f[tuple(self.cellA)])             # the field value at A
         psi = P.local_u1(self.psi, self.S["yA"], theta_now)
         # the panels
-        ent = P.von_neumann(P.reduced_rho(psi, "A"))
-        cohA = float(np.real(P.reduced_rho(psi, "A")[0, 6]))
-        farp = P.purity(P.reduced_rho(psi, "B"))
+        ra = P.reduced_rho(psi, "A")
+        rb = P.reduced_rho(psi, "B")
+        ent = P.von_neumann(ra)
+        cohA = float(np.real(ra[0, 6]))
+        farp = P.purity(rb)
         rho = P._rho_pure(psi)
         joint = float(np.real(rho[6 * 16 + 1, 0]))
         # the panel values, kept for the frames path (deterministic, comparable)
         self.panel = (theta_now, ent, cohA, farp, joint)
+        # the spin arrows: the Bloch vector of the subspace the panels watch
+        # (Re, Im, population imbalance) at a FIXED display length -- the
+        # direction is the information.  A's arrow swings at the arrival; B's
+        # is frozen (the no-communication theorem, drawn).
+        for tag, pos, vec, col in (
+                ("arrowA", self.posA,
+                 np.array([np.real(ra[0, 6]), np.imag(ra[0, 6]),
+                           float(np.real(ra[0, 0] - ra[6, 6]))]), "#1f77b4"),
+                ("arrowB", self.posB,
+                 np.array([np.real(rb[0, 6]), np.imag(rb[0, 6]),
+                           float(np.real(rb[0, 0] - rb[6, 6]))]), "#ff7f0e")):
+            if getattr(self, tag) is not None:
+                self.plotter.remove_actor(getattr(self, tag))
+                setattr(self, tag, None)
+            n = float(np.linalg.norm(vec))
+            if n > 1e-12:
+                tip = np.asarray(pos) + 8.0 * np.asarray(vec) / n
+                setattr(self, tag, self.plotter.add_mesh(
+                    self.pv.Line(np.asarray(pos), tip), color=col, line_width=9))
         if self.packet_pts is not None:
             self.plotter.remove_actor(self.packet_pts)
             self.packet_pts = None

@@ -6548,3 +6548,43 @@ La lisibilite des photos et du mp4, la physique inchangee :
 ### Verdict gele
 
 `LISIBLE-CONFORME` si G1, G2, G3 tiennent sur les deux lances.
+
+## Suite 43 — les deux particules se separent et le spin se dessine (09/12/2026, l'execution qui suit)
+
+### Commande
+
+« je voix pas bien les deux particule intriquer il se chovoche separe les bien pour voir bien et
+aussi je voi pas le spine trouve une solution », 09/12/2026 — gelee avant execution.
+
+### Ce qu'elle porte
+
+- Les deux particules restent sur leurs cellules certifiees (les deux cellules qui partagent le
+  lien), mais l'echelle VISUELLE des markers passe a 6 unites par cellule (au lieu de 3) : elles
+  apparaissent bien SEPARICES, la liaison blanche entre elles s'agrandit d'autant ; les cellules
+  reelles, la physique et l'arrivee du paquet ne bougent pas (le paquet garde son echelle a lui,
+  les particules sont dessinees plus grandes que la boite du champ — c'est la scene de la maison,
+  deux echelles d'affichage) ;
+- une FLECHE par particule, redrawnee a chaque frame : la fleche est le vecteur de Bloch du
+  sous-espace que les panneaux regardent (composantes : Re, Im et le defaut de population des
+  deux etats du sous-espace — les nombres deja mesures), longueur normale fixe (la direction est
+  l'information ; la longueur fixe est consigne dans la legende) ;
+- la legende PIL gagne deux lignes : FLECHE bleue = le spin de A (il TOURNE a l'arrivee) ;
+  FLECHE orange = le spin de B (il reste FIXE — non-communication) ;
+- le paquet part toujours de l'edge -x, l'arrivee a A est inchangee (vers le pas 55, comme aux
+  deux passes precedentes) : les valeurs des cinq frames cle restent celles de la suite 42 —
+  c'est le garde fort ;
+- rien d'autre ne bouge : meme physique, meme grille, meme graine, meme panneaux.
+
+### Gardes gelees
+
+- G1 — sur les cinq stills : les deux spheres sont visuellement SEPARICES (la fleche de chacun est
+  distincte), la legende rend les deux lignes de fleches.
+- G2 — la fleche de A BOUGE apres l'arrivee (~pas 50) ; la fleche de B est identique sur les cinq
+  frames (theoreme de non-communication rendu a l'ecran) ; les lignes plate du panneau (entropie,
+  purete de B) identiques de frame en frame ; A et le conjoint bougent apres l'arrivee.
+- G3 — determinisme : graine epinglee ; deux lances ; `md5sum` des cinq stills et du mp4 compares,
+  identiques ; les valeurs d'ecran comparees ligne a ligne, identiques.
+
+### Verdict gele
+
+`SPIN-VISIBLE-CONFORME` si G1, G2, G3 tiennent sur les deux lances.
