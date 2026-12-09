@@ -1,6 +1,6 @@
 # The verification program
 
-488 experiments (the 485 of the publication line-up - the founding suites,
+491 experiments (the 478 of the publication line-up - the founding suites,
 the root-rebuild and elected-theory arc, the tribunal and carrier arcs, the
 cubond arc (V383-V388: exact Clifford bond engine, certified ladder
 functional, content census, chiral ledger, doubler masses, Standard-Model
@@ -13,7 +13,7 @@ presentation workshop, degenerate-twist remeasurement, fifth-division
 scaffold and ladder, non-crushing candidate census, declared-convention
 tribunal, parity-mixing step ladder, parity-mixing circuit decomposition, two-dial closed-pair ladder, uncrushed-fifth sifted ladder, full-planes two-contact tribunal),
 the O2/O4 exact-contact dossiers (V412-V413), the fifth-clock tribunals (V414-V415), the Weyl-product rung tribunal (V416), the exact spectral naming tribunal (V417), the icosahedral tensor-extension tribunal (V418), the golden-cell constant archaeology (V419), the golden-cell derivation tribunal (V420), the golden-cell superstructure closure (V421), the golden-cell string-data tribunal (V422), the golden-cell ladder-completion census (V423), the parity-mix x golden-cell tensor-ladder crossing (V424), the triple-habitat certified-ladder crossing (V425), the icosahedral theorem-pinned period census (V428) and the Gerstenhaber rigidity tribunal of the golden-cell closure (V429), the icosahedral character-idempotent certified input (V430) and the coupled-sum non-factorized habitat operator (V431), the theorem-pinned SU(2)_10 modular census (V432) and the measured-constants PDG census (V433),
-the four `beyond_step` lattice-sum
+the ten `beyond_step` lattice-sum
 measurements — plus the
 3 exploration experiments of `alt_step`: V191, V192, V201; retired
 experiments stand in the git history), grouped by the part of
@@ -23,7 +23,7 @@ every input it uses, and writes a JSON verdict to `<experiment>/results/`:
 `pass`, `status`, and the tier of the claim it tests - `0` the root, `1` the
 object and its kinematics, `2` the dynamics, `3` the anomaly-free matter and
 the couplings, `4` exploration, `5` the falsifiers, `6` the provenance and
-**187 of the 488 experiments still write the older
+**187 of the 491 experiments still write the older
 verdict (`pass`, `status`, `data`) with no `tier`, `property` or `wall_time`.**
 They count in PASS/FAILED but sit outside the tier accounting, and the runner
 prints that denominator on the hard-tier line instead of hiding it.  `python3
