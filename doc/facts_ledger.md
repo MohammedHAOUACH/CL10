@@ -10358,3 +10358,31 @@ contingence de l'inscription le prévoit ; les livres exportés sont l'assemblag
   numéros), `make_figures/__init__.py` (docstring), `run_figures.sh` (en-tête), `README.md`
   (l'arbre), `.zenodo.json` (100 p., 38 générateurs).
 - Rollback : 10326 -> 10360 (append-only ; le passe-partout garde sa valeur).
+
+## La figure de l'intrication passe en trois dimensions : la profondeur devient la barre decidee (09/12/2026, suite 39)
+
+- **Commande.** « la figure est tres simple et ne montre pas bcp d'information decouverte
+  par la theorie utilise la 3D et modifie la pour cree une figure extar ordinere »,
+  09/12/2026 — la figure 34 de la passe suite 38 ne montrait qu'une idee et les bornes
+  decidees de la passe 28, l'information, y etaient invisibles a l'echelle. Repise
+  consignée en addenda a la suite 30, avant execution.
+- **Ce qui change, et seulement cela.** Le troisieme axe recoit l'ordre de la barre que
+  l'epingle declare — 7, 15, 15, 16 — donc ce que le noyau tranche a quinze ou seize ordres
+  se separe de ce qu'il tranche a sept. Les sept livres epingles, le parse, les asserts et
+  la loi (`y = 1/d`, a la couleur des derives) restent ce qu'ils etaient ; la ligne des etats
+  produits reste a `y = 1`. Chaque pilier monte du point ou le livre tombe sur la loi : le
+  pied dit `sur la loi`, la profondeur dit `a quelle distance de la borne le noyau tranche`.
+  Les deux groupes pleins sont nommes sur la figure (deux livres a 32, trois a 45). Regle
+  maison des figures 3D respectee : la figure se place elle-meme, `save(tight=False)` ;
+  aucun identifiant d'experiment, aucun nom de module dans son texte.
+- **Determinisme consigne.** Deux lances de `--only 34 --cpu` rendent le meme PNG
+  (`md5sum -c` OK) ; la carte epinglee reste sous la porte a 2048 MiB (258 libres) et la
+  figure ne touche aucun backend.
+- **Mesure.** Les trois PDF aux comptes des cellules vivantes : `doc/final_publication.pdf`
+  `100` p., `publication/publication.pdf` `86` p., `publication/paper_exact.pdf` `35` p. ;
+  journaux `! = 0`, `undefined = 0` aux deux builds ; la legende neuve lisible dans les deux
+  PDF du consolide. `number_audit.py` **PASS** aux deux manuscrits, exit `0`, inventaires
+  inchanges : consolide `1029 -> 1010 bookés, 12 bibliographie, 9 dérivés, 0 inexpliqué` ;
+  papier court `134 -> 131 bookés, 3 bibliographie, 0 dérivés, 0 inexpliqué` — le caption ne
+  porte aucun chiffre. `json.load(.zenodo.json)` inchangé, OK.
+- Rollback : 10360 -> 10388 (append-only ; le passe-partout garde sa valeur).

@@ -421,34 +421,43 @@ def fig34_entanglement_bound():
     assert len(books) == 7, len(books)
     for name, val, bound, tol, _e in books:
         assert abs(val - bound) < tol, name       # the decided comparison
+    dims = sorted({b.denominator for _n, _v, b, _t, _e in books})
     by_dim = {}
     for name, val, bound, tol, expo in books:
-        by_dim.setdefault(bound.denominator, []).append((val, expo))
-    xs = sorted(by_dim)
-    curve = np.linspace(min(xs), max(xs), 600)
+        by_dim.setdefault((bound.denominator, expo), []).append(val)
 
-    fig, ax = plt.subplots()
-    ax.plot(curve, [1.0 / float(d) for d in curve], color=C_ALG,
-            label="the law, proved once on the simplex")
-    for d in xs:
-        vals = sorted(by_dim[d])
-        val, expo = vals[-1]
-        ax.errorbar(d, float(val), yerr=float(Fraction(1, 10 ** expo)) / 2,
-                    fmt="o", ms=7, capsize=3, elinewidth=1.2, capthick=1.2,
-                    color=C_ZERO, mec="none",
-                    label="the booked readings (the bar is the decided one)"
-                    if d == xs[0] else None)
-        note = r"$\pm 10^{-%d}$" % expo
-        if len(vals) > 1:
-            note = "%d books, " % len(vals) + note
-        ax.annotate(note, (d, float(val)), xytext=(0, 11),
-                    textcoords="offset points", fontsize=9.5, ha="center",
-                    color=C_ZERO)
-    ax.axhline(1.0, color=C_OPEN, ls="--", lw=1.4,
-               label="the product criterion (the law's rank-one case)")
-    ax.set_yscale("log")
-    ax.set_xticks(xs)
+    fig = plt.figure(figsize=(6.8, 4.9))
+    ax = fig.add_subplot(projection="3d")
+    xs = np.linspace(min(dims) - 3.0, max(dims) + 5.0, 400)
+    ax.plot(xs, [1.0 / float(d) for d in xs], [0] * len(xs), color=C_ALG,
+            lw=2.4, label="the law, proved once on the simplex")
+    ax.plot(xs, [1.0] * len(xs), [0] * len(xs), color=C_OPEN, lw=1.5, ls="--",
+            label="the product criterion (the law's rank-one case)")
+    seen = False
+    groups = sorted(by_dim.items())
+    multi = [g for g in groups if len(g[1]) > 1]
+    nudge = {}
+    for i, ((d, _e), vals) in enumerate(multi):
+        nudge[(d, _e)] = -8.0 if i == 0 else 8.0
+    for (d, expo), vals in groups:
+        y = float(max(vals))
+        ax.plot([d, d], [y, y], [0, expo], color=C_ZERO, lw=1.0, alpha=0.5)
+        ax.plot([d], [y], [expo], marker="o", ms=8, color=C_ZERO, mec="none",
+                linestyle="none",
+                label="the books, at the bar each is decided inside"
+                if not seen else None)
+        seen = True
+        head = "%d books, " % len(vals) if len(vals) > 1 else ""
+        lift = 2.9 if len(vals) > 1 else 1.2
+        ax.text(d + nudge.get((d, expo), 0.0), y, expo + lift,
+                head + r"$%d \pm 10^{-%d}$" % (d, expo),
+                fontsize=9, ha="center", color=C_ZERO)
     ax.set_xlabel("the certified dimension")
     ax.set_ylabel("purity")
-    ax.legend(fontsize=9, framealpha=0.95)
-    save(fig, "fig34_entanglement_bound.png")
+    ax.set_zlabel("the decided bar (order of ten)")
+    ax.set_zlim(0, 19)
+    ax.view_init(elev=19, azim=-56)
+    ax.legend(fontsize=9, framealpha=0.95, loc="upper center",
+              bbox_to_anchor=(0.5, 1.02))
+    fig.subplots_adjust(left=0.02, right=0.90, top=0.86, bottom=0.13)
+    save(fig, "fig34_entanglement_bound.png", tight=False)

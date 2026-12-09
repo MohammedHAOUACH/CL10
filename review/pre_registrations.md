@@ -6126,3 +6126,19 @@ les inventaires ne bougent pas — s'ils bougeaient, consigne au mesure. G3 les 
 rendus, pages consignees ; journaux sans erreur ni reference indefinie. G4 `git status`
 limite a : le PNG neuf, les deux manuscrits (placement + caption), la figure et son
 registre, les cellules propagees, cette inscription et la cellule de ledger.
+
+
+### Addenda a l'inscription de la suite 30 (consigne AVANT toute execution)
+
+La figure 34 est reprise en trois dimensions, sur la demande : la version 2D ne montrait
+qu'une idee et les bornes decidees — l'information de la passe 28 — etaient invisibles a
+l'echelle. Le troisieme axe devient l'ordre de la barre
+que l'epingle declare (7, 15, 16), donc ce que le noyau tranche a 15-16 ordres se
+distingue de ce qu'il tranche a 7. Les memes livres, les memes épingles, le meme parse —
+rien de saisi au clavier, le graphe assertit toujours que chaque livre tombe dans sa
+barre. La loi reste la courbe `y = 1/d` (a la couleur des derives), la ligne des etats
+produits reste a `y = 1`, les sept lectures gardees telles quelles. Le caption porte le
+troisieme axe, sans chiffre. Regle maison pour les figures 3D : la figure se place elle-
+meme (`subplots_adjust`) et `save(tight=False)`. Determinisme consigne : deux lances,
+`md5sum` compare. Les comptes des cellules vivantes (pages des deux PDF du consolide)
+sont consignes au mesure ; papier court non touche.
