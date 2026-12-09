@@ -36,6 +36,7 @@ scene:
   packet_wavelength: 8.0     # la longueur d'onde du paquet (unites de cellule)
   packet_amp: 0.8            # l'amplitude du paquet (le champ, l'entree nommee)
   cfl_r: 0.5                 # le nombre CFL de la maison (vitesse 1.0 exactly)
+  n_video_frames: 96         # les frames du mp4 (le bouton au genre des autres)
   fps: 24
   out_video: video/entangled_pair.mp4
   out_frames: video/frames

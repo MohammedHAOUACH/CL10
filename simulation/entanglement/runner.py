@@ -21,7 +21,13 @@ The runner for the entangled pair under a local field (CL10).
     panels beside it.
 
 ``python -m simulation.entanglement --table-only`` -> no rendering: write the
-    measurement table (the panels' numbers) as the artefact.
+measurement table (the panels' numbers) as the artefact.
+
+``python -m simulation.entanglement --video`` -> the time photos and the mp4:
+the scene rendered off-screen (the hydrogen genre), the packet of the free CL10
+field fired at A, the live panels (the same physics module) printed per still,
+the stills saved at the five key frames, the mp4 at the panel path.  ``video/``
+is git-ignored; the physics is the same code.
 
 Determinism: the seed pinned in `config.yaml`; the run on the shared core
 (CuPy -> JAX -> NumPy); the physics identical on either backend.
@@ -49,6 +55,49 @@ def load_config():
         return yaml.safe_load(f)
 
 
+def run_video(cfg):
+    """The time photos and the mp4 (the hydrogen genre, the panel paths)."""
+    import imageio
+    from PIL import Image
+
+    from . import scene as Scene          # the heavy import stays off the batch path
+
+    sc_cfg = cfg["scene"]
+    n_frames = int(sc_cfg["n_video_frames"])
+    out_video = os.path.join(HERE, sc_cfg["out_video"])
+    frames_dir = os.path.join(HERE, sc_cfg["out_frames"])
+    os.makedirs(os.path.dirname(out_video), exist_ok=True)
+    os.makedirs(frames_dir, exist_ok=True)
+
+    sc = Scene.Scene(cfg, off_screen=True)
+    writer = imageio.get_writer(out_video, fps=int(sc_cfg["fps"]),
+                                codec="libx264", quality=8,
+                                macro_block_size=1, pixelformat="yuv420p")
+    sc.init_field()
+    sc.emit_packet()
+    stills = {0, n_frames // 4, n_frames // 2, 3 * n_frames // 4, n_frames - 1}
+    t0v = time.time()
+    for frame_idx in range(n_frames):
+        sc.frame()                        # one leapfrog step + the live panels
+        img = sc.plotter.screenshot()
+        writer.append_data(img)
+        if frame_idx in stills:
+            Image.fromarray(img).save(
+                os.path.join(frames_dir, "frame_%04d.png" % frame_idx))
+            print("    still %04d  theta %+.4f  ent %.6f  cohA %+.6f  "
+                  "purB %.6f  joint %+.6f"
+                  % (frame_idx, sc.panel[0], sc.panel[1], sc.panel[2],
+                     sc.panel[3], sc.panel[4]), flush=True)
+        elif frame_idx % 24 == 0:
+            print("  frame %3d/%d" % (frame_idx, n_frames), flush=True)
+    writer.close()
+    sc.close()
+    print("  video -> %s  (%d frames, %.1f s)"
+          % (out_video, n_frames, time.time() - t0v), flush=True)
+    print("  stills -> %s" % frames_dir, flush=True)
+    return 0
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     cfg = load_config()
@@ -60,6 +109,7 @@ def main(argv=None):
 
     table_only = "--table-only" in argv
     interactive = "--interactive" in argv
+    video = "--video" in argv
 
     t0 = time.time()
     print("=" * 72)
@@ -112,6 +162,9 @@ def main(argv=None):
     for name, val in sorted(data["checks"].items()):
         print("    %-52s %s" % (name, val))
     print("  Wall time = %.2f s" % (time.time() - t0))
+
+    if video:
+        return run_video(cfg)
 
     if interactive:
         print("  (interactive mode: the live window needs a display; the physics")

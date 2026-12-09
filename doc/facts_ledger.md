@@ -10441,3 +10441,35 @@ contingence de l'inscription le prévoit ; les livres exportés sont l'assemblag
   doc/README, .zenodo.json, table du simulation/README) ; la ligne `V582` est dans la table
   de experiments/README (164e experience).
 - Rollback : 10388 -> 10443 (append-only ; le passe-partout garde sa valeur).
+
+## La quatrieme simulation recoit ses photos du temps et son mp4 (09/12/2026, suite 41)
+
+- **Commande.** « donne moi des photo temp pour voir la simulation et ces etats » puis
+  « et aussi un mp4 temp », 09/12/2026 — gelee a l'inscription ci-dessus (suite 41), avant
+  execution.
+- **Ce qu'elle porte.** Le chemin `--video` du paquet `simulation/entanglement` (le genre
+  hydrogen : scene rendue off-screen, imageio libx264, fps du panneau, stills aux cinq frames
+  cle {0, n/4, n/2, 3n/4, n-1}), bouton `n_video_frames: 96` nomme au panneau, sorties aux
+  chemins nommes (`video/entangled_pair.mp4`, `video/frames/`) ; le `video/` est git-ignored
+  (regle maison, ligne 35 du simulation/README.md) ; le commit porte le code (runner, panneau,
+  scene, READMEs), la marchandise reste locale.
+- **Corriges pendant la passe.** La scene, lancee headless pour la premiere fois, a rendu trois
+  bugs a elle-meme : `init_field` renvoyait les champs sans les assigner ; `set_text` au genre
+  pyvista 0.49 (`set_text(position, text)`) ; et surtout le champ jouet — Maxwell E/B collocal
+  avec differences centrales — a explossse apres quelques dizaines de pas (le pairing collocal/central est
+  instable, verifie par brute force jusqu'a CFL 0.3). Le champ est devenu ce que la maison
+  prescrit : boite scalaire sur le treillis laplacien 6-voisins (le moteur de young et hydrogen,
+  `psi_{t+1} = 2 psi_t - psi_{t-1} + r^2 (somme6 - 6 psi_t)`, CFL 0.5), porteur apparie a la
+  dispersion du treillis (`omega = asin(r sin phi)`), donnees initiales rendant un paquet qui
+  part vers +x. Le paquet voyage, arrive a A vers le pas 55 (vitesse de groupe 0,378 a lambda=8
+  — le « vitesse 1.0 exactly » des scenes est la limite petit k), la base de A tourne a l'arrivee.
+- **Contenu rendu, reponses gelees.** Entropie du couple PLATE de frame en frame (2,236295 nats
+  sur l'etat generic a graine epinglee — l'invariance locale ; l'egalite aux livres est rendue
+  par les gardes du batch, 1/16 des deux cotes) ; membre B PLAT (non-communication) ; membre A
+  TOURNE apres l'arrivee ; correlateurs conjoints BOUGENT apres l'arrivee. Rien d'ajuste.
+- **Determinisme consigne.** Graine epinglee au panneau (20261209) ; deux lances ; `md5sum` des
+  cinq stills identique, valeurs d'ecran identiques ligne a ligne, mp4 md5 identique
+  (`612e7e436e61ce4e8600eb0eb7eeff5a`) et hachage du seul flux video identique
+  (`f264c52da5dd3204bdecbd2c1b9d7571141628d1e1d882c2ae94b5c17ca695bf`).
+- **Verdict rendu.** `PHOTOS-TEMP-CONFORMES`.
+- Rollback : 10443 -> 10475 (append-only ; le passe-partout garde sa valeur).

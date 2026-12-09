@@ -37,7 +37,8 @@ seed is pinned; the run is deterministic; the backend is the shared core.
 
 **Run.** `python -m simulation.entanglement` (the batch, the verified path);
 `--interactive` for the live window (needs a display); `--table-only` for the
-measurement table. The literature consulted before the run (local-unitary
+measurement table; `--video` for the time photos and the mp4 (the scene rendered
+off-screen, the stills at the five key frames, `video/` git-ignored). The literature consulted before the run (local-unitary
 invariance of the entanglement measures; the no-communication theorem; the ESD
 under local decoherence - Almeida et al., Science 316, 5799 (2007); the local
 control in spin chains; the steering/RSP needing classical communication) is

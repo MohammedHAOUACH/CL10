@@ -6460,3 +6460,54 @@ deux lances, `md5sum` compare.
 `CHAMP-LOCAL-INVARIANCE-CONFIRMEE` (mesures 1 et 3) / `CORRELATIONS-CONJOINTES-BOUGENT` (mesure 4) /
 `CONDTE-ENTREE-NOMMEE` (mesure 5) / `DECOHERENCE-ESD-CONSIGNEE` (mesure 6) /
 `COHERENCE-LIVRES-AU-SOL` (mesure 7) / `MACHINERY-BROKEN` si un garde de coherence tombe.
+
+## Suite 41 — la quatrieme simulation recoit ses photos du temps et son mp4 (09/12/2026, l'execution qui suit)
+
+### Commande
+
+« donne moi des photo temp pour voir la simulation et ces etats » puis « et aussi un mp4 temp »,
+09/12/2026 — gelee avant execution.
+
+### Ce qu'elle porte
+
+Le chemin `--video` du paquet `simulation/entanglement` : la scene 3-D du paquet elle-meme
+(le scene.py commité, le paquet du champ libre sur la grille, les panneaux vivants), rendue
+off-screen au genre des trois autres (hydrogen : imageio, libx264, `fps` du panneau, stills aux
+cinq frames cle {0, n/4, n/2, 3*n/4, n-1}). Le bouton `n_video_frames` est nomme au panneau
+`config.yaml` de la scene (96 frames a 24 fps, grille petite). Les sorties tombent aux chemins
+nommes par le panneau : `video/entangled_pair.mp4` et `video/frames/`. Le `video/` est git-ignored
+par la regle maison (simulation/README.md, ligne 35) ; le commit porte le code (runner, panneau,
+lignes de README), pas la marchandise rendue.
+
+### Contenu physique des frames (gele)
+
+Le paquet est lance de l'edge -x vers A (vitesse 1.0 exactly, CFL 0.5, l'arrivee retardee vers le
+pas 25) ; apres l'arrivee, la base de A tourne avec sa charge certifiee et les valeurs des
+panneaux bougent ; B reste plat (non-communication) ; l'entropie du couple reste plate de frame en
+frame (l'invariance litteraire sous unitaire local, la loi de la maison epinglee a sa borne) ; le
+correlateur conjoint bouge. La scene fait tourner le meme module `physics` que le batch (regle
+maison : le physique est le meme code). Les valeurs que la scene affichent sont consignees a
+l'ecran a chaque frame.
+
+### Route gelee
+
+Le physique est petit et tourne sur NumPy (le chemin consigne de la suite 40, la carte epinglee est
+occupee par le moteur d'inference) ; le rendu est pyvista/VTK off-screen (le genre des trois autres
+runners, llvmpipe). Temps borne : 300 s par lance.
+
+### Gardes gelees
+
+- G1 — determinisme : graine epinglee au panneau (20261209) ; deux lances ; `md5sum` des cinq stills
+  compare et les valeurs d'ecran frame par frame comparees : identiques. Le mp4 est compare au md5 ;
+  le muxer ffmpeg pouvant inserer un horodatage, l'egalite est exigee sur le hachage du seul flux
+  video (`ffmpeg -f hash` flux par flux) et le fait est consigne au mesure.
+- G2 — les panneaux des cinq stills rendent la physique gelee : ligne d'entropie plate de frame en
+  frame (egale aux livres parses), ligne de A mobile apres l'arrivee, ligne de B constante, ligne
+  conjointe mobile apres l'arrivee.
+- G3 — perimetre du git : le paquet (runner + ligne `--video` dans son README), le bouton du
+  panneau, la ligne de commande du simulation/README, cette inscription et la cellule de ledger ;
+  rien d'autre ne bouge ; `json.load` des json du paquet reste OK.
+
+### Verdict gele
+
+`PHOTOS-TEMP-CONFORMES` si G1 et G2 tiennent sur les deux lances ; `MACHINERY-BROKEN` sinon.
