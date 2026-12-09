@@ -1,0 +1,799 @@
+{
+  "id": "V579",
+  "tier": 3,
+  "residual": "10/10 (reponse bookee comme mesure)",
+  "property": "conjonction geleee G0 & G1 & (G2a|G2b) & G3 & G4 + cloture hors portee du recensement q<=1024 + constantes ne portant pas le datum (dictionnaire muet) ; comparaison en Fraction exactes sur les decimales enregistrees ; aucune porte recalculee",
+  "status": "CONJONCTION-VIDE-PAR-OBJET",
+  "pass": true,
+  "smoke": false,
+  "data": {
+    "entree_close": {
+      "V440_pres": "bcd78393ea89c22f",
+      "V464": "19c030f20b9038c3",
+      "V466": "e9f62ef2e0e4058c",
+      "V493": "be79ed8d65bee0b1",
+      "V499": "e0bbcdd87ae39c07",
+      "V502": "enregistre par champ",
+      "V503": "enregistre par champ",
+      "V508": "c168288200707a27",
+      "V509": "5e96f30d66045c48",
+      "V509_pres": "d012eccf09f403fb",
+      "V510": "f978e6ea6bf39b01",
+      "V519": "fc6d3797b0333037",
+      "V520": "1a473e3ef41c97ba",
+      "V521": "f84ef98882167a11",
+      "V522": "1e1b631a78863fa2",
+      "V523": "1b688738edc6a2fd",
+      "V524": "337ef9e743163dc5",
+      "V525": "9e0787240eaaa1be",
+      "V543": "dab0b112c7d3929d",
+      "V546": "b4121a8abe203e89",
+      "V547": "74919fd6a7949fd7",
+      "V573": "e0369619716b963b"
+    },
+    "conjonction_par_objet": [
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=1",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=1/2",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=1/4",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=1/24",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=1/6",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=8*LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=2*LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=1/179",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "fcc|S2|sgn+1|A(Eij+Eji)|w=1/107",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G4_aniso enregistre faux (0/2400) ; G3 enregistre faux (0/2400) ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=1",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=1/2",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=1/4",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=1/24",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=1/6",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=8*LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=2*LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=1/179",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=1/107",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=1/53",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|A(Eij+Eji)|w=12/179",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|B(I32)|w=1",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|B(I32)|w=1/2",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|B(I32)|w=1/4",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|B(I32)|w=1/24",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|B(I32)|w=1/6",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|B(I32)|w=LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|B(I32)|w=8*LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "diamond|S1|sgn+1|B(I32)|w=2*LOOP",
+        "source": "V508",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": null,
+          "G2a": null,
+          "G2b": null,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G3 enregistre faux (0/2400) ; G4_gap vrai, G4_rho faux ; compte booke les_quatre=0"
+      },
+      {
+        "classe": "bandes exactes",
+        "objet": "bloc bande V509 (non soumis)",
+        "source": "V509",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "non soumis - la conjonction enregistree du compte par porte est 0 (bookee)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "habitat_1_192 (1/192)",
+        "source": "V519",
+        "portes_enregistrees": {
+          "G0": false,
+          "G1": false,
+          "G2": false,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "premiere porte enregistree fausse : G0 (booke : generators deviation 47/143)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "habitat_1_160 (1/160)",
+        "source": "V519",
+        "portes_enregistrees": {
+          "G0": false,
+          "G1": false,
+          "G2": false,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "premiere porte enregistree fausse : G0 (booke : generators deviation 47/143)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "habitat_1_144 (1/144)",
+        "source": "V519",
+        "portes_enregistrees": {
+          "G0": false,
+          "G1": false,
+          "G2": false,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "premiere porte enregistree fausse : G0 (booke : generators deviation 47/143)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "cinquieme_pi_5 (pi*1/5)",
+        "source": "V519",
+        "portes_enregistrees": {
+          "G0": false,
+          "G1": false,
+          "G2": false,
+          "G3": false,
+          "G4": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "premiere porte enregistree fausse : G0 (booke : generators deviation 47/143)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "contact certifie pi*3/56 + poids (4.201626123751, 3.14159265359)",
+        "source": "V520",
+        "portes_enregistrees": {
+          "G2b": true
+        },
+        "admissions_enregistrees": {
+          "hors_recensement": false,
+          "constantes_sans_datum": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "admission 1 : cloture DEDANS la portee du recensement (q<=1024)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "contact certifie pi*3/56 + poids (-4.201626123751, -3.14159265359)",
+        "source": "V520",
+        "portes_enregistrees": {
+          "G2b": true
+        },
+        "admissions_enregistrees": {
+          "hors_recensement": false,
+          "constantes_sans_datum": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "admission 1 : cloture DEDANS la portee du recensement (q<=1024)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "controle pi*1/11 (cle censitaire)",
+        "source": "V520",
+        "portes_enregistrees": {
+          "G2b_enregistre": true
+        },
+        "conjonction": "VIDE",
+        "temoin": "exclus datum = cle censitaire (booke) ; G2a du controle 9.13e-08 > 1e-9"
+      },
+      {
+        "classe": "habitat",
+        "objet": "controle pi*1/11 (cle censitaire)",
+        "source": "V520",
+        "portes_enregistrees": {
+          "G2b_enregistre": true
+        },
+        "conjonction": "VIDE",
+        "temoin": "exclus datum = cle censitaire (booke) ; G2a du controle 9.13e-08 > 1e-9"
+      },
+      {
+        "classe": "habitat",
+        "objet": "CONTACT-HORLOGES-SANS-MONTEE",
+        "source": "V522",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "racine sans nom - dictionnaire muet, booke comme mesure (la clause d'admission est un seal)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "RACINE-HORLOGE-INNOMEE",
+        "source": "V523",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "racine sans nom - dictionnaire muet, booke comme mesure (la clause d'admission est un seal)"
+      },
+      {
+        "classe": "habitat",
+        "objet": "RACINE-POIDS-HORS-GRAMMAIRE",
+        "source": "V524",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "racine sans nom - dictionnaire muet, booke comme mesure (la clause d'admission est un seal)"
+      },
+      {
+        "classe": "mots monoidaux six horloges-preimages",
+        "objet": "les six horloges mesurees les plus proches du cinquieme",
+        "source": "V493",
+        "portes_enregistrees": {
+          "G0": true,
+          "G1": true,
+          "G2": true,
+          "G3": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "rejet G3 \u00ab band absent \u00bb booke (litteraux V493 : n_rationnelle_pi 0, n_censitaire 0, n_non_nommee 48)"
+      },
+      {
+        "classe": "pas implantes",
+        "objet": "pi/2 (membre-plancher)",
+        "source": "V510/V493 bookes",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "artefact de plancher sans limite - ne satisfait pas la condition d'admission 2 (booke)"
+      },
+      {
+        "classe": "pas implantes",
+        "objet": "pi/4",
+        "source": "V510/V493 bookes",
+        "portes_enregistrees": {
+          "G1": true,
+          "G2": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "G2 hors bande (2.710/2.711) - booke"
+      },
+      {
+        "classe": "jouet cinq-closant",
+        "objet": "V464",
+        "source": "V464",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut enregistre O8-CANDIDATS-REJETES-par-donnees ; lecture 5.55e-3 au-cinquieme bookee - rejete par donnees"
+      },
+      {
+        "classe": "mecanisme/horloge derivee",
+        "objet": "C-PINCE-INSOLUBLE-AUX-PRECISIONS-ADOPTEES",
+        "source": "V466",
+        "portes_enregistrees": null,
+        "conjonction": "non jugeable",
+        "temoin": "porte fermee comme mesure - ne juge pas l'algebre (booke)"
+      },
+      {
+        "classe": "mecanisme/horloge derivee",
+        "objet": "BARREAU-10-CONVENTION-CONFIRMEE",
+        "source": "V543",
+        "portes_enregistrees": null,
+        "conjonction": "non jugeable",
+        "temoin": "porte fermee comme mesure - ne juge pas l'algebre (booke)"
+      },
+      {
+        "classe": "mecanisme/horloge derivee",
+        "objet": "MECANISME-TROUVE-HORLOGE-SPLITTING-ACCORD-SOUS-1SIGMA",
+        "source": "V546",
+        "portes_enregistrees": null,
+        "conjonction": "non jugeable",
+        "temoin": "porte fermee comme mesure - ne juge pas l'algebre (booke)"
+      },
+      {
+        "classe": "mecanisme/horloge derivee",
+        "objet": "PORTE-FERMEE-MECANISME-CLOS",
+        "source": "V547",
+        "portes_enregistrees": null,
+        "conjonction": "non jugeable",
+        "temoin": "porte fermee comme mesure - ne juge pas l'algebre (booke)"
+      },
+      {
+        "classe": "mecanisme/horloge derivee",
+        "objet": "GRAMMAIRE-BLOCS-HORS-LIVRES",
+        "source": "V573",
+        "portes_enregistrees": null,
+        "conjonction": "non jugeable",
+        "temoin": "porte fermee comme mesure - ne juge pas l'algebre (booke)"
+      },
+      {
+        "classe": "zoo3",
+        "objet": "passeur_r1",
+        "source": "V503",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut batterie enregistre : REJETEE-AU-G3 (NOT-EVALUE: band absent)"
+      },
+      {
+        "classe": "zoo3",
+        "objet": "passeur_r2",
+        "source": "V503",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut batterie enregistre : REJETEE-AU-G3 (NOT-EVALUE: band absent)"
+      },
+      {
+        "classe": "zoo3",
+        "objet": "passeur_r3",
+        "source": "V503",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut batterie enregistre : REJETEE-AU-G3 (NOT-EVALUE: band absent)"
+      },
+      {
+        "classe": "zoo3",
+        "objet": "passeur_r4",
+        "source": "V503",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut batterie enregistre : REJETEE-AU-G3 (NOT-EVALUE: band absent)"
+      },
+      {
+        "classe": "zoo3",
+        "objet": "passeur_r5",
+        "source": "V503",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut batterie enregistre : REJETEE-AU-G3 (NOT-EVALUE: band absent)"
+      },
+      {
+        "classe": "zoo3",
+        "objet": "passeur_r6",
+        "source": "V503",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut batterie enregistre : REJETEE-AU-G3 (NOT-EVALUE: band absent)"
+      },
+      {
+        "classe": "zoo3",
+        "objet": "controle_pi3_56",
+        "source": "V503",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut batterie enregistre : CANDIDAT-G2-MANQUE"
+      },
+      {
+        "classe": "zoo3",
+        "objet": "temoin_horloge_ajustee",
+        "source": "V503",
+        "portes_enregistrees": null,
+        "conjonction": "VIDE",
+        "temoin": "statut batterie enregistre : MACHINERY-BROKEN"
+      },
+      {
+        "classe": "V440 (la sienne)",
+        "objet": "transposition-planaire",
+        "source": "V440",
+        "portes_enregistrees": {
+          "G0": null,
+          "G1": true,
+          "G2": false
+        },
+        "conjonction": "VIDE",
+        "temoin": "statut enregistre CANDIDAT-G2-MANQUE booke (G2 : lecture au quintuple hors porte 5.56e-3 > 1e-4)"
+      }
+    ],
+    "reponse_bookee": "l'algebre qui regle et complete la theorie n'existe pas dans l'espace enumere : chaque objet enregistre echoue a une porte ou une condition d'admission nommee ; les seuls atterrissages exacts du reel restent le Higgs et la densite de la regle fermee"
+  },
+  "wall_time": 0.479,
+  "checks": [
+    [
+      "T0a sha256 des 18 entrees clos + presentations epingles a l'inscription",
+      true
+    ],
+    [
+      "T0b compte enregistre bande = booke (2340/24/0/0/0)",
+      true
+    ],
+    [
+      "T0c habitat : 4/4 presentations G0-faux ; W1/W4 closes ; W3 seule ouverte",
+      true
+    ],
+    [
+      "T0d presentation V440 egale au sha consigne ; batterie egale au gel",
+      true
+    ]
+  ]
+}

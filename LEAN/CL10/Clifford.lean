@@ -114,13 +114,15 @@ theorem cartan_sq_one : cartanTabs.all (fun C => qMul C C = qOne) := by
 theorem cartan_trace_zero : cartanTabs.all (fun C => giTrace C = (0, 0)) := by
   native_decide
 
+set_option maxHeartbeats 200000000
+set_option maxRecDepth 2000000
 /-- The five Cartan generators commute pairwise, so they are a Cartan book and not five
 unrelated matrices. The `zipWith` covers all `25` pairs, its five diagonal pairs being
 the identity case. -/
 theorem cartan_commute :
     (List.zipWith (fun C D => (qMul C D, qMul D C)) cartanTabs cartanTabs).all
       (fun p => p.fst = p.snd) := by
-  native_decide
+  simp only [cartanTabs, cartanPlanes, cartanTab, giISOTab, giTabOf, h, qMul, MonMat.mul, giGet, giMulG, giAddG]; decide
 
 /-- The `32` joint sign vectors of the five planes: the bits of `n < 32`. -/
 def signs5 : List (List Bool) :=

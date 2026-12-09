@@ -5885,3 +5885,58 @@ repartition nouvelle (route numpy explicite) ; 33 rend byte-identique avec ses
 chiffres — le compte byte-identique du README (sept des huit) prend le mesure :
 il ne bouge pas. Rollup atterri avant la passe : `488 477 10 1`, V373 a rendu son
 verdict booke `FULL-LATTICE-MACHINERY-BUILT`.
+
+## Passe noyau 27 — les cinq sites fin-de-budget resones au budget 10 min/site (08/12/2026, l'execution qui suit)
+
+Question. La passe 26 a ferme 19 sites dans le budget de sonde (60 s) et consigne
+cinq fin-de-budget : `Clifford.cartan_commute`, `Clifford.w_split_sixteen`,
+`Select.mirror_prefix_witness`, `Words.word_bridge_dense`,
+`Words.quarter_clock_survivors_empty`. Ce sont les seuls sites de la frontiere ou le
+budget maison de 10 min par site construit n'a pas ete consomme. Cette passe les
+resonne sur ce budget seul — le solde est clos sinon.
+
+Ensembles d'entree fermes. Les cinq enonces, mot pour mot, pris dans `LEAN/CL10/`;
+les recettes R1 de la passe 26, inchangees : `simp only` sur la closure des `def` du
+but (tableaux bookes et couche `getD`), puis `decide` (ou `norm_num` la ou le but
+porte une division de `Rat`) — les deux moteurs deja verifies sur l'outil epingle.
+Pas de `decide` nu (issue morte documentee, 0/40), pas de `native_decide`, pas
+d'ajout Mathlib, pas de changement d'outil, pas de changement d'enonce. Un fichier de
+sonde par site sous `/tmp`, `lake env lean` sur cache chaud, sequentiel (memoire),
+timeout 600 s par execution.
+
+Regle d'acceptance numerique. Un site ferme si la sonde rend dans les 600 s. N =
+nombre de sites fermes. Chaque site ferme est converti, seul le texte de la tactique
+change. Then: G1 `LEAN_NUM_THREADS=32 lake build` VERT (si N > 0); G2 recensement
+publie `587 (347+N) (165−N) 75 0`, somme 587, `sorry` 0; G3 sonde des sites compiles
+`168−N` sites sur `165−N` declarations; G4 aucune ligne d'enonce bougee, greps publies
+`567 / 20 / 0`; G5 `#print axioms` de chaque site converti sans entree
+`._native.native_decide.ax_*`; G6 carte du noyau (fig. 32 et son double
+`publication/figures_extra`) redessinee par la route numpy explicite si N > 0 — les
+autres rendus byte-identiques; comptes propages (`README.md`, `doc/reproduction.md`,
+`LEAN/README.md`, papiers par identifiant); `number_audit.py` PASS ; `V554` VERT
+(gardes 7/7). Si N = 0, tous les comptes restent et la phrase d'audit consigne le
+resonnage a 600 s.
+
+Consequences. Si au moins un site ferme, la phrase « native_decide reste le controleur
+de la couche monomiale » se resserre aux sites que le resonnage n'a pas fermes ; si
+N = 0, la frontiere est declaree close au budget maison entier — il n'y a plus rien a
+faire en LEAN.
+
+Mesure (ajoutee apres execution, 2026-12-08) : N = 1. `Clifford.cartan_commute` ferme
+en 180 s — recette R1 (`simp only` sur la closure des `def` du but puis `decide`),
+seule conversion de la passe ; le theoreme porte les deux lignes d'option maison
+(`maxHeartbeats 200000000`, `maxRecDepth 2000000`) au-dessus du commentaire, precedent
+`Words.lean:541` — l'option ne peut pas se glisser entre le commentaire doc et l'enonce.
+`Clifford.w_split_sixteen` casse au plafond de pas de `simp` (recette invalide) ;
+`Select.mirror_prefix_witness`, `Words.word_bridge_dense`,
+`Words.quarter_clock_survivors_empty` ne rendent pas dans 600 s. Gates : G1 build
+complet VERT 18298 jobs 0 erreur ; G2 recensement publie `587 348 164 75 0` ; G3 sonde
+des sites compiles `167 164` (= 168−1, 165−1, la conversion unique) ; G4 0 ligne
+d'enonce bougee, greps `567 / 20 / 0` ; G5 `#print axioms` du converti — « depends on
+axioms: [propext, Quot.sound] », aucune entree `._native.native_decide.ax_*` ; G6
+`number_audit.py` PASS (0 inexplique, inventaires 1029 / 134 inchanges), `V554` VERT
+(gardes 7/7) JSON byte-identique, carte du noyau (fig. 32 et son double
+`publication/figures_extra`) redessinee par la route numpy explicite — les deux seuls
+fichiers bouges —, sept figures byte-identiques, compte du README inchange. La frontiere
+est close au budget entier : il n'y a plus rien a convertir en LEAN. Suite 27 du
+`LEAN/README` et entree 08/12/2026 (suite 33) du ledger portent le detail.

@@ -16577,3 +16577,145 @@ expérience, 487e arborescence. Rollback : ledger 10166 → 10179.
 - HORS CRITERES (booke, non juge) : les trois anatomies semantiques de V574 (independance, moyenne de la partition, choisi) restent enregistrees et hors decision ; l'auto-reference (1/5 = 1/nombre de types d'entree, papier ligne 58) reste exclue comme bookee.
 - STATUTS BOOKES : `PRINCIPE-CINQUIEME-UNIQUE-P` (exactement un mecanisme verifie P - reponse bookee comme mesure, pass=true) ; `PRINCIPE-CINQUIEME-SOUS-DETERMINE-P` (>= 2 - la reponse serait que la propriete close ne separe pas) ; `PRINCIPE-CINQUIEME-ABSENT-P` (0 - garde verrouillee, la reponse serait que la propriete ne separe pas).
 - PAPIER. La phrase conditionnelle sans chiffre est ajoutee AU papier si le verdict est UNIQUE-P (le principe est nomme), sinon le papier ne bouge pas. Phrase exacte a inserer (sans chiffres) : "The fifth is now named by the closed rule alone: it is the inverse of the unique root of the construction's own binomial tissue."
+
+## V579 - conjonction-algebre-completante (booking 2026-12-08, ordre auteur « trouve l'algebre qui regle et complete la theorie » ; 164e experience ; programme relecture, tier 3 ; reservations review/pre_registrations_root.md, V579 ; jugement en exact uniquement - `fractions.Fraction` et entiers, aucune float ne juge, precedent V572-V578 ; la batterie complète n'est pas relancée, règle debout depuis l'incident consigné de la suite 17)
+
+- COMMANDE. « trouve l'algebre qui regle et complete la theorie », 08/12/2026.
+- OBJET. Conjonction decisionnelle sur les candidats enregisters du suite-machine G0-G4 (tableau 7) : G0 syntaxe exacte (generateur monomial exactement unitaire, `S^2 = I = S^dagger`) ; G1 fermeture exacte a l'horloge propre de l'objet, a `1e-12` sans regularisation ; G2 contact du coefficient — premier croisement egal a la racine dixieme requise `0,9638787569864106` a `1e-9` pres, OU lecture barreau-10 egale au coefficient observe `2,076564111173832` a `1e-4` relatif pres ; G3 vitesse du canal spin-2 `1 +/- 5e-4` ; G4 cone nul : gap `< 1e-8`, rapport de commutateur `> 0,5`, anisotropie `< 0,1`. Conditions d'admission supplementaires, gelees : cloture HORS de la portee du recensement (le recensement Farey `q <= 1024`, 159 482 horloges, clos par V525) ; constantes NE PORTANT PAS le datum (le dictionnaire `{mu, LOOP, COEF, REQ_DEF, DEF_CERT}` doit rester muet — precedent V506 : le contact le plus profond est le couple declare lui-meme, la clause est un seal, pas une porte).
+- ENTREE CLOSE (artefacts enregisters, sha256 epingles a l'inscription ; AUCUNE recomputation — les mesures enregistrees sont les livres, precedent V578) : V440 presentation `bcd78393...` (la sienne, verifiee byte-egale au sha du gel) ; V464 `19c030f20b9038c3` ; V466 `e9f62ef2e0e4058c` ; V493 `be79ed8d65bee0b1` ; V499 `e0bbcdd87ae39c07` ; V508 `c168288200707a27` ; V509 `5e96f30d66045c48` + presentation `d012eccf09f403fb...` ; V510 `f978e6ea6bf39b01` ; V519 `fc6d3797b0333037` ; V520 `1a473e3ef41c97ba` ; V521 `f84ef98882167a11` ; V522 `1e1b631a78863fa2` ; V523 `1b688738edc6a2fd` ; V524 `337ef9e743163dc5` ; V525 `9e0787240eaaa1be` ; V543 `dab0b112c7d3929d` ; V546 `b4121a8abe203e89` ; V547 `74919fd6a7949fd7` ; V573 `e0369619716b963b`. Aucun artefact hors liste n'est lu ; aucune porte n'est recalculee — la passe juge la conjonction sur les champs enregistres.
+- REGLE D'ACCEPTATION NUMERIQUE (fixee avant le run, mesuree apres) : un objet passe si ses portes enregistrees verifient `G0 ET G1 ET (G2a OU G2b) ET G3 ET G4`, et s'il satisfait les deux conditions d'admission sur ses champs de classification enregistres. Les seuils bookee (1e-12 / 1e-9 / 1e-4 / 5e-4 / 1e-8 / 0,5 / 0,1) sont compares en `Fraction` exactes sur les decimales enregistrees.
+- ATTENDUS BOOKES COMME MESURE (geles a l'inscription ; l'experience mesure et confirme, elle ne decide pas apres coup — motif exact du precedent V574/V578). Conjonction attendue VIDE sur chaque objet enregistre, avec temoin nomme par objet : V440 (echoue G2 — booke CANDIDAT-G2-MANQUE) ; les constructions zoo3 (V502/V503 — rejetes au G3 « band absent », booke) ; V509 bloc bande (non soumis — aucune porte passe-tout enregistree : `les_quatre = 0`, booke V508/V510) ; V519 quatre presentations habitat (rejetees au G0 — booke) ; V520/V525 contact certifie `pi*3/56` poids `(11(3-sqrt5)/2, pi)` — seul hit G2b enregistre a `7,94e-05` : son horloge est DEDANS le recensement `q <= 1024` — condition d'admission manquee ; le controle `pi*1/11` echoue G2a (`9,13e-08 > 1e-9`, booke) ; V522-524 racines sans nom ; V543 convention barreau confirmee ; V546/V547 : le mecanisme-trouve rend l'horloge derivee a `0,053 sigma` mais ne ferme pas la conjonction — la porte est fermee, bookee telle quelle.
+- E_false (attendus FAUX, booke) : (1) un objet enregistre passe la conjonction entiere avec ses deux conditions d'admission — ce serait la reponse ALGEBRE-TROUVEE ; (2) un artefact de l'entree close bouge de sha ; (3) un objet necessaire a la conjonction reste sans porte enregistree (trou — consigner, `CONJONCTION-INDECISE`, ne rien declarer).
+- STATUTS BOOKES : `CONJONCTION-VIDE-PAR-OBJET` (aucun objet enregistre ne passe G0-G4 avec admission — reponse bookee comme mesure, pass=true) ; `ALGEBRE-TROUVEE-<objet>` (un objet passe — consigner, et attendre la decision de forme de l'auteur pour tout pli au manuscrit, precedent suite 26) ; `CONJONCTION-INDECISE` (trou — consigner, ne rien declarer).
+- PAPIER. Aucun pli si CONJONCTION-VIDE-PAR-OBJET : les phrases existantes (« No such object is known », tableau 7 O8/O8-cont.) sont confirmees par la conjonction, pas renforcees. Si ALGEBRE-TROUVEE : le papier attend la decision de forme de l'auteur (la passe est consignee ici, aucun pli sans feu vert). Inventaires `number_audit` (1029 / 134) inchanges ; aucune decimale ajoutee par la passe.
+- CONTINGENCE. Aucune recherche nouvelle sur O1-O10 — chaque boite bornee a rendu son certificat ; cette passe est la conjonction bookee sur les livres clos, rien de plus. Aucun GPU, aucun import `cl10` (la conjonction est de l'arithmetique pure sur les artefacts) ; toolchain et dependances epinglees ; la batterie n'est pas relancee.
+- Addendum 1 (chiffres mesures, ajoute apres execution, 2026-12-08) : gardes T0a-T0d
+  verts a l'execution — sha256 des 18 entrees conformes a l'inscription ; presentation
+  V440 byte-egale au sha booke ; sha de la presentation V509 retrouvee dans le livre
+  V509 (la presentation physique n'existe plus sur disque) ; dossier batterie retabli
+  V503 conforme aux sha enregistres sur disque ; sha enregistres V502 reguliers.
+  Compte enregistre bande reproduit (2340/24/0/0/0) ; lectures habitat conformes
+  (4/4 presentations G0-faux ; W1/W4 closes ; W3 seule ouverte). Prononce : 60 objets
+  — 55 conjonctions vides par objet avec temoin nomme, 5 portes fermees comme mesure
+  (mecanisme/horloge derivee — ferment la lecture, ne jugent pas l'algebre — consignees
+  comme contexte), 0 trou. Statut booke prononce : CONJONCTION-VIDE-PAR-OBJET,
+  pass=true ; JSON dans son dossier ; mur 0,519 s. Papier : aucun pli, phrases
+  existantes confirmees, pas renforcees ; inventaires d'audit inchanges. Roster :
+  489 experiences, 478 PASS, 10 FAILED bookes, 1 no-verdict plie (V455).
+- Addendum 2 (ordre auteur du jour, ajoute apres l'execution, 2026-12-08) : « cette algebre
+  tu vas la trouver dans le code LEAN ». L'algo est trouve dans la formalisation, aux lieux
+  bookees : `CL10/Data` porte la liste close des 26 membres (liste V575 + les operandes des
+  identites bookees par la maison — tissu binomial, deux formes logarithmiques closes, double
+  couverture), le tissu binomial x -> C(x,2) a cinq arcs avec la boucle (3,3) enregistree a
+  part, la chaine maximale de longueur 3 (5 -> 10 -> 45 -> 990) a une racine UNIQUE, 5, et le
+  seul mecanisme qui atteint le cinquième declare avec son denominateur la est (1, 5). Il rend
+  exactement deux atterrissages exacts a tolerance zero sur les valeurs propres des sources —
+  le Higgs par 626/5 (125,20) et la densite observee par 3/25 (0,120) ; les onze autres valeurs
+  centrales restent a zero. Ce qui decide : `CL10/Select` — the_unique_root_of_the_maximal_chain_is_five,
+  the_fifth_is_the_inverse_of_the_unique_tissue_root, the_tissue_of_the_closed_rule_has_exactly_five_edges,
+  predictor_lands_on_two_anchored_targets, true_values_land_on_exactly_two — `decide` sur les
+  livres importes ; mesure apres derniere edition : `lake build` vert (18298 jobs), `#print
+  axioms` des quatre theoremes deciders — « does not depend on any axioms », aucun
+  `native_decide` ; recensement publie 587 / 0, les cinq declarations comptees au noyau.
+  Papier : rien d'ajoute — les phrases §10.5 et §13 sont deja bookees (suites 28-29), audit
+  inchange.
+
+## V580 - BOOKING (2026-12-08, ordre auteur « trouve d'autres atterrisage des mesure du monde reale avec LEAN » ; 165e experience ; tier 3 ; noyau pur, aucune carte)
+
+Question d'ordre : la maison a rendu sa reponse a l'inscription — sur la liste
+mesuree, zero atterrissage ; la regle fermee repond par exactement deux closures
+exactes a tolerance zero sur les chiffres propres des sources, le Higgs 125,20 par
+626/5 et la densite observee 0,120 par 3/25. L'ordre demande de refaire la recherche
+AU NOYAU, sur la closure COMPLETE de la regle : tout rationnel engendre par la
+grammaire gelee a partir des 26 membres de la liste close — G1 rapports p/q de deux
+membres distincts (650 paires), G2 inverses 1/q (26), G3 forme a+b*sqrt(5) sur c avec
+b=0 (forme rapport) — confronte aux 13 mesures enregistrees, a leurs chiffres propres,
+egalite exacte, tolerance zero. La question : la closure complete rend-elle d'autres
+atterrissages que les deux bookees, ou le compte reste-t-il exactement deux ?
+
+Entree fermee bookee : les 26 membres (liste gelee a V576) et les 13 mesures des
+sources (table machine PDG 2024, Planck 2018 Table 1, v derive du G_F booke) — les
+livres importes dans `LEAN/CL10/Data.lean`, les memes sur lesquels la formalisation
+decide ; la recherche tourne par `lake env lean` sur l'outil epingle
+(leanprover/lean4:v4.36.0), cache chaud, moins de 60 s. Pas de float, pas de
+`native_decide`, pas de nombre neuf, aucun seuil bouge, rien de reanalyse.
+
+Regle d'acceptance numerique. Un atterrissage compte si et seulement si un rationnel
+ENGENDRE par la grammaire egale exactement, a tolerance zero, une mesure enregistree
+sur ses chiffres imprimes. Attendus bookees comme mesure : exactement les deux lignes
+bookees (Higgs 626/5, densite 3/25). Si la closure complete rend ces deux lignes et
+rien d'autre, verdict `RECHERCHE-CONFIRME-DEUX` (la parole bookee confirmee sur sa
+face). Si elle rend un clou de plus, verdict `RECHERCHE-NOUVEAU-CLOU` et chaque clou
+nouveau est une reponse — les papiers prennent une ligne (la phrase « exactly two »
+bouge sur sa face, `number_audit` prend les chiffres neufs, le JSON de la recherche
+est l'artefact). Si elle rend moins que deux, la parole bookee est mordue — consignee.
+
+Consequences. Si rien de plus n'est trouve au noyau sur la closure entiere : le compte
+est clos aux deux bookees, et ce compte est maintenant un artefact booke — pas
+seulement une phrase. Les phrases des manuscrits (lignes 1237 et 1345 du consolide)
+tiennent ; `number_audit.py` PASS et `V554` VERT (7/7) le restent apres la passe. Le
+rollup prend le mesure : 490 experiences, 479 PASS si V580 rend son verdict.
+
+### V580 - MESURE (run execute, 08/12/2026)
+
+Le noyau a rendu en 3,4 s, cache chaud : la closure complete (G1 650 paires
++ G2 26 inverses + G3 b=0) contre les 13 mesures n'a rendu que les DEUX lignes
+bookees et rien d'autre — Higgs 125,20 par 626/5, densite observee 0,120 par
+3/25 — zero clou neuf. Verdict `RECHERCHE-CONFIRME-DEUX` (T3, PASS), gardes
+G1/G3/G4 vertes ; JSON : `experiments/root_rebuild/V580_recherche_atterrissages/
+results/v580_recherche_atterrissages.json`. Le rollup prend le mesure : 479 PASS
+sur 490 (10 negatifs bookees, un retire). `number_audit` PASS (0 inexplique),
+`V554` VERT (gardes 7/7). Manuscrits non touches, PDF non touches.
+
+## V581 - BOOKING (2026-12-08, ordre auteur « cree une nouvelle classe de mesures calculees qui se rapproche des mesures du reel » ; 166e experience ; tier 3 ; noyau pur, aucune carte)
+
+Question d'ordre : la maison a clos la recherche a la tolerance zero — exactement
+deux atterrissages (V575-V576, V580). L'ordre demande une CLASSE CALCULEE de
+mesures qui SE RAPPROCHENT du reel, au sens que la maison a deja ecrit dans son
+propre outil d'audit applique aux livres : un rationnel engendre par la grammaire
+gelee entre dans la classe s'il tombe DANS LA BARRE D'ERREUR PUBLIEE de la mesure,
+sur ses chiffres propres — la barre est au livre (`trueValueCenters`, erreurs
+symetriques publiees), pas a l'appelant. Generateur inchange : les 26 membres
+geles a V576, G1 p/q (650), G2 inverses 1/q (26), G3 avec b=0 — 676 rationnels.
+
+Entree fermee bookee : les livres importes seuls — 26 membres, 13 mesures avec
+leurs erreurs publiees, aucune barre ajustee, aucun nombre neuf. Machine : le
+noyau (`lake env lean`, outil epingle, cache chaud, moins de 60 s), arithmetique
+entiere exacte par produits en croix — pas de float, pas de `native_decide`,
+pas d'axiome neuf.
+
+Attendus bookees comme mesure : les cinq lignes connues a l'inscription — les deux
+exactes (dans leur propre barre par nature : Higgs 626/5, densite 3/25) et les
+trois bookees par les livres (m_s par 5512/59049 et 5556/59049 — la barre est au
+monde, 0,86 % ; m_t par 3457/20 — 0,1623 % dans une barre de 0,1681 %). AU-DELA,
+la machine decide : si la closure complete rend des lignes de plus, chacune est
+une reponse a l'ordre et sera nommee ; si elle s'arrete aux cinq, la classe est
+exactement cela. Le compte n'est pas un seuil, c'est la liste.
+
+Gardes geleses avant run : G0 generateur et livres inchanges (676/26/13) ; G1
+les cinq lignes connues reproduites exactement par le critere ; G2 critere unique
+— |r - v| <= err(v), barre publiee au livre, aucun autre seuil ; G3 noyau seul ;
+G4 `number_audit` PASS et `V554` VERT apres la passe — les papiers ne bougent pas
+(ils ne disent rien de la classe neuve ; les mots des manuscrits portent sur la
+closure exacte, pas sur les barres).
+
+Consequences : chaque ligne nouvelle est consignee au ledger, nommee ; si rien de
+neuf ne passe les barres publiees, la reponse est que la classe calculee ne depasse
+pas ce que l'inscription booke — et c'est une reponse, pas un echec. Le rollup
+prend le mesure : 491 experiences, 480 PASS si V581 rend son verdict.
+
+### V581 - MESURE (run execute, 08/12/2026)
+
+Le noyau a rendu en 3,4 s, cache chaud : la classe calculee au critere gele
+(barre d'erreur PUBLIEE au livre, produits en croix entiers, generateur de V580
+inchange — 676 rationnels x 13 mesures) rend EXACTEMENT les cinq lignes connues a
+l'inscription et rien de plus — Higgs 125,20 par 626/5 et densite 0,120 par 3/25
+(exactes, donc dans leur propre barre par nature), m_s par 5512/59049 et
+5556/59049 (la barre est au monde, 0,86 %), m_t par 3457/20 (0,1623 % dans la
+barre de 0,1681 %). Zero ligne ajoutee ; le mort-au-barre le plus proche est
+25/11064 sur m_u, a 0,000100 pour une barre de 0,000070 — il meurt a 1,4 barre.
+Verdict `CLASSE-BARRE-CONFIRME-CINQ` (T3, PASS), gardes G0-G3 vertes ; JSON :
+`experiments/root_rebuild/V581_classe_mesures_proches/results/
+v581_classe_mesures_proches.json`. Le rollup prend le mesure : 480 PASS sur 491
+(10 negatifs bookees, un retire). `number_audit` PASS (0 inexplique), `V554` VERT
+(gardes 7/7). Manuscrits non touches, PDF non touches.

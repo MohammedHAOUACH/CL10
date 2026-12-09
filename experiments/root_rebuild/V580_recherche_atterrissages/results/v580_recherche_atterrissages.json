@@ -1,0 +1,34 @@
+{
+  "id": "V580",
+  "tier": 3,
+  "residual": "",
+  "property": "recherche au noyau sur la closure complete de la regle fermee (G1 650 paires + G2 26 inverses, G3 b=0 = forme rapport) contre les 13 mesures des sources a leurs chiffres propres, egalite exacte, tolerance zero ; livres importes seuls, aucun float, aucun native_decide",
+  "status": "RECHERCHE-CONFIRME-DEUX",
+  "pass": true,
+  "smoke": false,
+  "data": {
+    "entree_close": "les 26 membres et les 13 valeurs des livres importes (liste gelee a V576 ; PDG 2024, Planck 2018 Table 1, v derive du G_F booke)",
+    "outil_epingle": "leanprover/lean4:v4.36.0",
+    "couverture": {
+      "generated": 676,
+      "members": 26,
+      "values": 13
+    },
+    "atterrissages_full_closure": [
+      [
+        "Omega h^2",
+        "3/25"
+      ],
+      [
+        "m_H",
+        "626/5"
+      ]
+    ],
+    "nouveaux_clous": [],
+    "gates": {
+      "G1_closure_complete": true,
+      "G3_entree_close": true,
+      "G4_noyau_seul": true
+    }
+  }
+}

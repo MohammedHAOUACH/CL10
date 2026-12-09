@@ -117,8 +117,8 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 - L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre — que les `53` clôtures structurées soient une seule écriture de l'opérateur est décidé (`Select.lean`, V572) ; ce qui reste déclaré est le choix de la famille elle-même —, le **facteur de boucle**, et l'unité du réseau : la convention reste déclarée, mais ses lectures sont **décidées** depuis `Anchor.lean` — le front d'un étage de durée `t` vaut `2√2/t` cellules (largeur `2` de l'axiome 1, rayon `√2` de `hopLenSq_values`), la causalité est le critère rationnel `8 ≤ t²`, les lectures `t = 1` et `t = 2` sont superluminaires, `t = 2√2` sature la borne, et `√8` est irrationnel.
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-**noyau Lean. Les preuves `native_decide` (168 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 165 des 587 déclarations,
+**noyau Lean. Les preuves `native_decide` (167 sites de preuve
+dans les corps des `theorem`/`lemma`, portés par 164 des 587 déclarations,
 dont un dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -214,6 +214,20 @@ plis `List` côté couche monomiale (Clifford, Link, Loop, Step, Orders) ;
 `norm_num` (noyau-sûr) ferme 4 des 17 sites arithmétiques (3 Composite,
 1 Words), 0/8 dans Matter. Conclusion assumée : `native_decide` reste
 le contrôleur de la couche monomiale ; la frontière ci-dessus s'applique.
+
+**Résondage des cinq fin-de-budget au budget maison entier — 10 min par
+site (suite 27, 08/12/2026, bookée avant exécution).** Un seul ferme :
+`cartan_commute`, 180 s, recette R1 (`simp only` sur la closure des `def`
+du but puis `decide`), converti — le théorème porte les deux lignes d'option
+maison (`maxHeartbeats 200000000`, `maxRecDepth 2000000`) au-dessus du
+commentaire, précédent `Words.lean:541`. Les quatre autres restent sur
+`native_decide` : `w_split_sixteen` casse au plafond de pas de `simp`
+(recette invalide), et `mirror_prefix_witness`, `word_bridge_dense`,
+`quarter_clock_survivors_empty` ne rendent pas dans 600 s. La conclusion se
+resserre donc à ces quatre-là — et aux sites sans recette fermée. Les comptes
+publiés suivent le mesuré : recensement `587 348 164 75 0`, sonde `167 164`,
+greps publiés `567`/`20`/`0`, `#print axioms` du converti « depends on axioms:
+[propext, Quot.sound] ».
 
 **Renforcement noyau (`Precision.lean`).** Ce module déplace une partie de
 la frontière vers le noyau : l'hypercharge est relevée en entier `y6 = 6·Y`, si
@@ -924,3 +938,45 @@ de valeurs `wordBook`, `rankBook`, `indexCensus`, et les lettres `letterRows`,
 `letterDen`, `sectorMult`) lues sur les artefacts Python ; `Basic.lean` définit la couche monôme
 (`MonMat`, `Φ : MonMat → Matrix (Fin 32) (Fin 32) GaussianInt`) sur
 laquelle tout est `decidable`.
+
+## Passe de la suite 27 (08/12/2026)
+
+Passe de frontière consignée : le résondage des cinq sites fin-de-budget de
+la suite 26 au budget maison entier (10 min par site), bookée à
+`review/pre_registrations.md` (« Passe noyau 27 ») avant toute exécution,
+gates G1-G6 gelées à l'inscription.
+
+**Sondage, consigné site par site.** Cinq sondes séquentielles, cache chaud,
+timeout 600 s, recette R1 de la passe 26 inchangée (`simp only` sur la closure
+des `def` du but, puis `decide` — `norm_num` là où le but porte une division
+de `Rat`). **Un seul ferme dans le budget : `cartan_commute`, 180 s — seule
+conversion de la passe.** Les quatre autres restent sur `native_decide` :
+`w_split_sixteen` casse au plafond de pas de `simp` (recette invalide, consignée
+comme issue morte) ; `mirror_prefix_witness`, `word_bridge_dense` et
+`quarter_clock_survivors_empty` ne rendent pas dans 600 s — le budget est
+consommé. Seule la tactique a changé au site converti, plus les deux lignes
+d'option maison au-dessus du commentaire (`Words.lean:541`, précédent).
+
+**Gates, au mesuré.** G1 build complet **vert, 18298 jobs, 0 erreur** (menuiserie :
+l'option ne peut pas se glisser entre le commentaire doc et l'énoncé — deux
+builds complets l'ont payé, la remise en place a passé). G2 recensement publié
+**`587 348 164 75 0`** (noyau 348 > 347 ✓, compilé 164 < 165 ✓, somme 587 ✓,
+`sorry` 0 ✓). G3 sonde des sites compilés **`167 164`** — exactement 168−1 et
+165−1, la conversion unique ✓. G4 `git diff -U0 LEAN/CL10 | grep -cE
+'^[-+](theorem|lemma) '` = **0**, greps publiés **567 / 20 / 0** ✓. G5
+`#print axioms` du converti — « depends on axioms: [propext, Quot.sound] »,
+aucune entrée `._native.native_decide.ax_*` ✓. G6 `number_audit.py` **PASS**
+(0 inexpliqué, inventaires 1029 / 134 inchangés — les deux manuscrits n'ont pas
+bougé) et `V554_certification_papier_exact` **VERT (gardes 7/7)**, JSON byte-
+identique replié depuis le disque ✓. Carte du noyau (fig. 32 et son double
+`publication/figures_extra/fig8_kernel_map`) redessinée par la route numpy
+explicite — les deux seuls fichiers d'image bougés, titre lu « 587 declarations,
+0 `sorry`: 348 closed by the kernel, 164 by the compiled evaluator » ; les sept
+autres figures du papier court rendues **byte-identiques**, le compte du README
+ne bouge pas ✓. Comptes propagés : `README.md` (phrase de répartition + ligne de
+recensement), `doc/reproduction.md` (sorties attendues du recensement et de la
+sonde), paragraphes « Frontière de vérification » et audit ci-dessus. Papiers :
+aucun mot de moteur n'est asserté sur `cartan_commute` (grep par identifiant sur
+les deux manuscrits, le README noyau et le ledger) — rien d'ajouté. Le budget
+maison est consommé sur les cinq sites : **la frontière est close, il n'y a plus
+rien à convertir en LEAN.**

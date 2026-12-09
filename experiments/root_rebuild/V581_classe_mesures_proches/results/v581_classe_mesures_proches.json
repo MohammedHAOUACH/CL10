@@ -1,0 +1,39 @@
+{
+  "id": "V581",
+  "tier": 3,
+  "residual": "",
+  "property": "classe calculee au noyau : rationnels engendres par la grammaire gelee (G1 650 + G2 26, generateur V580 inchange) tombant dans la barre d'erreur publiee de la mesure, sur ses chiffres propres ; criterite unique gele a l'inscription, barre au livre, produits en croix entiers ; livres importes seuls, aucun nombre neuf",
+  "status": "CLASSE-BARRE-CONFIRME-CINQ",
+  "pass": true,
+  "smoke": false,
+  "data": {
+    "entree_close": "les 26 membres et les 13 mesures avec leurs erreurs publiees des livres importes (geles a V576 ; PDG 2024, Planck 2018 Table 1, v derive du G_F booke)",
+    "outil_epingle": "leanprover/lean4:v4.36.0",
+    "couverture": {
+      "generated": 676,
+      "members": 26,
+      "values": 13
+    },
+    "lignes_bookees": [
+      "Omega h^2,3/25",
+      "m_H,626/5",
+      "m_s,1852/19683",
+      "m_s,5512/59049",
+      "m_t,3457/20"
+    ],
+    "nouvelles_lignes": [],
+    "classe_complete": [
+      "Omega h^2,3/25",
+      "m_H,626/5",
+      "m_s,1852/19683",
+      "m_s,5512/59049",
+      "m_t,3457/20"
+    ],
+    "gates": {
+      "G0_generateur_inchange": true,
+      "G1_bookees_reproduites": true,
+      "G2_criterite_unique_au_livre": true,
+      "G3_noyau_seul": true
+    }
+  }
+}
