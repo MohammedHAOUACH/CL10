@@ -40,3 +40,19 @@ scene:
   fps: 24
   out_video: video/entangled_pair.mp4
   out_frames: video/frames
+
+# la vraie simulation (suite 44 gelee ; le genre des meres : une paire emise a la
+# fois, les results s'amassent frame apres frame, comme l'ecran de young)
+simulate:
+  n_events: 1000             # les paires emises une par une, a la graine epinglee
+  events_per_frame: 8        # l'ecran rend toutes les 8 paires
+  frames: 125                # 125 frames a 25 fps = 5 s
+  fps: 25
+  dial_a: 8                  # l'aile gauche vue d'en haut (le cadran de A)
+  tolerance_marginal: 0.05   # le garde G1 gele a l'inscription
+  sigma_blocks: 3.0          # le garde G2 gele a l'inscription
+  out_video: video/simulated.mp4
+  out_frames: video/frames
+
+# (le panneau de la scene, ci-dessus, a ses propres sorties : la scene est le
+# schema qui explique ; la simulation est le module simulate.py, mode --simulate)

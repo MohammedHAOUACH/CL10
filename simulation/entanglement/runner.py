@@ -166,6 +166,10 @@ def main(argv=None):
     if video:
         return run_video(cfg)
 
+    if "--simulate" in argv:
+        from . import simulate
+        return simulate.main(argv)
+
     if interactive:
         print("  (interactive mode: the live window needs a display; the physics")
         print("   above is the verified batch path)")

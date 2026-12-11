@@ -6588,3 +6588,56 @@ aussi je voi pas le spine trouve une solution », 09/12/2026 — gelee avant exe
 ### Verdict gele
 
 `SPIN-VISIBLE-CONFORME` si G1, G2, G3 tiennent sur les deux lances.
+
+## Suite 44 — la vraie simulation : des paires emises une par une, mesurees, amassees (11/12/2026, l'execution qui suit)
+
+### Commande
+
+« moi j'ai demande une vraie simulation d'intrication comme les simulations hydrogen et young et
+toi tu mas fait un schema 3D qui explique l'intrication corrige sa je veux une vraie simulation »,
+11/12/2026 — gelee avant execution.
+
+### Ce qu'elle porte
+
+La vraie simulation, au genre des deux meres (young emet un paquet a la fois et son ecran amasse ;
+hydrogen a le paquet qui traverse et agit) :
+
+- la source au centre emet UNE PAIRE a la fois : deux paquets du champ libre (le treillis
+  laplacien 6-voisins de la maison, le meme moteur que young et hydrogen) volent l'un vers le
+  cadran de A (bleu, l'aile gauche), l'autre vers le cadran de B (orange, l'aile droite) ;
+- a l'arrivee de chaque paquet : MESURE — un resultat + ou - tire selon la regle de Born sur la
+  structure certifiee (le sous-espace que les panneaux regardent, l'etat canonique qui est le cas
+  d'egalite des livres), au generateur aleatoire a la graine epinglee ;
+- les resultats s'amassent frame apres frame (le genre l'ecran de young) : les histogrammes des
+  deux cotes (qui doivent rester plats a 1/2 — le theoreme de non-communication RENDU par
+  l'accumulation, pas assene) et le tableau conjoint (++ , +- , -+ , --) qui se remplit ;
+- le champ (le bouton `field_sweep` du panneau) fait tourner le cadran de A bloc apres bloc ; le
+  cadran de B reste fixe ; la correlation amassee doit suivre la loi de la maison sur le
+  sous-espace : C(theta) = C0 cos(theta), C0 exact a champ nul (le cas d'egalite des livres) ;
+- le schema 3D existant (`scene.py`) reste ce qu'il est (le schema qui explique) ; la vraie
+  simulation est un module neuf du paquet (`simulate.py`), mode `--simulate` du runner.
+
+### Sorties gelees
+
+`video/simulated.mp4` (125 frames a 25 fps — 5 s) + les cinq photos geles {0, n/4, n/2, 3n/4,
+n-1} dans le meme repertoire git-ignored ; 1000 evenements a la graine du panneau (20261209),
+32 blocs d'angle (le `field_sweep`), tolerance d'echantillonnage 5 % (3sigma a 31 tirages par
+bloc ~ 5,6 %).
+
+### Gardes gelees
+
+- G1 — l'amassage rend les cotes plats : les deux histogrammes des cotes a 1/2 a la tolerance de
+  5 % sur les 1000 evenements ; le theoreme de non-communication est RENDU, pas assene.
+- G2 — la garde-fort : les comptes conjoints attendus a chaque bloc (l'analytique des livres
+  parses, les gardes exacts du batch les reproduisent deja au champ nul) sont respects a la meme
+  tolerance ; la correlation amassee par bloc suit C(theta) = C0 cos(theta) a 3 sigma.
+- G3 — determinisme : graine epinglee ; deux lances ; les comptes amasses finaux sont identiques
+  (le JSON le consigne) ; les md5 des cinq photos compares, identiques ; pour le mp4, l'egalite
+  est exigee sur le hachage du seul flux video (le muxer ffmpeg peut inserer un horodatage).
+- G4 — perimetre du git : le paquet (module neuf, mode du runner, bouton du panneau, ligne de
+  README), cette inscription et la cellule de ledger ; les papiers et leurs comptes ne bougent
+  pas ; `json.load` des json du paquet reste OK.
+
+### Verdict gele
+
+`VRAIE-SIMULATION-CONFORME` si G1, G2, G3 tiennent sur les deux lances.

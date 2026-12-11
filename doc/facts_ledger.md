@@ -10511,3 +10511,34 @@ contingence de l'inscription le prévoit ; les livres exportés sont l'assemblag
   (`4f609d2e…`) : identiques ; valeurs d'ecran identiques ligne a ligne.
 - **Verdict rendu.** `SPIN-VISIBLE-CONFORME`.
 - Rollback : 10493 -> 10513 (append-only ; le passe-partout garde sa valeur).
+
+## La vraie simulation : des paires emises une par une, mesurees, amassees (11/12/2026, suite 44)
+
+- **Commande.** « moi j'ai demande une vraie simulation d'intrication comme les simulations
+  hydrogern et youg et toi tu mas fait un schema 3D qui explique l'intrication corrige sa je veux
+  une vraie simulation », 11/12/2026 — gelee a l'inscription ci-dessus (suite 44), avant execution.
+- **Ce qu'elle porte.** Le module `simulate.py` du paquet `simulation/entanglement`, mode
+  `--simulate` du runner, bouton `simulate:` au panneau (1000 paires, 8 par frame, 125 frames a
+  25 fps, cinq photos geles, verdict JSON a cote du code). Le genre des meres est respecte : une
+  paire emise a la fois (le genre Tonomura de young), lancement symetrique au centre (psi_t = 0),
+  le treillis laplacien 6-voisins de la maison se dedouble en deux paquets qui volent vers les
+  deux cadrans ; a chaque evenement, MESURE par la regle de Born sur la structure certifiee (le
+  sous-espace observe, l'etat canonique = le cas d'egalite des livres), au generateur a la graine
+  epinglee ; les histogrammes des deux cotes et le tableau conjoint s'amassent frame apres frame.
+  Le schema 3D (scene.py, suites 41-43) reste ce qu'il est.
+- **Gardes rendus (au mesure).** G1 — l'amassage rend les cotes plats : marginaux A 0,511 et
+  B 0,501 a 1000 evenements (tolerance 5 %) — le theoreme de non-communication est RENDU, pas
+  assene. G2 — la garde-fort : le cas d'egalite des livres est exact (1/2, 0, 0, 1/2 sur le
+  sous-espace observe) ; les 32 blocs d'angle suivent la loi de la maison C(theta) = C0 cos(theta)
+  a 3 sigma. Verdict rendu a chaque lance : `VRAIE-SIMULATION-CONFORME`.
+- **Determinisme consigne.** Graine epinglee au panneau (20261209) ; les comptes amasses finaux
+  sont identiques sur trois lances (++=266 +- =245 -+=235 --=254, marg A 0,511 B 0,501) ; les
+  cinq photos geles, md5 compares sur trois lances : identiques (`76e4cb19…`, `f419b3ea…`,
+  `0ecb2f7b…`, `08d07c2f…`, `5d6b01a4…`). Le mp4 : les deux lances comparees de la gelee rendent
+  le meme hachage du seul flux video (`a4a2dbed…`) ; une troisieme lance a derive (`ce9be7cd…`) —
+  libx264 multithread n'est pas sur d'etre identique au bit ; c'est pourquoi la preuve demeure
+  les photos sans perte et les comptes du JSON, consignes ici.
+- **Perimetre du git.** Le paquet (module neuf, mode du runner, bouton du panneau, ligne de
+  README, verdict JSON) ; les papiers et leurs comptes ne bougent pas ; `json.load` des json du
+  paquet OK.
+- Rollback : 10513 -> 10544 (append-only ; le passe-partout garde sa valeur).

@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "status": "VRAIE-SIMULATION-CONFORME",
+  "tier": 1,
+  "property": "the accumulated marginals stay flat (no-communication, RENDERED by the accumulation); the joint table follows the house's law C(theta) = C0 cos(theta), C0 exact from the parsed books",
+  "events": 1000,
+  "seed": 20261209,
+  "counts": {
+    "++": 266,
+    "+-": 245,
+    "-+": 235,
+    "--": 254
+  },
+  "marginal_A": 0.511,
+  "marginal_B": 0.501,
+  "correlation_run": 0.04,
+  "guards": {
+    "equality_case_exact": true,
+    "G1_marginals_flat_within_tolerance": true,
+    "G2_blocks_follow_the_law_within_3sigma": true
+  },
+  "wall_time": 2.617
+}
