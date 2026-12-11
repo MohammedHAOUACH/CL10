@@ -6771,3 +6771,60 @@ recot la cellule de la suite 45.
 ### Verdict gele
 
 `COMPAGNONS-CONVERTIS-CONFORME` si G1–G7 tiennent au mesure.
+
+## Suite 46 — les deux papiers alignes sur la passe des compagnons (11/12/2026, l'execution qui suit)
+
+### Commande
+
+« met a jour les papier exact et publication final », 11/12/2026 — gelee avant execution.
+
+### Ce qu'elle porte
+
+- `doc/paper_exact.md`, le papier court : la passe 45 l'a deja aligne — les cinq sites de compte
+  `606 → 619`, le point A.3 pour les treize noms, et son PDF reconstruit a 35 pp. Cette passe ne le
+  rouvre pas : elle verifie que les cinq sites et le point sont bien ceux de la mesure, et que son
+  audit reste PASS a inventaire inchange. Son PDF n'est pas relance (aucun texte neuf).
+- `doc/final_publication.md`, le papier consolide : recoit au fil d'Appendix B le paragraphe de la
+  passe, dans la maison (un paragraphe par passe de conversion, a la suite des paragraphes gelés :
+  `$380$`, `$587$` — historiques, ils ne bougent pas). Le paragraphe nomme le module
+  `CL10/Companions.lean`, les treize noms et leurs moteurs, les deux fichiers compagnons dont les
+  lignes restent citees comme mesures, et finit par le compte au mesure.
+- Le paragraphe n'écrit que des entiers : aucun decimal nouveau dans les deux manuscrits, donc les
+  inventaires d'audit restent `1029` / `134`.
+- Les deux builds du consolide sont refaits par les pipelines documentes (`review/tools/build_pdfs.sh`
+  pour le PDF autonome, `publication/build.sh` pour le build journal) ; les pages suivent la mesure et
+  les citations (`doc/README.md`, `publication/README.md`, `.zenodo.json`) suivent la mesure si elles
+  bougent. Le PDF du papier court reste a 35 pp, non relance.
+- `wc -l` des deux manuscrits apres edition : la citation de lignes de `doc/README.md` suit la mesure.
+- Rien d'autre ne bouge : aucun fichier Lean, aucun exportateur, aucune figure, aucune experience,
+  aucun JSON.
+
+### Inputs geles
+
+- les deux manuscrits tels qu'ils sont a l'ouverture de la passe (le court deja aligne par la passe 45 ;
+  le consolide sans paragraphe de la passe 45) ;
+- les PDF existants et les pipelines documentes, aucune experience relancee, aucun GPU, aucun float ;
+- les seuls nombres du paragraphe neuf : des entiers deja mesures (les comptes, les greps, la sonde,
+  les jobs du build, les entiers des trois paquets).
+
+### Gardes gelees
+
+- G1 — perimetre du git : les deux manuscrits, les deux builds du consolide
+  (`doc/final_publication.pdf`, `publication/publication.pdf`), les citations de pages et de lignes qui
+  bougent (`doc/README.md`, `publication/README.md`, `.zenodo.json`), cette inscription et la cellule de
+  ledger. Aucun fichier Lean, aucun JSON, aucune figure, aucun script touches.
+- G2 — `python3 review/tools/number_audit.py` : PASS aux deux manuscrits, `0` inexplique, inventaires
+  `1029` / `134` inchanges (le paragraphe n'ajoute aucun decimal).
+- G3 — les deux builds du consolide refaits par les pipelines documentes ; le nombre de pages suit la
+  mesure et les citations le suivent ; le PDF du papier court reste a 35 pp, non relance.
+- G4 — les compteurs Lean ne bougent pas : `619 365 171 83 0`, greps `599` / `20` / `0`, sonde
+  `174` / `171`, build vert a `18302` jobs — aucun enonce ajoute ni deplace.
+- G5 — le papier court verifie tel que mesure (cinq sites a `619`, point A.3 aux treize noms) ; le
+  paragraphe du consolide nomme le module, les treize noms, les moteurs, et garde les lignes compagnons
+  citees comme mesures.
+- G6 — `wc -l` des deux manuscrits apres edition ; la citation de lignes de `doc/README.md` suit la
+  mesure (`558` pour le court, inchange ; le consolide suit la mesure).
+
+### Verdict gele
+
+`PAPIERS-ALIGNES-CONFORME` si G1 a G6 tiennent au mesure.
