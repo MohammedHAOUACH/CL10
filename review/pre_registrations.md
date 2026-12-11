@@ -6641,3 +6641,133 @@ bloc ~ 5,6 %).
 ### Verdict gele
 
 `VRAIE-SIMULATION-CONFORME` si G1, G2, G3 tiennent sur les deux lances.
+
+## Suite 45 — la physique des compagnons entre dans le noyau (11/12/2026, l'execution qui suit)
+
+### Commande
+
+« fait cette physique en LEAN », 11/12/2026 — gelee avant execution.
+
+### Ce qu'elle porte
+
+L'audit de frontiere de la maison ne laisse aucun enonce publie non converti. Le physique
+residuel que les deux papiers impriment par les six compagnons GPU, et qui reste decidable sur
+les entiers DEJA booke, est exactement trois paquets :
+
+- **le 2-groupe interne de la racine** (`remedy_residuals.py`, la cle
+  `internal_2group_and_candidates.root_link_group`) : 10 generateurs signs, ordre 2048, image des
+  ordres d'elements `[1, 2, 4]` — donc ni 3 ni 5, donc `O_h` (48) ni `I` (60) ne se logent dans le
+  groupe de la racine par Lagrange. C'est la ligne que le tableau du commerce (ordering contre
+  isotropie) imprime comme mesure ;
+- **le census des mots CP sur les 10 generateurs certifies** (`limits_residuals.py`, la cle
+  `cp_word_census`) : 11110 mots de longueur 1-4, 290 traces non nulles, 0 trace imaginaire — le
+  negatif imprime aux §4.2 et §8, decide sur le census ENTIER et plus seulement sur les 1024 mots
+  de base (`no_imaginary_word_trace`, `Limits.lean`) ;
+- **le census des petits groupes des 12 noeuds de la coquille de face** (`limits_residuals.py`, la
+  cle `little_group_census`) : ordre 4 a chaque noeud, rangee de Molien `[1, 3, 3, 6, 6, 10, 10,
+  15]` identique sur les douze, premiere anisotropie au degre 1 — le premier limite du §8 (trois
+  invariants quadratiques, isotropie NON forcee au noeud) recoit son pendant par-ns-noeud, en
+  partner de `first_anisotropic_axis_stabilizer` deja decide dans `Molien.lean`.
+
+Rien d'autre n'est touche : masses, facteur de boucle, unite de reseau, crochets de gravite, census
+d'ordonnancement, loi d'intrication ont deja leur livre Lean. Les livres booke sont intacts, aucune
+experience n'est relancee.
+
+### Inputs geles
+
+- les deux JSON compagnons `LEAN/remedy_residuals.json` et `LEAN/limits_residuals.json`, tels
+  qu'archives — lus par l'exportateur, assertes avant emission, jamais retapes ;
+- aucune experience relancee, aucun GPU, aucun float au jugement ;
+- `Data.lean` append seul ; `CL10/Companions.lean` est le seul module nouveau ; l'import racine est
+  le seul autre append.
+
+### Livres nouveaux, assert-then-export (`export_data.py`)
+
+- `remedy_residuals.json` → `internal_2group_and_candidates.root_link_group` :
+  `rootGroupGensBook = 10` (assert `== 10`), `rootGroupOrderBook = 2048` (assert),
+  `rootGroupElementOrdersBook = [1, 2, 4]` (assert) ;
+- `limits_residuals.json` → `cp_word_census` : `cpCensusWordsTestedBook = 11110`,
+  `cpCensusNonzeroTraceBook = 290`, `cpCensusImaginaryBook = 0` (assert) ;
+- `limits_residuals.json` → `little_group_census` : `littleGroupOrderBook = 4`,
+  `littleGroupRowBook = [1, 3, 3, 6, 6, 10, 10, 15]` — les douze rangees `per_node` assertees
+  egales a cette rangee AVANT emission —, `littleGroupFirstAnisoBook = 1` (assert).
+
+La constante de garde `identity_words_per_length: 10` reste script-side (sa semantique est celle du
+script : aucun livre Lean).
+
+### Enonces decides (treize, `CL10/Companions.lean`)
+
+Couche calculable, idiom `GIZ` de la maison : `signedGens` (les 20 = `± h a`), `rootGroup` (closure
+multiplicative sans doublons, etape d'insertion depuis `[1]`, comme `Clifford.monoStep`), `wordsLe4`
+(tous les mots de longueurs 1, 2, 3, 4 : 10 + 100 + 1000 + 10000 = 11110), l'usage de
+`CL10.Molien` (`octahedralMats`, la couche `Sq5Tab`, `molienRow`, `firstAniso`), `stabOf` (filtre de
+`octahedralMats` fixant le vecteur de la donnee, action matrice-vecteur sur la partie entiere,
+partie `√5` nulle). Import precedents : `Entangle` importe `Gravity`, `Limits` importe `Openings`.
+
+Split gele par moteur — **6 au noyau (`decide`)**, **7 au compilateur (`native_decide`)** :
+
+| # | enonce | moteur |
+|---|---|---|
+| A1 | `root_group_rebuild_card_is_the_book` — `rootGroup` ferme a l'ordre booke, sans doublon | native |
+| A2 | `root_group_element_orders_match_the_book` — l'image triee des ordres d'elements est le livre | native |
+| A3 | `root_group_no_order_three_no_order_five` | decide |
+| A4 | `lagrange_excludes_oh_from_root_group` — `¬ (48 ∣ rootGroupOrderBook)` | decide |
+| A5 | `lagrange_excludes_ih_from_root_group` — `¬ (60 ∣ rootGroupOrderBook)` | decide |
+| A6 | `root_group_is_two_to_eleven` — `rootGroupOrderBook = 2 ^ 11` | decide |
+| B1 | `cp_word_census_imaginary_zero` — toute trace de mot a partie imaginaire nulle | native |
+| B2 | `cp_word_census_nonzero_trace_is_the_book` — exactement 290 traces non nulles | native |
+| B3 | `cp_word_census_tested_is_the_book` — `wordsLe4.length = 11110` | decide |
+| C1 | `little_group_orders_all_four` — a chacun des douze noeuds booke, stabilisateur d'ordre 4 | native |
+| C2 | `little_group_rows_all_match_the_book` — la rangee de Molien de chaque noeud est le livre | native |
+| C3 | `node_quadratic_count_is_three_not_one` | decide |
+| C4 | `node_first_aniso_degree_is_the_book` | native |
+
+Budget maison 10 min par site `native_decide` (precedents : le census 362880 et la marche de 88572
+mots) ; le plus lourd ici est 2048, puis 11110. Contingence gelee : si un site depasse le budget, il
+est scinde par longueur (10/100/1000/10000) ou par noeud, chaque morceau clos separement et combine
+par addition ordinaire ; la publication suit la mesure.
+
+### Attendus bookees comme mesure (geles avant execution)
+
+| quantite | actuel | attendu apres la passe |
+|---|---|---|
+| recensement (quintuple) | `606 359 164 83 0` | `619 365 171 83 0` |
+| greps (theoremes/lemmes/sorry) | `586 / 20 / 0` | `599 / 20 / 0` |
+| sonde des sites compiles | `167 164` | `174 171` |
+| build complet | 18300 jobs VERT | VERT (le nombre de jobs suit la mesure) |
+
+### Gardes gelees
+
+- G1 — build complet VERT (`cd LEAN && lake build`), le nombre de jobs suit la mesure ; les temps des
+  sept sites compiles publies, chacun dans le budget.
+- G2 — recensement `619 365 171 83 0` ; greps `599` / `20` / `0` (les commands du §3 de
+  `doc/reproduction.md`).
+- G3 — sonde des sites compiles `174 171` (le §3 ; +7 sites sur +7 declarations).
+- G4 — `git diff -U0 LEAN/CL10` : append seul — `Data.lean` append-only, 0 enonce existant bouge.
+- G5 — `#print axioms` des treize noms, livres geles : les six `decide` — `[propext]` seuls ; les sept
+  `native_decide` — le livre standard des sites compiles `[propext, Classical.choice, Quot.sound]` ;
+  aucun `sorryAx` nulle part ; publie tel que mesure.
+- G6 — `python3 review/tools/number_audit.py` PASS sur les deux manuscrits, 0 inexplique (apres
+  l'etape 7, propagation faite).
+- G7 — `python3 make_figures/openings.py --cpu` — l'assert de la figure 32 prend `619` (le literal
+  `assert total == 606` mis a la mesure), fig. 32 redessinee et sa copie renumeree
+  `publication/figures_extra/fig8_kernel_map.png` (le script ecrit les deux), route numpy explicite
+  CPU au precedent de la maison.
+
+### Consequences
+
+Les citations de PRESENT des papiers et des README suivent la mesure (`606` → `619`) ; les cellules
+historiques du ledger et des README ne bougent pas. `doc/paper_exact.md` recoit cinq sites de compte
+(methode, « four censuses », la rangee de la Table 5, l'intro de A.3, disponibilite des donnees) et
+un point A.3 pour les treize noms, au format de la maison, disant qu'ils decident les bookings de
+`remedy_residuals.py` (2-groupe de la racine) et de `limits_residuals.py` (mots CP, petits groupes)
+comme arithmetique sur les donnees bookees — les lignes des compagnons restent citees comme
+mesures. `doc/final_publication.md` : grep confirme qu'aucune citation de compte n'y vit ; si
+l'execution en trouvait une, elle entrerait dans la liste de propagation et son PDF serait rebati.
+Le PDF du papier exact est rebati par le pipeline de `publication/README.md` (preprocess → pandoc →
+pdflatex ×3) ; si le compte de pages bougeait de 35 pp, les citations bougent avec lui. Le ledger
+recot la cellule de la suite 45.
+
+### Verdict gele
+
+`COMPAGNONS-CONVERTIS-CONFORME` si G1–G7 tiennent au mesure.

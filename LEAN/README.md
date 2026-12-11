@@ -14,7 +14,7 @@ V259/V270/V272, rangs V403/V418/V78/V117/V43/V196, recensement
 V129/V448/V451/V100/V373) sont importés comme
 *données* par `export_data.py` et relus par le noyau ; ce qu'aucun livre ne
 porte — les décimales comme `1/(16π)` — est encadré, jamais calculé.
-Compte : 606 théorèmes et lemmes (586 théorèmes, 20 lemmes), `lake build`
+Compte : 619 théorèmes et lemmes (599 théorèmes, 20 lemmes), `lake build`
 vert, zéro `sorry`.
 
 ## Construction
@@ -94,6 +94,7 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 | La **théorie des invariants** du recensement V244, décidée en arithmétique entière exacte sur les groupes rebâtis par l'exportateur et épinglée ligne à ligne aux lectures bookées de `V244_icosahedral_node_census` : cardinaux `60`/`48`/`2`, multiset d'ordres de chaque groupe, clôture, les trois rangées Molien (centre icosaédrique `[0,1,0,1,0,2]`, contrôle `O_h` `[0,1,0,2,0,3]`, stabilisateur d'axe `[1,4,4,9,9,16]`), le quadratique unique aux deux centres et le compte de l'axe, les premiers degrés anisotropes `6`/`4`/`1`, le drapeau d'isotropie forcée et l'accord avec la loi `SO(3)` jusqu'au degré quatre | `CL10/Molien.lean` | `icosahedral_group_card`, `icosahedral_order_multiset`, `icosahedral_closed`, `octahedral_group_card`, `octahedral_order_multiset`, `octahedral_closed`, `pi_rotation_group_card`, `molien_row_icosahedral`, `molien_row_octahedral`, `molien_row_axis_stabilizer`, `quadratic_unique_at_icosahedral_center`, `quadratic_unique_at_octahedral_control`, `quadratic_count_at_axis_stabilizer`, `first_anisotropic_icosahedral`, `first_anisotropic_octahedral`, `first_anisotropic_axis_stabilizer`, `isotropy_forced_flags`, `agrees_with_so3_through_degree_four`, `pi_rotation_is_a_pi_rotation` | V244 (relu par `export_data.py`) |
 | Le **balayage d'atterrissage du facteur de boucle** (V569, gardes gelées à l'inscription, statut `DERIVE-BOUCLE-TOMBE`) est reposé sur les livres et décidé comme arithmétique : Parseval exacte sur la table `kTable` (égale à la lecture mesurée du compagnon à `1e-15` — assertée par l'exportateur avant émission), les atterrissages d'horloge `59049`, `237`, `1`, l'écho de fraction continue `18634/936647` — la seule entrée dans `1e-9` relatif de la cible, le nombre imprimé du compagnon reproduit, pas ré-inventé —, les livres `wordBook`, `letterRows` et la garde stricte P4 : aucun atterrissage exact des données certifiées n'égale la cible (le noyau prouve qu'aucune fraction rationnelle ne l'égale) | `CL10/Scan.lean` | `parsevalGridExact`, `clockEta0Exact`, `clockPi4Exact`, `clockPi2Exact`, `closestRationalGuard`, `wordGuardP3`, `noExactLandingEqualsTarget`, `survivalRatesGuardP5`, `burnsideGuardP4`, `guardP5TableComplete`, `scanVerdictLanding`, `completionsNeTarget` | V569 (artefact officiel seul), `loop_weight_residuals.json`, V539, V126, V549, `sector_letters.json`, `kTable` relu du source Lean |
 | **Passe des rangs exacts** : l'intertwineur de Majorana du test de forme réelle V117 est un monomial booké d'unités — il conjugue chacun des dix générateurs certifiés à son conjugué coefficient (la loi anti-linéaire lue en flottant), carré `+1` (type réel), inversible par son inverse booké (la lecture `intertwiner_rank = 32`, nullité `1`) ; les vingt-cinq lignes Burnside de V418 sont exactement sur le décalage `ζ^(b j)` de `i = j + a mod 5` en coordonnées entières de `(1, ζ, ζ², ζ³)`, la lecture `burnside_rank = 25` reliée aux cinq blocs de Vandermonde non dégénérés (normes assertées par l'exportateur) | `CL10/Ranks.lean` | `intertwiner_is_monomial_book`, `intertwiner_conjuncts_the_ten`, `intertwiner_square_is_one_book`, `intertwiner_rank_matches_the_book`, `burnside_rank_matches_the_book` | V117/V418 (relus par `export_data.py`) |
+| **Passe des compagnons dans le noyau** : le 2-groupe interne de la racine rebâti comme la clôture des vingt générateurs signés — `2048 = 2^11`, image des ordres d'éléments `[1, 2, 4]`, donc ni `3` ni `5`, donc `O_h` (`48`) ni `I` (`60`) ne s'y logent par Lagrange ; le census des mots CP sur les dix générateurs certifiés — `11110` mots de longueurs 1-4, `0` trace imaginaire, `290` traces non nulles, l'assise des `1024` mots de base de `Limits.lean` ; les petits groupes des douze nœuds de la coquille de face — ordre `4` à chaque nœud, même rangée de Molien `[1, 3, 3, 6, 6, 10, 10, 15]` sur les douze, trois invariants quadratiques et premier degré anisotrope `1` | `CL10/Companions.lean` | `root_group_rebuild_card_is_the_book`, `root_group_element_orders_match_the_book`, `root_group_no_order_three_no_order_five`, `lagrange_excludes_oh_from_root_group`, `lagrange_excludes_ih_from_root_group`, `root_group_is_two_to_eleven`, `cp_word_census_imaginary_zero`, `cp_word_census_nonzero_trace_is_the_book`, `cp_word_census_tested_is_the_book`, `little_group_orders_all_four`, `little_group_rows_all_match_the_book`, `node_quadratic_count_is_three_not_one`, `node_first_aniso_degree_is_the_book` | `LEAN/remedy_residuals.py` (`remedy_residuals.json`) et `LEAN/limits_residuals.py` (`limits_residuals.json`), relus par `export_data.py` ; aucune expérience relancée |
 
 ## Ce qui n'est PAS formalisé (frontière assumée)
 
@@ -119,8 +120,8 @@ lake build            # mathlib requis (toolchain épinglée dans lean-toolchain
 - L'ombre des limites de la section 8 est **certifiée** depuis `Limits.lean` : l'anisotropie quartique du jeu de nœuds (`96 ≠ 72`, écart `24`), l'indiscernabilité structurelle des douze nœuds, la nullité des traces hors identité et l'absence de partie imaginaire sur les `1024` mots, la dégénérescence forcée par le livret des barreaux et l'identité « parité B = partition des barreaux ». Restent des inputs assumés : les **valeurs** de nature (masses en GeV, résiduel O6 d'une hiérarchie à trois niveaux avec seulement deux barreaux certifiés), le **principe de sélection** de l'ordre — que les `53` clôtures structurées soient une seule écriture de l'opérateur est décidé (`Select.lean`, V572) ; ce qui reste déclaré est le choix de la famille elle-même —, le **facteur de boucle**, et l'unité du réseau : la convention reste déclarée, mais ses lectures sont **décidées** depuis `Anchor.lean` — le front d'un étage de durée `t` vaut `2√2/t` cellules (largeur `2` de l'axiome 1, rayon `√2` de `hopLenSq_values`), la causalité est le critère rationnel `8 ≤ t²`, les lectures `t = 1` et `t = 2` sont superluminaires, `t = 2√2` sature la borne, et `√8` est irrationnel.
 
 **Frontière de vérification.** Les preuves `decide` sont vérifiées par le
-**noyau Lean. Les preuves `native_decide` (167 sites de preuve
-dans les corps des `theorem`/`lemma`, portés par 164 des 606 déclarations,
+**noyau Lean. Les preuves `native_decide` (174 sites de preuve
+dans les corps des `theorem`/`lemma`, portés par 171 des 619 déclarations,
 dont un dans `Remedy.lean`) évaluent la
 décidabilité par code compilé et ne passent pas par le noyau : le
 statut « vérifié noyau » de ces identités est celui d'un test compilé,
@@ -227,8 +228,8 @@ commentaire, précédent `Words.lean:541`. Les quatre autres restent sur
 (recette invalide), et `mirror_prefix_witness`, `word_bridge_dense`,
 `quarter_clock_survivors_empty` ne rendent pas dans 600 s. La conclusion se
 resserre donc à ces quatre-là — et aux sites sans recette fermée. Les comptes
-publiés suivent le mesuré : recensement `606 359 164 83 0`, sonde `167 164`,
-greps publiés `586`/`20`/`0`, `#print axioms` du converti « depends on axioms:
+publiés suivent le mesuré : recensement `619 365 171 83 0`, sonde `174 171`,
+greps publiés `599`/`20`/`0`, `#print axioms` du converti « depends on axioms:
 [propext, Quot.sound] ».
 
 **Renforcement noyau (`Precision.lean`).** Ce module déplace une partie de
@@ -1068,3 +1069,71 @@ bouge : la passe ajoute une assise exacte sous des lectures déjà bookées, ell
 rien. Ce qui reste mesure est nommé à l'inscription : l'espace nul lui-même, les grilles, le
 facteur `ln 47`, le `0,78` de la porte pleine, la vitesse `1,0` du front. La loi, elle, est
 prouvée — une fois, sur le simplexe, sans aucun nombre du corpus.
+
+## Passe de la suite 45 (11/12/2026)
+
+Passe de conversion consignée : la physique que les deux compagnons GPU mesurent
+entre au noyau. Bookée à `review/pre_registrations.md` (« suite 45 ») avant toute
+exécution, gardes G1–G7 gelées à l'inscription, aucun nombre gelé qui ne suive la mesure.
+
+**Commande.** « fait cette physique en LEAN », 11/12/2026. L'audit de frontière ne
+laissait aucun énoncé publié non converti ; le résiduel décidable sur les entiers
+DÉJÀ bookés était exactement trois paquets — le 2-groupe interne de la racine
+(`remedy_residuals.py`), le census des mots CP (`limits_residuals.py`), le census des
+petits groupes des douze nœuds de la coquille de face (`limits_residuals.py`). Aucun
+livre booké n'a été touché, aucune expérience relancée, aucun GPU, aucun float au
+jugement.
+
+**Les livres, assertés avant émission** — `export_data.py`, neuf livres neufs
+(`rootGroupGensBook`, `rootGroupOrderBook`, `rootGroupElementOrdersBook`,
+`cpCensusWordsTestedBook`, `cpCensusNonzeroTraceBook`, `cpCensusImaginaryBook`,
+`littleGroupOrderBook`, `littleGroupRowBook`, `littleGroupFirstAnisoBook`) lus sur les
+deux artefacts archivés tels qu'ils sont : les dix générateurs, l'ordre `2048`, l'image
+`[1, 2, 4]` et les drapeaux de l'artefact, les comptes `11110` / `290` / `0`, la garde
+script-side `identity_words_per_length = 10` (aucun livre Lean — sa sémantique est celle
+du script), les douze nœuds assertés sur l'ordre de `CL10.Openings.faceShell`, leurs douze
+rangées assertées égales au livre, `node_order = 4`, `node_first_aniso_degree = 1`,
+`quadratic_invariants = 3`, `isotropy_forced = false` nulle part. L'assertion précède
+l'émission ; `Data.lean` est en append seul (`+88`, `0` retirée).
+
+**Ce qui devient décidable, consigné tel que mesuré** — `CL10/Companions.lean` (module
+neuf, importé par `CL10.lean` après `Entangle`) : le groupe de la racine rebâti comme la
+clôture multiplicative sans doublon des vingt générateurs signés, `2048` éléments distincts
+dont l'image triée des ordres est `[1, 2, 4]` — donc ni `3` ni `5`, donc `O_h` (`48`) ni `I`
+(`60`) ne s'y logent par Lagrange, et l'ordre est `2^11` ; le census des mots CP sur les dix
+générateurs certifiés — les `11110` mots de longueurs 1–4, `0` trace imaginaire, `290` traces
+non nulles, l'assise des `1024` mots de base de `Limits.lean` ; les petits groupes des douze
+nœuds — ordre `4` à chaque nœud, même rangée de Molien `[1, 3, 3, 6, 6, 10, 10, 15]`, premier
+degré anisotrope `1`, trois invariants quadratiques et non, pas d'isotropie forcée au nœud.
+Sept sites au compilateur (budget maison 10 min par site) : `72,4 s` / `65,4 s` / `1,64 s` /
+`1,06 s` / le douze-fois-quarante sans temps mesurable / `3,38 s` / `303 ms` ; six sites au
+noyau, `780 ms` au total. Le module porte `set_option maxRecDepth 60000` (précédent
+`Openings.lean`, `Data.lean`) pour le site noyau du census ; il importe `CL10.Openings`
+puisque `faceShell` y vit.
+
+**Gates, au mesuré.** G1 build complet **VERT, 18302 jobs, 0 erreur** — le compte de jobs suit
+la mesure. G2 recensement **`619 365 171 83 0`**, greps publiés **599 / 20 / 0** — exactement
+l'attendu gelé. G3 sonde des sites compilés **`174 171`** — exactement l'attendu gelé
+(+7 sites sur +7 déclarations). G4 `git diff -U0 LEAN/CL10 | grep -cE '^[-+](theorem|lemma) '`
+= **0** — append seul. G5 batterie sur les treize noms, consignée telle que mesurée : cinq des
+six `decide` — « depends on axioms: [propext] » ; `root_group_no_order_three_no_order_five` —
+« [propext, Classical.choice, Quot.sound] » (le livre gelait `[propext]` seul ; la mesure
+commande) ; les sept `native_decide` — le livre standard de l'arbre
+« [propext, Classical.choice, Quot.sound] » **plus** leur entrée propre
+`._native.native_decide.ax_1_1` ; **aucun** `sorryAx`. G6 `number_audit.py` **PASS** aux deux
+manuscrits (`0` inexpliqué, inventaires `1029` / `134` inchangés — les comptes du recensement
+ne sont pas des décimales). G7 carte du noyau (fig. 32 et son double
+`publication/figures_extra/fig8_kernel_map`) redessinée par la route numpy explicite —
+l'assert a pris `619` et `MODS` a reçu `Companions` (la liste est alphabétique : la ligne est
+donc insérée avant `Composite`) ; les deux seuls PNG bougés du dépôt.
+
+**Chiffres prononcés, chiffres corrigés.** `README.md` (les six cellules), `doc/README.md`,
+`doc/reproduction.md` §3 (greps, tuple, ligne de recensement, sonde), `LEAN/README.md` (les
+cellules vivantes `17`/`122`, la ligne des comptes publiés, la carte), `.zenodo.json`
+(« 619 declarations, 0 sorry »), `make_figures/openings.py` (assert et `MODS`) ; les cinq sites
+de compte de `doc/paper_exact.md` (`606 → 619`), son point A.3 pour les treize noms et son PDF
+reconstruit à **35 pp** (inchangé, donc les citations de pages ne bougent pas) ;
+`doc/final_publication.md` ne prononçait pas le compte : aucun octet de texte pour lui, son PDF
+n'a pas été reconstruit. Les sections datées « Passe de la suite N » restent historiques.
+
+**Verdict rendu.** `COMPAGNONS-CONVERTIS-CONFORME` — G1 à G7 tiennent au mesure.

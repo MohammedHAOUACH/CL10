@@ -2681,3 +2681,91 @@ The unique root of the maximal chain descended inside the closed rule —
     `CL10.Select.the_unique_root_of_the_maximal_chain_is_five`.
 -/
 def tissueMaxChainRoot : Nat := 5
+
+/--
+The number of certified generators the internal link group of the
+root is built from — `LEAN/remedy_residuals.json`
+(`internal_2group_and_candidates.root_link_group.generators`), the ten certified
+Clifford generators each taken with both signs, asserted against the artefact
+before emission. Decided by
+`CL10.Companions.root_group_rebuild_card_is_the_book` (the rebuild from these ten
+closes on the booked order).
+-/
+def rootGroupGensBook : Nat := 10
+
+/--
+The order of the internal link group of the root —
+`LEAN/remedy_residuals.json`
+(`internal_2group_and_candidates.root_link_group.order`): `2048 = 2^11`, asserted
+against the artefact before emission. Decided by
+`CL10.Companions.root_group_rebuild_card_is_the_book` and
+`CL10.Companions.root_group_is_two_to_eleven`; the two Lagrange exclusions
+`CL10.Companions.lagrange_excludes_oh_from_root_group` and
+`CL10.Companions.lagrange_excludes_ih_from_root_group` read this book.
+-/
+def rootGroupOrderBook : Nat := 2048
+
+/--
+The image of the element-order map on the internal link group of the
+root — `LEAN/remedy_residuals.json`
+(`internal_2group_and_candidates.root_link_group.element_orders`): `[1, 2, 4]`, so
+no element carries order 3 or 5 (the artefact's own `has_order_3` and `has_order_5`
+flags, asserted); the exact content of the printed ordering-isotropy trade. Decided
+by `CL10.Companions.root_group_element_orders_match_the_book` and
+`CL10.Companions.root_group_no_order_three_no_order_five`.
+-/
+def rootGroupElementOrdersBook : List Nat := [1, 2, 4]
+
+/--
+The size of the CP word census over the ten certified generators —
+`LEAN/limits_residuals.json` (`cp_word_census.words_tested`): the words of lengths
+1 to 4, `10 + 100 + 1000 + 10000`, asserted against the artefact before emission.
+Decided by `CL10.Companions.cp_word_census_tested_is_the_book`.
+-/
+def cpCensusWordsTestedBook : Nat := 11110
+
+/--
+The number of words of the CP census with nonzero trace —
+`LEAN/limits_residuals.json` (`cp_word_census.nonzero_trace_words`): 290, asserted
+against the artefact before emission. Decided by
+`CL10.Companions.cp_word_census_nonzero_trace_is_the_book`.
+-/
+def cpCensusNonzeroTraceBook : Nat := 290
+
+/--
+The number of words of the CP census with an imaginary trace —
+`LEAN/limits_residuals.json` (`cp_word_census.with_imaginary_trace`): 0 — the
+negative the paper prints at §4.2 and §8, asserted against the artefact before
+emission. Decided by `CL10.Companions.cp_word_census_imaginary_zero` over the whole
+census, the 1024 basis words of `CL10.Limits.no_imaginary_word_trace included.
+-/
+def cpCensusImaginaryBook : Nat := 0
+
+/--
+The order of the little group of each of the twelve face-shell nodes —
+`LEAN/limits_residuals.json` (`little_group_census.node_order`): 4, asserted against
+the artefact before emission, node for node. Decided by
+`CL10.Companions.little_group_orders_all_four` on the stabilizer of each booked node
+in the rebuilt `CL10.Data.octahedralMats`.
+-/
+def littleGroupOrderBook : Nat := 4
+
+/--
+The Molien row (degrees 1-8) of the little group of each of the twelve
+face-shell nodes — `LEAN/limits_residuals.json` (`little_group_census.per_node[*].molien`),
+all twelve booked rows asserted equal to this one before emission (with each node's
+`quadratic_invariants` at 3 and `isotropy_forced` at false, the printed §8 first
+limit). Decided by `CL10.Companions.little_group_rows_all_match_the_book` and
+`CL10.Companions.node_quadratic_count_is_three_not_one`.
+-/
+def littleGroupRowBook : List Nat := [1, 3, 3, 6, 6, 10, 10, 15]
+
+/--
+The first anisotropic degree at each of the twelve face-shell nodes —
+`LEAN/limits_residuals.json` (`little_group_census.node_first_aniso_degree`): 1,
+asserted against the artefact before emission, node for node (the per-node
+`first_aniso_degree` fields agree). Decided by
+`CL10.Companions.node_first_aniso_degree_is_the_book`, the per-node partner of
+`CL10.Molien.first_anisotropic_axis_stabilizer`.
+-/
+def littleGroupFirstAnisoBook : Nat := 1

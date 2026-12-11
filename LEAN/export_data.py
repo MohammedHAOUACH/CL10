@@ -2771,6 +2771,115 @@ reading `I_4 = 12/2`, asserted against the artefact before emission. Decided by
     ]
 
 
+def companions_books():
+    """The books of the two GPU companions that suite 45 converts — read off
+    `LEAN/remedy_residuals.json` (`internal_2group_and_candidates.root_link_group`)
+    and `LEAN/limits_residuals.json` (`cp_word_census`, `little_group_census`),
+    the archived artefacts as they stand, no experiment re-run. Asserted against
+    the artefacts before emission: the ten generators, the order 2048, the
+    element-order image `[1, 2, 4]` and the artefact's own flags, the census
+    counts 11110 / 290 / 0 (the guard `identity_words_per_length = 10` stays
+    script-side, its semantics being the script's), the twelve nodes, their order
+    4, their identical Molien row and their first anisotropic degree 1. Only exact
+    integers judge; the artefacts' float fields are readings, never judges. No
+    book is re-typed."""
+    with open(os.path.join(ROOT, "LEAN/remedy_residuals.json")) as fh:
+        grp = json.load(fh)["internal_2group_and_candidates"]["root_link_group"]
+    with open(os.path.join(ROOT, "LEAN/limits_residuals.json")) as fh:
+        lim = json.load(fh)
+    cp, lg = lim["cp_word_census"], lim["little_group_census"]
+
+    assert grp["generators"] == 10, grp
+    assert grp["order"] == 2048, grp
+    assert grp["element_orders"] == [1, 2, 4], grp
+    assert grp["is_2_group"] is True and grp["has_order_3"] is False
+    assert grp["has_order_5"] is False
+    assert grp["oh_excluded_by_lagrange"] is True
+    assert grp["ih_excluded_by_lagrange"] is True
+
+    assert cp["words_tested"] == 11110 and cp["max_length"] == 4, cp
+    assert cp["nonzero_trace_words"] == 290, cp
+    assert cp["with_imaginary_trace"] == 0, cp
+    assert cp["identity_words_per_length"] == 10, cp        # the script's guard
+    assert cp["basis_words_certified"] == 1024              # Limits' own census
+    assert cp["basis_nonzero_trace"] == 1 and cp["basis_imaginary_traces"] == 0, cp
+
+    assert lg["group_order"] == 48 and lg["nodes"] == 12, lg  # `octahedralMats`
+    assert lg["node_order"] == 4 and lg["node_first_aniso_degree"] == 1, lg
+    assert [n["node"] for n in lg["per_node"]] == [
+        [1, 1, 0], [1, 0, 1], [0, 1, 1], [1, -1, 0], [1, 0, -1], [0, 1, -1],
+        [-1, 1, 0], [-1, 0, 1], [0, -1, 1], [-1, -1, 0], [-1, 0, -1],
+        [0, -1, -1]], lg["per_node"]                          # `CL10.Openings.faceShell`
+    for n in lg["per_node"]:
+        assert n["order"] == 4 and n["molien"] == [1, 3, 3, 6, 6, 10, 10, 15], n
+        assert n["first_aniso_degree"] == 1 and n["quadratic_invariants"] == 3, n
+        assert n["isotropy_forced"] is False, n
+
+    return [
+        ("""The number of certified generators the internal link group of the
+root is built from — `LEAN/remedy_residuals.json`
+(`internal_2group_and_candidates.root_link_group.generators`), the ten certified
+Clifford generators each taken with both signs, asserted against the artefact
+before emission. Decided by
+`CL10.Companions.root_group_rebuild_card_is_the_book` (the rebuild from these ten
+closes on the booked order).""",
+         "rootGroupGensBook", "Nat", "10"),
+        ("""The order of the internal link group of the root —
+`LEAN/remedy_residuals.json`
+(`internal_2group_and_candidates.root_link_group.order`): `2048 = 2^11`, asserted
+against the artefact before emission. Decided by
+`CL10.Companions.root_group_rebuild_card_is_the_book` and
+`CL10.Companions.root_group_is_two_to_eleven`; the two Lagrange exclusions
+`CL10.Companions.lagrange_excludes_oh_from_root_group` and
+`CL10.Companions.lagrange_excludes_ih_from_root_group` read this book.""",
+         "rootGroupOrderBook", "Nat", "2048"),
+        ("""The image of the element-order map on the internal link group of the
+root — `LEAN/remedy_residuals.json`
+(`internal_2group_and_candidates.root_link_group.element_orders`): `[1, 2, 4]`, so
+no element carries order 3 or 5 (the artefact's own `has_order_3` and `has_order_5`
+flags, asserted); the exact content of the printed ordering-isotropy trade. Decided
+by `CL10.Companions.root_group_element_orders_match_the_book` and
+`CL10.Companions.root_group_no_order_three_no_order_five`.""",
+         "rootGroupElementOrdersBook", "List Nat", ln([1, 2, 4])),
+        ("""The size of the CP word census over the ten certified generators —
+`LEAN/limits_residuals.json` (`cp_word_census.words_tested`): the words of lengths
+1 to 4, `10 + 100 + 1000 + 10000`, asserted against the artefact before emission.
+Decided by `CL10.Companions.cp_word_census_tested_is_the_book`.""",
+         "cpCensusWordsTestedBook", "Nat", "11110"),
+        ("""The number of words of the CP census with nonzero trace —
+`LEAN/limits_residuals.json` (`cp_word_census.nonzero_trace_words`): 290, asserted
+against the artefact before emission. Decided by
+`CL10.Companions.cp_word_census_nonzero_trace_is_the_book`.""",
+         "cpCensusNonzeroTraceBook", "Nat", "290"),
+        ("""The number of words of the CP census with an imaginary trace —
+`LEAN/limits_residuals.json` (`cp_word_census.with_imaginary_trace`): 0 — the
+negative the paper prints at §4.2 and §8, asserted against the artefact before
+emission. Decided by `CL10.Companions.cp_word_census_imaginary_zero` over the whole
+census, the 1024 basis words of `CL10.Limits.no_imaginary_word_trace included.""",
+         "cpCensusImaginaryBook", "Nat", "0"),
+        ("""The order of the little group of each of the twelve face-shell nodes —
+`LEAN/limits_residuals.json` (`little_group_census.node_order`): 4, asserted against
+the artefact before emission, node for node. Decided by
+`CL10.Companions.little_group_orders_all_four` on the stabilizer of each booked node
+in the rebuilt `CL10.Data.octahedralMats`.""",
+         "littleGroupOrderBook", "Nat", "4"),
+        ("""The Molien row (degrees 1-8) of the little group of each of the twelve
+face-shell nodes — `LEAN/limits_residuals.json` (`little_group_census.per_node[*].molien`),
+all twelve booked rows asserted equal to this one before emission (with each node's
+`quadratic_invariants` at 3 and `isotropy_forced` at false, the printed §8 first
+limit). Decided by `CL10.Companions.little_group_rows_all_match_the_book` and
+`CL10.Companions.node_quadratic_count_is_three_not_one`.""",
+         "littleGroupRowBook", "List Nat", ln([1, 3, 3, 6, 6, 10, 10, 15])),
+        ("""The first anisotropic degree at each of the twelve face-shell nodes —
+`LEAN/limits_residuals.json` (`little_group_census.node_first_aniso_degree`): 1,
+asserted against the artefact before emission, node for node (the per-node
+`first_aniso_degree` fields agree). Decided by
+`CL10.Companions.node_first_aniso_degree_is_the_book`, the per-node partner of
+`CL10.Molien.first_anisotropic_axis_stabilizer`.""",
+         "littleGroupFirstAnisoBook", "Nat", "1"),
+    ]
+
+
 def main():
     hdata = generator_data()
     fam = family()
@@ -2824,7 +2933,8 @@ def main():
         + v573_books() + v574_books()
         + v532_books() + v125_books() + v575_books() + v576_books() + v577_books()
         + entangle_books()
-        + principe_unique_organise())
+        + principe_unique_organise()
+        + companions_books())
     with open(os.path.join(ROOT, "LEAN/CL10/Data.lean"), "w") as fh:
         fh.write(HEAD + hblock + tail + books)
     print("wrote LEAN/CL10/Data.lean")
